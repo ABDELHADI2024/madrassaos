@@ -1,0 +1,21 @@
+project_id = "sms-pro-v1-dev"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+enable_signup = true
+
+[auth.mfa]
+max_enrolled_factors = 10
+totp_enroll_enabled = true
+totp_verify_enabled = true

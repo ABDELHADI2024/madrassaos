@@ -1,0 +1,2767 @@
+{
+  "date": "2026-11-19",
+  "source": "Inventaire maître de 244 sous-modules ; liens conservateurs, pas un pourcentage de réalisation",
+  "entries": [
+    {
+      "id": "GOV-ORG-01",
+      "label": "Postes et services",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-ORG-02",
+      "label": "Cumul de fonctions",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-ORG-03",
+      "label": "Affectations et rattachements",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-ORG-04",
+      "label": "Historique organisationnel",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-NOM-01",
+      "label": "Nomination des responsables",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-NOM-02",
+      "label": "Délégations temporaires",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-NOM-03",
+      "label": "Révocation et expiration",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-NOM-04",
+      "label": "Suppléances",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-APR-01",
+      "label": "Catalogue des permissions",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-APR-02",
+      "label": "Politiques d'approbation",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-APR-03",
+      "label": "Séparation des tâches",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-APR-04",
+      "label": "Seuils et exceptions",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-APR-05",
+      "label": "Demandes en attente",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-EST-01",
+      "label": "Fiche école et identité visuelle",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-plateforme"
+      ],
+      "sources": [
+        "public/pages/plateforme.html"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-EST-02",
+      "label": "Sites et bâtiments",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-EST-03",
+      "label": "Cycles et niveaux",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-EST-04",
+      "label": "Calendrier et années scolaires",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "rentrée"
+      ],
+      "sources": [
+        "public/js/gestion.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-EST-05",
+      "label": "Assistant de rentrée",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "rentrée"
+      ],
+      "sources": [
+        "public/js/gestion.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-GRP-01",
+      "label": "Établissements du groupe",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "pilotage-groupe"
+      ],
+      "sources": [
+        "public/js/pilotage.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-GRP-02",
+      "label": "Politiques communes",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-GRP-03",
+      "label": "Autonomie locale",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-GRP-04",
+      "label": "Validations inter-établissements",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-TSK-01",
+      "label": "Tâches manuelles et automatiques",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "task"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-TSK-02",
+      "label": "Échéances et escalades",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "task"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-TSK-03",
+      "label": "Workflows configurables",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "GOV-TSK-04",
+      "label": "Notifications de responsabilité",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "notification"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-ADM-01",
+      "label": "Formulaires de candidature",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-admissions"
+      ],
+      "sources": [
+        "public/js/scolarite.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-ADM-02",
+      "label": "Pièces et dossiers",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-admissions"
+      ],
+      "sources": [
+        "public/js/scolarite.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-ADM-03",
+      "label": "Listes d'attente",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-ADM-04",
+      "label": "Décisions d'admission",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-admissions"
+      ],
+      "sources": [
+        "public/js/scolarite.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-ADM-05",
+      "label": "Réinscriptions",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "rentrée"
+      ],
+      "sources": [
+        "public/js/gestion.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-STU-01",
+      "label": "Dossier élève",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-admissions"
+      ],
+      "sources": [
+        "public/js/scolarite.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-STU-02",
+      "label": "Responsables légaux",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "guardian"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-STU-03",
+      "label": "Contacts et autorisations de sortie",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "exit"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-STU-04",
+      "label": "Relations fratrie",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-portails"
+      ],
+      "sources": [
+        "public/js/espaces.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-STU-05",
+      "label": "Transferts sécurisés",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-STU-06",
+      "label": "Consentements",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "consent"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-CLS-01",
+      "label": "Niveaux et filières",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-CLS-02",
+      "label": "Classes et groupes",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "rentrée"
+      ],
+      "sources": [
+        "public/js/gestion.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-CLS-03",
+      "label": "Affectation des élèves",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-admissions"
+      ],
+      "sources": [
+        "public/js/scolarite.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-CLS-04",
+      "label": "Passage et redoublement",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "rentrée"
+      ],
+      "sources": [
+        "public/js/gestion.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-CLS-05",
+      "label": "Changement de classe",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "enrollmentChange"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-CUR-01",
+      "label": "Référentiels par pays",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-CUR-02",
+      "label": "Matières et coefficients",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "coefficient"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-CUR-03",
+      "label": "Progressions pédagogiques",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "program"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-CUR-04",
+      "label": "Objectifs d'apprentissage",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "program"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-TIM-01",
+      "label": "Créneaux et calendriers",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "timetable"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-TIM-02",
+      "label": "Salles et ressources",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "room",
+        "roomBooking"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-TIM-03",
+      "label": "Disponibilités enseignants",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-TIM-04",
+      "label": "Génération sans conflits",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "timetable"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-TIM-05",
+      "label": "Remplacements ponctuels",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-ATT-01",
+      "label": "Appel enseignant",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "attendance"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-ATT-02",
+      "label": "Absences et retards",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "attendance"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-ATT-03",
+      "label": "Justificatifs parents",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "justification"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-ATT-04",
+      "label": "Alertes et suivi",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "notification"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-HOM-01",
+      "label": "Leçons du jour",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "homework"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-HOM-02",
+      "label": "Devoirs et échéances",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "homework"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-HOM-03",
+      "label": "Pièces jointes",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-HOM-04",
+      "label": "Suivi des rendus",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "submission"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-GRD-01",
+      "label": "Évaluations chiffrées",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-C05"
+      ],
+      "sources": [
+        "public/js/scolarite.js",
+        "public/js/espaces.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-GRD-02",
+      "label": "Coefficients et moyennes",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-C05"
+      ],
+      "sources": [
+        "public/js/scolarite.js",
+        "public/js/espaces.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-GRD-03",
+      "label": "Appréciations",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-C05"
+      ],
+      "sources": [
+        "public/js/scolarite.js",
+        "public/js/espaces.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-GRD-04",
+      "label": "Validation des résultats",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-C05"
+      ],
+      "sources": [
+        "public/js/scolarite.js",
+        "public/js/espaces.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-GRD-05",
+      "label": "Publication et PDF",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-C05"
+      ],
+      "sources": [
+        "public/js/scolarite.js",
+        "public/js/espaces.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-CMP-01",
+      "label": "Référentiel de compétences",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "competency"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-CMP-02",
+      "label": "Grilles d'évaluation",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "competency"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-CMP-03",
+      "label": "Progression individuelle",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "competency"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-CMP-04",
+      "label": "Bilans sans notes",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "competency"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-EXM-01",
+      "label": "Calendrier des épreuves",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "exam"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-EXM-02",
+      "label": "Convocations",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-EXM-03",
+      "label": "Placement en salle",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-EXM-04",
+      "label": "Anonymat des copies",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-EXM-05",
+      "label": "Résultats et procès-verbaux",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-LMS-01",
+      "label": "Ressources et vidéos",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-LMS-02",
+      "label": "Quiz et exercices",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "quiz"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-LMS-03",
+      "label": "Dépôt de travaux",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "submission"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-LMS-04",
+      "label": "Correction et feedback",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "submission"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-LMS-05",
+      "label": "Suivi d'apprentissage",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "quizAttempt"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-DIS-01",
+      "label": "Incidents et avertissements",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-DIS-02",
+      "label": "Sanctions et recours",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-DIS-03",
+      "label": "Récompenses et distinctions",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-DIS-04",
+      "label": "Suivi éducatif",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-ORI-01",
+      "label": "Entretiens et conseils",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-ORI-02",
+      "label": "Parcours d'orientation",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-ORI-03",
+      "label": "Accompagnement individualisé",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PED-ORI-04",
+      "label": "Suivi des décisions",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-FEE-01",
+      "label": "Grilles tarifaires",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "fee"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-FEE-02",
+      "label": "Frais d'inscription",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "fee"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-FEE-03",
+      "label": "Mensualités et échéanciers",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "fee"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-FEE-04",
+      "label": "Bourses et remises",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "scholarship"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-FEE-05",
+      "label": "Règles de fratrie",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-INV-01",
+      "label": "Factures par élève",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-paiement"
+      ],
+      "sources": [
+        "public/js/scolarite.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-INV-02",
+      "label": "Avoirs et corrections",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-INV-03",
+      "label": "Échéanciers",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "fee"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-INV-04",
+      "label": "Documents et reçus",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-paiement"
+      ],
+      "sources": [
+        "public/js/scolarite.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-PAY-01",
+      "label": "Espèces et chèques",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-paiement"
+      ],
+      "sources": [
+        "public/js/scolarite.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-PAY-02",
+      "label": "Virements",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-PAY-03",
+      "label": "Paiement en ligne",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-PAY-04",
+      "label": "Affectation des règlements",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-paiement"
+      ],
+      "sources": [
+        "public/js/scolarite.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-PAY-05",
+      "label": "Annulations et remboursements",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-paiement"
+      ],
+      "sources": [
+        "public/js/scolarite.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-DUN-01",
+      "label": "Suivi des soldes",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "pilotage"
+      ],
+      "sources": [
+        "public/js/pilotage.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-DUN-02",
+      "label": "Relances configurables",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "reminder"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-DUN-03",
+      "label": "Plans d'apurement",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-DUN-04",
+      "label": "Litiges et régularisations",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-CSH-01",
+      "label": "Ouverture et clôture de caisse",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-CSH-02",
+      "label": "Petites dépenses",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "expense"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-CSH-03",
+      "label": "Rapprochements",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-CSH-04",
+      "label": "Justificatifs",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-ACC-01",
+      "label": "Plan comptable localisé",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-ACC-02",
+      "label": "Journaux comptables",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "journal"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-ACC-03",
+      "label": "Écritures et clôtures",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "journal"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-ACC-04",
+      "label": "Bilans et états",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-ACC-05",
+      "label": "Exports expert-comptable",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "journal"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-BUD-01",
+      "label": "Budgets et enveloppes",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "budget"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-BUD-02",
+      "label": "Demandes d'achat",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "purchase"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-BUD-03",
+      "label": "Fournisseurs et commandes",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "supplier"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "FIN-BUD-04",
+      "label": "Validation des dépenses",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "expense"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-PRT-01",
+      "label": "Tableau de bord enfants",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-portails"
+      ],
+      "sources": [
+        "public/js/espaces.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-PRT-02",
+      "label": "Suivi scolaire",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-portails"
+      ],
+      "sources": [
+        "public/js/espaces.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-PRT-03",
+      "label": "Factures et paiements",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-portails"
+      ],
+      "sources": [
+        "public/js/espaces.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-PRT-04",
+      "label": "Autorisations parentales",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-portails"
+      ],
+      "sources": [
+        "public/js/espaces.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-SPO-01",
+      "label": "Emploi du temps",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "timetable"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-SPO-02",
+      "label": "Devoirs et ressources",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "homework"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-SPO-03",
+      "label": "Résultats publiés",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-C05"
+      ],
+      "sources": [
+        "public/js/scolarite.js",
+        "public/js/espaces.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-SPO-04",
+      "label": "Demandes autorisées",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "submission"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-TPO-01",
+      "label": "Classes attribuées",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "teaching"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-TPO-02",
+      "label": "Appel et notes",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "attendance",
+        "historique-C05"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js",
+        "public/js/scolarite.js",
+        "public/js/espaces.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-TPO-03",
+      "label": "Devoirs et contenus",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "homework"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-TPO-04",
+      "label": "Communication autorisée",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "message"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-MSG-01",
+      "label": "Conversations internes",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "message"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-MSG-02",
+      "label": "Échanges parents-école",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "message"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-MSG-03",
+      "label": "Modération et signalement",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-MSG-04",
+      "label": "Pièces jointes",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-NTF-01",
+      "label": "E-mails transactionnels",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-NTF-02",
+      "label": "SMS",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-NTF-03",
+      "label": "Notifications push",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-NTF-04",
+      "label": "Préférences et consentements",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "consent"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-NTF-05",
+      "label": "Journal d'envoi",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "notification"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-CAL-01",
+      "label": "Calendrier scolaire",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "exam"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-CAL-02",
+      "label": "Réunions parents-enseignants",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "meeting"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-CAL-03",
+      "label": "Sorties et événements",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "activity"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-CAL-04",
+      "label": "Inscriptions aux événements",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "activityEnrollment"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-SRV-01",
+      "label": "Questionnaires",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "survey"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-SRV-02",
+      "label": "Campagnes et ciblage",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-SRV-03",
+      "label": "Résultats agrégés",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "survey"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "COM-SRV-04",
+      "label": "Anonymisation",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-CAN-01",
+      "label": "Menus et régimes",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "menu"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-CAN-02",
+      "label": "Réservations de repas",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "meal"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-CAN-03",
+      "label": "Pointage de consommation",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "consumption"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-CAN-04",
+      "label": "Facturation cantine",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "serviceFee"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-TRN-01",
+      "label": "Lignes et arrêts",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "route"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-TRN-02",
+      "label": "Affectation élèves",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "transport"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-TRN-03",
+      "label": "Chauffeurs et véhicules",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "route"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-TRN-04",
+      "label": "Pointage montée-descente",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "transportLog"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-TRN-05",
+      "label": "Incidents de trajet",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-LIB-01",
+      "label": "Catalogue et exemplaires",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "book"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-LIB-02",
+      "label": "Prêts et retours",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "loan"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-LIB-03",
+      "label": "Codes-barres",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-LIB-04",
+      "label": "Réservations et relances",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "reservation"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-HLT-01",
+      "label": "Contacts d'urgence",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-HLT-02",
+      "label": "Passages et soins",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-HLT-03",
+      "label": "Plans d'accueil individualisés",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-HLT-04",
+      "label": "Stock de médicaments",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-HLT-05",
+      "label": "Habilitations sanitaires",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-ACT-01",
+      "label": "Clubs et ateliers",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "activity"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-ACT-02",
+      "label": "Garderie et étude surveillée",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "activity"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-ACT-03",
+      "label": "Inscriptions et présences",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "activityEnrollment"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-ACT-04",
+      "label": "Tarifs des activités",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "serviceFee"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-AST-01",
+      "label": "Matériel et mobilier",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "asset"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-AST-02",
+      "label": "Affectation des actifs",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "asset"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-AST-03",
+      "label": "Maintenance et réparations",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "maintenance"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-AST-04",
+      "label": "Amortissements et sorties",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-FAC-01",
+      "label": "Salles et réservations",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "roomBooking"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-FAC-02",
+      "label": "Maintenance bâtiments",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "maintenance"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-FAC-03",
+      "label": "Incidents de sécurité",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "LOG-FAC-04",
+      "label": "Visiteurs et accès physiques",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "visitor"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "HR-EMP-01",
+      "label": "Identité et pièces RH",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "HR-EMP-02",
+      "label": "Contrats et avenants",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "contract"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "HR-EMP-03",
+      "label": "Qualifications",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "HR-EMP-04",
+      "label": "Historique professionnel",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "HR-WRK-01",
+      "label": "Plannings et heures",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "timesheet"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "HR-WRK-02",
+      "label": "Congés et absences",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "leave"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "HR-WRK-03",
+      "label": "Remplacements",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "HR-WRK-04",
+      "label": "Heures supplémentaires",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "timesheet"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "HR-PAYR-01",
+      "label": "Éléments variables",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "payroll"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "HR-PAYR-02",
+      "label": "Calcul de paie localisé",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "payroll"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "HR-PAYR-03",
+      "label": "Bulletins de salaire",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "HR-PAYR-04",
+      "label": "Exports déclaratifs",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "HR-HRD-01",
+      "label": "Recrutement",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "recruitment"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "HR-HRD-02",
+      "label": "Entretiens et évaluations",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "HR-HRD-03",
+      "label": "Formation continue",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "training"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "HR-HRD-04",
+      "label": "Suivi des habilitations",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PIL-DAS-01",
+      "label": "Effectifs et admissions",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "pilotage"
+      ],
+      "sources": [
+        "public/js/pilotage.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PIL-DAS-02",
+      "label": "Réussite et résultats",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "pilotage"
+      ],
+      "sources": [
+        "public/js/pilotage.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PIL-DAS-03",
+      "label": "Absentéisme",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "pilotage"
+      ],
+      "sources": [
+        "public/js/pilotage.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PIL-DAS-04",
+      "label": "Indicateurs financiers",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "pilotage"
+      ],
+      "sources": [
+        "public/js/pilotage.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PIL-DAS-05",
+      "label": "Indicateurs RH",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "pilotage"
+      ],
+      "sources": [
+        "public/js/pilotage.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PIL-REP-01",
+      "label": "Rapports personnalisés",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "pilotage"
+      ],
+      "sources": [
+        "public/js/pilotage.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PIL-REP-02",
+      "label": "Exports CSV et Excel",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "export-gestion"
+      ],
+      "sources": [
+        "public/js/gestion.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PIL-REP-03",
+      "label": "Rapports PDF",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "document"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PIL-REP-04",
+      "label": "Planification de diffusion",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PIL-OBJ-01",
+      "label": "Objectifs par service",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "objective"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PIL-OBJ-02",
+      "label": "Plans d'action",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "task"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PIL-OBJ-03",
+      "label": "Contrôles qualité",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "objective"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PIL-OBJ-04",
+      "label": "Enquêtes de satisfaction",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "survey"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PIL-RSK-01",
+      "label": "Registre des risques",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "risk"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PIL-RSK-02",
+      "label": "Incidents et signalements",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "incident"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PIL-RSK-03",
+      "label": "Actions correctives",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "task"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "PIL-RSK-04",
+      "label": "Suivi réglementaire par pays",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "DOC-DMS-01",
+      "label": "Modèles et attestations",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "document"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "DOC-DMS-02",
+      "label": "Génération PDF",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "document"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "DOC-DMS-03",
+      "label": "Archivage et versionnage",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-C05"
+      ],
+      "sources": [
+        "public/js/scolarite.js",
+        "public/js/espaces.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "DOC-DMS-04",
+      "label": "Signatures et validations",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "DOC-MSS-01",
+      "label": "Import élèves Excel",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-XLSX"
+      ],
+      "sources": [
+        "public/js/echanges-xlsx.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "DOC-MSS-02",
+      "label": "Export notes Excel",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "notes-Excel"
+      ],
+      "sources": [
+        "public/js/gestion-excel.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "DOC-MSS-03",
+      "label": "Contrôle et rapprochement",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-XLSX"
+      ],
+      "sources": [
+        "public/js/echanges-xlsx.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "DOC-MSS-04",
+      "label": "Historique des imports",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-XLSX"
+      ],
+      "sources": [
+        "public/js/echanges-xlsx.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "DOC-API-01",
+      "label": "API autorisées",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "DOC-API-02",
+      "label": "Webhooks",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "DOC-API-03",
+      "label": "Connecteurs paiement",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "DOC-API-04",
+      "label": "Connecteurs SMS et e-mail",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "DOC-API-05",
+      "label": "Journal d'intégration",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "DOC-MIG-01",
+      "label": "Modèles d'import",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-XLSX"
+      ],
+      "sources": [
+        "public/js/echanges-xlsx.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "DOC-MIG-02",
+      "label": "Prévisualisation et validation",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-XLSX"
+      ],
+      "sources": [
+        "public/js/echanges-xlsx.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "DOC-MIG-03",
+      "label": "Déduplication",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-XLSX"
+      ],
+      "sources": [
+        "public/js/echanges-xlsx.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "DOC-MIG-04",
+      "label": "Rejets et corrections",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-XLSX"
+      ],
+      "sources": [
+        "public/js/echanges-xlsx.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "SEC-IAM-01",
+      "label": "Authentification",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "SEC-IAM-02",
+      "label": "Rôles par établissement",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "SEC-IAM-03",
+      "label": "Permissions granulaires",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "SEC-IAM-04",
+      "label": "Accès multi-écoles",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "SEC-IAM-05",
+      "label": "Sessions et révocation",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "SEC-AUD-01",
+      "label": "Journal des actions",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "SEC-AUD-02",
+      "label": "Historique des validations",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "SEC-AUD-03",
+      "label": "Exports d'audit",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "historique-gouvernance"
+      ],
+      "sources": [
+        "public/pages/proprietaire.html",
+        "public/js/sms.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "SEC-AUD-04",
+      "label": "Alertes de sécurité",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "SEC-PRV-01",
+      "label": "Classification des données",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "SEC-PRV-02",
+      "label": "Consentements et finalités",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "consent"
+      ],
+      "sources": [
+        "public/js/gestion.js",
+        "public/js/gestion-complement.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "SEC-PRV-03",
+      "label": "Rétention et suppression",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "SEC-PRV-04",
+      "label": "Droits des personnes",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "SEC-PRV-05",
+      "label": "Accès aux données sensibles",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "SEC-BCP-01",
+      "label": "Sauvegardes",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "archive-ecole"
+      ],
+      "sources": [
+        "public/js/gestion.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "SEC-BCP-02",
+      "label": "Restauration testée",
+      "status": "Couverture prototype partielle — recette complète non acquise",
+      "implementations": [
+        "restauration-operations"
+      ],
+      "sources": [
+        "public/js/gestion-restauration.js"
+      ],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "SEC-BCP-03",
+      "label": "Disponibilité et incidents",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    },
+    {
+      "id": "SEC-BCP-04",
+      "label": "Plan de continuité",
+      "status": "À réaliser ou à cadrer",
+      "implementations": [],
+      "sources": [],
+      "caution": "Un moteur lié ne signifie pas que toutes les règles du sous-module sont réalisées. Aucun statut complet déduit automatiquement."
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { redirect } from 'next/navigation';
+
+export interface SchoolSummary {
+  id: string;
+  name: string;
+  commercial_name: string | null;
+  official_name: string | null;
+  code: string | null;
+  slug: string | null;
+  owner_user_id: string | null;
+  status: string | null;
+  enabled_modules: string[] | null;
+  primary_color: string | null;
+  secondary_color: string | null;
+}
+
+export interface AcademicYearSummary {
+  id: string;
+  school_id: string;
+  name: string;
+  label: string | null;
+  starts_on: string;
+  ends_on: string;
+  status: string;
+  is_current: boolean;
+}
+
+export async function requireSchoolContext(selectedSchoolId?: string, selectedYearId?: string) {
+  const db = await createSupabaseServerClient();
+  const { data: { user } } = await db.auth.getUser();
+  if (!user) redirect('/auth/login');
+
+  const [{ data: schools }, { data: platformAdmin }, { data: profile }] = await Promise.all([
+    db
+      .from('schools')
+      .select('id, name, commercial_name, official_name, code, slug, owner_user_id, status, enabled_modules, primary_color, secondary_color')
+      .order('name'),
+    db
+      .from('platform_admins')
+      .select('role_code, is_active')
+      .eq('user_id', user.id)
+      .eq('is_active', true)
+      .maybeSingle(),
+    db
+      .from('profiles')
+      .select('id, email, full_name, role, preferred_locale')
+      .eq('id', user.id)
+      .maybeSingle(),
+  ]);
+
+  const schoolList: SchoolSummary[] = (schools ?? []) as SchoolSummary[];
+  const school = schoolList.find((s) => s.id === selectedSchoolId) ?? schoolList[0] ?? null;
+
+  let years: AcademicYearSummary[] = [];
+  if (school) {
+    const { data: yData } = await db
+      .from('academic_years')
+      .select('id, school_id, name, label, starts_on, ends_on, status, is_current')
+      .eq('school_id', school.id)
+      .order('starts_on', { ascending: false });
+    years = (yData ?? []) as AcademicYearSummary[];
+  }
+
+  const activeYear =
+    years.find((y) => y.id === selectedYearId) ??
+    years.find((y) => y.status === 'active') ??
+    years[0] ??
+    null;
+
+  const isPlatformAdmin = Boolean(platformAdmin) || profile?.role === 'super_admin';
+  const isOwner = Boolean(school && (school.owner_user_id === user.id || isPlatformAdmin));
+
+  return {
+    db,
+    user,
+    profile,
+    isPlatformAdmin,
+    isOwner,
+    schools: schoolList,
+    school,
+    years,
+    activeYear,
+  };
+}

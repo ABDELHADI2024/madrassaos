@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "MadrassaOS",
+    "slug": "madrassaos-sms-pro",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.madrassaos.smspro"
+    },
+    "android": {
+      "package": "com.madrassaos.smspro"
+    },
+    "plugins": ["expo-secure-store"]
+  }
+}
