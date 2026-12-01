@@ -1,0 +1,56 @@
+{
+  "mission": "CTO-02-VALIDATION-01",
+  "date": "2026-12-01T11:34:35+01:00",
+  "source_branch": "origin/cto/chantier-01-correctif-02",
+  "source_commit_sha": "7c9c4d80305d863f13d4653ad29457d7718c20f2",
+  "validation_branch": "validation/cto-02-validation-01",
+  "verdict": "NO_GO",
+  "commands": {
+    "typecheck": {
+      "command": "pnpm typecheck",
+      "exit_code": 0,
+      "duration_ms": 65472,
+      "errors": 0
+    },
+    "lint": {
+      "command": "pnpm lint",
+      "exit_code": 0,
+      "duration_ms": 32640,
+      "errors": 0,
+      "warnings": 54
+    },
+    "test": {
+      "command": "pnpm test",
+      "exit_code": 0,
+      "duration_ms": 25069,
+      "passed": 39,
+      "failed": 0
+    },
+    "test_domain": {
+      "command": "pnpm test:domain",
+      "exit_code": 0,
+      "duration_ms": 6168,
+      "passed": 35,
+      "failed": 0,
+      "included_in_total_test": true
+    },
+    "build_web": {
+      "command": "pnpm build:web",
+      "exit_code": 0,
+      "duration_ms": 110745,
+      "errors": 0
+    }
+  },
+  "tests_summary": {
+    "expected": 39,
+    "passed": 39,
+    "failed": 0
+  },
+  "anomalies": {
+    "P0": 0,
+    "P1": 3,
+    "P2": 4,
+    "P3": 2
+  },
+  "total_commands_duration_ms": 240094
+}
