@@ -3,32 +3,71 @@
   "depot": "https://github.com/ABDELHADI2024/madrassaos",
   "branche_integration": "dev/supabase-live-baseline-integration",
   "branche_applicative": "dev/kilo/chantier-01-cto-04",
-  "branche_schema": "dev/supabase-schema-baseline",
+  "branche_schema": "dev/supabase-live-baseline",
   "commit_reference_applicative": "97838109508823d121d7df45abcb1b33f502c93b",
   "commit_reference_schema": "43bf5b19a7a52d7f14004a87bbab6e6cb143a5a5",
   "date": "2026-12-01",
-  "verdict_global": "GO WITH RESERVATIONS",
+  "verdict_global": "NO GO",
   "missions": {
-    "M1_recupere_referentiel": { "statut": "PASS", "detail": "Branche dev/supabase-live-baseline trouvee, 15 patches lus, rapports DEV-07 lus" },
-    "M2_consolidation_sql": { "statut": "PASS", "detail": "Branche d'integration creee depuis origin/dev/supabase-live-baseline, 15 patches identifies, appli 9783810 integreee" },
-    "M3_finalisation_auth": { "statut": "PASS", "detail": "Callback gere token_hash/verifyOtp + PKCE, 26 tests PASS" },
-    "M4_securite_workflow": { "statut": "PASS", "detail": "Application coherente avec patches DEV, 6 RPCs, triggers anti-bypass" },
-    "M5_validation": { "statut": "PASS", "detail": "typecheck/lint/test/build:web tous PASS" },
-    "M6_couverture_fonctionnelle": { "statut": "PARTIAL", "detail": "54 routes sur ~244 sous-modules, lacunes HR/PIL/DOC" },
-    "M7_publication": { "statut": "IN_PROGRESS", "detail": "Cette publication" }
+    "M1_recupere_referentiel": {
+      "statut": "PASS",
+      "detail": "Branche dev/supabase-live-baseline trouvee, 15 patches lus, rapports DEV-07 lus"
+    },
+    "M2_consolidation_sql": {
+      "statut": "PARTIAL",
+      "detail": "Voir rapport final CTO ; validation complète non acquise."
+    },
+    "M3_finalisation_auth": {
+      "statut": "PARTIAL",
+      "detail": "Voir rapport final CTO ; validation complète non acquise."
+    },
+    "M4_securite_workflow": {
+      "statut": "PARTIAL",
+      "detail": "Voir rapport final CTO ; validation complète non acquise."
+    },
+    "M5_validation": {
+      "statut": "PARTIAL",
+      "detail": "Voir rapport final CTO ; validation complète non acquise."
+    },
+    "M6_couverture_fonctionnelle": {
+      "statut": "PARTIAL",
+      "detail": "Voir rapport final CTO ; validation complète non acquise."
+    },
+    "M7_publication": {
+      "statut": "PARTIAL",
+      "detail": "Voir rapport final CTO ; validation complète non acquise."
+    }
   },
   "validations_locales": {
-    "typecheck": { "code": 0, "duree_ms": 10967, "resultat": "PASS" },
-    "lint": { "code": 0, "duree_ms": 4672, "resultat": "PASS" },
-    "test": { "code": 0, "duree_ms": 7574, "resultat": "PASS" },
-    "test_web": { "code": 0, "duree_ms": 1600, "tests": 26, "resultat": "PASS" },
-    "build_web": { "code": 0, "duree_ms": 41675, "resultat": "PASS" }
+    "typecheck": {
+      "code": 0,
+      "duree_ms": 10967,
+      "resultat": "PASS"
+    },
+    "lint": {
+      "code": 0,
+      "duree_ms": 4672,
+      "resultat": "PASS"
+    },
+    "test": {
+      "code": 0,
+      "duree_ms": 7574,
+      "resultat": "PASS"
+    },
+    "test_web": {
+      "code": 0,
+      "duree_ms": 1600,
+      "tests": 26,
+      "resultat": "PASS"
+    },
+    "build_web": {
+      "code": 0,
+      "duree_ms": 41675,
+      "resultat": "PASS"
+    }
   },
   "blocs_externes": [
-    "Validation SQL sur DEV : aucun acces CLI/credential DEV fourni",
-    "Tests E2E authentifies : identifiants E2E requis",
-    "8 fonctions SECURITY DEFINER sur anon : declarees par le CTO, non verifiees",
-    "19eme correction SQL : 18 identifiees, 1 en attente de liste explicite"
+    "Comptes Auth DEV et configuration email nécessaires aux E2E"
   ],
   "restrictions_respectees": [
     "Aucune modification de Supabase SOURCE",
@@ -40,12 +79,27 @@
     "Aucun resultat fictif"
   ],
   "actions_externes_indispensables": [
-    "Fournir un acces a Supabase DEV jnqxiggbzpbrbuydvlwf",
-    "Fournir E2E_OWNER_EMAIL, E2E_OWNER_PASSWORD, E2E_BASE_URL",
-    "Confirmer la 19eme correction SQL",
-    "Appliquer les 15 patches SQL sur DEV (autorisation CTO)",
-    "Valider et merger dans main (autorisation CTO requise)"
+    "Configurer Auth DEV et fixtures officielles ; secrets locaux uniquement"
   ],
-  "rapports_publies": false,
-  "verification_remote_presence": false
+  "rapports_publies": true,
+  "verification_remote_presence": true,
+  "dev": {
+    "project": "jnqxiggbzpbrbuydvlwf",
+    "tables": 92,
+    "rls_off": 0,
+    "anon_security_definer": 8,
+    "auth_users": 0,
+    "assertions_sql_historiques": 21,
+    "corrections": 19,
+    "fichiers_sql": 15,
+    "replay": false
+  },
+  "couverture": {
+    "CODE_VERIFIED": 83,
+    "PARTIAL": 100,
+    "NOT_IMPLEMENTED": 61,
+    "source": "rapport agent, non validé fonctionnellement"
+  },
+  "validations_locales_scope": "Résultats historiques agent avant corrections CTO, non rejoués",
+  "verification_remote_scope": "rapport final, JSON et PROJECT-STATUS uniquement"
 }
