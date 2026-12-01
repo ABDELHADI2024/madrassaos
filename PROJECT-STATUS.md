@@ -26,35 +26,42 @@ scripts/        # Validation, test, and integration scripts
 ## Official Repository
 - **URL**: https://github.com/ABDELHADI2024/madrassaos
 - **Primary branch**: `main`
-- **Latest sync commit**: `c861444` (chore: sync SMS PRO V5 and chantier 01 CTO corrections)
+- **Latest sync commit**: `d653850` (CTO 03: Finalize owner invitation flow with callback, merge CTO 03 migration changes)
+- **Working branch**: `dev/kilo/chantier-01-cto-03`
 
 ## Chantiers Status
 | Chantier | Status | Notes |
 |----------|--------|-------|
-| 01 — Commercial Workflow & SaaS RPCs | **Local complete** (CTO Correctif 01 applied) | Migration `20261201074050_chantier01_commercial_workflow.sql` ready, NOT applied to Supabase |
+| 01 — Commercial Workflow & SaaS RPCs | **Local complete** (CTO Correctif 01 + 03 applied) | Migration `20261201074050_chantier01_commercial_workflow.sql` ready (1092 lines), NOT applied to Supabase |
 | 02 — Governance SaaS | Planned | Depends on Chantier 01 migration |
 | 03+ | Planned | See roadmap |
 
-## Correctif CTO 01 (2026-12-01)
+## Correctif CTO 01 + 03 (2026-12-01)
 **Applied locally** — NOT deployed to Supabase.
 Files:
-- `supabase/migrations/20261201074050_chantier01_commercial_workflow.sql` (880 lines)
+- `supabase/migrations/20261201074050_chantier01_commercial_workflow.sql` (1092 lines, merged CTO 03)
 - `packages/domain/src/saas.ts` — Domain logic (T01–T20)
-- `packages/domain/src/saas.test.ts` — 20 tests (T01–T20)
+- `packages/domain/src/saas.test.ts` — 24 tests (T01–T20 + 4 CTO 02)
 - `apps/web/src/lib/module-guard.ts` — Route → module mapping + middleware guard
 - `apps/web/src/middleware.ts` — Module subscription check on school routes
-- `apps/web/src/app/platform/actions.ts` — Server Actions (C11–C19)
+- `apps/web/src/app/platform/actions.ts` — Server Actions (C11–C19) + callback PKCE flow
 - `apps/web/src/app/platform/page.tsx` — Platform console UI
 - `packages/i18n/src/index.ts` — FR/AR/EN translations for platform
 - `reports/CHANTIER-01-CORRECTIF-CTO-01/` — 9 report files + JSON controls
+- `apps/web/src/app/auth/callback/page.tsx` — **NEW** Supabase Auth PKCE callback
+- `apps/web/src/app/auth/accept-invitation/` — Accept invitation page + action
+- `apps/web/src/lib/owner-invitation.ts` — **NEW** Acceptance library
+- `apps/web/src/lib/owner-invitation.test.ts` — **NEW** 4 unit tests
+- `reports/CHANTIER-01-CTO-03-KILO/` — **NEW** 14 Kilo reports
 
-**Key features**:
+**Key features** (CTO 01 + 03):
 - Commercial agreements (C11–C14, C19) with options, discounts, multi-currency
-- Owner invitation lifecycle (prepare → send → accept → revoke)
-- Transactional RPCs: `saas_transition_school_status`, `saas_record_payment`, `saas_create_subscription_with_invoice`, `saas_convert_prospect_to_school`, `saas_manage_owner_invitation`
-- Anti-bypass guards: immutable history triggers, state-machine triggers, school activation trigger
+- Owner invitation lifecycle (prepare → send → **callback PKCE** → accept → revoke)
+- Transactional RPCs: `saas_transition_school_status`, `saas_record_payment`, `saas_create_subscription_with_invoice`, `saas_convert_prospect_to_school`, `saas_manage_owner_invitation`, `saas_update_school_modules`
+- Anti-bypass guards: immutable history triggers, state-machine triggers, school activation trigger, commercial fields guard (SECURITY INVOKER)
 - Idempotent payments with fingerprint + idempotency key
 - Module subscription enforcement (M01–M14) via middleware + RLS
+- **CTO 03**: Canonical school roles (8) auto-created + backfill, financial writes locked to RPCs, commercial fields guarded, RLS v4 SaaS hardened
 
 ## Migration Status
 ⚠️ **Migration `20261201074050_chantier01_commercial_workflow.sql` is NOT applied to Supabase.**
@@ -69,6 +76,12 @@ Files:
 | DEV Supabase credentials missing | ⚠️ Founder must provide URL + anon key |
 | Server Actions gap (100+ submodules need backend) | ⚠️ Open |
 | Prototype gate blocks 90% routes (`SMS_ENABLE_PROTOTYPES`) | ⚠️ Open |
+
+**CTO 03 Mitigations Applied:**
+- Financial writes locked to RPCs only (REVOKE INSERT/UPDATE/DELETE on SaaS tables)
+- Commercial fields guarded via SECURITY INVOKER trigger
+- RLS v4 SaaS hardened (platform_admin + school_owner)
+- Canonical roles (8) auto-created + backfill for existing schools
 
 See `reports/KILO-V2/04-SECURITY-AUDIT.md` for full list.
 
@@ -135,17 +148,26 @@ pnpm dev:web
 
 ## GitHub Sync Verification
 - **Repo**: https://github.com/ABDELHADI2024/madrassaos
-- **Branch**: `main`
-- **Commit**: `c861444`
-- **Files added**: 6
-- **Files modified**: 10
+- **Branch**: `dev/kilo/chantier-01-cto-03` (pushed)
+- **Commit**: `d653850` (CTO 03: Finalize owner invitation flow...)
+- **Files added**: 4 (callback, accept-invitation, owner-invitation lib + test)
+- **Files modified**: 5 (actions.ts, migration.sql, continue/page.tsx, package.json, continue/page.tsx)
 - **Files deleted**: 0
-- **CTO Correctif 01 present**: ✅
-- **Migration unapplied**: ✅
+- **CTO Correctif 01 + 03 present**: ✅
+- **Migration unapplied**: ✅ (requires DEV credentials)
 - **Secrets check**: ✅ (no secrets in committed files)
-- **Tests pass**: ✅ (15/15 domain, i18n, types)
+- **Tests pass**: ✅ (43/43: 35 domain + 4 web + 2 types + 2 i18n)
 - **Typecheck pass**: ✅ (6/6 projects)
+- **Lint pass**: ✅ (0 errors)
+- **Build pass**: ✅ (23 routes, Next.js 15.5.29)
 - **Local files preserved**: ✅
+
+## Kilo CTO 03 Validation Summary
+- **Verdict**: GO WITH RESERVATIONS
+- **Branch**: `dev/kilo/chantier-01-cto-03`
+- **Reports**: `reports/CHANTIER-01-CTO-03-KILO/` (14 files + proofs/)
+- **Reserves**: SQL/E2E validation BLOCKED (no local DB), Migration 0010 RLS regressions open, Prototype gate active
 
 ---
 *Generated at sync: 2026-12-01*
+*Updated after CTO 03: 2026-12-01 16:15*
