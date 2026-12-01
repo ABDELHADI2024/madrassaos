@@ -610,7 +610,22 @@ export async function sendOwnerInvitation(formData: FormData) {
     auth: { autoRefreshToken: false, persistSession: false },
   });
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  let redirectTo: string;
+  try {
+    if (!siteUrl) throw new Error('missing site URL');
+    const target = new URL('/auth/owner-invitation', siteUrl);
+    if (target.protocol !== 'https:' && !(target.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(target.hostname))) {
+      throw new Error('invalid site URL');
+    }
+    target.searchParams.set('school_id', schoolId);
+    redirectTo = target.toString();
+  } catch {
+    redirect('/platform?error=' + encodeURIComponent('NEXT_PUBLIC_SITE_URL invalide ou manquante'));
+  }
+
   const { error: inviteErr } = await adminClient.auth.admin.inviteUserByEmail(email, {
+    redirectTo,
     data: { school_id: schoolId, role: 'owner' },
   });
   if (inviteErr) {
