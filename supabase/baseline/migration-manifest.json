@@ -1,0 +1,1537 @@
+﻿{
+    "migration_count":  47,
+    "source_commit":  "7ca67a63a43169d70ce6383606411d4e2d491991",
+    "generated_by":  "dev/supabase-schema-baseline",
+    "migrations":  [
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  1,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20260831132818_pedagogy_pillar_1_schema.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  2,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20260831134851_student_profile_fields.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "security",
+                           "rls_enabled":  true,
+                           "order":  3,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20260831142450_finance_pillar2_schema.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  4,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20260831142815_finance_record_payment_rpc.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  5,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20260831152845_evaluations_add_type.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  6,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20260831153911_grading_school_scoped_rls.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  7,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20260831161051_services_communication_schema.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  8,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20260831161318_fix_announcement_targets_rls.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "security",
+                           "rls_enabled":  true,
+                           "order":  9,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20260831161504_services_communication_rls_full.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "security",
+                           "rls_enabled":  true,
+                           "order":  10,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261021122357_v1_memberships_and_remove_unconditional_school_access.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  11,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261021122549_v1_tenant_rls_boundary_and_client_write_guards.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  12,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261021122603_v1_tenant_policy_explicit_outer_school_reference.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  13,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261021122811_v1_guarded_idempotent_school_payment_rpc.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  14,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261021122940_v1_academic_year_enrollment_guardian_foundations.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  15,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261021123005_v1_cross_school_foreign_key_integrity.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "security",
+                           "rls_enabled":  true,
+                           "order":  16,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261021123559_v1_audited_membership_management_rpc.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  17,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261021123654_v1_academic_year_and_enrollment_rpcs.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  18,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261021123752_v1_finance_role_isolation_and_ledger_write_lock.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  19,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261021123835_v1_authorized_idempotent_invoice_creation.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  20,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261021123920_v1_remove_anonymous_security_definer_function_access.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  21,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261021145659_v1_tenant_integrity_students_grades_finance.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  22,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261021145753_v1_school_class_student_guardian_rpcs.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  23,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261021145912_v1_platform_saas_subscriptions_separate_from_school_finance.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "security",
+                           "rls_enabled":  true,
+                           "order":  24,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261021150605_v1_teacher_assignments_evaluations_audited_grades.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  25,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261021150703_v1_subject_and_teacher_onboarding_rpcs.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  26,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261022111324_v1_superadmin_global_read_scope.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "security",
+                           "rls_enabled":  true,
+                           "order":  27,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261022151241_v1_platform_school_crud_audited.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "security",
+                           "rls_enabled":  true,
+                           "order":  28,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261022172853_v2_platform_superadmin_management.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "security",
+                           "rls_enabled":  true,
+                           "order":  29,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261022181249_v3_school_branding_foundation.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  30,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261022181256_v3_branding_manage_permission.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  31,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261022181311_v3_branding_draft_publish_rpc.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  32,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261022181319_v3_public_school_brand_resolver.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "storage",
+                           "rls_enabled":  false,
+                           "order":  33,
+                           "storage_buckets":  [
+                                                   "storage.buckets"
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261022181326_v3_branding_logo_storage_bucket.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "storage",
+                           "rls_enabled":  false,
+                           "order":  34,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261022181333_v3_branding_logo_upload_policy.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  35,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261022181646_v3_branding_prevent_revoked_membership_fallback.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "storage",
+                           "rls_enabled":  false,
+                           "order":  36,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261022181748_v3_branding_verify_logo_object_exists.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  37,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+                                          "platform_admins",
+                                          "school_groups",
+                                          "saas_prospects",
+                                          "saas_plans",
+                                          "saas_subscriptions",
+                                          "saas_invoices",
+                                          "saas_payments",
+                                          "saas_support_tickets"
+                                      ],
+                           "file":  "20261129171010_v3_01_enums_and_schema_compat.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  38,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+                                          "school_roles",
+                                          "role_permissions",
+                                          "memberships",
+                                          "delegations",
+                                          "approval_requests",
+                                          "audit_logs",
+                                          "class_subject_coefficients",
+                                          "guardians",
+                                          "student_guardians",
+                                          "enrollments",
+                                          "admissions",
+                                          "grade_entries",
+                                          "report_card_snapshots"
+                                      ],
+                           "file":  "20261129171034_v3_02_governance_academics_admissions.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  39,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+                                             "v2_class_open_year"
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+                                          "attendance_records",
+                                          "attendance_justifications",
+                                          "homework_assignments",
+                                          "homework_submissions",
+                                          "competency_assessments",
+                                          "discipline_events",
+                                          "school_fee_schedules",
+                                          "school_scholarships",
+                                          "school_invoices",
+                                          "school_payments",
+                                          "school_cash_registers",
+                                          "school_expenses",
+                                          "transport_routes",
+                                          "transport_enrollments",
+                                          "canteen_menus",
+                                          "canteen_reservations",
+                                          "library_books",
+                                          "library_loans",
+                                          "hr_employees",
+                                          "hr_leaves",
+                                          "messages",
+                                          "school_tasks",
+                                          "school_documents",
+                                          "massar_import_batches"
+                                      ],
+                           "file":  "20261129171117_v3_03_attendance_finance_logistics_docs.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "security",
+                           "rls_enabled":  false,
+                           "order":  40,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+                                             "is_platform_admin",
+                                             "is_aal2_verified",
+                                             "has_school_membership",
+                                             "is_school_owner",
+                                             "has_school_role",
+                                             "is_parent_of_student",
+                                             "is_student_self"
+                                         ],
+                           "public_policies":  [
+                                                   {
+                                                       "table":  "legal_articles",
+                                                       "name":  "v3_legal_articles_auth_read"
+                                                   },
+                                                   {
+                                                       "table":  "platform_billing_documents",
+                                                       "name":  "v3_platform_billing_docs_admin"
+                                                   },
+                                                   {
+                                                       "table":  "school_branding",
+                                                       "name":  "v3_school_branding_read"
+                                                   },
+                                                   {
+                                                       "table":  "school_branding",
+                                                       "name":  "v3_school_branding_manage"
+                                                   },
+                                                   {
+                                                       "table":  "school_membership_audit",
+                                                       "name":  "v3_membership_audit_read"
+                                                   },
+                                                   {
+                                                       "table":  "v1_platform_school_audit",
+                                                       "name":  "v3_platform_school_audit_read"
+                                                   },
+                                                   {
+                                                       "table":  "v2_platform_audit",
+                                                       "name":  "v3_platform_audit_read"
+                                                   },
+                                                   {
+                                                       "table":  "attendance",
+                                                       "name":  "v3_attendance_staff_insert_guard"
+                                                   },
+                                                   {
+                                                       "table":  "attendance",
+                                                       "name":  "v3_attendance_staff_update_guard"
+                                                   },
+                                                   {
+                                                       "table":  "attendance",
+                                                       "name":  "v3_attendance_staff_delete_guard"
+                                                   },
+                                                   {
+                                                       "table":  "platform_admins",
+                                                       "name":  "v3_platform_admins_access"
+                                                   },
+                                                   {
+                                                       "table":  "school_groups",
+                                                       "name":  "v3_school_groups_access"
+                                                   },
+                                                   {
+                                                       "table":  "saas_prospects",
+                                                       "name":  "v3_saas_prospects_admin"
+                                                   },
+                                                   {
+                                                       "table":  "saas_plans",
+                                                       "name":  "v3_saas_plans_read"
+                                                   },
+                                                   {
+                                                       "table":  "saas_plans",
+                                                       "name":  "v3_saas_plans_write"
+                                                   },
+                                                   {
+                                                       "table":  "saas_subscriptions",
+                                                       "name":  "v3_saas_subscriptions_access"
+                                                   },
+                                                   {
+                                                       "table":  "saas_invoices",
+                                                       "name":  "v3_saas_invoices_access"
+                                                   },
+                                                   {
+                                                       "table":  "saas_payments",
+                                                       "name":  "v3_saas_payments_admin"
+                                                   },
+                                                   {
+                                                       "table":  "saas_support_tickets",
+                                                       "name":  "v3_saas_tickets_access"
+                                                   },
+                                                   {
+                                                       "table":  "school_roles",
+                                                       "name":  "v3_school_roles_read"
+                                                   },
+                                                   {
+                                                       "table":  "school_roles",
+                                                       "name":  "v3_school_roles_write"
+                                                   },
+                                                   {
+                                                       "table":  "role_permissions",
+                                                       "name":  "v3_role_permissions_access"
+                                                   },
+                                                   {
+                                                       "table":  "memberships",
+                                                       "name":  "v3_memberships_read"
+                                                   },
+                                                   {
+                                                       "table":  "memberships",
+                                                       "name":  "v3_memberships_write"
+                                                   },
+                                                   {
+                                                       "table":  "delegations",
+                                                       "name":  "v3_delegations_access"
+                                                   },
+                                                   {
+                                                       "table":  "approval_requests",
+                                                       "name":  "v3_approval_requests_access"
+                                                   },
+                                                   {
+                                                       "table":  "audit_logs",
+                                                       "name":  "v3_audit_logs_read"
+                                                   },
+                                                   {
+                                                       "table":  "audit_logs",
+                                                       "name":  "v3_audit_logs_insert"
+                                                   },
+                                                   {
+                                                       "table":  "class_subject_coefficients",
+                                                       "name":  "v3_csc_tenant"
+                                                   },
+                                                   {
+                                                       "table":  "guardians",
+                                                       "name":  "v3_guardians_access"
+                                                   },
+                                                   {
+                                                       "table":  "student_guardians",
+                                                       "name":  "v3_student_guardians_access"
+                                                   },
+                                                   {
+                                                       "table":  "enrollments",
+                                                       "name":  "v3_enrollments_access"
+                                                   },
+                                                   {
+                                                       "table":  "admissions",
+                                                       "name":  "v3_admissions_access"
+                                                   },
+                                                   {
+                                                       "table":  "grade_entries",
+                                                       "name":  "v3_grade_entries_read"
+                                                   },
+                                                   {
+                                                       "table":  "grade_entries",
+                                                       "name":  "v3_grade_entries_write"
+                                                   },
+                                                   {
+                                                       "table":  "report_card_snapshots",
+                                                       "name":  "v3_report_cards_read"
+                                                   },
+                                                   {
+                                                       "table":  "report_card_snapshots",
+                                                       "name":  "v3_report_cards_write"
+                                                   },
+                                                   {
+                                                       "table":  "attendance_records",
+                                                       "name":  "v3_attendance_records_read"
+                                                   },
+                                                   {
+                                                       "table":  "attendance_records",
+                                                       "name":  "v3_attendance_records_write"
+                                                   },
+                                                   {
+                                                       "table":  "attendance_justifications",
+                                                       "name":  "v3_attendance_justifications_access"
+                                                   },
+                                                   {
+                                                       "table":  "homework_assignments",
+                                                       "name":  "v3_homework_assignments_access"
+                                                   },
+                                                   {
+                                                       "table":  "homework_submissions",
+                                                       "name":  "v3_homework_submissions_access"
+                                                   },
+                                                   {
+                                                       "table":  "competency_assessments",
+                                                       "name":  "v3_competency_access"
+                                                   },
+                                                   {
+                                                       "table":  "discipline_events",
+                                                       "name":  "v3_discipline_access"
+                                                   },
+                                                   {
+                                                       "table":  "school_fee_schedules",
+                                                       "name":  "v3_fee_schedules_access"
+                                                   },
+                                                   {
+                                                       "table":  "school_scholarships",
+                                                       "name":  "v3_scholarships_access"
+                                                   },
+                                                   {
+                                                       "table":  "school_invoices",
+                                                       "name":  "v3_school_invoices_access"
+                                                   },
+                                                   {
+                                                       "table":  "school_payments",
+                                                       "name":  "v3_school_payments_access"
+                                                   },
+                                                   {
+                                                       "table":  "school_cash_registers",
+                                                       "name":  "v3_cash_registers_access"
+                                                   },
+                                                   {
+                                                       "table":  "school_expenses",
+                                                       "name":  "v3_school_expenses_access"
+                                                   },
+                                                   {
+                                                       "table":  "messages",
+                                                       "name":  "v3_messages_access"
+                                                   }
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261129171204_v3_04_security_rls_and_functions.sql"
+                       },
+                       {
+                           "storage_policies":  [
+                                                    "v3_school_docs_read",
+                                                    "v3_school_docs_write",
+                                                    "v3_massar_imports_access",
+                                                    "v3_legacy_assets_insert_guard",
+                                                    "v3_legacy_assets_update_guard"
+                                                ],
+                           "type":  "storage",
+                           "rls_enabled":  false,
+                           "order":  41,
+                           "storage_buckets":  [
+                                                   "storage.buckets"
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+                                                   {
+                                                       "table":  "schools",
+                                                       "name":  "v3_schools_owner_or_member_select"
+                                                   },
+                                                   {
+                                                       "table":  "schools",
+                                                       "name":  "v3_schools_owner_update"
+                                                   },
+                                                   {
+                                                       "table":  "academic_years",
+                                                       "name":  "v3_academic_years_manage"
+                                                   }
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261129171223_v3_05_storage_and_seed_plans.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  42,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261129171244_v3_06_harden_anon_privileges.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "schema",
+                           "rls_enabled":  false,
+                           "order":  43,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+                                             "v3_submit_saas_prospect"
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261129171601_v3_07_public_prospect_rpc.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "security",
+                           "rls_enabled":  false,
+                           "order":  44,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+
+                                         ],
+                           "public_policies":  [
+                                                   {
+                                                       "table":  "saas_plans",
+                                                       "name":  "v3_saas_plans_anon_read"
+                                                   }
+                                               ],
+                           "tables":  [
+
+                                      ],
+                           "file":  "20261129172506_v3_08_saas_plans_public_read.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "security",
+                           "rls_enabled":  true,
+                           "order":  45,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+                                             "v4_direct_roles",
+                                             "v4_user_roles",
+                                             "v4_has_role",
+                                             "v4_is_member",
+                                             "v4_is_management",
+                                             "v4_is_office_staff",
+                                             "has_school_role",
+                                             "has_school_membership",
+                                             "v4_teacher_can",
+                                             "v4_teacher_sees_student",
+                                             "v4_module_enabled",
+                                             "v4_has_responsibility"
+                                         ],
+                           "public_policies":  [
+                                                   {
+                                                       "table":  "v4_school_responsibilities",
+                                                       "name":  "v4_resp_read"
+                                                   },
+                                                   {
+                                                       "table":  "v4_school_responsibilities",
+                                                       "name":  "v4_resp_write"
+                                                   },
+                                                   {
+                                                       "table":  "teachers",
+                                                       "name":  "v4_teachers_read"
+                                                   },
+                                                   {
+                                                       "table":  "teachers",
+                                                       "name":  "v4_teachers_write_guard"
+                                                   },
+                                                   {
+                                                       "table":  "evaluations",
+                                                       "name":  "v4_eval_read"
+                                                   },
+                                                   {
+                                                       "table":  "evaluations",
+                                                       "name":  "v4_eval_write"
+                                                   },
+                                                   {
+                                                       "table":  "evaluations",
+                                                       "name":  "v4_eval_guard_ins"
+                                                   },
+                                                   {
+                                                       "table":  "evaluations",
+                                                       "name":  "v4_eval_guard_upd"
+                                                   },
+                                                   {
+                                                       "table":  "evaluations",
+                                                       "name":  "v4_eval_guard_del"
+                                                   },
+                                                   {
+                                                       "table":  "students",
+                                                       "name":  "v4_students_read"
+                                                   },
+                                                   {
+                                                       "table":  "students",
+                                                       "name":  "v4_students_scope"
+                                                   },
+                                                   {
+                                                       "table":  "students",
+                                                       "name":  "v4_students_write"
+                                                   },
+                                                   {
+                                                       "table":  "students",
+                                                       "name":  "v4_students_guard_ins"
+                                                   },
+                                                   {
+                                                       "table":  "students",
+                                                       "name":  "v4_students_guard_upd"
+                                                   },
+                                                   {
+                                                       "table":  "students",
+                                                       "name":  "v4_students_guard_del"
+                                                   },
+                                                   {
+                                                       "table":  "enrollments",
+                                                       "name":  "v4_enrollments_scope"
+                                                   },
+                                                   {
+                                                       "table":  "enrollments",
+                                                       "name":  "v4_enrollments_write"
+                                                   },
+                                                   {
+                                                       "table":  "student_enrollments",
+                                                       "name":  "v4_student_enrollments_read"
+                                                   },
+                                                   {
+                                                       "table":  "guardian_relationships",
+                                                       "name":  "v4_guardian_rel_read"
+                                                   },
+                                                   {
+                                                       "table":  "guardians",
+                                                       "name":  "v4_guardians_write"
+                                                   },
+                                                   {
+                                                       "table":  "student_guardians",
+                                                       "name":  "v4_student_guardians_write"
+                                                   },
+                                                   {
+                                                       "table":  "student_guardians",
+                                                       "name":  "v4_student_guardians_scope"
+                                                   },
+                                                   {
+                                                       "table":  "admissions",
+                                                       "name":  "v4_admissions_access"
+                                                   },
+                                                   {
+                                                       "table":  "attendance_records",
+                                                       "name":  "v4_attendance_records_read_scope"
+                                                   },
+                                                   {
+                                                       "table":  "attendance_records",
+                                                       "name":  "v4_attendance_records_write_ins"
+                                                   },
+                                                   {
+                                                       "table":  "attendance_records",
+                                                       "name":  "v4_attendance_records_write_upd"
+                                                   },
+                                                   {
+                                                       "table":  "attendance_records",
+                                                       "name":  "v4_attendance_records_write_del"
+                                                   },
+                                                   {
+                                                       "table":  "attendance_records",
+                                                       "name":  "v4_attendance_records_secretary"
+                                                   },
+                                                   {
+                                                       "table":  "attendance_justifications",
+                                                       "name":  "v4_justif_family_insert"
+                                                   },
+                                                   {
+                                                       "table":  "attendance_justifications",
+                                                       "name":  "v4_justif_read"
+                                                   },
+                                                   {
+                                                       "table":  "attendance_justifications",
+                                                       "name":  "v4_justif_review"
+                                                   },
+                                                   {
+                                                       "table":  "attendance_justifications",
+                                                       "name":  "v4_justif_insert_guard"
+                                                   },
+                                                   {
+                                                       "table":  "attendance_justifications",
+                                                       "name":  "v4_justif_update_guard"
+                                                   },
+                                                   {
+                                                       "table":  "attendance_justifications",
+                                                       "name":  "v4_justif_delete_guard"
+                                                   },
+                                                   {
+                                                       "table":  "grade_entries",
+                                                       "name":  "v4_grade_entries_read_scope"
+                                                   },
+                                                   {
+                                                       "table":  "grade_entries",
+                                                       "name":  "v4_grade_entries_write_ins"
+                                                   },
+                                                   {
+                                                       "table":  "grade_entries",
+                                                       "name":  "v4_grade_entries_write_upd"
+                                                   },
+                                                   {
+                                                       "table":  "grade_entries",
+                                                       "name":  "v4_grade_entries_write_del"
+                                                   },
+                                                   {
+                                                       "table":  "homework_assignments",
+                                                       "name":  "v4_homework_write_guard"
+                                                   },
+                                                   {
+                                                       "table":  "homework_assignments",
+                                                       "name":  "v4_homework_update_guard"
+                                                   },
+                                                   {
+                                                       "table":  "homework_assignments",
+                                                       "name":  "v4_homework_read_scope"
+                                                   },
+                                                   {
+                                                       "table":  "school_invoices",
+                                                       "name":  "v4_school_invoices_read_scope"
+                                                   },
+                                                   {
+                                                       "table":  "saas_invoices",
+                                                       "name":  "v4_saas_invoices_scope"
+                                                   },
+                                                   {
+                                                       "table":  "saas_subscriptions",
+                                                       "name":  "v4_saas_subscriptions_scope"
+                                                   },
+                                                   {
+                                                       "table":  "school_documents",
+                                                       "name":  "v4_documents_read"
+                                                   }
+                                               ],
+                           "tables":  [
+                                          "v4_school_responsibilities"
+                                      ],
+                           "file":  "20261129180000_v4_01_security_core.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "security",
+                           "rls_enabled":  true,
+                           "order":  46,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+                                             "tg_block_commercial_history_mutation",
+                                             "tg_guard_owner_invitation_transition",
+                                             "tg_guard_school_activation",
+                                             "_saas_actor_profile_id",
+                                             "saas_transition_school_status",
+                                             "saas_record_payment",
+                                             "saas_create_subscription_with_invoice",
+                                             "saas_convert_prospect_to_school",
+                                             "saas_manage_owner_invitation",
+                                             "tg_seed_school_owner_role",
+                                             "tg_seed_default_school_roles",
+                                             "tg_guard_school_commercial_fields",
+                                             "saas_update_school_modules"
+                                         ],
+                           "public_policies":  [
+                                                   {
+                                                       "table":  "saas_prospect_events",
+                                                       "name":  "saas_prospect_events_select"
+                                                   },
+                                                   {
+                                                       "table":  "saas_prospect_events",
+                                                       "name":  "saas_prospect_events_insert"
+                                                   },
+                                                   {
+                                                       "table":  "saas_commercial_agreements",
+                                                       "name":  "saas_agreements_select"
+                                                   },
+                                                   {
+                                                       "table":  "saas_commercial_agreements",
+                                                       "name":  "saas_agreements_insert"
+                                                   },
+                                                   {
+                                                       "table":  "saas_commercial_agreements",
+                                                       "name":  "saas_agreements_update"
+                                                   },
+                                                   {
+                                                       "table":  "saas_owner_invitations",
+                                                       "name":  "saas_owner_invitations_select"
+                                                   },
+                                                   {
+                                                       "table":  "saas_owner_invitations",
+                                                       "name":  "saas_owner_invitations_insert"
+                                                   },
+                                                   {
+                                                       "table":  "saas_owner_invitations",
+                                                       "name":  "saas_owner_invitations_update"
+                                                   },
+                                                   {
+                                                       "table":  "saas_subscriptions",
+                                                       "name":  "v3_saas_subscriptions_read"
+                                                   },
+                                                   {
+                                                       "table":  "saas_invoices",
+                                                       "name":  "v3_saas_invoices_read"
+                                                   },
+                                                   {
+                                                       "table":  "saas_payments",
+                                                       "name":  "v3_saas_payments_read"
+                                                   },
+                                                   {
+                                                       "table":  "saas_prospects",
+                                                       "name":  "v4_saas_prospects_select"
+                                                   },
+                                                   {
+                                                       "table":  "saas_prospects",
+                                                       "name":  "v4_saas_prospects_insert"
+                                                   },
+                                                   {
+                                                       "table":  "saas_prospects",
+                                                       "name":  "v4_saas_prospects_update"
+                                                   },
+                                                   {
+                                                       "table":  "saas_subscriptions",
+                                                       "name":  "v4_saas_subscriptions_select"
+                                                   },
+                                                   {
+                                                       "table":  "saas_invoices",
+                                                       "name":  "v4_saas_invoices_select"
+                                                   },
+                                                   {
+                                                       "table":  "saas_payments",
+                                                       "name":  "v4_saas_payments_select"
+                                                   }
+                                               ],
+                           "tables":  [
+                                          "saas_prospect_events",
+                                          "saas_commercial_agreements",
+                                          "saas_owner_invitations"
+                                      ],
+                           "file":  "20261201074050_chantier01_commercial_workflow.sql"
+                       },
+                       {
+                           "storage_policies":  [
+
+                                                ],
+                           "type":  "security",
+                           "rls_enabled":  true,
+                           "order":  47,
+                           "storage_buckets":  [
+
+                                               ],
+                           "functions":  [
+                                             "saas_reserve_invitation_send",
+                                             "saas_complete_invitation_send",
+                                             "saas_release_invitation_send"
+                                         ],
+                           "public_policies":  [
+
+                                               ],
+                           "tables":  [
+                                          "saas_invitation_send_reservations"
+                                      ],
+                           "file":  "20261201180000_cto04_invitation_send_concurrency.sql"
+                       }
+                   ],
+    "source_repo":  "ABDELHADI2024/madrassaos"
+}
