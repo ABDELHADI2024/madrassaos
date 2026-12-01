@@ -791,7 +791,7 @@ BEGIN
     RAISE EXCEPTION 'UNKNOWN_INVITATION_ACTION';
   END IF;
 
-  SELECT * INTO v_school FROM public.schools WHERE id = p_school_id;
+  SELECT * INTO v_school FROM public.schools WHERE id = p_school_id FOR UPDATE;
   IF NOT FOUND THEN
     RAISE EXCEPTION 'SCHOOL_NOT_FOUND';
   END IF;
@@ -828,10 +828,10 @@ BEGIN
   END IF;
 
   IF p_action = 'prepare' THEN
-    IF FOUND AND v_inv.status IN ('accepted', 'revoked') THEN
+    IF v_inv.id IS NOT NULL AND v_inv.status IN ('accepted', 'revoked') THEN
       RAISE EXCEPTION 'INVITATION_TERMINAL_STATE_CANNOT_REPREPARE';
     END IF;
-    IF NOT FOUND THEN
+    IF v_inv.id IS NULL THEN
       INSERT INTO public.saas_owner_invitations (school_id, email, first_name, last_name, status, invited_by, expires_at)
       VALUES (p_school_id, v_email, COALESCE(p_first_name, ''), COALESCE(p_last_name, ''), 'pending', v_actor, NOW() + INTERVAL '7 days')
       RETURNING * INTO v_inv;
@@ -844,7 +844,7 @@ BEGIN
       RETURNING * INTO v_inv;
     END IF;
   ELSIF p_action IN ('mark_sent', 'resend') THEN
-    IF NOT FOUND THEN
+    IF v_inv.id IS NULL THEN
       RAISE EXCEPTION 'INVITATION_NOT_FOUND';
     END IF;
     IF v_inv.status IN ('accepted', 'revoked') THEN
