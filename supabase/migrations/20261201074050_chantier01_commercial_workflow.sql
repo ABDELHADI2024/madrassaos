@@ -246,7 +246,7 @@ BEGIN
     IF (NEW.status = 'trial') IS DISTINCT FROM v_plan.is_trial_plan THEN
       RAISE EXCEPTION 'SCHOOL_STATUS_PLAN_MISMATCH';
     END IF;
-    IF v_sub.agreement_id IS NOT NULL AND (v_agr.school_id IS DISTINCT FROM NEW.id OR v_agr.plan_id IS DISTINCT FROM v_sub.plan_id OR NOT ((v_agr.included_modules || v_agr.optional_modules) @> NEW.enabled_modules)) THEN
+    IF v_sub.agreement_id IS NOT NULL AND (v_agr.school_id IS DISTINCT FROM NEW.id OR v_agr.plan_id IS DISTINCT FROM v_sub.plan_id OR NOT ((ARRAY['M01','M02']::TEXT[] || v_agr.included_modules || v_agr.optional_modules) @> NEW.enabled_modules)) THEN
       RAISE EXCEPTION 'SCHOOL_AGREEMENT_MISMATCH';
     END IF;
     SELECT * INTO v_inv
@@ -338,7 +338,7 @@ BEGIN
       IF NOT FOUND OR v_agr.status <> 'validated' THEN
         RAISE EXCEPTION 'AGREEMENT_NOT_VALIDATED';
       END IF;
-      IF NOT ((v_agr.included_modules || v_agr.optional_modules) @> COALESCE(v_school.enabled_modules, ARRAY[]::TEXT[])) THEN
+      IF NOT ((ARRAY['M01','M02']::TEXT[] || v_agr.included_modules || v_agr.optional_modules) @> COALESCE(v_school.enabled_modules, ARRAY[]::TEXT[])) THEN
         RAISE EXCEPTION 'SCHOOL_MODULES_EXCEED_AGREEMENT';
       END IF;
     END IF;
@@ -865,7 +865,11 @@ BEGIN
      WHERE id = v_inv.id
     RETURNING * INTO v_inv;
 
-    UPDATE public.schools SET owner_user_id = p_accepted_user_id WHERE id = p_school_id;
+    UPDATE public.schools SET owner_user_id = p_accepted_user_id
+     WHERE id = p_school_id AND (owner_user_id IS NULL OR owner_user_id = p_accepted_user_id);
+    IF NOT FOUND THEN
+      RAISE EXCEPTION 'SCHOOL_OWNER_ALREADY_ASSIGNED';
+    END IF;
 
     SELECT id INTO v_owner_role_id FROM public.school_roles WHERE school_id = p_school_id AND code = 'owner' LIMIT 1;
     IF v_owner_role_id IS NULL THEN
@@ -905,3 +909,18 @@ GRANT EXECUTE ON FUNCTION public.saas_record_payment(UUID, INTEGER, CHAR(3), pub
 GRANT EXECUTE ON FUNCTION public.saas_create_subscription_with_invoice(UUID, UUID, DATE, DATE, UUID, CHAR(3)) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.saas_convert_prospect_to_school(UUID, TEXT, TEXT, TEXT, UUID) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.saas_manage_owner_invitation(TEXT, UUID, TEXT, TEXT, TEXT, UUID) TO authenticated;
+
+-- CTO 03: provision the mandatory owner role for newly created schools.
+CREATE OR REPLACE FUNCTION public.tg_seed_school_owner_role()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+BEGIN
+  INSERT INTO public.school_roles (school_id, code, origin, route, label, is_sensitive)
+  VALUES (NEW.id, 'owner', 'system', '/school/dashboard', 'Propriétaire / Fondateur', TRUE)
+  ON CONFLICT DO NOTHING;
+  RETURN NEW;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.tg_seed_school_owner_role() FROM PUBLIC, anon, authenticated;
+DROP TRIGGER IF EXISTS trg_seed_school_owner_role ON public.schools;
+CREATE TRIGGER trg_seed_school_owner_role AFTER INSERT ON public.schools
+FOR EACH ROW EXECUTE FUNCTION public.tg_seed_school_owner_role();
