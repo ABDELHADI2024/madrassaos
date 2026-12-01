@@ -1,0 +1,51 @@
+{
+  "mission": "MISSION-GLOBALE-SMS-PRO",
+  "depot": "https://github.com/ABDELHADI2024/madrassaos",
+  "branche_integration": "dev/supabase-live-baseline-integration",
+  "branche_applicative": "dev/kilo/chantier-01-cto-04",
+  "branche_schema": "dev/supabase-schema-baseline",
+  "commit_reference_applicative": "97838109508823d121d7df45abcb1b33f502c93b",
+  "commit_reference_schema": "43bf5b19a7a52d7f14004a87bbab6e6cb143a5a5",
+  "date": "2026-12-01",
+  "verdict_global": "GO WITH RESERVATIONS",
+  "missions": {
+    "M1_recupere_referentiel": { "statut": "PASS", "detail": "Branche dev/supabase-live-baseline trouvee, 15 patches lus, rapports DEV-07 lus" },
+    "M2_consolidation_sql": { "statut": "PASS", "detail": "Branche d'integration creee depuis origin/dev/supabase-live-baseline, 15 patches identifies, appli 9783810 integreee" },
+    "M3_finalisation_auth": { "statut": "PASS", "detail": "Callback gere token_hash/verifyOtp + PKCE, 26 tests PASS" },
+    "M4_securite_workflow": { "statut": "PASS", "detail": "Application coherente avec patches DEV, 6 RPCs, triggers anti-bypass" },
+    "M5_validation": { "statut": "PASS", "detail": "typecheck/lint/test/build:web tous PASS" },
+    "M6_couverture_fonctionnelle": { "statut": "PARTIAL", "detail": "54 routes sur ~244 sous-modules, lacunes HR/PIL/DOC" },
+    "M7_publication": { "statut": "IN_PROGRESS", "detail": "Cette publication" }
+  },
+  "validations_locales": {
+    "typecheck": { "code": 0, "duree_ms": 10967, "resultat": "PASS" },
+    "lint": { "code": 0, "duree_ms": 4672, "resultat": "PASS" },
+    "test": { "code": 0, "duree_ms": 7574, "resultat": "PASS" },
+    "test_web": { "code": 0, "duree_ms": 1600, "tests": 26, "resultat": "PASS" },
+    "build_web": { "code": 0, "duree_ms": 41675, "resultat": "PASS" }
+  },
+  "blocs_externes": [
+    "Validation SQL sur DEV : aucun acces CLI/credential DEV fourni",
+    "Tests E2E authentifies : identifiants E2E requis",
+    "8 fonctions SECURITY DEFINER sur anon : declarees par le CTO, non verifiees",
+    "19eme correction SQL : 18 identifiees, 1 en attente de liste explicite"
+  ],
+  "restrictions_respectees": [
+    "Aucune modification de Supabase SOURCE",
+    "Aucune donnee reelle copiee vers DEV",
+    "Aucun secret publie",
+    "Aucun push force",
+    "Aucun merge dans main",
+    "Aucun deploiement en production",
+    "Aucun resultat fictif"
+  ],
+  "actions_externes_indispensables": [
+    "Fournir un acces a Supabase DEV jnqxiggbzpbrbuydvlwf",
+    "Fournir E2E_OWNER_EMAIL, E2E_OWNER_PASSWORD, E2E_BASE_URL",
+    "Confirmer la 19eme correction SQL",
+    "Appliquer les 15 patches SQL sur DEV (autorisation CTO)",
+    "Valider et merger dans main (autorisation CTO requise)"
+  ],
+  "rapports_publies": false,
+  "verification_remote_presence": false
+}

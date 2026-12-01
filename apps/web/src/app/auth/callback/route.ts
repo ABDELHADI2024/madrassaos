@@ -40,11 +40,6 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     return loginError('AUTH_PROVIDER');
   }
 
-  const code = params.get('code');
-  if (!code) {
-    return loginError('AUTH_CODE_MISSING');
-  }
-
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!supabaseUrl || !anonKey) {
@@ -64,6 +59,54 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       },
     },
   });
+
+  /* ========================================================================
+   * FLUX INVITATION (token_hash / verifyOtp)
+   * Le lien d'invitation email contient : token_hash, type=invite,
+   * school_id, next. Ce n'est PAS un flux PKCE : pas d'échange de code.
+   * ======================================================================== */
+  const tokenHash = params.get('token_hash');
+  const type = params.get('type');
+
+  if (tokenHash && type === 'invite') {
+    const { error: verifyError } = await db.auth.verifyOtp({
+      token_hash: tokenHash,
+      type: 'invite',
+    });
+    if (verifyError) {
+      return loginError('AUTH_VERIFY_FAILED');
+    }
+
+    const { data, error: userError } = await db.auth.getUser();
+    if (userError || !data?.user) {
+      return loginError('AUTH_SESSION');
+    }
+
+    const target = new URL('/auth/set-password', request.nextUrl.origin);
+    const requestedNext = params.get('next');
+    if (requestedNext && ALLOWED_NEXT.has(requestedNext)) {
+      target.searchParams.set('next', requestedNext);
+    }
+    const rawSchoolId = params.get('school_id');
+    if (rawSchoolId && rawSchoolId !== '') {
+      const parsed = z.string().uuid().safeParse(rawSchoolId.trim());
+      if (parsed.success) {
+        target.searchParams.set('school_id', parsed.data);
+      } else {
+        target.searchParams.set('error', 'INVALID_SCHOOL_ID');
+      }
+    }
+    return respond(target);
+  }
+
+  /* ========================================================================
+   * FLUX PKCE (code / exchangeCodeForSession)
+   * Login classique, OAuth, magic link, inscription.
+   * ======================================================================== */
+  const code = params.get('code');
+  if (!code) {
+    return loginError('AUTH_CODE_MISSING');
+  }
 
   const { error: exchangeError } = await db.auth.exchangeCodeForSession(code);
   if (exchangeError) {

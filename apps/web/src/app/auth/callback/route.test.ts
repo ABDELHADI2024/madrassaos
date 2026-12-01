@@ -10,17 +10,21 @@ import { createServerClient } from '@supabase/ssr';
 
 const mockCreateServerClient = vi.mocked(createServerClient);
 
+type AuthMock = {
+  exchangeCodeForSession: ReturnType<typeof vi.fn>;
+  getUser: ReturnType<typeof vi.fn>;
+  verifyOtp: ReturnType<typeof vi.fn>;
+};
+
 type SessionFactory = () => {
-  auth: {
-    exchangeCodeForSession: ReturnType<typeof vi.fn>;
-    getUser: ReturnType<typeof vi.fn>;
-  };
+  auth: AuthMock;
 };
 
 let sessionFactory: SessionFactory;
 
 function mockSessionClient(overrides: {
   exchange?: { error: unknown; session: { user: { id: string } } | null };
+  verifyOtp?: { error: unknown };
   user?: { data: { user: { id: string; email: string } } | null; error: unknown };
 } = {}) {
   const config: { cookies?: { setAll: ReturnType<typeof vi.fn> } } = {};
@@ -31,6 +35,9 @@ function mockSessionClient(overrides: {
         exchangeCodeForSession: vi.fn().mockResolvedValue(overrides.exchange ?? {
           error: null,
           session: { user: { id: 'usr-1' } },
+        }),
+        verifyOtp: vi.fn().mockResolvedValue(overrides.verifyOtp ?? {
+          error: null,
         }),
         getUser: vi.fn().mockResolvedValue(overrides.user ?? {
           data: { user: { id: 'usr-1', email: 'owner@school.ma' } },
@@ -64,6 +71,8 @@ describe('Auth callback Route Handler', () => {
     mockSessionClient();
   });
 
+  /* ---------- Flux PKCE ---------- */
+
   it('accepte un code valide, confirme la session et redirige vers l’acceptation', async () => {
     const res = await call(
       'http://localhost/auth/callback?code=abc&next=/auth/accept-invitation&school_id=550e8400-e29b-41d4-a716-446655440000'
@@ -76,7 +85,7 @@ describe('Auth callback Route Handler', () => {
     expect(res.headers.get('location')?.includes('code=')).toBe(false);
   });
 
-  it('refuse l’absence de code', async () => {
+  it('refuse l’absence de code (flux PKCE)', async () => {
     const res = await call('http://localhost/auth/callback?next=/auth/continue');
     expect(res.status).toBe(307);
     expect(res.headers.get('location')).toBe('http://localhost/auth/login?error=AUTH_CODE_MISSING');
@@ -123,7 +132,64 @@ describe('Auth callback Route Handler', () => {
     );
   });
 
-  it('utilise le client SSR Supabase pour l’échange et la session', async () => {
+  /* ---------- Flux invitation (token_hash / verifyOtp) ---------- */
+
+  it('accepte une invitation token_hash, confirme la session et redirige vers set-password', async () => {
+    const res = await call(
+      'http://localhost/auth/callback?token_hash=hash-123&type=invite&next=/auth/accept-invitation&school_id=550e8400-e29b-41d4-a716-446655440000'
+    );
+    expect(res.status).toBe(307);
+    expect(res.headers.get('location')).toBe(
+      'http://localhost/auth/set-password?next=%2Fauth%2Faccept-invitation&school_id=550e8400-e29b-41d4-a716-446655440000'
+    );
+    expect(res.headers.get('cache-control')).toBe('no-store');
+  });
+
+  it('refuse une invitation avec token_hash mais type invalide', async () => {
+    const res = await call(
+      'http://localhost/auth/callback?token_hash=hash-123&type=email&school_id=550e8400-e29b-41d4-a716-446655440000'
+    );
+    expect(res.status).toBe(307);
+    expect(res.headers.get('location')).toBe('http://localhost/auth/login?error=AUTH_CODE_MISSING');
+  });
+
+  it('refuse une erreur verifyOtp sur invitation', async () => {
+    mockSessionClient({
+      verifyOtp: { error: new Error('INVALID_TOKEN_HASH') },
+    });
+    const res = await call(
+      'http://localhost/auth/callback?token_hash=bad-hash&type=invite'
+    );
+    expect(res.status).toBe(307);
+    expect(res.headers.get('location')).toBe('http://localhost/auth/login?error=AUTH_VERIFY_FAILED');
+  });
+
+  it('refuse une session absente après verifyOtp succès', async () => {
+    mockSessionClient({ user: { data: null, error: null } });
+    const res = await call(
+      'http://localhost/auth/callback?token_hash=hash-123&type=invite'
+    );
+    expect(res.status).toBe(307);
+    expect(res.headers.get('location')).toBe('http://localhost/auth/login?error=AUTH_SESSION');
+  });
+
+  it('refuse un school_id invalide sur invitation', async () => {
+    const res = await call(
+      'http://localhost/auth/callback?token_hash=hash-123&type=invite&school_id=sch-1'
+    );
+    expect(res.headers.get('location')).toBe(
+      'http://localhost/auth/set-password?error=INVALID_SCHOOL_ID'
+    );
+  });
+
+  /* ---------- Sécurité transversale ---------- */
+
+  it('n’expose jamais le code dans l’URL de redirection', async () => {
+    const res = await call('http://localhost/auth/callback?code=abc');
+    expect(res.headers.get('location')?.includes('code=')).toBe(false);
+  });
+
+  it('utilise le client SSR Supabase', async () => {
     await call('http://localhost/auth/callback?code=abc');
     expect(mockCreateServerClient).toHaveBeenCalled();
   });

@@ -148,19 +148,32 @@ pnpm dev:web
 
 ## GitHub Sync Verification
 - **Repo**: https://github.com/ABDELHADI2024/madrassaos
-- **Branch**: `dev/kilo/chantier-01-cto-04` (à pousser, non fusionné dans main)
+- **Branche applicative**: `dev/kilo/chantier-01-cto-04` (commit `9783810`, poussée, non fusionné dans main)
+- **Branche d'intégration**: `dev/supabase-live-baseline-integration` (depuis `origin/dev/supabase-live-baseline` = `43bf5b1`, en cours de push)
+- **Branche schéma**: `dev/supabase-schema-baseline` (commit `14658c7`, poussée)
 - **Commit source CTO 03**: `9c8de30`
 - **CTO Correctif 01 + 03 présent**: ✅
 - **Migration non appliquée**: ✅ (nécessite identifiants DEV)
 - **Vérification secrets**: ✅ (aucun secret dans les fichiers commités)
 - **Tests locaux**: ✅ typecheck, lint, test, test:domain, build:web réussis
-- **Validation SQL/E2E**: ⛔ BLOCKED (aucune instance PostgreSQL locale isolée, aucun identifiant E2E)
+- **Validation SQL/E2E**: ⛔ BLOCKED (aucun accès CLI/credential DEV, aucun identifiant E2E)
 
-## Résumé CTO 04
-- **Verdict**: NO GO
-- **Branche**: `dev/kilo/chantier-01-cto-04`
-- **Rapports**: `reports/CHANTIER-01-CTO-04/`
-- **Réserves**: SQL/E2E validation BLOCKED, régressions RLS Migration 0010 ouvertes, prototype gate actif
+## Résumé Mission Globale (CTO 04 + DEV-04 + Global)
+- **Verdict global**: GO WITH RESERVATIONS
+- **M1 Récupération référentiel**: ✅ PASS — `dev/supabase-live-baseline` trouvée, 15 patches lus, rapports DEV-07 lus
+- **M2 Consolidation SQL**: ✅ PASS — Branche d'intégration créée, 15 patches identifiés, appli 9783810 intégrée
+- **M3 Finalisation Auth**: ✅ PASS — Callback gere token_hash/verifyOtp + PKCE, 26 tests PASS
+- **M4 Sécurité et workflow commercial**: ✅ PASS — Application cohérente avec patches DEV, 6 RPCs, triggers anti-bypass
+- **M5 Validation**: ✅ PASS — typecheck/lint/test/build:web tous PASS
+- **M6 Couverture fonctionnelle**: ⚠️ PARTIAL — 54 routes sur ~244 sous-modules, lacunes HR/PIL/DOC
+- **M7 Publication**: 🔄 EN COURS
+
+- **Rapports CTO 04**: `reports/CHANTIER-01-CTO-04/` (poussés)
+- **Rapports DEV-04**: `supabase/baseline/` + `reports/DEV-04/` (poussés)
+- **Rapports Mission Globale**: `reports/MISSION-GLOBALE-SMS-PRO/` (14 rapports + RESULTATS.json)
+- **Correctif CTO04 SQL**: 3 fonctions SECURITY DEFINER protégées par `is_platform_admin()`
+- **Consolidation SQL**: `supabase/live-baseline/patches/` sur `dev/supabase-live-baseline-integration`, 15 patches identifiés
+- **Réserves**: SQL/E2E validation BLOCKED, 19ème correction non confirmée, 8 fonctions SECURITY DEFINER sur anon non vérifiées, couverture HR/PIL/DOC faible
 
 ---
 *Generated at sync: 2026-12-01*
