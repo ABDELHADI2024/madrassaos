@@ -949,3 +949,23 @@ CREATE POLICY v3_saas_payments_read ON public.saas_payments FOR SELECT TO authen
 DROP POLICY IF EXISTS saas_owner_invitations_insert ON public.saas_owner_invitations;
 DROP POLICY IF EXISTS saas_owner_invitations_update ON public.saas_owner_invitations;
 GRANT SELECT ON public.saas_subscriptions, public.saas_invoices, public.saas_payments, public.saas_owner_invitations TO authenticated;
+
+-- Protect commercial fields even when historical school UPDATE policies allow a row.
+-- SECURITY INVOKER preserves the effective role of the calling statement.
+CREATE OR REPLACE FUNCTION public.tg_guard_school_commercial_fields()
+RETURNS trigger LANGUAGE plpgsql SECURITY INVOKER SET search_path = '' AS $$
+BEGIN
+  IF current_user IN ('authenticated', 'anon') THEN
+    IF OLD.status IS DISTINCT FROM NEW.status OR OLD.is_active IS DISTINCT FROM NEW.is_active
+       OR OLD.owner_user_id IS DISTINCT FROM NEW.owner_user_id
+       OR OLD.enabled_modules IS DISTINCT FROM NEW.enabled_modules THEN
+      RAISE EXCEPTION 'SCHOOL_COMMERCIAL_FIELDS_REQUIRE_RPC';
+    END IF;
+  END IF;
+  RETURN NEW;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.tg_guard_school_commercial_fields() FROM PUBLIC, anon, authenticated;
+DROP TRIGGER IF EXISTS trg_school_commercial_fields ON public.schools;
+CREATE TRIGGER trg_school_commercial_fields BEFORE UPDATE ON public.schools
+FOR EACH ROW EXECUTE FUNCTION public.tg_guard_school_commercial_fields();
