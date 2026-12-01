@@ -1,5 +1,7 @@
 import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
+import { isModuleSubscribed } from '@sms-pro/domain';
+import { resolveModuleForPath } from '@/lib/module-guard';
 
 export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
@@ -31,7 +33,21 @@ export async function middleware(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return login();
 
-  // Allow access to all school routes for authenticated users
+  const requiredModule = resolveModuleForPath(path);
+  if (requiredModule) {
+    const [{ data: isAdmin }, { data: schools }] = await Promise.all([
+      supabase.rpc('is_platform_admin'),
+      supabase.from('schools').select('id, enabled_modules'),
+    ]);
+    if (isAdmin !== true && Array.isArray(schools) && schools.length > 0) {
+      const anySubscribed = schools.some((s) => isModuleSubscribed(s.enabled_modules as string[] | null, requiredModule));
+      if (!anySubscribed) {
+        return NextResponse.redirect(new URL('/school/dashboard?error=module_not_subscribed', request.url));
+      }
+    }
+  }
+
+  // Allow access to all school routes for authenticated users with subscribed modules
   // RLS policies will enforce authorization at the database level
   return response;
 }

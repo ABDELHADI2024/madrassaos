@@ -9,6 +9,15 @@ import {
   createSaasSubscription,
   recordSaasPayment,
   updateProspectStage,
+  updateSaasProspectDetails,
+  createSaasProspect,
+  activatePlatformSchool,
+  prepareOwnerInvitation,
+  sendOwnerInvitation,
+  revokeOwnerInvitation,
+  createCommercialAgreement,
+  validateCommercialAgreement,
+  convertProspectToSchool,
 } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -16,7 +25,7 @@ export const dynamic = 'force-dynamic';
 export default async function PlatformPage({
   searchParams,
 }: {
-  searchParams: Promise<{ saved?: string; error?: string }>;
+  searchParams: Promise<{ saved?: string; error?: string; prospect?: string; stage?: string }>;
 }) {
   const q = await searchParams;
   const db = await createSupabaseServerClient();
@@ -25,22 +34,41 @@ export default async function PlatformPage({
   const admin = await db.rpc('is_platform_admin');
   if (admin.error || admin.data !== true) redirect('/school/dashboard');
 
-  const [{ data: schools }, { data: plans }, { data: subscriptions }, { data: invoices }, { data: prospects }, { data: tickets }] =
-    await Promise.all([
-      db.from('schools').select('id, name, commercial_name, code, city, status, is_active, enabled_modules, created_at').order('created_at', { ascending: false }),
-      db.from('saas_plans').select('id, code, name, price_cents, is_trial_plan').order('price_cents'),
-      db.from('saas_subscriptions').select('id, school_id, plan_id, status, starts_on, ends_on').order('created_at', { ascending: false }),
-      db.from('saas_invoices').select('id, school_id, invoice_number, amount_cents, paid_cents, status, period_start, period_end').order('created_at', { ascending: false }),
-      db.from('saas_prospects').select('id, school_name, contact_name, contact_email, city, stage, created_at').order('created_at', { ascending: false }),
-      db.from('saas_support_tickets').select('id, subject, priority, status, created_at').order('created_at', { ascending: false }),
-    ]);
+  const [
+    { data: schools },
+    { data: plans },
+    { data: subscriptions },
+    { data: invoices },
+    { data: prospects },
+    { data: tickets },
+    { data: agreements },
+    { data: invitations },
+  ] = await Promise.all([
+    db.from('schools').select('id, name, commercial_name, code, city, status, is_active, enabled_modules, created_at').order('created_at', { ascending: false }),
+    db.from('saas_plans').select('id, code, name, price_cents, is_trial_plan, included_modules').order('price_cents'),
+    db.from('saas_subscriptions').select('id, school_id, plan_id, status, starts_on, ends_on').order('created_at', { ascending: false }),
+    db.from('saas_invoices').select('id, school_id, invoice_number, amount_cents, paid_cents, status, period_start, period_end').order('created_at', { ascending: false }),
+    db.from('saas_prospects').select('id, school_name, contact_name, contact_email, contact_phone, city, notes, stage, created_at').order('created_at', { ascending: false }),
+    db.from('saas_support_tickets').select('id, subject, priority, status, created_at').order('created_at', { ascending: false }),
+    db.from('saas_commercial_agreements').select('id, reference, prospect_id, school_id, plan_id, currency_code, agreed_amount_cents, status, starts_on, ends_on').order('created_at', { ascending: false }),
+    db.from('saas_owner_invitations').select('id, school_id, email, first_name, last_name, status, resend_count, expires_at').order('created_at', { ascending: false }),
+  ]);
 
   const activeSchools = (schools ?? []).filter((s) => s.status === 'active' || s.is_active).length;
   const trialSubs = (subscriptions ?? []).filter((s) => s.status === 'trial').length;
   const totalSaasPaidCents = (invoices ?? []).reduce((sum, inv) => sum + (inv.paid_cents ?? 0), 0);
   const openTickets = (tickets ?? []).filter((t) => t.status === 'open' || t.status === 'in_progress').length;
   const schoolNameMap = new Map((schools ?? []).map((s) => [s.id, s.commercial_name ?? s.name]));
+  const prospectQuery = (q.prospect ?? '').trim().toLocaleLowerCase('fr');
+  const prospectStage = q.stage ?? '';
+  const filteredProspects = (prospects ?? []).filter((p) => {
+    const matchesText = !prospectQuery || [p.school_name, p.contact_name, p.contact_email, p.city]
+      .some((value) => (value ?? '').toLocaleLowerCase('fr').includes(prospectQuery));
+    const matchesStage = !prospectStage || p.stage === prospectStage;
+    return matchesText && matchesStage;
+  });
 
+  const validatedAgreements = (agreements ?? []).filter((a) => a.status === 'validated');
   const input = 'w-full rounded-lg border border-[#DCE4ED] px-3 py-2 text-sm';
 
   return (
@@ -50,7 +78,7 @@ export default async function PlatformPage({
           <p className="text-xs font-bold uppercase tracking-wider text-[#087F78]">Super Administration SaaS · MadrassaOS</p>
           <h1 className="text-2xl font-bold text-[#10243A]">Console Opérateur Plateforme</h1>
           <p className="text-sm text-slate-500">
-            Gestion multi-établissements, activations M01–M14, abonnements &amp; facturation SaaS (strictement isolée de la finance scolaire).
+            Gestion multi-établissements, accords commerciaux, activations M01–M14, abonnements &amp; facturation SaaS (strictement isolée de la finance scolaire).
           </p>
         </div>
       </header>
@@ -89,7 +117,7 @@ export default async function PlatformPage({
       {/* Create School & Create Subscription */}
       <div className="grid gap-6 lg:grid-cols-2">
         <form action={createPlatformSchool} className="space-y-3 rounded-xl border border-[#DCE4ED] bg-white p-5">
-          <h2 className="text-lg font-semibold text-[#10243A]">Nouvel Établissement</h2>
+          <h2 className="text-lg font-semibold text-[#10243A]">Nouvel Établissement (brouillon)</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block text-xs font-medium">Nom<input required name="name" className={input} placeholder="École Horizon" /></label>
             <label className="block text-xs font-medium">Code (slug)<input required name="code" className={input} placeholder="ecole-horizon" /></label>
@@ -102,7 +130,7 @@ export default async function PlatformPage({
         </form>
 
         <form action={createSaasSubscription} className="space-y-3 rounded-xl border border-[#DCE4ED] bg-white p-5">
-          <h2 className="text-lg font-semibold text-[#10243A]">Nouvel Abonnement SaaS</h2>
+          <h2 className="text-lg font-semibold text-[#10243A]">Nouvel Abonnement SaaS &amp; Facture</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block text-xs font-medium">
               Établissement
@@ -120,14 +148,118 @@ export default async function PlatformPage({
                 ))}
               </select>
             </label>
+            <label className="block text-xs font-medium">
+              Accord commercial validé (optionnel)
+              <select name="agreement_id" className={input}>
+                <option value="">Tarif standard de l&apos;offre</option>
+                {validatedAgreements.map((a) => (
+                  <option key={a.id} value={a.id}>{a.reference ?? a.id} · {formatMoneyCents(a.agreed_amount_cents)} {a.currency_code}</option>
+                ))}
+              </select>
+            </label>
+            <label className="block text-xs font-medium">
+              Devise
+              <select name="currency_code" defaultValue="MAD" className={input}>
+                <option value="MAD">MAD</option>
+                <option value="EUR">EUR</option>
+                <option value="USD">USD</option>
+              </select>
+            </label>
             <label className="block text-xs font-medium">Début<input required type="date" name="starts_on" className={input} defaultValue="2026-09-01" /></label>
             <label className="block text-xs font-medium">Fin<input required type="date" name="ends_on" className={input} defaultValue="2027-08-31" /></label>
           </div>
           <button type="submit" className="rounded-lg bg-[#10243A] px-4 py-2 text-sm font-semibold text-white hover:bg-[#087F78]">
-            Activer l&apos;abonnement &amp; Facturer
+            Créer l&apos;abonnement &amp; Émettre la facture
           </button>
         </form>
       </div>
+
+      {/* Commercial Agreements (C11-C14, C19) */}
+      <section className="space-y-4 rounded-xl border border-[#DCE4ED] bg-white p-5">
+        <h2 className="text-lg font-semibold text-[#10243A]">Accords Commerciaux &amp; Options (C11–C14)</h2>
+        <form action={createCommercialAgreement} className="space-y-3 rounded-lg border border-[#DCE4ED] bg-[#F4F7FB] p-4">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <label className="block text-xs font-medium">
+              Prospect
+              <select name="prospect_id" className={input}>
+                <option value="">Aucun prospect lié</option>
+                {(prospects ?? []).map((p) => (
+                  <option key={p.id} value={p.id}>{p.school_name}</option>
+                ))}
+              </select>
+            </label>
+            <label className="block text-xs font-medium">
+              Établissement
+              <select name="school_id" className={input}>
+                <option value="">À rattacher à la conversion</option>
+                {(schools ?? []).map((s) => (
+                  <option key={s.id} value={s.id}>{s.commercial_name ?? s.name}</option>
+                ))}
+              </select>
+            </label>
+            <label className="block text-xs font-medium">
+              Offre de base
+              <select required name="plan_id" className={input}>
+                {(plans ?? []).map((p) => (
+                  <option key={p.id} value={p.id}>{p.name} ({formatMoneyCents(p.price_cents)})</option>
+                ))}
+              </select>
+            </label>
+            <label className="block text-xs font-medium">
+              Devise
+              <select name="currency_code" defaultValue="MAD" className={input}>
+                <option value="MAD">MAD</option>
+                <option value="EUR">EUR</option>
+                <option value="USD">USD</option>
+              </select>
+            </label>
+            <label className="block text-xs font-medium">Remise (centimes)<input type="number" min="0" defaultValue="0" name="discount_cents" className={input} /></label>
+            <label className="block text-xs font-medium">Cycle (mois)<input type="number" min="1" defaultValue="12" name="billing_cycle_months" className={input} /></label>
+            <label className="block text-xs font-medium">Début<input required type="date" name="starts_on" defaultValue="2026-09-01" className={input} /></label>
+            <label className="block text-xs font-medium">Fin<input required type="date" name="ends_on" defaultValue="2027-08-31" className={input} /></label>
+          </div>
+          <div className="space-y-1">
+            <p className="text-xs font-medium text-slate-600">Options commerciales (modules M03–M14)</p>
+            <div className="grid gap-1.5 sm:grid-cols-3 lg:grid-cols-6">
+              {PLATFORM_SWITCHES.filter((sw) => sw.code !== 'M01' && sw.code !== 'M02').map((sw) => (
+                <label key={sw.code} className="flex items-center gap-1.5 rounded border border-[#DCE4ED] bg-white px-2 py-1 text-xs">
+                  <input type="checkbox" name="optional_modules" value={sw.code} />
+                  <span className="font-semibold text-[#087F78]">{sw.code}</span>
+                  <span className="truncate">{sw.labelFr}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+          <label className="block text-xs font-medium">Conditions particulières<input name="terms" className={input} placeholder="Conditions contractuelles négociées" /></label>
+          <button type="submit" className="rounded-lg bg-[#087F78] px-4 py-2 text-xs font-semibold text-white">
+            Calculer &amp; Enregistrer l&apos;accord
+          </button>
+        </form>
+
+        {(agreements ?? []).length > 0 && (
+          <div className="space-y-2">
+            {(agreements ?? []).map((a) => (
+              <div key={a.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#DCE4ED] p-3 text-xs">
+                <div>
+                  <span className="font-semibold text-[#10243A]">{a.reference ?? a.id}</span>
+                  {' · '}
+                  <span>{formatMoneyCents(a.agreed_amount_cents)} {a.currency_code}</span>
+                  {' · '}
+                  <span className="font-semibold uppercase text-[#087F78]">{a.status}</span>
+                </div>
+                {a.status === 'draft' && (
+                  <form action={validateCommercialAgreement}>
+                    <input type="hidden" name="agreement_id" value={a.id} />
+                    <button type="submit" className="rounded bg-[#10243A] px-2.5 py-1 text-xs font-semibold text-white">
+                      Valider l&apos;accord
+                    </button>
+                  </form>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
 
       {/* Schools & M01-M14 Switches */}
       <section className="space-y-4 rounded-xl border border-[#DCE4ED] bg-white p-5">
@@ -135,6 +267,8 @@ export default async function PlatformPage({
         <div className="space-y-4">
           {(schools ?? []).map((s) => {
             const mods = new Set(s.enabled_modules ?? ['M01', 'M02']);
+            const schoolInvitations = (invitations ?? []).filter((inv) => inv.school_id === s.id);
+            const canInvite = s.status === 'active' || s.status === 'trial';
             return (
               <div key={s.id} className="rounded-lg border border-[#DCE4ED] bg-[#F4F7FB] p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -142,13 +276,25 @@ export default async function PlatformPage({
                     <p className="font-semibold text-[#10243A]">{s.commercial_name ?? s.name} <span className="text-xs text-slate-500">({s.code})</span></p>
                     <p className="text-xs text-slate-500">{s.city ?? '—'} · Statut : <span className="font-semibold">{s.status}</span></p>
                   </div>
-                  <form action={togglePlatformSchoolStatus} className="flex gap-2">
-                    <input type="hidden" name="school_id" value={s.id} />
-                    <input type="hidden" name="next_status" value={s.status === 'active' ? 'suspended' : 'active'} />
-                    <button type="submit" className="rounded border border-[#DCE4ED] bg-white px-3 py-1 text-xs font-semibold text-[#10243A] hover:bg-slate-100">
-                      {s.status === 'active' ? 'Suspendre' : 'Activer'}
-                    </button>
-                  </form>
+                  <div className="flex flex-wrap gap-2">
+                    {s.status !== 'active' && (
+                      <form action={activatePlatformSchool}>
+                        <input type="hidden" name="school_id" value={s.id} />
+                        <button type="submit" className="rounded bg-[#087F78] px-3 py-1.5 text-xs font-semibold text-white">
+                          {s.status === 'suspended' ? 'Vérifier & réactiver' : 'Vérifier & activer'}
+                        </button>
+                      </form>
+                    )}
+                    {s.status === 'active' && (
+                      <form action={togglePlatformSchoolStatus}>
+                        <input type="hidden" name="school_id" value={s.id} />
+                        <input type="hidden" name="next_status" value="suspended" />
+                        <button type="submit" className="rounded border border-[#DCE4ED] bg-white px-3 py-1.5 text-xs font-semibold text-[#10243A]">
+                          Suspendre
+                        </button>
+                      </form>
+                    )}
+                  </div>
                 </div>
 
                 <form action={updateSchoolEnabledModules} className="space-y-2">
@@ -166,10 +312,71 @@ export default async function PlatformPage({
                     Enregistrer modules M01–M14
                   </button>
                 </form>
+
+                {canInvite && (
+                  <div className="space-y-2">
+                    <form action={prepareOwnerInvitation} className="grid gap-2 rounded-lg border border-[#DCE4ED] bg-white p-3 sm:grid-cols-2 lg:grid-cols-4">
+                      <input type="hidden" name="school_id" value={s.id} />
+                      <label className="text-xs font-medium">Prénom<input required name="first_name" className={input} /></label>
+                      <label className="text-xs font-medium">Nom<input required name="last_name" className={input} /></label>
+                      <label className="text-xs font-medium">Adresse électronique<input required type="email" name="email" className={input} /></label>
+                      <div className="flex items-end">
+                        <button type="submit" className="w-full rounded bg-[#10243A] px-3 py-2 text-xs font-semibold text-white">
+                          Préparer l&apos;invitation propriétaire
+                        </button>
+                      </div>
+                    </form>
+                    {schoolInvitations.map((inv) => (
+                      <div key={inv.id} className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#DCE4ED] bg-white px-3 py-2 text-xs">
+                        <span>
+                          <strong>{inv.first_name} {inv.last_name}</strong> ({inv.email}) · Statut : <span className="font-semibold text-[#087F78]">{inv.status}</span>
+                        </span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {(inv.status === 'pending' || inv.status === 'sent' || inv.status === 'expired') && (
+                            <form action={sendOwnerInvitation}>
+                              <input type="hidden" name="school_id" value={s.id} />
+                              <input type="hidden" name="email" value={inv.email} />
+                              <input type="hidden" name="resend" value={inv.status === 'pending' ? 'false' : 'true'} />
+                              <button type="submit" className="rounded bg-[#087F78] px-2.5 py-1 text-white">
+                                {inv.status === 'pending' ? 'Envoyer' : 'Renvoyer'}
+                              </button>
+                            </form>
+                          )}
+                          {inv.status !== 'accepted' && inv.status !== 'revoked' && (
+                            <form action={revokeOwnerInvitation}>
+                              <input type="hidden" name="school_id" value={s.id} />
+                              <input type="hidden" name="email" value={inv.email} />
+                              <button type="submit" className="rounded border border-red-200 px-2.5 py-1 text-red-700">
+                                Révoquer
+                              </button>
+                            </form>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             );
           })}
         </div>
+      </section>
+
+      <section className="rounded-xl border border-[#DCE4ED] bg-white p-5">
+        <h2 className="text-lg font-semibold text-[#10243A]">Nouveau prospect SaaS</h2>
+        <form action={createSaasProspect} className="mt-4 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          <label className="block text-xs font-medium">Établissement<input required name="school_name" className={input} /></label>
+          <label className="block text-xs font-medium">Nom du contact<input required name="contact_name" className={input} /></label>
+          <label className="block text-xs font-medium">Adresse électronique<input required type="email" name="contact_email" className={input} /></label>
+          <label className="block text-xs font-medium">Téléphone<input name="contact_phone" className={input} /></label>
+          <label className="block text-xs font-medium">Ville<input name="city" className={input} /></label>
+          <label className="block text-xs font-medium md:col-span-2 lg:col-span-1">Commentaires<textarea name="notes" className={`${input} min-h-10`} /></label>
+          <div className="md:col-span-2 lg:col-span-3">
+            <button type="submit" className="rounded-lg bg-[#087F78] px-4 py-2 text-sm font-semibold text-white">
+              Enregistrer le prospect
+            </button>
+          </div>
+        </form>
       </section>
 
       {/* SaaS Invoices & Prospects */}
@@ -189,11 +396,28 @@ export default async function PlatformPage({
                     <td>{formatMoneyCents(inv.amount_cents)}</td>
                     <td>{formatMoneyCents(inv.paid_cents)} ({inv.status})</td>
                     <td>
-                      {inv.status !== 'paid' && inv.amount_cents > inv.paid_cents && (
-                        <form action={recordSaasPayment} className="inline-flex gap-1">
+                      {inv.status !== 'paid' && inv.status !== 'cancelled' && inv.amount_cents > inv.paid_cents && (
+                        <form action={recordSaasPayment} className="flex flex-wrap items-center gap-1">
                           <input type="hidden" name="saas_invoice_id" value={inv.id} />
-                          <input type="hidden" name="amount_cents" value={inv.amount_cents - inv.paid_cents} />
-                          <button type="submit" className="rounded bg-[#087F78] px-2 py-1 text-[11px] text-white">Solder</button>
+                          <input type="hidden" name="currency_code" value="MAD" />
+                          <input
+                            required
+                            type="number"
+                            min="1"
+                            max={inv.amount_cents - inv.paid_cents}
+                            name="amount_cents"
+                            defaultValue={inv.amount_cents - inv.paid_cents}
+                            className="w-24 rounded border border-[#DCE4ED] px-2 py-1"
+                            aria-label="Montant du paiement en centimes"
+                          />
+                          <select name="method" className="rounded border border-[#DCE4ED] px-2 py-1" aria-label="Mode de paiement">
+                            <option value="transfer">Virement</option>
+                            <option value="check">Chèque</option>
+                            <option value="cash">Espèces</option>
+                            <option value="online">Carte / autre</option>
+                          </select>
+                          <input name="reference" placeholder="Référence" className="w-24 rounded border border-[#DCE4ED] px-2 py-1" />
+                          <button type="submit" className="rounded bg-[#087F78] px-2 py-1 text-[11px] text-white">Enregistrer</button>
                         </form>
                       )}
                     </td>
@@ -208,23 +432,68 @@ export default async function PlatformPage({
         </section>
 
         <section className="rounded-xl border border-[#DCE4ED] bg-white p-5 space-y-3">
-          <h2 className="text-lg font-semibold text-[#10243A]">Prospects Commerciaux ({prospects?.length ?? 0})</h2>
-          <div className="space-y-2">
-            {(prospects ?? []).map((p) => (
-              <div key={p.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#DCE4ED] p-3 text-xs">
-                <div>
-                  <p className="font-semibold text-[#10243A]">{p.school_name} ({p.city ?? '—'})</p>
-                  <p className="text-slate-500">{p.contact_name} · {p.contact_email}</p>
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 className="text-lg font-semibold text-[#10243A]">Prospects Commerciaux ({filteredProspects.length})</h2>
+            <form className="flex flex-wrap gap-2" method="get">
+              <input name="prospect" defaultValue={q.prospect} placeholder="Recherche" className="rounded border border-[#DCE4ED] px-2 py-1 text-xs" />
+              <select name="stage" defaultValue={q.stage} className="rounded border border-[#DCE4ED] px-2 py-1 text-xs">
+                <option value="">Tous les statuts</option>
+                {['lead', 'qualified', 'proposal', 'won', 'lost'].map((st) => <option key={st} value={st}>{st}</option>)}
+              </select>
+              <button className="rounded bg-[#10243A] px-2 py-1 text-xs font-semibold text-white">Filtrer</button>
+            </form>
+          </div>
+          <div className="space-y-3">
+            {filteredProspects.map((p) => (
+              <div key={p.id} className="space-y-2 rounded-lg border border-[#DCE4ED] p-3 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="font-semibold text-[#10243A]">{p.school_name} ({p.city ?? '—'})</p>
+                    <p className="text-slate-500">{p.contact_name} · {p.contact_email}</p>
+                  </div>
+                  <form action={updateProspectStage} className="flex items-center gap-1.5">
+                    <input type="hidden" name="id" value={p.id} />
+                    <select name="stage" defaultValue={p.stage} className="rounded border border-[#DCE4ED] px-2 py-1 text-xs">
+                      {['lead', 'qualified', 'proposal', 'won', 'lost'].map((st) => (
+                        <option key={st} value={st}>{st}</option>
+                      ))}
+                    </select>
+                    <button type="submit" className="rounded bg-[#10243A] px-2 py-1 text-white">OK</button>
+                  </form>
                 </div>
-                <form action={updateProspectStage} className="flex items-center gap-1.5">
+                <form action={updateSaasProspectDetails} className="grid gap-1.5 sm:grid-cols-3">
                   <input type="hidden" name="id" value={p.id} />
-                  <select name="stage" defaultValue={p.stage} className="rounded border border-[#DCE4ED] px-2 py-1 text-xs">
-                    {['lead', 'qualified', 'proposal', 'won', 'lost'].map((st) => (
-                      <option key={st} value={st}>{st}</option>
-                    ))}
-                  </select>
-                  <button type="submit" className="rounded bg-[#10243A] px-2 py-1 text-white">OK</button>
+                  <input name="school_name" defaultValue={p.school_name} className="rounded border border-[#DCE4ED] px-2 py-1" aria-label="Nom établissement" />
+                  <input name="contact_name" defaultValue={p.contact_name} className="rounded border border-[#DCE4ED] px-2 py-1" aria-label="Nom contact" />
+                  <input name="contact_email" defaultValue={p.contact_email} className="rounded border border-[#DCE4ED] px-2 py-1" aria-label="Email contact" />
+                  <input name="contact_phone" defaultValue={p.contact_phone ?? ''} placeholder="Téléphone" className="rounded border border-[#DCE4ED] px-2 py-1" />
+                  <input name="city" defaultValue={p.city ?? ''} placeholder="Ville" className="rounded border border-[#DCE4ED] px-2 py-1" />
+                  <button type="submit" className="rounded border border-[#DCE4ED] bg-[#F4F7FB] px-2 py-1 font-semibold text-[#10243A]">
+                    Mettre à jour
+                  </button>
                 </form>
+                {p.stage !== 'lost' && (
+                  <form action={convertProspectToSchool} className="flex flex-wrap items-center gap-1.5 border-t border-slate-100 pt-2">
+                    <input type="hidden" name="prospect_id" value={p.id} />
+                    <input type="hidden" name="school_name" value={p.school_name} />
+                    <input type="hidden" name="city" value={p.city ?? ''} />
+                    <input
+                      required
+                      name="school_code"
+                      placeholder="code-etablissement"
+                      className="w-40 rounded border border-[#DCE4ED] px-2 py-1"
+                    />
+                    <select name="agreement_id" className="rounded border border-[#DCE4ED] px-2 py-1">
+                      <option value="">Sans accord lié</option>
+                      {validatedAgreements.map((a) => (
+                        <option key={a.id} value={a.id}>{a.reference ?? a.id}</option>
+                      ))}
+                    </select>
+                    <button type="submit" className="rounded bg-[#087F78] px-2.5 py-1 font-semibold text-white">
+                      Convertir en établissement
+                    </button>
+                  </form>
+                )}
               </div>
             ))}
             {(prospects ?? []).length === 0 && (

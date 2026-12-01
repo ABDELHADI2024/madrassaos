@@ -1,12 +1,31 @@
 'use server';
 
+import { createClient } from '@supabase/supabase-js';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
-import { validateSaasTrialZeroRule } from '@sms-pro/domain';
+import {
+  calculateCommercialAgreement,
+  validateSaasTrialZeroRule,
+} from '@sms-pro/domain';
 
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
+
+const OPTIONAL_MODULE_PRICES_CENTS: Record<string, number> = {
+  M03: 50000,
+  M04: 40000,
+  M05: 40000,
+  M06: 60000,
+  M07: 70000,
+  M08: 60000,
+  M09: 50000,
+  M10: 40000,
+  M11: 30000,
+  M12: 50000,
+  M13: 40000,
+  M14: 30000,
+};
 
 const createSchoolSchema = z.object({
   name: z.string().min(2).max(120),
@@ -16,12 +35,37 @@ const createSchoolSchema = z.object({
   phone: z.string().max(40).optional(),
 });
 
-export async function createPlatformSchool(formData: FormData) {
+async function requirePlatformAdmin() {
   const db = await createSupabaseServerClient();
   const { data: { user } } = await db.auth.getUser();
   if (!user) redirect('/auth/login');
   const admin = await db.rpc('is_platform_admin');
   if (admin.error || admin.data !== true) redirect('/school/dashboard');
+  return { db, user };
+}
+
+async function recordCriticalAudit(
+  db: Awaited<ReturnType<typeof createSupabaseServerClient>>,
+  payload: {
+    school_id: string | null;
+    actor_user_id: string;
+    action_code: string;
+    entity_type: string;
+    entity_id: string | null;
+    metadata: Record<string, unknown>;
+  }
+) {
+  const { error } = await db.from('audit_logs').insert({
+    domain: 'saas',
+    ...payload,
+  });
+  if (error) {
+    throw new Error(`AUDIT_LOG_FAILED: ${error.message}`);
+  }
+}
+
+export async function createPlatformSchool(formData: FormData) {
+  const { db, user } = await requirePlatformAdmin();
 
   const parsed = createSchoolSchema.safeParse({
     name: field(formData, 'name'),
@@ -36,84 +80,164 @@ export async function createPlatformSchool(formData: FormData) {
   }
 
   const { name, code, city, email, phone } = parsed.data;
-  const { error } = await db.from('schools').insert({
-    name,
-    official_name: name,
-    commercial_name: name,
-    slug: code,
-    code,
-    city: city || null,
-    email: email || null,
-    phone: phone || null,
-    owner_user_id: user.id,
-    status: 'trial',
-    is_active: true,
-    enabled_modules: ['M01', 'M02', 'M03', 'M04'],
-  });
+  const { data: school, error } = await db
+    .from('schools')
+    .insert({
+      name,
+      official_name: name,
+      commercial_name: name,
+      slug: code,
+      code,
+      city: city || null,
+      email: email || null,
+      phone: phone || null,
+      status: 'draft',
+      is_active: false,
+      enabled_modules: ['M01', 'M02', 'M03', 'M04'],
+    })
+    .select('id')
+    .single();
+
+  if (error || !school) {
+    redirect('/platform?error=' + encodeURIComponent(error?.message ?? 'Erreur création établissement'));
+  }
+
+  try {
+    await recordCriticalAudit(db, {
+      school_id: school.id,
+      actor_user_id: user.id,
+      action_code: 'SAAS_SCHOOL_CREATED',
+      entity_type: 'school',
+      entity_id: school.id,
+      metadata: { code, status: 'draft', result: 'success' },
+    });
+  } catch (err) {
+    redirect('/platform?error=' + encodeURIComponent(err instanceof Error ? err.message : 'Erreur audit'));
+  }
 
   revalidatePath('/platform');
-  redirect('/platform' + (error ? '?error=' + encodeURIComponent(error.message) : '?saved=school'));
+  redirect('/platform?saved=school');
 }
 
 export async function togglePlatformSchoolStatus(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-  const admin = await db.rpc('is_platform_admin');
-  if (admin.error || admin.data !== true) redirect('/school/dashboard');
+  const { db } = await requirePlatformAdmin();
 
-  const school_id = field(formData, 'school_id');
-  const next_status = field(formData, 'next_status');
-  const is_active = next_status === 'active' || next_status === 'trial';
+  const schoolId = field(formData, 'school_id');
+  const nextStatus = field(formData, 'next_status');
+  const reason = field(formData, 'reason') || null;
+  const allowed = ['suspended', 'active', 'trial', 'archived'];
 
-  const { error } = await db
-    .from('schools')
-    .update({ status: next_status, is_active })
-    .eq('id', school_id);
+  if (!schoolId || !allowed.includes(nextStatus)) {
+    redirect('/platform?error=' + encodeURIComponent('Transition de statut invalide'));
+  }
+
+  const { error } = await db.rpc('saas_transition_school_status', {
+    p_school_id: schoolId,
+    p_next_status: nextStatus,
+    p_reason: reason,
+  });
+
+  if (error) {
+    redirect('/platform?error=' + encodeURIComponent(error.message));
+  }
 
   revalidatePath('/platform');
-  redirect('/platform' + (error ? '?error=' + encodeURIComponent(error.message) : '?saved=status'));
+  revalidatePath('/school/dashboard');
+  redirect('/platform?saved=status');
+}
+
+export async function activatePlatformSchool(formData: FormData) {
+  const { db } = await requirePlatformAdmin();
+
+  const schoolId = field(formData, 'school_id');
+  const targetStatus = field(formData, 'next_status') === 'trial' ? 'trial' : 'active';
+  if (!schoolId) redirect('/platform?error=' + encodeURIComponent('Établissement invalide'));
+
+  const { error } = await db.rpc('saas_transition_school_status', {
+    p_school_id: schoolId,
+    p_next_status: targetStatus,
+    p_reason: 'Activation contrôlée CTO',
+  });
+
+  if (error) {
+    redirect('/platform?error=' + encodeURIComponent(error.message));
+  }
+
+  revalidatePath('/platform');
+  revalidatePath('/school/dashboard');
+  redirect('/platform?saved=activated');
 }
 
 export async function updateSchoolEnabledModules(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-  const admin = await db.rpc('is_platform_admin');
-  if (admin.error || admin.data !== true) redirect('/school/dashboard');
+  const { db, user } = await requirePlatformAdmin();
 
-  const school_id = field(formData, 'school_id');
+  const schoolId = field(formData, 'school_id');
   const modulesRaw = formData.getAll('modules').map((v) => String(v));
   const enabled_modules = Array.from(new Set(['M01', 'M02', ...modulesRaw]));
+
+  const { data: agreement } = await db
+    .from('saas_commercial_agreements')
+    .select('id, included_modules, optional_modules')
+    .eq('school_id', schoolId)
+    .eq('status', 'validated')
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (agreement) {
+    const allowed = new Set(['M01', 'M02', ...(agreement.included_modules ?? []), ...(agreement.optional_modules ?? [])]);
+    const disallowed = enabled_modules.filter((m) => !allowed.has(m));
+    if (disallowed.length > 0) {
+      redirect('/platform?error=' + encodeURIComponent(`Modules hors accord commercial : ${disallowed.join(', ')}`));
+    }
+  }
 
   const { error } = await db
     .from('schools')
     .update({ enabled_modules })
-    .eq('id', school_id);
+    .eq('id', schoolId);
+
+  if (error) {
+    redirect('/platform?error=' + encodeURIComponent(error.message));
+  }
+
+  try {
+    await recordCriticalAudit(db, {
+      school_id: schoolId,
+      actor_user_id: user.id,
+      action_code: 'SAAS_SCHOOL_MODULES_UPDATED',
+      entity_type: 'school',
+      entity_id: schoolId,
+      metadata: { enabled_modules, result: 'success' },
+    });
+  } catch (err) {
+    redirect('/platform?error=' + encodeURIComponent(err instanceof Error ? err.message : 'Erreur audit'));
+  }
 
   revalidatePath('/platform');
-  redirect('/platform' + (error ? '?error=' + encodeURIComponent(error.message) : '?saved=modules'));
+  redirect('/platform?saved=modules');
 }
 
 export async function createSaasSubscription(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-  const admin = await db.rpc('is_platform_admin');
-  if (admin.error || admin.data !== true) redirect('/school/dashboard');
+  const { db } = await requirePlatformAdmin();
 
-  const school_id = field(formData, 'school_id');
-  const plan_id = field(formData, 'plan_id');
-  const starts_on = field(formData, 'starts_on');
-  const ends_on = field(formData, 'ends_on');
+  const schoolId = field(formData, 'school_id');
+  const planId = field(formData, 'plan_id');
+  const agreementId = field(formData, 'agreement_id') || null;
+  const startsOn = field(formData, 'starts_on');
+  const endsOn = field(formData, 'ends_on');
+  const currencyCode = (field(formData, 'currency_code') || 'MAD').toUpperCase();
+
+  if (!schoolId || !planId || !startsOn || !endsOn || endsOn <= startsOn) {
+    redirect('/platform?error=' + encodeURIComponent('Paramètres abonnement invalides'));
+  }
 
   const { data: plan } = await db
     .from('saas_plans')
     .select('id, price_cents, is_trial_plan')
-    .eq('id', plan_id)
+    .eq('id', planId)
     .single();
-
-  if (!plan) redirect('/platform?error=Plan+introuvable');
+  if (!plan) redirect('/platform?error=' + encodeURIComponent('Plan introuvable'));
 
   const trialCheck = validateSaasTrialZeroRule(
     plan.price_cents,
@@ -124,96 +248,429 @@ export async function createSaasSubscription(formData: FormData) {
     redirect('/platform?error=' + encodeURIComponent(trialCheck.reason ?? 'Règle essai invalide'));
   }
 
-  const { data: sub, error: subErr } = await db
-    .from('saas_subscriptions')
-    .insert({
-      school_id,
-      plan_id,
-      status: plan.is_trial_plan ? 'trial' : 'active',
-      starts_on,
-      ends_on,
-      auto_renew: true,
-    })
-    .select('id')
-    .single();
-
-  if (subErr || !sub) {
-    redirect('/platform?error=' + encodeURIComponent(subErr?.message ?? 'Erreur abonnement'));
-  }
-
-  const invNumber = `SAAS-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
-  await db.from('saas_invoices').insert({
-    school_id,
-    subscription_id: sub.id,
-    invoice_number: invNumber,
-    period_start: starts_on,
-    period_end: ends_on,
-    amount_cents: plan.is_trial_plan ? 0 : plan.price_cents,
-    paid_cents: 0,
-    status: plan.is_trial_plan ? 'paid' : 'issued',
+  const { data, error } = await db.rpc('saas_create_subscription_with_invoice', {
+    p_school_id: schoolId,
+    p_plan_id: planId,
+    p_starts_on: startsOn,
+    p_ends_on: endsOn,
+    p_agreement_id: agreementId,
+    p_currency_code: currencyCode,
   });
+
+  if (error || !data) {
+    redirect('/platform?error=' + encodeURIComponent(error?.message ?? 'Création abonnement/facture échouée'));
+  }
 
   revalidatePath('/platform');
   redirect('/platform?saved=subscription');
 }
 
 export async function recordSaasPayment(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-  const admin = await db.rpc('is_platform_admin');
-  if (admin.error || admin.data !== true) redirect('/school/dashboard');
+  const { db } = await requirePlatformAdmin();
 
-  const saas_invoice_id = field(formData, 'saas_invoice_id');
-  const amount_cents = Number(field(formData, 'amount_cents'));
+  const saasInvoiceId = field(formData, 'saas_invoice_id');
+  const amountCents = Number(field(formData, 'amount_cents'));
+  const currencyCode = (field(formData, 'currency_code') || 'MAD').toUpperCase();
   const method = field(formData, 'method') || 'transfer';
   const reference = field(formData, 'reference') || null;
+  const idempotencyKey = field(formData, 'idempotency_key') || crypto.randomUUID();
 
-  const { data: inv } = await db
-    .from('saas_invoices')
-    .select('id, amount_cents, paid_cents')
-    .eq('id', saas_invoice_id)
-    .single();
-
-  if (!inv || amount_cents <= 0) {
-    redirect('/platform?error=Facture+SaaS+invalide');
+  if (!saasInvoiceId || !Number.isSafeInteger(amountCents) || amountCents <= 0) {
+    redirect('/platform?error=' + encodeURIComponent('Montant ou facture SaaS invalide'));
+  }
+  if (!/^[A-Z]{3}$/.test(currencyCode)) {
+    redirect('/platform?error=' + encodeURIComponent('Code devise invalide'));
   }
 
-  const { error: payErr } = await db.from('saas_payments').insert({
-    saas_invoice_id,
-    amount_cents,
-    idempotency_key: crypto.randomUUID(),
-    method,
-    reference,
-    recorded_by: user.id,
+  const { error } = await db.rpc('saas_record_payment', {
+    p_invoice_id: saasInvoiceId,
+    p_amount_cents: amountCents,
+    p_currency_code: currencyCode,
+    p_method: method,
+    p_reference: reference,
+    p_idempotency_key: idempotencyKey,
   });
 
-  if (payErr) {
-    redirect('/platform?error=' + encodeURIComponent(payErr.message));
+  if (error) {
+    redirect('/platform?error=' + encodeURIComponent(error.message));
   }
-
-  const nextPaid = Math.min(inv.amount_cents, inv.paid_cents + amount_cents);
-  const nextStatus = nextPaid >= inv.amount_cents ? 'paid' : 'partial';
-  await db
-    .from('saas_invoices')
-    .update({ paid_cents: nextPaid, status: nextStatus })
-    .eq('id', saas_invoice_id);
 
   revalidatePath('/platform');
   redirect('/platform?saved=payment');
 }
 
+export async function createSaasProspect(formData: FormData) {
+  const { db, user } = await requirePlatformAdmin();
+
+  const schoolName = field(formData, 'school_name');
+  const contactName = field(formData, 'contact_name');
+  const contactEmail = field(formData, 'contact_email');
+  const contactPhone = field(formData, 'contact_phone');
+  const city = field(formData, 'city');
+  const notes = field(formData, 'notes');
+
+  if (schoolName.length < 2 || contactName.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
+    redirect('/platform?error=' + encodeURIComponent('Informations du prospect invalides'));
+  }
+
+  const { data: prospect, error } = await db
+    .from('saas_prospects')
+    .insert({
+      school_name: schoolName,
+      contact_name: contactName,
+      contact_email: contactEmail,
+      contact_phone: contactPhone || null,
+      city: city || null,
+      notes: notes || null,
+      stage: 'lead',
+    })
+    .select('id')
+    .single();
+
+  if (error || !prospect) {
+    redirect('/platform?error=' + encodeURIComponent(error?.message ?? 'Erreur création prospect'));
+  }
+
+  try {
+    await recordCriticalAudit(db, {
+      school_id: null,
+      actor_user_id: user.id,
+      action_code: 'SAAS_PROSPECT_CREATED',
+      entity_type: 'saas_prospect',
+      entity_id: prospect.id,
+      metadata: { school_name: schoolName, stage: 'lead', result: 'success' },
+    });
+  } catch (err) {
+    redirect('/platform?error=' + encodeURIComponent(err instanceof Error ? err.message : 'Erreur audit'));
+  }
+
+  revalidatePath('/platform');
+  redirect('/platform?saved=prospect-created');
+}
+
+export async function updateSaasProspectDetails(formData: FormData) {
+  const { db, user } = await requirePlatformAdmin();
+
+  const id = field(formData, 'id');
+  const schoolName = field(formData, 'school_name');
+  const contactName = field(formData, 'contact_name');
+  const contactEmail = field(formData, 'contact_email');
+  const contactPhone = field(formData, 'contact_phone');
+  const city = field(formData, 'city');
+  const notes = field(formData, 'notes');
+
+  if (!id || schoolName.length < 2 || contactName.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
+    redirect('/platform?error=' + encodeURIComponent('Modification prospect invalide'));
+  }
+
+  const { error } = await db
+    .from('saas_prospects')
+    .update({
+      school_name: schoolName,
+      contact_name: contactName,
+      contact_email: contactEmail,
+      contact_phone: contactPhone || null,
+      city: city || null,
+      notes: notes || null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', id);
+
+  if (error) {
+    redirect('/platform?error=' + encodeURIComponent(error.message));
+  }
+
+  try {
+    await recordCriticalAudit(db, {
+      school_id: null,
+      actor_user_id: user.id,
+      action_code: 'SAAS_PROSPECT_UPDATED',
+      entity_type: 'saas_prospect',
+      entity_id: id,
+      metadata: { school_name: schoolName, city, result: 'success' },
+    });
+  } catch (err) {
+    redirect('/platform?error=' + encodeURIComponent(err instanceof Error ? err.message : 'Erreur audit'));
+  }
+
+  revalidatePath('/platform');
+  redirect('/platform?saved=prospect-updated');
+}
+
 export async function updateProspectStage(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-  const admin = await db.rpc('is_platform_admin');
-  if (admin.error || admin.data !== true) redirect('/school/dashboard');
+  const { db, user } = await requirePlatformAdmin();
 
   const id = field(formData, 'id');
   const stage = field(formData, 'stage');
-  await db.from('saas_prospects').update({ stage }).eq('id', id);
+  const note = field(formData, 'note') || null;
+  const allowed = ['lead', 'qualified', 'proposal', 'won', 'lost'];
+  if (!id || !allowed.includes(stage)) redirect('/platform?error=' + encodeURIComponent('Statut prospect invalide'));
+
+  const { data: before } = await db.from('saas_prospects').select('stage').eq('id', id).single();
+  const { error } = await db
+    .from('saas_prospects')
+    .update({ stage, updated_at: new Date().toISOString() })
+    .eq('id', id);
+
+  if (error) {
+    redirect('/platform?error=' + encodeURIComponent(error.message));
+  }
+
+  if (before) {
+    const { error: eventErr } = await db.from('saas_prospect_events').insert({
+      prospect_id: id,
+      from_stage: before.stage,
+      to_stage: stage,
+      note,
+      actor_user_id: user.id,
+    });
+    if (eventErr) {
+      redirect('/platform?error=' + encodeURIComponent('Historique prospect impossible : ' + eventErr.message));
+    }
+  }
 
   revalidatePath('/platform');
   redirect('/platform?saved=prospect');
+}
+
+export async function createCommercialAgreement(formData: FormData) {
+  const { db, user } = await requirePlatformAdmin();
+
+  const prospectId = field(formData, 'prospect_id') || null;
+  const schoolId = field(formData, 'school_id') || null;
+  const planId = field(formData, 'plan_id');
+  const currencyCode = (field(formData, 'currency_code') || 'MAD').toUpperCase();
+  const discountCents = Number(field(formData, 'discount_cents') || '0');
+  const startsOn = field(formData, 'starts_on');
+  const endsOn = field(formData, 'ends_on');
+  const billingCycleMonths = Number(field(formData, 'billing_cycle_months') || '12');
+  const optionalModules = formData.getAll('optional_modules').map((v) => String(v));
+  const terms = field(formData, 'terms') || null;
+
+  const { data: plan } = await db
+    .from('saas_plans')
+    .select('id, price_cents, is_trial_plan, included_modules')
+    .eq('id', planId)
+    .single();
+
+  if (!plan) {
+    redirect('/platform?error=' + encodeURIComponent('Offre introuvable pour l’accord commercial'));
+  }
+
+  const calc = calculateCommercialAgreement({
+    planPriceCents: plan.price_cents,
+    isTrialPlan: plan.is_trial_plan,
+    includedModules: plan.included_modules ?? ['M01', 'M02', 'M03'],
+    optionalModules,
+    optionalModulePricesCents: OPTIONAL_MODULE_PRICES_CENTS,
+    discountCents,
+    currencyCode,
+    startsOn,
+    endsOn,
+    billingCycleMonths,
+  });
+
+  if (!calc.valid) {
+    redirect('/platform?error=' + encodeURIComponent(calc.reason ?? 'Calcul accord invalide'));
+  }
+
+  const reference = `AGR-${new Date().getFullYear()}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
+  const { data: agreement, error } = await db
+    .from('saas_commercial_agreements')
+    .insert({
+      prospect_id: prospectId,
+      school_id: schoolId,
+      plan_id: planId,
+      reference,
+      currency_code: calc.currencyCode,
+      base_amount_cents: calc.baseAmountCents,
+      options_amount_cents: calc.optionsAmountCents,
+      discount_cents: calc.discountCents,
+      agreed_amount_cents: calc.agreedAmountCents,
+      included_modules: plan.included_modules ?? ['M01', 'M02', 'M03'],
+      optional_modules: optionalModules,
+      starts_on: startsOn,
+      ends_on: endsOn,
+      billing_cycle_months: billingCycleMonths,
+      terms,
+      status: 'draft',
+      created_by: user.id,
+    })
+    .select('id')
+    .single();
+
+  if (error || !agreement) {
+    redirect('/platform?error=' + encodeURIComponent(error?.message ?? 'Erreur création accord'));
+  }
+
+  try {
+    await recordCriticalAudit(db, {
+      school_id: schoolId,
+      actor_user_id: user.id,
+      action_code: 'SAAS_AGREEMENT_CREATED',
+      entity_type: 'saas_commercial_agreement',
+      entity_id: agreement.id,
+      metadata: { reference, agreed_amount_cents: calc.agreedAmountCents, currency_code: calc.currencyCode, result: 'success' },
+    });
+  } catch (err) {
+    redirect('/platform?error=' + encodeURIComponent(err instanceof Error ? err.message : 'Erreur audit'));
+  }
+
+  revalidatePath('/platform');
+  redirect('/platform?saved=agreement-created');
+}
+
+export async function validateCommercialAgreement(formData: FormData) {
+  const { db, user } = await requirePlatformAdmin();
+  const agreementId = field(formData, 'agreement_id');
+  if (!agreementId) redirect('/platform?error=' + encodeURIComponent('Accord invalide'));
+
+  const { data: agreement, error } = await db
+    .from('saas_commercial_agreements')
+    .update({
+      status: 'validated',
+      validated_by: user.id,
+      validated_at: new Date().toISOString(),
+    })
+    .eq('id', agreementId)
+    .eq('status', 'draft')
+    .select('id, school_id')
+    .single();
+
+  if (error || !agreement) {
+    redirect('/platform?error=' + encodeURIComponent(error?.message ?? 'Validation accord impossible'));
+  }
+
+  try {
+    await recordCriticalAudit(db, {
+      school_id: agreement.school_id,
+      actor_user_id: user.id,
+      action_code: 'SAAS_AGREEMENT_VALIDATED',
+      entity_type: 'saas_commercial_agreement',
+      entity_id: agreement.id,
+      metadata: { status: 'validated', result: 'success' },
+    });
+  } catch (err) {
+    redirect('/platform?error=' + encodeURIComponent(err instanceof Error ? err.message : 'Erreur audit'));
+  }
+
+  revalidatePath('/platform');
+  redirect('/platform?saved=agreement-validated');
+}
+
+export async function convertProspectToSchool(formData: FormData) {
+  const { db } = await requirePlatformAdmin();
+
+  const prospectId = field(formData, 'prospect_id');
+  const schoolName = field(formData, 'school_name');
+  const schoolCode = field(formData, 'school_code').toLowerCase();
+  const city = field(formData, 'city') || null;
+  const agreementId = field(formData, 'agreement_id') || null;
+
+  if (!prospectId || schoolName.length < 2 || !/^[a-z0-9-]+$/i.test(schoolCode)) {
+    redirect('/platform?error=' + encodeURIComponent('Paramètres conversion prospect invalides'));
+  }
+
+  const { error } = await db.rpc('saas_convert_prospect_to_school', {
+    p_prospect_id: prospectId,
+    p_school_name: schoolName,
+    p_school_code: schoolCode,
+    p_city: city,
+    p_agreement_id: agreementId,
+  });
+
+  if (error) {
+    redirect('/platform?error=' + encodeURIComponent(error.message));
+  }
+
+  revalidatePath('/platform');
+  redirect('/platform?saved=prospect-converted');
+}
+
+export async function prepareOwnerInvitation(formData: FormData) {
+  const { db } = await requirePlatformAdmin();
+
+  const schoolId = field(formData, 'school_id');
+  const firstName = field(formData, 'first_name');
+  const lastName = field(formData, 'last_name');
+  const email = field(formData, 'email').toLowerCase();
+
+  if (!schoolId || firstName.length < 2 || lastName.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    redirect('/platform?error=' + encodeURIComponent('Informations propriétaire invalides'));
+  }
+
+  const { error } = await db.rpc('saas_manage_owner_invitation', {
+    p_action: 'prepare',
+    p_school_id: schoolId,
+    p_email: email,
+    p_first_name: firstName,
+    p_last_name: lastName,
+  });
+
+  if (error) {
+    redirect('/platform?error=' + encodeURIComponent(error.message));
+  }
+
+  revalidatePath('/platform');
+  redirect('/platform?saved=owner-invitation-prepared');
+}
+
+export async function sendOwnerInvitation(formData: FormData) {
+  const { db } = await requirePlatformAdmin();
+
+  const schoolId = field(formData, 'school_id');
+  const email = field(formData, 'email').toLowerCase();
+  const isResend = field(formData, 'resend') === 'true';
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!supabaseUrl || !serviceRoleKey) {
+    redirect(
+      '/platform?error=' +
+        encodeURIComponent('Envoi réel impossible : SUPABASE_SERVICE_ROLE_KEY et configuration SMTP serveur requises')
+    );
+  }
+
+  const adminClient = createClient(supabaseUrl, serviceRoleKey, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
+
+  const { error: inviteErr } = await adminClient.auth.admin.inviteUserByEmail(email, {
+    data: { school_id: schoolId, role: 'owner' },
+  });
+  if (inviteErr) {
+    redirect('/platform?error=' + encodeURIComponent('Erreur Supabase Auth Admin : ' + inviteErr.message));
+  }
+
+  const { error } = await db.rpc('saas_manage_owner_invitation', {
+    p_action: isResend ? 'resend' : 'mark_sent',
+    p_school_id: schoolId,
+    p_email: email,
+  });
+
+  if (error) {
+    redirect('/platform?error=' + encodeURIComponent(error.message));
+  }
+
+  revalidatePath('/platform');
+  redirect('/platform?saved=' + (isResend ? 'owner-invitation-resent' : 'owner-invitation-sent'));
+}
+
+export async function revokeOwnerInvitation(formData: FormData) {
+  const { db } = await requirePlatformAdmin();
+  const schoolId = field(formData, 'school_id');
+  const email = field(formData, 'email').toLowerCase();
+
+  const { error } = await db.rpc('saas_manage_owner_invitation', {
+    p_action: 'revoke',
+    p_school_id: schoolId,
+    p_email: email,
+  });
+
+  if (error) {
+    redirect('/platform?error=' + encodeURIComponent(error.message));
+  }
+
+  revalidatePath('/platform');
+  redirect('/platform?saved=owner-invitation-revoked');
 }

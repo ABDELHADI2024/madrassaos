@@ -3,7 +3,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 async function globalSetup(config: FullConfig) {
-  const { baseURL } = config.projects[0].use ?? {};
+  const { baseURL } = config.projects[0]?.use ?? {};
   const email = process.env.E2E_OWNER_EMAIL;
   const password = process.env.E2E_OWNER_PASSWORD;
 

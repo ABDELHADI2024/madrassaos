@@ -117,7 +117,7 @@ export default async function SchoolDashboardPage({
           <h2 className="text-base font-semibold text-[#10243A]">Journal d&apos;audit récent</h2>
           <div className="space-y-2 text-xs">
             {(auditLogs ?? []).map((log) => (
-              <div key={log.id} className="flex items-center justify-between rounded-lg border border-[#DCE4ED] p-2.5">
+              <div key={log.id} className="flex flex-wrap items-center justify-between gap-1 rounded-lg border border-[#DCE4ED] p-2.5">
                 <span className="font-semibold text-[#10243A]">{log.action_code} ({log.entity_type})</span>
                 <span className="text-slate-500">{new Date(log.created_at).toLocaleString('fr-FR')}</span>
               </div>

@@ -80,6 +80,21 @@ export interface TranslationDictionary {
     visaRequired: string;
     publishSnapshot: string;
   };
+  platform: {
+    consoleTitle: string;
+    commercialAgreements: string;
+    validateAgreement: string;
+    convertProspect: string;
+    activateSchool: string;
+    reactivateSchool: string;
+    suspendSchool: string;
+    ownerInvitation: string;
+    sendInvitation: string;
+    resendInvitation: string;
+    revokeInvitation: string;
+    currencyCode: string;
+    moduleNotSubscribed: string;
+  };
 }
 
 export const dictionaries: Record<Locale, TranslationDictionary> = {
@@ -163,6 +178,21 @@ export const dictionaries: Record<Locale, TranslationDictionary> = {
       visaRequired: 'Visa de direction requis avant publication',
       publishSnapshot: 'Publier le cliché',
     },
+    platform: {
+      consoleTitle: 'Console Opérateur Plateforme',
+      commercialAgreements: 'Accords commerciaux & Options',
+      validateAgreement: "Valider l'accord",
+      convertProspect: 'Convertir en établissement',
+      activateSchool: 'Vérifier & activer',
+      reactivateSchool: 'Vérifier & réactiver',
+      suspendSchool: 'Suspendre',
+      ownerInvitation: 'Invitation propriétaire',
+      sendInvitation: 'Envoyer',
+      resendInvitation: 'Renvoyer',
+      revokeInvitation: 'Révoquer',
+      currencyCode: 'Devise',
+      moduleNotSubscribed: 'Module non souscrit pour cet établissement',
+    },
   },
   ar: {
     common: {
@@ -244,6 +274,21 @@ export const dictionaries: Record<Locale, TranslationDictionary> = {
       visaRequired: 'تأشيرة الإدارة مطلوبة قبل النشر',
       publishSnapshot: 'نشر النسخة',
     },
+    platform: {
+      consoleTitle: 'وحدة تحكم مشغل المنصة',
+      commercialAgreements: 'الاتفاقيات التجارية والخيارات',
+      validateAgreement: 'المصادقة على الاتفاقية',
+      convertProspect: 'تحويل إلى مؤسسة',
+      activateSchool: 'التحقق والتفعيل',
+      reactivateSchool: 'التحقق وإعادة التفعيل',
+      suspendSchool: 'تعليق',
+      ownerInvitation: 'دعوة المالك',
+      sendInvitation: 'إرسال',
+      resendInvitation: 'إعادة إرسال',
+      revokeInvitation: 'إلغاء الدعوة',
+      currencyCode: 'العملة',
+      moduleNotSubscribed: 'الوحدة غير مشترك بها لهذه المؤسسة',
+    },
   },
   en: {
     common: {
@@ -324,6 +369,21 @@ export const dictionaries: Record<Locale, TranslationDictionary> = {
       reportCards: 'Versioned report cards',
       visaRequired: 'Director visa required before publishing',
       publishSnapshot: 'Publish snapshot',
+    },
+    platform: {
+      consoleTitle: 'Platform Operator Console',
+      commercialAgreements: 'Commercial Agreements & Options',
+      validateAgreement: 'Validate agreement',
+      convertProspect: 'Convert to school',
+      activateSchool: 'Verify & activate',
+      reactivateSchool: 'Verify & reactivate',
+      suspendSchool: 'Suspend',
+      ownerInvitation: 'Owner invitation',
+      sendInvitation: 'Send',
+      resendInvitation: 'Resend',
+      revokeInvitation: 'Revoke',
+      currencyCode: 'Currency',
+      moduleNotSubscribed: 'Module not subscribed for this school',
     },
   },
 };

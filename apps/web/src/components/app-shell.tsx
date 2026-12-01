@@ -241,29 +241,29 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
 
       {/* Main Content */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white/95 px-4 backdrop-blur lg:px-6">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white/95 px-2.5 sm:px-4 lg:px-6 backdrop-blur">
+          <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
             <button
               ref={menuButton}
               aria-expanded={mobileOpen}
               aria-label="Open menu"
               onClick={() => setMobileOpen(true)}
-              className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 lg:hidden"
+              className="shrink-0 rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <span className="text-sm font-semibold text-slate-800">{t.common.appName}</span>
+            <span className="truncate text-xs font-semibold text-slate-800 sm:text-sm">{t.common.appName}</span>
           </div>
 
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1">
-              <Globe className="h-3.5 w-3.5 text-slate-500" />
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+            <div className="flex items-center gap-0.5 sm:gap-1 rounded-lg border border-slate-200 bg-slate-50 px-1.5 py-1 sm:px-2">
+              <Globe className="hidden h-3.5 w-3.5 text-slate-500 sm:block" />
               {(['fr', 'ar', 'en'] as Locale[]).map((l) => (
                 <button
                   key={l}
                   onClick={() => setLocale(l)}
                   className={cn(
-                    'rounded px-1.5 py-0.5 text-xs font-semibold uppercase transition-colors',
+                    'rounded px-1 sm:px-1.5 py-0.5 text-[11px] sm:text-xs font-semibold uppercase transition-colors',
                     locale === l ? 'bg-teal-700 text-white' : 'text-slate-600 hover:bg-slate-200'
                   )}
                 >
@@ -271,7 +271,16 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
                 </button>
               ))}
             </div>
-            {session ? <form action={logout} className="flex items-center gap-3"><span className="hidden max-w-40 truncate text-sm font-medium sm:block">{session.name}</span><button className="rounded-lg border px-3 py-2 text-xs font-semibold">Déconnexion</button></form> : <Link href="/auth/login">{t.auth.signIn}</Link>}
+            {session ? (
+              <form action={logout} className="flex items-center gap-2 sm:gap-3">
+                <span className="hidden max-w-40 truncate text-sm font-medium sm:block">{session.name}</span>
+                <button className="rounded-lg border px-2 py-1.5 text-[11px] font-semibold sm:px-3 sm:py-2 sm:text-xs">
+                  Déconnexion
+                </button>
+              </form>
+            ) : (
+              <Link href="/auth/login" className="text-xs font-semibold sm:text-sm">{t.auth.signIn}</Link>
+            )}
           </div>
         </header>
 

@@ -44,7 +44,7 @@ test.describe('Recette Propriétaire — Test 7 : Déconnexion', () => {
     ['laptop', 1366, 768],
     ['tablet', 768, 1024],
     ['mobile', 390, 844],
-  ]) {
+  ] as const) {
     test(`Déconnexion effective — ${name} (${width}×${height})`, async ({ browser }) => {
       if (!isStorageStateAvailable()) {
         test.skip(true, 'Session authentifiée non disponible (E2E_OWNER_PASSWORD manquant)');

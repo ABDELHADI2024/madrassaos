@@ -11,7 +11,7 @@ if (fs.existsSync(envTestLocal)) {
     if (trimmed && !trimmed.startsWith('#') && trimmed.includes('=')) {
       const [key, ...valueParts] = trimmed.split('=');
       const value = valueParts.join('=');
-      if (!process.env[key.trim()]) {
+      if (key && !process.env[key.trim()]) {
         process.env[key.trim()] = value;
       }
     }
