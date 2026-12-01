@@ -617,7 +617,7 @@ BEGIN
   )
   VALUES (
     p_school_id, p_plan_id, p_agreement_id,
-    CASE WHEN v_plan.is_trial_plan THEN 'trial'::public.subscription_status ELSE 'active'::public.subscription_status END,
+    CASE WHEN v_plan.is_trial_plan THEN 'trial'::public.subscription_status ELSE 'suspended'::public.subscription_status END,
     p_starts_on, p_ends_on, true, v_currency, v_amount
   )
   RETURNING id INTO v_sub_id;
@@ -969,3 +969,26 @@ REVOKE ALL ON FUNCTION public.tg_guard_school_commercial_fields() FROM PUBLIC, a
 DROP TRIGGER IF EXISTS trg_school_commercial_fields ON public.schools;
 CREATE TRIGGER trg_school_commercial_fields BEFORE UPDATE ON public.schools
 FOR EACH ROW EXECUTE FUNCTION public.tg_guard_school_commercial_fields();
+
+CREATE OR REPLACE FUNCTION public.saas_update_school_modules(p_school_id uuid, p_modules text[])
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE v_school public.schools%ROWTYPE; v_allowed text[]; v_modules text[];
+BEGIN
+  IF auth.uid() IS NULL OR NOT public.is_platform_admin() THEN RAISE EXCEPTION 'FORBIDDEN_PLATFORM_ADMIN_REQUIRED'; END IF;
+  SELECT * INTO v_school FROM public.schools WHERE id=p_school_id FOR UPDATE;
+  IF NOT FOUND THEN RAISE EXCEPTION 'SCHOOL_NOT_FOUND'; END IF;
+  IF v_school.status='archived' THEN RAISE EXCEPTION 'SCHOOL_ARCHIVED'; END IF;
+  SELECT ARRAY['M01','M02']::text[] || a.included_modules || a.optional_modules INTO v_allowed
+    FROM public.saas_subscriptions s JOIN public.saas_commercial_agreements a ON a.id=s.agreement_id
+    WHERE s.school_id=p_school_id AND a.school_id=p_school_id AND a.status='validated' AND s.status<>'cancelled'
+    ORDER BY s.created_at DESC LIMIT 1;
+  IF v_allowed IS NULL THEN RAISE EXCEPTION 'VALIDATED_AGREEMENT_REQUIRED'; END IF;
+  SELECT ARRAY(SELECT DISTINCT m FROM unnest(ARRAY['M01','M02']::text[] || coalesce(p_modules,ARRAY[]::text[])) AS t(m) ORDER BY m) INTO v_modules;
+  IF NOT (v_allowed @> v_modules) THEN RAISE EXCEPTION 'MODULES_OUTSIDE_AGREEMENT'; END IF;
+  UPDATE public.schools SET enabled_modules=v_modules WHERE id=p_school_id;
+  INSERT INTO public.audit_logs(domain,school_id,actor_user_id,action_code,entity_type,entity_id,metadata)
+  VALUES ('saas',p_school_id,public._saas_actor_profile_id(),'SAAS_SCHOOL_MODULES_UPDATED','school',p_school_id::text,jsonb_build_object('enabled_modules',v_modules));
+END;
+$$;
+REVOKE ALL ON FUNCTION public.saas_update_school_modules(uuid,text[]) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.saas_update_school_modules(uuid,text[]) TO authenticated;
