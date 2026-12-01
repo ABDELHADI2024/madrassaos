@@ -71,12 +71,12 @@ export async function setPasswordAction(formData: FormData): Promise<void> {
     redirect('/auth/set-password?' + query.toString());
   }
 
-  const requestedNext = next && ALLOWED_NEXT.has(next) ? next : '/school/dashboard';
+  const requestedNext = school_id ? '/auth/accept-invitation' : (next && ALLOWED_NEXT.has(next) ? next : '/auth/continue');
   const target = new URL(requestedNext, 'http://localhost');
   if (school_id) {
     target.searchParams.set('school_id', school_id);
   }
   target.searchParams.set('welcome', 'owner');
   if (lang) target.searchParams.set('lang', lang);
-  redirect(target.toString());
+  redirect(target.pathname + target.search);
 }
