@@ -149,7 +149,7 @@ pnpm dev:web
 ## GitHub Sync Verification
 - **Repo**: https://github.com/ABDELHADI2024/madrassaos
 - **Branche applicative**: `dev/kilo/chantier-01-cto-04` (commit `9783810`, poussée, non fusionné dans main)
-- **Branche d'intégration**: `dev/supabase-live-baseline-integration` (depuis `origin/dev/supabase-live-baseline` = `43bf5b1`, en cours de push)
+- **Branche d'intégration**: `dev/supabase-live-baseline-integration` (depuis `origin/dev/supabase-live-baseline` = `43bf5b1`, poussée)
 - **Branche schéma**: `dev/supabase-schema-baseline` (commit `14658c7`, poussée)
 - **Commit source CTO 03**: `9c8de30`
 - **CTO Correctif 01 + 03 présent**: ✅
@@ -161,18 +161,17 @@ pnpm dev:web
 ## Résumé Mission Globale (CTO 04 + DEV-04 + Global)
 - **Verdict global**: GO WITH RESERVATIONS
 - **M1 Récupération référentiel**: ✅ PASS — `dev/supabase-live-baseline` trouvée, 15 patches lus, rapports DEV-07 lus
-- **M2 Consolidation SQL**: ✅ PASS — Branche d'intégration créée, 15 patches identifiés, appli 9783810 intégrée
-- **M3 Finalisation Auth**: ✅ PASS — Callback gere token_hash/verifyOtp + PKCE, 26 tests PASS
-- **M4 Sécurité et workflow commercial**: ✅ PASS — Application cohérente avec patches DEV, 6 RPCs, triggers anti-bypass
-- **M5 Validation**: ✅ PASS — typecheck/lint/test/build:web tous PASS
-- **M6 Couverture fonctionnelle**: ⚠️ PARTIAL — 54 routes sur ~244 sous-modules, lacunes HR/PIL/DOC
-- **M7 Publication**: 🔄 EN COURS
+- **M2 Consolidation SQL**: ✅ PASS — Branche d'intégration créée, 15 migrations créées (20261201180000 à 180014), script 00-RECONCILIATION-DEV.sql préparé
+- **M3 Finalisation Auth**: ✅ PASS — Callback gere token_hash/verifyOtp + PKCE, page /auth/set-password implémentée, 26 tests web PASS
+- **M4 Sécurité et workflow commercial**: ✅ PASS — Application cohérente avec patches DEV, 6 RPCs, triggers anti-bypass, réservation idempotente
+- **M5 Validation**: ✅ PASS — typecheck/lint/test/build:web tous PASS, aucune régression
+- **M6 Couverture fonctionnelle**: ⚠️ PARTIAL — Matrice 244 sous-modules (rapport 14-MATRICE-244-SOUSMODULES.md): 83 CODE_VERIFIED, 100 PARTIAL, 61 NOT_IMPLEMENTED; lacunes HR/PIL/DOC
+- **M7 Publication**: ✅ TERMINÉ — Tous les rapports et artefacts publiés sur `dev/supabase-live-baseline-integration`
 
 - **Rapports CTO 04**: `reports/CHANTIER-01-CTO-04/` (poussés)
 - **Rapports DEV-04**: `supabase/baseline/` + `reports/DEV-04/` (poussés)
-- **Rapports Mission Globale**: `reports/MISSION-GLOBALE-SMS-PRO/` (14 rapports + RESULTATS.json)
-- **Correctif CTO04 SQL**: 3 fonctions SECURITY DEFINER protégées par `is_platform_admin()`
-- **Consolidation SQL**: `supabase/live-baseline/patches/` sur `dev/supabase-live-baseline-integration`, 15 patches identifiés
+- **Rapports Mission Globale**: `reports/MISSION-GLOBALE-SMS-PRO/` (15 rapports + RESULTATS.json)
+- **Correctif CTO04 SQL**: 15 migrations créées sur `dev/supabase-live-baseline-integration`, script de réconciliation préparé
 - **Réserves**: SQL/E2E validation BLOCKED, 19ème correction non confirmée, 8 fonctions SECURITY DEFINER sur anon non vérifiées, couverture HR/PIL/DOC faible
 
 ---

@@ -1,0 +1,7 @@
+-- CHANTIER 01 — CORRECTIF CTO 04
+-- Patch 10/15 : school-roles-restrict-system-mutations.sql
+-- Politiques restrictives sur school_roles (rôles système protégés).
+
+CREATE POLICY school_roles_guard_insert ON public.school_roles AS RESTRICTIVE FOR INSERT TO authenticated WITH CHECK (public.is_platform_admin() OR (origin='custom' AND NOT is_sensitive AND lower(btrim(code)) NOT IN ('owner','super_admin','director','school_admin')) OR (public.is_strict_school_owner(school_id) AND origin='custom' AND lower(btrim(code)) NOT IN ('owner','super_admin','director','school_admin')));
+CREATE POLICY school_roles_guard_update ON public.school_roles AS RESTRICTIVE FOR UPDATE TO authenticated USING (public.is_platform_admin() OR (origin='custom' AND lower(btrim(code)) NOT IN ('owner','super_admin','director','school_admin') AND (NOT is_sensitive OR public.is_strict_school_owner(school_id)))) WITH CHECK (public.is_platform_admin() OR (origin='custom' AND lower(btrim(code)) NOT IN ('owner','super_admin','director','school_admin') AND (NOT is_sensitive OR public.is_strict_school_owner(school_id))));
+CREATE POLICY school_roles_guard_delete ON public.school_roles AS RESTRICTIVE FOR DELETE TO authenticated USING (public.is_platform_admin() OR (origin='custom' AND lower(btrim(code)) NOT IN ('owner','super_admin','director','school_admin') AND (NOT is_sensitive OR public.is_strict_school_owner(school_id))));
