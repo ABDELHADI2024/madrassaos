@@ -907,15 +907,15 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.tg_block_commercial_history_mutation() FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.tg_guard_owner_invitation_transition() FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.tg_guard_school_activation() FROM PUBLIC;
-REVOKE ALL ON FUNCTION public._saas_actor_profile_id() FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.saas_transition_school_status(UUID, public.school_status, TEXT) FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.saas_record_payment(UUID, INTEGER, CHAR(3), public.payment_method, TEXT, TEXT) FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.saas_create_subscription_with_invoice(UUID, UUID, DATE, DATE, UUID, CHAR(3)) FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.saas_convert_prospect_to_school(UUID, TEXT, TEXT, TEXT, UUID) FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.saas_manage_owner_invitation(TEXT, UUID, TEXT, TEXT, TEXT, UUID) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.tg_block_commercial_history_mutation() FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.tg_guard_owner_invitation_transition() FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.tg_guard_school_activation() FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public._saas_actor_profile_id() FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.saas_transition_school_status(UUID, public.school_status, TEXT) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.saas_record_payment(UUID, INTEGER, CHAR(3), public.payment_method, TEXT, TEXT) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.saas_create_subscription_with_invoice(UUID, UUID, DATE, DATE, UUID, CHAR(3)) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.saas_convert_prospect_to_school(UUID, TEXT, TEXT, TEXT, UUID) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.saas_manage_owner_invitation(TEXT, UUID, TEXT, TEXT, TEXT, UUID) FROM PUBLIC, anon;
 
 GRANT EXECUTE ON FUNCTION public.saas_transition_school_status(UUID, public.school_status, TEXT) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.saas_record_payment(UUID, INTEGER, CHAR(3), public.payment_method, TEXT, TEXT) TO authenticated;
@@ -937,3 +937,15 @@ REVOKE ALL ON FUNCTION public.tg_seed_school_owner_role() FROM PUBLIC, anon, aut
 DROP TRIGGER IF EXISTS trg_seed_school_owner_role ON public.schools;
 CREATE TRIGGER trg_seed_school_owner_role AFTER INSERT ON public.schools
 FOR EACH ROW EXECUTE FUNCTION public.tg_seed_school_owner_role();
+
+-- CTO 03: financial writes are restricted to checked transactional RPCs.
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON public.saas_subscriptions, public.saas_invoices, public.saas_payments, public.saas_owner_invitations FROM PUBLIC, anon, authenticated;
+DROP POLICY IF EXISTS v3_saas_subscriptions_access ON public.saas_subscriptions;
+CREATE POLICY v3_saas_subscriptions_read ON public.saas_subscriptions FOR SELECT TO authenticated USING (public.is_platform_admin() OR public.is_school_owner(school_id));
+DROP POLICY IF EXISTS v3_saas_invoices_access ON public.saas_invoices;
+CREATE POLICY v3_saas_invoices_read ON public.saas_invoices FOR SELECT TO authenticated USING (public.is_platform_admin() OR public.is_school_owner(school_id));
+DROP POLICY IF EXISTS v3_saas_payments_admin ON public.saas_payments;
+CREATE POLICY v3_saas_payments_read ON public.saas_payments FOR SELECT TO authenticated USING (public.is_platform_admin());
+DROP POLICY IF EXISTS saas_owner_invitations_insert ON public.saas_owner_invitations;
+DROP POLICY IF EXISTS saas_owner_invitations_update ON public.saas_owner_invitations;
+GRANT SELECT ON public.saas_subscriptions, public.saas_invoices, public.saas_payments, public.saas_owner_invitations TO authenticated;
