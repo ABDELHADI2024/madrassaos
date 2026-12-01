@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('next/navigation', () => ({
   redirect: vi.fn((url: string) => {
@@ -86,7 +86,7 @@ describe('setPasswordAction', () => {
   });
 
   it('rejette l’absence de session utilisateur', async () => {
-    mockDb({ getUser: { data: null, error: null } });
+    mockDb({ getUser: { data: { user: null }, error: null } });
     await expect(
       setPasswordAction(
         formData({ password: 'Passw0rd!', confirm_password: 'Passw0rd!' })
