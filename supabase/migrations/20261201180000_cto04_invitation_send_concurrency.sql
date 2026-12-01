@@ -47,6 +47,9 @@ DECLARE
   v_res RECORD;
   v_email TEXT;
 BEGIN
+  IF NOT public.is_platform_admin() THEN
+    RAISE EXCEPTION 'FORBIDDEN_PLATFORM_ADMIN_REQUIRED';
+  END IF;
   v_email := lower(btrim(COALESCE(p_email, '')));
   IF v_email = '' THEN
     RAISE EXCEPTION 'INVALID_EMAIL';
@@ -116,6 +119,9 @@ AS $$
 DECLARE
   v_res RECORD;
 BEGIN
+  IF NOT public.is_platform_admin() THEN
+    RAISE EXCEPTION 'FORBIDDEN_PLATFORM_ADMIN_REQUIRED';
+  END IF;
   SELECT * INTO v_res FROM public.saas_invitation_send_reservations
   WHERE send_key = p_send_key FOR UPDATE;
   IF NOT FOUND THEN
@@ -163,6 +169,9 @@ AS $$
 DECLARE
   v_res RECORD;
 BEGIN
+  IF NOT public.is_platform_admin() THEN
+    RAISE EXCEPTION 'FORBIDDEN_PLATFORM_ADMIN_REQUIRED';
+  END IF;
   SELECT * INTO v_res FROM public.saas_invitation_send_reservations
   WHERE send_key = p_send_key FOR UPDATE;
   IF NOT FOUND THEN
