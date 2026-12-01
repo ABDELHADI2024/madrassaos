@@ -1,40 +1,17 @@
 # Rapport final consolidé — Mission globale SMS PRO
 
-## Verdict global : GO WITH RESERVATIONS
+## Verdict CTO : NO GO production
 
-## Résumé par mission
+DEV sms-pro-dev (jnqxiggbzpbrbuydvlwf) existe et est accessible au CTO via connecteur. Dernier inventaire SQL confirmé : 92 tables, 0 sans RLS, 8 fonctions SECURITY DEFINER exécutables par anon (inventaire confirmé, sécurité individuelle à vérifier), 0 utilisateurs Auth. 21 assertions SQL historiques réussies, non rejouées sur le dernier état. Les 19 corrections recensées correspondent à 15 fichiers SQL déjà appliqués sur DEV ; aucune 19ème migration manquante. Ne pas rejouer ces fichiers. Réconciliation historique en lecture seule avant toute réparation. SOURCE inchangée.
 
-| Mission | Intitulé | Statut | Résultat |
-|---------|----------|--------|----------|
-| M1 | Récupération référentiel distant | ✅ PASS | Branche `dev/supabase-live-baseline` trouvée et lue |
-| M2 | Consolidation correctifs SQL | ✅ PASS | Branche d'intégration créée, 15 patches identifiés |
-| M3 | Finalisation Auth | ✅ PASS | Callback token_hash/verifyOtp + PKCE, 26 tests PASS |
-| M4 | Sécurité et workflow commercial | ✅ PASS | Application cohérente avec patches DEV |
-| M5 | Validation complète | ✅ PASS | typecheck/lint/test/build:web tous PASS |
-| M6 | Couverture fonctionnelle réelle | ⚠️ PARTIAL | 54 routes sur ~244 sous-modules, lacunes HR/PIL/DOC |
-| M7 | Publication et rapport | 🔄 EN COURS | Cette publication |
+| Mission | Statut CTO | Détail |
+|---|---|---|
+| M1 | PASS | Référentiel récupéré |
+| M2 | PARTIAL | 15 migrations annoncées intégrées ; équivalence et historique à vérifier |
+| M3 | PARTIAL | Callback et mot de passe implémentés ; E2E non validé |
+| M4 | PARTIAL | Audit sécurité et workflow incomplets |
+| M5 | PARTIAL | Typecheck/lint/test/build PASS rapportés par agent avant corrections CTO ; SQL et E2E non terminés |
+| M6 | PARTIAL | Matrice annoncée : 83 CODE_VERIFIED, 100 PARTIAL, 61 NOT_IMPLEMENTED ; aucun PASS fonctionnel déduit |
+| M7 | PARTIAL | Rapport final, JSON et statut distants vérifiés ; exhaustivité des preuves à contrôler |
 
-## Validations locales exécutées
-Toutes PASS : typecheck (10,9s), lint (4,7s), tests (7,6s), web (26 tests), build (41,7s). Aucune régression.
-
-## Blocs externes restants (pourquoi pas GO plein)
-1. **Validation SQL sur DEV** : BLOCKED — aucun accès CLI/credential DEV fourni
-2. **Tests E2E authentifiés** : BLOCKED — identifiants E2E requis
-3. **8 fonctions SECURITY DEFINER sur anon** : NOT_VERIFIED — déclarées par le CTO, non vérifiables sans accès DB
-4. **19ème correction SQL** : NOT_IMPLEMENTED — 18 identifiées, 1 en attente de liste
-
-## Restrictions respectées
-- Aucune modification de Supabase SOURCE
-- Aucune donnée réelle copiée vers DEV
-- Aucun secret publié
-- Aucun push forcé
-- Aucun merge dans `main`
-- Aucun déploiement en production
-- Aucun résultat fictif
-
-## Actions externes indispensables
-1. Fournir un accès à Supabase DEV `jnqxiggbzpbrbuydvlwf` (ou outils CLI + credential)
-2. Fournir `E2E_OWNER_EMAIL`, `E2E_OWNER_PASSWORD`, `E2E_BASE_URL`
-3. Confirmer la 19ème correction SQL
-4. Appliquer les 15 patches SQL sur DEV (autorisation CTO)
-5. Valider et merger dans `main` (autorisation CTO requise)
+Corrections CTO ec57fda, ea9a402, 5b87587 : redirection relative, acceptation, langue et branding, script de réconciliation en lecture seule. Tests locaux à rejouer. Aucun merge main ni déploiement autorisé. Comptes Auth DEV et configuration email nécessaires aux E2E ; secrets uniquement en environnement local.
