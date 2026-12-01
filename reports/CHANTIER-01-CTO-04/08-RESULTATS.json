@@ -3,7 +3,7 @@
   "depot": "https://github.com/ABDELHADI2024/madrassaos",
   "branche": "dev/kilo/chantier-01-cto-04",
   "commit_source_cto03": "9c8de306667a49b1dca7b7372116c9846fbae6de",
-  "commit_cto04": null,
+  "commit_cto04": "7e2cae611b214095c994818fa3bb4053e1cf1872",
   "verdict": "NO GO",
   "motif_blocage": "Validation SQL et E2E obligatoires bloquées : aucune instance PostgreSQL locale isolée et aucun identifiant E2E Supabase DEV fourni. Aucun test cloud exécuté.",
   "validations_locales": {
@@ -30,7 +30,7 @@
     "preuves/04-inventaire-rls.tsv",
     "preuves/registre-controles-e2e.json"
   ],
-  "rapports_publies": false,
-  "verification_remote_presence": false,
+  "rapports_publies": true,
+  "verification_remote_presence": true,
   "fusion_main": false
 }

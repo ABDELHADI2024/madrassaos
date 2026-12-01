@@ -6,9 +6,9 @@ Le verdict reste **NO GO** tant que les validations SQL et E2E obligatoires ne s
 
 ## Branche et commit
 - Dépôt : https://github.com/ABDELHADI2024/madrassaos
-- Branche : `dev/kilo/chantier-01-cto-04`
+- Branche : `dev/kilo/chantier-01-cto-04` (poussée sur origin, non fusionnée dans main)
 - Commit source CTO 03 : `9c8de306667a49b1dca7b7372116c9846fbae6de`
-- Commit CTO 04 : à renseigner après push
+- Commit CTO 04 : `7e2cae611b214095c994818fa3bb4053e1cf1872`
 - Fusion dans `main` : non effectuée
 
 ## Résumé des missions
@@ -28,6 +28,9 @@ Le verdict reste **NO GO** tant que les validations SQL et E2E obligatoires ne s
 
 ## Validations locales exécutées
 Voir `05-VALIDATION-TECHNIQUE.md` et `preuves/`.
+
+## Vérification de publication distante
+La présence des rapports et des corrections a été vérifiée avec `git ls-tree origin/dev/kilo/chantier-01-cto-04 -- reports/CHANTIER-01-CTO-04 scripts ...` : tous les fichiers listés ci-dessus sont présents sur la branche distante.
 
 ## Blocages restants
 1. Aucune instance PostgreSQL locale isolée détectée (`psql`, `pg_isready`, `supabase`, Docker absents).
