@@ -558,6 +558,7 @@ DECLARE
   v_sub_id UUID;
   v_inv_id UUID;
   v_inv_num TEXT;
+  v_inv_seq TEXT;
   v_amount INTEGER;
   v_currency CHAR(3);
   v_actor UUID;
@@ -570,7 +571,8 @@ BEGIN
     RAISE EXCEPTION 'INVALID_SUBSCRIPTION_DATES';
   END IF;
 
-  IF NOT EXISTS (SELECT 1 FROM public.schools WHERE id = p_school_id) THEN
+  PERFORM 1 FROM public.schools WHERE id = p_school_id FOR UPDATE;
+  IF NOT FOUND THEN
     RAISE EXCEPTION 'SCHOOL_NOT_FOUND';
   END IF;
 
@@ -583,7 +585,7 @@ BEGIN
   v_amount := CASE WHEN v_plan.is_trial_plan THEN 0 ELSE v_plan.price_cents END;
 
   IF p_agreement_id IS NOT NULL THEN
-    SELECT * INTO v_agr FROM public.saas_commercial_agreements WHERE id = p_agreement_id FOR SHARE;
+    SELECT * INTO v_agr FROM public.saas_commercial_agreements WHERE id = p_agreement_id FOR UPDATE;
     IF NOT FOUND OR v_agr.status <> 'validated' THEN
       RAISE EXCEPTION 'AGREEMENT_NOT_FOUND_OR_NOT_VALIDATED';
     END IF;
@@ -622,7 +624,8 @@ BEGIN
   )
   RETURNING id INTO v_sub_id;
 
-  v_inv_num := 'SAAS-' || to_char(CURRENT_DATE, 'YYYY') || '-' || lpad(nextval('public.saas_invoice_number_seq')::text, 6, '0');
+  v_inv_seq := nextval('public.saas_invoice_number_seq')::text;
+  v_inv_num := 'SAAS-' || to_char(CURRENT_DATE, 'YYYY') || '-' || lpad(v_inv_seq, greatest(6, length(v_inv_seq)), '0');
 
   INSERT INTO public.saas_invoices (
     school_id, subscription_id, agreement_id, invoice_number,
