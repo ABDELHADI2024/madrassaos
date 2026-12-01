@@ -799,7 +799,7 @@ BEGIN
   IF p_action <> 'revoke' THEN
     IF v_school.status = 'trial' THEN
       SELECT * INTO v_sub FROM public.saas_subscriptions WHERE school_id = p_school_id AND status = 'trial' ORDER BY created_at DESC LIMIT 1;
-      IF NOT FOUND OR v_sub.ends_on < CURRENT_DATE THEN
+      IF NOT FOUND OR v_sub.starts_on > CURRENT_DATE OR v_sub.ends_on < CURRENT_DATE THEN
         RAISE EXCEPTION 'TRIAL_EXPIRED_CANNOT_INVITE';
       END IF;
     ELSIF v_school.status <> 'active' THEN
@@ -822,6 +822,10 @@ BEGIN
     ON CONFLICT (id) DO NOTHING;
   END IF;
   v_actor := public._saas_actor_profile_id();
+
+  IF p_action IN ('prepare', 'mark_sent', 'resend') AND v_school.owner_user_id IS NOT NULL THEN
+    RAISE EXCEPTION 'SCHOOL_OWNER_ALREADY_ASSIGNED';
+  END IF;
 
   IF p_action = 'prepare' THEN
     IF FOUND AND v_inv.status IN ('accepted', 'revoked') THEN
