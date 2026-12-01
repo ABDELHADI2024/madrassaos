@@ -1,0 +1,3 @@
+# DEV-07E — Trial activation regression
+
+DEV only jnqxiggbzpbrbuydvlwf. Initial test exposed unassigned v_agr record (55000); patch 586ab3bf. Second run exposed stale is_active on suspension; patch f045c287. Final SQL DO assertion block passed all five checks: missing invoice rejected, valid zero-value trial activated, trial-to-active mismatch rejected, suspension sets inactive, expired trial reactivation rejected. Fixture rolled back; subsequent query verified schools=0, subscriptions=0, invoices=0. Cumulative runtime assertions: 16 PASS. These are privileged trigger tests, not authenticated RPC or browser tests. Paid activation and payment idempotence pending. NO GO production.
