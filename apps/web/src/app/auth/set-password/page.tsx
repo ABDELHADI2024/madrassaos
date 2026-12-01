@@ -38,7 +38,7 @@ const TRANSLATIONS = {
     submit: 'تفعيل حسابي',
     back: 'العودة إلى مساحتي',
     errorTitle: 'خطأ',
-    success: 'تم تعيين كلمة rehe بنجاح. جارٍ التوجيه…',
+    success: 'تم تعيين كلمة المرور بنجاح. جارٍ التوجيه…',
   },
   en: {
     title: 'Set your password',
@@ -81,7 +81,7 @@ export default async function SetPasswordPage({
     redirect('/auth/login');
   }
 
-  const lang = ((params.lang ?? 'fr') as Lang) ?? 'fr';
+  const lang: Lang = params.lang === 'ar' || params.lang === 'en' ? params.lang : 'fr';
   const schoolId = (params.school_id ?? '').trim();
   const requestedNext = (params.next ?? '').trim();
   const next = requestedNext && ALLOWED_NEXT.has(requestedNext) ? requestedNext : '/school/dashboard';
@@ -93,7 +93,7 @@ export default async function SetPasswordPage({
     <div className="mx-auto flex min-h-screen max-w-lg flex-col justify-center gap-6 p-6">
       <Link href="/" className="flex items-center gap-2 text-lg font-bold text-slate-900">
         <Mail className="h-6 w-6" />
-        MadrassaOS
+        SMS PRO
       </Link>
 
       <Card>
