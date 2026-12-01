@@ -169,51 +169,11 @@ export async function activatePlatformSchool(formData: FormData) {
 }
 
 export async function updateSchoolEnabledModules(formData: FormData) {
-  const { db, user } = await requirePlatformAdmin();
-
+  const { db } = await requirePlatformAdmin();
   const schoolId = field(formData, 'school_id');
-  const modulesRaw = formData.getAll('modules').map((v) => String(v));
-  const enabled_modules = Array.from(new Set(['M01', 'M02', ...modulesRaw]));
-
-  const { data: agreement } = await db
-    .from('saas_commercial_agreements')
-    .select('id, included_modules, optional_modules')
-    .eq('school_id', schoolId)
-    .eq('status', 'validated')
-    .order('created_at', { ascending: false })
-    .limit(1)
-    .maybeSingle();
-
-  if (agreement) {
-    const allowed = new Set(['M01', 'M02', ...(agreement.included_modules ?? []), ...(agreement.optional_modules ?? [])]);
-    const disallowed = enabled_modules.filter((m) => !allowed.has(m));
-    if (disallowed.length > 0) {
-      redirect('/platform?error=' + encodeURIComponent(`Modules hors accord commercial : ${disallowed.join(', ')}`));
-    }
-  }
-
-  const { error } = await db
-    .from('schools')
-    .update({ enabled_modules })
-    .eq('id', schoolId);
-
-  if (error) {
-    redirect('/platform?error=' + encodeURIComponent(error.message));
-  }
-
-  try {
-    await recordCriticalAudit(db, {
-      school_id: schoolId,
-      actor_user_id: user.id,
-      action_code: 'SAAS_SCHOOL_MODULES_UPDATED',
-      entity_type: 'school',
-      entity_id: schoolId,
-      metadata: { enabled_modules, result: 'success' },
-    });
-  } catch (err) {
-    redirect('/platform?error=' + encodeURIComponent(err instanceof Error ? err.message : 'Erreur audit'));
-  }
-
+  const modules = formData.getAll('modules').map(String);
+  const { error } = await db.rpc('saas_update_school_modules', { p_school_id: schoolId, p_modules: modules });
+  if (error) redirect('/platform?error=' + encodeURIComponent(error.message));
   revalidatePath('/platform');
   redirect('/platform?saved=modules');
 }
