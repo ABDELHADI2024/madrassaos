@@ -509,6 +509,14 @@ BEGIN
          status = v_new_status
    WHERE id = p_invoice_id;
 
+  IF v_new_status = 'paid' AND v_inv.subscription_id IS NOT NULL THEN
+    UPDATE public.saas_subscriptions
+       SET status = 'active'::public.subscription_status,
+           updated_at = NOW()
+     WHERE id = v_inv.subscription_id
+       AND status = 'suspended';
+  END IF;
+
   INSERT INTO public.audit_logs (domain, school_id, actor_user_id, action_code, entity_type, entity_id, metadata)
   VALUES (
     'saas',
@@ -880,6 +888,10 @@ BEGIN
       RETURN jsonb_build_object('invitation_id', v_inv.id, 'status', 'expired', 'error', 'INVITATION_EXPIRED');
     END IF;
 
+    IF v_school.owner_user_id IS NOT NULL AND v_school.owner_user_id IS DISTINCT FROM p_accepted_user_id THEN
+      RAISE EXCEPTION 'SCHOOL_ALREADY_HAS_OWNER';
+    END IF;
+
     UPDATE public.saas_owner_invitations
        SET status = 'accepted', accepted_at = NOW(), accepted_user_id = p_accepted_user_id
      WHERE id = v_inv.id
@@ -945,6 +957,53 @@ DROP TRIGGER IF EXISTS trg_seed_school_owner_role ON public.schools;
 CREATE TRIGGER trg_seed_school_owner_role AFTER INSERT ON public.schools
 FOR EACH ROW EXECUTE FUNCTION public.tg_seed_school_owner_role();
 
+-- Auto-seed canonical system roles for every new school (ANO-01)
+CREATE OR REPLACE FUNCTION public.tg_seed_default_school_roles()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+BEGIN
+  INSERT INTO public.school_roles (school_id, code, origin, route, label, is_sensitive)
+  VALUES
+    (NEW.id, 'owner', 'system', '/school/dashboard', 'Propriétaire / Fondateur', TRUE),
+    (NEW.id, 'director', 'system', '/school/dashboard', 'Directeur Général', TRUE),
+    (NEW.id, 'pedagogic_director', 'system', '/school/academics', 'Directeur Pédagogique', FALSE),
+    (NEW.id, 'school_admin', 'system', '/school/workspace', 'Administration & Secrétariat', FALSE),
+    (NEW.id, 'finance', 'system', '/school/finance', 'Direction Financière / Économat', TRUE),
+    (NEW.id, 'teacher', 'system', '/portal/teacher', 'Enseignant', FALSE),
+    (NEW.id, 'parent', 'system', '/portal/parent', 'Parent / Tuteur', FALSE),
+    (NEW.id, 'student', 'system', '/portal/student', 'Élève', FALSE)
+  ON CONFLICT (school_id, code) DO NOTHING;
+
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_schools_seed_default_roles ON public.schools;
+CREATE TRIGGER trg_schools_seed_default_roles
+  AFTER INSERT ON public.schools
+  FOR EACH ROW EXECUTE FUNCTION public.tg_seed_default_school_roles();
+
+REVOKE ALL ON FUNCTION public.tg_seed_default_school_roles() FROM PUBLIC;
+
+-- Backfill canonical system roles for any existing schools missing them
+INSERT INTO public.school_roles (school_id, code, origin, route, label, is_sensitive)
+SELECT s.id, r.code, 'system', r.route, r.label, r.is_sensitive
+FROM public.schools s
+CROSS JOIN (VALUES
+  ('owner', '/school/dashboard', 'Propriétaire / Fondateur', TRUE),
+  ('director', '/school/dashboard', 'Directeur Général', TRUE),
+  ('pedagogic_director', '/school/academics', 'Directeur Pédagogique', FALSE),
+  ('school_admin', '/school/workspace', 'Administration & Secrétariat', FALSE),
+  ('finance', '/school/finance', 'Direction Financière / Économat', TRUE),
+  ('teacher', '/portal/teacher', 'Enseignant', FALSE),
+  ('parent', '/portal/parent', 'Parent / Tuteur', FALSE),
+  ('student', '/portal/student', 'Élève', FALSE)
+) AS r(code, route, label, is_sensitive)
+ON CONFLICT (school_id, code) DO NOTHING;
+
 -- CTO 03: financial writes are restricted to checked transactional RPCs.
 REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON public.saas_subscriptions, public.saas_invoices, public.saas_payments, public.saas_owner_invitations FROM PUBLIC, anon, authenticated;
 DROP POLICY IF EXISTS v3_saas_subscriptions_access ON public.saas_subscriptions;
@@ -999,3 +1058,35 @@ END;
 $$;
 REVOKE ALL ON FUNCTION public.saas_update_school_modules(uuid,text[]) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.saas_update_school_modules(uuid,text[]) TO authenticated;
+
+-- RLS Hardening (ANO-04, ANO-05)
+-- ANO-04: Prevent owners from directly updating public.schools outside controlled RPCs
+DROP POLICY IF EXISTS v3_schools_owner_update ON public.schools;
+
+-- ANO-05: Replace broad FOR ALL policies on historical SaaS tables with granular / RPC-only policies
+DROP POLICY IF EXISTS v3_saas_prospects_admin ON public.saas_prospects;
+CREATE POLICY v4_saas_prospects_select ON public.saas_prospects
+  FOR SELECT TO authenticated
+  USING (public.is_platform_admin());
+CREATE POLICY v4_saas_prospects_insert ON public.saas_prospects
+  FOR INSERT TO authenticated
+  WITH CHECK (public.is_platform_admin());
+CREATE POLICY v4_saas_prospects_update ON public.saas_prospects
+  FOR UPDATE TO authenticated
+  USING (public.is_platform_admin())
+  WITH CHECK (public.is_platform_admin());
+
+DROP POLICY IF EXISTS v3_saas_subscriptions_access ON public.saas_subscriptions;
+CREATE POLICY v4_saas_subscriptions_select ON public.saas_subscriptions
+  FOR SELECT TO authenticated
+  USING (public.is_platform_admin() OR public.is_school_owner(school_id));
+
+DROP POLICY IF EXISTS v3_saas_invoices_access ON public.saas_invoices;
+CREATE POLICY v4_saas_invoices_select ON public.saas_invoices
+  FOR SELECT TO authenticated
+  USING (public.is_platform_admin() OR public.is_school_owner(school_id));
+
+DROP POLICY IF EXISTS v3_saas_payments_admin ON public.saas_payments;
+CREATE POLICY v4_saas_payments_select ON public.saas_payments
+  FOR SELECT TO authenticated
+  USING (public.is_platform_admin());

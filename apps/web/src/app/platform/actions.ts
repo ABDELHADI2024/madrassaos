@@ -614,10 +614,11 @@ export async function sendOwnerInvitation(formData: FormData) {
   let redirectTo: string;
   try {
     if (!siteUrl) throw new Error('missing site URL');
-    const target = new URL('/auth/owner-invitation', siteUrl);
+    const target = new URL('/auth/callback', siteUrl);
     if (target.protocol !== 'https:' && !(target.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(target.hostname))) {
       throw new Error('invalid site URL');
     }
+    target.searchParams.set('next', '/auth/accept-invitation');
     target.searchParams.set('school_id', schoolId);
     redirectTo = target.toString();
   } catch {
