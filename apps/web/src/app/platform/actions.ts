@@ -582,6 +582,21 @@ export async function sendOwnerInvitation(formData: FormData) {
   const email = field(formData, 'email').toLowerCase();
   const isResend = field(formData, 'resend') === 'true';
 
+  const { data: invitation, error: invitationError } = await db
+    .from('saas_owner_invitations')
+    .select('status, expires_at')
+    .eq('school_id', schoolId)
+    .eq('email', email)
+    .maybeSingle();
+  const allowedStates = isResend ? ['sent', 'expired'] : ['pending'];
+  if (invitationError || !invitation || !allowedStates.includes(invitation.status)) {
+    redirect('/platform?error=' + encodeURIComponent('Invitation non disponible pour cet envoi'));
+  }
+  const { data: school, error: schoolError } = await db.from('schools').select('status, owner_user_id').eq('id', schoolId).maybeSingle();
+  if (schoolError || !school || school.owner_user_id || !['active', 'trial'].includes(school.status)) {
+    redirect('/platform?error=' + encodeURIComponent('Établissement non éligible à une invitation'));
+  }
+
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!supabaseUrl || !serviceRoleKey) {
