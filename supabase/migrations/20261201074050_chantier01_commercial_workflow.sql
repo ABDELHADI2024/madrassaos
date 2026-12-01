@@ -210,20 +210,24 @@ DECLARE
   v_inv RECORD;
   v_plan RECORD;
   v_agr RECORD;
-  v_is_verified TEXT;
 BEGIN
-  v_is_verified := current_setting('app.saas_rpc_verified', true);
+  IF TG_OP = 'INSERT' THEN
+    IF NEW.status IN ('active', 'trial') OR NEW.is_active IS TRUE THEN
+      RAISE EXCEPTION 'SCHOOL_MUST_BE_CREATED_INACTIVE';
+    END IF;
+    NEW.is_active := FALSE;
+    RETURN NEW;
+  END IF;
 
   IF (NEW.status IN ('active', 'trial') OR NEW.is_active = TRUE)
-     AND (OLD.status IS DISTINCT FROM NEW.status OR OLD.is_active IS DISTINCT FROM NEW.is_active)
-     AND COALESCE(v_is_verified, '') <> 'true' THEN
+     AND (OLD.status IS DISTINCT FROM NEW.status OR OLD.is_active IS DISTINCT FROM NEW.is_active OR OLD.enabled_modules IS DISTINCT FROM NEW.enabled_modules) THEN
 
     SELECT * INTO v_sub
       FROM public.saas_subscriptions
      WHERE school_id = NEW.id AND status <> 'cancelled'
      ORDER BY created_at DESC LIMIT 1;
 
-    IF NOT FOUND OR v_sub.ends_on < CURRENT_DATE THEN
+    IF NOT FOUND OR v_sub.starts_on > CURRENT_DATE OR v_sub.ends_on < CURRENT_DATE OR v_sub.ends_on <= v_sub.starts_on THEN
       RAISE EXCEPTION 'SCHOOL_ACTIVATION_REQUIRES_VALID_SUBSCRIPTION';
     END IF;
 
@@ -235,6 +239,16 @@ BEGIN
     END IF;
 
     SELECT * INTO v_plan FROM public.saas_plans WHERE id = v_sub.plan_id;
+    IF NOT FOUND THEN RAISE EXCEPTION 'SAAS_PLAN_NOT_FOUND'; END IF;
+    IF NOT v_plan.is_trial_plan AND v_sub.agreement_id IS NULL THEN
+      RAISE EXCEPTION 'PAID_ACTIVATION_REQUIRES_AGREEMENT';
+    END IF;
+    IF (NEW.status = 'trial') IS DISTINCT FROM v_plan.is_trial_plan THEN
+      RAISE EXCEPTION 'SCHOOL_STATUS_PLAN_MISMATCH';
+    END IF;
+    IF v_sub.agreement_id IS NOT NULL AND (v_agr.school_id IS DISTINCT FROM NEW.id OR v_agr.plan_id IS DISTINCT FROM v_sub.plan_id OR NOT ((v_agr.included_modules || v_agr.optional_modules) @> NEW.enabled_modules)) THEN
+      RAISE EXCEPTION 'SCHOOL_AGREEMENT_MISMATCH';
+    END IF;
     SELECT * INTO v_inv
       FROM public.saas_invoices
      WHERE subscription_id = v_sub.id
@@ -259,7 +273,7 @@ $$;
 
 DROP TRIGGER IF EXISTS trg_schools_status_guard ON public.schools;
 CREATE TRIGGER trg_schools_status_guard
-  BEFORE UPDATE ON public.schools
+  BEFORE INSERT OR UPDATE ON public.schools
   FOR EACH ROW EXECUTE FUNCTION public.tg_guard_school_activation();
 
 -- 8. Helper to safely resolve profile id for audit_logs
@@ -355,8 +369,6 @@ BEGIN
   ELSE
     v_mode := p_next_status::text;
   END IF;
-
-  PERFORM set_config('app.saas_rpc_verified', 'true', true);
 
   UPDATE public.schools
      SET status = p_next_status,
@@ -575,6 +587,9 @@ BEGIN
     IF NOT FOUND OR v_agr.status <> 'validated' THEN
       RAISE EXCEPTION 'AGREEMENT_NOT_FOUND_OR_NOT_VALIDATED';
     END IF;
+    IF v_agr.plan_id IS DISTINCT FROM p_plan_id OR v_agr.starts_on IS DISTINCT FROM p_starts_on OR v_agr.ends_on IS DISTINCT FROM p_ends_on THEN
+      RAISE EXCEPTION 'AGREEMENT_PLAN_OR_DATES_MISMATCH';
+    END IF;
     IF v_agr.school_id IS NOT NULL AND v_agr.school_id <> p_school_id THEN
       RAISE EXCEPTION 'AGREEMENT_SCHOOL_MISMATCH';
     END IF;
@@ -589,6 +604,9 @@ BEGIN
      WHERE id = p_school_id;
   END IF;
 
+  IF NOT v_plan.is_trial_plan AND p_agreement_id IS NULL THEN
+    RAISE EXCEPTION 'PAID_SUBSCRIPTION_REQUIRES_AGREEMENT';
+  END IF;
   IF NOT v_plan.is_trial_plan AND v_amount <= 0 THEN
     RAISE EXCEPTION 'NON_TRIAL_REQUIRES_POSITIVE_AMOUNT';
   END IF;
@@ -847,7 +865,6 @@ BEGIN
      WHERE id = v_inv.id
     RETURNING * INTO v_inv;
 
-    PERFORM set_config('app.saas_rpc_verified', 'true', true);
     UPDATE public.schools SET owner_user_id = p_accepted_user_id WHERE id = p_school_id;
 
     SELECT id INTO v_owner_role_id FROM public.school_roles WHERE school_id = p_school_id AND code = 'owner' LIMIT 1;
