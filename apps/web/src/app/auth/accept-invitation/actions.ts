@@ -28,7 +28,7 @@ export async function acceptOwnerInvitationAction(formData: FormData) {
   if (!result.ok) {
     const query = new URLSearchParams();
     if (schoolId) query.set('school_id', schoolId);
-    query.set('error', result.code === 'INVITATION_EXPIRED' ? 'INVITATION_EXPIRED' : result.message);
+    query.set('error', result.code);
     redirect('/auth/accept-invitation?' + query.toString());
   }
 

@@ -26,8 +26,8 @@ scripts/        # Validation, test, and integration scripts
 ## Official Repository
 - **URL**: https://github.com/ABDELHADI2024/madrassaos
 - **Primary branch**: `main`
-- **Latest sync commit**: `d653850` (CTO 03: Finalize owner invitation flow with callback, merge CTO 03 migration changes)
-- **Working branch**: `dev/kilo/chantier-01-cto-03`
+- **Latest sync commit**: `9c8de30` (CTO 03: docs: update PROJECT-STATUS.md with CTO 03 status)
+- **Working branch**: `dev/kilo/chantier-01-cto-04`
 
 ## Chantiers Status
 | Chantier | Status | Notes |
@@ -41,32 +41,32 @@ scripts/        # Validation, test, and integration scripts
 Files:
 - `supabase/migrations/20261201074050_chantier01_commercial_workflow.sql` (1092 lines, merged CTO 03)
 - `packages/domain/src/saas.ts` — Domain logic (T01–T20)
-- `packages/domain/src/saas.test.ts` — 24 tests (T01–T20 + 4 CTO 02)
+- `packages/domain/src/saas.test.ts` — 35 domain tests (T01–T20 + 4 CTO 02 + governance/finance/massar)
 - `apps/web/src/lib/module-guard.ts` — Route → module mapping + middleware guard
 - `apps/web/src/middleware.ts` — Module subscription check on school routes
 - `apps/web/src/app/platform/actions.ts` — Server Actions (C11–C19) + callback PKCE flow
-- `apps/web/src/app/platform/page.tsx` — Platform console UI
-- `packages/i18n/src/index.ts` — FR/AR/EN translations for platform
-- `reports/CHANTIER-01-CORRECTIF-CTO-01/` — 9 report files + JSON controls
-- `apps/web/src/app/auth/callback/page.tsx` — **NEW** Supabase Auth PKCE callback
+- `apps/web/src/app/auth/callback/route.ts` — **CTO 04** Supabase Auth PKCE callback Route Handler
 - `apps/web/src/app/auth/accept-invitation/` — Accept invitation page + action
-- `apps/web/src/lib/owner-invitation.ts` — **NEW** Acceptance library
-- `apps/web/src/lib/owner-invitation.test.ts` — **NEW** 4 unit tests
-- `reports/CHANTIER-01-CTO-03-KILO/` — **NEW** 14 Kilo reports
+- `apps/web/src/app/auth/owner-invitation/page.tsx` — **CTO 04** redirection de compatibilité vers accept-invitation
+- `apps/web/src/lib/owner-invitation.ts` — **CTO 04** Acceptance library
+- `apps/web/src/lib/owner-invitation.test.ts` — **CTO 04** 12 unit tests
+- `reports/CHANTIER-01-CTO-04/` — **CTO 04** rapports et preuves
 
-**Key features** (CTO 01 + 03):
+**Key features** (CTO 01 + 03 + CTO 04 corrections):
 - Commercial agreements (C11–C14, C19) with options, discounts, multi-currency
-- Owner invitation lifecycle (prepare → send → **callback PKCE** → accept → revoke)
+- Owner invitation lifecycle (prepare → send → callback PKCE → accept → revoke)
 - Transactional RPCs: `saas_transition_school_status`, `saas_record_payment`, `saas_create_subscription_with_invoice`, `saas_convert_prospect_to_school`, `saas_manage_owner_invitation`, `saas_update_school_modules`
 - Anti-bypass guards: immutable history triggers, state-machine triggers, school activation trigger, commercial fields guard (SECURITY INVOKER)
 - Idempotent payments with fingerprint + idempotency key
 - Module subscription enforcement (M01–M14) via middleware + RLS
 - **CTO 03**: Canonical school roles (8) auto-created + backfill, financial writes locked to RPCs, commercial fields guarded, RLS v4 SaaS hardened
+- **CTO 04**: callback Route Handler avec écriture des cookies, allowlist `next`, validation `school_id` UUID, succès d’acceptation uniquement si `status='accepted'`, unification des routes d’invitation, réservation d’envoi idempotente (migration préparée, non appliquée)
 
 ## Migration Status
 ⚠️ **Migration `20261201074050_chantier01_commercial_workflow.sql` is NOT applied to Supabase.**
+⚠️ **Migration `20261201180000_cto04_invitation_send_concurrency.sql` is prepared locally and NOT applied.**
 - Requires CTO authorization before remote deployment
-- Must be applied via Supabase CLI or Dashboard
+- Must be applied via Supabase CLI or Dashboard on an isolated instance first
 - Run `pnpm test:domain` after application to verify T01–T20
 
 ## Security Anomalies (from Kilo audit)
@@ -148,25 +148,19 @@ pnpm dev:web
 
 ## GitHub Sync Verification
 - **Repo**: https://github.com/ABDELHADI2024/madrassaos
-- **Branch**: `dev/kilo/chantier-01-cto-03` (pushed)
-- **Commit**: `d653850` (CTO 03: Finalize owner invitation flow...)
-- **Files added**: 4 (callback, accept-invitation, owner-invitation lib + test)
-- **Files modified**: 5 (actions.ts, migration.sql, continue/page.tsx, package.json, continue/page.tsx)
-- **Files deleted**: 0
-- **CTO Correctif 01 + 03 present**: ✅
-- **Migration unapplied**: ✅ (requires DEV credentials)
-- **Secrets check**: ✅ (no secrets in committed files)
-- **Tests pass**: ✅ (43/43: 35 domain + 4 web + 2 types + 2 i18n)
-- **Typecheck pass**: ✅ (6/6 projects)
-- **Lint pass**: ✅ (0 errors)
-- **Build pass**: ✅ (23 routes, Next.js 15.5.29)
-- **Local files preserved**: ✅
+- **Branch**: `dev/kilo/chantier-01-cto-04` (à pousser, non fusionné dans main)
+- **Commit source CTO 03**: `9c8de30`
+- **CTO Correctif 01 + 03 présent**: ✅
+- **Migration non appliquée**: ✅ (nécessite identifiants DEV)
+- **Vérification secrets**: ✅ (aucun secret dans les fichiers commités)
+- **Tests locaux**: ✅ typecheck, lint, test, test:domain, build:web réussis
+- **Validation SQL/E2E**: ⛔ BLOCKED (aucune instance PostgreSQL locale isolée, aucun identifiant E2E)
 
-## Kilo CTO 03 Validation Summary
-- **Verdict**: GO WITH RESERVATIONS
-- **Branch**: `dev/kilo/chantier-01-cto-03`
-- **Reports**: `reports/CHANTIER-01-CTO-03-KILO/` (14 files + proofs/)
-- **Reserves**: SQL/E2E validation BLOCKED (no local DB), Migration 0010 RLS regressions open, Prototype gate active
+## Résumé CTO 04
+- **Verdict**: NO GO
+- **Branche**: `dev/kilo/chantier-01-cto-04`
+- **Rapports**: `reports/CHANTIER-01-CTO-04/`
+- **Réserves**: SQL/E2E validation BLOCKED, régressions RLS Migration 0010 ouvertes, prototype gate actif
 
 ---
 *Generated at sync: 2026-12-01*

@@ -582,28 +582,32 @@ export async function sendOwnerInvitation(formData: FormData) {
   const email = field(formData, 'email').toLowerCase();
   const isResend = field(formData, 'resend') === 'true';
 
-  const { data: invitation, error: invitationError } = await db
-    .from('saas_owner_invitations')
-    .select('status, expires_at')
-    .eq('school_id', schoolId)
-    .eq('email', email)
-    .maybeSingle();
-  const allowedStates = isResend ? ['sent', 'expired'] : ['pending'];
-  if (invitationError || !invitation || !allowedStates.includes(invitation.status)) {
-    redirect('/platform?error=' + encodeURIComponent('Invitation non disponible pour cet envoi'));
+  const parsedSchool = z.string().uuid().safeParse(schoolId);
+  if (!parsedSchool.success) {
+    redirect('/platform?error=INVALID_SCHOOL_ID');
   }
-  const { data: school, error: schoolError } = await db.from('schools').select('status, owner_user_id').eq('id', schoolId).maybeSingle();
-  if (schoolError || !school || school.owner_user_id || !['active', 'trial'].includes(school.status)) {
-    redirect('/platform?error=' + encodeURIComponent('Établissement non éligible à une invitation'));
+
+  const {
+    data: reservation,
+    error: reserveError,
+  } = await db.rpc('saas_reserve_invitation_send', {
+    p_school_id: parsedSchool.data,
+    p_email: email,
+    p_is_resend: isResend,
+  });
+
+  if (reserveError || !(reservation as { send_key?: string } | null)?.send_key) {
+    redirect('/platform?error=INVITATION_SEND_BUSY');
   }
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!supabaseUrl || !serviceRoleKey) {
-    redirect(
-      '/platform?error=' +
-        encodeURIComponent('Envoi réel impossible : SUPABASE_SERVICE_ROLE_KEY et configuration SMTP serveur requises')
-    );
+    await db.rpc('saas_release_invitation_send', {
+      p_send_key: (reservation as { send_key: string }).send_key,
+      p_error: 'ENVOI_REAL_IMPOSSIBLE',
+    });
+    redirect('/platform?error=ENVOI_REAL_IMPOSSIBLE');
   }
 
   const adminClient = createClient(supabaseUrl, serviceRoleKey, {
@@ -619,28 +623,35 @@ export async function sendOwnerInvitation(formData: FormData) {
       throw new Error('invalid site URL');
     }
     target.searchParams.set('next', '/auth/accept-invitation');
-    target.searchParams.set('school_id', schoolId);
+    target.searchParams.set('school_id', parsedSchool.data);
     redirectTo = target.toString();
   } catch {
-    redirect('/platform?error=' + encodeURIComponent('NEXT_PUBLIC_SITE_URL invalide ou manquante'));
+    await db.rpc('saas_release_invitation_send', {
+      p_send_key: (reservation as { send_key: string }).send_key,
+      p_error: 'INVALID_SITE_URL',
+    });
+    redirect('/platform?error=INVALID_SITE_URL');
   }
 
   const { error: inviteErr } = await adminClient.auth.admin.inviteUserByEmail(email, {
     redirectTo,
-    data: { school_id: schoolId, role: 'owner' },
+    data: { school_id: parsedSchool.data, role: 'owner' },
   });
   if (inviteErr) {
-    redirect('/platform?error=' + encodeURIComponent('Erreur Supabase Auth Admin : ' + inviteErr.message));
+    await db.rpc('saas_release_invitation_send', {
+      p_send_key: (reservation as { send_key: string }).send_key,
+      p_error: 'INVITATION_EMAIL_FAILED',
+    });
+    redirect('/platform?error=INVITATION_EMAIL_FAILED');
   }
 
-  const { error } = await db.rpc('saas_manage_owner_invitation', {
-    p_action: isResend ? 'resend' : 'mark_sent',
-    p_school_id: schoolId,
-    p_email: email,
+  const { error: completeError } = await db.rpc('saas_complete_invitation_send', {
+    p_send_key: (reservation as { send_key: string }).send_key,
+    p_is_resend: isResend,
   });
 
-  if (error) {
-    redirect('/platform?error=' + encodeURIComponent(error.message));
+  if (completeError) {
+    redirect('/platform?error=INVITATION_SEND_RECONCILIATION_REQUIRED');
   }
 
   revalidatePath('/platform');
