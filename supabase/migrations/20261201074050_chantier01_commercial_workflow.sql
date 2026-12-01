@@ -808,6 +808,19 @@ BEGIN
   END IF;
 
   SELECT * INTO v_inv FROM public.saas_owner_invitations WHERE school_id = p_school_id AND email = v_email FOR UPDATE;
+  IF p_action = 'accept' THEN
+    IF v_inv.id IS NULL OR v_inv.status <> 'sent' OR v_inv.sent_at IS NULL THEN
+      RAISE EXCEPTION 'INVITATION_NOT_ACCEPTABLE';
+    END IF;
+    IF v_inv.expires_at IS NOT NULL AND v_inv.expires_at < NOW() THEN
+      UPDATE public.saas_owner_invitations SET status = 'expired' WHERE id = v_inv.id;
+      RETURN jsonb_build_object('invitation_id', v_inv.id, 'status', 'expired', 'error', 'INVITATION_EXPIRED');
+    END IF;
+    INSERT INTO public.profiles (id, school_id, role, first_name, last_name, email, full_name)
+    VALUES (auth.uid(), p_school_id, 'school_admin', v_inv.first_name, v_inv.last_name, v_email,
+            btrim(v_inv.first_name || ' ' || v_inv.last_name))
+    ON CONFLICT (id) DO NOTHING;
+  END IF;
   v_actor := public._saas_actor_profile_id();
 
   IF p_action = 'prepare' THEN
@@ -852,7 +865,7 @@ BEGIN
      WHERE id = v_inv.id
     RETURNING * INTO v_inv;
   ELSIF p_action = 'accept' THEN
-    IF NOT FOUND OR v_inv.status <> 'sent' OR v_inv.sent_at IS NULL THEN
+    IF v_inv.id IS NULL OR v_inv.status <> 'sent' OR v_inv.sent_at IS NULL THEN
       RAISE EXCEPTION 'INVITATION_NOT_ACCEPTABLE';
     END IF;
     IF v_inv.expires_at IS NOT NULL AND v_inv.expires_at < NOW() THEN
