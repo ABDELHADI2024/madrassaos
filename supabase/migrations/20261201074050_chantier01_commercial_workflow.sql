@@ -315,7 +315,7 @@ BEGIN
     IF NOT FOUND THEN
       RAISE EXCEPTION 'SUBSCRIPTION_REQUIRED';
     END IF;
-    IF v_sub.ends_on < CURRENT_DATE OR v_sub.ends_on <= v_sub.starts_on THEN
+    IF v_sub.starts_on > CURRENT_DATE OR v_sub.ends_on < CURRENT_DATE OR v_sub.ends_on <= v_sub.starts_on THEN
       RAISE EXCEPTION 'SUBSCRIPTION_DATES_INVALID_OR_EXPIRED';
     END IF;
 
@@ -685,6 +685,9 @@ BEGIN
     IF NOT FOUND OR v_agr.status <> 'validated' THEN
       RAISE EXCEPTION 'AGREEMENT_MUST_BE_VALIDATED';
     END IF;
+    IF v_agr.prospect_id IS DISTINCT FROM p_prospect_id OR v_agr.school_id IS NOT NULL THEN
+      RAISE EXCEPTION 'AGREEMENT_PROSPECT_OR_SCHOOL_MISMATCH';
+    END IF;
     v_modules := ARRAY(SELECT DISTINCT unnest(ARRAY['M01','M02']::TEXT[] || v_agr.included_modules || v_agr.optional_modules));
   END IF;
 
@@ -763,6 +766,9 @@ BEGIN
     IF auth.uid() IS NULL OR p_accepted_user_id IS DISTINCT FROM auth.uid() THEN
       RAISE EXCEPTION 'FORBIDDEN_ACCEPT_SELF_ONLY';
     END IF;
+    IF NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = auth.uid() AND lower(btrim(u.email)) = v_email AND u.email_confirmed_at IS NOT NULL) THEN
+      RAISE EXCEPTION 'INVITATION_EMAIL_MISMATCH_OR_UNVERIFIED';
+    END IF;
   ELSE
     RAISE EXCEPTION 'UNKNOWN_INVITATION_ACTION';
   END IF;
@@ -828,12 +834,12 @@ BEGIN
      WHERE id = v_inv.id
     RETURNING * INTO v_inv;
   ELSIF p_action = 'accept' THEN
-    IF NOT FOUND OR v_inv.status NOT IN ('pending', 'sent') THEN
+    IF NOT FOUND OR v_inv.status <> 'sent' OR v_inv.sent_at IS NULL THEN
       RAISE EXCEPTION 'INVITATION_NOT_ACCEPTABLE';
     END IF;
     IF v_inv.expires_at IS NOT NULL AND v_inv.expires_at < NOW() THEN
       UPDATE public.saas_owner_invitations SET status = 'expired' WHERE id = v_inv.id;
-      RAISE EXCEPTION 'INVITATION_EXPIRED';
+      RETURN jsonb_build_object('invitation_id', v_inv.id, 'status', 'expired', 'error', 'INVITATION_EXPIRED');
     END IF;
 
     UPDATE public.saas_owner_invitations
@@ -845,10 +851,14 @@ BEGIN
     UPDATE public.schools SET owner_user_id = p_accepted_user_id WHERE id = p_school_id;
 
     SELECT id INTO v_owner_role_id FROM public.school_roles WHERE school_id = p_school_id AND code = 'owner' LIMIT 1;
-    IF v_owner_role_id IS NOT NULL THEN
-      INSERT INTO public.memberships (school_id, user_id, role_id, status)
-      VALUES (p_school_id, p_accepted_user_id, v_owner_role_id, 'active')
-      ON CONFLICT DO NOTHING;
+    IF v_owner_role_id IS NULL THEN
+      RAISE EXCEPTION 'OWNER_ROLE_NOT_CONFIGURED';
+    END IF;
+    INSERT INTO public.memberships (school_id, user_id, role_id, status)
+    VALUES (p_school_id, p_accepted_user_id, v_owner_role_id, 'active')
+    ON CONFLICT DO NOTHING;
+    IF NOT EXISTS (SELECT 1 FROM public.memberships WHERE school_id = p_school_id AND user_id = p_accepted_user_id AND role_id = v_owner_role_id AND status = 'active') THEN
+      RAISE EXCEPTION 'OWNER_MEMBERSHIP_NOT_ACTIVE';
     END IF;
   END IF;
 
