@@ -39,13 +39,13 @@ function collectEntriesFromForm(
       if (Array.isArray(raw)) {
         for (const item of raw) {
           const parsed = attendanceSchema.safeParse({
-            class_id: item.class_id || class_id,
+            class_id,
             student_id: item.student_id,
-            attendance_date: item.attendance_date || attendance_date,
+            attendance_date,
             status: item.status,
             minutes_late: item.minutes_late ?? 0,
             note: item.note ?? null,
-            timetable_slot_id: item.timetable_slot_id || timetable_slot_id,
+            timetable_slot_id,
           });
           if (parsed.success) entries.push(parsed.data);
         }
@@ -138,7 +138,7 @@ export async function recordAttendance(formData: FormData) {
     student_id: e.student_id,
     attendance_date: e.attendance_date,
     status: e.status,
-    minutes_late: e.minutes_late || 0,
+    late_minutes: e.status === 'late' ? e.minutes_late : 0,
     note: e.note || null,
     timetable_slot_id: e.timetable_slot_id || null,
     recorded_by: user.id,
