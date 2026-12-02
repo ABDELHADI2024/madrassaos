@@ -12,7 +12,7 @@ const taskSchema = z.object({
   title: z.string().min(3).max(200),
   description: z.string().max(2000).optional().nullable(),
   priority: z.enum(['low', 'normal', 'high', 'urgent']).default('normal'),
-  due_at: z.string().optional().nullable(),
+  due_at: z.string().refine(v => Number.isFinite(Date.parse(v)), 'Échéance invalide').optional().nullable(),
   assignee_user_id: z.string().uuid().optional().nullable(),
 });
 
@@ -62,7 +62,7 @@ export async function updateTaskStatus(formData: FormData) {
   const id = field(formData, 'id');
   const status = field(formData, 'status');
   const allowed = ['open', 'in_progress', 'blocked', 'done', 'cancelled'];
-  if (!id || !allowed.includes(status)) {
+  if (!z.string().uuid().safeParse(id).success || !z.string().uuid().safeParse(school_id).success || !allowed.includes(status)) {
     redirect(`/school/tasks?school=${encodeURIComponent(school_id)}&error=invalid_status`);
   }
 
@@ -73,14 +73,17 @@ export async function updateTaskStatus(formData: FormData) {
   if (status === 'done') patch.completed_at = new Date().toISOString();
   if (status === 'blocked') patch.escalated_at = new Date().toISOString();
 
-  const { error } = await db
+  const { data: updated, error } = await db
     .from('school_tasks')
     .update(patch)
     .eq('id', id)
-    .eq('school_id', school_id);
+    .eq('school_id', school_id)
+    .not('status', 'in', '(done,cancelled)')
+    .select('id')
+    .maybeSingle();
 
   revalidatePath('/school/tasks');
   redirect(
-    `/school/tasks?school=${encodeURIComponent(school_id)}${error ? `&error=${encodeURIComponent(error.message)}` : '&saved=status'}`
+    `/school/tasks?school=${encodeURIComponent(school_id)}${error || !updated ? '&error=update_denied' : '&saved=status'}`
   );
 }
