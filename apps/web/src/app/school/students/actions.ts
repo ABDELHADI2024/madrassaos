@@ -38,9 +38,11 @@ export async function createStudent(formData: FormData) {
     );
   }
 
+  const matricule = parsed.data.student_number || `STU-${crypto.randomUUID().toUpperCase()}`;
   const payload = {
     ...parsed.data,
-    student_number: parsed.data.student_number || `STU-${crypto.randomUUID().toUpperCase()}`,
+    student_number: matricule,
+    matricule,
     gender: parsed.data.gender || null,
   };
 
