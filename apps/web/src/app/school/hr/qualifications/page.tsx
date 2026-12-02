@@ -239,7 +239,7 @@ export default function HRQualificationsPage() {
             <CardContent className="space-y-3">
               <div className="grid gap-4 md:grid-cols-3">
                 <div className="p-4 rounded-lg border border-amber-200 bg-amber-50">
-                  <h4 className="font-semibold text-amber-800 flex items-center gap-2"><AlertTriangle className="h-5 w-5" /> À renouveler (< 3 mois)</h4>
+                  <h4 className="font-semibold text-amber-800 flex items-center gap-2"><AlertTriangle className="h-5 w-5" /> À renouveler (&lt; 3 mois)</h4>
                   <ul className="text-sm text-amber-700 mt-2 space-y-1">
                     <li>Martin Pierre - Certificat Pédagogique (exp. 07/2025)</li>
                     <li>Petit Sophie - Licence enseignement (exp. 09/2025)</li>
