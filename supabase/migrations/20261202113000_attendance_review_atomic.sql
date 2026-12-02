@@ -2,7 +2,7 @@ create or replace function public.sms_review_attendance_justification(p_school u
 returns uuid language plpgsql security invoker set search_path='' as $$
 declare j public.attendance_justifications%rowtype; a public.attendance_records%rowtype;
 begin
- if auth.uid() is null then raise exception 'Authentication required' using errcode='42501'; end if;
+ if auth.uid() is null or not coalesce(public.v4_has_responsibility(p_school,'attendance.justification.review'),false) then raise exception 'Authentication required' using errcode='42501'; end if;
  if p_status is null or p_status not in ('accepted','rejected') then raise exception 'Invalid decision' using errcode='22023'; end if;
  select * into j from public.attendance_justifications where id=p_id and school_id=p_school for update;
  if not found or j.status<>'pending' then raise exception 'Justification unavailable'; end if;
