@@ -60,7 +60,7 @@ $Message
 ## Vérifications
 - [x] Push réussi
 - [x] Commit distant vérifié
-- [x] Aucun secret détecté dans le lot
+- [x] Contrôles automatisés limités des noms et signatures sensibles ; audit humain requis
 
 ## Nettoyage
 $(if ($SkipCleanup) { "Nettoyage ignoré (-SkipCleanup)" } else { "Nettoyage local exécuté" })
@@ -76,7 +76,8 @@ Write-Ok "Rapport écrit : $reportPath"
 Write-Step "3/4 — Publication du rapport..."
 & "$scriptDir\git-auto-publish.ps1" -Message "docs: rapport de lot $(Split-Path $reportPath -Leaf)" -PathSpec $reportPath
 if ($LASTEXITCODE -ne 0) {
-    Write-Warn "Le rapport n'a pas pu être publié automatiquement."
+    Write-Err "Le rapport n'a pas été publié : nettoyage annulé."
+    exit 1
 }
 
 # 4. Nettoyage
@@ -84,13 +85,15 @@ if (-not $SkipCleanup) {
     Write-Step "4/4 — Nettoyage local..."
     $cleanupArgs = @{}
     if ($IncludeNodeModules) { $cleanupArgs.IncludeNodeModules = $true }
-    & "$scriptDir\cleanup-local.ps1" @cleanupArgs
+    & "$scriptDir\cleanup-local.ps1" -Apply @cleanupArgs
+    if ($LASTEXITCODE -ne 0) { Write-Err "Nettoyage en échec."; exit 1 }
 } else {
     Write-Step "4/4 — Nettoyage ignoré."
 }
 
 Write-Host ""
 Write-Ok "=== MISSION LOT FINALISÉE ==="
+$remoteCommit = (git rev-parse "origin/$((git rev-parse --abbrev-ref HEAD).Trim())").Trim()
 Write-Host "Dernier commit distant : $remoteCommit"
 Write-Host "Lien GitHub : https://github.com/ABDELHADI2024/madrassaos/commit/$remoteCommit"
 exit 0
