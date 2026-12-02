@@ -59,7 +59,7 @@ export async function createAdmission(formData: FormData) {
 
   const { error } = await db
     .from('admissions')
-    .insert({ school_id, ...parsed.data, status: 'declared' });
+    .insert({ school_id, target_academic_year_id: academic_year_id, desired_level: parsed.data.target_level, candidate_first_name: parsed.data.candidate_first_name, candidate_last_name: parsed.data.candidate_last_name, guardian_name: parsed.data.guardian_name, guardian_phone: parsed.data.guardian_phone, documents_checklist: parsed.data.documents_checklist ?? [], stage: 'submitted' });
 
   revalidatePath('/school/admissions');
   redirect('/school/admissions?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
@@ -78,11 +78,11 @@ export async function updateAdmissionStatus(formData: FormData) {
   if (!['declared','reviewing','waitlist','admitted','rejected'].includes(status)) redirect('/school/admissions?error=invalid_status');
   const { data: updated, error } = await db
     .from('admissions')
-    .update({ status, decided_by: user.id })
+    .update({ stage: status === 'declared' ? 'submitted' : status === 'admitted' ? 'accepted' : status, updated_at: new Date().toISOString() })
     .eq('id', id)
     .eq('school_id', school_id)
-    .eq('academic_year_id', academic_year_id)
-    .neq('status', 'enrolled')
+    .eq('target_academic_year_id', academic_year_id)
+    .neq('stage', 'converted')
     .select('id').maybeSingle();
 
   revalidatePath('/school/admissions');
@@ -99,87 +99,12 @@ export async function enrollAdmittedStudent(formData: FormData) {
   const admission_id = field(formData, 'admission_id');
   const student_id = field(formData, 'student_id');
 
-  // Get admission details
-  const { data: admission, error: admissionError } = await db
-    .from('admissions')
-    .select('*')
-    .eq('id', admission_id)
-    .eq('school_id', school_id)
-    .single();
-
-  if (admissionError || !admission) {
-    redirect('/school/admissions?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=Admission+not+found');
-  }
-
-  if (admission.status !== 'admitted' || admission.academic_year_id !== academic_year_id) redirect('/school/admissions?error=invalid_admission');
-
-  // Create or update student
-  let studentId = student_id;
-  if (!studentId) {
-    const { data: newStudent, error: studentError } = await db
-      .from('students')
-      .insert({
-        school_id,
-        student_number: `STU-${Date.now()}`,
-        first_name: admission.candidate_first_name,
-        last_name: admission.candidate_last_name,
-      })
-      .select('id')
-      .single();
-
-    if (studentError || !newStudent) {
-      redirect('/school/admissions?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=Failed+to+create+student');
-    }
-    studentId = newStudent.id;
-  }
-
-  // Create enrollment
-  const { error } = await db
-    .from('enrollments')
-    .upsert({
-      school_id,
-      student_id: studentId,
-      academic_year_id,
-      class_id: field(formData, 'class_id') || null,
-      status: 'enrolled',
-      revision: 1,
-    }, { onConflict: 'student_id,academic_year_id' });
-
-  if (error) redirect('/school/admissions?error=enrollment_failed');
-
-  // Update admission status
-  await db
-    .from('admissions')
-    .update({ status: 'enrolled', decided_by: user.id })
-    .eq('id', admission_id)
-    .eq('school_id', school_id);
-
-  // Create guardian if provided
-  const guardianName = field(formData, 'guardian_name');
-  const guardianPhone = field(formData, 'guardian_phone');
-  if (guardianName && guardianPhone) {
-    const { data: guardian } = await db
-      .from('guardians')
-      .insert({
-        school_id,
-        full_name: guardianName,
-        phone: guardianPhone,
-        email: field(formData, 'guardian_email') || null,
-        relationship: 'parent',
-      })
-      .select('id')
-      .single();
-
-    if (guardian) {
-      await db
-        .from('student_guardians')
-        .insert({
-          student_id: studentId,
-          guardian_id: guardian.id,
-          is_primary: true,
-        });
-    }
-  }
+  const class_id = field(formData, 'class_id');
+  if (![school_id, academic_year_id, admission_id, class_id].every(v => z.string().uuid().safeParse(v).success) || (student_id && !z.string().uuid().safeParse(student_id).success)) redirect('/school/admissions?error=invalid_identifiers');
+  const { error } = await db.rpc('sms_convert_admission', {
+    p_school: school_id, p_year: academic_year_id, p_admission: admission_id,
+    p_class: class_id, p_student: student_id || null,
+  });
 
   revalidatePath('/school/admissions');
   redirect('/school/admissions?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
