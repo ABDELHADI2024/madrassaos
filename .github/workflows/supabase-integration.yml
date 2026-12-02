@@ -29,5 +29,7 @@ jobs:
         run: pnpm typecheck
       - name: Existing unit and business tests
         run: pnpm test
+      - name: Web ESLint
+        run: pnpm --filter @sms-pro/web lint
       - name: Web production build
         run: pnpm build:web
