@@ -1,26 +1,26 @@
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
-import { createAdmission, updateAdmissionStatus } from './actions';
+import { createAdmission, updateAdmissionStatus, enrollAdmittedStudent } from './actions';
 
 export const dynamic = 'force-dynamic';
 
 const STATUS_LABELS: Record<string, string> = {
-  declared: 'Déclarée',
+  submitted: 'Déclarée',
   reviewing: 'En revue',
   waitlist: 'Liste d’attente',
-  admitted: 'Admise',
+  accepted: 'Admise',
   rejected: 'Refusée',
-  enrolled: 'Inscrite',
+  converted: 'Inscrite',
 };
 
 const STATUS_COLORS: Record<string, string> = {
-  declared: 'bg-slate-100 text-slate-700',
+  submitted: 'bg-slate-100 text-slate-700',
   reviewing: 'bg-amber-100 text-amber-800',
   waitlist: 'bg-blue-100 text-blue-800',
-  admitted: 'bg-green-100 text-green-800',
+  accepted: 'bg-green-100 text-green-800',
   rejected: 'bg-red-100 text-red-800',
-  enrolled: 'bg-teal-100 text-teal-800',
+  converted: 'bg-teal-100 text-teal-800',
 };
 
 export default async function AdmissionsPage({
@@ -61,18 +61,20 @@ export default async function AdmissionsPage({
     ? await db
         .from('admissions')
         .select(
-          'id, candidate_first_name, candidate_last_name, guardian_name, guardian_phone, target_level, status, created_at, documents_checklist'
+          'id, candidate_first_name, candidate_last_name, guardian_name, guardian_phone, desired_level, stage, created_at, documents_checklist'
         )
         .eq('school_id', school.id)
-        .eq('academic_year_id', selectedYear.id)
+        .eq('target_academic_year_id', selectedYear.id)
         .order('created_at', { ascending: false })
         .limit(200)
     : { data: null, error: null };
 
+  const { data: classes } = selectedYear ? await db.from('classes').select('id, name').eq('school_id', school.id).eq('academic_year_id', selectedYear.id).order('name') : { data: null };
+
   return (
     <main className="mx-auto max-w-6xl space-y-6 p-4 md:p-6">
       <header>
-        <p className="text-sm font-semibold text-teal-700">MadrassaOS Horizon · Pédagogie</p>
+        <p className="text-sm font-semibold text-teal-700">SMS PRO · Pédagogie</p>
         <h1 className="mt-1 text-3xl font-bold text-slate-900">Admissions</h1>
         <p className="mt-1 text-sm text-slate-500">
           PED-ADM — Candidatures, pièces, décisions, liste d’attente. Dossier élève permanent distinct de
@@ -92,7 +94,7 @@ export default async function AdmissionsPage({
       )}
       {admError && (
         <p className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          Impossible de charger les admissions : {admError.message}
+          Impossible de charger les admissions.
         </p>
       )}
 
@@ -196,19 +198,19 @@ export default async function AdmissionsPage({
                     <div>{a.guardian_name}</div>
                     <div className="text-xs text-slate-400">{a.guardian_phone}</div>
                   </td>
-                  <td className="px-4 py-3">{a.target_level}</td>
+                  <td className="px-4 py-3">{a.desired_level}</td>
                   <td className="px-4 py-3">
-                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_COLORS[a.status] || 'bg-slate-100'}`}>
-                      {STATUS_LABELS[a.status] || a.status}
+                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${STATUS_COLORS[a.stage] || 'bg-slate-100'}`}>
+                      {STATUS_LABELS[a.stage] || a.stage}
                     </span>
                   </td>
                   <td className="px-4 py-3">
-                    {selectedYear && a.status !== 'enrolled' && a.status !== 'rejected' && (
+                    {selectedYear && a.stage !== 'converted' && a.stage !== 'rejected' && (
                       <form action={updateAdmissionStatus} className="flex flex-wrap gap-1">
                         <input type="hidden" name="school_id" value={school.id} />
                         <input type="hidden" name="academic_year_id" value={selectedYear.id} />
                         <input type="hidden" name="id" value={a.id} />
-                        {a.status === 'declared' && (
+                        {a.stage === 'submitted' && (
                           <button name="status" value="reviewing" className="rounded border px-2 py-1 text-xs hover:bg-slate-50">
                             Revue
                           </button>
@@ -222,6 +224,18 @@ export default async function AdmissionsPage({
                         <button name="status" value="rejected" className="rounded border border-red-600 px-2 py-1 text-xs text-red-700 hover:bg-red-50">
                           Refuser
                         </button>
+                      </form>
+                    )}
+                    {selectedYear && a.stage === 'accepted' && (
+                      <form action={enrollAdmittedStudent} className="mt-2 flex flex-wrap gap-2">
+                        <input type="hidden" name="school_id" value={school.id} />
+                        <input type="hidden" name="academic_year_id" value={selectedYear.id} />
+                        <input type="hidden" name="admission_id" value={a.id} />
+                        <select name="class_id" required aria-label="Classe" className="rounded border px-2 py-1 text-xs">
+                          <option value="">Choisir une classe</option>
+                          {(classes || []).map(cl => <option key={cl.id} value={cl.id}>{cl.name}</option>)}
+                        </select>
+                        <button className="rounded bg-teal-700 px-2 py-1 text-xs text-white">Inscrire</button>
                       </form>
                     )}
                   </td>
