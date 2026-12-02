@@ -2,7 +2,7 @@ import * as React from 'react';
 import { cn } from '@sms-pro/ui';
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
-  variant?: 'default' | 'success' | 'warning' | 'danger' | 'outline';
+  variant?: 'default' | 'success' | 'warning' | 'danger' | 'outline' | 'secondary' | 'destructive';
 }
 
 export function Badge({ className, variant = 'default', ...props }: BadgeProps) {
@@ -12,6 +12,8 @@ export function Badge({ className, variant = 'default', ...props }: BadgeProps) 
     warning: 'bg-amber-50 text-amber-700 border border-amber-200',
     danger: 'bg-rose-50 text-rose-700 border border-rose-200',
     outline: 'border border-slate-200 text-slate-700 bg-white',
+    secondary: 'bg-slate-100 text-slate-700',
+    destructive: 'bg-rose-50 text-rose-700 border border-rose-200',
   };
   return (
     <span
