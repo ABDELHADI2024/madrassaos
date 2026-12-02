@@ -29,7 +29,7 @@ function mockSessionClient(overrides: {
 } = {}) {
   const config: { cookies?: { setAll: ReturnType<typeof vi.fn> } } = {};
   sessionFactory = () => {
-    config.cookies = vi.fn();
+    config.cookies = { setAll: vi.fn() };
     return {
       auth: {
         exchangeCodeForSession: vi.fn().mockResolvedValue(overrides.exchange ?? {
@@ -46,10 +46,10 @@ function mockSessionClient(overrides: {
       },
     };
   };
-  mockCreateServerClient.mockImplementation((_url: string, _key: string, cookies: any) => {
+  mockCreateServerClient.mockImplementation(((_url: string, _key: string, cookies: any) => {
     config.cookies = cookies;
     return sessionFactory();
-  });
+  }) as unknown as typeof createServerClient);
   return config;
 }
 
