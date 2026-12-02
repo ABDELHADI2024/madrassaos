@@ -66,7 +66,7 @@ test.describe('Phase C — Gouvernance : Organigramme & Postes (GOV-ORG)', () =>
     }
 
     const vp = page.viewportSize()!;
-    await verifyViewport(page, vp.width, vp.height);
+    await verifyViewport(page, (page.viewportSize()?.width ?? 0), (page.viewportSize()?.height ?? 0));
 
     await page.goto('/school/governance/org');
     await page.waitForLoadState('networkidle');
@@ -82,7 +82,7 @@ test.describe('Phase C — Gouvernance : Organigramme & Postes (GOV-ORG)', () =>
     await expect(page.locator('table')).toBeVisible();
 
     await checkNoHorizontalOverflow(page);
-    await captureScreenshot(page, 'phase-c-gov', `org-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-gov', `org-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 
   test('Création d\'un nouveau poste via formulaire', async ({ page }) => {
@@ -110,7 +110,7 @@ test.describe('Phase C — Gouvernance : Organigramme & Postes (GOV-ORG)', () =>
     // Vérifier que le poste apparaît dans la liste
     await expect(page.locator('text=Poste de Test')).toBeVisible();
 
-    await captureScreenshot(page, 'phase-c-gov', `org-create-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-gov', `org-create-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 });
 
@@ -124,7 +124,7 @@ test.describe('Phase C — Gouvernance : Historique & Audit (GOV-ORG-04)', () =>
     }
 
     const vp = page.viewportSize()!;
-    await verifyViewport(page, vp.width, vp.height);
+    await verifyViewport(page, (page.viewportSize()?.width ?? 0), (page.viewportSize()?.height ?? 0));
 
     await page.goto('/school/governance/audit');
     await page.waitForLoadState('networkidle');
@@ -143,7 +143,7 @@ test.describe('Phase C — Gouvernance : Historique & Audit (GOV-ORG-04)', () =>
     await page.waitForTimeout(500);
 
     await checkNoHorizontalOverflow(page);
-    await captureScreenshot(page, 'phase-c-gov', `audit-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-gov', `audit-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 });
 
@@ -157,7 +157,7 @@ test.describe('Phase C — Gouvernance : Catalogue Permissions (GOV-APR-01)', ()
     }
 
     const vp = page.viewportSize()!;
-    await verifyViewport(page, vp.width, vp.height);
+    await verifyViewport(page, (page.viewportSize()?.width ?? 0), (page.viewportSize()?.height ?? 0));
 
     await page.goto('/school/governance/permissions');
     await page.waitForLoadState('networkidle');
@@ -183,7 +183,7 @@ test.describe('Phase C — Gouvernance : Catalogue Permissions (GOV-APR-01)', ()
     await expect(page.locator('table')).toBeVisible();
 
     await checkNoHorizontalOverflow(page);
-    await captureScreenshot(page, 'phase-c-gov', `permissions-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-gov', `permissions-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 });
 
@@ -199,7 +199,7 @@ test.describe('Phase C — Logistique : Sites & Bâtiments (GOV-EST-02, LOG-AST,
     }
 
     const vp = page.viewportSize()!;
-    await verifyViewport(page, vp.width, vp.height);
+    await verifyViewport(page, (page.viewportSize()?.width ?? 0), (page.viewportSize()?.height ?? 0));
 
     await page.goto('/school/logistics/facilities');
     await page.waitForLoadState('networkidle');
@@ -217,7 +217,7 @@ test.describe('Phase C — Logistique : Sites & Bâtiments (GOV-EST-02, LOG-AST,
     await expect(page.locator('text=Annexe Primaire')).toBeVisible();
 
     await checkNoHorizontalOverflow(page);
-    await captureScreenshot(page, 'phase-c-log', `facilities-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-log', `facilities-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 
   test('Navigation entre onglets Facilities', async ({ page }) => {
@@ -244,7 +244,7 @@ test.describe('Phase C — Logistique : Sites & Bâtiments (GOV-EST-02, LOG-AST,
     await page.waitForTimeout(500);
     await expect(page.locator('text=Nettoyage filtre')).toBeVisible();
 
-    await captureScreenshot(page, 'phase-c-log', `facilities-tabs-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-log', `facilities-tabs-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 });
 
@@ -260,7 +260,7 @@ test.describe('Phase C — Pédagogie : Programmes & Objectifs (PED-CUR-03/04)',
     }
 
     const vp = page.viewportSize()!;
-    await verifyViewport(page, vp.width, vp.height);
+    await verifyViewport(page, (page.viewportSize()?.width ?? 0), (page.viewportSize()?.height ?? 0));
 
     await page.goto('/school/academics/programs');
     await page.waitForLoadState('networkidle');
@@ -277,7 +277,7 @@ test.describe('Phase C — Pédagogie : Programmes & Objectifs (PED-CUR-03/04)',
     await expect(page.locator('text=Français')).toBeVisible();
 
     await checkNoHorizontalOverflow(page);
-    await captureScreenshot(page, 'phase-c-ped', `programs-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-ped', `programs-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 
   test('Onglet Progressions - filtre par niveau', async ({ page }) => {
@@ -308,7 +308,7 @@ test.describe('Phase C — Pédagogie : Programmes & Objectifs (PED-CUR-03/04)',
 
     await expect(page.locator('text=MATH-6-1')).toBeVisible();
 
-    await captureScreenshot(page, 'phase-c-ped', `programs-filters-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-ped', `programs-filters-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 });
 
@@ -322,7 +322,7 @@ test.describe('Phase C — Pédagogie : Examens (PED-EXM)', () => {
     }
 
     const vp = page.viewportSize()!;
-    await verifyViewport(page, vp.width, vp.height);
+    await verifyViewport(page, (page.viewportSize()?.width ?? 0), (page.viewportSize()?.height ?? 0));
 
     await page.goto('/school/academics/exams');
     await page.waitForLoadState('networkidle');
@@ -340,7 +340,7 @@ test.describe('Phase C — Pédagogie : Examens (PED-EXM)', () => {
     await expect(page.locator('text=Épreuves communes T1')).toBeVisible();
 
     await checkNoHorizontalOverflow(page);
-    await captureScreenshot(page, 'phase-c-ped', `exams-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-ped', `exams-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 
   test('Navigation onglets Examens', async ({ page }) => {
@@ -372,7 +372,7 @@ test.describe('Phase C — Pédagogie : Examens (PED-EXM)', () => {
     await page.waitForTimeout(500);
     await expect(page.locator('text=Génération PV')).toBeVisible();
 
-    await captureScreenshot(page, 'phase-c-ped', `exams-tabs-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-ped', `exams-tabs-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 });
 
@@ -388,7 +388,7 @@ test.describe('Phase C — Finance : Comptabilité (FIN-ACC)', () => {
     }
 
     const vp = page.viewportSize()!;
-    await verifyViewport(page, vp.width, vp.height);
+    await verifyViewport(page, (page.viewportSize()?.width ?? 0), (page.viewportSize()?.height ?? 0));
 
     await page.goto('/school/finance/accounting');
     await page.waitForLoadState('networkidle');
@@ -407,7 +407,7 @@ test.describe('Phase C — Finance : Comptabilité (FIN-ACC)', () => {
     await expect(page.locator('text=Trésorerie')).toBeVisible();
 
     await checkNoHorizontalOverflow(page);
-    await captureScreenshot(page, 'phase-c-fin', `accounting-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-fin', `accounting-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 
   test('Onglet Journaux - filtre statut', async ({ page }) => {
@@ -442,7 +442,7 @@ test.describe('Phase C — Finance : Comptabilité (FIN-ACC)', () => {
     await page.waitForTimeout(500);
     await expect(page.locator('text=FEC (Fichier Écritures Comptables)')).toBeVisible();
 
-    await captureScreenshot(page, 'phase-c-fin', `accounting-tabs-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-fin', `accounting-tabs-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 });
 
@@ -456,7 +456,7 @@ test.describe('Phase C — Finance : Budgets & Achats (FIN-BUD)', () => {
     }
 
     const vp = page.viewportSize()!;
-    await verifyViewport(page, vp.width, vp.height);
+    await verifyViewport(page, (page.viewportSize()?.width ?? 0), (page.viewportSize()?.height ?? 0));
 
     await page.goto('/school/finance/budgets');
     await page.waitForLoadState('networkidle');
@@ -474,7 +474,7 @@ test.describe('Phase C — Finance : Budgets & Achats (FIN-BUD)', () => {
     await expect(page.locator('text=Investissements pédagogiques')).toBeVisible();
 
     await checkNoHorizontalOverflow(page);
-    await captureScreenshot(page, 'phase-c-fin', `budgets-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-fin', `budgets-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 
   test('Navigation onglets Budgets', async ({ page }) => {
@@ -506,7 +506,7 @@ test.describe('Phase C — Finance : Budgets & Achats (FIN-BUD)', () => {
     await page.waitForTimeout(500);
     await expect(page.locator('text=Circuit de validation')).toBeVisible();
 
-    await captureScreenshot(page, 'phase-c-fin', `budgets-tabs-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-fin', `budgets-tabs-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 });
 
@@ -522,7 +522,7 @@ test.describe('Phase C — RH : Qualifications (HR-EMP-03)', () => {
     }
 
     const vp = page.viewportSize()!;
-    await verifyViewport(page, vp.width, vp.height);
+    await verifyViewport(page, (page.viewportSize()?.width ?? 0), (page.viewportSize()?.height ?? 0));
 
     await page.goto('/school/hr/qualifications');
     await page.waitForLoadState('networkidle');
@@ -538,7 +538,7 @@ test.describe('Phase C — RH : Qualifications (HR-EMP-03)', () => {
     await expect(page.locator('text=Premiers Secours')).toBeVisible();
 
     await checkNoHorizontalOverflow(page);
-    await captureScreenshot(page, 'phase-c-hr', `qualifications-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-hr', `qualifications-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 
   test('Onglet Suivi - alertes validité', async ({ page }) => {
@@ -564,7 +564,7 @@ test.describe('Phase C — RH : Qualifications (HR-EMP-03)', () => {
 
     await expect(page.locator('text=Durand Jean')).toBeVisible();
 
-    await captureScreenshot(page, 'phase-c-hr', `qualifications-alerts-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-hr', `qualifications-alerts-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 });
 
@@ -578,7 +578,7 @@ test.describe('Phase C — RH : Historique Carrière (HR-EMP-04)', () => {
     }
 
     const vp = page.viewportSize()!;
-    await verifyViewport(page, vp.width, vp.height);
+    await verifyViewport(page, (page.viewportSize()?.width ?? 0), (page.viewportSize()?.height ?? 0));
 
     await page.goto('/school/hr/career');
     await page.waitForLoadState('networkidle');
@@ -598,7 +598,7 @@ test.describe('Phase C — RH : Historique Carrière (HR-EMP-04)', () => {
     await expect(page.locator('text=Professeur Mathématiques')).toBeVisible();
 
     await checkNoHorizontalOverflow(page);
-    await captureScreenshot(page, 'phase-c-hr', `career-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-hr', `career-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 });
 
@@ -612,7 +612,7 @@ test.describe('Phase C — RH : Paie (HR-PAYR)', () => {
     }
 
     const vp = page.viewportSize()!;
-    await verifyViewport(page, vp.width, vp.height);
+    await verifyViewport(page, (page.viewportSize()?.width ?? 0), (page.viewportSize()?.height ?? 0));
 
     await page.goto('/school/hr/payroll');
     await page.waitForLoadState('networkidle');
@@ -632,7 +632,7 @@ test.describe('Phase C — RH : Paie (HR-PAYR)', () => {
     await expect(page.locator('text=Impôt sur le Revenu')).toBeVisible();
 
     await checkNoHorizontalOverflow(page);
-    await captureScreenshot(page, 'phase-c-hr', `payroll-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-hr', `payroll-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 
   test('Onglet Calcul localisé - barème IR', async ({ page }) => {
@@ -659,7 +659,7 @@ test.describe('Phase C — RH : Paie (HR-PAYR)', () => {
     await expect(page.locator('text=État IR')).toBeVisible();
     await expect(page.locator('text=Livre de paie')).toBeVisible();
 
-    await captureScreenshot(page, 'phase-c-hr', `payroll-calc-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-hr', `payroll-calc-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 });
 
@@ -673,7 +673,7 @@ test.describe('Phase C — RH : Recrutement (HR-HRD-01)', () => {
     }
 
     const vp = page.viewportSize()!;
-    await verifyViewport(page, vp.width, vp.height);
+    await verifyViewport(page, (page.viewportSize()?.width ?? 0), (page.viewportSize()?.height ?? 0));
 
     await page.goto('/school/hr/recruitment');
     await page.waitForLoadState('networkidle');
@@ -691,7 +691,7 @@ test.describe('Phase C — RH : Recrutement (HR-HRD-01)', () => {
     await expect(page.locator('text=Intendant')).toBeVisible();
 
     await checkNoHorizontalOverflow(page);
-    await captureScreenshot(page, 'phase-c-hr', `recruitment-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-hr', `recruitment-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 
   test('Navigation onglets Recrutement', async ({ page }) => {
@@ -720,7 +720,7 @@ test.describe('Phase C — RH : Recrutement (HR-HRD-01)', () => {
     await expect(page.locator('text=Funnel de conversion')).toBeVisible();
     await expect(page.locator('text=Délais moyens')).toBeVisible();
 
-    await captureScreenshot(page, 'phase-c-hr', `recruitment-tabs-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-hr', `recruitment-tabs-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 });
 
@@ -736,7 +736,7 @@ test.describe('Phase C — Logistique : Infirmerie (LOG-HLT)', () => {
     }
 
     const vp = page.viewportSize()!;
-    await verifyViewport(page, vp.width, vp.height);
+    await verifyViewport(page, (page.viewportSize()?.width ?? 0), (page.viewportSize()?.height ?? 0));
 
     await page.goto('/school/logistics/infirmary');
     await page.waitForLoadState('networkidle');
@@ -755,7 +755,7 @@ test.describe('Phase C — Logistique : Infirmerie (LOG-HLT)', () => {
     await expect(page.locator('text=Asthme')).toBeVisible();
 
     await checkNoHorizontalOverflow(page);
-    await captureScreenshot(page, 'phase-c-log', `infirmary-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-log', `infirmary-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 
   test('Navigation onglets Infirmerie', async ({ page }) => {
@@ -790,7 +790,7 @@ test.describe('Phase C — Logistique : Infirmerie (LOG-HLT)', () => {
     await expect(page.locator('text=Médicaments à expiration proche')).toBeVisible();
     await expect(page.locator('text=Conformité vaccinale')).toBeVisible();
 
-    await captureScreenshot(page, 'phase-c-log', `infirmary-tabs-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-log', `infirmary-tabs-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 });
 
@@ -806,7 +806,7 @@ test.describe('Phase C — Gouvernance : Sécurité (SEC-AUD, SEC-PRV)', () => {
     }
 
     const vp = page.viewportSize()!;
-    await verifyViewport(page, vp.width, vp.height);
+    await verifyViewport(page, (page.viewportSize()?.width ?? 0), (page.viewportSize()?.height ?? 0));
 
     await page.goto('/school/governance/security');
     await page.waitForLoadState('networkidle');
@@ -823,7 +823,7 @@ test.describe('Phase C — Gouvernance : Sécurité (SEC-AUD, SEC-PRV)', () => {
     await expect(page.locator('text=Tentatives de connexion échouées')).toBeVisible();
 
     await checkNoHorizontalOverflow(page);
-    await captureScreenshot(page, 'phase-c-gov', `security-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-gov', `security-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 
   test('Navigation onglets Sécurité', async ({ page }) => {
@@ -853,7 +853,7 @@ test.describe('Phase C — Gouvernance : Sécurité (SEC-AUD, SEC-PRV)', () => {
     await expect(page.locator('text=Journal des accès')).toBeVisible();
     await expect(page.locator('text=Directeur Études')).toBeVisible();
 
-    await captureScreenshot(page, 'phase-c-gov', `security-tabs-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-gov', `security-tabs-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 });
 
@@ -867,7 +867,7 @@ test.describe('Phase C — Gouvernance : Confidentialité (SEC-PRV)', () => {
     }
 
     const vp = page.viewportSize()!;
-    await verifyViewport(page, vp.width, vp.height);
+    await verifyViewport(page, (page.viewportSize()?.width ?? 0), (page.viewportSize()?.height ?? 0));
 
     await page.goto('/school/governance/privacy');
     await page.waitForLoadState('networkidle');
@@ -886,7 +886,7 @@ test.describe('Phase C — Gouvernance : Confidentialité (SEC-PRV)', () => {
     await expect(page.locator('text=Données restreintes')).toBeVisible();
 
     await checkNoHorizontalOverflow(page);
-    await captureScreenshot(page, 'phase-c-gov', `privacy-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-gov', `privacy-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 
   test('Navigation onglets Confidentialité', async ({ page }) => {
@@ -920,7 +920,7 @@ test.describe('Phase C — Gouvernance : Confidentialité (SEC-PRV)', () => {
     await expect(page.locator('text=Droit d\'accès')).toBeVisible();
     await expect(page.locator('text=Droit à l\'effacement')).toBeVisible();
 
-    await captureScreenshot(page, 'phase-c-gov', `privacy-tabs-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-gov', `privacy-tabs-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 });
 
@@ -936,7 +936,7 @@ test.describe('Phase C — Groupe : Politiques & Autonomie (GOV-GRP)', () => {
     }
 
     const vp = page.viewportSize()!;
-    await verifyViewport(page, vp.width, vp.height);
+    await verifyViewport(page, (page.viewportSize()?.width ?? 0), (page.viewportSize()?.height ?? 0));
 
     await page.goto('/group/policies');
     await page.waitForLoadState('networkidle');
@@ -953,7 +953,7 @@ test.describe('Phase C — Groupe : Politiques & Autonomie (GOV-GRP)', () => {
     await expect(page.locator('text=Politique achats')).toBeVisible();
 
     await checkNoHorizontalOverflow(page);
-    await captureScreenshot(page, 'phase-c-grp', `policies-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-grp', `policies-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 
   test('Navigation onglets Groupe', async ({ page }) => {
@@ -977,6 +977,6 @@ test.describe('Phase C — Groupe : Politiques & Autonomie (GOV-GRP)', () => {
     await expect(page.locator('text=Matrice des compétences')).toBeVisible();
     await expect(page.locator('text=Recrutement cadres')).toBeVisible();
 
-    await captureScreenshot(page, 'phase-c-grp', `policies-tabs-${vp.width}x${vp.height}`);
+    await captureScreenshot(page, 'phase-c-grp', `policies-tabs-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 });
