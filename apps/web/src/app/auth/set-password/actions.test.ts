@@ -15,7 +15,14 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 
 const mockCreateSupabaseServerClient = vi.mocked(createSupabaseServerClient);
 
-let lastDb: any;
+type MockDb = {
+  auth: {
+    getUser: ReturnType<typeof vi.fn>;
+    updateUser: ReturnType<typeof vi.fn>;
+  };
+};
+
+let lastDb: MockDb;
 
 function mockDb(overrides: {
   getUser?: { data: { user: { id: string; email: string } | null } | null; error: unknown };
@@ -30,7 +37,9 @@ function mockDb(overrides: {
       updateUser: vi.fn().mockResolvedValue(overrides.updateUser ?? { error: null }),
     },
   };
-  mockCreateSupabaseServerClient.mockResolvedValue(lastDb as any);
+  mockCreateSupabaseServerClient.mockResolvedValue(
+    lastDb as unknown as Awaited<ReturnType<typeof createSupabaseServerClient>>
+  );
 }
 
 function formData(entries: Record<string, string>): FormData {

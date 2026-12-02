@@ -5,6 +5,31 @@ import Link from 'next/link';
 
 export const dynamic = 'force-dynamic';
 
+type AttendanceSlotRow = {
+  id: string;
+  start_time: string;
+  end_time: string;
+  subjects: { name: string } | { name: string }[] | null;
+};
+type EnrollmentRow = {
+  students:
+    | { id: string; first_name: string; last_name: string; student_number: string | null }
+    | { id: string; first_name: string; last_name: string; student_number: string | null }[]
+    | null;
+};
+type AttendanceStudent = { id: string; first_name: string; last_name: string; student_number: string | null };
+type JustificationRow = {
+  id: string;
+  attendance_record_id: string;
+  reason: string;
+  attachment_path: string | null;
+  status: string;
+  created_at: string;
+  reviewed_by: string | null;
+  profiles: { full_name: string | null } | { full_name: string | null }[] | null;
+  reviewer: { full_name: string | null } | { full_name: string | null }[] | null;
+};
+
 type Search = {
   school?: string;
   year?: string;
@@ -80,7 +105,7 @@ export default async function AttendancePage({
       .eq('academic_year_id', selectedYear.id)
       .eq('day_of_week', new Date(attendanceDate+'T12:00:00Z').getUTCDay() || 7)
       .order('start_time');
-    slots = (slotRows || []).map((s: any) => ({
+    slots = (slotRows || []).map((s: AttendanceSlotRow) => ({
       id: s.id,
       start_time: s.start_time,
       end_time: s.end_time,
@@ -98,7 +123,7 @@ export default async function AttendancePage({
     : { data: null };
 
   const students = (enrollments || [])
-    .map((e: any) => {
+    .map((e: EnrollmentRow) => {
       const st = Array.isArray(e.students) ? e.students[0] : e.students;
       return st
         ? {
@@ -110,12 +135,8 @@ export default async function AttendancePage({
         : null;
     })
     .filter(Boolean)
-    .sort((a: any, b: any) => a.last_name.localeCompare(b.last_name, 'fr')) as {
-    id: string;
-    first_name: string;
-    last_name: string;
-    student_number: string | null;
-  }[];
+    .sort((a, b) => a.last_name.localeCompare(b.last_name, 'fr')) as AttendanceStudent[];
+
 
   // Présences du jour (filtrées par créneau si sélectionné)
   let attendanceQuery = selectedClass && selectedYear
@@ -406,7 +427,7 @@ export default async function AttendancePage({
             <h2 className="text-lg font-semibold">Justificatifs</h2>
           </div>
           <div className="divide-y divide-slate-100 p-4">
-            {justifications.map((j: any) => {
+            {justifications.map((j: JustificationRow) => {
               const att = (attendance || []).find((a) => a.id === j.attendance_record_id);
               const student = students.find((s) => s.id === att?.student_id);
               const submitter = Array.isArray(j.profiles) ? j.profiles[0] : j.profiles;

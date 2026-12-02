@@ -5,6 +5,13 @@ import { DataTable } from '@sms-pro/ui';
 
 export const dynamic = 'force-dynamic';
 
+type FeeScheduleRow = { fee_type: string; amount_cents: number; installments_count: number };
+type ScholarshipRow = {
+  profiles: { first_name: string | null; last_name: string | null } | null;
+  discount_percent: number | null;
+  discount_cents: number | null;
+};
+
 export default async function FeesPage({
   searchParams,
 }: {
@@ -45,16 +52,16 @@ export default async function FeesPage({
 
   const columns = [
     { key: 'name', header: 'Nom' },
-    { key: 'fee_type', header: 'Type', render: (f: any) => <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2 py-0.5 text-xs text-blue-800">{f.fee_type}</span> },
-    { key: 'amount_cents', header: 'Montant', render: (f: any) => new Intl.NumberFormat('fr-MA', { style: 'currency', currency: 'MAD' }).format(f.amount_cents / 100) },
-    { key: 'installments_count', header: 'Échéances', render: (f: any) => <span className="text-center">{f.installments_count}</span> },
+    { key: 'fee_type', header: 'Type', render: (f: FeeScheduleRow) => <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 px-2 py-0.5 text-xs text-blue-800">{f.fee_type}</span> },
+    { key: 'amount_cents', header: 'Montant', render: (f: FeeScheduleRow) => new Intl.NumberFormat('fr-MA', { style: 'currency', currency: 'MAD' }).format(f.amount_cents / 100) },
+    { key: 'installments_count', header: 'Échéances', render: (f: FeeScheduleRow) => <span className="text-center">{f.installments_count}</span> },
   ];
 
   const scolColumns = [
-    { key: 'profiles.first_name', header: 'Élève', render: (s: any) => `${s.profiles?.first_name} ${s.profiles?.last_name}` },
+    { key: 'profiles.first_name', header: 'Élève', render: (s: ScholarshipRow) => `${s.profiles?.first_name} ${s.profiles?.last_name}` },
     { key: 'label', header: 'Libellé' },
-    { key: 'discount_percent', header: 'Remise %', render: (s: any) => s.discount_percent ? `${s.discount_percent}%` : '—' },
-    { key: 'discount_cents', header: 'Remise MAD', render: (s: any) => s.discount_cents ? new Intl.NumberFormat('fr-MA', { style: 'currency', currency: 'MAD' }).format(s.discount_cents / 100) : '—' },
+    { key: 'discount_percent', header: 'Remise %', render: (s: ScholarshipRow) => s.discount_percent ? `${s.discount_percent}%` : '—' },
+    { key: 'discount_cents', header: 'Remise MAD', render: (s: ScholarshipRow) => s.discount_cents ? new Intl.NumberFormat('fr-MA', { style: 'currency', currency: 'MAD' }).format(s.discount_cents / 100) : '—' },
   ];
 
   const input = 'w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent';

@@ -2,6 +2,10 @@ import { requireSchoolContext } from '@/lib/school-context';
 import { createDelegation, revokeDelegation } from '../actions';
 
 export const dynamic = 'force-dynamic';
+type MembershipOption = {
+  user_id: string;
+  profiles: { full_name: string | null; email: string | null } | null;
+};
 
 export default async function DelegationsPage({
   searchParams,
@@ -43,7 +47,7 @@ export default async function DelegationsPage({
           <label className="block text-xs font-medium">
             Délégataire
             <select required name="delegate_user_id" className={input}>
-              {(members ?? []).map((m: any) => (
+              {(members ?? []).map((m: MembershipOption) => (
                 <option key={m.user_id} value={m.user_id}>{m.profiles?.full_name ?? m.profiles?.email}</option>
               ))}
             </select>

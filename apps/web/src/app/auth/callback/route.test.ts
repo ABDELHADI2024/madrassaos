@@ -27,7 +27,8 @@ function mockSessionClient(overrides: {
   verifyOtp?: { error: unknown };
   user?: { data: { user: { id: string; email: string } } | null; error: unknown };
 } = {}) {
-  const config: { cookies?: { setAll: ReturnType<typeof vi.fn> } } = {};
+  type CookieOptions = Parameters<typeof createServerClient>[2];
+  const config: { cookies?: CookieOptions } = {};
   sessionFactory = () => {
     config.cookies = { setAll: vi.fn() };
     return {
@@ -46,7 +47,7 @@ function mockSessionClient(overrides: {
       },
     };
   };
-  mockCreateServerClient.mockImplementation(((_url: string, _key: string, cookies: any) => {
+  mockCreateServerClient.mockImplementation(((_url: string, _key: string, cookies: CookieOptions) => {
     config.cookies = cookies;
     return sessionFactory();
   }) as unknown as typeof createServerClient);

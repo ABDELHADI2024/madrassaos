@@ -5,6 +5,14 @@ import { DataTable } from '@sms-pro/ui';
 
 export const dynamic = 'force-dynamic';
 
+type AcademicYearRow = {
+  code: string;
+  status: string;
+  starts_on: string;
+  ends_on: string;
+  year_control_enabled: boolean;
+};
+
 export default async function AcademicYearsPage({
   searchParams,
 }: {
@@ -28,15 +36,15 @@ export default async function AcademicYearsPage({
     .order('code', { ascending: false });
 
   const columns = [
-    { key: 'code', header: 'Code', render: (y: any) => <code className="px-2 py-0.5 rounded bg-slate-100">{y.code}</code> },
+    { key: 'code', header: 'Code', render: (y: AcademicYearRow) => <code className="px-2 py-0.5 rounded bg-slate-100">{y.code}</code> },
     { key: 'label', header: 'Libellé' },
-    { key: 'status', header: 'Statut', render: (y: any) => {
+    { key: 'status', header: 'Statut', render: (y: AcademicYearRow) => {
       const colors = { preparation: 'bg-blue-100 text-blue-800', active: 'bg-green-100 text-green-800', closed: 'bg-slate-100 text-slate-800', archived: 'bg-amber-100 text-amber-800' };
       return <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs ${colors[y.status as keyof typeof colors] || 'bg-slate-100 text-slate-800'}`}>{y.status}</span>;
     }},
-    { key: 'starts_on', header: 'Début', render: (y: any) => new Date(y.starts_on).toLocaleDateString('fr-FR') },
-    { key: 'ends_on', header: 'Fin', render: (y: any) => new Date(y.ends_on).toLocaleDateString('fr-FR') },
-    { key: 'year_control_enabled', header: 'Contrôle', render: (y: any) => y.year_control_enabled ? <span className="text-green-600">✓</span> : <span className="text-slate-400">✗</span> },
+    { key: 'starts_on', header: 'Début', render: (y: AcademicYearRow) => new Date(y.starts_on).toLocaleDateString('fr-FR') },
+    { key: 'ends_on', header: 'Fin', render: (y: AcademicYearRow) => new Date(y.ends_on).toLocaleDateString('fr-FR') },
+    { key: 'year_control_enabled', header: 'Contrôle', render: (y: AcademicYearRow) => y.year_control_enabled ? <span className="text-green-600">✓</span> : <span className="text-slate-400">✗</span> },
   ];
 
   const input = 'w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent';

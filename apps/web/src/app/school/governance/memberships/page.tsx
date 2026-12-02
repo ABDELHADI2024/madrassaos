@@ -4,6 +4,14 @@ import { createMembership, updateMembership, revokeMembership } from '../actions
 import { DataTable } from '@sms-pro/ui';
 
 export const dynamic = 'force-dynamic';
+type MembershipDisplayRow = {
+  profiles: { full_name: string | null; email: string | null } | null;
+  school_roles: { name: string } | null;
+  status: string;
+  class_assignments: string[] | null;
+  subject_assignments: string[] | null;
+  created_at: string;
+};
 
 export default async function MembershipsPage({
   searchParams,
@@ -62,15 +70,15 @@ export default async function MembershipsPage({
     .order('full_name');
 
   const columns = [
-    { key: 'profiles.full_name', header: 'Utilisateur', render: (m: any) => `${m.profiles?.full_name} (${m.profiles?.email})` },
-    { key: 'school_roles.name', header: 'Rôle', render: (m: any) => m.school_roles?.name },
-    { key: 'status', header: 'Statut', render: (m: any) => {
+    { key: 'profiles.full_name', header: 'Utilisateur', render: (m: MembershipDisplayRow) => `${m.profiles?.full_name} (${m.profiles?.email})` },
+    { key: 'school_roles.name', header: 'Rôle', render: (m: MembershipDisplayRow) => m.school_roles?.name },
+    { key: 'status', header: 'Statut', render: (m: MembershipDisplayRow) => {
       const colors = { active: 'bg-green-100 text-green-800', suspended: 'bg-amber-100 text-amber-800', revoked: 'bg-red-100 text-red-800' };
       return <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs ${colors[m.status as keyof typeof colors] || 'bg-slate-100 text-slate-800'}`}>{m.status}</span>;
     }},
-    { key: 'class_assignments', header: 'Classes', render: (m: any) => m.class_assignments?.length ? <span className="text-sm">{classes?.filter(c => m.class_assignments.includes(c.id)).map(c => c.name).join(', ')}</span> : <span className="text-slate-400">—</span> },
-    { key: 'subject_assignments', header: 'Matières', render: (m: any) => m.subject_assignments?.length ? <span className="text-sm">{subjects?.filter(s => m.subject_assignments.includes(s.id)).map(s => s.name_fr).join(', ')}</span> : <span className="text-slate-400">—</span> },
-    { key: 'created_at', header: 'Créé le', render: (m: any) => new Date(m.created_at).toLocaleDateString('fr-FR') },
+    { key: 'class_assignments', header: 'Classes', render: (m: MembershipDisplayRow) => m.class_assignments?.length ? <span className="text-sm">{classes?.filter(c => m.class_assignments.includes(c.id)).map(c => c.name).join(', ')}</span> : <span className="text-slate-400">—</span> },
+    { key: 'subject_assignments', header: 'Matières', render: (m: MembershipDisplayRow) => m.subject_assignments?.length ? <span className="text-sm">{subjects?.filter(s => m.subject_assignments.includes(s.id)).map(s => s.name_fr).join(', ')}</span> : <span className="text-slate-400">—</span> },
+    { key: 'created_at', header: 'Créé le', render: (m: MembershipDisplayRow) => new Date(m.created_at).toLocaleDateString('fr-FR') },
   ];
 
   const input = 'w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent';
@@ -120,7 +128,7 @@ export default async function MembershipsPage({
 
       {(memberships || []).map(m => (
         <form key={m.id} action={updateMembership} className="mt-6 space-y-3 rounded-xl border bg-white p-5">
-          <h3 className="font-semibold">{(m.profiles as any)?.full_name} — {(m.school_roles as any)?.name}</h3>
+          <h3 className="font-semibold">{m.profiles?.full_name} — {m.school_roles?.name}</h3>
           <input type="hidden" name="school_id" value={school.id} />
           <input type="hidden" name="id" value={m.id} />
           <div className="grid gap-3 sm:grid-cols-3">
