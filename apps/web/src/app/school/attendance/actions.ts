@@ -185,9 +185,11 @@ export async function submitJustification(formData: FormData) {
 
   const { error } = await db.from('attendance_justifications').insert({
     school_id,
-    ...parsed.data,
+    attendance_record_id: parsed.data.attendance_id,
+    reason: parsed.data.reason,
+    attachment_path: parsed.data.attachment_path,
     submitted_by: user.id,
-    review_status: 'pending',
+    status: 'pending',
   });
 
   revalidatePath('/school/attendance');
@@ -214,28 +216,33 @@ export async function reviewJustification(formData: FormData) {
     );
   }
 
-  const { error } = await db
+  const { data: reviewed, error } = await db
     .from('attendance_justifications')
     .update({
-      review_status,
+      status: review_status,
       reviewed_by: user.id,
       reviewed_at: new Date().toISOString(),
     })
     .eq('id', id)
-    .eq('school_id', school_id);
+    .eq('school_id', school_id)
+    .eq('status', 'pending')
+    .select('id')
+    .maybeSingle();
+
+  if (error || !reviewed) redirect(`/school/attendance?school=${encodeURIComponent(school_id)}&error=review_denied`);
 
   if (review_status === 'accepted') {
     const { data: justification } = await db
       .from('attendance_justifications')
-      .select('attendance_id')
+      .select('attendance_record_id')
       .eq('id', id)
       .single();
 
-    if (justification?.attendance_id) {
+    if (justification?.attendance_record_id) {
       await db
         .from('attendance_records')
         .update({ status: 'excused' })
-        .eq('id', justification.attendance_id)
+        .eq('id', justification.attendance_record_id)
         .eq('school_id', school_id);
     }
   }
