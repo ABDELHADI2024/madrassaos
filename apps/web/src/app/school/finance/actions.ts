@@ -161,7 +161,7 @@ export async function createInvoice(formData: FormData) {
 
   const { error } = await db
     .from('school_invoices')
-    .insert({ school_id, invoice_number: invoiceNumber, ...parsed.data, status: 'issued' });
+    .insert({ school_id, invoice_number: invoiceNumber, student_id: parsed.data.student_id, academic_year_id, due_date: parsed.data.due_date, total_cents: parsed.data.amount_cents, status: 'issued' });
 
   revalidatePath('/school/finance/invoices');
   redirect('/school/finance/invoices?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
@@ -190,7 +190,7 @@ export async function recordPayment(formData: FormData) {
   // Check if invoice exists and get its details
   const { data: invoice, error: invoiceError } = await db
     .from('school_invoices')
-    .select('amount_cents, paid_cents, status')
+    .select('total_cents, paid_cents, status')
     .eq('id', parsed.data.invoice_id)
     .eq('school_id', school_id)
     .single();
@@ -200,7 +200,7 @@ export async function recordPayment(formData: FormData) {
   }
 
   // Validate payment amount
-  const remaining = invoice.amount_cents - invoice.paid_cents;
+  const remaining = invoice.total_cents - invoice.paid_cents;
   if (parsed.data.amount_cents > remaining) {
     redirect('/school/finance/payments?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=Overpayment+rejected');
   }
@@ -236,7 +236,7 @@ export async function recordPayment(formData: FormData) {
   // Update invoice paid amount and status
   const newPaidCents = invoice.paid_cents + parsed.data.amount_cents;
   let newStatus = invoice.status;
-  if (newPaidCents >= invoice.amount_cents) newStatus = 'paid';
+  if (newPaidCents >= invoice.total_cents) newStatus = 'paid';
   else if (newPaidCents > 0) newStatus = 'partial';
 
   const { data: updatedInvoice, error: updateError } = await db
