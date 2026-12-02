@@ -333,7 +333,7 @@ export default function HRPayrollPage() {
                     <div className="flex justify-between p-2 rounded bg-slate-50"><span>50 001 - 60 000 MAD</span><span className="font-mono">20%</span></div>
                     <div className="flex justify-between p-2 rounded bg-slate-50"><span>60 001 - 80 000 MAD</span><span className="font-mono">30%</span></div>
                     <div className="flex justify-between p-2 rounded bg-slate-50"><span>80 001 - 180 000 MAD</span><span className="font-mono">34%</span></div>
-                    <div className="flex justify-between p-2 rounded bg-slate-50"><span>> 180 000 MAD</span><span className="font-mono">38%</span></div>
+                    <div className="flex justify-between p-2 rounded bg-slate-50"><span>{'>'} 180 000 MAD</span><span className="font-mono">38%</span></div>
                   </CardContent>
                 </Card>
               </div>
