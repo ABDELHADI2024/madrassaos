@@ -6,6 +6,14 @@ import { z } from 'zod';
 
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 
+function parseJson(value: string): unknown {
+  try {
+    return JSON.parse(value) as unknown;
+  } catch {
+    return null;
+  }
+}
+
 const timetableSlotSchema = z.object({
   class_id: z.string().uuid(),
   subject_id: z.string().uuid(),
@@ -238,16 +246,14 @@ export async function bulkCreateGradeEntries(formData: FormData) {
   const evaluation_id = field(formData, 'evaluation_id');
   const entriesJson = field(formData, 'entries_json');
 
-  let entries;
-  try {
-    entries = JSON.parse(entriesJson);
-  } catch {
+  const parsedEntries = z.array(gradeEntrySchema.omit({ evaluation_id: true })).safeParse(parseJson(entriesJson));
+  if (!parsedEntries.success) {
     redirect('/school/grades/entries?school=' + encodeURIComponent(school_id) + '&evaluation=' + encodeURIComponent(evaluation_id) + '&error=Invalid+JSON');
   }
 
-  const validEntries = entries
-    .filter((e: any) => e.student_id && (e.score !== null && e.score !== undefined || e.special_status !== 'numeric'))
-    .map((e: any) => ({
+  const validEntries = parsedEntries.data
+    .filter((entry) => entry.student_id && (entry.score !== null && entry.score !== undefined || entry.special_status !== 'numeric'))
+    .map((e) => ({
       school_id,
       evaluation_id,
       student_id: e.student_id,

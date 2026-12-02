@@ -3,6 +3,11 @@ import * as React from 'react';
 import { Inbox } from 'lucide-react';
 import { cn } from '@sms-pro/ui';
 
+function getCellValue<T>(row: T, key: string): unknown {
+  if (typeof row !== 'object' || row === null) return undefined;
+  return (row as Record<string, unknown>)[key];
+}
+
 export interface Column<T> {
   key: string;
   header: string;
@@ -82,7 +87,7 @@ export function DataTable<T>({
                       column.className
                     )}
                   >
-                    {column.render ? column.render(row, rowIndex) : String((row as any)[column.key] ?? '')}
+                    {column.render ? column.render(row, rowIndex) : String(getCellValue(row, column.key) ?? '')}
                   </td>
                 ))}
               </tr>

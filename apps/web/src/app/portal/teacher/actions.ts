@@ -6,6 +6,28 @@ import { z } from 'zod';
 
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 
+function parseJson(value: string): unknown {
+  try {
+    return JSON.parse(value) as unknown;
+  } catch {
+    return null;
+  }
+}
+
+const attendanceEntriesSchema = z.array(z.object({
+  student_id: z.string().min(1),
+  status: z.string().min(1),
+  minutes_late: z.coerce.number().int().nonnegative().optional(),
+  note: z.string().optional(),
+}));
+
+const gradeEntriesSchema = z.array(z.object({
+  student_id: z.string().min(1),
+  score: z.coerce.number().nullable().optional(),
+  special_status: z.enum(['numeric', 'absent', 'exempt', 'not_entered']).optional(),
+  comment: z.string().optional(),
+}));
+
 const homeworkSchema = z.object({
   class_id: z.string().uuid(),
   subject_id: z.string().uuid(),
@@ -84,13 +106,11 @@ export async function recordAttendance(formData: FormData) {
   const attendance_date = field(formData, 'attendance_date');
 
   const entriesJson = field(formData, 'entries_json');
-  let entries: any[] = [];
-  
-  try {
-    entries = JSON.parse(entriesJson);
-  } catch {
+  const parsedEntries = attendanceEntriesSchema.safeParse(parseJson(entriesJson));
+  if (!parsedEntries.success) {
     redirect('/portal/teacher/attendance?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&class=' + encodeURIComponent(class_id) + '&date=' + encodeURIComponent(attendance_date) + '&error=Invalid+JSON');
   }
+  const entries = parsedEntries.data;
 
   const records = entries.map(e => ({
     school_id,
@@ -149,13 +169,11 @@ export async function enterGrades(formData: FormData) {
   const evaluation_id = field(formData, 'evaluation_id');
 
   const entriesJson = field(formData, 'entries_json');
-  let entries: any[] = [];
-  
-  try {
-    entries = JSON.parse(entriesJson);
-  } catch {
+  const parsedEntries = gradeEntriesSchema.safeParse(JSON.parse(entriesJson) as unknown);
+  if (!parsedEntries.success) {
     redirect('/portal/teacher/grades?school=' + encodeURIComponent(school_id) + '&evaluation=' + encodeURIComponent(evaluation_id) + '&error=Invalid+JSON');
   }
+  const entries = parsedEntries.data;
 
   const validEntries = entries
     .filter(e => e.student_id && (e.score !== null && e.score !== undefined || e.special_status !== 'numeric'))
