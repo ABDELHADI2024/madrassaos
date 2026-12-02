@@ -1,73 +1,122 @@
-# Audit de synchronisation Supabase DEV — 2026-12-02
+# Audit Supabase DEV — fonctions RPC et dérive de schéma
 
+**Date :** 2 décembre 2026  
 **Branche :** `dev/supabase-live-baseline-integration`  
 **Projet :** `sms-pro-dev` (`jnqxiggbzpbrbuydvlwf`)  
-**Commit audité :** `5e607808ddc1abfdba7d5763fe41865d0623d0ec`  
-**Verdict :** **NO GO — contrôles d’exécution et conformité SECURITY DEFINER non validés**
+**Migration corrective :** `20261202181413_harden_admission_attendance_rpcs.sql`  
+**Verdict de ce périmètre :** **NO GO — audit exhaustif du schéma non validé**
 
 ## Résumé
 
-La comparaison des versions de migrations est exacte : 73 fichiers SQL dans `supabase/migrations/` et 73 entrées dans `supabase_migrations.schema_migrations`, avec zéro version manquante ou supplémentaire. Les quatre fonctions signalées sont présentes dans le catalogue DEV. Aucune migration n’a donc été appliquée pendant cet audit.
+- Les migrations de la branche et le registre DEV sont synchronisés : **74 fichiers / 74 versions**, aucun écart de version.
+- Une migration versionnée a remplacé deux fonctions `SECURITY INVOKER` par des RPC `SECURITY DEFINER`, avec vérification de rôle, d’établissement et de module avant toute écriture.
+- Les scénarios synthétiques positifs et négatifs ont été exécutés. Le déclenchement de la notification par le flux normal de présence a été vérifié.
+- Les deux RPC corrigées refusent réellement un appel PostgREST anonyme : HTTP **401**, permission refusée.
+- Les données synthétiques ont été supprimées et leur absence contrôlée.
+- Le dump/comparatif exhaustif objet par objet des tables, colonnes, vues, fonctions, triggers, politiques et index entre l’état final reconstruit des migrations et DEV **n’a pas été réalisé**. Aucun PASS n’est attribué à ce contrôle.
 
-Cela ne suffit pas à démontrer l’équivalence complète du schéma. L’inventaire exhaustif et la comparaison objet par objet de toutes les tables, colonnes, fonctions, triggers et politiques n’ont pas été exécutés. Les essais métier des fonctions n’ont pas été exécutés non plus. Les vérifications suivantes restent **NON VALIDÉES**.
+## Pourquoi corriger les deux fonctions
 
-## Registre des migrations
+L’inspection des politiques RLS montre que les deux workflows traversent plusieurs tables auxquelles l’interface ne doit pas recevoir d’accès d’écriture direct :
+
+- `sms_convert_admission` écrit dans `students`, `enrollments`, `guardians`, `student_guardians` et `admissions`.
+- `sms_review_attendance_justification` modifie `attendance_justifications` et, pour une décision acceptée, `attendance_records`.
+
+Les politiques RLS de ces tables exigent des rôles/responsabilités et l’activation des modules. En mode `INVOKER`, la RPC reste soumise à ces politiques et peut échouer de façon partielle/selon les rôles, alors qu’elle constitue une opération atomique multi-table. La correction utilise donc `SECURITY DEFINER` avec `search_path = ''`, qualification des objets, puis reproduit les contrôles de périmètre dans la fonction elle-même :
+
+- Conversion : rôle établissement parmi owner/director/pedagogic_director/school_admin/secretary/admissions et module M02 actif.
+- Justificatif : responsabilité `attendance.justification.review` et module M04 actif.
+- Les deux exigent une identité authentifiée et bornent toutes les lectures/écritures au `school_id` et aux identifiants de la demande.
+- `PUBLIC` et `anon` sont révoqués ; `authenticated` et `service_role` reçoivent EXECUTE.
+
+La migration contient aussi des assertions qui font échouer son application si le mode SECURITY DEFINER ou les droits attendus ne sont pas présents.
+
+## Synchronisation des migrations
 
 | Contrôle | Résultat |
+|---|---:|
+| Fichiers `supabase/migrations/*.sql` sur la branche | 74 |
+| Entrées dans `supabase_migrations.schema_migrations` | 74 |
+| Versions de fichiers absentes de DEV | 0 |
+| Versions DEV absentes de la branche | 0 |
+| Migration corrective | Appliquée ; version DEV `20261202181413` |
+
+Le fichier a été nommé avec le même timestamp de version que l’entrée créée par l’application de migration. À l’état final, les versions correspondent exactement.
+
+## Vérifications catalogue et exécution des RPC
+
+Les assertions de migration et la lecture de `pg_proc`/ACL ont confirmé :
+
+| Fonction | Définition | anon EXECUTE | authenticated EXECUTE | service_role EXECUTE |
+|---|---|---:|---:|---:|
+| `sms_record_school_payment` | SECURITY DEFINER | Non | Oui | Oui |
+| `sms_convert_admission` | SECURITY DEFINER | Non | Oui | Oui |
+| `sms_review_attendance_justification` | SECURITY DEFINER | Non | Oui | Oui |
+| `sms_notify_attendance_late` | SECURITY DEFINER, `RETURNS trigger` | Non | Non | Oui |
+
+La notification est une fonction trigger interne, pas une RPC à invoquer directement. Son trigger `sms_notify_attendance_late` est lié à `attendance_records` après insertion ou mise à jour du statut. Il crée une entrée lors d’un passage vers `late` et évite une seconde notification si l’ancienne valeur était déjà `late`.
+
+### Scénarios synthétiques DEV
+
+Le bloc de recette a créé un utilisateur, une école d’essai activée par le parcours d’abonnement d’essai existant, une année scolaire, une classe, un créneau, un élève et les objets métier nécessaires. L’identité a été injectée dans les claims locaux de la session SQL pour traverser les contrôles `auth.uid()` et les helpers d’autorisation. Il ne s’agissait pas d’un appel HTTP authenticated.
+
+| Scénario | Résultat observé |
 |---|---|
-| Fichiers SQL sur la branche | 73 |
-| Versions enregistrées dans DEV | 73 |
-| Fichier sans version DB | Aucun |
-| Version DB sans fichier correspondant | Aucune |
-| Migrations appliquées pour cet audit | Aucune — ledger déjà synchronisé |
+| Paiement de 400 sur une facture de 1 000 | PASS — paiement enregistré, facture à 400 et statut `partial` |
+| Tentative de surpaiement | PASS — refus SQLSTATE `22023` |
+| Conversion d’une admission acceptée | PASS — admission `converted`, élève créé, inscription et lien responsable créés |
+| Conversion avec classe inexistante | PASS — refus SQLSTATE `22023`, admission reste `accepted` |
+| Acceptation d’un justificatif d’absence | PASS — justificatif `accepted`, auteur de revue enregistré, présence `excused` |
+| Décision de justificatif invalide | PASS — refus SQLSTATE `22023` |
+| Modification présence `present` → `late`, 12 minutes | PASS — trigger exécuté et notification `absence_late` créée avec les minutes |
+| Nettoyage des fixtures | PASS — compte, profil, école, élève, admissions, paiement, présences et notification : 0 ligne |
 
-## Fonctions ciblées dans le catalogue DEV
+Les écritures ont été vérifiées après les appels, puis supprimées dans un bloc de nettoyage. Les requêtes de contrôle post-nettoyage ont retourné zéro ligne pour les éléments de recette.
 
-Résultat de lecture de `pg_proc`, `has_function_privilege` et des triggers :
+## Test HTTP PostgREST anon
 
-| Fonction | Signature SQL constatée | Présente | SECURITY DEFINER | anon EXECUTE | authenticated EXECUTE | service_role EXECUTE |
-|---|---|---:|---:|---:|---:|---:|
-| `sms_record_school_payment` | `(uuid, uuid, uuid, integer, payment_method, text, text) RETURNS uuid` | Oui | Oui | Non | Oui | Oui |
-| `sms_convert_admission` | `(uuid, uuid, uuid, uuid, uuid) RETURNS uuid` | Oui | **Non** | Non | Oui | Oui |
-| `sms_review_attendance_justification` | `(uuid, uuid, uuid, text) RETURNS uuid` | Oui | **Non** | Non | Oui | Oui |
-| `sms_notify_attendance_late` | `() RETURNS trigger` | Oui | Oui | Non | Non | Oui |
+Appels POST faits contre `https://jnqxiggbzpbrbuydvlwf.supabase.co/rest/v1/rpc/` avec la clé publishable et sans JWT utilisateur :
 
-**Écart confirmé :** les fonctions de conversion d’admission et de validation de justificatif sont `SECURITY INVOKER` dans DEV, alors que la consigne exige `SECURITY DEFINER` pour les quatre fonctions. Les migrations de création correspondantes dans la branche déclarent également ces deux fonctions `SECURITY INVOKER`. Aucune migration corrective de ce défaut n’existe dans les 73 fichiers de la branche auditée. Cet écart n’a pas été modifié.
+| RPC | HTTP | Corps exact |
+|---|---:|---|
+| `sms_convert_admission` | 401 | `{"code":"42501","details":null,"hint":null,"message":"permission denied for function sms_convert_admission"}` |
+| `sms_review_attendance_justification` | 401 | `{"code":"42501","details":null,"hint":null,"message":"permission denied for function sms_review_attendance_justification"}` |
 
-`sms_notify_attendance_late` est un trigger interne, pas une RPC appelable directement : son type de retour est `trigger`, il est rattaché à `attendance_records`, et l’exécution est retirée à `anon` et `authenticated`. L’essai valide doit passer par l’événement du trigger lors d’une insertion ou mise à jour synthétique. Aucun essai de ce type n’a été réalisé.
+Aucun test HTTP avec JWT financier n’a été réalisé.
 
-## Cohérence SQL / Web
+## Snapshot du catalogue public DEV
 
-| Appel Web observé | Arguments transmis par le code | Signature SQL constatée | Cohérence statique |
-|---|---|---|---|
-| `sms_record_school_payment` dans `apps/web/src/app/school/finance/actions.ts` | `p_school_id, p_year_id, p_invoice_id, p_amount, p_method, p_reference, p_key` | 7 arguments ci-dessus | Oui |
-| `sms_convert_admission` dans `apps/web/src/app/school/admissions/actions.ts` | `p_school, p_year, p_admission, p_class, p_student` | 5 arguments ci-dessus | Oui |
-| `sms_review_attendance_justification` dans `apps/web/src/app/school/attendance/actions.ts` | `p_school, p_year, p_id, p_status` | 4 arguments ci-dessus | Oui |
-| `sms_notify_attendance_late` | Aucun appel RPC direct repéré dans les actions auditées ; déclenchement par trigger | Trigger sans argument | Conforme au modèle trigger |
+Lecture des catalogues PostgreSQL après application :
 
-Cette vérification est statique ; les appels Web n’ont pas été exécutés contre DEV.
+| Objet | Nombre observé |
+|---|---:|
+| Tables | 93 |
+| Vues | 0 |
+| Fonctions | 202 |
+| Triggers utilisateur | 16 |
+| Politiques RLS | 354 |
+| Index | 210 |
 
-## Essais d’exécution et données
+Ce snapshot documente l’état DEV, mais ne constitue pas à lui seul un diff contre une reconstruction complète des 74 migrations.
 
-Le comptage des tables concernées a renvoyé zéro ligne pour `schools`, `auth.users`, `admissions`, `attendance_records`, `attendance_justifications`, `school_invoices` et `school_payments`. Il n’existe donc aucun jeu de données existant pour parcourir les branches métier. Aucun compte, école ou dossier de recette n’a été créé, et aucune donnée n’a été laissée en base.
+## Audit exhaustif du schéma
 
-| Essai demandé | Résultat |
+**NON VALIDÉ.** Aucun dump canonique de l’état final des 74 migrations n’a été construit puis comparé au catalogue complet de DEV. Il serait incorrect de déclarer qu’il n’existe aucun écart mineur. Aucun autre écart de schéma n’est donc déclaré « absent » ou corrigé sur la seule base du registre de versions.
+
+## État final
+
+| Contrôle | Statut |
 |---|---|
-| Exécuter un paiement synthétique via la RPC | NON VALIDÉ |
-| Exécuter une conversion d’admission synthétique | NON VALIDÉ |
-| Valider un justificatif synthétique | NON VALIDÉ |
-| Déclencher la notification via l’événement trigger | NON VALIDÉ |
-| Vérifier absence de données de recette résiduelles | PASS — aucun jeu de recette n’a été créé |
-| Vérification complète objet par objet de tout le schéma | NON VALIDÉ |
+| Migration corrective versionnée et appliquée | PASS |
+| Fonctions SECURITY DEFINER et ACL | PASS |
+| Succès métier synthétique des trois RPC directes | PASS |
+| Cas d’échec des trois RPC directes | PASS |
+| Déclenchement fonctionnel du trigger de retard | PASS |
+| Suppression des données synthétiques | PASS |
+| Refus PostgREST anon des deux RPC corrigées | PASS |
+| Synchronisation des versions de migrations (74/74) | PASS |
+| Comparaison exhaustive du schéma reconstruit avec DEV | **NON VALIDÉ** |
+| Appels HTTP authenticated ou service_role | **NON VALIDÉ — reportés** |
+| Volet caisse | **NON TOUCHÉ — reporté** |
 
-La présence catalogue prouve seulement que les fonctions sont définies ; elle ne prouve pas que leurs chemins d’exécution réussissent avec des fixtures valides.
-
-## Périmètre explicitement reporté
-
-- Aucun changement ni audit fonctionnel approfondi du volet caisse ; aucune table `cash_movements` créée.
-- Aucun test HTTP PostgREST authentifié exécuté.
-- Aucun schéma ni aucune donnée métier modifiés pendant cet audit.
-
-## Conclusion
-
-**NO GO.** Le registre des migrations est synchronisé et les quatre objets ciblés existent. Cependant, deux fonctions ne satisfont pas l’exigence SECURITY DEFINER, les exécutions avec données synthétiques n’ont pas été validées, et la comparaison exhaustive de tous les objets de schéma reste à faire. Aucun contrôle non exécuté n’est déclaré PASS.
+**Verdict : NO GO pour la clôture complète du périmètre**, car la comparaison exhaustive demandée n’a pas de preuve d’exécution. Les preuves métier, permissions anon et nettoyage ci-dessus sont exécutées et consignées.
