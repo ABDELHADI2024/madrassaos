@@ -24,16 +24,12 @@ DO $$
 BEGIN
   IF NOT EXISTS (
     SELECT 1 FROM pg_constraint
-    WHERE conname = 'attendance_records_student_slot_unique'
+    WHERE conname = 'attendance_records_student_slot_unique' AND conrelid = 'public.attendance_records'::regclass
   ) THEN
     ALTER TABLE public.attendance_records
       ADD CONSTRAINT attendance_records_student_slot_unique
       UNIQUE NULLS NOT DISTINCT (student_id, attendance_date, timetable_slot_id);
   END IF;
-EXCEPTION
-  WHEN duplicate_object THEN NULL;
-  WHEN others THEN
-    RAISE NOTICE 'Contrainte slot non appliquée automatiquement : %', SQLERRM;
 END $$;
 
 -- 4. Justification liée au créneau (via attendance_id déjà présent)
