@@ -1,0 +1,3 @@
+-- 20261203012000_sms_mark_overdue_v2
+-- sms_mark_overdue_school_invoices(uuid,uuid) version finale: type 'finance_due'
+-- + lecture Parent etendue aux relances (sms_parent_read_own_attendance_notifications).

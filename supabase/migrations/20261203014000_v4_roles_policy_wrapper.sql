@@ -1,0 +1,3 @@
+-- 20261203014000_v4_roles_policy_wrapper
+-- Wrapper SECURITY DEFINER v4_roles_for_policy(uuid,uuid) pour utilisation dans
+-- les politiques RLS (v4_direct_roles est interdit a authenticated).

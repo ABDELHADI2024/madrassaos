@@ -1,0 +1,3 @@
+-- 20261203015000_notif_read_v4
+-- Politique permissive de lecture des notifications pour les roles v4
+-- (le owner sans ligne de membership heritee etait invisible).

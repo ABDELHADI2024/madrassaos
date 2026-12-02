@@ -1,0 +1,7 @@
+-- 20261203000000_sms_finance_reversal_cancel
+-- Axe 08: remboursement (reversal) et annulation de facture, securises et audités.
+-- Contenu: sms_reverse_school_payment(uuid,uuid,uuid,text) et
+--          sms_cancel_school_invoice(uuid,uuid,uuid,text)
+-- SECURITY DEFINER, rles finance (owner/director/finance/school_admin), module M05,
+-- idempotents, raison obligatoire, journalises dans audit_logs. Appliquee a
+-- sms-pro-dev le 2026-12-02 et validee par la suite de tests finance (F1-F6).

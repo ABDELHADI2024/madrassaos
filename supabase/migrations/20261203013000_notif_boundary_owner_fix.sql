@@ -1,0 +1,2 @@
+-- 20261203013000_notif_boundary_owner_fix
+-- Garde RESTRICTIVE notifications_log: accepte tout role v4 direct (owner inclus).

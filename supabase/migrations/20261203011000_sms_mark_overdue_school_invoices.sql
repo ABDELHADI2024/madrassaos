@@ -1,0 +1,4 @@
+-- 20261203011000_sms_mark_overdue_school_invoices
+-- Axe 08 (relances): marque les factures echues impayees + genere une relance
+-- finance_due par eleve (idempotente par facture). Remplacee par la v2 (type
+-- finance_due conforme au CHECK notifications_log_type_check) en 20261203012000.
