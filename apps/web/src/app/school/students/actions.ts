@@ -12,7 +12,7 @@ const studentSchema = z.object({
   first_name: z.string().min(1).max(100),
   last_name: z.string().min(1).max(100),
   student_number: z.string().max(40).optional().nullable(),
-  birth_date: z.string().optional().nullable(),
+  birth_date: z.string().date().refine(v => v <= new Date().toISOString().slice(0, 10), 'Date de naissance future interdite').optional().nullable(),
   gender: z.enum(['M', 'F', 'X', '']).optional().nullable(),
 });
 
@@ -40,7 +40,7 @@ export async function createStudent(formData: FormData) {
 
   const payload = {
     ...parsed.data,
-    student_number: parsed.data.student_number || `STU-${Date.now().toString(36).toUpperCase()}`,
+    student_number: parsed.data.student_number || `STU-${crypto.randomUUID().toUpperCase()}`,
     gender: parsed.data.gender || null,
   };
 
@@ -48,6 +48,6 @@ export async function createStudent(formData: FormData) {
 
   revalidatePath('/school/students');
   redirect(
-    `/school/students?school=${encodeURIComponent(parsed.data.school_id)}${error ? `&error=${encodeURIComponent(error.message)}` : '&saved=1'}`
+    `/school/students?school=${encodeURIComponent(parsed.data.school_id)}${error ? '&error=create_failed' : '&saved=1'}`
   );
 }
