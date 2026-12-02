@@ -13,7 +13,7 @@ const attendanceSchema = z.object({
   attendance_date: z.string().date(),
   status: z.enum(['present', 'absent', 'late', 'excused']),
   minutes_late: z.coerce.number().int().nonnegative().default(0),
-  note: z.string().optional().nullable(),
+  note: z.string().max(1000).optional().nullable(),
   timetable_slot_id: z.string().uuid().optional().nullable(),
 });
 
@@ -47,11 +47,12 @@ function collectEntriesFromForm(
             note: item.note ?? null,
             timetable_slot_id,
           });
-          if (parsed.success) entries.push(parsed.data);
+          if (!parsed.success) return [];
+          entries.push(parsed.data);
         }
       }
     } catch {
-      /* ignore */
+      return [];
     }
   }
 
@@ -79,6 +80,7 @@ function collectEntriesFromForm(
       note,
       timetable_slot_id,
     });
+    if (!parsed.success) return [];
     if (parsed.success) {
       // Replace any previous entry for this student
       const idx = entries.findIndex((e) => e.student_id === student_id);
@@ -101,7 +103,7 @@ function collectEntriesFromForm(
     if (single.success) entries.push(single.data);
   }
 
-  return entries;
+  return [...new Map(entries.map(e => [e.student_id,e])).values()];
 }
 
 export async function recordAttendance(formData: FormData) {
@@ -119,7 +121,7 @@ export async function recordAttendance(formData: FormData) {
 
   const entries = collectEntriesFromForm(formData, class_id, attendance_date, timetable_slot_id);
 
-  if (entries.length === 0) {
+  if (entries.length === 0 || ![school_id,academic_year_id,class_id,timetable_slot_id].every(v=>z.string().uuid().safeParse(v).success)) {
     const qs = new URLSearchParams({
       school: school_id,
       year: academic_year_id,
