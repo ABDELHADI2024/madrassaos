@@ -35,7 +35,7 @@ export default async function PaymentsPage({
   const { data: openInvoices } = selectedYear
     ? await db
         .from('school_invoices')
-        .select('id, invoice_number, label, amount_cents, paid_cents, status, student_id')
+        .select('id, invoice_number, total_cents, paid_cents, status, student_id')
         .eq('school_id', school.id)
         .eq('academic_year_id', selectedYear.id)
         .in('status', ['issued', 'partial'])
@@ -45,12 +45,12 @@ export default async function PaymentsPage({
 
   const { data: payments, error } = await db
     .from('school_payments')
-    .select('id, invoice_id, amount_cents, method, reference, status, created_at')
+    .select('id, invoice_id, amount_cents, method, reference, status, paid_at')
     .eq('school_id', school.id)
-    .order('created_at', { ascending: false })
+    .order('paid_at', { ascending: false })
     .limit(100);
 
-  const invoiceLabel = new Map((openInvoices || []).map((i) => [i.id, `${i.invoice_number} — ${i.label}`]));
+  const invoiceLabel = new Map((openInvoices || []).map((i) => [i.id, i.invoice_number]));
 
   return (
     <main className="mx-auto max-w-6xl space-y-6 p-4 md:p-6">
@@ -84,10 +84,10 @@ export default async function PaymentsPage({
               <select name="invoice_id" required className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm">
                 <option value="">—</option>
                 {(openInvoices || []).map((inv) => {
-                  const remaining = (inv.amount_cents || 0) - (inv.paid_cents || 0);
+                  const remaining = (inv.total_cents || 0) - (inv.paid_cents || 0);
                   return (
                     <option key={inv.id} value={inv.id}>
-                      {inv.invoice_number} — {inv.label} (reste {formatMAD(remaining)})
+                      {inv.invoice_number} (reste {formatMAD(remaining)})
                     </option>
                   );
                 })}
@@ -130,11 +130,11 @@ export default async function PaymentsPage({
               <div>
                 <p className="font-medium">{formatMAD(p.amount_cents)} · {p.method}</p>
                 <p className="text-xs text-slate-500">
-                  {invoiceLabel.get(p.invoice_id) || p.invoice_id.slice(0, 8)}
+                  {invoiceLabel.get(p.invoice_id) || 'Facture'}
                   {p.reference ? ` · Réf. ${p.reference}` : ''}
                 </p>
               </div>
-              <p className="text-xs text-slate-400">{p.created_at ? new Date(p.created_at).toLocaleString('fr-FR') : ''}</p>
+              <p className="text-xs text-slate-400">{p.paid_at ? new Date(p.paid_at).toLocaleString('fr-FR') : ''}</p>
             </div>
           ))}
         </div>
