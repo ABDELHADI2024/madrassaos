@@ -25,7 +25,7 @@ const enrollmentSchema = z.object({
   class_id: z.string().uuid().nullable().optional(),
   academic_year_id: z.string().uuid(),
   status: z.enum(['enrolled', 'promoted', 'retained', 'transferred', 'withdrawn']).default('enrolled'),
-  decision_note: z.string().optional(),
+  decision_note: z.string().max(2000).nullable().optional(),
 });
 
 export async function createAdmission(formData: FormData) {
@@ -75,14 +75,18 @@ export async function updateAdmissionStatus(formData: FormData) {
   const id = field(formData, 'id');
   const status = field(formData, 'status') as 'declared' | 'reviewing' | 'waitlist' | 'admitted' | 'rejected' | 'enrolled';
 
-  const { error } = await db
+  if (!['declared','reviewing','waitlist','admitted','rejected'].includes(status)) redirect('/school/admissions?error=invalid_status');
+  const { data: updated, error } = await db
     .from('admissions')
     .update({ status, decided_by: user.id })
     .eq('id', id)
-    .eq('school_id', school_id);
+    .eq('school_id', school_id)
+    .eq('academic_year_id', academic_year_id)
+    .neq('status', 'enrolled')
+    .select('id').maybeSingle();
 
   revalidatePath('/school/admissions');
-  redirect('/school/admissions?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
+  redirect('/school/admissions?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error || !updated ? '&error=1' : '&saved=1'));
 }
 
 export async function enrollAdmittedStudent(formData: FormData) {
@@ -106,6 +110,8 @@ export async function enrollAdmittedStudent(formData: FormData) {
   if (admissionError || !admission) {
     redirect('/school/admissions?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=Admission+not+found');
   }
+
+  if (admission.status !== 'admitted' || admission.academic_year_id !== academic_year_id) redirect('/school/admissions?error=invalid_admission');
 
   // Create or update student
   let studentId = student_id;
@@ -138,6 +144,8 @@ export async function enrollAdmittedStudent(formData: FormData) {
       status: 'enrolled',
       revision: 1,
     }, { onConflict: 'student_id,academic_year_id' });
+
+  if (error) redirect('/school/admissions?error=enrollment_failed');
 
   // Update admission status
   await db
