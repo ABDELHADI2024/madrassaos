@@ -10,7 +10,7 @@ const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 const attendanceSchema = z.object({
   class_id: z.string().uuid(),
   student_id: z.string().uuid(),
-  attendance_date: z.string().min(8),
+  attendance_date: z.string().date(),
   status: z.enum(['present', 'absent', 'late', 'excused']),
   minutes_late: z.coerce.number().int().nonnegative().default(0),
   note: z.string().optional().nullable(),
@@ -156,7 +156,7 @@ export async function recordAttendance(formData: FormData) {
     date: attendance_date,
   });
   if (timetable_slot_id) qs.set('slot', timetable_slot_id);
-  if (error) qs.set('error', error.message);
+  if (error) qs.set('error', 'attendance_save_failed');
   else qs.set('saved', '1');
   redirect(`/school/attendance?${qs.toString()}`);
 }
@@ -216,36 +216,10 @@ export async function reviewJustification(formData: FormData) {
     );
   }
 
-  const { data: reviewed, error } = await db
-    .from('attendance_justifications')
-    .update({
-      status: review_status,
-      reviewed_by: user.id,
-      reviewed_at: new Date().toISOString(),
-    })
-    .eq('id', id)
-    .eq('school_id', school_id)
-    .eq('status', 'pending')
-    .select('id')
-    .maybeSingle();
-
-  if (error || !reviewed) redirect(`/school/attendance?school=${encodeURIComponent(school_id)}&error=review_denied`);
-
-  if (review_status === 'accepted') {
-    const { data: justification } = await db
-      .from('attendance_justifications')
-      .select('attendance_record_id')
-      .eq('id', id)
-      .single();
-
-    if (justification?.attendance_record_id) {
-      await db
-        .from('attendance_records')
-        .update({ status: 'excused' })
-        .eq('id', justification.attendance_record_id)
-        .eq('school_id', school_id);
-    }
-  }
+  const { error } = await db.rpc('sms_review_attendance_justification', {
+    p_school: school_id, p_year: academic_year_id, p_id: id, p_status: review_status,
+  });
+  if (error) redirect('/school/attendance?error=review_denied');
 
   revalidatePath('/school/attendance');
   redirect(
