@@ -23,6 +23,87 @@ const justificationSchema = z.object({
   attachment_path: z.string().optional().nullable(),
 });
 
+function collectEntriesFromForm(
+  formData: FormData,
+  class_id: string,
+  attendance_date: string,
+  timetable_slot_id: string | null
+): z.infer<typeof attendanceSchema>[] {
+  const entries: z.infer<typeof attendanceSchema>[] = [];
+
+  // 1) Prefer entries_json if present and valid
+  const entriesJson = field(formData, 'entries_json');
+  if (entriesJson) {
+    try {
+      const raw = JSON.parse(entriesJson);
+      if (Array.isArray(raw)) {
+        for (const item of raw) {
+          const parsed = attendanceSchema.safeParse({
+            class_id: item.class_id || class_id,
+            student_id: item.student_id,
+            attendance_date: item.attendance_date || attendance_date,
+            status: item.status,
+            minutes_late: item.minutes_late ?? 0,
+            note: item.note ?? null,
+            timetable_slot_id: item.timetable_slot_id || timetable_slot_id,
+          });
+          if (parsed.success) entries.push(parsed.data);
+        }
+      }
+    } catch {
+      /* ignore */
+    }
+  }
+
+  // 2) Collect from per-student fields status_<uuid>, late_<uuid>, note_<uuid>
+  //    These override / complement entries_json so the UI table works without JS.
+  const statusPrefix = 'status_';
+  const studentIds = new Set<string>();
+  for (const key of formData.keys()) {
+    if (key.startsWith(statusPrefix)) {
+      const id = key.slice(statusPrefix.length);
+      if (/^[0-9a-f-]{36}$/i.test(id)) studentIds.add(id);
+    }
+  }
+
+  for (const student_id of studentIds) {
+    const status = field(formData, `status_${student_id}`);
+    const minutes_late = field(formData, `late_${student_id}`) || '0';
+    const note = field(formData, `note_${student_id}`) || null;
+    const parsed = attendanceSchema.safeParse({
+      class_id,
+      student_id,
+      attendance_date,
+      status,
+      minutes_late,
+      note,
+      timetable_slot_id,
+    });
+    if (parsed.success) {
+      // Replace any previous entry for this student
+      const idx = entries.findIndex((e) => e.student_id === student_id);
+      if (idx >= 0) entries[idx] = parsed.data;
+      else entries.push(parsed.data);
+    }
+  }
+
+  // 3) Single-entry fallback
+  if (entries.length === 0) {
+    const single = attendanceSchema.safeParse({
+      class_id,
+      student_id: field(formData, 'student_id'),
+      attendance_date,
+      status: field(formData, 'status'),
+      minutes_late: field(formData, 'minutes_late') || 0,
+      note: field(formData, 'note') || null,
+      timetable_slot_id,
+    });
+    if (single.success) entries.push(single.data);
+  }
+
+  return entries;
+}
+
 export async function recordAttendance(formData: FormData) {
   const db = await createSupabaseServerClient();
   const {
@@ -36,47 +117,18 @@ export async function recordAttendance(formData: FormData) {
   const attendance_date = field(formData, 'attendance_date');
   const timetable_slot_id = field(formData, 'timetable_slot_id') || null;
 
-  // Bulk or single
-  const entriesJson = field(formData, 'entries_json');
-  let entries: z.infer<typeof attendanceSchema>[] = [];
-
-  try {
-    const raw = JSON.parse(entriesJson || '[]');
-    if (Array.isArray(raw)) {
-      for (const item of raw) {
-        const parsed = attendanceSchema.safeParse({
-          class_id: item.class_id || class_id,
-          student_id: item.student_id,
-          attendance_date: item.attendance_date || attendance_date,
-          status: item.status,
-          minutes_late: item.minutes_late ?? 0,
-          note: item.note ?? null,
-          timetable_slot_id: item.timetable_slot_id || timetable_slot_id,
-        });
-        if (parsed.success) entries.push(parsed.data);
-      }
-    }
-  } catch {
-    // single entry fallback
-  }
+  const entries = collectEntriesFromForm(formData, class_id, attendance_date, timetable_slot_id);
 
   if (entries.length === 0) {
-    const single = attendanceSchema.safeParse({
-      class_id,
-      student_id: field(formData, 'student_id'),
-      attendance_date,
-      status: field(formData, 'status'),
-      minutes_late: field(formData, 'minutes_late') || 0,
-      note: field(formData, 'note') || null,
-      timetable_slot_id,
+    const qs = new URLSearchParams({
+      school: school_id,
+      year: academic_year_id,
+      class: class_id,
+      date: attendance_date,
+      error: 'Aucune entrée valide',
     });
-    if (single.success) entries = [single.data];
-  }
-
-  if (entries.length === 0) {
-    redirect(
-      `/school/attendance?school=${encodeURIComponent(school_id)}&year=${encodeURIComponent(academic_year_id)}&class=${encodeURIComponent(class_id)}&date=${encodeURIComponent(attendance_date)}&error=${encodeURIComponent('Aucune entrée valide')}`
-    );
+    if (timetable_slot_id) qs.set('slot', timetable_slot_id);
+    redirect(`/school/attendance?${qs.toString()}`);
   }
 
   const records = entries.map((e) => ({
@@ -92,7 +144,6 @@ export async function recordAttendance(formData: FormData) {
     recorded_by: user.id,
   }));
 
-  // Upsert : priorité au couple (student_id, attendance_date, timetable_slot_id)
   const { error } = await db.from('attendance_records').upsert(records, {
     onConflict: 'student_id,attendance_date,timetable_slot_id',
   });
@@ -105,7 +156,7 @@ export async function recordAttendance(formData: FormData) {
     date: attendance_date,
   });
   if (timetable_slot_id) qs.set('slot', timetable_slot_id);
-  if (error) qs.set('error', '1');
+  if (error) qs.set('error', error.message);
   else qs.set('saved', '1');
   redirect(`/school/attendance?${qs.toString()}`);
 }
