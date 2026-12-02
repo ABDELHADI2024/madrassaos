@@ -18,6 +18,8 @@ Le doute initial sur l'absence de run venait d'une réponse API GitHub en retard
 | Installation `pnpm install --frozen-lockfile` | PASS | Étape CI terminée avec succès |
 | Typecheck monorepo `pnpm typecheck` | PASS | `packages/types`, `packages/domain`, `packages/i18n`, `packages/ui`, `apps/mobile`, `apps/web` terminés |
 | Tests existants `pnpm test` | PASS | 70 tests : types 2, i18n 2, domain 35, Web 31; 7 fichiers de tests passés |
+
+Le total réellement observé est de 70 (35 hors domaine + 35 dans le domaine), alors que le bilan historique citait 39 tests unitaires + 35 métier. La commande `pnpm test` actuelle a exécuté tous les tests configurés et ils passent, mais l'écart de comptage de quatre tests unitaires avec ce bilan historique n'est pas expliqué par les artefacts disponibles; le chiffre exact 39+35 est donc **NON VALIDÉ**.
 | Build Web `pnpm build:web` | PASS | Next.js production build terminé avec succès, compilation et 36 pages statiques générées |
 | Job de validation | PASS | Run #84, job `validate`, conclusion `success` |
 
