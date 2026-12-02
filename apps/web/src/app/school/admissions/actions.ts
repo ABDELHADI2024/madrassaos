@@ -145,16 +145,9 @@ export async function updateEnrollment(formData: FormData) {
   const academic_year_id = field(formData, 'academic_year_id');
   const id = field(formData, 'id');
 
-  const { error } = await db
-    .from('enrollments')
-    .update({
-      class_id: field(formData, 'class_id') || null,
-      status: field(formData, 'status'),
-      decision_note: field(formData, 'decision_note') || null,
-    })
-    .eq('id', id)
-    .eq('school_id', school_id)
-    .eq('academic_year_id', academic_year_id).select('id').maybeSingle();
+  const parsed = z.object({class_id:z.string().uuid(),status:z.enum(['enrolled','promoted','retained','transferred','withdrawn'])}).safeParse({class_id:field(formData,'class_id'),status:field(formData,'status')});
+  if (!parsed.success || ![id,school_id,academic_year_id].every(v=>z.string().uuid().safeParse(v).success)) redirect('/school/admissions/enrollments?error=invalid_identifiers');
+  const {data:updated,error}=await db.from('enrollments').update(parsed.data).eq('id',id).eq('school_id',school_id).eq('academic_year_id',academic_year_id).select('id').maybeSingle();
 
   revalidatePath('/school/admissions/enrollments');
   redirect('/school/admissions/enrollments?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error || !updated ? '&error=1' : '&saved=1'));
