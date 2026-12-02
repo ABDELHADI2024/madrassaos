@@ -151,20 +151,22 @@ export async function createInvoice(formData: FormData) {
     redirect('/school/finance/invoices?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
   }
 
-  // Generate invoice number
-  const { count } = await db
-    .from('school_invoices')
-    .select('*', { count: 'exact', head: true })
-    .eq('school_id', school_id);
-
-  const invoiceNumber = `INV-${school_id.slice(0, 8).toUpperCase()}-${String((count ?? 0) + 1).padStart(6, '0')}`;
-
-  const { error } = await db
-    .from('school_invoices')
-    .insert({ school_id, invoice_number: invoiceNumber, ...parsed.data, status: 'issued' });
+  // BUG-011 fix : passer par le RPC sms_create_school_invoice.
+  // L'INSERT direct sur school_invoices est révoqué depuis BUG-002, la table
+  // n'a pas de colonnes label/amount_cents, et la numérotation doit passer
+  // par school_invoice_counters (le comptage en direct était soumis aux
+  // conditions de course). Le libellé est désormais persisté via p_label.
+  const { error } = await db.rpc('sms_create_school_invoice', {
+    p_school_id: school_id,
+    p_student_id: parsed.data.student_id,
+    p_academic_year_id: parsed.data.academic_year_id,
+    p_amount_cents: parsed.data.amount_cents,
+    p_due_date: parsed.data.due_date,
+    p_label: parsed.data.label,
+  });
 
   revalidatePath('/school/finance/invoices');
-  redirect('/school/finance/invoices?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
+  redirect('/school/finance/invoices?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=' + encodeURIComponent(error.message) : '&saved=1'));
 }
 
 export async function recordPayment(formData: FormData) {
