@@ -64,33 +64,7 @@ Write-Ok "Commit distant aligné : $local"
 $before = Get-FreeSpaceGB
 Write-Step "Espace libre avant : $before GB"
 
-# 3. Liste des cibles autorisées (jamais de sources, jamais de secrets)
-$targets = @()
-
-if ($IncludeNext) {
-    $targets += @(".next", "apps/web/.next", "apps/mobile/.next")
-}
-if ($IncludeTurbo) {
-    $targets += @(".turbo", "**/.turbo")
-}
-if ($IncludeCoverage) {
-    $targets += @("coverage", "**/coverage")
-}
-if ($IncludeDist) {
-    $targets += @("dist", "**/dist")
-}
-if ($IncludeTestResults) {
-    $targets += @("test-results", "playwright-report", "**/test-results", "**/playwright-report")
-}
-if ($IncludeNodeModules) {
-    $targets += @("node_modules", "**/node_modules")
-}
-
-# Cibles par défaut (sûres)
-if (-not $targets) {
-    $targets = @(".next", "apps/web/.next", ".turbo", "coverage", "dist", "test-results", "playwright-report")
-}
-
+# 3. Les cibles de nettoyage sont définies exclusivement dans la liste blanche ci-dessous.
 $deleted = @()
 $failed  = @()
 
@@ -110,6 +84,15 @@ foreach ($d in ($direct | Select-Object -Unique)) {
     if (-not (Test-Path -LiteralPath $absolute)) { continue }
     $target = Get-Item -LiteralPath $absolute -Force
     if (-not $target.PSIsContainer) { Write-Err "Cible non dossier : $d"; exit 1 }
+    # Contrôle également les parents : ne jamais traverser une jonction Windows.
+    $parent = $target.Parent
+    while ($parent -and $parent.FullName.TrimEnd('\') -ne $root.TrimEnd('\')) {
+        if (($parent.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+            Write-Err "Jonction dans le chemin parent : $d"; exit 1
+        }
+        $parent = $parent.Parent
+    }
+    if ($null -eq $parent) { Write-Err "Cible extérieure au dépôt : $d"; exit 1 }
     if (($target.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
         Write-Err "Lien symbolique ou jonction refusé : $d"; exit 1
     }
