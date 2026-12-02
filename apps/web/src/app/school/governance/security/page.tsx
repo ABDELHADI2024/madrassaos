@@ -39,7 +39,7 @@ interface DataRetentionPolicy {
   disposalMethod: 'secure_delete' | 'anonymization' | 'archival' | 'transfer';
   autoApply: boolean;
   lastApplied?: string;
-  nextReview: string;
+  nextReview: string | null;
   status: 'active' | 'draft' | 'deprecated';
 }
 
