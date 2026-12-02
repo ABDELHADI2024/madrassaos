@@ -26,83 +26,57 @@ scripts/        # Validation, test, and integration scripts
 ## Official Repository
 - **URL**: https://github.com/ABDELHADI2024/madrassaos
 - **Primary branch**: `main`
-- **Dernier correctif CTO avant audit documentaire**: `5b87587`
 - **Working branch**: `dev/supabase-live-baseline-integration`
+- **Dernier commit de référence agent (2026-12-02)** : voir historique de la branche
 
 ## Verdict CTO : NO GO production
 
-DEV sms-pro-dev (jnqxiggbzpbrbuydvlwf) existe et est accessible au CTO via connecteur. Dernier inventaire SQL confirmé : 92 tables, 0 sans RLS, 8 fonctions SECURITY DEFINER exécutables par anon (inventaire confirmé, sécurité individuelle à vérifier), 0 utilisateurs Auth. 21 assertions SQL historiques réussies, non rejouées sur le dernier état. Les 19 corrections recensées correspondent à 15 fichiers SQL déjà appliqués sur DEV ; aucune 19ème migration manquante. Ne pas rejouer ces fichiers. Réconciliation historique en lecture seule avant toute réparation. SOURCE inchangée.
+DEV `sms-pro-dev` (`jnqxiggbzpbrbuydvlwf`) : 92 tables, 0 sans RLS, 8 fonctions SECURITY DEFINER exécutables par `anon` (à auditer individuellement), **0 utilisateurs Auth**. 19 corrections SQL déjà appliquées (15 fichiers) — **ne pas les rejouer**. SOURCE inchangée.
 
-| Mission | Statut CTO | Détail |
+### Avancement agent 2026-12-02 (extraits)
+
+| Lot | Contenu | Statut |
 |---|---|---|
-| M1 | PASS | Référentiel récupéré |
-| M2 | PARTIAL | 15 migrations annoncées intégrées ; équivalence et historique à vérifier |
-| M3 | PARTIAL | Callback et mot de passe implémentés ; E2E non validé |
-| M4 | PARTIAL | Audit sécurité et workflow incomplets |
-| M5 | PARTIAL | Typecheck/lint/test/build PASS rapportés par agent avant corrections CTO ; SQL et E2E non terminés |
-| M6 | PARTIAL | Matrice annoncée : 83 CODE_VERIFIED, 100 PARTIAL, 61 NOT_IMPLEMENTED ; aucun PASS fonctionnel déduit |
-| M7 | PARTIAL | Rapport final, JSON et statut distants vérifiés ; exhaustivité des preuves à contrôler |
+| Phase 0 | Scripts GitHub First + cleanup | Publié |
+| Phase 1 sécurité | SQL audit anon SECURITY DEFINER + checklist | Publié (exécution CTO) |
+| PED-ATT | Présences par créneau (migration + actions + UI) | CODE_VERIFIED (E2E BLOCKED) |
+| GOV-TSK | Tâches & workflows (migration + page + actions) | CODE_VERIFIED baseline |
+| PED-ADM | Page admissions réelle (plus de données fictives) | CODE_VERIFIED (UI+actions) |
 
-Corrections CTO ec57fda, ea9a402, 5b87587 : redirection relative, acceptation, langue et branding, script de réconciliation en lecture seule. Tests locaux à rejouer. Aucun merge main ni déploiement autorisé. Comptes Auth DEV et configuration email nécessaires aux E2E ; secrets uniquement en environnement local.
+**Matrice globale (point de départ non revalidé fonctionnellement)** : 83 CODE_VERIFIED / 100 PARTIAL / 61 NOT_IMPLEMENTED — à actualiser progressivement selon preuves réelles. Aucun PASS inventé.
+
+### Blocages externes
+- Comptes Auth DEV + email pour E2E
+- Application des nouvelles migrations (attendance slot, school_tasks) sur DEV par CTO
+- Décision sur les 8 fonctions SECURITY DEFINER anon
 
 ## Development Commands
 ```bash
-# Install
 pnpm install
-
-# Typecheck (all packages)
 pnpm typecheck
-
-# Lint
 pnpm lint
-
-# Tests (domain, i18n, types)
 pnpm test
-
-# Build web
 pnpm build:web
-
-# Full validation pipeline
 pnpm test:v4
-
-# Route check
 pnpm test:routes
-
-# Domain tests only
 pnpm test:domain
 ```
 
-## Synchronization Rules (Home/Office)
-1. **Always commit & push** useful code or documentation changes to GitHub
-2. **Never commit**:
-   - `node_modules/`, `.next/`, `.turbo/`, caches, logs
-   - `.env.local`, `.env.test.local`, `.env.*.local`, secrets, API keys
-   - Playwright `.auth/`, test-results/, playwright-report/
-   - Generated reports (HTML, videos, screenshots)
-   - ZIP archives, backup files
-3. **Use `.env.example`** with dummy values only
-4. **Pull before work**, push after work
-5. If `main` is protected: create sync branch + PR
+## Synchronization Rules
+1. Always commit & push useful code or documentation to GitHub
+2. Never commit: `node_modules/`, `.next/`, `.turbo/`, caches, logs, `.env*.local`, secrets, Playwright artefacts, ZIP
+3. Use `.env.example` with dummy values only
+4. Pull before work, push after work
+5. No force push, no merge to `main` without authorization
 
 ## Resume from Another Computer
 ```bash
-# 1. Clone
 git clone https://github.com/ABDELHADI2024/madrassaos.git
 cd madrassaos
-
-# 2. Install
+git checkout dev/supabase-live-baseline-integration
 pnpm install
-
-# 3. Configure environment (see supabase/live-baseline/DEV-SETUP.md)
 cp apps/web/.env.example apps/web/.env.local
-# Edit .env.local with Supabase URL + anon key
-
-# 4. Verify
-pnpm typecheck
-pnpm test
-pnpm build:web
-
-# 5. Run dev server
+# Edit .env.local with Supabase DEV URL + anon key
+pnpm typecheck && pnpm test && pnpm build:web
 pnpm dev:web
 ```
-
