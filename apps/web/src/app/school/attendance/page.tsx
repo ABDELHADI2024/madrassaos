@@ -70,18 +70,20 @@ export default async function AttendancePage({
   const attendanceDate = q.date || new Date().toISOString().slice(0, 10);
 
   // Créneaux du jour pour la classe (si table timetable_slots disponible)
-  let slots: { id: string; starts_at: string; ends_at: string; subject_name?: string }[] = [];
+  let slots: { id: string; start_time: string; end_time: string; subject_name?: string }[] = [];
   if (selectedClass && selectedYear) {
     const { data: slotRows } = await db
       .from('timetable_slots')
-      .select('id, starts_at, ends_at, subject_id, subjects(name)')
+      .select('id, start_time, end_time, subject_id, subjects(name)')
       .eq('school_id', school.id)
       .eq('class_id', selectedClass.id)
-      .order('starts_at');
+      .eq('academic_year_id', selectedYear.id)
+      .eq('day_of_week', new Date(attendanceDate+'T12:00:00Z').getUTCDay() || 7)
+      .order('start_time');
     slots = (slotRows || []).map((s: any) => ({
       id: s.id,
-      starts_at: s.starts_at,
-      ends_at: s.ends_at,
+      start_time: s.start_time,
+      end_time: s.end_time,
       subject_name: Array.isArray(s.subjects) ? s.subjects[0]?.name : s.subjects?.name,
     }));
   }
@@ -119,7 +121,7 @@ export default async function AttendancePage({
   let attendanceQuery = selectedClass && selectedYear
     ? db
         .from('attendance_records')
-        .select('id, student_id, status, minutes_late, note, timetable_slot_id, recorded_by, created_at')
+        .select('id, student_id, status, late_minutes, note, timetable_slot_id, recorded_by, created_at')
         .eq('school_id', school.id)
         .eq('academic_year_id', selectedYear.id)
         .eq('class_id', selectedClass.id)
@@ -142,10 +144,10 @@ export default async function AttendancePage({
       ? await db
           .from('attendance_justifications')
           .select(
-            'id, attendance_id, reason, attachment_path, review_status, submitted_by, reviewed_by, created_at, profiles:submitted_by(full_name), reviewer:profiles!reviewed_by(full_name)'
+            'id, attendance_record_id, reason, attachment_path, status, submitted_by, reviewed_by, created_at, profiles:submitted_by(full_name), reviewer:profiles!reviewed_by(full_name)'
           )
           .eq('school_id', school.id)
-          .in('attendance_id', attendanceIds)
+          .in('attendance_record_id', attendanceIds)
       : { data: null };
 
   const baseQs = new URLSearchParams({
@@ -165,28 +167,14 @@ export default async function AttendancePage({
     return `?${p.toString()}`;
   };
 
-  // Prépare le JSON bulk initial pour le formulaire
-  const initialEntries = students.map((st) => {
-    const att = attendanceMap.get(st.id);
-    return {
-      student_id: st.id,
-      class_id: selectedClass?.id,
-      attendance_date: attendanceDate,
-      status: att?.status || 'present',
-      minutes_late: att?.minutes_late || 0,
-      note: att?.note || '',
-      timetable_slot_id: selectedSlotId,
-    };
-  });
-
   return (
     <main className="mx-auto max-w-7xl space-y-6 p-4 md:p-6">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-sm font-semibold text-teal-700">MadrassaOS Horizon · Vie scolaire</p>
+          <p className="text-sm font-semibold text-teal-700">SMS PRO · Présences</p>
           <h1 className="mt-1 text-3xl font-bold text-slate-900">Présences & retards</h1>
           <p className="mt-1 text-sm text-slate-500">
-            Appel par jour ou par créneau horaire · Justificatifs liés à l’enregistrement
+            Appel par créneau horaire · Justificatifs liés à l’enregistrement
           </p>
         </div>
       </header>
@@ -264,28 +252,25 @@ export default async function AttendancePage({
               name="date"
               defaultValue={attendanceDate}
               className="rounded-md border border-slate-300 px-3 py-2 text-sm"
-              onChange={(e) => {
-                /* progressive enhancement only */
-              }}
             />
-            <noscript>
+            <>
               <button type="submit" className="ml-2 rounded bg-slate-800 px-3 py-2 text-sm text-white">
                 Aller
               </button>
-            </noscript>
+            </>
           </form>
           <p className="mt-1 text-xs text-slate-400">Utilisez les liens année/classe ou l’URL pour filtrer.</p>
         </div>
 
         {slots.length > 0 && (
           <div className="min-w-[200px]">
-            <label className="mb-1 block text-xs font-medium text-slate-500">Créneau (optionnel)</label>
+            <label className="mb-1 block text-xs font-medium text-slate-500">Créneau obligatoire</label>
             <div className="flex flex-wrap gap-1">
               <Link
                 href={linkFor({ slot: undefined })}
                 className={`rounded border px-3 py-1.5 text-sm ${!selectedSlotId ? 'border-teal-600 bg-teal-50 text-teal-800' : 'bg-white'}`}
               >
-                Journée entière
+                Choisir un créneau
               </Link>
               {slots.map((s) => (
                 <Link
@@ -295,7 +280,7 @@ export default async function AttendancePage({
                     s.id === selectedSlotId ? 'border-teal-600 bg-teal-50 text-teal-800' : 'bg-white'
                   }`}
                 >
-                  {s.starts_at?.slice(11, 16) || '?'}–{s.ends_at?.slice(11, 16) || '?'}
+                  {s.start_time?.slice(0, 5) || '?'}–{s.end_time?.slice(0, 5) || '?'}
                   {s.subject_name ? ` · ${s.subject_name}` : ''}
                 </Link>
               ))}
@@ -305,14 +290,13 @@ export default async function AttendancePage({
       </section>
 
       {/* Appel */}
-      {selectedClass && selectedYear && students.length > 0 && (
+      {selectedClass && selectedYear && selectedSlotId && students.length > 0 && (
         <form action={recordAttendance} className="rounded-xl border bg-white p-5 shadow-sm">
           <input type="hidden" name="school_id" value={school.id} />
           <input type="hidden" name="academic_year_id" value={selectedYear.id} />
           <input type="hidden" name="class_id" value={selectedClass.id} />
           <input type="hidden" name="attendance_date" value={attendanceDate} />
           {selectedSlotId && <input type="hidden" name="timetable_slot_id" value={selectedSlotId} />}
-          <input type="hidden" name="entries_json" value={JSON.stringify(initialEntries)} id="entries_json_field" />
 
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -380,7 +364,7 @@ export default async function AttendancePage({
                           type="number"
                           name={`late_${st.id}`}
                           min={0}
-                          defaultValue={att?.minutes_late || 0}
+                          defaultValue={att?.late_minutes || 0}
                           className="w-24 rounded border border-slate-300 px-2 py-1.5 text-sm"
                           data-student-id={st.id}
                           data-field="minutes_late"
@@ -423,7 +407,7 @@ export default async function AttendancePage({
           </div>
           <div className="divide-y divide-slate-100 p-4">
             {justifications.map((j: any) => {
-              const att = (attendance || []).find((a) => a.id === j.attendance_id);
+              const att = (attendance || []).find((a) => a.id === j.attendance_record_id);
               const student = students.find((s) => s.id === att?.student_id);
               const submitter = Array.isArray(j.profiles) ? j.profiles[0] : j.profiles;
               const reviewer = Array.isArray(j.reviewer) ? j.reviewer[0] : j.reviewer;
@@ -443,20 +427,20 @@ export default async function AttendancePage({
                   <div className="flex items-center gap-2">
                     <span
                       className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                        j.review_status === 'accepted'
+                        j.status === 'accepted'
                           ? 'bg-green-100 text-green-800'
-                          : j.review_status === 'rejected'
+                          : j.status === 'rejected'
                             ? 'bg-red-100 text-red-800'
                             : 'bg-amber-100 text-amber-800'
                       }`}
                     >
-                      {j.review_status === 'pending'
+                      {j.status === 'pending'
                         ? 'En attente'
-                        : j.review_status === 'accepted'
+                        : j.status === 'accepted'
                           ? 'Accepté'
                           : 'Rejeté'}
                     </span>
-                    {j.review_status === 'pending' && (
+                    {j.status === 'pending' && (
                       <form action={reviewJustification} className="flex gap-1">
                         <input type="hidden" name="school_id" value={school.id} />
                         <input type="hidden" name="academic_year_id" value={selectedYear?.id || ''} />
