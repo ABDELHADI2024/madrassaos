@@ -18,7 +18,7 @@ const mockCreateSupabaseServerClient = vi.mocked(createSupabaseServerClient);
 let lastDb: any;
 
 function mockDb(overrides: {
-  getUser?: { data: { user: { id: string; email: string } } | null; error: unknown };
+  getUser?: { data: { user: { id: string; email: string } | null } | null; error: unknown };
   updateUser?: { error: unknown };
 } = {}) {
   lastDb = {
@@ -30,7 +30,7 @@ function mockDb(overrides: {
       updateUser: vi.fn().mockResolvedValue(overrides.updateUser ?? { error: null }),
     },
   };
-  mockCreateSupabaseServerClient.mockResolvedValue(lastDb as unknown);
+  mockCreateSupabaseServerClient.mockResolvedValue(lastDb as any);
 }
 
 function formData(entries: Record<string, string>): FormData {
