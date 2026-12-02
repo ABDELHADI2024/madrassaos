@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { FileText, Shield, Users, Plus, Edit, Trash2, Search, Filter, Copy, Globe, Building2 } from 'lucide-react';
+import { FileText, Shield, Users, Plus, Edit, Trash2, Search, Filter, Copy, Globe, Building2, CheckCircle } from 'lucide-react';
 
 interface GroupPolicy {
   id: string;
