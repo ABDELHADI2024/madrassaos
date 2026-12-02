@@ -3,6 +3,14 @@ import * as React from 'react';
 import { cn } from '@sms-pro/ui';
 import { ChevronDown, X } from 'lucide-react';
 
+type CompoundSelectContextValue = { value?: string; setValue: (value: string, label: string) => void; selectedLabel?: string; open: boolean; setOpen: (open: boolean) => void };
+const CompoundSelectContext = React.createContext<CompoundSelectContextValue | null>(null);
+function useCompoundSelect() { const context = React.useContext(CompoundSelectContext); if (!context) throw new Error('Select primitives must be used inside Select'); return context; }
+export function SelectTrigger({ children, className, ...props }: React.ButtonHTMLAttributes<HTMLButtonElement>) { const select = useCompoundSelect(); return <button type="button" aria-haspopup="listbox" aria-expanded={select.open} className={cn('flex h-10 w-full items-center justify-between rounded-md border px-3 py-2 text-sm', className)} onClick={() => select.setOpen(!select.open)} {...props}>{children}</button>; }
+export function SelectValue({ placeholder, ...props }: { placeholder?: string }) { const select = useCompoundSelect(); return <span {...props}>{select.selectedLabel ?? select.value ?? placeholder ?? 'Sélectionner...'}</span>; }
+export function SelectContent({ children, className, ...props }: React.HTMLAttributes<HTMLDivElement>) { const select = useCompoundSelect(); if (!select.open) return null; return <div role="listbox" className={cn('z-50 max-h-60 overflow-auto rounded-md border bg-white p-1 shadow-md', className)} {...props}>{children}</div>; }
+export function SelectItem({ value, children, className, ...props }: React.HTMLAttributes<HTMLDivElement> & { value: string }) { const select = useCompoundSelect(); return <div role="option" aria-selected={select.value === value} className={cn('cursor-pointer rounded px-2 py-1.5 text-sm hover:bg-slate-100', className)} onClick={() => { select.setValue(value, String(children ?? value)); select.setOpen(false); }} {...props}>{children}</div>; }
+
 export interface SelectOption {
   value: string;
   label: string;
@@ -12,7 +20,9 @@ export interface SelectOption {
 export interface SelectProps {
   label?: string;
   placeholder?: string;
-  options: SelectOption[];
+  options?: SelectOption[];
+  children?: React.ReactNode;
+  onValueChange?: (value: string) => void;
   value?: string;
   onChange?: (value: string) => void;
   disabled?: boolean;
@@ -26,7 +36,9 @@ export interface SelectProps {
 export function Select({
   label,
   placeholder = 'Sélectionner...',
-  options,
+  options = [],
+  children,
+  onValueChange,
   value,
   onChange,
   disabled = false,
@@ -41,6 +53,9 @@ export function Select({
   const selectRef = React.useRef<HTMLDivElement>(null);
   const generatedId = React.useId();
   const selectId = id || generatedId;
+  const [selectedLabel, setSelectedLabel] = React.useState<string>();
+  const chooseValue = (next: string, label: string) => { setSelectedLabel(label); onValueChange?.(next); onChange?.(next); };
+  if (children !== undefined) return <CompoundSelectContext.Provider value={{ value, setValue: chooseValue, selectedLabel, open: isOpen, setOpen: setIsOpen }}><div className={cn('relative w-full', className)}>{children}</div></CompoundSelectContext.Provider>;
 
   React.useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -77,7 +92,7 @@ export function Select({
         if (isOpen && focusedIndex >= 0) {
           const option = enabledOptions[focusedIndex];
           if (option) {
-            onChange?.(option.value);
+            chooseValue(option.value, option.label);
           }
           setIsOpen(false);
           setFocusedIndex(-1);
