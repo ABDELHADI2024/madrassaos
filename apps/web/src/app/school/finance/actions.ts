@@ -20,7 +20,7 @@ const scholarshipSchema = z.object({
   discount_percent: z.coerce.number().min(0).max(100).nullable().optional(),
   discount_cents: z.coerce.number().int().nonnegative().nullable().optional(),
   academic_year_id: z.string().uuid(),
-}).refine(data => data.discount_percent !== null || data.discount_cents !== null, {
+}).refine(data => data.discount_percent != null || data.discount_cents != null, {
   message: 'Either discount_percent or discount_cents must be provided',
 });
 
@@ -36,12 +36,12 @@ const paymentSchema = z.object({
   invoice_id: z.string().uuid(),
   amount_cents: z.coerce.number().int().positive(),
   method: z.enum(['cash', 'check', 'transfer', 'online']),
-  reference: z.string().optional(),
+  reference: z.string().max(200).nullable().optional(),
   idempotency_key: z.string().min(1),
 });
 
 const cashRegisterSchema = z.object({
-  opening_balance_cents: z.coerce.number().int().default(0),
+  opening_balance_cents: z.coerce.number().int().nonnegative().default(0),
 });
 
 export async function createFeeSchedule(formData: FormData) {
@@ -231,17 +231,22 @@ export async function recordPayment(formData: FormData) {
       recorded_by: user.id,
     });
 
+  if (error) redirect('/school/finance/payments?error=payment_failed');
+
   // Update invoice paid amount and status
   const newPaidCents = invoice.paid_cents + parsed.data.amount_cents;
   let newStatus = invoice.status;
   if (newPaidCents >= invoice.amount_cents) newStatus = 'paid';
   else if (newPaidCents > 0) newStatus = 'partial';
 
-  await db
+  const { data: updatedInvoice, error: updateError } = await db
     .from('school_invoices')
     .update({ paid_cents: newPaidCents, status: newStatus })
     .eq('id', parsed.data.invoice_id)
-    .eq('school_id', school_id);
+    .eq('school_id', school_id)
+    .eq('paid_cents', invoice.paid_cents)
+    .select('id').maybeSingle();
+  if (updateError || !updatedInvoice) redirect('/school/finance/payments?error=reconciliation_required');
 
   revalidatePath('/school/finance/payments');
   revalidatePath('/school/finance/invoices');
