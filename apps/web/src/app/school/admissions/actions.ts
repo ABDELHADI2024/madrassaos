@@ -22,10 +22,9 @@ const admissionSchema = z.object({
 
 const enrollmentSchema = z.object({
   student_id: z.string().uuid(),
-  class_id: z.string().uuid().nullable().optional(),
+  class_id: z.string().uuid(),
   academic_year_id: z.string().uuid(),
   status: z.enum(['enrolled', 'promoted', 'retained', 'transferred', 'withdrawn']).default('enrolled'),
-  decision_note: z.string().max(2000).nullable().optional(),
 });
 
 export async function createAdmission(formData: FormData) {
@@ -123,7 +122,6 @@ export async function createEnrollment(formData: FormData) {
     class_id: field(formData, 'class_id') || null,
     academic_year_id,
     status: field(formData, 'status') || 'enrolled',
-    decision_note: field(formData, 'decision_note') || null,
   });
 
   if (!parsed.success) {
@@ -132,11 +130,7 @@ export async function createEnrollment(formData: FormData) {
 
   const { error } = await db
     .from('enrollments')
-    .upsert({
-      school_id,
-      ...parsed.data,
-      revision: 1,
-    }, { onConflict: 'student_id,academic_year_id' });
+    .insert({ school_id, ...parsed.data });
 
   revalidatePath('/school/admissions/enrollments');
   redirect('/school/admissions/enrollments?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
@@ -157,13 +151,13 @@ export async function updateEnrollment(formData: FormData) {
       class_id: field(formData, 'class_id') || null,
       status: field(formData, 'status'),
       decision_note: field(formData, 'decision_note') || null,
-      revision: 1, // In production, increment properly
     })
     .eq('id', id)
-    .eq('school_id', school_id);
+    .eq('school_id', school_id)
+    .eq('academic_year_id', academic_year_id).select('id').maybeSingle();
 
   revalidatePath('/school/admissions/enrollments');
-  redirect('/school/admissions/enrollments?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
+  redirect('/school/admissions/enrollments?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error || !updated ? '&error=1' : '&saved=1'));
 }
 
 export async function bulkEnrollStudents(formData: FormData) {
@@ -183,18 +177,19 @@ export async function bulkEnrollStudents(formData: FormData) {
     redirect('/school/admissions/enrollments?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=Invalid+JSON');
   }
 
-  const enrollments = studentIds.map(student_id => ({
+  const ids = z.array(z.string().uuid()).min(1).max(500).safeParse(studentIds);
+  if (!ids.success || ![school_id, academic_year_id, class_id].every(v => z.string().uuid().safeParse(v).success)) redirect('/school/admissions/enrollments?error=invalid_identifiers');
+  const enrollments = [...new Set(ids.data)].map(student_id => ({
     school_id,
     student_id,
     academic_year_id,
-    class_id: class_id || null,
+    class_id,
     status: 'enrolled' as const,
-    revision: 1,
   }));
 
   const { error } = await db
     .from('enrollments')
-    .upsert(enrollments, { onConflict: 'student_id,academic_year_id' });
+    .insert(enrollments);
 
   revalidatePath('/school/admissions/enrollments');
   redirect('/school/admissions/enrollments?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
