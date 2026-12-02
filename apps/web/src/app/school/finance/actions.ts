@@ -7,7 +7,7 @@ import { z } from 'zod';
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 
 const feeScheduleSchema = z.object({
-  name: z.string().min(2).max(100),
+  label: z.string().min(2).max(100),
   fee_type: z.enum(['registration', 'tuition', 'transport', 'canteen', 'activity', 'other']),
   amount_cents: z.coerce.number().int().nonnegative(),
   installments_count: z.coerce.number().int().positive().default(1),
@@ -17,10 +17,10 @@ const feeScheduleSchema = z.object({
 const scholarshipSchema = z.object({
   student_id: z.string().uuid(),
   label: z.string().min(2).max(100),
-  discount_percent: z.coerce.number().min(0).max(100).nullable().optional(),
-  discount_cents: z.coerce.number().int().nonnegative().nullable().optional(),
+  discount_percent: z.coerce.number().positive().max(100).nullable().optional(),
+  discount_cents: z.coerce.number().int().positive().nullable().optional(),
   academic_year_id: z.string().uuid(),
-}).refine(data => data.discount_percent != null || data.discount_cents != null, {
+}).refine(data => (data.discount_percent != null) !== (data.discount_cents != null), {
   message: 'Either discount_percent or discount_cents must be provided',
 });
 
@@ -53,7 +53,7 @@ export async function createFeeSchedule(formData: FormData) {
   const academic_year_id = field(formData, 'academic_year_id');
 
   const parsed = feeScheduleSchema.safeParse({
-    name: field(formData, 'name'),
+    label: field(formData, 'name'),
     fee_type: field(formData, 'fee_type'),
     amount_cents: field(formData, 'amount_cents'),
     installments_count: field(formData, 'installments_count'),
@@ -82,7 +82,7 @@ export async function updateFeeSchedule(formData: FormData) {
   const id = field(formData, 'id');
 
   const parsed = feeScheduleSchema.safeParse({
-    name: field(formData, 'name'),
+    label: field(formData, 'name'),
     fee_type: field(formData, 'fee_type'),
     amount_cents: field(formData, 'amount_cents'),
     installments_count: field(formData, 'installments_count'),
@@ -97,7 +97,8 @@ export async function updateFeeSchedule(formData: FormData) {
     .from('school_fee_schedules')
     .update(parsed.data)
     .eq('id', id)
-    .eq('school_id', school_id);
+    .eq('school_id', school_id)
+    .eq('academic_year_id', academic_year_id);
 
   revalidatePath('/school/finance/fees');
   redirect('/school/finance/fees?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
