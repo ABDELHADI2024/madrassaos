@@ -187,66 +187,15 @@ export async function recordPayment(formData: FormData) {
     redirect('/school/finance/payments?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
   }
 
-  // Check if invoice exists and get its details
-  const { data: invoice, error: invoiceError } = await db
-    .from('school_invoices')
-    .select('total_cents, paid_cents, status')
-    .eq('id', parsed.data.invoice_id)
-    .eq('school_id', school_id)
-    .single();
-
-  if (invoiceError || !invoice) {
-    redirect('/school/finance/payments?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=Invoice+not+found');
-  }
-
-  // Validate payment amount
-  const remaining = invoice.total_cents - invoice.paid_cents;
-  if (parsed.data.amount_cents > remaining) {
-    redirect('/school/finance/payments?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=Overpayment+rejected');
-  }
-
-  if (invoice.status === 'cancelled') {
-    redirect('/school/finance/payments?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=Invoice+cancelled');
-  }
-
-  // Check idempotency
-  const { data: existingPayment } = await db
-    .from('school_payments')
-    .select('id')
-    .eq('school_id', school_id)
-    .eq('idempotency_key', parsed.data.idempotency_key)
-    .single();
-
-  if (existingPayment) {
-    redirect('/school/finance/payments?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&saved=1'); // Idempotent replay
-  }
-
-  // Record payment
-  const { error } = await db
-    .from('school_payments')
-    .insert({
-      school_id,
-      ...parsed.data,
-      status: 'recorded',
-      recorded_by: user.id,
-    });
-
-  if (error) redirect('/school/finance/payments?error=payment_failed');
-
-  // Update invoice paid amount and status
-  const newPaidCents = invoice.paid_cents + parsed.data.amount_cents;
-  let newStatus = invoice.status;
-  if (newPaidCents >= invoice.total_cents) newStatus = 'paid';
-  else if (newPaidCents > 0) newStatus = 'partial';
-
-  const { data: updatedInvoice, error: updateError } = await db
-    .from('school_invoices')
-    .update({ paid_cents: newPaidCents, status: newStatus })
-    .eq('id', parsed.data.invoice_id)
-    .eq('school_id', school_id)
-    .eq('paid_cents', invoice.paid_cents)
-    .select('id').maybeSingle();
-  if (updateError || !updatedInvoice) redirect('/school/finance/payments?error=reconciliation_required');
+  const { error } = await db.rpc('sms_record_school_payment', {
+    p_school_id: school_id,
+    p_year_id: academic_year_id,
+    p_invoice_id: parsed.data.invoice_id,
+    p_amount: parsed.data.amount_cents,
+    p_method: parsed.data.method,
+    p_reference: parsed.data.reference ?? null,
+    p_key: parsed.data.idempotency_key,
+  });
 
   revalidatePath('/school/finance/payments');
   revalidatePath('/school/finance/invoices');
