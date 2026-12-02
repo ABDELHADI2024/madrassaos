@@ -19,8 +19,8 @@ function useTabsContext() {
 }
 
 interface TabsProps {
-  value: string;
-  onValueChange: (value: string) => void;
+  value?: string;
+  onValueChange?: (value: string) => void;
   children: React.ReactNode;
   className?: string;
   defaultValue?: string;
@@ -31,7 +31,7 @@ export function Tabs({ value, onValueChange, children, className, defaultValue }
 
   const handleChange = (newValue: string) => {
     setActiveValue(newValue);
-    onValueChange(newValue);
+    onValueChange?.(newValue);
   };
 
   return (
