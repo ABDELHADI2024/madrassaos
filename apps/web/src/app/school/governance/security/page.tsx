@@ -38,7 +38,7 @@ interface DataRetentionPolicy {
   legalBasis: string;
   disposalMethod: 'secure_delete' | 'anonymization' | 'archival' | 'transfer';
   autoApply: boolean;
-  lastApplied?: string;
+  lastApplied?: string | null;
   nextReview: string | null;
   status: 'active' | 'draft' | 'deprecated';
 }
@@ -407,9 +407,9 @@ export default function GovernanceSecurityPage() {
                         </TableCell>
                         <TableCell className="text-center">
                           {a.isAnomalous ? (
-                            <AlertTriangle className="mx-auto h-5 w-5 text-red-500" title="Accès anormal détecté" />
+                            <AlertTriangle className="mx-auto h-5 w-5 text-red-500" aria-label="Accès anormal détecté" />
                           ) : (
-                            <CheckCircle className="mx-auto h-5 w-5 text-green-500" title="Accès normal" />
+                            <CheckCircle className="mx-auto h-5 w-5 text-green-500" aria-label="Accès normal" />
                           )}
                         </TableCell>
                       </TableRow>
