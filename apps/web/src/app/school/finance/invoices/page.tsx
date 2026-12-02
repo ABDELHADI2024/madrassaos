@@ -50,7 +50,7 @@ export default async function InvoicesPage({
   const { data: invoices, error } = selectedYear
     ? await db
         .from('school_invoices')
-        .select('id, invoice_number, student_id, label, amount_cents, paid_cents, due_date, status, created_at')
+        .select('id, invoice_number, student_id, total_cents, paid_cents, due_date, status, created_at')
         .eq('school_id', school.id)
         .eq('academic_year_id', selectedYear.id)
         .order('created_at', { ascending: false })
@@ -105,7 +105,7 @@ export default async function InvoicesPage({
               </select>
             </div>
             <div className="md:col-span-2">
-              <label className="mb-1 block text-xs font-medium text-slate-500">Libellé</label>
+              <label className="mb-1 block text-xs font-medium text-slate-500">Libellé (non enregistré dans cette version)</label>
               <input name="label" required placeholder="Frais de scolarité T1" className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm" />
             </div>
             <div>
@@ -149,8 +149,8 @@ export default async function InvoicesPage({
                 <tr key={inv.id} className="hover:bg-slate-50">
                   <td className="px-4 py-3 font-mono text-xs">{inv.invoice_number}</td>
                   <td className="px-4 py-3">{studentMap.get(inv.student_id) || '—'}</td>
-                  <td className="px-4 py-3">{inv.label}</td>
-                  <td className="px-4 py-3">{formatMAD(inv.amount_cents)}</td>
+                  <td className="px-4 py-3">—</td>
+                  <td className="px-4 py-3">{formatMAD(inv.total_cents)}</td>
                   <td className="px-4 py-3">{formatMAD(inv.paid_cents || 0)}</td>
                   <td className="px-4 py-3">{inv.due_date ? new Date(inv.due_date + 'T12:00:00').toLocaleDateString('fr-FR') : '—'}</td>
                   <td className="px-4 py-3">
