@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Briefcase, UserPlus, Users, Plus, Edit, Trash2, Search, Filter, FileText, Clock, CheckCircle, AlertTriangle, Eye, Mail, Phone } from 'lucide-react';
+import { Briefcase, UserPlus, Users, Plus, Edit, Trash2, Search, Filter, FileText, Clock, CheckCircle, AlertTriangle, Eye, Mail, Phone, Download } from 'lucide-react';
 
 interface JobPosting {
   id: string;
