@@ -168,7 +168,7 @@ export default function GovernancePermissionsPage() {
                         {mockRolePermissions.map(rp => (
                           <td key={rp.roleId} className="py-2 px-3 text-center">
                             {rp.permissions.includes(p.code) ? (
-                              <UserCheck className="mx-auto h-5 w-5 text-green-500" title="Accordée" />
+                              <UserCheck className="mx-auto h-5 w-5 text-green-500" aria-label="Accordée" />
                             ) : (
                               <span className="text-slate-300">—</span>
                             )}
