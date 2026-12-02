@@ -112,8 +112,10 @@ export default function HRRecruitmentPage() {
     return matchesSearch;
   });
 
-  const getStageColor = (stage: string) => {
-    const colors: Record<string, string> = {
+  type BadgeVariant = React.ComponentProps<typeof Badge>['variant'];
+
+  const getStageColor = (stage: string): BadgeVariant => {
+    const colors: Record<string, BadgeVariant> = {
       received: 'secondary',
       screening: 'default',
       interview: 'default',
