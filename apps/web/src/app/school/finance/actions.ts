@@ -152,17 +152,13 @@ export async function createInvoice(formData: FormData) {
     redirect('/school/finance/invoices?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
   }
 
-  // Generate invoice number
-  const { count } = await db
-    .from('school_invoices')
-    .select('*', { count: 'exact', head: true })
-    .eq('school_id', school_id);
-
-  const invoiceNumber = `INV-${school_id.slice(0, 8).toUpperCase()}-${String((count ?? 0) + 1).padStart(6, '0')}`;
-
-  const { error } = await db
-    .from('school_invoices')
-    .insert({ school_id, invoice_number: invoiceNumber, student_id: parsed.data.student_id, academic_year_id, due_date: parsed.data.due_date, total_cents: parsed.data.amount_cents, status: 'issued' });
+  const { error } = await db.rpc('sms_create_school_invoice', {
+    p_school_id: school_id,
+    p_student_id: parsed.data.student_id,
+    p_academic_year_id: parsed.data.academic_year_id,
+    p_amount_cents: parsed.data.amount_cents,
+    p_due_date: parsed.data.due_date,
+  });
 
   revalidatePath('/school/finance/invoices');
   redirect('/school/finance/invoices?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
@@ -219,29 +215,16 @@ export async function openCashRegister(formData: FormData) {
     redirect('/school/finance/cash?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
   }
 
-  // Check if there's already an open register
-  const { data: openRegister } = await db
-    .from('school_cash_registers')
-    .select('id')
-    .eq('school_id', school_id)
-    .eq('status', 'open')
-    .single();
-
-  if (openRegister) {
-    redirect('/school/finance/cash?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=Register+already+open');
-  }
-
-  const { error } = await db
-    .from('school_cash_registers')
-    .insert({
-      school_id,
-      opened_by: user.id,
-      opening_balance_cents: parsed.data.opening_balance_cents,
-      status: 'open',
-    });
+  const { error } = await db.rpc('sms_open_school_cash_register', {
+    p_school_id: school_id,
+    p_opening_balance_cents: parsed.data.opening_balance_cents,
+  });
 
   revalidatePath('/school/finance/cash');
-  redirect('/school/finance/cash?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
+  const result = error?.message.includes('Register already open')
+    ? '&error=' + encodeURIComponent('Register already open')
+    : error ? '&error=1' : '&saved=1';
+  redirect('/school/finance/cash?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + result);
 }
 
 export async function closeCashRegister(formData: FormData) {
@@ -255,18 +238,11 @@ export async function closeCashRegister(formData: FormData) {
   const closing_balance_cents = Number(field(formData, 'closing_balance_cents'));
 
   if (!field(formData, 'closing_balance_cents') || !Number.isSafeInteger(closing_balance_cents) || closing_balance_cents < 0) redirect('/school/finance/cash?error=invalid_balance');
-  const { data: closed, error } = await db
-    .from('school_cash_registers')
-    .update({
-      closed_by: user.id,
-      closing_balance_cents,
-      closed_at: new Date().toISOString(),
-      status: 'closed',
-    })
-    .eq('id', id)
-    .eq('school_id', school_id)
-    .eq('status', 'open')
-    .select('id').maybeSingle();
+  const { data: closed, error } = await db.rpc('sms_close_school_cash_register', {
+    p_school_id: school_id,
+    p_register_id: id,
+    p_closing_balance_cents: closing_balance_cents,
+  });
 
   revalidatePath('/school/finance/cash');
   redirect('/school/finance/cash?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error || !closed ? '&error=1' : '&saved=1'));
