@@ -207,7 +207,8 @@ export function Select({
   );
 }
 
-export interface MultiSelectProps extends Omit<SelectProps, 'value' | 'onChange'> {
+export interface MultiSelectProps extends Omit<SelectProps, 'value' | 'onChange' | 'options'> {
+  options: SelectOption[];
   value?: string[];
   onChange?: (values: string[]) => void;
   maxSelected?: number;
