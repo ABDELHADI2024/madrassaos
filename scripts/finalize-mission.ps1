@@ -51,7 +51,7 @@ $report = @"
 
 **Date** : $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
 **Branche** : $((git rev-parse --abbrev-ref HEAD).Trim())
-**Commit distant** : `$remoteCommit`
+**Commit distant du code** : $remoteCommit
 **URL** : https://github.com/ABDELHADI2024/madrassaos/commit/$remoteCommit
 
 ## Message de commit
@@ -63,7 +63,7 @@ $Message
 - [x] Contrôles automatisés limités des noms et signatures sensibles ; audit humain requis
 
 ## Nettoyage
-$(if ($SkipCleanup) { "Nettoyage ignoré (-SkipCleanup)" } else { "Nettoyage local exécuté" })
+$(if ($SkipCleanup) { "Nettoyage ignoré (-SkipCleanup)" } else { "Nettoyage programmé après publication du rapport" })
 
 ## Prochaines étapes
 Continuer la mission globale selon PROJECT-STATUS.md et AGENTS.md.
@@ -74,6 +74,8 @@ Write-Ok "Rapport écrit : $reportPath"
 
 # 3. Publier aussi le rapport
 Write-Step "3/4 — Publication du rapport..."
+git add -f -- $reportPath
+if ($LASTEXITCODE -ne 0) { Write-Err "Indexation du rapport impossible : nettoyage annulé."; exit 1 }
 & "$scriptDir\git-auto-publish.ps1" -Message "docs: rapport de lot $(Split-Path $reportPath -Leaf)" -PathSpec $reportPath
 if ($LASTEXITCODE -ne 0) {
     Write-Err "Le rapport n'a pas été publié : nettoyage annulé."
