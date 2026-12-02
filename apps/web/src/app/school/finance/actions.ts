@@ -304,7 +304,8 @@ export async function closeCashRegister(formData: FormData) {
   const id = field(formData, 'id');
   const closing_balance_cents = Number(field(formData, 'closing_balance_cents'));
 
-  const { error } = await db
+  if (!field(formData, 'closing_balance_cents') || !Number.isSafeInteger(closing_balance_cents) || closing_balance_cents < 0) redirect('/school/finance/cash?error=invalid_balance');
+  const { data: closed, error } = await db
     .from('school_cash_registers')
     .update({
       closed_by: user.id,
@@ -313,10 +314,12 @@ export async function closeCashRegister(formData: FormData) {
       status: 'closed',
     })
     .eq('id', id)
-    .eq('school_id', school_id);
+    .eq('school_id', school_id)
+    .eq('status', 'open')
+    .select('id').maybeSingle();
 
   revalidatePath('/school/finance/cash');
-  redirect('/school/finance/cash?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
+  redirect('/school/finance/cash?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error || !closed ? '&error=1' : '&saved=1'));
 }
 
 export async function createExpense(formData: FormData) {
