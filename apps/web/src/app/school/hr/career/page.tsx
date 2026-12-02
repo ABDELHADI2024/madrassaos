@@ -21,7 +21,7 @@ interface CareerEntry {
   establishment: string;
   contractType: 'CDI' | 'CDD' | 'Vacataire' | 'Stage' | 'Fonctionnaire';
   grade?: string;
-  echelon?: string;
+  echelon?: number;
   salaryIndex?: number;
   reason?: string;
   isCurrent: boolean;
@@ -29,7 +29,7 @@ interface CareerEntry {
 
 const mockCareerHistory: CareerEntry[] = [
   { id: 'car-1', employeeId: 'emp-1', employeeName: 'Martin Pierre', startDate: '2015-09-01', position: 'Professeur Mathématiques', department: 'Mathématiques', establishment: 'Lycée Principal', contractType: 'Fonctionnaire', grade: 'Certifié', echelon: 8, salaryIndex: 542, isCurrent: true },
-  { id: 'car-2', employeeId: 'emp-1', employeeName: 'Martin Pierre', startDate: '2012-09-01', endDate: '2015-08-31', position: 'Professeur Stagiaire', department: 'Mathématiques', establishment: 'Collège Annexe', contractType: 'Stagiaire', grade: 'Stagiaire', echelon: 1, salaryIndex: 395, isCurrent: false, reason: 'Titularisation' },
+  { id: 'car-2', employeeId: 'emp-1', employeeName: 'Martin Pierre', startDate: '2012-09-01', endDate: '2015-08-31', position: 'Professeur Stagiaire', department: 'Mathématiques', establishment: 'Collège Annexe', contractType: 'Stage', grade: 'Stagiaire', echelon: 1, salaryIndex: 395, isCurrent: false, reason: 'Titularisation' },
   { id: 'car-3', employeeId: 'emp-1', employeeName: 'Martin Pierre', startDate: '2010-09-01', endDate: '2012-06-30', position: 'Master MEEF', department: 'Formation', establishment: 'INSPE', contractType: 'Stage', isCurrent: false, reason: 'Fin d\'études' },
   { id: 'car-4', employeeId: 'emp-2', employeeName: 'Dubois Marie', startDate: '2018-09-01', position: 'Professeur Physique-Chimie', department: 'Sciences', establishment: 'Lycée Principal', contractType: 'Fonctionnaire', grade: 'Certifié', echelon: 5, salaryIndex: 487, isCurrent: true },
   { id: 'car-5', employeeId: 'emp-2', employeeName: 'Dubois Marie', startDate: '2016-09-01', endDate: '2018-08-31', position: 'Professeur Contractuelle', department: 'Sciences', establishment: 'Collège Centre', contractType: 'CDD', grade: 'Contractuel', echelon: 2, salaryIndex: 395, isCurrent: false, reason: 'Réussite concours' },
