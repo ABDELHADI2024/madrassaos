@@ -134,7 +134,7 @@ export default async function AttendancePage({
           }
         : null;
     })
-    .filter(Boolean)
+    .filter((s): s is { id: string; first_name: string; last_name: string; student_number: string | null } => s !== null)
     .sort((a, b) => a.last_name.localeCompare(b.last_name, 'fr')) as AttendanceStudent[];
 
 
