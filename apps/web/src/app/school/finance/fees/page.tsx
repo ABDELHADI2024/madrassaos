@@ -7,7 +7,8 @@ export const dynamic = 'force-dynamic';
 
 type FeeScheduleRow = { fee_type: string; amount_cents: number; installments_count: number };
 type ScholarshipRow = {
-  profiles: { first_name: string | null; last_name: string | null } | null;
+  id: string;
+  profiles: { first_name: string | null; last_name: string | null }[] | { first_name: string | null; last_name: string | null } | null;
   discount_percent: number | null;
   discount_cents: number | null;
 };
@@ -58,7 +59,7 @@ export default async function FeesPage({
   ];
 
   const scolColumns = [
-    { key: 'profiles.first_name', header: 'Élève', render: (s: ScholarshipRow) => `${s.profiles?.first_name} ${s.profiles?.last_name}` },
+    { key: 'profiles.first_name', header: 'Élève', render: (s: ScholarshipRow) => { const p = Array.isArray(s.profiles) ? s.profiles[0] : s.profiles; return p ? `${p.first_name} ${p.last_name}` : '—'; } },
     { key: 'label', header: 'Libellé' },
     { key: 'discount_percent', header: 'Remise %', render: (s: ScholarshipRow) => s.discount_percent ? `${s.discount_percent}%` : '—' },
     { key: 'discount_cents', header: 'Remise MAD', render: (s: ScholarshipRow) => s.discount_cents ? new Intl.NumberFormat('fr-MA', { style: 'currency', currency: 'MAD' }).format(s.discount_cents / 100) : '—' },
@@ -147,7 +148,7 @@ export default async function FeesPage({
 
           <section className="rounded-xl border bg-white">
             <div className="border-b border-slate-200 px-6 py-3"><h2 className="text-lg font-semibold">Bourses & Remises</h2></div>
-            <DataTable columns={scolColumns} data={scholarships || []} keyExtractor={s => s.id} emptyMessage="Aucune bourse" />
+            <DataTable columns={scolColumns} data={(scholarships || []) as unknown as ScholarshipRow[]} keyExtractor={s => s.id} emptyMessage="Aucune bourse" />
           </section>
         </>
       )}
