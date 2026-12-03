@@ -14,6 +14,14 @@ import type { Locale } from '@sms-pro/types';
 import { getDictionary, getDirection } from '@sms-pro/i18n';
 import { supabaseMobile } from './src/lib/supabase';
 
+const isSupabaseConfigured =
+  typeof process.env.EXPO_PUBLIC_SUPABASE_URL === 'string' &&
+  process.env.EXPO_PUBLIC_SUPABASE_URL.length > 0 &&
+  !process.env.EXPO_PUBLIC_SUPABASE_URL.includes('placeholder') &&
+  typeof process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY === 'string' &&
+  process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY.length > 0 &&
+  !process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY.includes('placeholder');
+
 type TabKey = 'home' | 'grades' | 'payments' | 'context';
 
 interface MobileSchool {
@@ -34,6 +42,8 @@ export default function App() {
   const [schools, setSchools] = useState<MobileSchool[]>([]);
   const [activeSchoolId, setActiveSchoolId] = useState<string | null>(null);
   const [stats, setStats] = useState({ students: 0, attendance: 0, invoices: 0 });
+  const [schoolsLoading, setSchoolsLoading] = useState(false);
+  const [schoolsError, setSchoolsError] = useState<string | null>(null);
 
   const t = getDictionary(locale);
   const isRtl = getDirection(locale) === 'rtl';
@@ -52,11 +62,18 @@ export default function App() {
 
   useEffect(() => {
     if (!session) return;
+    setSchoolsLoading(true);
+    setSchoolsError(null);
     supabaseMobile
       .from('schools')
       .select('id, name, commercial_name, primary_color, code')
       .order('name')
-      .then(({ data }) => {
+      .then(({ data, error }) => {
+        setSchoolsLoading(false);
+        if (error) {
+          setSchoolsError(error.message);
+          return;
+        }
         const list = (data ?? []) as MobileSchool[];
         setSchools(list);
         if (list.length > 0 && !activeSchoolId) {
@@ -119,6 +136,21 @@ export default function App() {
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
+        {!isSupabaseConfigured ? (
+          <View style={[styles.card, { borderColor: '#FCA5A5' }]}>
+            <Text style={[styles.cardTitle, { color: '#B91C1C' }]}>
+              {locale === 'ar' ? 'التطبيق غير مهيأ' : locale === 'en' ? 'App not configured' : 'Application non configurée'}
+            </Text>
+            <Text style={styles.cardDesc}>
+              {locale === 'ar'
+                ? 'متغيرات EXPO_PUBLIC_SUPABASE_URL و EXPO_PUBLIC_SUPABASE_ANON_KEY مفقودة.'
+                : locale === 'en'
+                  ? 'EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY are missing.'
+                  : 'Les variables EXPO_PUBLIC_SUPABASE_URL et EXPO_PUBLIC_SUPABASE_ANON_KEY sont manquantes.'}
+            </Text>
+          </View>
+        ) : null}
+
         {!session ? (
           <View style={styles.card}>
             <Text style={styles.cardTitle}>{t.auth.loginTitle}</Text>
@@ -183,6 +215,17 @@ export default function App() {
             {tab === 'context' && (
               <View style={styles.card}>
                 <Text style={styles.cardTitle}>{t.auth.selectContextTitle}</Text>
+                {schoolsLoading && <Text style={styles.cardDesc}>…</Text>}
+                {schoolsError && <Text style={styles.errorText}>{schoolsError}</Text>}
+                {!schoolsLoading && !schoolsError && schools.length === 0 && (
+                  <Text style={styles.cardDesc}>
+                    {locale === 'ar'
+                      ? 'لا توجد مؤسسة مرتبطة بهذا الحساب.'
+                      : locale === 'en'
+                        ? 'No school is linked to this account.'
+                        : 'Aucun établissement n’est lié à ce compte.'}
+                  </Text>
+                )}
                 {schools.map((s) => (
                   <TouchableOpacity
                     key={s.id}
