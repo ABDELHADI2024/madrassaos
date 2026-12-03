@@ -4,7 +4,7 @@ import { createDelegation, revokeDelegation } from '../actions';
 export const dynamic = 'force-dynamic';
 type MembershipOption = {
   user_id: string;
-  profiles: { full_name: string | null; email: string | null } | null;
+  profiles: { full_name: string | null; email: string | null }[] | null;
 };
 
 export default async function DelegationsPage({
@@ -48,7 +48,7 @@ export default async function DelegationsPage({
             Délégataire
             <select required name="delegate_user_id" className={input}>
               {(members ?? []).map((m: MembershipOption) => (
-                <option key={m.user_id} value={m.user_id}>{m.profiles?.full_name ?? m.profiles?.email}</option>
+                <option key={m.user_id} value={m.user_id}>{m.profiles?.[0]?.full_name ?? m.profiles?.[0]?.email ?? '—'}</option>
               ))}
             </select>
           </label>
