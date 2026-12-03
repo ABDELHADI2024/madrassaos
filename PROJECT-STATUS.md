@@ -33,7 +33,15 @@ scripts/        # Validation, test, and integration scripts
 
 DEV `sms-pro-dev` (`jnqxiggbzpbrbuydvlwf`) : **74 migrations alignées** avec le dépôt, **95 tables publiques toutes avec RLS**, **4 utilisateurs Auth**, **2 établissements**. Migrations P0 appliquées le 3 décembre 2026. SOURCE inchangée.
 
-### Corrections P0 appliquées (3 décembre 2026)
+### Corrections P1 appliquées (3 décembre 2026)
+
+| Chantier | Détail | Statut |
+|---|---|---|
+| Rapprochement caisse | Migration `20261203000000_p1_cash_reconciliation` : `cash_register_id` sur payments, colonnes théorique/déclaré/écart, trigger verrouillage, mise à jour RPCs | APPLIQUÉ |
+| Rôle admissions | Migration `20261203000001_p1_add_admissions_role` : seed trigger + backfill | APPLIQUÉ |
+| Audit SECURITY DEFINER | 77+ fonctions auditées ; 42 safe, 27 à durcir (search_path=public) | DOCUMENTÉ |
+| EAS Mobile | eas.json + app.json vérifiés ; CI mobile job existant | CONFIGURÉ |
+| iOS | NON VALIDÉ (bloqué : macOS / Apple Developer requis) | DOCUMENTÉ |
 
 | Chantier | Fichiers modifiés | Statut |
 |---|---|---|
