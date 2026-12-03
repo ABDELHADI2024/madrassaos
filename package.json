@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "description": "MadrassaOS / SMS-PRO-V1 — Plateforme SaaS multi-établissements de gestion scolaire (Web Next.js, Mobile Expo, Supabase PostgreSQL/RLS)",
-  "packageManager": "pnpm@11.2.2",
+  "packageManager": "pnpm@10.6.5",
   "engines": {
     "node": ">=22.0.0",
     "pnpm": ">=10.0.0"

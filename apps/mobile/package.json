@@ -15,6 +15,7 @@
     "@sms-pro/i18n": "workspace:*",
     "@sms-pro/types": "workspace:*",
     "@supabase/supabase-js": "^2.49.1",
+    "expo": "~52.0.38",
     "expo-asset": "~11.0.5",
     "expo-secure-store": "~14.0.1",
     "expo-status-bar": "~2.0.1",
