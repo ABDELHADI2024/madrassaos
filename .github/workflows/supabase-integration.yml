@@ -29,6 +29,18 @@ jobs:
         run: pnpm typecheck
       - name: Existing unit and business tests
         run: pnpm test
+      - name: Authenticated read-only Supabase HTTP isolation
+        env:
+          SMS_HTTP_TEST_EMAIL: ${{ secrets.SMS_HTTP_TEST_EMAIL }}
+          SMS_HTTP_TEST_PASSWORD: ${{ secrets.SMS_HTTP_TEST_PASSWORD }}
+          SMS_HTTP_TEST_OWN_SCHOOL_ID: ${{ secrets.SMS_HTTP_TEST_OWN_SCHOOL_ID }}
+          SMS_HTTP_TEST_OTHER_SCHOOL_ID: ${{ secrets.SMS_HTTP_TEST_OTHER_SCHOOL_ID }}
+        run: |
+          if [ -z "$SMS_HTTP_TEST_EMAIL" ] || [ -z "$SMS_HTTP_TEST_PASSWORD" ] || [ -z "$SMS_HTTP_TEST_OWN_SCHOOL_ID" ] || [ -z "$SMS_HTTP_TEST_OTHER_SCHOOL_ID" ]; then
+            echo "::notice::Authenticated HTTP tests skipped: configure the four SMS_HTTP_TEST_* repository secrets."
+            exit 0
+          fi
+          node scripts/test-supabase-authenticated-http.mjs
       - name: Web ESLint
         run: pnpm --filter @sms-pro/web lint
       - name: Web production build
