@@ -31,7 +31,8 @@ export async function submitAbsenceJustification(formData: FormData) {
     .from('student_guardians')
     .select('guardian_id')
     .eq('student_id', attendance.student_id)
-    .eq('guardian_id', (await db.from('guardians').select('id').eq('user_id', user.id).single()).data?.id);
+    .eq('guardian_id', (await db.from('guardians').select('id').eq('user_id', user.id).single()).data?.id)
+    .maybeSingle();
 
   if (!isParent) {
     redirect('/portal/parent?school=' + encodeURIComponent(school_id) + '&error=Unauthorized');

@@ -31,9 +31,26 @@ scripts/        # Validation, test, and integration scripts
 
 ## Verdict CTO : NO GO production
 
-DEV `sms-pro-dev` (`jnqxiggbzpbrbuydvlwf`) : 92 tables, 0 sans RLS, 8 fonctions SECURITY DEFINER exécutables par `anon` (à auditer individuellement), **0 utilisateurs Auth**. 19 corrections SQL déjà appliquées (15 fichiers) — **ne pas les rejouer**. SOURCE inchangée.
+DEV `sms-pro-dev` (`jnqxiggbzpbrbuydvlwf`) : **74 migrations alignées** avec le dépôt, **95 tables publiques toutes avec RLS**, **4 utilisateurs Auth**, **2 établissements**. Migrations P0 appliquées le 3 décembre 2026. SOURCE inchangée.
 
-### Avancement agent 2026-12-02 (extraits)
+### Corrections P0 appliquées (3 décembre 2026)
+
+| Chantier | Fichiers modifiés | Statut |
+|---|---|---|
+| M01–M14 module-guard | `apps/web/src/lib/module-guard.ts` | CORRIGÉ |
+| Contexte école (middleware) | `apps/web/src/middleware.ts` | CORRIGÉ |
+| Catalogue 244 sous-modules | `packages/types/src/catalog.ts` (PED 58→60, total 244) | CORRIGÉ |
+| Portail Parent (faille garde) | `apps/web/src/app/portal/parent/actions.ts` | CORRIGÉ |
+| Portail Élève (homework_id) | `apps/web/src/app/portal/student/page.tsx` | CORRIGÉ |
+| Portail Élève (timetable) | `apps/web/src/app/portal/student/timetable/page.tsx` | CRÉÉ |
+| Portail Enseignant (données réelles) | `apps/web/src/app/portal/teacher/page.tsx` | CORRIGÉ |
+| Portail Enseignant (homework) | `apps/web/src/app/portal/teacher/homework/page.tsx` | CRÉÉ |
+| Portail Enseignant (attendance) | `apps/web/src/app/portal/teacher/attendance/page.tsx` | CRÉÉ |
+| Dérive migrations 23 versions | Vérifiées : aucune présente en DEV ni dans Git | DOCUMENTÉ |
+
+### Blocages externes
+- Comptes Auth DEV + email pour E2E
+- Décision sur les 8 fonctions SECURITY DEFINER anon
 
 | Lot | Contenu | Statut |
 |---|---|---|

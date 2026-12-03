@@ -48,7 +48,7 @@ export default async function StudentPortalPage({
             <form key={h.id} action={submitHomework} className="space-y-2 rounded-lg border border-[#DCE4ED] p-3 text-sm">
               <input type="hidden" name="school_id" value={student.school_id} />
               <input type="hidden" name="student_id" value={student.id} />
-              <input type="hidden" name="assignment_id" value={h.id} />
+              <input type="hidden" name="homework_id" value={h.id} />
               <p className="font-semibold text-[#10243A]">{h.title}</p>
               <p className="text-xs text-slate-500">{h.instructions}</p>
               <textarea name="content" rows={2} className="w-full rounded border border-[#DCE4ED] p-2 text-xs" placeholder="Votre réponse..." />

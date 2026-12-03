@@ -68,7 +68,7 @@ export const PLATFORM_SWITCHES: readonly PlatformSwitchDefinition[] = [
 
 export const POLES: readonly PoleDefinition[] = [
   { code: 'GOV', labelFr: 'Gouvernance et administration', labelEn: 'Governance & Administration', labelAr: 'الحكامة والإدارة', moduleCount: 6, submoduleCount: 26 },
-  { code: 'PED', labelFr: 'Pédagogie et vie scolaire', labelEn: 'Academics & School Life', labelAr: 'البيداغوجيا والحياة المدرسية', moduleCount: 13, submoduleCount: 58 },
+  { code: 'PED', labelFr: 'Pédagogie et vie scolaire', labelEn: 'Academics & School Life', labelAr: 'البيداغوجيا والحياة المدرسية', moduleCount: 13, submoduleCount: 60 },
   { code: 'FIN', labelFr: 'Finance scolaire et comptabilité', labelEn: 'School Finance & Accounting', labelAr: 'المالية المدرسية والمحاسبة', moduleCount: 7, submoduleCount: 31 },
   { code: 'COM', labelFr: 'Communication et portails', labelEn: 'Communication & Portals', labelAr: 'التواصل والبوابات', moduleCount: 7, submoduleCount: 29 },
   { code: 'LOG', labelFr: 'Logistique et services', labelEn: 'Logistics & Services', labelAr: 'اللوجستيك والخدمات', moduleCount: 7, submoduleCount: 30 },
