@@ -51,6 +51,8 @@ jobs:
           pnpm --filter @sms-pro/domain build
       - name: Trigger EAS build
         working-directory: apps/mobile
+        env:
+          NODE_ENV: production
         run: |
           npx eas-cli init --account galaxpraps-team --non-interactive --force || true
           PLATFORM="${{ github.event.inputs.platform || 'android' }}"
