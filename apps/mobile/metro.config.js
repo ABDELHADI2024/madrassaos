@@ -1,19 +1,9 @@
 const { getDefaultConfig } = require('expo/metro-config');
-const path = require('path');
 
-const projectRoot = __dirname;
-const monorepoRoot = path.resolve(projectRoot, '../..');
+const config = getDefaultConfig(__dirname);
 
-const config = getDefaultConfig(projectRoot);
-
-// Resolve workspace packages (@sms-pro/*) through their "exports" field
+// Expo SDK 52+ detects pnpm workspaces and supplies Metro's monorepo defaults.
+// Keep package exports enabled for the @sms-pro/* workspace packages.
 config.resolver.unstable_enablePackageExports = true;
-
-// Monorepo support: watch the entire monorepo and resolve node_modules from both levels
-config.watchFolders = [monorepoRoot];
-config.resolver.nodeModulesPaths = [
-  path.resolve(projectRoot, 'node_modules'),
-  path.resolve(monorepoRoot, 'node_modules'),
-];
 
 module.exports = config;

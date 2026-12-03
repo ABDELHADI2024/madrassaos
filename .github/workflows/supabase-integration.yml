@@ -69,6 +69,9 @@ jobs:
           pnpm --filter @sms-pro/domain build
       - name: Mobile TypeScript typecheck
         run: pnpm --filter @sms-pro/mobile typecheck
+      - name: Expo Doctor
+        working-directory: apps/mobile
+        run: pnpm dlx expo-doctor@latest
       - name: Mobile JS bundle check
         run: pnpm --filter @sms-pro/mobile exec expo export --platform android --output-dir .expo-export-check
       - uses: actions/upload-artifact@v4
