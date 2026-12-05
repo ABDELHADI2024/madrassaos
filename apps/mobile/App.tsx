@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
+  Linking,
   SafeAreaView,
   ScrollView,
   StyleSheet,
@@ -22,7 +23,10 @@ const isSupabaseConfigured =
   process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY.length > 0 &&
   !process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY.includes('placeholder');
 
+const AUTH_CALLBACK_URL = 'smspro://auth/callback';
+
 type TabKey = 'home' | 'grades' | 'payments' | 'context';
+type AuthMode = 'login' | 'set-password';
 
 interface MobileSchool {
   id: string;
@@ -32,13 +36,28 @@ interface MobileSchool {
   code: string | null;
 }
 
+function getAuthLinkParams(url: string) {
+  const params = new URLSearchParams();
+  const [beforeHash, hash = ''] = url.split('#');
+  const query = beforeHash?.split('?')[1] ?? '';
+  new URLSearchParams(query).forEach((value, key) => params.set(key, value));
+  new URLSearchParams(hash).forEach((value, key) => params.set(key, value));
+  return params;
+}
+
 export default function App() {
   const [locale, setLocale] = useState<Locale>('fr');
   const [tab, setTab] = useState<TabKey>('home');
   const [session, setSession] = useState<Session | null>(null);
+  const [authMode, setAuthMode] = useState<AuthMode>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [authError, setAuthError] = useState<string | null>(null);
+  const [authNotice, setAuthNotice] = useState<string | null>(null);
+  const [authBusy, setAuthBusy] = useState(false);
+  const handledAuthUrl = useRef<string | null>(null);
   const [schools, setSchools] = useState<MobileSchool[]>([]);
   const [activeSchoolId, setActiveSchoolId] = useState<string | null>(null);
   const [stats, setStats] = useState({ students: 0, attendance: 0, invoices: 0 });
@@ -49,19 +68,68 @@ export default function App() {
   const isRtl = getDirection(locale) === 'rtl';
 
   useEffect(() => {
-    supabaseMobile.auth.getSession().then(({ data }) => {
-      setSession(data.session ?? null);
+    let mounted = true;
+
+    const handleAuthUrl = async (url: string) => {
+      if (!url || handledAuthUrl.current === url) return;
+      handledAuthUrl.current = url;
+
+      const params = getAuthLinkParams(url);
+      const errorDescription = params.get('error_description') ?? params.get('error');
+      if (errorDescription) {
+        if (mounted) {
+          setAuthMode('login');
+          setAuthError(decodeURIComponent(errorDescription.replace(/\+/g, ' ')));
+        }
+        return;
+      }
+
+      const accessToken = params.get('access_token');
+      const refreshToken = params.get('refresh_token');
+      if (!accessToken || !refreshToken) return;
+
+      const { error } = await supabaseMobile.auth.setSession({
+        access_token: accessToken,
+        refresh_token: refreshToken,
+      });
+
+      if (!mounted) return;
+      if (error) {
+        setAuthMode('login');
+        setAuthError('Ce lien est invalide ou a expiré. Demande un nouveau lien.');
+        return;
+      }
+
+      const flowType = params.get('type');
+      if (flowType === 'invite' || flowType === 'recovery') {
+        setAuthMode('set-password');
+        setAuthError(null);
+        setAuthNotice(null);
+      }
+    };
+
+    void supabaseMobile.auth.getSession().then(({ data }) => {
+      if (mounted) setSession(data.session ?? null);
     });
-    const { data: sub } = supabaseMobile.auth.onAuthStateChange((_evt, s) => {
-      setSession(s);
+    const { data: authSubscription } = supabaseMobile.auth.onAuthStateChange((_evt, nextSession) => {
+      if (mounted) setSession(nextSession);
     });
+    const linkSubscription = Linking.addEventListener('url', ({ url }) => {
+      void handleAuthUrl(url);
+    });
+    void Linking.getInitialURL().then((url) => {
+      if (url) return handleAuthUrl(url);
+    });
+
     return () => {
-      sub.subscription.unsubscribe();
+      mounted = false;
+      authSubscription.subscription.unsubscribe();
+      linkSubscription.remove();
     };
   }, []);
 
   useEffect(() => {
-    if (!session) return;
+    if (!session || authMode === 'set-password') return;
     setSchoolsLoading(true);
     setSchoolsError(null);
     supabaseMobile
@@ -80,10 +148,10 @@ export default function App() {
           setActiveSchoolId(list[0]!.id);
         }
       });
-  }, [session, activeSchoolId]);
+  }, [session, activeSchoolId, authMode]);
 
   useEffect(() => {
-    if (!session || !activeSchoolId) return;
+    if (!session || !activeSchoolId || authMode === 'set-password') return;
     Promise.all([
       supabaseMobile.from('students').select('*', { count: 'exact', head: true }).eq('school_id', activeSchoolId),
       supabaseMobile.from('attendance_records').select('*', { count: 'exact', head: true }).eq('school_id', activeSchoolId),
@@ -95,12 +163,60 @@ export default function App() {
         invoices: inv.count ?? 0,
       });
     });
-  }, [session, activeSchoolId]);
+  }, [session, activeSchoolId, authMode]);
 
   const handleLogin = async () => {
+    setAuthBusy(true);
     setAuthError(null);
+    setAuthNotice(null);
     const { error } = await supabaseMobile.auth.signInWithPassword({ email: email.trim(), password });
     if (error) setAuthError(error.message);
+    setAuthBusy(false);
+  };
+
+  const handleSendPasswordLink = async () => {
+    setAuthError(null);
+    setAuthNotice(null);
+    if (!email.trim()) {
+      setAuthError('Saisis ton adresse e-mail pour recevoir le lien.');
+      return;
+    }
+    setAuthBusy(true);
+    const { error } = await supabaseMobile.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo: AUTH_CALLBACK_URL,
+    });
+    setAuthBusy(false);
+    if (error) {
+      setAuthError(error.message);
+      return;
+    }
+    setAuthNotice('Si cette adresse correspond à un compte, un lien de réinitialisation va être envoyé.');
+  };
+
+  const handleSetPassword = async () => {
+    setAuthError(null);
+    setAuthNotice(null);
+    if (newPassword.length < 8) {
+      setAuthError('Choisis un mot de passe d’au moins 8 caractères.');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setAuthError('Les deux mots de passe ne correspondent pas.');
+      return;
+    }
+    setAuthBusy(true);
+    const { error } = await supabaseMobile.auth.updateUser({ password: newPassword });
+    setAuthBusy(false);
+    if (error) {
+      setAuthError(error.message);
+      return;
+    }
+    await supabaseMobile.auth.signOut();
+    setAuthMode('login');
+    setPassword('');
+    setNewPassword('');
+    setConfirmPassword('');
+    setAuthNotice('Mot de passe défini. Tu peux maintenant te connecter.');
   };
 
   const handleLogout = async () => {
@@ -151,29 +267,73 @@ export default function App() {
           </View>
         ) : null}
 
-        {!session ? (
+        {!session || authMode === 'set-password' ? (
           <View style={styles.card}>
-            <Text style={styles.cardTitle}>{t.auth.loginTitle}</Text>
-            <Text style={styles.cardDesc}>{t.auth.loginSubtitle}</Text>
-            <TextInput
-              style={styles.input}
-              placeholder="nom@etablissement.ma"
-              autoCapitalize="none"
-              keyboardType="email-address"
-              value={email}
-              onChangeText={setEmail}
-            />
-            <TextInput
-              style={styles.input}
-              placeholder="••••••••"
-              secureTextEntry
-              value={password}
-              onChangeText={setPassword}
-            />
+            <Text style={styles.cardTitle}>
+              {authMode === 'set-password' ? 'Définir votre mot de passe' : t.auth.loginTitle}
+            </Text>
+            <Text style={styles.cardDesc}>
+              {authMode === 'set-password'
+                ? 'Choisissez un mot de passe pour terminer l’activation de votre compte.'
+                : t.auth.loginSubtitle}
+            </Text>
+            {authMode === 'set-password' ? (
+              <>
+                <TextInput
+                  style={styles.input}
+                  placeholder="Nouveau mot de passe (8 caractères minimum)"
+                  secureTextEntry
+                  autoCapitalize="none"
+                  value={newPassword}
+                  onChangeText={setNewPassword}
+                />
+                <TextInput
+                  style={styles.input}
+                  placeholder="Confirmer le mot de passe"
+                  secureTextEntry
+                  autoCapitalize="none"
+                  value={confirmPassword}
+                  onChangeText={setConfirmPassword}
+                />
+                <TouchableOpacity
+                  style={[styles.primaryBtn, { backgroundColor: primary, opacity: authBusy ? 0.65 : 1 }]}
+                  onPress={handleSetPassword}
+                  disabled={authBusy}
+                >
+                  <Text style={styles.primaryBtnText}>{authBusy ? 'Enregistrement…' : 'Enregistrer le mot de passe'}</Text>
+                </TouchableOpacity>
+              </>
+            ) : (
+              <>
+                <TextInput
+                  style={styles.input}
+                  placeholder="nom@etablissement.ma"
+                  autoCapitalize="none"
+                  keyboardType="email-address"
+                  value={email}
+                  onChangeText={setEmail}
+                />
+                <TextInput
+                  style={styles.input}
+                  placeholder="••••••••"
+                  secureTextEntry
+                  value={password}
+                  onChangeText={setPassword}
+                />
+                {authNotice && <Text style={styles.noticeText}>{authNotice}</Text>}
+                <TouchableOpacity
+                  style={[styles.primaryBtn, { backgroundColor: primary, opacity: authBusy ? 0.65 : 1 }]}
+                  onPress={handleLogin}
+                  disabled={authBusy}
+                >
+                  <Text style={styles.primaryBtnText}>{authBusy ? 'Connexion…' : t.auth.signIn}</Text>
+                </TouchableOpacity>
+                <TouchableOpacity onPress={handleSendPasswordLink} disabled={authBusy} style={styles.linkBtn}>
+                  <Text style={styles.linkText}>Mot de passe oublié / définir mon mot de passe</Text>
+                </TouchableOpacity>
+              </>
+            )}
             {authError && <Text style={styles.errorText}>{authError}</Text>}
-            <TouchableOpacity style={[styles.primaryBtn, { backgroundColor: primary }]} onPress={handleLogin}>
-              <Text style={styles.primaryBtnText}>{t.auth.signIn}</Text>
-            </TouchableOpacity>
           </View>
         ) : (
           <>
@@ -244,7 +404,7 @@ export default function App() {
         )}
       </ScrollView>
 
-      {session && (
+      {session && authMode !== 'set-password' && (
         <View style={[styles.tabBar, { flexDirection: isRtl ? 'row-reverse' : 'row' }]}>
           {(['home', 'grades', 'payments', 'context'] as TabKey[]).map((k) => (
             <TouchableOpacity key={k} onPress={() => setTab(k)} style={[styles.tabItem, tab === k && styles.tabActive]} accessibilityRole="tab" accessibilityState={{ selected: tab === k }}>
@@ -274,6 +434,9 @@ const styles = StyleSheet.create({
   cardDesc: { fontSize: 13, color: '#475569' },
   input: { borderWidth: 1, borderColor: '#DCE4ED', borderRadius: 8, padding: 10, fontSize: 14, backgroundColor: '#FFFFFF' },
   errorText: { color: '#B91C1C', fontSize: 12 },
+  noticeText: { color: '#0F766E', fontSize: 12 },
+  linkBtn: { alignItems: 'center', paddingVertical: 6 },
+  linkText: { color: '#0F766E', fontSize: 12, fontWeight: '600' },
   primaryBtn: { borderRadius: 8, paddingVertical: 12, alignItems: 'center' },
   primaryBtnText: { color: '#FFFFFF', fontWeight: '700', fontSize: 14 },
   kpiRow: { flexDirection: 'row', gap: 10, marginTop: 6 },
