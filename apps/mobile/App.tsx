@@ -79,7 +79,7 @@ export default function App() {
       if (errorDescription) {
         if (mounted) {
           setAuthMode('login');
-          setAuthError(decodeURIComponent(errorDescription.replace(/\+/g, ' ')));
+          setAuthError(errorDescription);
         }
         return;
       }
