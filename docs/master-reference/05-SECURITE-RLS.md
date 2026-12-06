@@ -1,6 +1,6 @@
 # MADRASSAOS — Sécurité et RLS (REF-004)
 
-Date 2026-12-06. DEV sms-pro-dev. Statut intermédiaire A/B1/B2/B3/B4/B5/B6. Lecture seule, métadonnées et corps de helpers ; aucun test JWT ni modification. Référence : 04-BASE-DE-DONNEES.md, commit c0a093f5e56ccf846e707df4d99b4bfb7d84194f.
+Date 2026-12-06. DEV sms-pro-dev. Statut intermédiaire A/B1/B2/B3/B4/B5/B6/C. Lecture seule, métadonnées et corps de helpers ; aucun test JWT ni modification. Référence : 04-BASE-DE-DONNEES.md, commit c0a093f5e56ccf846e707df4d99b4bfb7d84194f.
 
 ## 1. REF-004-A — Architecture de sécurité
 
@@ -5008,6 +5008,142 @@ v4_has_role(school_id, ARRAY['owner'::text, 'director'::text])
 Analyse statique, sans test JWT ; pagination sans snapshot commun.
 
 
-## 3. REF-004-C à H
+## 3. REF-004-C — Rôles et permissions réelles
 
-En attente : rôles, fonctions sensibles, grants/Storage/Auth, isolation quatre espaces, matrice des écarts, consolidation. NO GO production maintenu.
+### 3.1 État DEV (agrégats, aucune identité personnelle)
+
+- school_roles : 20
+- role_permissions : 0
+- memberships : 0
+- school_memberships : 0
+- delegations : 0
+- platform_admins : 1
+- responsibilities : 0
+- groups : 0
+
+| Code | Origine | Route | Sensible | Nombre |
+|---|---|---|---|---:|
+| director | system | /school/dashboard | true | 2 |
+| finance | system | /school/finance | true | 2 |
+| owner | system | /school/dashboard | true | 2 |
+| parent | system | /portal/parent | false | 2 |
+| pedagogic_director | system | /school/academics | false | 2 |
+| school_admin | system | /school/workspace | false | 2 |
+| secretary | system | /school/workspace | false | 2 |
+| staff | system | /school/workspace | false | 2 |
+| student | system | /portal/student | false | 2 |
+| teacher | system | /portal/teacher | false | 2 |
+
+Le catalogue existe, mais role_permissions et les deux tables d'adhésion sont vides. Cela ne signifie pas absence de tout accès : owner_user_id, plateforme et helpers historiques peuvent conférer des droits. Aucune matrice personnalisée peuplée ni délégation effective démontrée. Les routes sont des destinations, non des autorisations.
+
+### 3.2 Matrice cible et confrontation
+
+| Espace / rôle | Cible métier | Preuve et écart |
+|---|---|---|
+| Plateforme | Super Admin, gouvernance SaaS, pas de confusion finance scolaire | 1 ligne platform_admins ; RPC is_platform_admin et fallback profile.role côté contexte ; parité à vérifier |
+| Groupe | Administrateur groupe, agrégats par défaut, rattachement consenti, délégation explicite | 0 school_groups ; aucun code groupe dans le catalogue observé ; page /group fictive, aucune preuve de droits groupe |
+| École owner | Autorité locale complète, finance comprise, délégation contrôlée | code owner et owner_user_id ; aucune adhésion peuplée ; vérifier toutes les actions |
+| director | Direction opérationnelle déléguée | code sensible ; aucune permission configurée |
+| finance | Factures, paiements, caisse via RPC | code sensible ; vérifier grants et RPC, pas de droit SaaS implicite |
+| pedagogic_director | Pilotage pédagogique | code présent ; portée effective à tester |
+| school_admin / secretary / staff | Tâches administratives selon mandat | codes présents ; ne pas assimiler à owner ; granularité non peuplée |
+| teacher | Classes et matières assignées | code présent ; helper v4_teacher_can (A) ; affectations à tester |
+| parent | Enfants liés uniquement | code présent ; helpers famille (A) ; relation et portail à tester |
+| student | Dossier propre uniquement | code présent ; helper identité (A) ; parcours à tester |
+
+### 3.3 Contrôles SQL structurants — corps live
+
+#### has_school_membership
+
+```sql
+CREATE OR REPLACE FUNCTION public.has_school_membership(p_school_id uuid)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$ SELECT public.v4_is_member(p_school_id); $function$
+
+```
+
+#### is_platform_admin
+
+```sql
+CREATE OR REPLACE FUNCTION public.is_platform_admin()
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+  SELECT EXISTS (
+    SELECT 1 FROM public.platform_admins
+    WHERE user_id = auth.uid() AND is_active = TRUE
+  ) OR public.is_super_admin();
+$function$
+
+```
+
+#### v4_has_responsibility
+
+```sql
+CREATE OR REPLACE FUNCTION public.v4_has_responsibility(p_school uuid, p_code text)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+  SELECT CASE
+    WHEN EXISTS (SELECT 1 FROM public.v4_school_responsibilities r
+                  WHERE r.school_id = p_school AND r.responsibility_code = p_code)
+    THEN public.v4_has_role(p_school, ARRAY(
+           SELECT r.role_code FROM public.v4_school_responsibilities r
+            WHERE r.school_id = p_school AND r.responsibility_code = p_code))
+         OR public.v4_has_role(p_school, ARRAY['owner'])
+    ELSE public.v4_has_role(p_school, ARRAY['owner','director','pedagogic_director','school_admin','secretary'])
+  END;
+$function$
+
+```
+
+#### v4_has_role
+
+```sql
+CREATE OR REPLACE FUNCTION public.v4_has_role(p_school uuid, p_roles text[])
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$ SELECT public.v4_user_roles(p_school) && p_roles; $function$
+
+```
+
+#### v4_is_member
+
+```sql
+CREATE OR REPLACE FUNCTION public.v4_is_member(p_school uuid)
+ RETURNS boolean
+ LANGUAGE sql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$ SELECT cardinality(public.v4_user_roles(p_school)) > 0; $function$
+
+```
+
+Comparer les branches owner, plateforme, adhésions historiques et v4, dates et responsabilités ; les droits effectifs par opération nécessitent D/E/F. Aucun appel métier exécuté.
+
+### 3.4 Contrôle côté code — baseline source 5d7b64ca2335783ccb6a86538803104a47a1b38b
+
+Cinq fichiers relus directement :
+
+- apps/web/src/lib/school-context.ts : auth.getUser obligatoire ; écoles visibles via RLS ; fallback première école si sélection absente ou invalide ; années filtrées par école ; isPlatformAdmin = ligne active platform_admins OU profiles.role super_admin ; isOwner = owner_user_id OU plateforme. P0 candidat : vérifier parité avec RPC et refuser une sélection invalide pour les mutations plutôt que basculer silencieusement.
+- apps/web/src/lib/session-view.ts : RPC is_platform_admin, profiles, schools et memberships actives ; première école alphabétique, rôle associé via school_roles ; priorité plateforme puis propriétaire puis membership, sinon unknown. Ne consulte pas role_permissions. P1 : sélection multi-écoles et divergence avec school-context ; tester rôle actif dans une autre école.
+- apps/web/src/lib/module-guard.ts : requireSchoolModule appelle contexte puis vérifie enabled_modules ; bypass plateforme ; 15 préfixes couvrent M02–M13, M01/M14 absents de cette carte. Garde abonnement, pas autorisation métier. Vérifier chaque action serveur et route, y compris accès direct.
+- apps/web/src/app/auth/continue/page.tsx : redirection plateforme, teacher/parent/student, sinon dashboard ; user_metadata.role et school_id utilisés pour rediriger unknown vers accept-invitation. P1 : métadonnées modifiables par utilisateur, redirection seule ne prouve pas élévation ; vérifier validation serveur de l'invitation, ne jamais utiliser metadata comme autorité.
+- apps/web/src/app/group/page.tsx : deux écoles et indicateurs codés en dur ; aucun contrôle local ni requête DB dans ce composant ; ne conclut pas à absence de garde ancêtre. Groupe non démontré fonctionnel.
+
+### 3.5 Recommandations et critères de sortie
+
+P0 : définir source canonique des rôles et adhésions, comparer droits avant/après, empêcher auto-attribution et mutation inter-écoles, sécuriser owner et plateforme, vérifier toutes les mutations financières. P1 : peupler le référentiel de permissions après validation métier, définir scopes et délégations, aligner contexte/session/guards, construire autorisations groupe indépendantes, valider invitations et affectations. P2 : harmoniser destinations et messages d'accès refusé. Tests futurs : plateforme, groupe sans délégation, owner A/B, direction, finance, secrétaire, enseignant assigné/non assigné, parent A/B, élève, rôle révoqué, module désactivé, sélection école invalide ; contrôle lecture/écriture par API et UI. Aucune donnée de test créée. Analyse statique ciblée de cinq fichiers, non exhaustive des Server Actions ni des routes ; aucun test JWT. C clôturée pour ce périmètre documentaire, pas certification des permissions effectives.
+
+## 4. REF-004-D à H
+
+En attente : fonctions sensibles, grants/Storage/Auth, isolation quatre espaces, matrice des écarts, consolidation. NO GO production maintenu.
