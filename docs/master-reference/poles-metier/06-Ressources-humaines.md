@@ -181,4 +181,187 @@ HR-EMP : 25.75 % ; HR-WRK : 19.50 % ; Bloc 1 : 22.63 %. 4 partiels, 2 maquettes,
 
 ## Bloc 2/2 — Sous-modules 9 à 16
 
-En attente.
+| N° | ID | Libellé | État | Score |
+|---:|---|---|---|---:|
+| 9 | HR-PAYR-01 | Éléments variables | Maquette | 16 % |
+| 10 | HR-PAYR-02 | Calcul de paie localisé | Maquette | 15 % |
+| 11 | HR-PAYR-03 | Bulletins de salaire | Maquette | 17 % |
+| 12 | HR-PAYR-04 | Exports déclaratifs | Maquette | 15 % |
+| 13 | HR-HRD-01 | Recrutement | Maquette | 18 % |
+| 14 | HR-HRD-02 | Entretiens et évaluations | Maquette | 9 % |
+| 15 | HR-HRD-03 | Formation continue | Absent | 0 % |
+| 16 | HR-HRD-04 | Suivi des habilitations | Partiel | 12 % |
+
+### 9. HR-PAYR-01 — Éléments variables
+
+- Catalogue : partial ; route /school/hr ; historique : PARTIAL.
+- Objectif : Éléments variables dans le périmètre d'un établissement et des mandats explicites.
+- État : Maquette ; **16 %** (UI 16/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuves source : payroll/page.tsx : mockPayrollElements ; catégories base, allowance, deduction, social, tax ; fixed/variable/percentage ; filtres locaux, bouton Nouvel élément sans action.
+- Données : hr_employees, hr_leaves, school_expenses : fondations seulement ; aucune table éléments de paie dédiée.
+- Règles et travaux : Catalogue versionné par établissement et date d'effet, unité, assiette, plafond, signe, éligibilité ; saisie/import des variables approuvées, provenance congés/heures, unicité salarié/période/source ; distinction remboursement et rémunération.
+- Permissions cibles : responsable RH habilité, direction selon mandat, finance/paie selon habilitation spécifique, salarié accès à ses propres documents publiés ; groupe agrégats par défaut ; aucun accès plateforme automatique. M12, tenant et contrôle serveur/SQL obligatoires.
+- Pièces jointes : justificatifs des variables ; stockage privé, accès minimal, durée de conservation validée, audit téléchargement ; aucun flux dédié démontré.
+- Notifications : variable à valider ; non raccordées.
+- Web : Maquette. Android/iOS : aucun parcours dédié démontré ; privilégier consultation propre et notifications sécurisées.
+- Recette cible : Créer prime fictive, refuser doublon et période close, contrôler montant et approbation, isoler deux écoles. Non exécutée.
+- LOTS : 12,08,07, 14/15/16 transversaux.
+
+### 10. HR-PAYR-02 — Calcul de paie localisé
+
+- Catalogue : planned ; route aucune ; historique : NOT_IMPLEMENTED.
+- Objectif : Calcul de paie localisé dans le périmètre d'un établissement et des mandats explicites.
+- État : Maquette ; **15 %** (UI 15/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuves source : payroll/page.tsx onglet calculation, règles CNSS/AMO/IR/CIMR/mutuelle/syndicat affichées en dur ; bouton Simuler sans handler ; aucun moteur démontré.
+- Données : Aucune table règles ou calcul paie dédiée dans REF003 ; contrats et heures du bloc 1 incomplets.
+- Règles et travaux : Moteur déterministe en centimes, règles datées et validées par expert marocain, assiettes et plafonds, IR progressif et régularisations selon règles applicables, parts salariales/patronales distinctes, arrondis explicites, prorata, rétroactivité, snapshot des entrées et version des règles ; simulation sans écriture puis calcul validé.
+- Permissions cibles : responsable RH habilité, direction selon mandat, finance/paie selon habilitation spécifique, salarié accès à ses propres documents publiés ; groupe agrégats par défaut ; aucun accès plateforme automatique. M12, tenant et contrôle serveur/SQL obligatoires.
+- Pièces jointes : référentiel réglementaire et rapport calcul ; stockage privé, accès minimal, durée de conservation validée, audit téléchargement ; aucun flux dédié démontré.
+- Notifications : calcul prêt ou erreur ; non raccordées.
+- Web : Maquette. Android/iOS : aucun parcours dédié démontré ; privilégier consultation propre et notifications sécurisées.
+- Recette cible : Cas de référence expert, seuils et plafonds, entrée/sortie mois, absence, arrondi, changement de règle, répétition identique, concurrence, refus période close. Non exécutée.
+- LOTS : 12,08,02, 14/15/16 transversaux.
+
+### 11. HR-PAYR-03 — Bulletins de salaire
+
+- Catalogue : planned ; route aucune ; historique : NOT_IMPLEMENTED.
+- Objectif : Bulletins de salaire dans le périmètre d'un établissement et des mandats explicites.
+- État : Maquette ; **17 %** (UI 17/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuves source : mockPayslips : base/gross/net/allowances/deductions, status draft/validated/paid/cancelled, dates ; boutons aperçu et téléchargement PDF/ZIP non raccordés.
+- Données : school_documents et school_document_grants fondations ; aucune table bulletin dédiée.
+- Règles et travaux : Bulletin détaillé par période et salarié, lignes et cumuls, brut/net et contributions, validation distincte, PDF privé, version rectificative sans écrasement, statut payé uniquement après rapprochement financier ; accès salarié propre.
+- Permissions cibles : responsable RH habilité, direction selon mandat, finance/paie selon habilitation spécifique, salarié accès à ses propres documents publiés ; groupe agrégats par défaut ; aucun accès plateforme automatique. M12, tenant et contrôle serveur/SQL obligatoires.
+- Pièces jointes : bulletin PDF privé ; stockage privé, accès minimal, durée de conservation validée, audit téléchargement ; aucun flux dédié démontré.
+- Notifications : bulletin disponible sans montant dans push ; non raccordées.
+- Web : Maquette. Android/iOS : aucun parcours dédié démontré ; privilégier consultation propre et notifications sécurisées.
+- Recette cible : Générer bulletin fictif, vérifier sommes, PDF DH, accès salarié A, refus B, correction après validation, répétition sans doublon. Non exécutée.
+- LOTS : 12,08,13,15, 14/15/16 transversaux.
+
+### 12. HR-PAYR-04 — Exports déclaratifs
+
+- Catalogue : planned ; route aucune ; historique : NOT_IMPLEMENTED.
+- Objectif : Exports déclaratifs dans le périmètre d'un établissement et des mandats explicites.
+- État : Maquette ; **15 %** (UI 15/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuves source : onglet exports : boutons XML/Excel/PDF/CSV sans action ; intitulés DSF, CNSS, IR, CIMR, livre de paie ; aucune conformité démontrée.
+- Données : Aucune table export déclaratif dédiée ; documents privés et audit_logs fondations.
+- Règles et travaux : Formats officiels à vérifier par organisme et millésime, génération depuis paie validée, contrôle totaux et identifiants, manifeste/hash, version, journal dépôt/acceptation/rejet, accès habilité, aucune transmission automatique par défaut.
+- Permissions cibles : responsable RH habilité, direction selon mandat, finance/paie selon habilitation spécifique, salarié accès à ses propres documents publiés ; groupe agrégats par défaut ; aucun accès plateforme automatique. M12, tenant et contrôle serveur/SQL obligatoires.
+- Pièces jointes : fichier déclaratif et accusé ; stockage privé, accès minimal, durée de conservation validée, audit téléchargement ; aucun flux dédié démontré.
+- Notifications : échéance et statut dépôt ; non raccordées.
+- Web : Maquette. Android/iOS : aucun parcours dédié démontré ; privilégier consultation propre et notifications sécurisées.
+- Recette cible : Comparer fichier à schéma officiel validé, vérifier totaux, rejeter identifiant absent, régénération traçable, empêcher export autre école. Non exécutée.
+- LOTS : 12,13,08, 14/15/16 transversaux.
+
+### 13. HR-HRD-01 — Recrutement
+
+- Catalogue : partial ; route /school/hr ; historique : PARTIAL.
+- Objectif : Recrutement dans le périmètre d'un établissement et des mandats explicites.
+- État : Maquette ; **18 %** (UI 18/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuves source : recruitment/page.tsx : mockJobPostings/mockApplications/mockInterviews ; onglets offres/candidatures/entretiens/pipeline ; filtres locaux, boutons Nouvelle offre/Export/Planifier sans handler ; références françaises CAPES/DCG/Fonctionnaire dans exemples à contextualiser.
+- Données : Aucune table recrutement dédiée ; hr_employees et school_documents fondations.
+- Règles et travaux : Demande de poste approuvée, offre et critères objectifs, candidature et CV privé, étapes et décision tracées, consentement/base légale et rétention, conversion idempotente candidat embauché vers dossier salarié/contrat sans compte ni rôle automatique.
+- Permissions cibles : responsable RH habilité, direction selon mandat, finance/paie selon habilitation spécifique, salarié accès à ses propres documents publiés ; groupe agrégats par défaut ; aucun accès plateforme automatique. M12, tenant et contrôle serveur/SQL obligatoires.
+- Pièces jointes : CV et dossier candidat ; stockage privé, accès minimal, durée de conservation validée, audit téléchargement ; aucun flux dédié démontré.
+- Notifications : convocation et décision ; non raccordées.
+- Web : Maquette. Android/iOS : aucun parcours dédié démontré ; privilégier consultation propre et notifications sécurisées.
+- Recette cible : Publier offre fictive, candidater, changer étape autorisée, refuser accès tiers, convertir une fois, retirer candidature, appliquer rétention. Non exécutée.
+- LOTS : 12,13,03, 14/15/16 transversaux.
+
+### 14. HR-HRD-02 — Entretiens et évaluations
+
+- Catalogue : planned ; route aucune ; historique : NOT_IMPLEMENTED.
+- Objectif : Entretiens et évaluations dans le périmètre d'un établissement et des mandats explicites.
+- État : Maquette ; **9 %** (UI 9/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuves source : recruitment/page.tsx interface Interview feedback/rating et onglet entretiens de recrutement ; mockPayrollElements mention prime rendement selon évaluation ; aucun parcours entretien annuel salarié démontré.
+- Données : Aucune table entretien professionnel/évaluation RH dédiée.
+- Règles et travaux : Distinguer entretien candidat et évaluation salarié ; campagne, objectifs, critères transparents, évaluateur habilité, autoévaluation, entretien, validation et droit de réponse ; aucune prime automatique sans règle approuvée.
+- Permissions cibles : responsable RH habilité, direction selon mandat, finance/paie selon habilitation spécifique, salarié accès à ses propres documents publiés ; groupe agrégats par défaut ; aucun accès plateforme automatique. M12, tenant et contrôle serveur/SQL obligatoires.
+- Pièces jointes : compte rendu confidentiel ; stockage privé, accès minimal, durée de conservation validée, audit téléchargement ; aucun flux dédié démontré.
+- Notifications : rappel entretien ; non raccordées.
+- Web : Maquette. Android/iOS : aucun parcours dédié démontré ; privilégier consultation propre et notifications sécurisées.
+- Recette cible : Planifier entretien salarié, limiter accès hiérarchique, enregistrer objectifs, valider et conserver historique, contester résultat. Non exécutée.
+- LOTS : 12,03, 14/15/16 transversaux.
+
+### 15. HR-HRD-03 — Formation continue
+
+- Catalogue : partial ; route /school/hr ; historique : PARTIAL.
+- Objectif : Formation continue dans le périmètre d'un établissement et des mandats explicites.
+- État : Absent ; **0 %** (UI 0/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuves source : Aucune route formation continue dédiée dans arbre ; qualifications/page.tsx maquette de diplômes, pas de gestion de formation démontrée.
+- Données : Aucune table formation/session/participation dédiée.
+- Règles et travaux : Plan annuel, besoins, budget DH, inscription, présence, évaluation, certificat, échéances et mise à jour qualification après validation.
+- Permissions cibles : responsable RH habilité, direction selon mandat, finance/paie selon habilitation spécifique, salarié accès à ses propres documents publiés ; groupe agrégats par défaut ; aucun accès plateforme automatique. M12, tenant et contrôle serveur/SQL obligatoires.
+- Pièces jointes : certificat et présence ; stockage privé, accès minimal, durée de conservation validée, audit téléchargement ; aucun flux dédié démontré.
+- Notifications : session et certificat ; non raccordées.
+- Web : Absent. Android/iOS : aucun parcours dédié démontré ; privilégier consultation propre et notifications sécurisées.
+- Recette cible : Créer session fictive, inscrire salarié, contrôler capacité, enregistrer présence et certificat, rapprocher coût et qualification. Non exécutée.
+- LOTS : 12,08,13, 14/15/16 transversaux.
+
+### 16. HR-HRD-04 — Suivi des habilitations
+
+- Catalogue : planned ; route aucune ; historique : NOT_IMPLEMENTED.
+- Objectif : Suivi des habilitations dans le périmètre d'un établissement et des mandats explicites.
+- État : Partiel ; **12 %** (UI 3/20, logique 2/30, persistance 4/25, sécurité 3/15, recette 0/10).
+- Preuves source : qualifications/page.tsx maquette de suivi ; référentiel réel memberships/school_roles/role_permissions (REF004) distinct des habilitations professionnelles ; aucune liaison expiration qualification/autorisation démontrée.
+- Données : school_roles, memberships, role_permissions, school_documents ; aucune table habilitation professionnelle dédiée.
+- Règles et travaux : Distinguer habilitation métier et droit applicatif ; exigence par poste, preuve, validité, renouvellement, révocation contrôlée, notification, blocage affectation si règle approuvée ; pas de privilège automatique.
+- Permissions cibles : responsable RH habilité, direction selon mandat, finance/paie selon habilitation spécifique, salarié accès à ses propres documents publiés ; groupe agrégats par défaut ; aucun accès plateforme automatique. M12, tenant et contrôle serveur/SQL obligatoires.
+- Pièces jointes : preuve et décision habilitation ; stockage privé, accès minimal, durée de conservation validée, audit téléchargement ; aucun flux dédié démontré.
+- Notifications : expiration et renouvellement ; non raccordées.
+- Web : Partiel. Android/iOS : aucun parcours dédié démontré ; privilégier consultation propre et notifications sécurisées.
+- Recette cible : Expirer certificat fictif, alerter, bloquer affectation concernée, renouveler après contrôle, vérifier aucun changement de rôle implicite. Non exécutée.
+- LOTS : 12,03,02,13, 14/15/16 transversaux.
+
+## Consolidation paie et développement RH
+
+### Architecture cible et invariants
+
+Contrat versionné → temps/congés/remplacements approuvés → variables dédupliquées → simulation → calcul reproductible → validation distincte → bulletin immuable → paiement rapproché → déclaration et clôture. Corrections par régularisation/version, jamais écrasement silencieux. Séparer paie école, facturation familles et abonnement SaaS. Comptabiliser les charges et dettes sans créer de paiement scolaire fictif. Une transaction de paie ne doit pas être confondue avec school_payments. Définir les comptes et journaux au LOT08. Utiliser centimes entiers ou décimal exact ; affichage DH partout (web, mobile, PDF, exports lisibles), ISO MAD interne seulement si nécessaire pour interopérabilité. Les formats machine officiels priment sur libellés visuels.
+
+Les interfaces PayrollElement, Payslip et PayrollRun sont locales à la page, pas des contrats de données persistants. Les trois tableaux mock et les statuts affichés ne constituent pas une machine d'état. Les taux et tranches codés en dur ne sont pas certifiés ; ne pas les utiliser en production. Vérifier sources officielles marocaines à la date d'effet, règles CNSS/AMO/IR/CIMR selon régime et applicabilité, formats et échéances DGI/CNSS, avec spécialiste. Aucun barème légal n'est validé dans cette mission. Adapter exemples de recrutement au contexte marocain ; ne pas imposer les diplômes/statuts français des mocks.
+
+### Modèle proposé (non créé)
+
+hr_contracts et hr_contract_amendments (bloc 1) ; hr_payroll_rulesets, hr_payroll_elements, hr_payroll_variables, hr_payroll_runs, hr_payslips, hr_payslip_lines, hr_payroll_disbursements, hr_payroll_exports ; hr_job_postings, hr_applications, hr_interviews, hr_employee_reviews, hr_training_sessions, hr_training_enrollments, hr_professional_clearances. Chaque relation tenant explicite, FK composite lorsque pertinent, dates d'effet, contraintes de statut, unicité métier, RLS et grants minimaux, audit sans données sensibles inutiles. Noms indicatifs à réconcilier avant migration. Pas de données réelles consultées.
+
+### Registre Bloc 2
+
+| ID | Priorité | Écart |
+|---|---|---|
+| RH2-01 | P0 | Aucun moteur de paie réel démontré |
+| RH2-02 | P0 | Barèmes codés en dur non validés et non versionnés |
+| RH2-03 | P0 | Aucun contrôle démontré de confidentialité des rémunérations et bulletins |
+| RH2-04 | P0 | Pas de validation/clôture atomique ni idempotence paie |
+| RH2-05 | P1 | Variables non persistées ni raccordées aux heures/congés |
+| RH2-06 | P1 | Bulletins PDF et exports déclaratifs fictifs |
+| RH2-07 | P1 | Rapprochement comptable/paiement non raccordé |
+| RH2-08 | P1 | Recrutement fictif et conversion salarié absente |
+| RH2-09 | P1 | Entretiens professionnels non implémentés |
+| RH2-10 | P1 | Formation continue absente |
+| RH2-11 | P1 | Habilitations professionnelles non raccordées |
+| RH2-12 | P1 | CV, bulletins, justificatifs et rétention non sécurisés de bout en bout |
+| RH2-13 | P2 | Affichage MAD dans paie et offres d'emploi ; remplacer par DH |
+| RH2-14 | P2 | Exemples recrutement non contextualisés et boutons inertes |
+
+### Feuille de route proposée LOT12
+
+1. Harmoniser UI/Zod/SQL RH, sécuriser RLS et FK tenant, tests JWT.
+2. Dossier salarié canonique, contrats et pièces privées, liaison enseignant/compte.
+3. Temps, congés, remplacements et variables validées.
+4. Moteur paie localisé versionné, cas de référence expert, validation et rapprochement LOT08.
+5. Bulletins privés et exports conformes après validation officielle.
+6. Recrutement, entretiens, formation et habilitations.
+7. UX Horizon, cartes alphabétiques, FR/AR/EN, RTL, DH, accessibilité et mobile.
+8. Recette multi-tenant, concurrence, révocation, documents, clôture et reprise.
+
+### Clôture REF-005-B6
+
+| Module | Fiches | Score moyen |
+|---|---:|---:|
+| HR-EMP | 4/4 | 25.75 % |
+| HR-WRK | 4/4 | 19.50 % |
+| HR-PAYR | 4/4 | 15.75 % |
+| HR-HRD | 4/4 | 9.75 % |
+| Total | 16/16 | 17.69 % |
+
+Bloc 2 : 12.75 %. Total : 5 partiels, 8 maquettes, 3 absents, 0 certifié E2E. 27 entrées registre (9 P0, 14 P1, 4 P2), priorités proposées, recoupements possibles. Couverture catalogue 192/244 (78,69 %), 6 pôles sur 9. Les 16 fiches couvrent les IDs canoniques ; aucun test nouveau, aucune interrogation DEV nouvelle, aucun code ni migration modifié. Les constats d'absence portent sur routes et snapshot inventoriés, non preuve d'absence universelle. Scores documentaires estimés selon grille convenue ; la sécurité cible n'est pas une permission existante. Verdict production NO GO. Clôture documentaire B6, pas clôture développement LOT12.
