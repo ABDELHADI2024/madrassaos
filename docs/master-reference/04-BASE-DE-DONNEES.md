@@ -1,6 +1,6 @@
 # MADRASSAOS — Base de données (REF-003)
 
-Date : 2026-12-06. Supabase DEV sms-pro-dev. Baseline applicative 5d7b64ca2335783ccb6a86538803104a47a1b38b. Statut intermédiaire : A, B1, B2. Lecture seule des catalogues, aucune donnée métier consultée.
+Date : 2026-12-06. Supabase DEV sms-pro-dev. Baseline applicative 5d7b64ca2335783ccb6a86538803104a47a1b38b. Statut intermédiaire : A, B1, B2, B3, B4. Lecture seule des catalogues, aucune donnée métier consultée.
 
 ## 1. Réconciliation des migrations (REF-003-A)
 
@@ -43,7 +43,7 @@ Ne pas supprimer, rejouer ou réparer les versions sans comparaison du SQL et va
 
 ## 2. Cartographie des tables publiques
 
-95 tables recensées lors de la lecture initiale. Cette livraison couvre 50 tables par ordre alphabétique. Colonnes : nom, type information_schema, nullabilité. Contraintes : PK, FK, UNIQUE. Index : définition PostgreSQL. Domaine indicatif déduit du nom, à confirmer par analyse métier. RLS activée ne certifie pas la qualité des politiques.
+95 tables recensées lors de la lecture initiale. Cette livraison couvre 95 tables par ordre alphabétique. Colonnes : nom, type information_schema, nullabilité. Contraintes : PK, FK, UNIQUE. Index : définition PostgreSQL. Domaine indicatif déduit du nom, à confirmer par analyse métier. RLS activée ne certifie pas la qualité des politiques.
 
 ### REF-003-B1 — Tables 1 à 25
 
@@ -875,9 +875,750 @@ Index :
 - CREATE UNIQUE INDEX report_card_snapshots_pkey ON public.report_card_snapshots USING btree (id)
 - CREATE UNIQUE INDEX report_card_snapshots_student_id_academic_year_id_term_vers_key ON public.report_card_snapshots USING btree (student_id, academic_year_id, term, version)
 
-### REF-003-B3/B4 — Tables 51 à 95
+### REF-003-B3 — Tables 51 à 75
 
-En attente.
+#### 51. role_permissions
+
+Domaine : Gouvernance / sécurité. RLS : activée.
+
+Colonnes : id uuid NOT NULL; role_id uuid NOT NULL; permission_code text NOT NULL; scope_rule text NOT NULL
+
+Contraintes et relations :
+- role_permissions_pkey: PRIMARY KEY (id)
+- role_permissions_role_id_fkey: FOREIGN KEY (role_id) REFERENCES school_roles(id) ON DELETE CASCADE
+- role_permissions_role_id_permission_code_key: UNIQUE (role_id, permission_code)
+
+Index :
+- CREATE UNIQUE INDEX role_permissions_pkey ON public.role_permissions USING btree (id)
+- CREATE UNIQUE INDEX role_permissions_role_id_permission_code_key ON public.role_permissions USING btree (role_id, permission_code)
+
+#### 52. rooms
+
+Domaine : Transversal / à qualifier. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; name text NOT NULL; capacity integer; type text NOT NULL; created_at timestamp with time zone
+
+Contraintes et relations :
+- rooms_pkey: PRIMARY KEY (id)
+- rooms_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+
+Index :
+- CREATE INDEX idx_rooms_school ON public.rooms USING btree (school_id)
+- CREATE UNIQUE INDEX rooms_pkey ON public.rooms USING btree (id)
+
+#### 53. saas_commercial_agreements
+
+Domaine : Transversal / à qualifier. RLS : activée.
+
+Colonnes : id uuid NOT NULL; prospect_id uuid; school_id uuid; plan_id uuid NOT NULL; reference text; currency_code character NOT NULL; base_amount_cents integer NOT NULL; options_amount_cents integer NOT NULL; discount_cents integer NOT NULL; agreed_amount_cents integer NOT NULL; included_modules ARRAY NOT NULL; optional_modules ARRAY NOT NULL; starts_on date NOT NULL; ends_on date NOT NULL; billing_cycle_months integer NOT NULL; terms text; status text NOT NULL; created_by uuid; validated_by uuid; created_at timestamp with time zone NOT NULL; validated_at timestamp with time zone
+
+Contraintes et relations :
+- saas_commercial_agreements_created_by_fkey: FOREIGN KEY (created_by) REFERENCES profiles(id) ON DELETE RESTRICT
+- saas_commercial_agreements_pkey: PRIMARY KEY (id)
+- saas_commercial_agreements_plan_id_fkey: FOREIGN KEY (plan_id) REFERENCES saas_plans(id) ON DELETE RESTRICT
+- saas_commercial_agreements_prospect_id_fkey: FOREIGN KEY (prospect_id) REFERENCES saas_prospects(id) ON DELETE RESTRICT
+- saas_commercial_agreements_reference_key: UNIQUE (reference)
+- saas_commercial_agreements_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE RESTRICT
+- saas_commercial_agreements_validated_by_fkey: FOREIGN KEY (validated_by) REFERENCES profiles(id) ON DELETE RESTRICT
+
+Index :
+- CREATE INDEX idx_saas_agreements_prospect ON public.saas_commercial_agreements USING btree (prospect_id)
+- CREATE INDEX idx_saas_agreements_school ON public.saas_commercial_agreements USING btree (school_id)
+- CREATE UNIQUE INDEX saas_commercial_agreements_pkey ON public.saas_commercial_agreements USING btree (id)
+- CREATE UNIQUE INDEX saas_commercial_agreements_reference_key ON public.saas_commercial_agreements USING btree (reference)
+
+#### 54. saas_invitation_send_reservations
+
+Domaine : Gouvernance / sécurité. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; email text NOT NULL; send_key uuid NOT NULL; status text NOT NULL; reserved_at timestamp with time zone NOT NULL; completed_at timestamp with time zone; error_message text; is_resend boolean
+
+Contraintes et relations :
+- saas_invitation_send_reservations_pkey: PRIMARY KEY (id)
+- saas_invitation_send_reservations_school_id_email_key: UNIQUE (school_id, email)
+- saas_invitation_send_reservations_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE RESTRICT
+
+Index :
+- CREATE UNIQUE INDEX saas_invitation_send_reservations_pkey ON public.saas_invitation_send_reservations USING btree (id)
+- CREATE UNIQUE INDEX saas_invitation_send_reservations_school_id_email_key ON public.saas_invitation_send_reservations USING btree (school_id, email)
+
+#### 55. saas_invoices
+
+Domaine : Finance. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; subscription_id uuid NOT NULL; invoice_number text NOT NULL; period_start date NOT NULL; period_end date NOT NULL; amount_cents integer NOT NULL; paid_cents integer NOT NULL; status USER-DEFINED NOT NULL; created_at timestamp with time zone NOT NULL; currency_code character NOT NULL; agreement_id uuid
+
+Contraintes et relations :
+- saas_invoices_agreement_id_fkey: FOREIGN KEY (agreement_id) REFERENCES saas_commercial_agreements(id) ON DELETE RESTRICT
+- saas_invoices_invoice_number_key: UNIQUE (invoice_number)
+- saas_invoices_pkey: PRIMARY KEY (id)
+- saas_invoices_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE RESTRICT
+- saas_invoices_subscription_id_fkey: FOREIGN KEY (subscription_id) REFERENCES saas_subscriptions(id) ON DELETE RESTRICT
+
+Index :
+- CREATE UNIQUE INDEX saas_invoices_invoice_number_key ON public.saas_invoices USING btree (invoice_number)
+- CREATE UNIQUE INDEX saas_invoices_pkey ON public.saas_invoices USING btree (id)
+
+#### 56. saas_owner_invitations
+
+Domaine : Gouvernance / sécurité. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; email text NOT NULL; first_name text NOT NULL; last_name text NOT NULL; status text NOT NULL; invited_by uuid; accepted_user_id uuid; resend_count integer NOT NULL; expires_at timestamp with time zone; sent_at timestamp with time zone; accepted_at timestamp with time zone; revoked_at timestamp with time zone; created_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- saas_owner_invitations_accepted_user_id_fkey: FOREIGN KEY (accepted_user_id) REFERENCES profiles(id) ON DELETE RESTRICT
+- saas_owner_invitations_invited_by_fkey: FOREIGN KEY (invited_by) REFERENCES profiles(id) ON DELETE RESTRICT
+- saas_owner_invitations_pkey: PRIMARY KEY (id)
+- saas_owner_invitations_school_id_email_key: UNIQUE (school_id, email)
+- saas_owner_invitations_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE RESTRICT
+
+Index :
+- CREATE INDEX idx_saas_owner_invitations_school_status ON public.saas_owner_invitations USING btree (school_id, status)
+- CREATE UNIQUE INDEX saas_owner_invitations_pkey ON public.saas_owner_invitations USING btree (id)
+- CREATE UNIQUE INDEX saas_owner_invitations_school_id_email_key ON public.saas_owner_invitations USING btree (school_id, email)
+
+#### 57. saas_payments
+
+Domaine : Finance. RLS : activée.
+
+Colonnes : id uuid NOT NULL; saas_invoice_id uuid NOT NULL; amount_cents integer NOT NULL; idempotency_key text NOT NULL; method USER-DEFINED NOT NULL; reference text; recorded_by uuid; paid_at timestamp with time zone NOT NULL; currency_code character NOT NULL; request_fingerprint text
+
+Contraintes et relations :
+- saas_payments_idempotency_key_key: UNIQUE (idempotency_key)
+- saas_payments_pkey: PRIMARY KEY (id)
+- saas_payments_recorded_by_fkey: FOREIGN KEY (recorded_by) REFERENCES profiles(id)
+- saas_payments_saas_invoice_id_fkey: FOREIGN KEY (saas_invoice_id) REFERENCES saas_invoices(id) ON DELETE RESTRICT
+
+Index :
+- CREATE UNIQUE INDEX saas_payments_idempotency_key_key ON public.saas_payments USING btree (idempotency_key)
+- CREATE UNIQUE INDEX saas_payments_pkey ON public.saas_payments USING btree (id)
+
+#### 58. saas_plans
+
+Domaine : Transversal / à qualifier. RLS : activée.
+
+Colonnes : id uuid NOT NULL; code text NOT NULL; name text NOT NULL; price_cents integer NOT NULL; billing_cycle_months integer NOT NULL; included_modules ARRAY NOT NULL; max_students integer NOT NULL; is_trial_plan boolean NOT NULL; is_active boolean NOT NULL; created_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- saas_plans_code_key: UNIQUE (code)
+- saas_plans_pkey: PRIMARY KEY (id)
+
+Index :
+- CREATE UNIQUE INDEX saas_plans_code_key ON public.saas_plans USING btree (code)
+- CREATE UNIQUE INDEX saas_plans_pkey ON public.saas_plans USING btree (id)
+
+#### 59. saas_prospect_events
+
+Domaine : Transversal / à qualifier. RLS : activée.
+
+Colonnes : id uuid NOT NULL; prospect_id uuid NOT NULL; from_stage text; to_stage text NOT NULL; note text; actor_user_id uuid; created_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- saas_prospect_events_actor_user_id_fkey: FOREIGN KEY (actor_user_id) REFERENCES profiles(id) ON DELETE RESTRICT
+- saas_prospect_events_pkey: PRIMARY KEY (id)
+- saas_prospect_events_prospect_id_fkey: FOREIGN KEY (prospect_id) REFERENCES saas_prospects(id) ON DELETE RESTRICT
+
+Index :
+- CREATE INDEX idx_saas_prospect_events_prospect_created ON public.saas_prospect_events USING btree (prospect_id, created_at DESC)
+- CREATE UNIQUE INDEX saas_prospect_events_pkey ON public.saas_prospect_events USING btree (id)
+
+#### 60. saas_prospects
+
+Domaine : Transversal / à qualifier. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_name text NOT NULL; contact_name text NOT NULL; contact_email text NOT NULL; contact_phone text; city text; country_code character NOT NULL; stage text NOT NULL; assigned_to uuid; notes text; created_at timestamp with time zone NOT NULL; converted_school_id uuid; converted_at timestamp with time zone; updated_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- saas_prospects_assigned_to_fkey: FOREIGN KEY (assigned_to) REFERENCES profiles(id)
+- saas_prospects_converted_school_id_fkey: FOREIGN KEY (converted_school_id) REFERENCES schools(id) ON DELETE RESTRICT
+- saas_prospects_pkey: PRIMARY KEY (id)
+
+Index :
+- CREATE UNIQUE INDEX idx_saas_prospects_converted_school_unique ON public.saas_prospects USING btree (converted_school_id) WHERE (converted_school_id IS NOT NULL)
+- CREATE UNIQUE INDEX saas_prospects_pkey ON public.saas_prospects USING btree (id)
+
+#### 61. saas_subscriptions
+
+Domaine : Transversal / à qualifier. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; plan_id uuid NOT NULL; status USER-DEFINED NOT NULL; starts_on date NOT NULL; ends_on date NOT NULL; auto_renew boolean NOT NULL; revision integer NOT NULL; created_at timestamp with time zone NOT NULL; currency_code character NOT NULL; agreed_amount_cents integer; agreement_id uuid
+
+Contraintes et relations :
+- saas_subscriptions_agreement_id_fkey: FOREIGN KEY (agreement_id) REFERENCES saas_commercial_agreements(id) ON DELETE RESTRICT
+- saas_subscriptions_pkey: PRIMARY KEY (id)
+- saas_subscriptions_plan_id_fkey: FOREIGN KEY (plan_id) REFERENCES saas_plans(id) ON DELETE RESTRICT
+- saas_subscriptions_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE RESTRICT
+
+Index :
+- CREATE UNIQUE INDEX saas_subscriptions_pkey ON public.saas_subscriptions USING btree (id)
+
+#### 62. saas_support_tickets
+
+Domaine : Transversal / à qualifier. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid; created_by uuid NOT NULL; assigned_to uuid; subject text NOT NULL; priority text NOT NULL; status text NOT NULL; created_at timestamp with time zone NOT NULL; updated_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- saas_support_tickets_assigned_to_fkey: FOREIGN KEY (assigned_to) REFERENCES profiles(id)
+- saas_support_tickets_created_by_fkey: FOREIGN KEY (created_by) REFERENCES profiles(id)
+- saas_support_tickets_pkey: PRIMARY KEY (id)
+- saas_support_tickets_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE SET NULL
+
+Index :
+- CREATE UNIQUE INDEX saas_support_tickets_pkey ON public.saas_support_tickets USING btree (id)
+
+#### 63. school_branding
+
+Domaine : Gouvernance / sécurité. RLS : activée.
+
+Colonnes : school_id uuid NOT NULL; draft jsonb NOT NULL; published jsonb NOT NULL; version integer NOT NULL; published_at timestamp with time zone; updated_at timestamp with time zone NOT NULL; updated_by uuid
+
+Contraintes et relations :
+- school_branding_pkey: PRIMARY KEY (school_id)
+- school_branding_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- school_branding_updated_by_fkey: FOREIGN KEY (updated_by) REFERENCES auth.users(id)
+
+Index :
+- CREATE UNIQUE INDEX school_branding_pkey ON public.school_branding USING btree (school_id)
+
+#### 64. school_cash_registers
+
+Domaine : Finance. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; opened_by uuid NOT NULL; closed_by uuid; opening_balance_cents integer NOT NULL; closing_balance_cents integer; status text NOT NULL; opened_at timestamp with time zone NOT NULL; closed_at timestamp with time zone
+
+Contraintes et relations :
+- school_cash_registers_closed_by_fkey: FOREIGN KEY (closed_by) REFERENCES profiles(id)
+- school_cash_registers_opened_by_fkey: FOREIGN KEY (opened_by) REFERENCES profiles(id)
+- school_cash_registers_pkey: PRIMARY KEY (id)
+- school_cash_registers_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+
+Index :
+- CREATE UNIQUE INDEX school_cash_registers_pkey ON public.school_cash_registers USING btree (id)
+- CREATE UNIQUE INDEX sms_one_open_cash_register_per_school ON public.school_cash_registers USING btree (school_id) WHERE (status = 'open'::text)
+
+#### 65. school_credit_counters
+
+Domaine : Gouvernance / sécurité. RLS : activée.
+
+Colonnes : school_id uuid NOT NULL; last_number bigint NOT NULL; created_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- school_credit_counters_pkey: PRIMARY KEY (school_id)
+- school_credit_counters_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+
+Index :
+- CREATE UNIQUE INDEX school_credit_counters_pkey ON public.school_credit_counters USING btree (school_id)
+
+#### 66. school_document_grants
+
+Domaine : Gouvernance / sécurité. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; storage_bucket text NOT NULL; storage_path text NOT NULL; user_id uuid NOT NULL; granted_by uuid NOT NULL; reason text; expires_at timestamp with time zone; created_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- school_document_grants_granted_by_fkey: FOREIGN KEY (granted_by) REFERENCES auth.users(id)
+- school_document_grants_pkey: PRIMARY KEY (id)
+- school_document_grants_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- school_document_grants_storage_bucket_storage_path_user_id_key: UNIQUE (storage_bucket, storage_path, user_id)
+- school_document_grants_user_id_fkey: FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+
+Index :
+- CREATE UNIQUE INDEX school_document_grants_pkey ON public.school_document_grants USING btree (id)
+- CREATE UNIQUE INDEX school_document_grants_storage_bucket_storage_path_user_id_key ON public.school_document_grants USING btree (storage_bucket, storage_path, user_id)
+
+#### 67. school_documents
+
+Domaine : Gouvernance / sécurité. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; owner_entity_type text NOT NULL; owner_entity_id uuid; storage_bucket text NOT NULL; storage_path text NOT NULL; file_name text NOT NULL; mime_type text NOT NULL; size_bytes bigint NOT NULL; uploaded_by uuid NOT NULL; created_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- school_documents_pkey: PRIMARY KEY (id)
+- school_documents_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- school_documents_uploaded_by_fkey: FOREIGN KEY (uploaded_by) REFERENCES profiles(id)
+
+Index :
+- CREATE UNIQUE INDEX school_documents_pkey ON public.school_documents USING btree (id)
+
+#### 68. school_expenses
+
+Domaine : Finance. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; category text NOT NULL; label text NOT NULL; amount_cents integer NOT NULL; status text NOT NULL; requested_by uuid NOT NULL; approved_by uuid; created_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- school_expenses_approved_by_fkey: FOREIGN KEY (approved_by) REFERENCES profiles(id)
+- school_expenses_pkey: PRIMARY KEY (id)
+- school_expenses_requested_by_fkey: FOREIGN KEY (requested_by) REFERENCES profiles(id)
+- school_expenses_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+
+Index :
+- CREATE UNIQUE INDEX school_expenses_pkey ON public.school_expenses USING btree (id)
+
+#### 69. school_fee_schedules
+
+Domaine : Finance. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; academic_year_id uuid NOT NULL; level_name text NOT NULL; fee_type text NOT NULL; label text NOT NULL; amount_cents integer NOT NULL; installments_count integer NOT NULL; created_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- school_fee_schedules_academic_year_id_fkey: FOREIGN KEY (academic_year_id) REFERENCES academic_years(id) ON DELETE CASCADE
+- school_fee_schedules_pkey: PRIMARY KEY (id)
+- school_fee_schedules_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+
+Index :
+- CREATE UNIQUE INDEX school_fee_schedules_pkey ON public.school_fee_schedules USING btree (id)
+
+#### 70. school_groups
+
+Domaine : Gouvernance / sécurité. RLS : activée.
+
+Colonnes : id uuid NOT NULL; code text NOT NULL; name text NOT NULL; owner_user_id uuid NOT NULL; shared_policies jsonb NOT NULL; created_at timestamp with time zone NOT NULL; updated_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- school_groups_code_key: UNIQUE (code)
+- school_groups_owner_user_id_fkey: FOREIGN KEY (owner_user_id) REFERENCES profiles(id)
+- school_groups_pkey: PRIMARY KEY (id)
+
+Index :
+- CREATE UNIQUE INDEX school_groups_code_key ON public.school_groups USING btree (code)
+- CREATE UNIQUE INDEX school_groups_pkey ON public.school_groups USING btree (id)
+
+#### 71. school_invoice_counters
+
+Domaine : Finance. RLS : activée.
+
+Colonnes : school_id uuid NOT NULL; last_number bigint NOT NULL
+
+Contraintes et relations :
+- school_invoice_counters_pkey: PRIMARY KEY (school_id)
+- school_invoice_counters_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+
+Index :
+- CREATE UNIQUE INDEX school_invoice_counters_pkey ON public.school_invoice_counters USING btree (school_id)
+
+#### 72. school_invoices
+
+Domaine : Finance. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; academic_year_id uuid NOT NULL; student_id uuid NOT NULL; invoice_number text NOT NULL; due_date date NOT NULL; total_cents integer NOT NULL; paid_cents integer NOT NULL; status USER-DEFINED NOT NULL; created_at timestamp with time zone NOT NULL; origin_invoice_id uuid; credit_note_number text; reason text; fee_schedule_id uuid; installment_no integer; label text
+
+Contraintes et relations :
+- school_invoices_academic_year_id_fkey: FOREIGN KEY (academic_year_id) REFERENCES academic_years(id) ON DELETE RESTRICT
+- school_invoices_fee_schedule_id_fkey: FOREIGN KEY (fee_schedule_id) REFERENCES school_fee_schedules(id)
+- school_invoices_origin_invoice_id_fkey: FOREIGN KEY (origin_invoice_id) REFERENCES school_invoices(id)
+- school_invoices_pkey: PRIMARY KEY (id)
+- school_invoices_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- school_invoices_school_id_invoice_number_key: UNIQUE (school_id, invoice_number)
+- school_invoices_student_id_fkey: FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE RESTRICT
+
+Index :
+- CREATE UNIQUE INDEX school_invoices_credit_note_number_uq ON public.school_invoices USING btree (credit_note_number) WHERE (credit_note_number IS NOT NULL)
+- CREATE UNIQUE INDEX school_invoices_pkey ON public.school_invoices USING btree (id)
+- CREATE UNIQUE INDEX school_invoices_schedule_installment_uq ON public.school_invoices USING btree (fee_schedule_id, installment_no) WHERE (fee_schedule_id IS NOT NULL)
+- CREATE UNIQUE INDEX school_invoices_school_id_invoice_number_key ON public.school_invoices USING btree (school_id, invoice_number)
+
+#### 73. school_membership_audit
+
+Domaine : Gouvernance / sécurité. RLS : activée.
+
+Colonnes : id bigint NOT NULL; school_id uuid NOT NULL; target_user_id uuid NOT NULL; changed_by uuid NOT NULL; old_role text; old_status text; new_role text NOT NULL; new_status text NOT NULL; changed_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- school_membership_audit_changed_by_fkey: FOREIGN KEY (changed_by) REFERENCES auth.users(id)
+- school_membership_audit_pkey: PRIMARY KEY (id)
+- school_membership_audit_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id)
+- school_membership_audit_target_user_id_fkey: FOREIGN KEY (target_user_id) REFERENCES auth.users(id)
+
+Index :
+- CREATE UNIQUE INDEX school_membership_audit_pkey ON public.school_membership_audit USING btree (id)
+
+#### 74. school_memberships
+
+Domaine : Gouvernance / sécurité. RLS : activée.
+
+Colonnes : id uuid NOT NULL; user_id uuid NOT NULL; school_id uuid NOT NULL; role text NOT NULL; status text NOT NULL; effective_from timestamp with time zone NOT NULL; effective_to timestamp with time zone; created_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- school_memberships_pkey: PRIMARY KEY (id)
+- school_memberships_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- school_memberships_user_id_fkey: FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+- school_memberships_user_id_school_id_key: UNIQUE (user_id, school_id)
+
+Index :
+- CREATE UNIQUE INDEX school_memberships_pkey ON public.school_memberships USING btree (id)
+- CREATE INDEX school_memberships_school_role_idx ON public.school_memberships USING btree (school_id, role, status)
+- CREATE UNIQUE INDEX school_memberships_user_id_school_id_key ON public.school_memberships USING btree (user_id, school_id)
+
+#### 75. school_modules
+
+Domaine : Gouvernance / sécurité. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid; module_id character varying; is_enabled boolean; activated_at timestamp with time zone; created_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- school_modules_module_id_fkey: FOREIGN KEY (module_id) REFERENCES modules(id) ON DELETE CASCADE
+- school_modules_pkey: PRIMARY KEY (id)
+- school_modules_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- school_modules_school_id_module_id_key: UNIQUE (school_id, module_id)
+
+Index :
+- CREATE INDEX idx_school_modules_module ON public.school_modules USING btree (module_id)
+- CREATE INDEX idx_school_modules_school ON public.school_modules USING btree (school_id)
+- CREATE UNIQUE INDEX school_modules_pkey ON public.school_modules USING btree (id)
+- CREATE UNIQUE INDEX school_modules_school_id_module_id_key ON public.school_modules USING btree (school_id, module_id)
+
+### REF-003-B4 — Tables 76 à 95
+
+#### 76. school_payments
+
+Domaine : Finance. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; invoice_id uuid NOT NULL; amount_cents integer NOT NULL; idempotency_key text NOT NULL; method USER-DEFINED NOT NULL; reference text; status USER-DEFINED NOT NULL; recorded_by uuid NOT NULL; paid_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- school_payments_invoice_id_fkey: FOREIGN KEY (invoice_id) REFERENCES school_invoices(id) ON DELETE RESTRICT
+- school_payments_pkey: PRIMARY KEY (id)
+- school_payments_recorded_by_fkey: FOREIGN KEY (recorded_by) REFERENCES profiles(id)
+- school_payments_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- school_payments_school_id_idempotency_key_key: UNIQUE (school_id, idempotency_key)
+
+Index :
+- CREATE UNIQUE INDEX school_payments_pkey ON public.school_payments USING btree (id)
+- CREATE UNIQUE INDEX school_payments_school_id_idempotency_key_key ON public.school_payments USING btree (school_id, idempotency_key)
+
+#### 77. school_roles
+
+Domaine : Gouvernance / sécurité. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; code text NOT NULL; origin text NOT NULL; route text NOT NULL; label text NOT NULL; is_sensitive boolean NOT NULL; created_at timestamp with time zone NOT NULL; updated_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- school_roles_pkey: PRIMARY KEY (id)
+- school_roles_school_id_code_key: UNIQUE (school_id, code)
+- school_roles_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- v2_role_school_unique: UNIQUE (id, school_id)
+
+Index :
+- CREATE UNIQUE INDEX school_roles_pkey ON public.school_roles USING btree (id)
+- CREATE UNIQUE INDEX school_roles_school_id_code_key ON public.school_roles USING btree (school_id, code)
+- CREATE UNIQUE INDEX v2_role_school_unique ON public.school_roles USING btree (id, school_id)
+
+#### 78. school_scholarships
+
+Domaine : Gouvernance / sécurité. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; student_id uuid NOT NULL; academic_year_id uuid NOT NULL; label text NOT NULL; discount_percent numeric; discount_cents integer; approved_by uuid; created_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- school_scholarships_academic_year_id_fkey: FOREIGN KEY (academic_year_id) REFERENCES academic_years(id) ON DELETE CASCADE
+- school_scholarships_approved_by_fkey: FOREIGN KEY (approved_by) REFERENCES profiles(id)
+- school_scholarships_pkey: PRIMARY KEY (id)
+- school_scholarships_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- school_scholarships_student_id_fkey: FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+
+Index :
+- CREATE UNIQUE INDEX school_scholarships_pkey ON public.school_scholarships USING btree (id)
+
+#### 79. school_tasks
+
+Domaine : Communication. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; title text NOT NULL; assigned_to uuid; due_date date; status text NOT NULL; created_by uuid NOT NULL; created_at timestamp with time zone NOT NULL; description text; priority text NOT NULL; due_at timestamp with time zone; assignee_user_id uuid; escalated_at timestamp with time zone; completed_at timestamp with time zone; updated_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- school_tasks_assigned_to_fkey: FOREIGN KEY (assigned_to) REFERENCES profiles(id)
+- school_tasks_assignee_user_id_fkey: FOREIGN KEY (assignee_user_id) REFERENCES profiles(id) ON DELETE SET NULL
+- school_tasks_created_by_fkey: FOREIGN KEY (created_by) REFERENCES profiles(id)
+- school_tasks_pkey: PRIMARY KEY (id)
+- school_tasks_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+
+Index :
+- CREATE INDEX idx_school_tasks_due ON public.school_tasks USING btree (school_id, due_at) WHERE ((due_at IS NOT NULL) AND (status <> ALL (ARRAY['done'::text, 'cancelled'::text])))
+- CREATE INDEX idx_school_tasks_school_status ON public.school_tasks USING btree (school_id, status)
+- CREATE UNIQUE INDEX school_tasks_pkey ON public.school_tasks USING btree (id)
+
+#### 80. schools
+
+Domaine : Gouvernance / sécurité. RLS : activée.
+
+Colonnes : id uuid NOT NULL; name character varying NOT NULL; slug character varying NOT NULL; logo_url text; primary_color character varying; secondary_color character varying; phone character varying; email character varying; address text; is_active boolean; created_at timestamp with time zone; updated_at timestamp with time zone; city text; currency text; code text; group_id uuid; owner_user_id uuid; status USER-DEFINED NOT NULL; official_name text; commercial_name text; banner_url text; accent_color text NOT NULL; country_code character NOT NULL; currency_code character NOT NULL; timezone text NOT NULL; enabled_modules ARRAY NOT NULL
+
+Contraintes et relations :
+- schools_group_id_fkey: FOREIGN KEY (group_id) REFERENCES school_groups(id) ON DELETE SET NULL
+- schools_owner_user_id_fkey: FOREIGN KEY (owner_user_id) REFERENCES profiles(id)
+- schools_pkey: PRIMARY KEY (id)
+- schools_slug_key: UNIQUE (slug)
+
+Index :
+- CREATE UNIQUE INDEX idx_schools_code_unique ON public.schools USING btree (code) WHERE (code IS NOT NULL)
+- CREATE INDEX idx_schools_is_active ON public.schools USING btree (is_active)
+- CREATE INDEX idx_schools_slug ON public.schools USING btree (slug)
+- CREATE UNIQUE INDEX schools_pkey ON public.schools USING btree (id)
+- CREATE UNIQUE INDEX schools_slug_key ON public.schools USING btree (slug)
+
+#### 81. student_canteen_subscriptions
+
+Domaine : Logistique. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; student_id uuid NOT NULL; plan_id uuid; start_date date NOT NULL; end_date date; status text NOT NULL; created_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- student_canteen_subscriptions_pkey: PRIMARY KEY (id)
+- student_canteen_subscriptions_plan_id_fkey: FOREIGN KEY (plan_id) REFERENCES canteen_plans(id) ON DELETE SET NULL
+- student_canteen_subscriptions_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- student_canteen_subscriptions_student_id_fkey: FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+
+Index :
+- CREATE UNIQUE INDEX student_canteen_subscriptions_pkey ON public.student_canteen_subscriptions USING btree (id)
+
+#### 82. student_enrollments
+
+Domaine : Pédagogie. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; student_id uuid NOT NULL; academic_year_id uuid NOT NULL; class_id uuid NOT NULL; status text NOT NULL; enrolled_on date NOT NULL; created_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- enrollment_class_same_school: FOREIGN KEY (class_id, school_id) REFERENCES classes(id, school_id)
+- enrollment_student_same_school: FOREIGN KEY (student_id, school_id) REFERENCES students(id, school_id)
+- student_enrollments_academic_year_id_school_id_fkey: FOREIGN KEY (academic_year_id, school_id) REFERENCES academic_years(id, school_id)
+- student_enrollments_class_id_fkey: FOREIGN KEY (class_id) REFERENCES classes(id)
+- student_enrollments_pkey: PRIMARY KEY (id)
+- student_enrollments_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id)
+- student_enrollments_student_id_academic_year_id_key: UNIQUE (student_id, academic_year_id)
+- student_enrollments_student_id_fkey: FOREIGN KEY (student_id) REFERENCES students(id)
+
+Index :
+- CREATE UNIQUE INDEX student_enrollments_pkey ON public.student_enrollments USING btree (id)
+- CREATE INDEX student_enrollments_school_year_idx ON public.student_enrollments USING btree (school_id, academic_year_id, class_id)
+- CREATE UNIQUE INDEX student_enrollments_student_id_academic_year_id_key ON public.student_enrollments USING btree (student_id, academic_year_id)
+
+#### 83. student_guardians
+
+Domaine : Pédagogie. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; student_id uuid NOT NULL; guardian_id uuid NOT NULL; relationship text NOT NULL; is_primary boolean NOT NULL; is_financial_responsible boolean NOT NULL
+
+Contraintes et relations :
+- student_guardians_guardian_id_fkey: FOREIGN KEY (guardian_id) REFERENCES guardians(id) ON DELETE CASCADE
+- student_guardians_pkey: PRIMARY KEY (id)
+- student_guardians_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- student_guardians_student_id_fkey: FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+- student_guardians_student_id_guardian_id_key: UNIQUE (student_id, guardian_id)
+
+Index :
+- CREATE UNIQUE INDEX student_guardians_pkey ON public.student_guardians USING btree (id)
+- CREATE UNIQUE INDEX student_guardians_student_id_guardian_id_key ON public.student_guardians USING btree (student_id, guardian_id)
+
+#### 84. students
+
+Domaine : Pédagogie. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid; class_id uuid; matricule character varying NOT NULL; first_name character varying NOT NULL; last_name character varying NOT NULL; gender character varying; birth_date date; parent_name character varying; parent_phone character varying; parent_email character varying; is_active boolean NOT NULL; created_at timestamp with time zone; parent_user_id uuid; status character varying NOT NULL; address text; medical_notes text; remarks text; student_number text; user_id uuid; updated_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- students_class_id_fkey: FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE SET NULL
+- students_parent_user_id_fkey: FOREIGN KEY (parent_user_id) REFERENCES auth.users(id) ON DELETE SET NULL
+- students_pkey: PRIMARY KEY (id)
+- students_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- students_school_id_matricule_key: UNIQUE (school_id, matricule)
+- students_user_id_fkey: FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE SET NULL
+- v1_student_class_same_school: FOREIGN KEY (class_id, school_id) REFERENCES classes(id, school_id)
+
+Index :
+- CREATE INDEX idx_students_class ON public.students USING btree (class_id)
+- CREATE INDEX idx_students_matricule ON public.students USING btree (matricule)
+- CREATE INDEX idx_students_parent_user ON public.students USING btree (parent_user_id)
+- CREATE INDEX idx_students_school ON public.students USING btree (school_id)
+- CREATE UNIQUE INDEX students_id_school_unique ON public.students USING btree (id, school_id)
+- CREATE UNIQUE INDEX students_pkey ON public.students USING btree (id)
+- CREATE UNIQUE INDEX students_school_id_matricule_key ON public.students USING btree (school_id, matricule)
+- CREATE UNIQUE INDEX v1_students_school_matricule_unique ON public.students USING btree (school_id, matricule) WHERE (school_id IS NOT NULL)
+
+#### 85. subjects
+
+Domaine : Pédagogie. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid; name character varying NOT NULL; code character varying; created_at timestamp with time zone; coefficient numeric; default_color character varying; name_ar text; name_en text; is_active boolean NOT NULL
+
+Contraintes et relations :
+- subjects_pkey: PRIMARY KEY (id)
+- subjects_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+
+Index :
+- CREATE INDEX idx_subjects_school ON public.subjects USING btree (school_id)
+- CREATE UNIQUE INDEX subjects_id_school_unique ON public.subjects USING btree (id, school_id)
+- CREATE UNIQUE INDEX subjects_pkey ON public.subjects USING btree (id)
+- CREATE UNIQUE INDEX v1_subject_school_code_unique ON public.subjects USING btree (school_id, code) WHERE (code IS NOT NULL)
+
+#### 86. teachers
+
+Domaine : Transversal / à qualifier. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; user_id uuid; first_name text NOT NULL; last_name text NOT NULL; email text; phone text; specialty text; created_at timestamp with time zone
+
+Contraintes et relations :
+- teachers_pkey: PRIMARY KEY (id)
+- teachers_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- teachers_user_id_fkey: FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL
+
+Index :
+- CREATE INDEX idx_teachers_school ON public.teachers USING btree (school_id)
+- CREATE UNIQUE INDEX teachers_pkey ON public.teachers USING btree (id)
+- CREATE UNIQUE INDEX v1_teachers_school_id_unique ON public.teachers USING btree (id, school_id)
+- CREATE UNIQUE INDEX v1_teachers_school_user_unique ON public.teachers USING btree (school_id, user_id) WHERE (user_id IS NOT NULL)
+
+#### 87. timetable_slots
+
+Domaine : Transversal / à qualifier. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; class_id uuid NOT NULL; subject_id uuid NOT NULL; teacher_id uuid; room_id uuid; day_of_week integer NOT NULL; start_time time without time zone NOT NULL; end_time time without time zone NOT NULL; color text; created_at timestamp with time zone; academic_year_id uuid; teacher_user_id uuid
+
+Contraintes et relations :
+- timetable_slots_academic_year_id_fkey: FOREIGN KEY (academic_year_id) REFERENCES academic_years(id) ON DELETE CASCADE
+- timetable_slots_class_id_fkey: FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE CASCADE
+- timetable_slots_pkey: PRIMARY KEY (id)
+- timetable_slots_room_id_fkey: FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE SET NULL
+- timetable_slots_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- timetable_slots_subject_id_fkey: FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE
+- timetable_slots_teacher_id_fkey: FOREIGN KEY (teacher_id) REFERENCES teachers(id) ON DELETE SET NULL
+- timetable_slots_teacher_user_id_fkey: FOREIGN KEY (teacher_user_id) REFERENCES profiles(id) ON DELETE SET NULL
+
+Index :
+- CREATE INDEX idx_timetable_class ON public.timetable_slots USING btree (class_id)
+- CREATE INDEX idx_timetable_day ON public.timetable_slots USING btree (day_of_week)
+- CREATE INDEX idx_timetable_room ON public.timetable_slots USING btree (room_id)
+- CREATE INDEX idx_timetable_school ON public.timetable_slots USING btree (school_id)
+- CREATE INDEX idx_timetable_teacher ON public.timetable_slots USING btree (teacher_id)
+- CREATE UNIQUE INDEX timetable_slots_pkey ON public.timetable_slots USING btree (id)
+
+#### 88. transport_enrollments
+
+Domaine : Pédagogie. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; route_id uuid NOT NULL; student_id uuid NOT NULL; stop_name text NOT NULL; active boolean NOT NULL
+
+Contraintes et relations :
+- transport_enrollments_pkey: PRIMARY KEY (id)
+- transport_enrollments_route_id_fkey: FOREIGN KEY (route_id) REFERENCES transport_routes(id) ON DELETE CASCADE
+- transport_enrollments_route_id_student_id_key: UNIQUE (route_id, student_id)
+- transport_enrollments_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- transport_enrollments_student_id_fkey: FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+
+Index :
+- CREATE UNIQUE INDEX transport_enrollments_pkey ON public.transport_enrollments USING btree (id)
+- CREATE UNIQUE INDEX transport_enrollments_route_id_student_id_key ON public.transport_enrollments USING btree (route_id, student_id)
+
+#### 89. transport_routes
+
+Domaine : Transversal / à qualifier. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; code text NOT NULL; label text NOT NULL; driver_name text; vehicle_plate text; capacity integer NOT NULL
+
+Contraintes et relations :
+- transport_routes_pkey: PRIMARY KEY (id)
+- transport_routes_school_id_code_key: UNIQUE (school_id, code)
+- transport_routes_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+
+Index :
+- CREATE UNIQUE INDEX transport_routes_pkey ON public.transport_routes USING btree (id)
+- CREATE UNIQUE INDEX transport_routes_school_id_code_key ON public.transport_routes USING btree (school_id, code)
+
+#### 90. user_modules
+
+Domaine : Transversal / à qualifier. RLS : activée.
+
+Colonnes : id uuid NOT NULL; user_id uuid NOT NULL; school_id uuid NOT NULL; module_id text NOT NULL; created_at timestamp with time zone
+
+Contraintes et relations :
+- user_modules_pkey: PRIMARY KEY (id)
+- user_modules_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- user_modules_user_id_fkey: FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+- user_modules_user_id_school_id_module_id_key: UNIQUE (user_id, school_id, module_id)
+
+Index :
+- CREATE INDEX idx_user_modules_module_id ON public.user_modules USING btree (module_id)
+- CREATE INDEX idx_user_modules_school_id ON public.user_modules USING btree (school_id)
+- CREATE INDEX idx_user_modules_user_id ON public.user_modules USING btree (user_id)
+- CREATE UNIQUE INDEX user_modules_pkey ON public.user_modules USING btree (id)
+- CREATE UNIQUE INDEX user_modules_user_id_school_id_module_id_key ON public.user_modules USING btree (user_id, school_id, module_id)
+
+#### 91. user_profiles
+
+Domaine : Transversal / à qualifier. RLS : activée.
+
+Colonnes : id uuid NOT NULL; user_id uuid NOT NULL; full_name text; role text NOT NULL; school_id uuid; created_at timestamp with time zone
+
+Contraintes et relations :
+- user_profiles_pkey: PRIMARY KEY (id)
+- user_profiles_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE SET NULL
+- user_profiles_user_id_fkey: FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+- user_profiles_user_id_key: UNIQUE (user_id)
+
+Index :
+- CREATE INDEX idx_user_profiles_role ON public.user_profiles USING btree (role)
+- CREATE INDEX idx_user_profiles_school_id ON public.user_profiles USING btree (school_id)
+- CREATE INDEX idx_user_profiles_user_id ON public.user_profiles USING btree (user_id)
+- CREATE UNIQUE INDEX user_profiles_pkey ON public.user_profiles USING btree (id)
+- CREATE UNIQUE INDEX user_profiles_user_id_key ON public.user_profiles USING btree (user_id)
+
+#### 92. v1_grade_revisions
+
+Domaine : Pédagogie. RLS : activée.
+
+Colonnes : id bigint NOT NULL; school_id uuid NOT NULL; grade_id uuid NOT NULL; changed_by uuid NOT NULL; previous_score numeric; updated_score numeric; previous_comment text; updated_comment text; changed_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- v1_grade_revisions_changed_by_fkey: FOREIGN KEY (changed_by) REFERENCES auth.users(id)
+- v1_grade_revisions_grade_id_fkey: FOREIGN KEY (grade_id) REFERENCES grades(id)
+- v1_grade_revisions_pkey: PRIMARY KEY (id)
+- v1_grade_revisions_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id)
+
+Index :
+- CREATE UNIQUE INDEX v1_grade_revisions_pkey ON public.v1_grade_revisions USING btree (id)
+
+#### 93. v1_platform_school_audit
+
+Domaine : Gouvernance / sécurité. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; actor_id uuid NOT NULL; action text NOT NULL; before_data jsonb; after_data jsonb; created_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- v1_platform_school_audit_actor_id_fkey: FOREIGN KEY (actor_id) REFERENCES auth.users(id)
+- v1_platform_school_audit_pkey: PRIMARY KEY (id)
+- v1_platform_school_audit_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id)
+
+Index :
+- CREATE UNIQUE INDEX v1_platform_school_audit_pkey ON public.v1_platform_school_audit USING btree (id)
+
+#### 94. v2_platform_audit
+
+Domaine : Gouvernance / sécurité. RLS : activée.
+
+Colonnes : id uuid NOT NULL; actor_id uuid NOT NULL; action text NOT NULL; target_type text NOT NULL; target_id text; details jsonb NOT NULL; created_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- v2_platform_audit_actor_id_fkey: FOREIGN KEY (actor_id) REFERENCES auth.users(id)
+- v2_platform_audit_pkey: PRIMARY KEY (id)
+
+Index :
+- CREATE UNIQUE INDEX v2_platform_audit_pkey ON public.v2_platform_audit USING btree (id)
+
+#### 95. v4_school_responsibilities
+
+Domaine : Gouvernance / sécurité. RLS : activée.
+
+Colonnes : id uuid NOT NULL; school_id uuid NOT NULL; responsibility_code text NOT NULL; role_code text NOT NULL; created_by uuid; created_at timestamp with time zone NOT NULL
+
+Contraintes et relations :
+- v4_school_responsibilities_pkey: PRIMARY KEY (id)
+- v4_school_responsibilities_school_id_fkey: FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- v4_school_responsibilities_school_id_responsibility_code_ro_key: UNIQUE (school_id, responsibility_code, role_code)
+
+Index :
+- CREATE UNIQUE INDEX v4_school_responsibilities_pkey ON public.v4_school_responsibilities USING btree (id)
+- CREATE UNIQUE INDEX v4_school_responsibilities_school_id_responsibility_code_ro_key ON public.v4_school_responsibilities USING btree (school_id, responsibility_code, role_code)
 
 ## 3. Fonctions et RPC
 
