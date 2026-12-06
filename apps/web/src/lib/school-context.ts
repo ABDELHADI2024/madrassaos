@@ -26,7 +26,7 @@ export interface AcademicYearSummary {
   is_current: boolean;
 }
 
-export async function requireSchoolContext(selectedSchoolId?: string, selectedYearId?: string) {
+export async function requireSchoolContext(selectedSchoolId?: string, selectedYearId?: string, mode: 'read' | 'mutation' = 'mutation') {
   const db = await createSupabaseServerClient();
   const { data: { user } } = await db.auth.getUser();
   if (!user) redirect('/auth/login');
@@ -50,7 +50,11 @@ export async function requireSchoolContext(selectedSchoolId?: string, selectedYe
   ]);
 
   const schoolList: SchoolSummary[] = (schools ?? []) as SchoolSummary[];
-  const school = schoolList.find((s) => s.id === selectedSchoolId) ?? schoolList[0] ?? null;
+  const school = selectedSchoolId
+    ? schoolList.find((s) => s.id === selectedSchoolId) ?? null
+    : mode === 'read' ? schoolList[0] ?? null : null;
+  if (mode === 'mutation' && !school) throw new Error('Explicit authorized school required');
+  if (selectedSchoolId && !school) throw new Error('School unavailable or unauthorized');
 
   let years: AcademicYearSummary[] = [];
   if (school) {
@@ -61,6 +65,8 @@ export async function requireSchoolContext(selectedSchoolId?: string, selectedYe
       .order('starts_on', { ascending: false });
     years = (yData ?? []) as AcademicYearSummary[];
   }
+
+  if (selectedYearId && !years.some((y) => y.id === selectedYearId)) throw new Error('Academic year unavailable for selected school');
 
   const activeYear =
     years.find((y) => y.id === selectedYearId) ??
