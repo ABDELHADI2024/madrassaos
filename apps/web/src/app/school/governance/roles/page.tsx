@@ -7,7 +7,7 @@ import { DataTable } from '@sms-pro/ui';
 export const dynamic = 'force-dynamic';
 type SchoolRoleRow = {
   code: string;
-  name: string;
+  label: string;
   origin: string;
   route: string;
   is_system: boolean;
@@ -34,7 +34,7 @@ export default async function RolesPage({
 
   const { data: roles } = await db
     .from('school_roles')
-    .select('id,code,name,origin,route,is_system,is_active,revision,created_at')
+    .select('id,code,label,origin,route,is_system,is_active,revision,created_at')
     .eq('school_id', school.id)
     .order('code');
 
@@ -51,7 +51,7 @@ export default async function RolesPage({
 
   const columns = [
     { key: 'code', header: 'Code', render: (r: SchoolRoleRow) => <code className="px-2 py-0.5 rounded bg-slate-100 text-sm">{r.code}</code> },
-    { key: 'name', header: 'Nom' },
+    { key: 'label', header: 'Nom' },
     { key: 'origin', header: 'Origine' },
     { key: 'route', header: 'Route', render: (r: SchoolRoleRow) => <code className="px-2 py-0.5 rounded bg-slate-100 text-xs">{r.route}</code> },
     { key: 'is_system', header: 'Système', render: (r: SchoolRoleRow) => r.is_system ? <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-800">Oui</span> : <span className="text-slate-400">Non</span> },
@@ -111,13 +111,13 @@ export default async function RolesPage({
 
       {(roles || []).map(role => (
         <form key={role.id} action={updateRole} className="mt-6 space-y-3 rounded-xl border bg-white p-5">
-          <h3 className="font-semibold">Modifier: {role.name} ({role.code})</h3>
+          <h3 className="font-semibold">Modifier: {role.label} ({role.code})</h3>
           <input type="hidden" name="school_id" value={school.id} />
           <input type="hidden" name="id" value={role.id} />
           <input type="hidden" name="revision" value={role.revision} />
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block">Code<input required name="code" defaultValue={role.code} className={input} /></label>
-            <label className="block">Nom<input required name="name" defaultValue={role.name} className={input} /></label>
+            <label className="block">Nom<input required name="name" defaultValue={role.label} className={input} /></label>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block">Origine<input required name="origin" defaultValue={role.origin} className={input} /></label>
