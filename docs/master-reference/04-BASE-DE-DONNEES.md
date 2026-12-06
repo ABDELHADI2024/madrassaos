@@ -1,6 +1,6 @@
 # MADRASSAOS — Base de données (REF-003)
 
-Date : 2026-12-06. Supabase DEV sms-pro-dev. Baseline applicative 5d7b64ca2335783ccb6a86538803104a47a1b38b. Statut intermédiaire : A, B1, B2, B3, B4, C1, C2, C3, C4. Lecture seule des catalogues, aucune donnée métier consultée.
+Date : 2026-12-06. Supabase DEV sms-pro-dev. Baseline applicative 5d7b64ca2335783ccb6a86538803104a47a1b38b. Statut : REF-003 clôturée sur le périmètre documentaire A à E. Lecture seule des catalogues, aucune donnée métier consultée.
 
 ## 1. Réconciliation des migrations (REF-003-A)
 
@@ -3320,8 +3320,257 @@ Même méthode et limites que C1/C2. Total public vérifié : 210 routines.
 
 ## 4. Anomalies et dettes SQL
 
-En attente REF-003-D. L'écart de migrations est déjà confirmé. Aucun doublon de données ni FK sans index certifié à ce stade.
+### 4.1 — FK sans index couvrant (P1)
+
+186 sur 261 contraintes FK publiques. Critère : absence d'index valide, prêt, non partiel dont les premières colonnes clés correspondent à la FK (ordre quelconque). Ne mesure ni le coût réel ni les index partiels utilisables dans certains cas. Prioriser les tables à fort volume et les suppressions/mises à jour des parents ; vérifier EXPLAIN et statistiques ; créer les index nécessaires via migration revue, éventuellement CONCURRENTLY hors transaction. Ne pas créer 186 index aveuglément.
+
+- admissions / admissions_converted_student_id_fkey : FOREIGN KEY (converted_student_id) REFERENCES students(id)
+- admissions / admissions_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- admissions / admissions_target_academic_year_id_fkey : FOREIGN KEY (target_academic_year_id) REFERENCES academic_years(id) ON DELETE RESTRICT
+- announcement_targets / announcement_targets_announcement_id_fkey : FOREIGN KEY (announcement_id) REFERENCES announcements(id) ON DELETE CASCADE
+- announcement_targets / announcement_targets_class_id_fkey : FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE CASCADE
+- announcement_targets / announcement_targets_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- announcements / announcements_created_by_fkey : FOREIGN KEY (created_by) REFERENCES auth.users(id) ON DELETE SET NULL
+- approval_requests / approval_requests_approver_user_id_fkey : FOREIGN KEY (approver_user_id) REFERENCES profiles(id)
+- approval_requests / approval_requests_executor_user_id_fkey : FOREIGN KEY (executor_user_id) REFERENCES profiles(id)
+- approval_requests / approval_requests_requester_user_id_fkey : FOREIGN KEY (requester_user_id) REFERENCES profiles(id)
+- approval_requests / approval_requests_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- attendance / attendance_recorded_by_fkey : FOREIGN KEY (recorded_by) REFERENCES auth.users(id)
+- attendance_justifications / attendance_justifications_attendance_record_id_fkey : FOREIGN KEY (attendance_record_id) REFERENCES attendance_records(id) ON DELETE CASCADE
+- attendance_justifications / attendance_justifications_reviewed_by_fkey : FOREIGN KEY (reviewed_by) REFERENCES profiles(id)
+- attendance_justifications / attendance_justifications_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- attendance_justifications / attendance_justifications_submitted_by_fkey : FOREIGN KEY (submitted_by) REFERENCES profiles(id)
+- attendance_records / attendance_records_academic_year_id_fkey : FOREIGN KEY (academic_year_id) REFERENCES academic_years(id) ON DELETE CASCADE
+- attendance_records / attendance_records_class_id_fkey : FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE CASCADE
+- attendance_records / attendance_records_recorded_by_fkey : FOREIGN KEY (recorded_by) REFERENCES profiles(id)
+- attendance_records / attendance_records_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- attendance_records / attendance_records_timetable_slot_id_fkey : FOREIGN KEY (timetable_slot_id) REFERENCES timetable_slots(id) ON DELETE SET NULL
+- audit_logs / audit_logs_actor_user_id_fkey : FOREIGN KEY (actor_user_id) REFERENCES profiles(id)
+- bus_assignments / bus_assignments_line_id_fkey : FOREIGN KEY (line_id) REFERENCES bus_lines(id) ON DELETE CASCADE
+- bus_assignments / bus_assignments_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- bus_assignments / bus_assignments_stop_id_fkey : FOREIGN KEY (stop_id) REFERENCES bus_stops(id) ON DELETE SET NULL
+- bus_assignments / bus_assignments_student_id_fkey : FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+- bus_lines / bus_lines_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- bus_stops / bus_stops_line_id_fkey : FOREIGN KEY (line_id) REFERENCES bus_lines(id) ON DELETE CASCADE
+- bus_stops / bus_stops_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- canteen_attendance / canteen_attendance_recorded_by_fkey : FOREIGN KEY (recorded_by) REFERENCES auth.users(id) ON DELETE SET NULL
+- canteen_attendance / canteen_attendance_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- canteen_plans / canteen_plans_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- canteen_reservations / canteen_reservations_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- class_subject_coefficients / class_subject_coefficients_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- class_subject_coefficients / class_subject_coefficients_subject_id_fkey : FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE
+- class_subject_coefficients / class_subject_coefficients_teacher_user_id_fkey : FOREIGN KEY (teacher_user_id) REFERENCES profiles(id) ON DELETE SET NULL
+- class_subjects / v1_class_subject_class_tenant : FOREIGN KEY (class_id, school_id) REFERENCES classes(id, school_id)
+- class_subjects / v1_class_subject_subject_tenant : FOREIGN KEY (subject_id, school_id) REFERENCES subjects(id, school_id)
+- class_subjects / v1_class_subject_teacher_tenant : FOREIGN KEY (teacher_id, school_id) REFERENCES teachers(id, school_id)
+- classes / classes_academic_year_id_fkey : FOREIGN KEY (academic_year_id) REFERENCES academic_years(id) ON DELETE RESTRICT
+- classes / classes_homeroom_teacher_id_fkey : FOREIGN KEY (homeroom_teacher_id) REFERENCES profiles(id)
+- classes / v2_class_year_school : FOREIGN KEY (academic_year_id, school_id) REFERENCES academic_years(id, school_id)
+- competency_assessments / competency_assessments_assessed_by_fkey : FOREIGN KEY (assessed_by) REFERENCES profiles(id)
+- competency_assessments / competency_assessments_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- competency_assessments / competency_assessments_student_id_fkey : FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+- competency_assessments / competency_assessments_subject_id_fkey : FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE
+- delegations / delegations_delegate_user_id_fkey : FOREIGN KEY (delegate_user_id) REFERENCES profiles(id)
+- delegations / delegations_delegator_user_id_fkey : FOREIGN KEY (delegator_user_id) REFERENCES profiles(id)
+- delegations / delegations_revoked_by_fkey : FOREIGN KEY (revoked_by) REFERENCES profiles(id)
+- delegations / delegations_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- discipline_events / discipline_events_recorded_by_fkey : FOREIGN KEY (recorded_by) REFERENCES profiles(id)
+- discipline_events / discipline_events_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- discipline_events / discipline_events_student_id_fkey : FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+- enrollments / enrollments_academic_year_id_fkey : FOREIGN KEY (academic_year_id) REFERENCES academic_years(id) ON DELETE RESTRICT
+- enrollments / enrollments_class_id_fkey : FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE RESTRICT
+- enrollments / enrollments_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- evaluations / evaluations_academic_year_id_fkey : FOREIGN KEY (academic_year_id) REFERENCES academic_years(id) ON DELETE CASCADE
+- evaluations / evaluations_class_id_fkey : FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE CASCADE
+- evaluations / evaluations_subject_id_fkey : FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE
+- evaluations / evaluations_teacher_user_id_fkey : FOREIGN KEY (teacher_user_id) REFERENCES profiles(id) ON DELETE SET NULL
+- evaluations / v1_evaluation_class_same_school : FOREIGN KEY (class_id, school_id) REFERENCES classes(id, school_id)
+- evaluations / v1_evaluation_subject_same_school : FOREIGN KEY (subject_id, school_id) REFERENCES subjects(id, school_id)
+- fee_class_prices / fee_class_prices_class_id_fkey : FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE CASCADE
+- grade_entries / grade_entries_entered_by_fkey : FOREIGN KEY (entered_by) REFERENCES profiles(id)
+- grade_entries / grade_entries_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- grade_entries / grade_entries_student_id_fkey : FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+- grades / grades_student_id_fkey : FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+- grades / v1_grade_evaluation_same_school : FOREIGN KEY (evaluation_id, school_id) REFERENCES evaluations(id, school_id)
+- grades / v1_grade_student_same_school : FOREIGN KEY (student_id, school_id) REFERENCES students(id, school_id)
+- guardian_relationships / guardian_relationships_student_id_fkey : FOREIGN KEY (student_id) REFERENCES students(id)
+- guardians / guardians_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- guardians / guardians_user_id_fkey : FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE SET NULL
+- homework_assignments / homework_assignments_class_id_fkey : FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE CASCADE
+- homework_assignments / homework_assignments_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- homework_assignments / homework_assignments_subject_id_fkey : FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE
+- homework_assignments / homework_assignments_teacher_user_id_fkey : FOREIGN KEY (teacher_user_id) REFERENCES profiles(id)
+- homework_submissions / homework_submissions_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- homework_submissions / homework_submissions_student_id_fkey : FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+- hr_employees / hr_employees_user_id_fkey : FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE SET NULL
+- hr_leaves / hr_leaves_approved_by_fkey : FOREIGN KEY (approved_by) REFERENCES profiles(id)
+- hr_leaves / hr_leaves_employee_id_fkey : FOREIGN KEY (employee_id) REFERENCES hr_employees(id) ON DELETE CASCADE
+- hr_leaves / hr_leaves_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- invoices / invoices_fee_type_id_fkey : FOREIGN KEY (fee_type_id) REFERENCES fee_types(id) ON DELETE SET NULL
+- invoices / v1_invoice_fee_same_school : FOREIGN KEY (fee_type_id, school_id) REFERENCES fee_types(id, school_id)
+- invoices / v1_invoice_student_same_school : FOREIGN KEY (student_id, school_id) REFERENCES students(id, school_id)
+- library_books / library_books_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- library_loans / library_loans_book_id_fkey : FOREIGN KEY (book_id) REFERENCES library_books(id) ON DELETE CASCADE
+- library_loans / library_loans_borrower_profile_id_fkey : FOREIGN KEY (borrower_profile_id) REFERENCES profiles(id) ON DELETE CASCADE
+- library_loans / library_loans_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- massar_import_batches / massar_import_batches_academic_year_id_fkey : FOREIGN KEY (academic_year_id) REFERENCES academic_years(id) ON DELETE CASCADE
+- massar_import_batches / massar_import_batches_created_by_fkey : FOREIGN KEY (created_by) REFERENCES profiles(id)
+- massar_import_batches / massar_import_batches_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- memberships / memberships_role_id_fkey : FOREIGN KEY (role_id) REFERENCES school_roles(id) ON DELETE RESTRICT
+- memberships / memberships_user_id_fkey : FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE CASCADE
+- memberships / v2_membership_role_school : FOREIGN KEY (role_id, school_id) REFERENCES school_roles(id, school_id)
+- messages / messages_recipient_user_id_fkey : FOREIGN KEY (recipient_user_id) REFERENCES profiles(id)
+- messages / messages_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- messages / messages_sender_user_id_fkey : FOREIGN KEY (sender_user_id) REFERENCES profiles(id)
+- notifications_log / notifications_log_read_by_fkey : FOREIGN KEY (read_by) REFERENCES auth.users(id) ON DELETE SET NULL
+- notifications_log / notifications_log_student_id_fkey : FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+- payments / payments_recorded_by_fkey : FOREIGN KEY (recorded_by) REFERENCES auth.users(id)
+- payments / v1_payment_invoice_same_school : FOREIGN KEY (invoice_id, school_id) REFERENCES invoices(id, school_id)
+- platform_admins / platform_admins_granted_by_fkey : FOREIGN KEY (granted_by) REFERENCES profiles(id)
+- platform_billing_documents / platform_billing_documents_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id)
+- platform_billing_documents / platform_billing_documents_subscription_id_fkey : FOREIGN KEY (subscription_id) REFERENCES platform_subscriptions(id)
+- platform_subscriptions / platform_subscriptions_plan_id_fkey : FOREIGN KEY (plan_id) REFERENCES platform_plans(id)
+- platform_subscriptions / platform_subscriptions_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id)
+- profiles / profiles_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- report_card_snapshots / report_card_snapshots_academic_year_id_fkey : FOREIGN KEY (academic_year_id) REFERENCES academic_years(id) ON DELETE CASCADE
+- report_card_snapshots / report_card_snapshots_class_id_fkey : FOREIGN KEY (class_id) REFERENCES classes(id) ON DELETE CASCADE
+- report_card_snapshots / report_card_snapshots_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- report_card_snapshots / report_card_snapshots_visa_signed_by_fkey : FOREIGN KEY (visa_signed_by) REFERENCES profiles(id)
+- saas_commercial_agreements / saas_commercial_agreements_created_by_fkey : FOREIGN KEY (created_by) REFERENCES profiles(id) ON DELETE RESTRICT
+- saas_commercial_agreements / saas_commercial_agreements_plan_id_fkey : FOREIGN KEY (plan_id) REFERENCES saas_plans(id) ON DELETE RESTRICT
+- saas_commercial_agreements / saas_commercial_agreements_validated_by_fkey : FOREIGN KEY (validated_by) REFERENCES profiles(id) ON DELETE RESTRICT
+- saas_invoices / saas_invoices_agreement_id_fkey : FOREIGN KEY (agreement_id) REFERENCES saas_commercial_agreements(id) ON DELETE RESTRICT
+- saas_invoices / saas_invoices_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE RESTRICT
+- saas_invoices / saas_invoices_subscription_id_fkey : FOREIGN KEY (subscription_id) REFERENCES saas_subscriptions(id) ON DELETE RESTRICT
+- saas_owner_invitations / saas_owner_invitations_accepted_user_id_fkey : FOREIGN KEY (accepted_user_id) REFERENCES profiles(id) ON DELETE RESTRICT
+- saas_owner_invitations / saas_owner_invitations_invited_by_fkey : FOREIGN KEY (invited_by) REFERENCES profiles(id) ON DELETE RESTRICT
+- saas_payments / saas_payments_recorded_by_fkey : FOREIGN KEY (recorded_by) REFERENCES profiles(id)
+- saas_payments / saas_payments_saas_invoice_id_fkey : FOREIGN KEY (saas_invoice_id) REFERENCES saas_invoices(id) ON DELETE RESTRICT
+- saas_prospect_events / saas_prospect_events_actor_user_id_fkey : FOREIGN KEY (actor_user_id) REFERENCES profiles(id) ON DELETE RESTRICT
+- saas_prospects / saas_prospects_assigned_to_fkey : FOREIGN KEY (assigned_to) REFERENCES profiles(id)
+- saas_prospects / saas_prospects_converted_school_id_fkey : FOREIGN KEY (converted_school_id) REFERENCES schools(id) ON DELETE RESTRICT
+- saas_subscriptions / saas_subscriptions_agreement_id_fkey : FOREIGN KEY (agreement_id) REFERENCES saas_commercial_agreements(id) ON DELETE RESTRICT
+- saas_subscriptions / saas_subscriptions_plan_id_fkey : FOREIGN KEY (plan_id) REFERENCES saas_plans(id) ON DELETE RESTRICT
+- saas_subscriptions / saas_subscriptions_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE RESTRICT
+- saas_support_tickets / saas_support_tickets_assigned_to_fkey : FOREIGN KEY (assigned_to) REFERENCES profiles(id)
+- saas_support_tickets / saas_support_tickets_created_by_fkey : FOREIGN KEY (created_by) REFERENCES profiles(id)
+- saas_support_tickets / saas_support_tickets_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE SET NULL
+- school_branding / school_branding_updated_by_fkey : FOREIGN KEY (updated_by) REFERENCES auth.users(id)
+- school_cash_registers / school_cash_registers_closed_by_fkey : FOREIGN KEY (closed_by) REFERENCES profiles(id)
+- school_cash_registers / school_cash_registers_opened_by_fkey : FOREIGN KEY (opened_by) REFERENCES profiles(id)
+- school_cash_registers / school_cash_registers_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- school_document_grants / school_document_grants_granted_by_fkey : FOREIGN KEY (granted_by) REFERENCES auth.users(id)
+- school_document_grants / school_document_grants_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- school_document_grants / school_document_grants_user_id_fkey : FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+- school_documents / school_documents_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- school_documents / school_documents_uploaded_by_fkey : FOREIGN KEY (uploaded_by) REFERENCES profiles(id)
+- school_expenses / school_expenses_approved_by_fkey : FOREIGN KEY (approved_by) REFERENCES profiles(id)
+- school_expenses / school_expenses_requested_by_fkey : FOREIGN KEY (requested_by) REFERENCES profiles(id)
+- school_expenses / school_expenses_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- school_fee_schedules / school_fee_schedules_academic_year_id_fkey : FOREIGN KEY (academic_year_id) REFERENCES academic_years(id) ON DELETE CASCADE
+- school_fee_schedules / school_fee_schedules_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- school_groups / school_groups_owner_user_id_fkey : FOREIGN KEY (owner_user_id) REFERENCES profiles(id)
+- school_invoices / school_invoices_academic_year_id_fkey : FOREIGN KEY (academic_year_id) REFERENCES academic_years(id) ON DELETE RESTRICT
+- school_invoices / school_invoices_fee_schedule_id_fkey : FOREIGN KEY (fee_schedule_id) REFERENCES school_fee_schedules(id)
+- school_invoices / school_invoices_origin_invoice_id_fkey : FOREIGN KEY (origin_invoice_id) REFERENCES school_invoices(id)
+- school_invoices / school_invoices_student_id_fkey : FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE RESTRICT
+- school_membership_audit / school_membership_audit_changed_by_fkey : FOREIGN KEY (changed_by) REFERENCES auth.users(id)
+- school_membership_audit / school_membership_audit_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id)
+- school_membership_audit / school_membership_audit_target_user_id_fkey : FOREIGN KEY (target_user_id) REFERENCES auth.users(id)
+- school_payments / school_payments_invoice_id_fkey : FOREIGN KEY (invoice_id) REFERENCES school_invoices(id) ON DELETE RESTRICT
+- school_payments / school_payments_recorded_by_fkey : FOREIGN KEY (recorded_by) REFERENCES profiles(id)
+- school_scholarships / school_scholarships_academic_year_id_fkey : FOREIGN KEY (academic_year_id) REFERENCES academic_years(id) ON DELETE CASCADE
+- school_scholarships / school_scholarships_approved_by_fkey : FOREIGN KEY (approved_by) REFERENCES profiles(id)
+- school_scholarships / school_scholarships_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- school_scholarships / school_scholarships_student_id_fkey : FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+- school_tasks / school_tasks_assigned_to_fkey : FOREIGN KEY (assigned_to) REFERENCES profiles(id)
+- school_tasks / school_tasks_assignee_user_id_fkey : FOREIGN KEY (assignee_user_id) REFERENCES profiles(id) ON DELETE SET NULL
+- school_tasks / school_tasks_created_by_fkey : FOREIGN KEY (created_by) REFERENCES profiles(id)
+- schools / schools_group_id_fkey : FOREIGN KEY (group_id) REFERENCES school_groups(id) ON DELETE SET NULL
+- schools / schools_owner_user_id_fkey : FOREIGN KEY (owner_user_id) REFERENCES profiles(id)
+- student_canteen_subscriptions / student_canteen_subscriptions_plan_id_fkey : FOREIGN KEY (plan_id) REFERENCES canteen_plans(id) ON DELETE SET NULL
+- student_canteen_subscriptions / student_canteen_subscriptions_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- student_canteen_subscriptions / student_canteen_subscriptions_student_id_fkey : FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+- student_enrollments / enrollment_class_same_school : FOREIGN KEY (class_id, school_id) REFERENCES classes(id, school_id)
+- student_enrollments / enrollment_student_same_school : FOREIGN KEY (student_id, school_id) REFERENCES students(id, school_id)
+- student_enrollments / student_enrollments_class_id_fkey : FOREIGN KEY (class_id) REFERENCES classes(id)
+- student_guardians / student_guardians_guardian_id_fkey : FOREIGN KEY (guardian_id) REFERENCES guardians(id) ON DELETE CASCADE
+- student_guardians / student_guardians_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- students / students_user_id_fkey : FOREIGN KEY (user_id) REFERENCES profiles(id) ON DELETE SET NULL
+- students / v1_student_class_same_school : FOREIGN KEY (class_id, school_id) REFERENCES classes(id, school_id)
+- teachers / teachers_user_id_fkey : FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL
+- timetable_slots / timetable_slots_academic_year_id_fkey : FOREIGN KEY (academic_year_id) REFERENCES academic_years(id) ON DELETE CASCADE
+- timetable_slots / timetable_slots_subject_id_fkey : FOREIGN KEY (subject_id) REFERENCES subjects(id) ON DELETE CASCADE
+- timetable_slots / timetable_slots_teacher_user_id_fkey : FOREIGN KEY (teacher_user_id) REFERENCES profiles(id) ON DELETE SET NULL
+- transport_enrollments / transport_enrollments_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id) ON DELETE CASCADE
+- transport_enrollments / transport_enrollments_student_id_fkey : FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE
+- v1_grade_revisions / v1_grade_revisions_changed_by_fkey : FOREIGN KEY (changed_by) REFERENCES auth.users(id)
+- v1_grade_revisions / v1_grade_revisions_grade_id_fkey : FOREIGN KEY (grade_id) REFERENCES grades(id)
+- v1_grade_revisions / v1_grade_revisions_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id)
+- v1_platform_school_audit / v1_platform_school_audit_actor_id_fkey : FOREIGN KEY (actor_id) REFERENCES auth.users(id)
+- v1_platform_school_audit / v1_platform_school_audit_school_id_fkey : FOREIGN KEY (school_id) REFERENCES schools(id)
+- v2_platform_audit / v2_platform_audit_actor_id_fkey : FOREIGN KEY (actor_id) REFERENCES auth.users(id)
+
+### 4.2 — Index redondants potentiels (P2)
+
+Trois paires détectées par égalité des clés, méthode, classes, collations, options, unicité, expressions et prédicat. Vérifier INCLUDE, dépendances FK, contraintes, validité et usage avant suppression ; privilégier la conservation des index supportant les contraintes. Ne jamais DROP CASCADE pour ce nettoyage.
+
+- academic_years / academic_year_one_active_school : CREATE UNIQUE INDEX academic_year_one_active_school ON public.academic_years USING btree (school_id) WHERE (status = 'active'::text) ; contraintes liées : aucune recensée
+- academic_years / academic_years_id_school_id_key : CREATE UNIQUE INDEX academic_years_id_school_id_key ON public.academic_years USING btree (id, school_id) ; contraintes liées : academic_years_id_school_id_key, v2_class_year_school, student_enrollments_academic_year_id_school_id_fkey
+- academic_years / v2_one_active_year : CREATE UNIQUE INDEX v2_one_active_year ON public.academic_years USING btree (school_id) WHERE (status = 'active'::text) ; contraintes liées : aucune recensée
+- academic_years / v2_year_school_unique : CREATE UNIQUE INDEX v2_year_school_unique ON public.academic_years USING btree (id, school_id) ; contraintes liées : v2_year_school_unique
+- invoices / invoices_school_reference_idx : CREATE UNIQUE INDEX invoices_school_reference_idx ON public.invoices USING btree (school_id, reference) WHERE (reference IS NOT NULL) ; contraintes liées : aucune recensée
+- invoices / invoices_school_reference_unique : CREATE UNIQUE INDEX invoices_school_reference_unique ON public.invoices USING btree (school_id, reference) WHERE (reference IS NOT NULL) ; contraintes liées : aucune recensée
+
+### 4.3 — Coexistence structurelle des adhésions (P0)
+
+- school_memberships : user_id, school_id, role textuel, status, effective_from/effective_to ; modèle historique.
+- memberships : user_id, school_id, role_id, status, assigned_class_ids, assigned_subject_ids ; modèle normalisé avec school_roles (code, origin, route, label, is_sensitive) et role_permissions (role_id, permission_code, scope_rule).
+- Risque : divergence de statut, dates, rôle et périmètre entre chemins d'autorisation. Coexistence confirmée par schéma ; duplication effective des lignes ou usage exclusif non démontrés.
+- Cible proposée, à valider : memberships + school_roles + role_permissions, préserver les dates d'effet et les affectations ; inventorier tous les consommateurs SQL/RLS/UI, établir correspondance des rôles par école, contrôler conflits et orphelins par agrégats, migrer de manière idempotente, comparer les droits avant/après, basculer les lecteurs puis retirer l'ancien modèle seulement après recette et sauvegarde. Aucun retrait immédiat.
+
+### 4.4 — Coexistence SaaS (P1, P0 si divergence financière)
+
+| Historique | Cible candidate | Écart |
+|---|---|---|
+| platform_plans | saas_plans | prix mensuel MAD vs cents, cycle, modules, plafond élèves |
+| platform_subscriptions | saas_subscriptions | dates, révision, renouvellement, devise, accord commercial |
+| platform_billing_documents | saas_invoices | montant MAD vs cents, période, payé, devise, accord |
+
+platform_admins n'a pas d'équivalent saas_* évident : conserver comme référentiel d'autorité jusqu'à preuve contraire. saas_payments, saas_commercial_agreements, saas_prospects, saas_prospect_events, saas_owner_invitations, saas_invitation_send_reservations, saas_support_tickets étendent le domaine et ne sont pas des doublons automatiques. Les deux familles existent ; équivalence des données et consommateurs non prouvée. Cible proposée saas_* pour commerce/facturation : cartographier FK et usages, convertir MAD en cents avec règle d'arrondi explicite, préserver références et historiques, rapprocher soldes et devises, vérifier idempotence, basculer progressivement ; ne pas mélanger avec school_invoices/school_payments.
+
+### 4.5 — Fonctions sensibles et droits (P0/P1/P2)
+
+77 SECURITY DEFINER sur 210 routines ; 3 EXECUTE anon effectifs. Lecture des trois corps SQL :
+
+- P0 sms_create_school_invoice : search_path vide ; refuse auth.uid() null avec 42501, exige v4_has_role(owner,director,finance,school_admin) et module M05, vérifie élève et année de la même école, montant positif, compteur atomique via upsert. Exposition anon confirmée, contournement non démontré. Recommander REVOKE EXECUTE de PUBLIC et anon sur signature exacte, GRANT aux seuls rôles nécessaires après validation ; vérifier v4_has_role, v4_module_enabled, tests HTTP anon/parent/finance/tenant étranger et concurrence. Arbitrer school_admin selon matrice validée.
+- P1 v3_submit_saas_prospect : insertion publique dans saas_prospects, contrôle minimal de longueur du nom école et email, search_path public. Si accès public voulu, conserver uniquement après validation stricte des champs, limites de taille, anti-abus/rate limiting côté entrée, confidentialité et tests ; sinon retirer EXECUTE anon.
+- P2 v3_branding_public : search_path vide, slug borné, école active, retourne branding et identifiants publics. Vérifier que seules données publiées sont exposées et que le fallback logo/couleurs est autorisé ; tester écoles inactives et slug invalide. Ne pas révoquer automatiquement si nécessaire au portail public.
+
+25 SECURITY DEFINER avec search_path=public constatées par requête dédiée ; durcir vers chemin vide et qualification explicite après revue des dépendances, contrôler CREATE sur schéma public et tests de non-régression. Liste issue de l'inventaire : _saas_actor_profile_id, has_school_membership, has_school_role, is_aal2_verified, is_parent_of_student, is_platform_admin, is_school_admin, is_school_manager, is_school_member, is_school_owner, is_school_staff, is_staff_member, is_student_self, record_payment, saas_complete_invitation_send, saas_convert_prospect_to_school, saas_create_subscription_with_invoice, saas_manage_owner_invitation, saas_record_payment, saas_release_invitation_send, saas_reserve_invitation_send, saas_transition_school_status, tg_guard_school_activation, tg_seed_default_school_roles, v3_submit_saas_prospect. Aucun search_path local absent parmi les 77 ; configuration présente ne suffit pas. Les autres corps sensibles (finance, autorisation, délégations, invitations) restent à auditer en REF-004 ; pas de certification d'exploitabilité.
+
+### 4.6 — Registre priorisé et plan de nettoyage
+
+| Priorité | Dette | Action / preuve de sortie |
+|---|---|---|
+| P0 | 23 versions DEV seules, 2 Git seules | comparer statements et définitions effectives, sauvegarde, réconciliation revue ; ne pas réparer l'historique à l'aveugle |
+| P0 | Double adhésion | modèle canonique validé, tests de parité des droits et isolation inter-écoles |
+| P0 | RPC facture accessible anon | revue des helpers, moindre privilège, tests HTTP négatifs et concurrence |
+| P0 | Finance SaaS/scolaire et caisse | vérifier atomicité, idempotence, soldes et migration caisse manquante ; tests authentifiés |
+| P1 | 186 FK sans couverture | mesurer et indexer selon charge, vérifier plans |
+| P1 | 25 search_path public | revue des corps, qualification et droits CREATE, tests |
+| P1 | Double modèle SaaS | rapprochement financier et bascule contrôlée |
+| P1 | Prospection publique | validation, anti-abus, tests |
+| P2 | 3 paires d'index | vérifier dépendances puis retirer uniquement les index inutiles |
+| P2 | Branding public | vérifier contrat de publication et minimisation |
+| P3 | Documentation et conventions | nomenclature, dictionnaire des données, automatiser contrôle drift et inventaire |
+
+Ordre proposé : sauvegarde et preuve de restauration, réconciliation des migrations, sécurité/adhésions, rapprochement financier, index et nettoyage, recette complète. Aucune correction exécutée. Les doublons de lignes, CHECK/defaults/triggers et dépendances applicatives exhaustives ne sont pas certifiés par cet audit de métadonnées.
+
+## 6. Consolidation REF-003-E
+
+Compteurs live : 95 tables, 210 routines, 359 politiques publiques. Inventaire publié : 95 tables, 210 OID, 76 fichiers Git/97 versions DEV comparés, 186 FK signalées, 3 paires d'index, coexistences structurelles et registre priorisé. Clôture documentaire du périmètre REF-003, pas GO production. REF-004 doit analyser les politiques, rôles, permissions et corps sensibles. Aucun changement Supabase ni applicatif.
 
 ## 5. Limites
 
-Extraction paginée de métadonnées, sans snapshot transactionnel commun ; vérifier les compteurs en clôture. Les CHECK, defaults, triggers et politiques détaillées ne sont pas inclus. Aucun changement applicatif ou SQL. REF-003 non clôturée.
+Extraction paginée de métadonnées, sans snapshot transactionnel commun ; vérifier les compteurs en clôture. Les CHECK, defaults, triggers et politiques détaillées ne sont pas inclus. Aucun changement applicatif ou SQL. REF-003 clôturée sur le périmètre documentaire ; réserves ci-dessus.
