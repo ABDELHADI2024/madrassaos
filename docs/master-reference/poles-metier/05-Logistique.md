@@ -311,7 +311,7 @@ Sources supplémentaires : logistics/infirmary/page.tsx, activities/page.tsx, fa
 | 24 | LOG-AST-02 | Affectation des actifs | Maquette | 12 % |
 | 25 | LOG-AST-03 | Maintenance et réparations | Maquette | 16 % |
 | 26 | LOG-AST-04 | Amortissements et sorties | Absent | 0 % |
-| 27 | LOG-FAC-01 | Salles et réservations | Partiel | 57 % |
+| 27 | LOG-FAC-01 | Salles et réservations | Partiel | 47 % |
 | 28 | LOG-FAC-02 | Maintenance bâtiments | Maquette | 12 % |
 | 29 | LOG-FAC-03 | Incidents de sécurité | Absent | 0 % |
 | 30 | LOG-FAC-04 | Visiteurs et accès physiques | Absent | 0 % |
@@ -496,8 +496,8 @@ Sources supplémentaires : logistics/infirmary/page.tsx, activities/page.tsx, fa
 
 - Catalogue : implemented ; route /school/logistics/facilities. État réel : Partiel. Historique : PARTIAL.
 - Objectif : Salles et réservations, service scolaire isolé par établissement.
-- Score : **57 %** (UI 16/20, logique 14/30, persistance 18/25, sécurité 9/15, recette 0/10).
-- Preuve code : facilities/page.tsx génère trois salles par bâtiment mock avec prochaines réservations fixes ; bouton Nouvelle réservation sans action ; workspace/actions.ts CRUD room distinct.
+- Score : **47 %** (UI 16/20, logique 10/30, persistance 12/25, sécurité 9/15, recette 0/10).
+- Preuve code : facilities/page.tsx génère trois salles par bâtiment mock avec prochaines réservations fixes ; bouton Nouvelle réservation sans action ; workspace/actions.ts CRUD room distinct mais INSERT/UPDATE utilisent code absent de rooms et INSERT omet type NOT NULL (défaut non vérifié).
 - Données et sécurité : rooms id/school_id/name/capacity/type ; timetable_slots.room_id ; RLS 210–219, aucune table réservation dédiée. Snapshot historique ; droits effectifs non testés.
 - Espaces et permissions cibles : responsable infrastructures, agent habilité, enseignant pour demande salle, direction pour validation ; groupe agrégats non sensibles par défaut, plateforme distincte.
 - Règles et tâches : Réutiliser rooms canonique, site/bâtiment, réservation par intervalle, conflit avec emploi du temps, capacité et droits ; ne pas supprimer salle utilisée.
@@ -570,7 +570,7 @@ Sources supplémentaires : logistics/infirmary/page.tsx, activities/page.tsx, fa
 | LOG2-08 | P1 | Inventaire et affectations fictifs, aucun historique persistant. |
 | LOG2-09 | P1 | Maintenance équipement/bâtiment fictive, aucune liaison dépenses ou indisponibilité. |
 | LOG2-10 | P1 | Amortissement et sortie absents, règles comptables à valider. |
-| LOG2-11 | P0 | Réservations salles fictives, risque de conflit avec timetable_slots ; transaction à construire. |
+| LOG2-11 | P0 | CRUD salles code absent/type omis ; réservations salles fictives, risque de conflit avec timetable_slots ; transaction à construire. |
 | LOG2-12 | P0 | Incidents physiques et visiteurs absents ; contrôle accès et confidentialité à construire. |
 | LOG2-13 | P1 | Activations santé/patrimoine/infrastructures non dédiées ; arbitrage produit. |
 | LOG2-14 | P2 | facilities/page.tsx affiche MAD pour valeur et coût ; remplacer affichage par DH partout, conserver code ISO interne si nécessaire. |
@@ -586,10 +586,10 @@ Sources supplémentaires : logistics/infirmary/page.tsx, activities/page.tsx, fa
 | LOG-HLT | 5 | 16.00 % |
 | LOG-ACT | 4 | 3.25 % |
 | LOG-AST | 4 | 11.00 % |
-| LOG-FAC | 4 | 17.25 % |
-| Total | 30 | 15.60 % |
+| LOG-FAC | 4 | 14.75 % |
+| Total | 30 | 15.27 % |
 
-- Bloc 1 : 19.60 % ; Bloc 2 : 11.60 %.
+- Bloc 1 : 19.60 % ; Bloc 2 : 10.93 %.
 - États : 13 partiels, 9 maquettes, 8 absents ; aucun PASS E2E.
 - Registre consolidé : 30 entrées, 17 P0, 11 P1, 2 P2 (priorités proposées, pas des exploits démontrés).
 - Couverture 30/30, globale 176/244 (72,13 %), 5/9 pôles clôturés.
