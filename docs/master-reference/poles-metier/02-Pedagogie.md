@@ -736,4 +736,412 @@ Ces écarts sont établis par comparaison statique Git/snapshot REF003, sans nou
 
 ## Bloc 3/3 — Sous-modules 41 à 60
 
-En attente.
+Baseline et grille identiques aux blocs précédents. Sources ciblées : apps/web/src/app/school/academics/{competencies,exams}/page.tsx, school/discipline/page.tsx, school/homework/page.tsx, portal/student/{page,actions}.tsx/ts, portal/teacher/homework/page.tsx et portal/teacher/actions.ts ; inventaires REF003/004. Aucun test ni nouvelle connexion DEV.
+
+| N° | ID | Libellé | État | Score |
+|---:|---|---|---|---:|
+| 41 | PED-CMP-03 | Progression individuelle | Partiel | 36 % |
+| 42 | PED-CMP-04 | Bilans sans notes | Partiel | 20 % |
+| 43 | PED-EXM-01 | Calendrier des épreuves | Maquette | 16 % |
+| 44 | PED-EXM-02 | Convocations | Maquette | 14 % |
+| 45 | PED-EXM-03 | Placement en salle | Maquette | 15 % |
+| 46 | PED-EXM-04 | Anonymat des copies | Maquette | 10 % |
+| 47 | PED-EXM-05 | Résultats et procès-verbaux | Maquette | 12 % |
+| 48 | PED-LMS-01 | Ressources et vidéos | Absent | 0 % |
+| 49 | PED-LMS-02 | Quiz et exercices | Partiel | 24 % |
+| 50 | PED-LMS-03 | Dépôt de travaux | Partiel | 30 % |
+| 51 | PED-LMS-04 | Correction et feedback | Partiel | 17 % |
+| 52 | PED-LMS-05 | Suivi d'apprentissage | Partiel | 17 % |
+| 53 | PED-DIS-01 | Incidents et avertissements | Partiel | 59 % |
+| 54 | PED-DIS-02 | Sanctions et recours | Partiel | 33 % |
+| 55 | PED-DIS-03 | Récompenses et distinctions | Partiel | 36 % |
+| 56 | PED-DIS-04 | Suivi éducatif | Partiel | 20 % |
+| 57 | PED-ORI-01 | Entretiens et conseils | Absent | 0 % |
+| 58 | PED-ORI-02 | Parcours d'orientation | Absent | 0 % |
+| 59 | PED-ORI-03 | Accompagnement individualisé | Absent | 0 % |
+| 60 | PED-ORI-04 | Suivi des décisions | Absent | 0 % |
+
+Moyenne bloc : 17.95 %. Aucun PASS E2E.
+
+### 41. PED-CMP-03 — Progression individuelle
+
+- Module : PED-CMP ; statut TS : partial ; route : /school/academics/competencies ; état réel : Partiel.
+- Historique :  /  PED  /  PED-CMP  /  PED-CMP-03  /  Progression individuelle  /  partial  /  Oui  /  Partielle  /  Partielle  /  Partielle  /  Non  /  PARTIAL  /  ; non assimilé à preuve actuelle.
+- Objectif : Progression individuelle, dans le périmètre école/année/classe et acteur autorisés.
+- Score : **36 %** (UI 9/20, logique 7/30, persistance 15/25, autorisation 5/15, recette 0/10).
+- Code : academics/competencies/page.tsx : liste chronologique réelle mais rendu sans nom élève/matière. Chemins relatifs apps/web/src/app/ (academics/ et homework/discipline sous school/).
+- Tables/RPC : competency_assessments. Politiques REF004 associées aux tables citées : 90, 91 ; aucune preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné ; direction pédagogique ; famille bilan publié. Interrupteur M03 ; dépendances M01 et, pour M03, M02 ; contrôle serveur à vérifier.
+- Écarts et travaux : Historique par élève/matière/année, référentiel stable, comparaison périodes et visualisation.
+- Dépendances : identité, tenant, année, inscriptions, permissions et audit ; référentiel compétences et évaluations.
+- Pièces jointes : besoin à arbitrer, aucun upload obligatoire démontré.
+- Notifications cibles : bilan publié ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Deux périodes du même élève, progression correcte et refus hors périmètre. Non exécutée.
+- LOTS : 07, 02, 03, 14, 16 ; 09/10/11/13/15 selon portail, notifications, documents et mobile.
+
+### 42. PED-CMP-04 — Bilans sans notes
+
+- Module : PED-CMP ; statut TS : partial ; route : /school/academics/competencies ; état réel : Partiel.
+- Historique :  /  PED  /  PED-CMP  /  PED-CMP-04  /  Bilans sans notes  /  partial  /  Oui  /  Partielle  /  Partielle  /  Partielle  /  Non  /  PARTIAL  /  ; non assimilé à preuve actuelle.
+- Objectif : Bilans sans notes, dans le périmètre école/année/classe et acteur autorisés.
+- Score : **20 %** (UI 5/20, logique 3/30, persistance 8/25, autorisation 4/15, recette 0/10).
+- Code : academics/competencies/page.tsx : niveaux qualitatifs et liste, pas bilan agrégé. Chemins relatifs apps/web/src/app/ (academics/ et homework/discipline sous school/).
+- Tables/RPC : competency_assessments. Politiques REF004 associées aux tables citées : 90, 91 ; aucune preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné ; direction pédagogique ; famille bilan publié. Interrupteur M03 ; dépendances M01 et, pour M03, M02 ; contrôle serveur à vérifier.
+- Écarts et travaux : Bilan qualitatif versionné, validation, publication et PDF.
+- Dépendances : identité, tenant, année, inscriptions, permissions et audit ; référentiel compétences et évaluations.
+- Pièces jointes : documents privés selon besoin métier, validation type/taille et accès signé ; non démontré.
+- Notifications cibles : bilan publié ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Générer bilan sans notes, valider puis publier à famille autorisée. Non exécutée.
+- LOTS : 07, 02, 03, 14, 16 ; 09/10/11/13/15 selon portail, notifications, documents et mobile.
+
+### 43. PED-EXM-01 — Calendrier des épreuves
+
+- Module : PED-EXM ; statut TS : partial ; route : /school/academics/exams ; état réel : Maquette.
+- Historique :  /  PED  /  PED-EXM  /  PED-EXM-01  /  Calendrier des épreuves  /  partial  /  Non  /  Partielle  /  Partielle  /  Partielle  /  Non  /  PARTIAL  /  ; non assimilé à preuve actuelle.
+- Objectif : Calendrier des épreuves, dans le périmètre école/année/classe et acteur autorisés.
+- Score : **16 %** (UI 16/20, logique 0/30, persistance 0/25, autorisation 0/15, recette 0/10).
+- Code : academics/exams/page.tsx : mockExams (6), filtres locaux, bouton Nouvelle épreuve sans action. Chemins relatifs apps/web/src/app/ (academics/ et homework/discipline sous school/).
+- Tables/RPC : aucune table examen dédiée recensée ; evaluations, rooms, timetable_slots fondations. Politiques REF004 associées aux tables citées : 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338 ; aucune preuve d'autorisation effective.
+- Rôles cibles : responsable examens habilité ; surveillant/correcteur périmètre attribué ; direction validation ; famille propre convocation/résultat. Interrupteur M03 ; dépendances M01 et, pour M03, M02 ; contrôle serveur à vérifier.
+- Écarts et travaux : Sessions, épreuves, calendrier, surveillance, conflits, année et tenant.
+- Dépendances : identité, tenant, année, inscriptions, permissions et audit ; salles, planning, évaluations et documents.
+- Pièces jointes : besoin à arbitrer, aucun upload obligatoire démontré.
+- Notifications cibles : convocation/changement/résultat publié ; livraison non vérifiée.
+- Web : maquette à données fictives ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Créer épreuve, recharger, refuser conflit et école étrangère. Non exécutée.
+- LOTS : 07, 02, 03, 14, 16 ; 09/10/11/13/15 selon portail, notifications, documents et mobile.
+
+### 44. PED-EXM-02 — Convocations
+
+- Module : PED-EXM ; statut TS : planned ; route : aucune ; état réel : Maquette.
+- Historique :  /  PED  /  PED-EXM  /  PED-EXM-02  /  Convocations  /  planned  /  Non  /  Non  /  Non  /  Non  /  Non  /  NOT_IMPLEMENTED  /  ; non assimilé à preuve actuelle.
+- Objectif : Convocations, dans le périmètre école/année/classe et acteur autorisés.
+- Score : **14 %** (UI 14/20, logique 0/30, persistance 0/25, autorisation 0/15, recette 0/10).
+- Code : academics/exams/page.tsx : mockSummons (5), filtre et bouton Générer sans action. Chemins relatifs apps/web/src/app/ (academics/ et homework/discipline sous school/).
+- Tables/RPC : aucune table convocation examen dédiée ; students, enrollments, school_documents fondations. Politiques REF004 associées aux tables citées : 98, 99, 100, 249, 250, 251, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311 ; aucune preuve d'autorisation effective.
+- Rôles cibles : responsable examens habilité ; surveillant/correcteur périmètre attribué ; direction validation ; famille propre convocation/résultat. Interrupteur M03 ; dépendances M01 et, pour M03, M02 ; contrôle serveur à vérifier.
+- Écarts et travaux : Génération nominative, PDF privé, envoi et statut réel.
+- Dépendances : identité, tenant, année, inscriptions, permissions et audit ; salles, planning, évaluations et documents.
+- Pièces jointes : documents privés selon besoin métier, validation type/taille et accès signé ; non démontré.
+- Notifications cibles : convocation/changement/résultat publié ; livraison non vérifiée.
+- Web : maquette à données fictives ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Générer convocations des inscrits, télécharger propre document. Non exécutée.
+- LOTS : 07, 02, 03, 14, 16 ; 09/10/11/13/15 selon portail, notifications, documents et mobile.
+
+### 45. PED-EXM-03 — Placement en salle
+
+- Module : PED-EXM ; statut TS : planned ; route : aucune ; état réel : Maquette.
+- Historique :  /  PED  /  PED-EXM  /  PED-EXM-03  /  Placement en salle  /  planned  /  Non  /  Non  /  Non  /  Non  /  Non  /  NOT_IMPLEMENTED  /  ; non assimilé à preuve actuelle.
+- Objectif : Placement en salle, dans le périmètre école/année/classe et acteur autorisés.
+- Score : **15 %** (UI 15/20, logique 0/30, persistance 0/25, autorisation 0/15, recette 0/10).
+- Code : academics/exams/page.tsx : mockSeating (5), taux calculé sur données fictives. Chemins relatifs apps/web/src/app/ (academics/ et homework/discipline sous school/).
+- Tables/RPC : rooms, enrollments fondations ; aucune affectation examen dédiée. Politiques REF004 associées aux tables citées : 98, 99, 100, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219 ; aucune preuve d'autorisation effective.
+- Rôles cibles : responsable examens habilité ; surveillant/correcteur périmètre attribué ; direction validation ; famille propre convocation/résultat. Interrupteur M03 ; dépendances M01 et, pour M03, M02 ; contrôle serveur à vérifier.
+- Écarts et travaux : Allocation atomique, capacité, place unique, accessibilité et publication.
+- Dépendances : identité, tenant, année, inscriptions, permissions et audit ; salles, planning, évaluations et documents.
+- Pièces jointes : besoin à arbitrer, aucun upload obligatoire démontré.
+- Notifications cibles : convocation/changement/résultat publié ; livraison non vérifiée.
+- Web : maquette à données fictives ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Capacité insuffisante refusée, aucune place double. Non exécutée.
+- LOTS : 07, 02, 03, 14, 16 ; 09/10/11/13/15 selon portail, notifications, documents et mobile.
+
+### 46. PED-EXM-04 — Anonymat des copies
+
+- Module : PED-EXM ; statut TS : planned ; route : aucune ; état réel : Maquette.
+- Historique :  /  PED  /  PED-EXM  /  PED-EXM-04  /  Anonymat des copies  /  planned  /  Non  /  Non  /  Non  /  Non  /  Non  /  NOT_IMPLEMENTED  /  ; non assimilé à preuve actuelle.
+- Objectif : Anonymat des copies, dans le périmètre école/année/classe et acteur autorisés.
+- Score : **10 %** (UI 10/20, logique 0/30, persistance 0/25, autorisation 0/15, recette 0/10).
+- Code : academics/exams/page.tsx : étapes textuelles et boutons sans action. Chemins relatifs apps/web/src/app/ (academics/ et homework/discipline sous school/).
+- Tables/RPC : aucun registre anonymat dédié recensé. Politiques REF004 associées aux tables citées : aucune dédiée identifiée ; aucune preuve d'autorisation effective.
+- Rôles cibles : responsable examens habilité ; surveillant/correcteur périmètre attribué ; direction validation ; famille propre convocation/résultat. Interrupteur M03 ; dépendances M01 et, pour M03, M02 ; contrôle serveur à vérifier.
+- Écarts et travaux : Codes uniques opaques, registre séparé, correcteur sans identité, levée auditée.
+- Dépendances : identité, tenant, année, inscriptions, permissions et audit ; salles, planning, évaluations et documents.
+- Pièces jointes : documents privés selon besoin métier, validation type/taille et accès signé ; non démontré.
+- Notifications cibles : convocation/changement/résultat publié ; livraison non vérifiée.
+- Web : maquette à données fictives ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Correcteur ne peut identifier élève, levée réservée et journalisée. Non exécutée.
+- LOTS : 07, 02, 03, 14, 16 ; 09/10/11/13/15 selon portail, notifications, documents et mobile.
+
+### 47. PED-EXM-05 — Résultats et procès-verbaux
+
+- Module : PED-EXM ; statut TS : planned ; route : aucune ; état réel : Maquette.
+- Historique :  /  PED  /  PED-EXM  /  PED-EXM-05  /  Résultats et procès-verbaux  /  planned  /  Non  /  Non  /  Non  /  Non  /  Non  /  NOT_IMPLEMENTED  /  ; non assimilé à preuve actuelle.
+- Objectif : Résultats et procès-verbaux, dans le périmètre école/année/classe et acteur autorisés.
+- Score : **12 %** (UI 12/20, logique 0/30, persistance 0/25, autorisation 0/15, recette 0/10).
+- Code : academics/exams/page.tsx : sessions fictives, options PV et bouton PDF sans action. Chemins relatifs apps/web/src/app/ (academics/ et homework/discipline sous school/).
+- Tables/RPC : evaluations, grade_entries, report_card_snapshots fondations. Politiques REF004 associées aux tables citées : 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 126, 127, 128, 129, 130, 131, 132, 205, 206, 207 ; aucune preuve d'autorisation effective.
+- Rôles cibles : responsable examens habilité ; surveillant/correcteur périmètre attribué ; direction validation ; famille propre convocation/résultat. Interrupteur M03 ; dépendances M01 et, pour M03, M02 ; contrôle serveur à vérifier.
+- Écarts et travaux : Résultats validés, PV versionné, signature et publication distinctes.
+- Dépendances : identité, tenant, année, inscriptions, permissions et audit ; salles, planning, évaluations et documents.
+- Pièces jointes : documents privés selon besoin métier, validation type/taille et accès signé ; non démontré.
+- Notifications cibles : convocation/changement/résultat publié ; livraison non vérifiée.
+- Web : maquette à données fictives ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : PV conforme aux résultats, refus publication non validée. Non exécutée.
+- LOTS : 07, 02, 03, 14, 16 ; 09/10/11/13/15 selon portail, notifications, documents et mobile.
+
+### 48. PED-LMS-01 — Ressources et vidéos
+
+- Module : PED-LMS ; statut TS : planned ; route : aucune ; état réel : Absent.
+- Historique :  /  PED  /  PED-LMS  /  PED-LMS-01  /  Ressources et vidéos  /  planned  /  Non  /  Non  /  Non  /  Non  /  Non  /  NOT_IMPLEMENTED  /  ; non assimilé à preuve actuelle.
+- Objectif : Ressources et vidéos, dans le périmètre école/année/classe et acteur autorisés.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, autorisation 0/15, recette 0/10).
+- Code : aucune route LMS ressources dédiée identifiée ; homework page sans upload. Chemins relatifs apps/web/src/app/ (academics/ et homework/discipline sous school/).
+- Tables/RPC : school_documents et grants fondations génériques. Politiques REF004 associées aux tables citées : 249, 250, 251 ; aucune preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné ; élève classe propre ; parent enfant lié. Interrupteur M03 ; dépendances M01 et, pour M03, M02 ; contrôle serveur à vérifier.
+- Écarts et travaux : Bibliothèque pédagogique, fichiers privés, vidéo, droits classe et accessibilité.
+- Dépendances : identité, tenant, année, inscriptions, permissions et audit ; classes, devoirs, rendus, documents.
+- Pièces jointes : documents privés selon besoin métier, validation type/taille et accès signé ; non démontré.
+- Notifications cibles : ressource, échéance, rendu, correction ; livraison non vérifiée.
+- Web : parcours non identifié ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Publier ressource, lire classe autorisée, refuser autre école. Non exécutée.
+- LOTS : 07, 02, 03, 14, 16 ; 09/10/11/13/15 selon portail, notifications, documents et mobile.
+
+### 49. PED-LMS-02 — Quiz et exercices
+
+- Module : PED-LMS ; statut TS : partial ; route : /school/homework ; état réel : Partiel.
+- Historique :  /  PED  /  PED-LMS  /  PED-LMS-02  /  Quiz et exercices  /  partial  /  Oui  /  Partielle  /  Partielle  /  Partielle  /  Non  /  PARTIAL  /  ; non assimilé à preuve actuelle.
+- Objectif : Quiz et exercices, dans le périmètre école/année/classe et acteur autorisés.
+- Score : **24 %** (UI 7/20, logique 5/30, persistance 8/25, autorisation 4/15, recette 0/10).
+- Code : homework/page.tsx : exercices texte, consignes et échéance ; pas moteur quiz. Chemins relatifs apps/web/src/app/ (academics/ et homework/discipline sous school/).
+- Tables/RPC : homework_assignments. Politiques REF004 associées aux tables citées : 142, 143, 144, 145, 146 ; aucune preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné ; élève classe propre ; parent enfant lié. Interrupteur M03 ; dépendances M01 et, pour M03, M02 ; contrôle serveur à vérifier.
+- Écarts et travaux : Questions, tentatives, correction, barème et feedback ; distinguer devoir libre.
+- Dépendances : identité, tenant, année, inscriptions, permissions et audit ; classes, devoirs, rendus, documents.
+- Pièces jointes : besoin à arbitrer, aucun upload obligatoire démontré.
+- Notifications cibles : ressource, échéance, rendu, correction ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Quiz avec score reproductible et limite tentatives. Non exécutée.
+- LOTS : 07, 02, 03, 14, 16 ; 09/10/11/13/15 selon portail, notifications, documents et mobile.
+
+### 50. PED-LMS-03 — Dépôt de travaux
+
+- Module : PED-LMS ; statut TS : implemented ; route : /school/homework ; état réel : Partiel.
+- Historique :  /  PED  /  PED-LMS  /  PED-LMS-03  /  Dépôt de travaux  /  implemented  /  Oui  /  Oui  /  Oui  /  Oui  /  Oui  /  CODE_VERIFIED  /  ; non assimilé à preuve actuelle.
+- Objectif : Dépôt de travaux, dans le périmètre école/année/classe et acteur autorisés.
+- Score : **30 %** (UI 10/20, logique 10/30, persistance 5/25, autorisation 5/15, recette 0/10).
+- Code : portal/student/page.tsx et actions.ts : formulaire texte et upsert incompatible homework_id. Chemins relatifs apps/web/src/app/ (academics/ et homework/discipline sous school/).
+- Tables/RPC : homework_submissions. Politiques REF004 associées aux tables citées : 147, 148 ; aucune preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné ; élève classe propre ; parent enfant lié. Interrupteur M03 ; dépendances M01 et, pour M03, M02 ; contrôle serveur à vérifier.
+- Écarts et travaux : Utiliser assignment_id, clé unique correcte, statut, upload et vérification inscription.
+- Dépendances : identité, tenant, année, inscriptions, permissions et audit ; classes, devoirs, rendus, documents.
+- Pièces jointes : documents privés selon besoin métier, validation type/taille et accès signé ; non démontré.
+- Notifications cibles : ressource, échéance, rendu, correction ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Rendre texte/fichier, recharger, refuser devoir autre classe. Non exécutée.
+- LOTS : 07, 02, 03, 14, 16 ; 09/10/11/13/15 selon portail, notifications, documents et mobile.
+
+### 51. PED-LMS-04 — Correction et feedback
+
+- Module : PED-LMS ; statut TS : implemented ; route : /school/homework ; état réel : Partiel.
+- Historique :  /  PED  /  PED-LMS  /  PED-LMS-04  /  Correction et feedback  /  implemented  /  Oui  /  Oui  /  Oui  /  Oui  /  Oui  /  CODE_VERIFIED  /  ; non assimilé à preuve actuelle.
+- Objectif : Correction et feedback, dans le périmètre école/année/classe et acteur autorisés.
+- Score : **17 %** (UI 0/20, logique 8/30, persistance 5/25, autorisation 4/15, recette 0/10).
+- Code : portal/teacher/actions.ts gradeHomework : filtre homework_id et écrit graded_by/graded_at absents ; page liste seule. Chemins relatifs apps/web/src/app/ (academics/ et homework/discipline sous school/).
+- Tables/RPC : homework_submissions.teacher_feedback/status. Politiques REF004 associées aux tables citées : 147, 148 ; aucune preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné ; élève classe propre ; parent enfant lié. Interrupteur M03 ; dépendances M01 et, pour M03, M02 ; contrôle serveur à vérifier.
+- Écarts et travaux : Interface correction, schéma compatible, droits enseignant, restitution et historique.
+- Dépendances : identité, tenant, année, inscriptions, permissions et audit ; classes, devoirs, rendus, documents.
+- Pièces jointes : documents privés selon besoin métier, validation type/taille et accès signé ; non démontré.
+- Notifications cibles : ressource, échéance, rendu, correction ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Corriger rendu puis lire feedback côté élève autorisé. Non exécutée.
+- LOTS : 07, 02, 03, 14, 16 ; 09/10/11/13/15 selon portail, notifications, documents et mobile.
+
+### 52. PED-LMS-05 — Suivi d'apprentissage
+
+- Module : PED-LMS ; statut TS : partial ; route : /school/homework ; état réel : Partiel.
+- Historique :  /  PED  /  PED-LMS  /  PED-LMS-05  /  Suivi d'apprentissage  /  partial  /  Oui  /  Partielle  /  Partielle  /  Partielle  /  Non  /  PARTIAL  /  ; non assimilé à preuve actuelle.
+- Objectif : Suivi d'apprentissage, dans le périmètre école/année/classe et acteur autorisés.
+- Score : **17 %** (UI 4/20, logique 3/30, persistance 7/25, autorisation 3/15, recette 0/10).
+- Code : homework/page.tsx et portal/student/page.tsx : listes, pas suivi tentatives ni progression. Chemins relatifs apps/web/src/app/ (academics/ et homework/discipline sous school/).
+- Tables/RPC : homework_assignments, homework_submissions. Politiques REF004 associées aux tables citées : 142, 143, 144, 145, 146, 147, 148 ; aucune preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné ; élève classe propre ; parent enfant lié. Interrupteur M03 ; dépendances M01 et, pour M03, M02 ; contrôle serveur à vérifier.
+- Écarts et travaux : Indicateurs réels par élève, classe, période, rendu/correction ; éviter confusion avec notes.
+- Dépendances : identité, tenant, année, inscriptions, permissions et audit ; classes, devoirs, rendus, documents.
+- Pièces jointes : besoin à arbitrer, aucun upload obligatoire démontré.
+- Notifications cibles : ressource, échéance, rendu, correction ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Progression calculée depuis rendus persistés. Non exécutée.
+- LOTS : 07, 02, 03, 14, 16 ; 09/10/11/13/15 selon portail, notifications, documents et mobile.
+
+### 53. PED-DIS-01 — Incidents et avertissements
+
+- Module : PED-DIS ; statut TS : partial ; route : /school/attendance ; état réel : Partiel.
+- Historique :  /  PED  /  PED-DIS  /  PED-DIS-01  /  Incidents et avertissements  /  partial  /  Oui  /  Partielle  /  Partielle  /  Partielle  /  Non  /  PARTIAL  /  ; non assimilé à preuve actuelle.
+- Objectif : Incidents et avertissements, dans le périmètre école/année/classe et acteur autorisés.
+- Score : **59 %** (UI 16/20, logique 17/30, persistance 19/25, autorisation 7/15, recette 0/10).
+- Code : discipline/page.tsx : formulaire incident/warning, INSERT et liste réelle. Chemins relatifs apps/web/src/app/ (academics/ et homework/discipline sous school/).
+- Tables/RPC : discipline_events. Politiques REF004 associées aux tables citées : 96, 97 ; aucune preuve d'autorisation effective.
+- Rôles cibles : responsable vie scolaire habilité ; direction décision ; famille information autorisée. Interrupteur M04 ; dépendances M01 et, pour M03, M02 ; contrôle serveur à vérifier.
+- Écarts et travaux : Route catalogue attendance différente ; validation serveur, date/année, confidentialité, droits et audit.
+- Dépendances : identité, tenant, année, inscriptions, permissions et audit ; dossier élève, responsables habilités et confidentialité.
+- Pièces jointes : documents privés selon besoin métier, validation type/taille et accès signé ; non démontré.
+- Notifications cibles : information ou décision autorisée ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Enregistrer incident, vérifier historique et refus hors école. Non exécutée.
+- LOTS : 07, 02, 03, 14, 16 ; 09/10/11/13/15 selon portail, notifications, documents et mobile.
+
+### 54. PED-DIS-02 — Sanctions et recours
+
+- Module : PED-DIS ; statut TS : planned ; route : aucune ; état réel : Partiel.
+- Historique :  /  PED  /  PED-DIS  /  PED-DIS-02  /  Sanctions et recours  /  planned  /  Non  /  Non  /  Non  /  Non  /  Non  /  NOT_IMPLEMENTED  /  ; non assimilé à preuve actuelle.
+- Objectif : Sanctions et recours, dans le périmètre école/année/classe et acteur autorisés.
+- Score : **33 %** (UI 9/20, logique 7/30, persistance 12/25, autorisation 5/15, recette 0/10).
+- Code : discipline/page.tsx : option sanction et description, aucun recours. Chemins relatifs apps/web/src/app/ (academics/ et homework/discipline sous school/).
+- Tables/RPC : discipline_events. Politiques REF004 associées aux tables citées : 96, 97 ; aucune preuve d'autorisation effective.
+- Rôles cibles : responsable vie scolaire habilité ; direction décision ; famille information autorisée. Interrupteur M04 ; dépendances M01 et, pour M03, M02 ; contrôle serveur à vérifier.
+- Écarts et travaux : Décision motivée, autorité, notification, recours, délais et révision ; ne pas confondre événement et décision.
+- Dépendances : identité, tenant, année, inscriptions, permissions et audit ; dossier élève, responsables habilités et confidentialité.
+- Pièces jointes : documents privés selon besoin métier, validation type/taille et accès signé ; non démontré.
+- Notifications cibles : information ou décision autorisée ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Sanction puis recours, décision tracée, accès limité. Non exécutée.
+- LOTS : 07, 02, 03, 14, 16 ; 09/10/11/13/15 selon portail, notifications, documents et mobile.
+
+### 55. PED-DIS-03 — Récompenses et distinctions
+
+- Module : PED-DIS ; statut TS : planned ; route : aucune ; état réel : Partiel.
+- Historique :  /  PED  /  PED-DIS  /  PED-DIS-03  /  Récompenses et distinctions  /  planned  /  Non  /  Non  /  Non  /  Non  /  Non  /  NOT_IMPLEMENTED  /  ; non assimilé à preuve actuelle.
+- Objectif : Récompenses et distinctions, dans le périmètre école/année/classe et acteur autorisés.
+- Score : **36 %** (UI 10/20, logique 8/30, persistance 13/25, autorisation 5/15, recette 0/10).
+- Code : discipline/page.tsx : option reward et liste réelle. Chemins relatifs apps/web/src/app/ (academics/ et homework/discipline sous school/).
+- Tables/RPC : discipline_events. Politiques REF004 associées aux tables citées : 96, 97 ; aucune preuve d'autorisation effective.
+- Rôles cibles : responsable vie scolaire habilité ; direction décision ; famille information autorisée. Interrupteur M04 ; dépendances M01 et, pour M03, M02 ; contrôle serveur à vérifier.
+- Écarts et travaux : Typologie distinction, validation, date, visibilité et document éventuel.
+- Dépendances : identité, tenant, année, inscriptions, permissions et audit ; dossier élève, responsables habilités et confidentialité.
+- Pièces jointes : besoin à arbitrer, aucun upload obligatoire démontré.
+- Notifications cibles : information ou décision autorisée ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Attribuer distinction, vérifier publication autorisée. Non exécutée.
+- LOTS : 07, 02, 03, 14, 16 ; 09/10/11/13/15 selon portail, notifications, documents et mobile.
+
+### 56. PED-DIS-04 — Suivi éducatif
+
+- Module : PED-DIS ; statut TS : planned ; route : aucune ; état réel : Partiel.
+- Historique :  /  PED  /  PED-DIS  /  PED-DIS-04  /  Suivi éducatif  /  planned  /  Non  /  Non  /  Non  /  Non  /  Non  /  NOT_IMPLEMENTED  /  ; non assimilé à preuve actuelle.
+- Objectif : Suivi éducatif, dans le périmètre école/année/classe et acteur autorisés.
+- Score : **20 %** (UI 5/20, logique 3/30, persistance 8/25, autorisation 4/15, recette 0/10).
+- Code : discipline/page.tsx : historique événements, pas plan de suivi. Chemins relatifs apps/web/src/app/ (academics/ et homework/discipline sous school/).
+- Tables/RPC : discipline_events. Politiques REF004 associées aux tables citées : 96, 97 ; aucune preuve d'autorisation effective.
+- Rôles cibles : responsable vie scolaire habilité ; direction décision ; famille information autorisée. Interrupteur M04 ; dépendances M01 et, pour M03, M02 ; contrôle serveur à vérifier.
+- Écarts et travaux : Plan éducatif, objectifs, responsable, échéances, entretiens et bilan.
+- Dépendances : identité, tenant, année, inscriptions, permissions et audit ; dossier élève, responsables habilités et confidentialité.
+- Pièces jointes : besoin à arbitrer, aucun upload obligatoire démontré.
+- Notifications cibles : information ou décision autorisée ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Créer plan, réviser objectif, clôturer et tracer. Non exécutée.
+- LOTS : 07, 02, 03, 14, 16 ; 09/10/11/13/15 selon portail, notifications, documents et mobile.
+
+### 57. PED-ORI-01 — Entretiens et conseils
+
+- Module : PED-ORI ; statut TS : planned ; route : aucune ; état réel : Absent.
+- Historique :  /  PED  /  PED-ORI  /  PED-ORI-01  /  Entretiens et conseils  /  planned  /  Non  /  Non  /  Non  /  Non  /  Non  /  NOT_IMPLEMENTED  /  ; non assimilé à preuve actuelle.
+- Objectif : Entretiens et conseils, dans le périmètre école/année/classe et acteur autorisés.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, autorisation 0/15, recette 0/10).
+- Code : aucune route/action orientation dédiée identifiée. Chemins relatifs apps/web/src/app/ (academics/ et homework/discipline sous school/).
+- Tables/RPC : aucune table dédiée ; students, school_tasks fondations. Politiques REF004 associées aux tables citées : 282, 283, 284, 285, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311 ; aucune preuve d'autorisation effective.
+- Rôles cibles : conseiller habilité ; direction validation ; élève/famille selon confidentialité. Interrupteur M04 ; dépendances M01 et, pour M03, M02 ; contrôle serveur à vérifier.
+- Écarts et travaux : Entretien confidentiel, rendez-vous, conseiller, consentement et notes restreintes.
+- Dépendances : identité, tenant, année, inscriptions, permissions et audit ; dossier élève, responsables habilités et confidentialité.
+- Pièces jointes : besoin à arbitrer, aucun upload obligatoire démontré.
+- Notifications cibles : rendez-vous ou décision autorisée ; livraison non vérifiée.
+- Web : parcours non identifié ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Planifier entretien, accès conseiller autorisé uniquement. Non exécutée.
+- LOTS : 07, 02, 03, 14, 16 ; 09/10/11/13/15 selon portail, notifications, documents et mobile.
+
+### 58. PED-ORI-02 — Parcours d'orientation
+
+- Module : PED-ORI ; statut TS : planned ; route : aucune ; état réel : Absent.
+- Historique :  /  PED  /  PED-ORI  /  PED-ORI-02  /  Parcours d'orientation  /  planned  /  Non  /  Non  /  Non  /  Non  /  Non  /  NOT_IMPLEMENTED  /  ; non assimilé à preuve actuelle.
+- Objectif : Parcours d'orientation, dans le périmètre école/année/classe et acteur autorisés.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, autorisation 0/15, recette 0/10).
+- Code : aucune route/action orientation dédiée identifiée. Chemins relatifs apps/web/src/app/ (academics/ et homework/discipline sous school/).
+- Tables/RPC : aucune table dédiée ; classes, enrollments fondations. Politiques REF004 associées aux tables citées : 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 98, 99, 100 ; aucune preuve d'autorisation effective.
+- Rôles cibles : conseiller habilité ; direction validation ; élève/famille selon confidentialité. Interrupteur M04 ; dépendances M01 et, pour M03, M02 ; contrôle serveur à vérifier.
+- Écarts et travaux : Parcours, options, critères et choix versionnés par année.
+- Dépendances : identité, tenant, année, inscriptions, permissions et audit ; dossier élève, responsables habilités et confidentialité.
+- Pièces jointes : besoin à arbitrer, aucun upload obligatoire démontré.
+- Notifications cibles : rendez-vous ou décision autorisée ; livraison non vérifiée.
+- Web : parcours non identifié ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Enregistrer choix, comparer options, valider parcours. Non exécutée.
+- LOTS : 07, 02, 03, 14, 16 ; 09/10/11/13/15 selon portail, notifications, documents et mobile.
+
+### 59. PED-ORI-03 — Accompagnement individualisé
+
+- Module : PED-ORI ; statut TS : planned ; route : aucune ; état réel : Absent.
+- Historique :  /  PED  /  PED-ORI  /  PED-ORI-03  /  Accompagnement individualisé  /  planned  /  Non  /  Non  /  Non  /  Non  /  Non  /  NOT_IMPLEMENTED  /  ; non assimilé à preuve actuelle.
+- Objectif : Accompagnement individualisé, dans le périmètre école/année/classe et acteur autorisés.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, autorisation 0/15, recette 0/10).
+- Code : aucune route/action accompagnement dédiée identifiée. Chemins relatifs apps/web/src/app/ (academics/ et homework/discipline sous school/).
+- Tables/RPC : aucune table dédiée ; students, competency_assessments fondations. Politiques REF004 associées aux tables citées : 90, 91, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311 ; aucune preuve d'autorisation effective.
+- Rôles cibles : conseiller habilité ; direction validation ; élève/famille selon confidentialité. Interrupteur M04 ; dépendances M01 et, pour M03, M02 ; contrôle serveur à vérifier.
+- Écarts et travaux : Plan individuel, objectifs, échéances, responsable et confidentialité.
+- Dépendances : identité, tenant, année, inscriptions, permissions et audit ; dossier élève, responsables habilités et confidentialité.
+- Pièces jointes : besoin à arbitrer, aucun upload obligatoire démontré.
+- Notifications cibles : rendez-vous ou décision autorisée ; livraison non vérifiée.
+- Web : parcours non identifié ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Créer plan, limiter lecture, mesurer progression. Non exécutée.
+- LOTS : 07, 02, 03, 14, 16 ; 09/10/11/13/15 selon portail, notifications, documents et mobile.
+
+### 60. PED-ORI-04 — Suivi des décisions
+
+- Module : PED-ORI ; statut TS : planned ; route : aucune ; état réel : Absent.
+- Historique :  /  PED  /  PED-ORI  /  PED-ORI-04  /  Suivi des décisions  /  planned  /  Non  /  Non  /  Non  /  Non  /  Non  /  NOT_IMPLEMENTED  /  ; non assimilé à preuve actuelle.
+- Objectif : Suivi des décisions, dans le périmètre école/année/classe et acteur autorisés.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, autorisation 0/15, recette 0/10).
+- Code : aucune route/action décision orientation dédiée identifiée. Chemins relatifs apps/web/src/app/ (academics/ et homework/discipline sous school/).
+- Tables/RPC : aucune table dédiée ; approval_requests fondation générique. Politiques REF004 associées aux tables citées : 16 ; aucune preuve d'autorisation effective.
+- Rôles cibles : conseiller habilité ; direction validation ; élève/famille selon confidentialité. Interrupteur M04 ; dépendances M01 et, pour M03, M02 ; contrôle serveur à vérifier.
+- Écarts et travaux : Décision motivée, validation, recours, notification et historique.
+- Dépendances : identité, tenant, année, inscriptions, permissions et audit ; dossier élève, responsables habilités et confidentialité.
+- Pièces jointes : documents privés selon besoin métier, validation type/taille et accès signé ; non démontré.
+- Notifications cibles : rendez-vous ou décision autorisée ; livraison non vérifiée.
+- Web : parcours non identifié ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Valider décision, tracer révision et refuser acteur non habilité. Non exécutée.
+- LOTS : 07, 02, 03, 14, 16 ; 09/10/11/13/15 selon portail, notifications, documents et mobile.
+
+
+## Écarts prioritaires du bloc 3
+
+- P0 — LMS : reprendre les incompatibilités de colonnes et clé unique des rendus/corrections déjà documentées au bloc 2 ; ne pas dupliquer le moteur devoirs.
+- P0 — Confidentialité : discipline et orientation concernent des données sensibles de mineurs. Les politiques 96/97 et 90/91 ne constituent pas une preuve de droits effectifs. Vérifier séparation des rôles, périmètre élève, publication et accès direct ; aucune fuite démontrée.
+- P1 — Examens : cinq onglets maquettes, tableaux mockExams/mockSummons/mockSeating, aucun raccordement Supabase ni action métier identifié. Concevoir sessions, convocations, placement, anonymat, PV et contrôles de concurrence.
+- P1 — Compétences : liste réelle mais pas progression individuelle ni bilan structuré, année absente, identité élève/matière non affichée dans liste.
+- P1 — Discipline : route réelle /school/discipline, catalogue PED-DIS-01 pointe /school/attendance ; événement sanction/reward possible mais aucun workflow recours ou suivi éducatif. Validation serveur et occurred_at default à vérifier.
+- P1 — Orientation : quatre parcours non identifiés ; concevoir modèle confidentiel et règles de décision avant développement.
+- P1 — Ressources et quiz : absence moteur dédié ; mutualiser documents privés et devoirs sans assimiler texte libre à quiz.
+- P1 — Mobile, PDF, notifications et uploads : aucun parcours dédié validé.
+
+## Clôture documentaire REF-005-B2 — 60/60
+
+| Module | Fiches | Partiel | Maquette | Absent | Moyenne |
+|---|---:|---:|---:|---:|---:|
+| PED-ADM | 5 | 5 | 0 | 0 | 52.60 % |
+| PED-STU | 6 | 4 | 0 | 2 | 22.00 % |
+| PED-CLS | 5 | 5 | 0 | 0 | 51.40 % |
+| PED-CUR | 4 | 1 | 2 | 1 | 25.50 % |
+| PED-TIM | 5 | 3 | 0 | 2 | 24.00 % |
+| PED-ATT | 4 | 4 | 0 | 0 | 57.25 % |
+| PED-HOM | 4 | 4 | 0 | 0 | 28.25 % |
+| PED-GRD | 5 | 5 | 0 | 0 | 37.60 % |
+| PED-CMP | 4 | 4 | 0 | 0 | 32.00 % |
+| PED-EXM | 5 | 0 | 5 | 0 | 13.40 % |
+| PED-LMS | 5 | 4 | 0 | 1 | 17.60 % |
+| PED-DIS | 4 | 4 | 0 | 0 | 37.00 % |
+| PED-ORI | 4 | 0 | 0 | 4 | 0.00 % |
+| TOTAL | 60 | 43 | 7 | 10 | 30.58 % |
+
+Blocs : 1 = 37.70 %, 2 = 36.10 %, 3 = 17.95 %. Moyennes arithmétiques non pondérées des fiches ; scores estimés, aucune certification. Couverture catalogue globale après gouvernance 26 + pédagogie 60 = 86/244 (35,25 %), sous réserve de conservation du document gouvernance.
+
+### Ordre de réalisation recommandé
+
+1. P0 : socle tenant/année, permissions, inscriptions, compatibilité actions/DB et tests négatifs (LOTS 02/03/06).
+2. P0 : admissions, appel, justificatifs, devoirs, notes, calculs, bulletins, visa/publication atomiques (LOT 07 et portails 09/10).
+3. P1 : planning sans conflits, compétences, examens, LMS, discipline et orientation ; modèles métier avant UI.
+4. P1 : documents privés, notifications, UX et mobile (LOTS 11/13/14/15).
+5. LOT 16 : recette authentifiée multi-école, tests métier, concurrence, refus d'accès, relecture des preuves et décision GO/NO GO.
+
+Verdict : REF-005-B2 terminé au sens documentaire uniquement. NO GO production. Aucun code ni Supabase modifié. Inventaires DEV historiques, pas de nouvelle requête ni test ; absence signifie non identifié dans les sources ciblées, pas preuve absolue. Les 40 fiches précédentes et leurs scores restent inchangés.
