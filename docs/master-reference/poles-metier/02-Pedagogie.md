@@ -722,6 +722,18 @@ P1 — createEvaluation lit max_score absent du formulaire (chaîne vide coercé
 
 P1 — planning : listes école sans année, teacher_user_id caché user.id, pas générateur démontré ; vérifier contraintes de conflits, droits et capacité. Devoirs et compétences sans academic_year_id dans schéma ; année dérivable via classe pour devoirs, pas explicite pour compétences. Pas upload ni suivi des rendus dans page devoirs. Écarts documentés, aucune correction.
 
+### Complément de vérification statique du bloc 2
+
+- P0 — portail enseignant : apps/web/src/app/portal/teacher/actions.ts recordAttendance écrit minutes_late au lieu de late_minutes et utilise onConflict student_id,attendance_date au lieu de student_id,attendance_date,timetable_slot_id (unique NULLS NOT DISTINCT recensé). Page enseignant attendance liste les créneaux sans formulaire. Unifier les actions.
+- P0 — portail parent : portal/parent/actions.ts submitAbsenceJustification écrit attendance_id et review_status au lieu de attendance_record_id et status. L'action école utilise les colonnes correctes. Vérifier lien parent et raccordement formulaire.
+- P0 — devoirs : portal/teacher/actions.ts createHomework écrit academic_year_id et is_published non recensés ; gradeHomework filtre homework_id et écrit graded_by/graded_at non recensés ; portal/student/actions.ts submitHomework écrit homework_id et utilise cette clé de conflit au lieu de assignment_id. Vérifier status obligatoire/default. Page enseignant sans correction ; page élève sans upload et filtre devoirs par école seulement (RLS à tester).
+- P0 — calcul : packages/domain/src/academics.ts attend studentId/evaluationId/specialStatus/maxScore/isFormative (camelCase) ; school/grades/actions.ts transmet directement les lignes SQL snake_case. Sans mapping, calcul incorrect ou vide. Après mapping, regrouper par matière avant moyenne pondérée : notes 10 et 20 poids 1 et 3 donnent 17,5, pas 15. Hash FNV-1a non cryptographique ; replacer JSON.stringify limité aux clés racine peut omettre les clés imbriquées ; generatedAt varie. Ne pas utiliser comme preuve cryptographique de visa.
+- P1 — academics/actions.ts updateEvaluation et lockEvaluation écrivent updated_at absent du snapshot ; createGradeEntry transmet comment null alors que Zod accepte string optionnelle, pas null. Routes /school/grades/entries et /school/grades/evaluations absentes. Vérifier note zéro, barème et statut.
+- P1 — migration 20261202130000_attendance_late_notifications.sql crée un trigger journalisant le passage à late ; attachement live et livraison SMS/push non vérifiés.
+- P1 — complément bloc 1 : helper prepareYearRollover existe dans packages/domain/src/academics.ts mais raccordement non démontré ; classId null pour transferred/withdrawn serait incompatible avec class_id NOT NULL des deux tables annuelles si persisté tel quel. Les fiches du bloc 1 restent inchangées.
+
+Ces écarts sont établis par comparaison statique Git/snapshot REF003, sans nouvelle connexion DEV ni preuve HTTP. Scores des fiches conservés. LOTS 02,03,07,09,10,11,13,14,15,16 selon périmètre.
+
 ## Bloc 3/3 — Sous-modules 41 à 60
 
 En attente.
