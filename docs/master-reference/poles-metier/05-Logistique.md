@@ -296,4 +296,320 @@ Baseline 5d7b64ca2335783ccb6a86538803104a47a1b38b. Branche docs/madrassaos-maste
 
 ## Bloc 2/2 — Sous-modules 16 à 30
 
-En attente.
+Sources supplémentaires : logistics/infirmary/page.tsx, activities/page.tsx, facilities/page.tsx, logistics/page.tsx, workspace/actions.ts, workspace/page.tsx, catalogue TS, matrice historique, REF003/004. Même baseline et grille ; aucune nouvelle interrogation DEV ni recette.
+
+| N° | ID | Libellé | État | Score |
+|---:|---|---|---|---:|
+| 16 | LOG-HLT-03 | Plans d'accueil individualisés | Maquette | 16 % |
+| 17 | LOG-HLT-04 | Stock de médicaments | Maquette | 18 % |
+| 18 | LOG-HLT-05 | Habilitations sanitaires | Maquette | 14 % |
+| 19 | LOG-ACT-01 | Clubs et ateliers | Absent | 0 % |
+| 20 | LOG-ACT-02 | Garderie et étude surveillée | Absent | 0 % |
+| 21 | LOG-ACT-03 | Inscriptions et présences | Absent | 0 % |
+| 22 | LOG-ACT-04 | Tarifs des activités | Partiel | 13 % |
+| 23 | LOG-AST-01 | Matériel et mobilier | Maquette | 16 % |
+| 24 | LOG-AST-02 | Affectation des actifs | Maquette | 12 % |
+| 25 | LOG-AST-03 | Maintenance et réparations | Maquette | 16 % |
+| 26 | LOG-AST-04 | Amortissements et sorties | Absent | 0 % |
+| 27 | LOG-FAC-01 | Salles et réservations | Partiel | 57 % |
+| 28 | LOG-FAC-02 | Maintenance bâtiments | Maquette | 12 % |
+| 29 | LOG-FAC-03 | Incidents de sécurité | Absent | 0 % |
+| 30 | LOG-FAC-04 | Visiteurs et accès physiques | Absent | 0 % |
+
+### 16. LOG-HLT-03 — Plans d'accueil individualisés
+
+- Catalogue : planned ; route aucune. État réel : Maquette. Historique : NOT_IMPLEMENTED.
+- Objectif : Plans d'accueil individualisés, service scolaire isolé par établissement.
+- Score : **16 %** (UI 16/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : mockHealthPlans ; onglet PAI/PAP/PPS, filtres et protocole fictif, signatures booléennes simulées.
+- Données et sécurité : Aucune table plan santé ; school_documents et guardians fondations non raccordées. Snapshot historique ; droits effectifs non testés.
+- Espaces et permissions cibles : personnel santé habilité, famille selon mandat, direction uniquement nécessité ; groupe agrégats non sensibles par défaut, plateforme distincte.
+- Règles et tâches : Plan individuel versionné, validité, consentements, validation professionnelle locale, consignes minimales par rôle, retrait et renouvellement.
+- Dépendances : M01 si élèves, activation santé à arbitrer, tenant, droits, année/période si applicable.
+- Documents : documents santé privés et accès minimal ; stockage privé, droits objet, MIME/taille, rétention à valider ; non raccordés.
+- Notifications : événements métier, échéances ou incidents selon consentement et habilitation ; aucune donnée sensible dans push ; non démontrées.
+- Web : Maquette. Android/iOS : parcours dédié non démontré.
+- Recette cible : Créer plan fictif, signer avec acteurs distincts, expirer, révoquer accès, vérifier aucune donnée clinique dans push. Non exécutée.
+- LOTS : 12,03,13, 14/15/16 transversaux.
+
+### 17. LOG-HLT-04 — Stock de médicaments
+
+- Catalogue : planned ; route aucune. État réel : Maquette. Historique : NOT_IMPLEMENTED.
+- Objectif : Stock de médicaments, service scolaire isolé par établissement.
+- Score : **18 %** (UI 16/20, logique 2/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : mockMedicationStock ; calcul local seuil critique/faible, alertes expiration codées en dur ; bouton Nouvelle entrée sans action.
+- Données et sécurité : Aucune table stock médical ou mouvement dédiée. Snapshot historique ; droits effectifs non testés.
+- Espaces et permissions cibles : personnel santé habilité, famille selon mandat, direction uniquement nécessité ; groupe agrégats non sensibles par défaut, plateforme distincte.
+- Règles et tâches : Lots, expiration, unités, entrées/sorties auditées, seuils, inventaire et droits santé ; aucune prescription automatique.
+- Dépendances : M01 si élèves, activation santé à arbitrer, tenant, droits, année/période si applicable.
+- Documents : documents santé privés et accès minimal ; stockage privé, droits objet, MIME/taille, rétention à valider ; non raccordés.
+- Notifications : événements métier, échéances ou incidents selon consentement et habilitation ; aucune donnée sensible dans push ; non démontrées.
+- Web : Maquette. Android/iOS : parcours dédié non démontré.
+- Recette cible : Entrée lot fictif, sortie autorisée, refuser stock négatif et lot expiré, rapprochement inventaire. Non exécutée.
+- LOTS : 12,02,03, 14/15/16 transversaux.
+
+### 18. LOG-HLT-05 — Habilitations sanitaires
+
+- Catalogue : planned ; route aucune. État réel : Maquette. Historique : NOT_IMPLEMENTED.
+- Objectif : Habilitations sanitaires, service scolaire isolé par établissement.
+- Score : **14 %** (UI 14/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : Onglet Alertes & Habilitations : taux vaccination et certificats statiques, pas de calcul sur données persistées.
+- Données et sécurité : hr_employees et school_documents fondations, aucune table habilitation sanitaire dédiée. Snapshot historique ; droits effectifs non testés.
+- Espaces et permissions cibles : personnel santé habilité, famille selon mandat, direction uniquement nécessité ; groupe agrégats non sensibles par défaut, plateforme distincte.
+- Règles et tâches : Certificats, échéances, validation responsable, alertes calculées, confidentialité et adaptation réglementaire marocaine.
+- Dépendances : M01 si élèves, activation santé à arbitrer, tenant, droits, année/période si applicable.
+- Documents : documents santé privés et accès minimal ; stockage privé, droits objet, MIME/taille, rétention à valider ; non raccordés.
+- Notifications : événements métier, échéances ou incidents selon consentement et habilitation ; aucune donnée sensible dans push ; non démontrées.
+- Web : Maquette. Android/iOS : parcours dédié non démontré.
+- Recette cible : Enregistrer certificat fictif, échéance calculée, renouveler, refuser accès non habilité. Non exécutée.
+- LOTS : 12,13,03, 14/15/16 transversaux.
+
+### 19. LOG-ACT-01 — Clubs et ateliers
+
+- Catalogue : implemented ; route /school/logistics/activities. État réel : Absent. Historique : CODE_VERIFIED.
+- Objectif : Clubs et ateliers, service scolaire isolé par établissement.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : activities/page.tsx réexporte dashboard générique ; aucune action activités dans logistics/actions.ts.
+- Données et sécurité : Aucune table activité/club dédiée dans REF003. Snapshot historique ; droits effectifs non testés.
+- Espaces et permissions cibles : responsable activités, animateur affecté, parent lié, finance pour tarifs ; groupe agrégats non sensibles par défaut, plateforme distincte.
+- Règles et tâches : Catalogue activités, responsable, créneaux, capacité, âge, lieu, publication M10, annulation.
+- Dépendances : M01 si élèves, M10, M05 si facturation, tenant, droits, année/période si applicable.
+- Documents : autorisations parentales et justificatifs selon activité ; stockage privé, droits objet, MIME/taille, rétention à valider ; non raccordés.
+- Notifications : événements métier, échéances ou incidents selon consentement et habilitation ; aucune donnée sensible dans push ; non démontrées.
+- Web : Absent. Android/iOS : parcours dédié non démontré.
+- Recette cible : Créer club fictif, publier, filtrer école, désactiver M10 et refuser mutation. Non exécutée.
+- LOTS : 12,02,03, 14/15/16 transversaux.
+
+### 20. LOG-ACT-02 — Garderie et étude surveillée
+
+- Catalogue : implemented ; route /school/logistics/activities. État réel : Absent. Historique : CODE_VERIFIED.
+- Objectif : Garderie et étude surveillée, service scolaire isolé par établissement.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : Aucun écran ou action garderie/étude spécifique dans routes inspectées.
+- Données et sécurité : rooms, timetable_slots, students fondations non raccordées. Snapshot historique ; droits effectifs non testés.
+- Espaces et permissions cibles : responsable activités, animateur affecté, parent lié, finance pour tarifs ; groupe agrégats non sensibles par défaut, plateforme distincte.
+- Règles et tâches : Sessions datées, horaires, capacité, personnel, autorisation de retrait et journal arrivée/départ.
+- Dépendances : M01 si élèves, M10, M05 si facturation, tenant, droits, année/période si applicable.
+- Documents : autorisations parentales et justificatifs selon activité ; stockage privé, droits objet, MIME/taille, rétention à valider ; non raccordés.
+- Notifications : événements métier, échéances ou incidents selon consentement et habilitation ; aucune donnée sensible dans push ; non démontrées.
+- Web : Absent. Android/iOS : parcours dédié non démontré.
+- Recette cible : Créer session, affecter personnel, refuser retrait non autorisé, contrôler capacité. Non exécutée.
+- LOTS : 12,06,03, 14/15/16 transversaux.
+
+### 21. LOG-ACT-03 — Inscriptions et présences
+
+- Catalogue : implemented ; route /school/logistics/activities. État réel : Absent. Historique : CODE_VERIFIED.
+- Objectif : Inscriptions et présences, service scolaire isolé par établissement.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : Aucune action inscription/présence activité ; ne pas confondre attendance scolaire et présence activité.
+- Données et sécurité : enrollments et attendance_records génériques scolaires, aucune relation activité. Snapshot historique ; droits effectifs non testés.
+- Espaces et permissions cibles : responsable activités, animateur affecté, parent lié, finance pour tarifs ; groupe agrégats non sensibles par défaut, plateforme distincte.
+- Règles et tâches : Inscription parent autorisé, consentement, capacité atomique, liste attente, présence par session et annulation.
+- Dépendances : M01 si élèves, M10, M05 si facturation, tenant, droits, année/période si applicable.
+- Documents : autorisations parentales et justificatifs selon activité ; stockage privé, droits objet, MIME/taille, rétention à valider ; non raccordés.
+- Notifications : événements métier, échéances ou incidents selon consentement et habilitation ; aucune donnée sensible dans push ; non démontrées.
+- Web : Absent. Android/iOS : parcours dédié non démontré.
+- Recette cible : Dernière place concurrente, doublon, pointage idempotent, autre école refusée. Non exécutée.
+- LOTS : 12,09,02, 14/15/16 transversaux.
+
+### 22. LOG-ACT-04 — Tarifs des activités
+
+- Catalogue : partial ; route /school/logistics/activities. État réel : Partiel. Historique : PARTIAL.
+- Objectif : Tarifs des activités, service scolaire isolé par établissement.
+- Score : **13 %** (UI 0/20, logique 3/30, persistance 7/25, sécurité 3/15, recette 0/10).
+- Preuve code : Aucun formulaire tarif activité ; migration finance fee_type activity, fondation non raccordée.
+- Données et sécurité : school_fee_schedules, school_invoices, school_payments ; aucune liaison activité dédiée. Snapshot historique ; droits effectifs non testés.
+- Espaces et permissions cibles : responsable activités, animateur affecté, parent lié, finance pour tarifs ; groupe agrégats non sensibles par défaut, plateforme distincte.
+- Règles et tâches : Tarif par activité/période, remise, annulation, facturation atomique, affichage DH et reçu.
+- Dépendances : M01 si élèves, M10, M05 si facturation, tenant, droits, année/période si applicable.
+- Documents : autorisations parentales et justificatifs selon activité ; stockage privé, droits objet, MIME/taille, rétention à valider ; non raccordés.
+- Notifications : événements métier, échéances ou incidents selon consentement et habilitation ; aucune donnée sensible dans push ; non démontrées.
+- Web : Partiel. Android/iOS : parcours dédié non démontré.
+- Recette cible : Activité fictive 200 DH, facture unique, annulation et remboursement selon règles. Non exécutée.
+- LOTS : 12,08, 14/15/16 transversaux.
+
+### 23. LOG-AST-01 — Matériel et mobilier
+
+- Catalogue : partial ; route /school/logistics/facilities. État réel : Maquette. Historique : PARTIAL.
+- Objectif : Matériel et mobilier, service scolaire isolé par établissement.
+- Score : **16 %** (UI 16/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : facilities/page.tsx mockAssets, filtre nom/catégorie, bouton Nouvel équipement sans action ; valeur affichée MAD.
+- Données et sécurité : Aucune table actif/inventaire dédiée ; rooms et school_documents adjacents. Snapshot historique ; droits effectifs non testés.
+- Espaces et permissions cibles : gestionnaire patrimoine, responsable affectataire, finance pour coûts et approbation ; groupe agrégats non sensibles par défaut, plateforme distincte.
+- Règles et tâches : Inventaire identifié, catégorie, série, état, acquisition, valeur DH, justificatif et historique.
+- Dépendances : M01 si élèves, activation patrimoine/infrastructures à arbitrer, tenant, droits, année/période si applicable.
+- Documents : factures, certificats, rapports ou autorisations selon opération ; stockage privé, droits objet, MIME/taille, rétention à valider ; non raccordés.
+- Notifications : événements métier, échéances ou incidents selon consentement et habilitation ; aucune donnée sensible dans push ; non démontrées.
+- Web : Maquette. Android/iOS : parcours dédié non démontré.
+- Recette cible : Créer actif fictif, refuser identifiant doublon, modifier état, exporter inventaire autorisé. Non exécutée.
+- LOTS : 12,13,08, 14/15/16 transversaux.
+
+### 24. LOG-AST-02 — Affectation des actifs
+
+- Catalogue : partial ; route /school/logistics/facilities. État réel : Maquette. Historique : PARTIAL.
+- Objectif : Affectation des actifs, service scolaire isolé par établissement.
+- Score : **12 %** (UI 12/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : mockAssets.assignedTo, buildingId, room ; affectation texte statique sans mutation.
+- Données et sécurité : rooms et hr_employees fondations, aucune relation actif-affectation. Snapshot historique ; droits effectifs non testés.
+- Espaces et permissions cibles : gestionnaire patrimoine, responsable affectataire, finance pour coûts et approbation ; groupe agrégats non sensibles par défaut, plateforme distincte.
+- Règles et tâches : Affectation datée à salle/personne/service, transfert et restitution, responsabilité et historique.
+- Dépendances : M01 si élèves, activation patrimoine/infrastructures à arbitrer, tenant, droits, année/période si applicable.
+- Documents : factures, certificats, rapports ou autorisations selon opération ; stockage privé, droits objet, MIME/taille, rétention à valider ; non raccordés.
+- Notifications : événements métier, échéances ou incidents selon consentement et habilitation ; aucune donnée sensible dans push ; non démontrées.
+- Web : Maquette. Android/iOS : parcours dédié non démontré.
+- Recette cible : Affecter actif, transférer, restituer, empêcher affectations actives incompatibles. Non exécutée.
+- LOTS : 12,03, 14/15/16 transversaux.
+
+### 25. LOG-AST-03 — Maintenance et réparations
+
+- Catalogue : partial ; route /school/logistics/facilities. État réel : Maquette. Historique : PARTIAL.
+- Objectif : Maintenance et réparations, service scolaire isolé par établissement.
+- Score : **16 %** (UI 16/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : mockMaintenance, filtre statut, bouton Nouvelle intervention sans action ; coût MAD.
+- Données et sécurité : school_tasks, school_expenses et school_documents génériques non raccordés. Snapshot historique ; droits effectifs non testés.
+- Espaces et permissions cibles : gestionnaire patrimoine, responsable affectataire, finance pour coûts et approbation ; groupe agrégats non sensibles par défaut, plateforme distincte.
+- Règles et tâches : Intervention préventive/corrective, planning, prestataire, coût DH, preuve, clôture et historique.
+- Dépendances : M01 si élèves, activation patrimoine/infrastructures à arbitrer, tenant, droits, année/période si applicable.
+- Documents : factures, certificats, rapports ou autorisations selon opération ; stockage privé, droits objet, MIME/taille, rétention à valider ; non raccordés.
+- Notifications : événements métier, échéances ou incidents selon consentement et habilitation ; aucune donnée sensible dans push ; non démontrées.
+- Web : Maquette. Android/iOS : parcours dédié non démontré.
+- Recette cible : Créer intervention, changer statut, joindre preuve privée, rapprocher dépense sans doublon. Non exécutée.
+- LOTS : 12,08,13, 14/15/16 transversaux.
+
+### 26. LOG-AST-04 — Amortissements et sorties
+
+- Catalogue : planned ; route aucune. État réel : Absent. Historique : NOT_IMPLEMENTED.
+- Objectif : Amortissements et sorties, service scolaire isolé par établissement.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : mockAssets.purchaseDate/value seulement ; aucun calcul amortissement ni sortie.
+- Données et sécurité : school_expenses fondation comptable, aucune table immobilisation dédiée. Snapshot historique ; droits effectifs non testés.
+- Espaces et permissions cibles : gestionnaire patrimoine, responsable affectataire, finance pour coûts et approbation ; groupe agrégats non sensibles par défaut, plateforme distincte.
+- Règles et tâches : Politique comptable à valider, durée et méthode, valeur résiduelle, sortie approuvée, journal et DH.
+- Dépendances : M01 si élèves, activation patrimoine/infrastructures à arbitrer, tenant, droits, année/période si applicable.
+- Documents : factures, certificats, rapports ou autorisations selon opération ; stockage privé, droits objet, MIME/taille, rétention à valider ; non raccordés.
+- Notifications : événements métier, échéances ou incidents selon consentement et habilitation ; aucune donnée sensible dans push ; non démontrées.
+- Web : Absent. Android/iOS : parcours dédié non démontré.
+- Recette cible : Calcul sur actif fictif selon règle validée, sortie unique, audit et rapprochement. Non exécutée.
+- LOTS : 12,08, 14/15/16 transversaux.
+
+### 27. LOG-FAC-01 — Salles et réservations
+
+- Catalogue : implemented ; route /school/logistics/facilities. État réel : Partiel. Historique : PARTIAL.
+- Objectif : Salles et réservations, service scolaire isolé par établissement.
+- Score : **57 %** (UI 16/20, logique 14/30, persistance 18/25, sécurité 9/15, recette 0/10).
+- Preuve code : facilities/page.tsx génère trois salles par bâtiment mock avec prochaines réservations fixes ; bouton Nouvelle réservation sans action ; workspace/actions.ts CRUD room distinct.
+- Données et sécurité : rooms id/school_id/name/capacity/type ; timetable_slots.room_id ; RLS 210–219, aucune table réservation dédiée. Snapshot historique ; droits effectifs non testés.
+- Espaces et permissions cibles : responsable infrastructures, agent habilité, enseignant pour demande salle, direction pour validation ; groupe agrégats non sensibles par défaut, plateforme distincte.
+- Règles et tâches : Réutiliser rooms canonique, site/bâtiment, réservation par intervalle, conflit avec emploi du temps, capacité et droits ; ne pas supprimer salle utilisée.
+- Dépendances : M01 si élèves, activation patrimoine/infrastructures à arbitrer, tenant, droits, année/période si applicable.
+- Documents : factures, certificats, rapports ou autorisations selon opération ; stockage privé, droits objet, MIME/taille, rétention à valider ; non raccordés.
+- Notifications : événements métier, échéances ou incidents selon consentement et habilitation ; aucune donnée sensible dans push ; non démontrées.
+- Web : Partiel. Android/iOS : parcours dédié non démontré.
+- Recette cible : Créer salle, réserver créneau, refuser chevauchement concurrent, vérifier emploi du temps et isolation. Non exécutée.
+- LOTS : 12,07,02, 14/15/16 transversaux.
+
+### 28. LOG-FAC-02 — Maintenance bâtiments
+
+- Catalogue : partial ; route /school/logistics/facilities. État réel : Maquette. Historique : PARTIAL.
+- Objectif : Maintenance bâtiments, service scolaire isolé par établissement.
+- Score : **12 %** (UI 12/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : mockBuildings.condition et mockMaintenance lié assetId ; aucune intervention bâtiment persistée.
+- Données et sécurité : school_tasks, school_expenses génériques ; aucune table bâtiment dédiée. Snapshot historique ; droits effectifs non testés.
+- Espaces et permissions cibles : responsable infrastructures, agent habilité, enseignant pour demande salle, direction pour validation ; groupe agrégats non sensibles par défaut, plateforme distincte.
+- Règles et tâches : Site/bâtiment canonique, inspections, maintenance préventive, indisponibilité salle, prestataire, coût DH.
+- Dépendances : M01 si élèves, activation patrimoine/infrastructures à arbitrer, tenant, droits, année/période si applicable.
+- Documents : factures, certificats, rapports ou autorisations selon opération ; stockage privé, droits objet, MIME/taille, rétention à valider ; non raccordés.
+- Notifications : événements métier, échéances ou incidents selon consentement et habilitation ; aucune donnée sensible dans push ; non démontrées.
+- Web : Maquette. Android/iOS : parcours dédié non démontré.
+- Recette cible : Créer intervention bâtiment, bloquer salle indisponible, clôturer avec preuve. Non exécutée.
+- LOTS : 12,07,13, 14/15/16 transversaux.
+
+### 29. LOG-FAC-03 — Incidents de sécurité
+
+- Catalogue : planned ; route aucune. État réel : Absent. Historique : NOT_IMPLEMENTED.
+- Objectif : Incidents de sécurité, service scolaire isolé par établissement.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : Aucun onglet incident sécurité ou action dédiée dans facilities/logistics.
+- Données et sécurité : school_tasks, audit_logs, notifications_log génériques non raccordés. Snapshot historique ; droits effectifs non testés.
+- Espaces et permissions cibles : responsable infrastructures, agent habilité, enseignant pour demande salle, direction pour validation ; groupe agrégats non sensibles par défaut, plateforme distincte.
+- Règles et tâches : Incident structuré, gravité, responsable, escalade, accès restreint, preuve et clôture ; distinguer incident physique et cybersécurité.
+- Dépendances : M01 si élèves, activation patrimoine/infrastructures à arbitrer, tenant, droits, année/période si applicable.
+- Documents : factures, certificats, rapports ou autorisations selon opération ; stockage privé, droits objet, MIME/taille, rétention à valider ; non raccordés.
+- Notifications : événements métier, échéances ou incidents selon consentement et habilitation ; aucune donnée sensible dans push ; non démontrées.
+- Web : Absent. Android/iOS : parcours dédié non démontré.
+- Recette cible : Déclarer incident fictif, notifier acteur autorisé, clôturer et auditer. Non exécutée.
+- LOTS : 12,11,13, 14/15/16 transversaux.
+
+### 30. LOG-FAC-04 — Visiteurs et accès physiques
+
+- Catalogue : partial ; route /school/logistics/facilities. État réel : Absent. Historique : PARTIAL.
+- Objectif : Visiteurs et accès physiques, service scolaire isolé par établissement.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : Aucun onglet visiteurs ni journal accès dans facilities ; aucun parcours dédié identifié.
+- Données et sécurité : Aucune table visiteurs/badges/accès dans snapshot. Snapshot historique ; droits effectifs non testés.
+- Espaces et permissions cibles : responsable infrastructures, agent habilité, enseignant pour demande salle, direction pour validation ; groupe agrégats non sensibles par défaut, plateforme distincte.
+- Règles et tâches : Registre minimal, motif, hôte, entrée/sortie, badge, durée conservation, accès agent habilité ; pas de biométrie par défaut.
+- Dépendances : M01 si élèves, activation patrimoine/infrastructures à arbitrer, tenant, droits, année/période si applicable.
+- Documents : factures, certificats, rapports ou autorisations selon opération ; stockage privé, droits objet, MIME/taille, rétention à valider ; non raccordés.
+- Notifications : événements métier, échéances ou incidents selon consentement et habilitation ; aucune donnée sensible dans push ; non démontrées.
+- Web : Absent. Android/iOS : parcours dédié non démontré.
+- Recette cible : Enregistrer visite fictive, sortie, badge expiré refusé, purge selon politique validée. Non exécutée.
+- LOTS : 12,03,13, 14/15/16 transversaux.
+
+## Registre des écarts Bloc 2
+
+| ID | Priorité | Constat et action |
+|---|---|---|
+| LOG2-01 | P0 | Plans santé fictifs ; aucun backend ni contrôle consentement/accès démontré. |
+| LOG2-02 | P0 | Stock médical fictif, alertes expiration statiques ; ne pas utiliser en exploitation. |
+| LOG2-03 | P1 | Habilitations et taux sanitaires fictifs ; validation locale et calcul réel requis. |
+| LOG2-04 | P0 | Activités M10 : alias dashboard, aucun modèle dédié dans snapshot ni actions spécifiques. |
+| LOG2-05 | P0 | Garderie : aucun registre arrivée/départ ou autorisation de retrait dédié. |
+| LOG2-06 | P0 | Inscriptions/présences activité absentes ; capacité atomique et isolation à construire. |
+| LOG2-07 | P1 | Tarifs activités non raccordés à finance, éviter double facturation. |
+| LOG2-08 | P1 | Inventaire et affectations fictifs, aucun historique persistant. |
+| LOG2-09 | P1 | Maintenance équipement/bâtiment fictive, aucune liaison dépenses ou indisponibilité. |
+| LOG2-10 | P1 | Amortissement et sortie absents, règles comptables à valider. |
+| LOG2-11 | P0 | Réservations salles fictives, risque de conflit avec timetable_slots ; transaction à construire. |
+| LOG2-12 | P0 | Incidents physiques et visiteurs absents ; contrôle accès et confidentialité à construire. |
+| LOG2-13 | P1 | Activations santé/patrimoine/infrastructures non dédiées ; arbitrage produit. |
+| LOG2-14 | P2 | facilities/page.tsx affiche MAD pour valeur et coût ; remplacer affichage par DH partout, conserver code ISO interne si nécessaire. |
+| LOG2-15 | P1 | Pièces jointes, notifications et mobile non raccordés ; tests et UX Horizon nécessaires. |
+
+## Consolidation finale REF-005-B5
+
+| Module | Fiches | Score moyen |
+|---|---:|---:|
+| LOG-CAN | 4 | 24.25 % |
+| LOG-TRN | 5 | 20.60 % |
+| LOG-LIB | 4 | 15.50 % |
+| LOG-HLT | 5 | 16.00 % |
+| LOG-ACT | 4 | 3.25 % |
+| LOG-AST | 4 | 11.00 % |
+| LOG-FAC | 4 | 17.25 % |
+| Total | 30 | 15.60 % |
+
+- Bloc 1 : 19.60 % ; Bloc 2 : 11.60 %.
+- États : 13 partiels, 9 maquettes, 8 absents ; aucun PASS E2E.
+- Registre consolidé : 30 entrées, 17 P0, 11 P1, 2 P2 (priorités proposées, pas des exploits démontrés).
+- Couverture 30/30, globale 176/244 (72,13 %), 5/9 pôles clôturés.
+- Convention utilisateur : tous montants visibles en DH, y compris actifs, maintenance, tarifs, factures, exports et mobile ; conserver ISO MAD dans stockage/intégration si nécessaire, aucune conversion numérique par changement de libellé.
+
+### Plan LOT 12 proposé (phases, pas nouveaux LOTS)
+
+| Phase | Travaux et critères |
+|---|---|
+| 12-A | Inventaire consommateurs et données, sauvegarde, arbitrage modèles transport, activations et rôles ; aucune suppression sans migration validée. |
+| 12-B | Contrats SQL/actions cantine, menus/régimes, réservation/consommation atomiques, tests capacité et tenant. |
+| 12-C | Transport canonique, arrêts, véhicules/chauffeurs, affectations et pointage, incidents et notifications. |
+| 12-D | Bibliothèque exemplaires, prêts/retours atomiques, codes-barres, réservations/relances. |
+| 12-E | Santé : validation locale, consentement, confidentialité, contacts, visites, plans, stock et habilitations ; sécurité avant données réelles. |
+| 12-F | Activités M10, garderie, inscriptions/présences, capacité, autorisation retrait et finance DH. |
+| 12-G | Patrimoine, inventaire, affectations, maintenance, sorties et amortissements selon arbitrage comptable. |
+| 12-H | Sites/bâtiments/salles canoniques, réservation sans conflit, maintenance, incidents et visiteurs. |
+| 12-I | Interconnexions LOT06/07/08/09/11/13, documents privés, notifications, design Horizon et cartes alphabétiques, mobile LOT15. |
+| 12-J | Recette LOT16 : rôles, tenant A/B, activation, concurrence, idempotence, erreurs, audit, Web/Android/iOS ; preuves et GO explicite. |
+
+### Limites et verdict
+
+Aucune modification du code ou de Supabase, aucune nouvelle lecture DEV, aucun test authentifié ni mobile. Les absences sont constatées dans les sources ciblées et l'inventaire historique, pas une preuve universelle d'absence dans toute version. Les scores sont estimations de maturité, pas taux de réussite. Les modèles cibles, activations, rôles, règles santé et comptables sont proposés et nécessitent arbitrage. Le bloc 1 est conservé textuellement. Clôture documentaire 30/30 ; verdict production NO GO.
