@@ -9,7 +9,7 @@ export default async function HrPage({
   searchParams: Promise<{ school?: string; saved?: string; error?: string }>;
 }) {
   const q = await searchParams;
-  const { db, school } = await requireSchoolContext(q.school);
+  const { db, school } = await requireSchoolContext(q.school, undefined, 'read');
   if (!school) return <p className="p-6">Aucun établissement accessible.</p>;
 
   const [{ data: employees }, { data: leaves }] = await Promise.all([

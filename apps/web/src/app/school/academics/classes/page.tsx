@@ -33,7 +33,7 @@ export default async function ClassesPage({
   searchParams: Promise<{ school?: string; saved?: string; error?: string }>;
 }) {
   const q = await searchParams;
-  const { db, school, activeYear } = await requireSchoolContext(q.school);
+  const { db, school, activeYear } = await requireSchoolContext(q.school, undefined, 'read');
   if (!school) return <p className="p-6">Aucun établissement accessible.</p>;
 
   if (!activeYear) {

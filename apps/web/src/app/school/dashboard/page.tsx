@@ -11,7 +11,7 @@ export default async function SchoolDashboardPage({
   searchParams: Promise<{ school?: string }>;
 }) {
   const q = await searchParams;
-  const { db, schools, school, activeYear, isPlatformAdmin, isOwner } = await requireSchoolContext(q.school);
+  const { db, schools, school, activeYear, isPlatformAdmin, isOwner } = await requireSchoolContext(q.school, undefined, 'read');
 
   if (!school) {
     return (

@@ -9,7 +9,7 @@ export default async function StudentPortalPage({
   searchParams: Promise<{ saved?: string; error?: string }>;
 }) {
   const q = await searchParams;
-  const { db, user } = await requireSchoolContext();
+  const { db, user } = await requireSchoolContext(undefined, undefined, 'read');
 
   const { data: student } = await db
     .from('students')

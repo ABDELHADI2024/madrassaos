@@ -28,7 +28,7 @@ export function resolveModuleForPath(pathname: string): string | null {
 }
 
 export async function requireSchoolModule(moduleCode: string, selectedSchoolId?: string) {
-  const ctx = await requireSchoolContext(selectedSchoolId);
+  const ctx = await requireSchoolContext(selectedSchoolId, undefined, 'read');
   if (ctx.isPlatformAdmin) return ctx;
   if (!ctx.school || !isModuleSubscribed(ctx.school.enabled_modules, moduleCode)) {
     redirect('/school/dashboard?error=' + encodeURIComponent(`Module ${moduleCode} non souscrit`));

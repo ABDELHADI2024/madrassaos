@@ -8,7 +8,7 @@ export default async function StudentTimetablePage({
   searchParams: Promise<{ school?: string }>;
 }) {
   const q = await searchParams;
-  const { db, user } = await requireSchoolContext(q.school);
+  const { db, user } = await requireSchoolContext(q.school, undefined, 'read');
 
   const { data: student } = await db
     .from('students')

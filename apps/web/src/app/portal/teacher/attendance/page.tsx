@@ -8,7 +8,7 @@ export default async function TeacherAttendancePage({
   searchParams: Promise<{ school?: string }>;
 }) {
   const q = await searchParams;
-  const { db, user } = await requireSchoolContext(q.school);
+  const { db, user } = await requireSchoolContext(q.school, undefined, 'read');
 
   const { data: slots } = await db
     .from('timetable_slots')

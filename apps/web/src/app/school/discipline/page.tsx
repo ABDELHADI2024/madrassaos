@@ -32,7 +32,7 @@ export default async function DisciplinePage({
   searchParams: Promise<{ school?: string; saved?: string; error?: string }>;
 }) {
   const q = await searchParams;
-  const { db, school } = await requireSchoolContext(q.school);
+  const { db, school } = await requireSchoolContext(q.school, undefined, 'read');
   if (!school) return <p className="p-6">Aucun établissement accessible.</p>;
 
   const [{ data: events }, { data: students }] = await Promise.all([
