@@ -302,4 +302,300 @@ Limites : comparaison statique au snapshot DEV historique ; pas de preuve d'expl
 
 ## Bloc 2/2 — Sous-modules 17 à 31
 
-En attente.
+### Convention monétaire normative (décision utilisateur)
+
+Affichage utilisateur toujours **DH**, jamais MAD : Web, Android/iOS, formulaires, factures, reçus, PDF, rapports, exports lisibles, notifications. Exemple 1 500,00 DH. MAD reste code ISO technique pour API, intégrations et données structurées exigeant ISO. Stockage cible centimes entiers ; conversion exacte à la frontière UI, deux décimales maximum, contrôle bornes, pas de multiplication flottante non contrôlée. Les occurrences MAD du Bloc 1 décrivent le code existant, non la cible. Centraliser formatage dans packages/ui et équivalent mobile, tester FR/AR/EN et RTL. Aucun code changé.
+
+Sources complémentaires : baseline 5d7b64ca2335783ccb6a86538803104a47a1b38b, cash/page.tsx, expenses/page.tsx, accounting/page.tsx, budgets/page.tsx (sous apps/web/src/app/school/finance), actions.ts lu au Bloc 1, migration supabase/migrations/20261203000000_p1_cash_reconciliation.sql, inventaires REF003/004. Pas de nouvelle lecture DEV.
+
+| N° | ID | Libellé | État | Score |
+|---:|---|---|---|---:|
+| 17 | FIN-DUN-03 | Plans d'apurement | Absent | 0 % |
+| 18 | FIN-DUN-04 | Litiges et régularisations | Partiel | 13 % |
+| 19 | FIN-CSH-01 | Ouverture et clôture de caisse | Partiel | 61 % |
+| 20 | FIN-CSH-02 | Petites dépenses | Partiel | 22 % |
+| 21 | FIN-CSH-03 | Rapprochements | Partiel | 32 % |
+| 22 | FIN-CSH-04 | Justificatifs | Partiel | 6 % |
+| 23 | FIN-ACC-01 | Plan comptable localisé | Maquette | 10 % |
+| 24 | FIN-ACC-02 | Journaux comptables | Maquette | 10 % |
+| 25 | FIN-ACC-03 | Écritures et clôtures | Maquette | 9 % |
+| 26 | FIN-ACC-04 | Bilans et états | Maquette | 8 % |
+| 27 | FIN-ACC-05 | Exports expert-comptable | Maquette | 8 % |
+| 28 | FIN-BUD-01 | Budgets et enveloppes | Maquette | 13 % |
+| 29 | FIN-BUD-02 | Demandes d'achat | Maquette | 13 % |
+| 30 | FIN-BUD-03 | Fournisseurs et commandes | Maquette | 10 % |
+| 31 | FIN-BUD-04 | Validation des dépenses | Partiel | 32 % |
+
+### 17. FIN-DUN-03 — Plans d'apurement
+
+- Catalogue : planned ; route aucune ; état réel Absent.
+- Objectif : Plans d'apurement dans le périmètre école et période, finances scolaires distinctes du SaaS.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : Aucune route/action dédiée dans périmètre ; échéancier de facturation distinct d'un accord d'apurement.
+- Tables/RPC : school_invoices, school_payments (fondations). Fondations génériques ne prouvent pas le parcours.
+- Rôles cibles : owner autorité locale, finance/direction selon permissions ; comptable/caissier/acheteur par délégation explicite ; famille seulement dossier propre pour apurement/litige. M05, dépendances M01/M02 ; accès groupe agrégé sur mandat, plateforme SaaS séparée.
+- Écarts et tâches : Accord daté, solde gelé de référence, échéances, acceptation famille, défaut et révision sans effacer dette.
+- Dépendances : école explicite, période, permissions, audit, centimes, factures et paiements.
+- Pièces jointes : preuves privées selon entité, accès signé, taille/MIME, rétention ; non vérifiées.
+- Notifications : décision, anomalie ou échéance selon événement et rôle ; livraison non vérifiée.
+- Web : Absent ; Android/iOS : aucun parcours dédié vérifié.
+- Recette cible : Créer plan sur dette échue, payer une échéance, défaut puis révision. Non exécutée.
+- LOTS : 08,09,11, 15/16 pour mobile et recette selon périmètre.
+
+### 18. FIN-DUN-04 — Litiges et régularisations
+
+- Catalogue : planned ; route aucune ; état réel Partiel.
+- Objectif : Litiges et régularisations dans le périmètre école et période, finances scolaires distinctes du SaaS.
+- Score : **13 %** (UI 0/20, logique 5/30, persistance 5/25, sécurité 3/15, recette 0/10).
+- Preuve code : RPC avoir/annulation/reverse existants (REF004-29/32/41), aucun dossier litige dédié.
+- Tables/RPC : school_invoices, school_payments, audit_logs, approval_requests (fondations). Fondations génériques ne prouvent pas le parcours.
+- Rôles cibles : owner autorité locale, finance/direction selon permissions ; comptable/caissier/acheteur par délégation explicite ; famille seulement dossier propre pour apurement/litige. M05, dépendances M01/M02 ; accès groupe agrégé sur mandat, plateforme SaaS séparée.
+- Écarts et tâches : Dossier motif/preuves, décision contradictoire, suspension relance configurable, régularisation par RPC sans suppression.
+- Dépendances : école explicite, période, permissions, audit, centimes, factures et paiements.
+- Pièces jointes : preuves privées selon entité, accès signé, taille/MIME, rétention ; non vérifiées.
+- Notifications : décision, anomalie ou échéance selon événement et rôle ; livraison non vérifiée.
+- Web : Partiel ; Android/iOS : aucun parcours dédié vérifié.
+- Recette cible : Litige ouvert, décision autorisée, avoir lié, audit et accès famille limité. Non exécutée.
+- LOTS : 08,09,13, 15/16 pour mobile et recette selon périmètre.
+
+### 19. FIN-CSH-01 — Ouverture et clôture de caisse
+
+- Catalogue : partial ; route /school/finance/cash ; état réel Partiel.
+- Objectif : Ouverture et clôture de caisse dans le périmètre école et période, finances scolaires distinctes du SaaS.
+- Score : **61 %** (UI 12/20, logique 22/30, persistance 15/25, sécurité 12/15, recette 0/10).
+- Preuve code : cash/page.tsx formulaire open/close ; actions.ts openCashRegister/closeCashRegister ; REF003 index unique caisse ouverte par école.
+- Tables/RPC : school_cash_registers, sms_open_school_cash_register, sms_close_school_cash_register. Fondations génériques ne prouvent pas le parcours.
+- Rôles cibles : owner autorité locale, finance/direction selon permissions ; comptable/caissier/acheteur par délégation explicite ; famille seulement dossier propre pour apurement/litige. M05, dépendances M01/M02 ; accès groupe agrégé sur mandat, plateforme SaaS séparée.
+- Écarts et tâches : SELECT et ORDER created_at absent du snapshot DEV ; supprimer dépendance ou migration validée ; année UI non stockée ; verrou commun paiement/clôture ; DH.
+- Dépendances : école explicite, période, permissions, audit, centimes, registre, paiements et dépenses.
+- Pièces jointes : preuves privées selon entité, accès signé, taille/MIME, rétention ; non vérifiées.
+- Notifications : décision, anomalie ou échéance selon événement et rôle ; livraison non vérifiée.
+- Web : Partiel ; Android/iOS : aucun parcours dédié vérifié.
+- Recette cible : Ouvrir deux fois en concurrence, fermer, recharger, refuser mutation clôturée et autre école. Non exécutée.
+- LOTS : 02,03,08,14, 15/16 pour mobile et recette selon périmètre.
+
+### 20. FIN-CSH-02 — Petites dépenses
+
+- Catalogue : partial ; route /school/finance/cash ; état réel Partiel.
+- Objectif : Petites dépenses dans le périmètre école et période, finances scolaires distinctes du SaaS.
+- Score : **22 %** (UI 0/20, logique 8/30, persistance 10/25, sécurité 4/15, recette 0/10).
+- Preuve code : actions.ts createExpense INSERT pending et approveExpense UPDATE ; expenses/page.tsx réexporte dashboard fictif ; cash/page.tsx aucun formulaire dépense.
+- Tables/RPC : school_expenses ; aucun lien caisse dans snapshot. Fondations génériques ne prouvent pas le parcours.
+- Rôles cibles : owner autorité locale, finance/direction selon permissions ; comptable/caissier/acheteur par délégation explicite ; famille seulement dossier propre pour apurement/litige. M05, dépendances M01/M02 ; accès groupe agrégé sur mandat, plateforme SaaS séparée.
+- Écarts et tâches : Validation montant entier positif, catégorie, année, caisse, autorité, preuve, paiement effectif et mouvement sortie atomique.
+- Dépendances : école explicite, période, permissions, audit, centimes, registre, paiements et dépenses.
+- Pièces jointes : preuves privées selon entité, accès signé, taille/MIME, rétention ; non vérifiées.
+- Notifications : décision, anomalie ou échéance selon événement et rôle ; livraison non vérifiée.
+- Web : Partiel ; Android/iOS : aucun parcours dédié vérifié.
+- Recette cible : Dépense 100 DH approuvée puis payée, solde caisse réduit une seule fois. Non exécutée.
+- LOTS : 02,03,08,13, 15/16 pour mobile et recette selon périmètre.
+
+### 21. FIN-CSH-03 — Rapprochements
+
+- Catalogue : planned ; route aucune ; état réel Partiel.
+- Objectif : Rapprochements dans le périmètre école et période, finances scolaires distinctes du SaaS.
+- Score : **32 %** (UI 0/20, logique 16/30, persistance 8/25, sécurité 8/15, recette 0/10).
+- Preuve code : Migration Git 20261203000000 calcule theoretical/declared/discrepancy ; non réconciliée DEV ; UI ne lit pas ces champs.
+- Tables/RPC : school_cash_registers, school_payments ; cash_register_id et 3 colonnes proposées absentes snapshot. Fondations génériques ne prouvent pas le parcours.
+- Rôles cibles : owner autorité locale, finance/direction selon permissions ; comptable/caissier/acheteur par délégation explicite ; famille seulement dossier propre pour apurement/litige. M05, dépendances M01/M02 ; accès groupe agrégé sur mandat, plateforme SaaS séparée.
+- Écarts et tâches : Sorties codées zéro ; verrouiller registre avant calcul et paiement ; supprimer surcharge 7 args après inventaire ; gérer reverse après clôture, écarts et audit.
+- Dépendances : école explicite, période, permissions, audit, centimes, registre, paiements et dépenses.
+- Pièces jointes : preuves privées selon entité, accès signé, taille/MIME, rétention ; non vérifiées.
+- Notifications : décision, anomalie ou échéance selon événement et rôle ; livraison non vérifiée.
+- Web : Partiel ; Android/iOS : aucun parcours dédié vérifié.
+- Recette cible : Fond 500 DH + entrées 1000 DH - sorties 100 DH = 1400 DH ; déclaré 1390 DH, écart -10 DH ; concurrence. Non exécutée.
+- LOTS : 02,08,16, 15/16 pour mobile et recette selon périmètre.
+
+### 22. FIN-CSH-04 — Justificatifs
+
+- Catalogue : planned ; route aucune ; état réel Partiel.
+- Objectif : Justificatifs dans le périmètre école et période, finances scolaires distinctes du SaaS.
+- Score : **6 %** (UI 0/20, logique 0/30, persistance 4/25, sécurité 2/15, recette 0/10).
+- Preuve code : Aucun upload dans cash/page.tsx ; school_documents générique inventorié REF003/004.
+- Tables/RPC : school_documents, school_document_grants, bucket privé school-documents (fondations). Fondations génériques ne prouvent pas le parcours.
+- Rôles cibles : owner autorité locale, finance/direction selon permissions ; comptable/caissier/acheteur par délégation explicite ; famille seulement dossier propre pour apurement/litige. M05, dépendances M01/M02 ; accès groupe agrégé sur mandat, plateforme SaaS séparée.
+- Écarts et tâches : Lien justificatif mouvement/dépense, MIME/taille, URL signée, droits, rétention et audit.
+- Dépendances : école explicite, période, permissions, audit, centimes, registre, paiements et dépenses.
+- Pièces jointes : preuves privées selon entité, accès signé, taille/MIME, rétention ; non vérifiées.
+- Notifications : décision, anomalie ou échéance selon événement et rôle ; livraison non vérifiée.
+- Web : Partiel ; Android/iOS : aucun parcours dédié vérifié.
+- Recette cible : Joindre reçu PDF, accès autre école refusé, remplacement versionné. Non exécutée.
+- LOTS : 02,08,13, 15/16 pour mobile et recette selon périmètre.
+
+### 23. FIN-ACC-01 — Plan comptable localisé
+
+- Catalogue : planned ; route aucune ; état réel Maquette.
+- Objectif : Plan comptable localisé dans le périmètre école et période, finances scolaires distinctes du SaaS.
+- Score : **10 %** (UI 10/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : accounting/page.tsx mockAccounts 22 comptes ; recherche locale ; bouton Nouveau compte sans handler.
+- Tables/RPC : Aucune table comptable dédiée identifiée dans inventaire 95 tables. Fondations génériques ne prouvent pas le parcours.
+- Rôles cibles : owner autorité locale, finance/direction selon permissions ; comptable/caissier/acheteur par délégation explicite ; famille seulement dossier propre pour apurement/litige. M05, dépendances M01/M02 ; accès groupe agrégé sur mandat, plateforme SaaS séparée.
+- Écarts et tâches : Plan marocain à valider avec expert-comptable (CGNC selon entité), ne pas assimiler OHADA au Maroc ; hiérarchie, version, comptes inactifs.
+- Dépendances : école explicite, période, permissions, audit, centimes, sources financières, périodes et pièces.
+- Pièces jointes : preuves privées selon entité, accès signé, taille/MIME, rétention ; non vérifiées.
+- Notifications : décision, anomalie ou échéance selon événement et rôle ; livraison non vérifiée.
+- Web : Maquette ; Android/iOS : aucun parcours dédié vérifié.
+- Recette cible : Créer compte autorisé, refuser code dupliqué, préserver écritures anciennes. Non exécutée.
+- LOTS : 08,13,14, 15/16 pour mobile et recette selon périmètre.
+
+### 24. FIN-ACC-02 — Journaux comptables
+
+- Catalogue : partial ; route /school/finance/accounting ; état réel Maquette.
+- Objectif : Journaux comptables dans le périmètre école et période, finances scolaires distinctes du SaaS.
+- Score : **10 %** (UI 10/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : accounting/page.tsx mockJournalEntries 6 lignes ; filtres locaux ; bouton Nouvelle écriture sans handler.
+- Tables/RPC : Aucun journal dédié identifié ; audit_logs n'est pas journal comptable. Fondations génériques ne prouvent pas le parcours.
+- Rôles cibles : owner autorité locale, finance/direction selon permissions ; comptable/caissier/acheteur par délégation explicite ; famille seulement dossier propre pour apurement/litige. M05, dépendances M01/M02 ; accès groupe agrégé sur mandat, plateforme SaaS séparée.
+- Écarts et tâches : Journaux achats/ventes/banque/caisse/OD, pièces sources, écritures équilibrées, dates et numéros uniques.
+- Dépendances : école explicite, période, permissions, audit, centimes, sources financières, périodes et pièces.
+- Pièces jointes : preuves privées selon entité, accès signé, taille/MIME, rétention ; non vérifiées.
+- Notifications : décision, anomalie ou échéance selon événement et rôle ; livraison non vérifiée.
+- Web : Maquette ; Android/iOS : aucun parcours dédié vérifié.
+- Recette cible : Facture puis paiement génèrent écritures équilibrées et non dupliquées. Non exécutée.
+- LOTS : 08,13, 15/16 pour mobile et recette selon périmètre.
+
+### 25. FIN-ACC-03 — Écritures et clôtures
+
+- Catalogue : partial ; route /school/finance/accounting ; état réel Maquette.
+- Objectif : Écritures et clôtures dans le périmètre école et période, finances scolaires distinctes du SaaS.
+- Score : **9 %** (UI 9/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : mockFiscalYears et compteurs fixes ; boutons clôture/lettrage sans handler.
+- Tables/RPC : Aucun exercice comptable ou écriture dédiée identifié ; academic_years n'est pas exercice comptable. Fondations génériques ne prouvent pas le parcours.
+- Rôles cibles : owner autorité locale, finance/direction selon permissions ; comptable/caissier/acheteur par délégation explicite ; famille seulement dossier propre pour apurement/litige. M05, dépendances M01/M02 ; accès groupe agrégé sur mandat, plateforme SaaS séparée.
+- Écarts et tâches : En-têtes/lignes débit crédit, validation transactionnelle, périodes verrouillées, contrepassation, réouverture autorisée et audit.
+- Dépendances : école explicite, période, permissions, audit, centimes, sources financières, périodes et pièces.
+- Pièces jointes : preuves privées selon entité, accès signé, taille/MIME, rétention ; non vérifiées.
+- Notifications : décision, anomalie ou échéance selon événement et rôle ; livraison non vérifiée.
+- Web : Maquette ; Android/iOS : aucun parcours dédié vérifié.
+- Recette cible : Refuser écriture déséquilibrée et période close ; contrepasser sans effacer. Non exécutée.
+- LOTS : 02,03,08, 15/16 pour mobile et recette selon périmètre.
+
+### 26. FIN-ACC-04 — Bilans et états
+
+- Catalogue : planned ; route aucune ; état réel Maquette.
+- Objectif : Bilans et états dans le périmètre école et période, finances scolaires distinctes du SaaS.
+- Score : **8 %** (UI 8/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : accounting/page.tsx rapports avec montants et date fixes.
+- Tables/RPC : Aucun moteur bilan/compte résultat identifié. Fondations génériques ne prouvent pas le parcours.
+- Rôles cibles : owner autorité locale, finance/direction selon permissions ; comptable/caissier/acheteur par délégation explicite ; famille seulement dossier propre pour apurement/litige. M05, dépendances M01/M02 ; accès groupe agrégé sur mandat, plateforme SaaS séparée.
+- Écarts et tâches : Calculer à partir grand livre validé, balance, actif/passif, résultat et flux ; contrôler avoirs et périodes.
+- Dépendances : école explicite, période, permissions, audit, centimes, sources financières, périodes et pièces.
+- Pièces jointes : preuves privées selon entité, accès signé, taille/MIME, rétention ; non vérifiées.
+- Notifications : décision, anomalie ou échéance selon événement et rôle ; livraison non vérifiée.
+- Web : Maquette ; Android/iOS : aucun parcours dédié vérifié.
+- Recette cible : Balance équilibrée et états réconciliés sur jeu comptable connu. Non exécutée.
+- LOTS : 08,13,16, 15/16 pour mobile et recette selon périmètre.
+
+### 27. FIN-ACC-05 — Exports expert-comptable
+
+- Catalogue : partial ; route /school/finance/accounting ; état réel Maquette.
+- Objectif : Exports expert-comptable dans le périmètre école et période, finances scolaires distinctes du SaaS.
+- Score : **8 %** (UI 8/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : accounting/page.tsx boutons Générer FEC/Exporter Excel/Exporter PDF sans handler.
+- Tables/RPC : Aucun export comptable dédié vérifié. Fondations génériques ne prouvent pas le parcours.
+- Rôles cibles : owner autorité locale, finance/direction selon permissions ; comptable/caissier/acheteur par délégation explicite ; famille seulement dossier propre pour apurement/litige. M05, dépendances M01/M02 ; accès groupe agrégé sur mandat, plateforme SaaS séparée.
+- Écarts et tâches : Formats validés expert-comptable marocain ; FEC français non présumé obligatoire ; export filtré école/exercice, DH en présentation, code ISO en échange si requis.
+- Dépendances : école explicite, période, permissions, audit, centimes, sources financières, périodes et pièces.
+- Pièces jointes : preuves privées selon entité, accès signé, taille/MIME, rétention ; non vérifiées.
+- Notifications : décision, anomalie ou échéance selon événement et rôle ; livraison non vérifiée.
+- Web : Maquette ; Android/iOS : aucun parcours dédié vérifié.
+- Recette cible : Exporter puis comparer totaux et lignes, refuser accès non autorisé. Non exécutée.
+- LOTS : 08,13,16, 15/16 pour mobile et recette selon périmètre.
+
+### 28. FIN-BUD-01 — Budgets et enveloppes
+
+- Catalogue : partial ; route /school/finance/budgets ; état réel Maquette.
+- Objectif : Budgets et enveloppes dans le périmètre école et période, finances scolaires distinctes du SaaS.
+- Score : **13 %** (UI 11/20, logique 2/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : budgets/page.tsx mockBudgets 6 ; taux spent/allocated ; remaining et committed fixes ; bouton sans handler.
+- Tables/RPC : Aucune table budget dédiée identifiée. Fondations génériques ne prouvent pas le parcours.
+- Rôles cibles : owner autorité locale, finance/direction selon permissions ; comptable/caissier/acheteur par délégation explicite ; famille seulement dossier propre pour apurement/litige. M05, dépendances M01/M02 ; accès groupe agrégé sur mandat, plateforme SaaS séparée.
+- Écarts et tâches : Enveloppes versionnées, engagements vs consommé sans double comptage, disponible calculé, contrôle concurrence, prévisions.
+- Dépendances : école explicite, période, permissions, audit, centimes, enveloppes, achats, fournisseurs et approbations.
+- Pièces jointes : preuves privées selon entité, accès signé, taille/MIME, rétention ; non vérifiées.
+- Notifications : décision, anomalie ou échéance selon événement et rôle ; livraison non vérifiée.
+- Web : Maquette ; Android/iOS : aucun parcours dédié vérifié.
+- Recette cible : Deux demandes concurrentes ne dépassent pas enveloppe ; zéro allocation géré. Non exécutée.
+- LOTS : 08,12,14, 15/16 pour mobile et recette selon périmètre.
+
+### 29. FIN-BUD-02 — Demandes d'achat
+
+- Catalogue : partial ; route /school/finance/budgets ; état réel Maquette.
+- Objectif : Demandes d'achat dans le périmètre école et période, finances scolaires distinctes du SaaS.
+- Score : **13 %** (UI 10/20, logique 0/30, persistance 3/25, sécurité 0/15, recette 0/10).
+- Preuve code : mockPurchaseRequests 4 ; bouton Nouvelle demande sans handler ; approval_requests générique non raccordé.
+- Tables/RPC : approval_requests (fondation) ; aucune table achat dédiée identifiée. Fondations génériques ne prouvent pas le parcours.
+- Rôles cibles : owner autorité locale, finance/direction selon permissions ; comptable/caissier/acheteur par délégation explicite ; famille seulement dossier propre pour apurement/litige. M05, dépendances M01/M02 ; accès groupe agrégé sur mandat, plateforme SaaS séparée.
+- Écarts et tâches : Lignes quantité/prix, devis, réservation budget, soumission, rejet et annulation.
+- Dépendances : école explicite, période, permissions, audit, centimes, enveloppes, achats, fournisseurs et approbations.
+- Pièces jointes : preuves privées selon entité, accès signé, taille/MIME, rétention ; non vérifiées.
+- Notifications : décision, anomalie ou échéance selon événement et rôle ; livraison non vérifiée.
+- Web : Maquette ; Android/iOS : aucun parcours dédié vérifié.
+- Recette cible : Demande approuvée réserve budget ; rejet libère engagement. Non exécutée.
+- LOTS : 03,08,12, 15/16 pour mobile et recette selon périmètre.
+
+### 30. FIN-BUD-03 — Fournisseurs et commandes
+
+- Catalogue : partial ; route /school/finance/budgets ; état réel Maquette.
+- Objectif : Fournisseurs et commandes dans le périmètre école et période, finances scolaires distinctes du SaaS.
+- Score : **10 %** (UI 10/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : mockSuppliers 5, mockOrders 3 ; boutons sans handler ; une commande précède sa demande dans exemples.
+- Tables/RPC : Aucune table fournisseurs/commandes dédiée identifiée. Fondations génériques ne prouvent pas le parcours.
+- Rôles cibles : owner autorité locale, finance/direction selon permissions ; comptable/caissier/acheteur par délégation explicite ; famille seulement dossier propre pour apurement/litige. M05, dépendances M01/M02 ; accès groupe agrégé sur mandat, plateforme SaaS séparée.
+- Écarts et tâches : Référentiel tenant, commande issue demande approuvée, réception partielle, facture fournisseur, rapprochement trois pièces.
+- Dépendances : école explicite, période, permissions, audit, centimes, enveloppes, achats, fournisseurs et approbations.
+- Pièces jointes : preuves privées selon entité, accès signé, taille/MIME, rétention ; non vérifiées.
+- Notifications : décision, anomalie ou échéance selon événement et rôle ; livraison non vérifiée.
+- Web : Maquette ; Android/iOS : aucun parcours dédié vérifié.
+- Recette cible : Commande après approbation, réception partielle, écart quantité/prix bloqué. Non exécutée.
+- LOTS : 08,12,13, 15/16 pour mobile et recette selon périmètre.
+
+### 31. FIN-BUD-04 — Validation des dépenses
+
+- Catalogue : partial ; route /school/finance/budgets ; état réel Partiel.
+- Objectif : Validation des dépenses dans le périmètre école et période, finances scolaires distinctes du SaaS.
+- Score : **32 %** (UI 10/20, logique 8/30, persistance 10/25, sécurité 4/15, recette 0/10).
+- Preuve code : budgets/page.tsx circuit et seuils fixes, badge Conforme fictif ; actions.ts approveExpense UPDATE status/approved_by sans état initial ni séparation explicite.
+- Tables/RPC : school_expenses, approval_requests ; RLS à vérifier en détail. Fondations génériques ne prouvent pas le parcours.
+- Rôles cibles : owner autorité locale, finance/direction selon permissions ; comptable/caissier/acheteur par délégation explicite ; famille seulement dossier propre pour apurement/litige. M05, dépendances M01/M02 ; accès groupe agrégé sur mandat, plateforme SaaS séparée.
+- Écarts et tâches : Circuit paramétrable, demandeur/approbateur/exécutant distincts, seuils en centimes, contrôle serveur, audit ; aucune auto-approbation.
+- Dépendances : école explicite, période, permissions, audit, centimes, enveloppes, achats, fournisseurs et approbations.
+- Pièces jointes : preuves privées selon entité, accès signé, taille/MIME, rétention ; non vérifiées.
+- Notifications : décision, anomalie ou échéance selon événement et rôle ; livraison non vérifiée.
+- Web : Partiel ; Android/iOS : aucun parcours dédié vérifié.
+- Recette cible : Demandeur ne valide pas sa demande, double approbation concurrente refusée, paiement distinct. Non exécutée.
+- LOTS : 02,03,08,12, 15/16 pour mobile et recette selon périmètre.
+
+## Registre complémentaire
+
+- FIN2-01 P0 : cash/page.tsx sélectionne et trie created_at absent du snapshot school_cash_registers. Erreur de lecture probable ; année choisie non utilisée dans requête caisse.
+- FIN2-02 P0 : migration Git 20261203000000 non réconciliée avec DEV REF003. Snapshot sans cash_register_id ni theoretical/declared/discrepancy. CREATE OR REPLACE à 8 paramètres ne remplace pas signature 7 ; commentaire final incorrect. Action envoie 7 paramètres, sans registre. Si migration appliquée, trigger exige registre pour cash ; ambiguïté PostgREST ou rejet à tester.
+- FIN2-03 P0 : migration rapprochement ne verrouille pas registre en SELECT avant somme, paiement/trigger ne verrouillent pas registre non plus. Risque de course clôture/encaissement. Rejouer transaction concurrente et adopter ordre commun de verrous. Idempotence vérifie caisse ouverte avant recherche replay et ne compare pas cash_register_id.
+- FIN2-04 P0 : v_cash_out := 0 ; dépenses et remboursements non intégrés. Trigger BEFORE INSERT OR UPDATE bloque modification paiement lié à caisse close, donc reverse après clôture potentiellement impossible. Définir contrepassation dans caisse ouverte et historique immuable ; ne pas réécrire caisse close.
+- FIN2-05 P0 : createExpense et approveExpense directes, montant Number sans validation métier explicite, approbation sans filtre pending ni séparation acteurs. RLS/grants effectifs et contraintes à vérifier ; pas de preuve exploit. Route expenses réexporte faux dashboard.
+- FIN2-06 P0 : comptabilité et budgets maquettes, rapports et badge conformité fictifs ; aucun moteur comptable vérifié. Désactiver actions trompeuses avant production. Définir exigences marocaines avec expert-comptable.
+- FIN2-07 P1 : justificatifs privés non raccordés, pas de rapprochement bancaire, apurement/litige incomplets.
+- FIN2-08 P1 : enveloppes, engagements, commandes, réception et validation non persistés ; seuils affichés non règles métier validées. Calcul taux sans garde allocation zéro, couleur classe Tailwind passée comme backgroundColor ; exemple overrun malgré consommé inférieur à allocation, dates commande avant demande.
+- FIN2-09 P1 : convention DH obligatoire, saisies en centimes à remplacer par saisie DH et conversion exacte ; occurrences techniques MAD autorisées. Tests de non-régression sur tous supports.
+- FIN2-10 P1 : exports comptables et états non raccordés ; formats fiscaux locaux à arbitrer, pas de certification légale.
+- FIN2-11 P2 : ergonomie, erreurs, filtres année, libellés, RTL, accessibilité ; P3 conventions de journal et pièces.
+
+## Consolidation REF-005-B3
+
+31/31 fiches, 7 modules, grille identique, score moyen non pondéré **29.23 %**. Bloc 1 41.19 %, bloc 2 16.47 %. Aucun test E2E exécuté.
+
+| Module | Fiches | Moyenne |
+|---|---:|---:|
+| FIN-FEE | 5 | 28.80 % |
+| FIN-INV | 4 | 44.25 % |
+| FIN-PAY | 5 | 53.20 % |
+| FIN-DUN | 4 | 21.25 % |
+| FIN-CSH | 4 | 30.25 % |
+| FIN-ACC | 5 | 9.00 % |
+| FIN-BUD | 4 | 17.00 % |
+
+États consolidés : 20 partiels, 9 maquettes, 2 absents (aucun certifié). 14 catégories P0 (8 + 6), 9 P1 (5 + 4), 2 entrées mixtes P2/P3. Priorités proposées, pas de preuve d'exploitation.
+
+Ordre recommandé LOT08 : (1) réconciliation DEV/Git et modèles, backup et tests droits ; (2) unités DH, contrats tarifs/factures, unicité et overdue ; (3) caisse atomique, mouvements et rapprochement, contrepassation ; (4) dépenses/approbations, preuves et relances ; (5) comptabilité et budgets réels, validation expert ; (6) portails/mobile, exports et recette LOT16. Dépendances LOT02/03 sécurité, LOT06 inscriptions, LOT09 famille, LOT11 notifications, LOT12 achats/RH, LOT13 documents/intégrations, LOT14 UX, LOT15 mobile. Groupe LOT05 agrégats autorisés, LOT04 SaaS séparé.
+
+Couverture générale après clôture : 117/244 = 47,95 % (26 gouvernance + 60 pédagogie + 31 finance). Clôture documentaire uniquement ; NO GO production. Limites : snapshot DEV historique, aucun test HTTP/SQL nouveau, pas de preuve données, analyse ciblée non exhaustive des consommateurs, aucun code ni migration modifié. 
