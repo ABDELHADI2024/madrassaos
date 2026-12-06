@@ -230,4 +230,215 @@ Priorités proposées, risques non assimilés à exploits prouvés. 6 P0,13 P1,3
 
 ## Bloc 2/2 — Sous-modules 10 à 17
 
-En attente.
+| N° | ID | Libellé | État | Score |
+|---:|---|---|---|---:|
+| 10 | DOC-API-02 | Webhooks | Absent | 0 % |
+| 11 | DOC-API-03 | Connecteurs paiement | Partiel | 31 % |
+| 12 | DOC-API-04 | Connecteurs SMS et e-mail | Partiel | 27 % |
+| 13 | DOC-API-05 | Journal d'intégration | Partiel | 17 % |
+| 14 | DOC-MIG-01 | Modèles d'import | Maquette | 9 % |
+| 15 | DOC-MIG-02 | Prévisualisation et validation | Maquette | 20 % |
+| 16 | DOC-MIG-03 | Déduplication | Maquette | 19 % |
+| 17 | DOC-MIG-04 | Rejets et corrections | Maquette | 18 % |
+
+### 10. DOC-API-02 — Webhooks
+
+- Catalogue : planned ; route aucune. Matrice historique : NOT_IMPLEMENTED.
+- Objectif : Webhooks avec données réelles, contrôle tenant et preuve.
+- État : Absent ; **0 %** (UI 0/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuves : Aucun handler webhook dédié identifié dans arbre source. auth/callback est un retour authentification, non un webhook fournisseur.
+- Données et dépendances : Aucune table webhook dédiée dans inventaire REF003 ; audit_logs générique ne suffit pas.
+- Espaces et permissions cibles : administrateur intégration habilité et service serveur à scope limité ; aucune clé fournisseur client ; groupe mandat explicite, plateforme support exceptionnel audité.
+- Règles et tâches : Créer inbox durable, signature sur corps brut selon fournisseur, contrôle timestamp/rejeu, identifiant événement unique par compte fournisseur, routage tenant depuis configuration serveur, traitement asynchrone idempotent et quarantaine.
+- Pièces jointes : preuve technique expurgée ; stockage privé si nécessaire.
+- Notifications : échec/quarantaine ; non démontrées pour ce parcours.
+- Web : Absent. Android/iOS : parcours dédié non démontré ; administration web prioritaire, consultation mobile selon droits.
+- Recette cible : Signature invalide, événement dupliqué/concurrent, ancien, désordonné, compte inconnu, timeout, retry, panne DB, absence de secret dans logs. Non exécutée.
+- LOTS : 02,13, 14/15/16 transversaux. Priorité proposée P0.
+
+### 11. DOC-API-03 — Connecteurs paiement
+
+- Catalogue : planned ; route aucune. Matrice historique : NOT_IMPLEMENTED.
+- Objectif : Connecteurs paiement avec données réelles, contrôle tenant et preuve.
+- État : Partiel ; **31 %** (UI 4/20, logique 10/30, persistance 12/25, sécurité 5/15, recette 0/10).
+- Preuves : finance/actions.ts recordPayment valide method cash/check/transfer/online et appelle sms_record_school_payment ; platform/actions.ts recordSaasPayment appelle saas_record_payment. Aucun checkout, SDK fournisseur ou confirmation externe identifié. online est un mode comptable, pas une preuve d'encaissement.
+- Données et dépendances : school_payments : unique école/idempotency_key, invoice_id, amount_cents, status, reference ; saas_payments : unique idempotency_key, currency_code, request_fingerprint. Deux domaines financiers distincts.
+- Espaces et permissions cibles : finance école habilitée ; parent/payeur propre pour checkout ; finance SaaS distincte ; groupe mandat explicite, plateforme support exceptionnel audité.
+- Règles et tâches : Sélection fournisseur autorisé par école, configuration sandbox/live, intention de paiement liée facture et montant serveur, checkout hébergé, confirmation signée, rapprochement, remboursement et litige contrôlés. Ne jamais enregistrer paiement sur simple retour navigateur. Pas de stockage PAN/CVV.
+- Pièces jointes : reçu et rapprochement ; stockage privé si nécessaire.
+- Notifications : confirmation après preuve fournisseur ; non démontrées pour ce parcours.
+- Web : Partiel. Android/iOS : parcours dédié non démontré ; checkout hébergé et retour contrôlé proposés.
+- Recette cible : Montant modifié, paiement en attente, retour falsifié, double webhook, devise incohérente, facture école B, remboursement partiel, rapprochement et distinction SaaS/école. Non exécutée.
+- LOTS : 08,13, 14/15/16 transversaux. Priorité proposée P0.
+
+### 12. DOC-API-04 — Connecteurs SMS et e-mail
+
+- Catalogue : planned ; route aucune. Matrice historique : NOT_IMPLEMENTED.
+- Objectif : Connecteurs SMS et e-mail avec données réelles, contrôle tenant et preuve.
+- État : Partiel ; **27 %** (UI 4/20, logique 10/30, persistance 8/25, sécurité 5/15, recette 0/10).
+- Preuves : platform/actions.ts sendOwnerInvitation utilise réserve RPC, SUPABASE_SERVICE_ROLE_KEY serveur, auth.admin.inviteUserByEmail, release en erreur et complete en succès ; état reconciliation required si finalisation échoue. communication/actions.ts sendMessage insère messages uniquement. notifications/page.tsx réexporte ../page. Migration 20261202130000 insère notifications_log sur transition late, sans appel fournisseur.
+- Données et dépendances : messages, notifications_log, RPC saas_reserve_invitation_send/saas_release_invitation_send/saas_complete_invitation_send ; invitation Auth distincte du connecteur métier.
+- Espaces et permissions cibles : administrateur école configure, agents habilités déclenchent, destinataire propre ; invitation plateforme séparée ; groupe mandat explicite, plateforme support exceptionnel audité.
+- Règles et tâches : Adaptateurs SMS/email par école, templates FR/AR/EN, préférences et consentements selon finalité, outbox, quotas/coûts DH, retries bornés, accusés fournisseur, suppression données sensibles, invitation Auth conservée séparément. Aucun fournisseur choisi.
+- Pièces jointes : modèle message et preuve livraison minimisée ; stockage privé si nécessaire.
+- Notifications : statut livraison ; non démontrées pour ce parcours.
+- Web : Partiel. Android/iOS : parcours dédié non démontré ; consultation et préférences proposées.
+- Recette cible : Sandbox, destinataire non autorisé, opt-out applicable, doublon, quota, fournisseur indisponible, livraison échouée, invitation envoyée mais finalisation échouée, école B. Non exécutée.
+- LOTS : 04,11,13, 14/15/16 transversaux. Priorité proposée P1.
+
+### 13. DOC-API-05 — Journal d'intégration
+
+- Catalogue : planned ; route aucune. Matrice historique : NOT_IMPLEMENTED.
+- Objectif : Journal d'intégration avec données réelles, contrôle tenant et preuve.
+- État : Partiel ; **17 %** (UI 0/20, logique 4/30, persistance 10/25, sécurité 3/15, recette 0/10).
+- Preuves : audit_logs contient domain,school_id,actor_user_id,action_code,entity_type,entity_id,metadata,created_at ; notifications_log contient type/message/read_by sans provider id, canal, statut livraison ou tentative. Réconciliation invitation spécifique ; aucun journal intégration unifié identifié.
+- Données et dépendances : audit_logs, notifications_log, massar_import_batches et références paiement ; pas de table dédiée identifiée.
+- Espaces et permissions cibles : administrateur intégration habilité et service serveur à scope limité ; aucune clé fournisseur client ; groupe mandat explicite, plateforme support exceptionnel audité.
+- Règles et tâches : Journal par tenant et connecteur, correlation_id, événement, statut, tentative, durée, code erreur nettoyé, coût DH, identifiant fournisseur, acteur ; payload sensible exclu, accès lecture limité, rétention et replay contrôlé.
+- Pièces jointes : rapport journal expurgé ; stockage privé si nécessaire.
+- Notifications : incident connecteur ; non démontrées pour ce parcours.
+- Web : Partiel. Android/iOS : parcours dédié non démontré ; administration web prioritaire, consultation mobile selon droits.
+- Recette cible : Corrélation bout en bout, erreur masquée, secret absent, replay autorisé, isolation école B, conservation, audit non modifiable par agent courant. Non exécutée.
+- LOTS : 02,11,13, 14/15/16 transversaux. Priorité proposée P1.
+
+### 14. DOC-MIG-01 — Modèles d'import
+
+- Catalogue : implemented ; route /school/massar. Matrice historique : CODE_VERIFIED.
+- Objectif : Modèles d'import avec données réelles, contrôle tenant et preuve.
+- État : Maquette ; **9 %** (UI 4/20, logique 5/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuves : massar/page.tsx exporte sept colonnes effectifs fixes avec XLSX.writeFile ; aucun modèle d'import téléchargeable identifié. MassarImportRowInput définit rowNumber,externalId,massarCode,firstName,lastName,classCode,parentRef ; structure différente de l'export.
+- Données et dépendances : Type TS et bucket massar-imports ; pas de registre de modèles identifié.
+- Espaces et permissions cibles : direction/agent migration habilité M11, école et année explicites ; aucun accès global famille/élève ; groupe mandat explicite, plateforme support exceptionnel audité.
+- Règles et tâches : Modèles CSV/XLSX versionnés par type (élèves, inscriptions, notes selon autorisation), dictionnaire colonnes, exemples fictifs, codes texte, mapping explicite, langues et compatibilité version ; format Massar officiel à vérifier.
+- Pièces jointes : modèle XLSX/CSV ; stockage privé si nécessaire.
+- Notifications : version modèle ; non démontrées pour ce parcours.
+- Web : Maquette. Android/iOS : parcours dédié non démontré ; administration web prioritaire, consultation mobile selon droits.
+- Recette cible : Téléchargement modèle vide, aller-retour, accents/arabe, zéros initiaux, colonnes inconnues, version obsolète, absence de données réelles dans exemple. Non exécutée.
+- LOTS : 06,07,13, 14/15/16 transversaux. Priorité proposée P1.
+
+### 15. DOC-MIG-02 — Prévisualisation et validation
+
+- Catalogue : implemented ; route /school/massar. Matrice historique : CODE_VERIFIED.
+- Objectif : Prévisualisation et validation avec données réelles, contrôle tenant et preuve.
+- État : Maquette ; **20 %** (UI 7/20, logique 10/30, persistance 0/25, sécurité 3/15, recette 0/10).
+- Preuves : previewDemo utilise deux lignes fixes et mode partial fixe ; previewMassarImport retourne validRows/errors/canCommit, strict exige zéro erreur et au moins une ligne valide. Aucun fichier utilisateur, choix mode, preview persistée ou commit.
+- Données et dépendances : massar_import_batches fournit compteurs et errors_summary ; aucun raccordement page.
+- Espaces et permissions cibles : direction/agent migration habilité M11, école et année explicites ; aucun accès global famille/élève ; groupe mandat explicite, plateforme support exceptionnel audité.
+- Règles et tâches : Parsing serveur borné, sélection tenant/année, mapping, aperçu paginé, erreurs par ligne, diff avant/après, mode strict/partiel explicite, hash fichier et version preview, approbation et revalidation au commit.
+- Pièces jointes : source et aperçu ; stockage privé si nécessaire.
+- Notifications : validation requise ; non démontrées pour ce parcours.
+- Web : Maquette. Android/iOS : parcours dédié non démontré ; administration web prioritaire, consultation mobile selon droits.
+- Recette cible : Fichier vide, colonnes invalides, strict avec erreur, partial sans valide, changement données après preview, fichier trop gros, accès école B. Non exécutée.
+- LOTS : 06,13, 14/15/16 transversaux. Priorité proposée P1.
+
+### 16. DOC-MIG-03 — Déduplication
+
+- Catalogue : implemented ; route /school/massar. Matrice historique : CODE_VERIFIED.
+- Objectif : Déduplication avec données réelles, contrôle tenant et preuve.
+- État : Maquette ; **19 %** (UI 3/20, logique 10/30, persistance 3/25, sécurité 3/15, recette 0/10).
+- Preuves : Set seenIds sur externalId.trim() || massarCode.trim(), ajouté avant contrôle champs ; Map existante fournie par appelant. Deux externalId différents avec même Massar peuvent passer ; pas de rapprochement réel. Snapshot students : unique school_id/matricule, aucune colonne external_id ou massar_code listée.
+- Données et dépendances : students, student_enrollments, enrollments, guardians, student_guardians ; modèle identités externes à arbitrer, aucune preuve de doublons réels.
+- Espaces et permissions cibles : direction/agent migration habilité M11, école et année explicites ; aucun accès global famille/élève ; groupe mandat explicite, plateforme support exceptionnel audité.
+- Règles et tâches : Identité canonique par école et système source, clés externes indépendantes, collision contradictoire bloquée, rapprochement manuel audité, contrainte DB et transaction, aucun merge automatique par nom, préserver liens famille et historique.
+- Pièces jointes : rapport collisions ; stockage privé si nécessaire.
+- Notifications : conflit à traiter ; non démontrées pour ce parcours.
+- Web : Maquette. Android/iOS : parcours dédié non démontré ; administration web prioritaire, consultation mobile selon droits.
+- Recette cible : Même Massar/deux externalId, même externalId/deux Massar, ligne invalide puis valide, espaces, école B, concurrence, retry, parent divergent, aucune fusion silencieuse. Non exécutée.
+- LOTS : 02,06,13, 14/15/16 transversaux. Priorité proposée P0.
+
+### 17. DOC-MIG-04 — Rejets et corrections
+
+- Catalogue : implemented ; route /school/massar. Matrice historique : CODE_VERIFIED.
+- Objectif : Rejets et corrections avec données réelles, contrôle tenant et preuve.
+- État : Maquette ; **18 %** (UI 5/20, logique 8/30, persistance 3/25, sécurité 2/15, recette 0/10).
+- Preuves : previewMassarImport retourne rowNumber/code/message ; page affiche erreurs fixes. Codes MISSING_EXTERNAL_ID,DUPLICATE_IN_FILE,MISSING_REQUIRED_FIELDS,DIVERGENT_PARENT_REF. Pas de correction, export rejets, reprise ou commit.
+- Données et dépendances : massar_import_batches.errors_summary JSONB ; aucune persistance par ligne démontrée.
+- Espaces et permissions cibles : direction/agent migration habilité M11, école et année explicites ; aucun accès global famille/élève ; groupe mandat explicite, plateforme support exceptionnel audité.
+- Règles et tâches : Rapport rejets minimisé, correction contrôlée, nouveau preview lié au lot précédent, version et hash, idempotence par ligne, aucun écrasement historique, export sécurisé contre formules, purge selon rétention.
+- Pièces jointes : rapport rejets et source corrigée ; stockage privé si nécessaire.
+- Notifications : lot corrigé/terminé ; non démontrées pour ce parcours.
+- Web : Maquette. Android/iOS : parcours dédié non démontré ; administration web prioritaire, consultation mobile selon droits.
+- Recette cible : Correction ligne, retry sans double insertion, rejet persistant, rapport sans données inutiles, formule neutralisée, lot strict rollback, partial compteurs exacts. Non exécutée.
+- LOTS : 06,13, 14/15/16 transversaux. Priorité proposée P1.
+
+## Analyse technique Bloc 2
+
+### F. Paiements et webhooks : séparation impérative
+
+Les paiements scolaires et abonnements SaaS sont deux domaines distincts. Le code finance/actions.ts enregistre un paiement via RPC, et platform/actions.ts utilise saas_record_payment. La valeur online n'est pas une confirmation fournisseur. Le snapshot school_payments possède amount_cents, idempotency_key unique par école, method, reference, status, invoice_id, recorded_by, paid_at. saas_payments possède currency_code et request_fingerprint en plus d'une clé unique globale. Ces fondations ne constituent pas une intégration bancaire. Aucun prestataire ni contrat sélectionné. Montants internes en centimes entiers, code ISO MAD pour API si requis, affichage DH.
+
+Flux cible : facture autorisée → intention serveur montant/devise immuables → session fournisseur hébergée → retour navigateur informatif → webhook signé vérifié → inbox durable et déduplication → rapprochement compte/tenant/facture/montant → RPC financier atomique adapté au rôle service → confirmation/reçu. Ne pas réutiliser aveuglément une RPC exigeant auth.uid pour webhook serveur ; définir identité technique minimale et audit. Événements en retard ou désordonnés ne doivent pas régresser un état final. Remboursements, annulations et litiges via écritures contrôlées, jamais suppression silencieuse. Aucun test fournisseur ou HTTP réalisé.
+
+### G. SMS, e-mail et journal
+
+Le seul envoi externe concret identifié ici est l'invitation propriétaire via Supabase Auth admin.inviteUserByEmail dans platform/actions.ts. Réservation RPC avant envoi, release en erreur, complete après succès, état INVITATION_SEND_RECONCILIATION_REQUIRED si finalisation échoue. Cela ne démontre pas livraison réelle ni service SMS/email générique. Aucun email envoyé pendant audit. sendMessage dans communication/actions.ts écrit messages, pas appel fournisseur. notifications/page.tsx réexporte le dashboard. Migration retard crée trigger après insert/update status, écrit notifications_log si nouveau statut late et ancien non late, aucune livraison externe ; attachement live et comportement réel non retestés. notifications_log ne possède ni canal, ni provider_message_id, ni statut livraison, ni destinataire multiple explicite ; read_by unique ne remplace pas accusés individuels.
+
+Architecture proposée : événement métier transactionnel → outbox → worker → adaptateur fournisseur configuré par école → résultat/accusé → journal expurgé. Distinguer notification interne, push mobile, SMS, email transactionnel et marketing. Règles : préférences et consentements selon finalité, quotas, plafonds de dépenses DH, horaires selon criticité, langues FR/AR/EN, pas de données sensibles dans SMS/push, liens courts authentifiés, retry borné avec backoff, déduplication par événement/destinataire/canal, dead-letter, rotation secrets. Pas de fournisseur choisi, ni validation juridique ou tarifaire. Journal append-only pour événements techniques, accès restreint, redaction des secrets, rétention validée, correlation_id et rapprochement ; audit_logs générique n'est pas une preuve de journal fiable.
+
+### H. Migration : contrat et intégrité
+
+Le type MassarImportRowInput et les sept colonnes d'export effectifs ne constituent pas un modèle d'import interchangeable. Créer contrats versionnés et mapping explicite ; ne pas présumer format officiel Massar. Le snapshot students ne liste ni external_id ni massar_code, alors que type Student et helper Massar les utilisent ; arbitrer table d'identités externes ou colonnes canoniques après analyse des consommateurs, contraintes et données. Ne pas créer de doublons de schéma sans décision. students.school_id nullable dans snapshot et unique école/matricule : vérifier nullabilité et isolation avant migration. Aucune fusion réelle exécutée. La fonction previewMassarImport ajoute la clé à seenIds avant validation champs ; une première ligne invalide peut bloquer une suivante valide. Définir politique déterministe de conflit et correction. Le parent vide accepté ne doit pas supprimer un lien existant. Les identifiants contradictoires exigent revue humaine, jamais rapprochement par nom seul. Vérifier classe, année, école et droits au commit.
+
+Pipeline cible : modèle versionné → fichier privé staging → parsing borné → mapping → normalisation → validation → déduplication fichier et DB → aperçu persisté → approbation → revalidation → transaction stricte ou traitement partiel explicitement défini → rapport rejets → correction dans nouveau lot lié → historique. Identité de lot et ligne stable, hash fichier, compteurs cohérents, aucune écriture silencieuse. Mode strict tout ou rien ; mode partiel transaction par unité métier cohérente et rapport exact. Préserver relations famille/élève, inscriptions et historique. Tests unitaires présents mais non exécutés, aucun import réel effectué.
+
+### I. Configuration et activation par établissement
+
+Proposition à arbitrer : paramètres par école et connecteur, activation selon module/abonnement, environnement test/live séparé, état configuré/testé/actif/suspendu, scopes et compte fournisseur, secrets en coffre serveur et non dans paramètres publics, plafonds, audit et révocation. Groupe ne reçoit pas automatiquement secrets ou accès aux transactions individuelles ; mandat explicite. Plateforme gère catalogue fournisseurs et support sans mélanger finance SaaS et école. M11 pour Massar, M13 documents, M05 finance, M06 communication ; contrôle serveur et RLS/Storage cohérents. Aucun nouveau module commercial imposé. UI Horizon : cartes alphabétiques, états vide/erreur/permission, FR/AR/EN RTL, accessibilité, coûts DH. Mobile unique multi-rôle : paiement et consultation selon droits, upload/reprise ; configuration fournisseurs et imports massifs web prioritaire proposé.
+
+## Registre Bloc 2
+
+| ID | Priorité | Écart |
+|---|---|---|
+| DOC2-01 | P0 | Webhook signé et inbox durable absents |
+| DOC2-02 | P0 | Mode online ne prouve pas encaissement externe |
+| DOC2-03 | P0 | Rapprochement fournisseur/facture/tenant non démontré |
+| DOC2-04 | P0 | Identités externes Massar absentes du schéma students inventorié |
+| DOC2-05 | P0 | Collision secondaire et concurrence non maîtrisées |
+| DOC2-06 | P1 | Connecteur SMS/email métier absent |
+| DOC2-07 | P1 | Livraison et accusés non tracés |
+| DOC2-08 | P1 | Réconciliation invitation à tester |
+| DOC2-09 | P1 | Journal intégration unifié absent |
+| DOC2-10 | P1 | Configuration et secrets par école non démontrés |
+| DOC2-11 | P1 | Modèles import versionnés absents |
+| DOC2-12 | P1 | Aperçu réel et validation persistée absents |
+| DOC2-13 | P1 | Commit strict/partiel et idempotence non démontrés |
+| DOC2-14 | P1 | Correction et reprise des rejets absentes |
+| DOC2-15 | P1 | Format officiel et autorisations Massar non vérifiés |
+| DOC2-16 | P1 | Quotas, consentements et rétention à définir |
+| DOC2-17 | P2 | Ligne invalide réserve clé avant validation |
+| DOC2-18 | P2 | UX états intégration et mobile non démontrés |
+
+18 écarts, 5 P0, 11 P1, 2 P2 ; priorités proposées, pas 18 incidents prouvés.
+
+## Clôture REF-005-B8 — Consolidation
+
+| Module | Sous-modules | Score moyen |
+|---|---:|---:|
+| DOC-DMS | 4 | 23.75 % |
+| DOC-MSS | 4 | 17.25 % |
+| DOC-API | 5 | 15.00 % |
+| DOC-MIG | 4 | 16.50 % |
+| Total | 17 | 17.94 % |
+
+Bloc 1 : 18.22 %. Bloc 2 : 17.63 %. 8 partiels, 7 maquettes, 2 absents, 0 certifié E2E. Catalogue historique : 10 implemented, 1 partial, 6 planned ; matrice 10 CODE_VERIFIED, 1 PARTIAL, 6 NOT_IMPLEMENTED. Ces labels ne sont pas preuves de fonctionnement. 40 écarts consolidés (11 P0,24 P1,5 P2), sans prétendre 40 causes racines distinctes ; recoupements entre blocs à dédupliquer REF005-C/D.
+
+### Feuille de route consolidée
+
+| Phase | Travaux | LOT |
+|---|---|---|
+| DOC-A/B | RLS, Storage, intégrité métadonnées, identités externes | 02/03/13 |
+| DOC-C/G | Service documentaire commun et raccordement espaces | 06/09/10/11/12/13 |
+| DOC-H/K | Modèles, PDF, versions, validation | 07/08/13 |
+| DOC-L/O | Import réel, rapprochement, export et historique | 06/07/13 |
+| DOC-P1 | Contrats API autorisés, configuration, secrets | 02/03/13 |
+| DOC-P2 | Inbox webhook, idempotence et journal | 02/13 |
+| DOC-P3 | Paiement fournisseur et rapprochement | 08/13 |
+| DOC-P4 | Outbox SMS/email et livraison | 04/11/13 |
+| DOC-P5 | Modèles migration, preview, correction et reprise | 06/13 |
+| DOC-Q/R/S | Horizon, mobile, recette et sécurité | 14/15/16 |
+
+Ordre proposé : sécurité et identité avant import/checkout ; contrat fournisseur avant intégration ; preuve de recette avant activation. Aucun nouveau LOT principal. Recette transversale obligatoire : école A/B, groupe mandaté, parent multi-école, enseignant affecté/non affecté, module désactivé, accès anon, service technique, retry/concurrence, révocation, restauration et données fictives exclues des écrans réels.
+
+### Verdict et limites
+
+17/17 fiches documentées, 4/4 modules, 2/2 blocs. Couverture globale selon suivi 226/244 = 92,62 %, 8/9 pôles. Audit statique sur SHA 5d7b64ca2335783ccb6a86538803104a47a1b38b, snapshots REF003/004 ; aucune nouvelle interrogation DEV, aucun test exécuté, aucun envoi SMS/email, aucun paiement, aucun import, aucun changement code/Supabase. Fournisseurs, formats officiels, signature juridique, rétention et architecture cible à arbitrer. Score documentaire 100 % du pôle, maturité estimée 17.94 %, production NO GO. Prochaine mission REF-005-B9 Sécurité, 18 sous-modules.
