@@ -228,4 +228,226 @@ La page governance/security est une maquette, y compris les exemples de détourn
 
 ## Bloc 2/2 — Sous-modules 10 à 18
 
-En attente.
+Sources supplémentaires : apps/web/src/app/school/governance/privacy/page.tsx, security/page.tsx, students/page.tsx, students/actions.ts ; supabase/live-baseline/RESTORE-AUDIT.md, DEV-SETUP.md, restore-dev-v2.sql ; reports/BASELINE-DEV-INTEGRATION-20261203.md ; .github/workflows/supabase-integration.yml ; scripts/test-supabase-authenticated-http.mjs ; arbre source et snapshots REF003/004. Aucun nouveau test ni accès DEV.
+
+| N° | ID | Libellé | État | Score |
+|---:|---|---|---|---:|
+| 10 | SEC-PRV-01 | Classification des données | Maquette | 19 % |
+| 11 | SEC-PRV-02 | Consentements et finalités | Maquette | 18 % |
+| 12 | SEC-PRV-03 | Rétention et suppression | Maquette | 15 % |
+| 13 | SEC-PRV-04 | Droits des personnes | Maquette | 15 % |
+| 14 | SEC-PRV-05 | Accès aux données sensibles | Partiel | 51 % |
+| 15 | SEC-BCP-01 | Sauvegardes | Partiel | 21 % |
+| 16 | SEC-BCP-02 | Restauration testée | Partiel | 29 % |
+| 17 | SEC-BCP-03 | Disponibilité et incidents | Partiel | 14 % |
+| 18 | SEC-BCP-04 | Plan de continuité | Absent | 0 % |
+
+### 10. SEC-PRV-01 — Classification des données
+
+- Catalogue : partial ; route aucune. Historique : PARTIAL.
+- Objectif : Classification des données opérationnel, vérifiable, limité au périmètre autorisé.
+- État : Maquette ; **19 %** (UI 12/20, logique 4/30, persistance 0/25, autorisation 3/15, recette 0/10).
+- Preuves : privacy/page.tsx : mockClassifications, quatre niveaux public/internal/confidential/restricted ; exigences chiffrement et MFA déclaratives, aucun moteur de classification raccordé.
+- Données et dépendances : REF003 : 95 tables ; REF004 : RLS, buckets publics/privés ; aucune table dédiée classification identifiée.
+- Espaces et rôles cibles : responsable données plateforme et établissement, gestionnaire habilité local.
+- Règles et tâches : Inventorier champs, fichiers, exports et caches ; classer par finalité et risque ; responsable, accès, durée, traitement et révision versionnés ; publication publique sur liste blanche.
+- Pièces jointes : registre classification versionné.
+- Notifications : changement classification sensible ; livraison non démontrée.
+- Web : Maquette. Android/iOS : aucun parcours dédié certifié ; respect des droits, minimisation et purge cache à vérifier.
+- Recette cible : Classer dossier élève, bulletin, facture, santé, logo ; empêcher publication d'un fichier restreint ; vérifier export et cache. Non exécutée.
+- LOTS : 02,03,13,14 ; 14/15/16 transversaux. Priorité P0.
+
+### 11. SEC-PRV-02 — Consentements et finalités
+
+- Catalogue : implemented ; route /school/students. Historique : PARTIAL.
+- Objectif : Consentements et finalités opérationnel, vérifiable, limité au périmètre autorisé.
+- État : Maquette ; **18 %** (UI 11/20, logique 4/30, persistance 0/25, autorisation 3/15, recette 0/10).
+- Preuves : privacy/page.tsx : mockConsents, cinq exemples et retrait fictif ; students/page.tsx et students/actions.ts : création réelle élève, aucun champ consentement ou finalité dans parcours inspecté.
+- Données et dépendances : students, guardians, student_guardians, guardian_relationships ; aucune table dédiée consentements identifiée dans REF003.
+- Espaces et rôles cibles : personne concernée ou représentant vérifié, gestionnaire habilité.
+- Règles et tâches : Séparer base juridique et consentement ; version notice, preuve, représentant autorisé, finalité, retrait et propagation ; ne pas conditionner scolarité aux usages facultatifs ; vérifier autorité parentale.
+- Pièces jointes : preuve de consentement privée et notice versionnée.
+- Notifications : confirmation/retrait ; livraison non démontrée.
+- Web : Maquette. Android/iOS : aucun parcours dédié certifié ; respect des droits, minimisation et purge cache à vérifier.
+- Recette cible : Consentement photo distinct, refus sans blocage inscription, retrait et arrêt diffusion, représentant non autorisé refusé, historique versionné. Non exécutée.
+- LOTS : 02,06,09,11,13 ; 14/15/16 transversaux. Priorité P0.
+
+### 12. SEC-PRV-03 — Rétention et suppression
+
+- Catalogue : planned ; route aucune. Historique : NOT_IMPLEMENTED.
+- Objectif : Rétention et suppression opérationnel, vérifiable, limité au périmètre autorisé.
+- État : Maquette ; **15 %** (UI 12/20, logique 3/30, persistance 0/25, autorisation 0/15, recette 0/10).
+- Preuves : privacy/page.tsx : mockRetentionSchedule et mockDeletionLogs ; security/page.tsx : mockRetentionPolicies ; dates, durées et hashes fictifs. Références juridiques françaises/RGPD non validées pour Maroc.
+- Données et dépendances : FK et cascades REF003 ; Storage REF004 ; aucun moteur de rétention dédié identifié. Suppression des données de recette historique ne constitue pas politique de conservation.
+- Espaces et rôles cibles : responsable traitement, juridique et exécutant habilité distinct selon criticité.
+- Règles et tâches : Politique par catégorie et événement, validation juridique locale, gel légal, simulation dry-run, double contrôle, purge DB/Storage/cache, anonymisation vérifiable, journal sans contenu supprimé, traitement des sauvegardes et réapplication après restauration.
+- Pièces jointes : rapport dry-run et preuve de purge expurgée.
+- Notifications : échéance et échec purge ; livraison non démontrée.
+- Web : Maquette. Android/iOS : aucun parcours dédié certifié ; respect des droits, minimisation et purge cache à vérifier.
+- Recette cible : Échéance atteinte, gel légal, suppression partielle, reprise idempotente, fichier orphelin, restauration sans réactivation de données supprimées. Non exécutée.
+- LOTS : 02,08,13,16 ; 14/15/16 transversaux. Priorité P0.
+
+### 13. SEC-PRV-04 — Droits des personnes
+
+- Catalogue : planned ; route aucune. Historique : NOT_IMPLEMENTED.
+- Objectif : Droits des personnes opérationnel, vérifiable, limité au périmètre autorisé.
+- État : Maquette ; **15 %** (UI 12/20, logique 3/30, persistance 0/25, autorisation 0/15, recette 0/10).
+- Preuves : privacy/page.tsx : mockDataSubjectRights avec isImplemented true pour sept droits ; security/page.tsx : mockDataSubjectRequests, cinq demandes fictives. Aucun workflow persistant démontré.
+- Données et dépendances : profiles, students, guardians, school_documents, audit_logs ; aucune table dédiée demandes de droits identifiée dans REF003.
+- Espaces et rôles cibles : personne concernée/représentant, responsable traitement et référent confidentialité.
+- Règles et tâches : Créer dossier de demande, identité et représentation vérifiées, périmètre, échéance juridiquement validée, décision motivée, export expurgé des tiers, rectification contrôlée, clôture et audit. Ne pas promettre effacement absolu.
+- Pièces jointes : justificatif de représentation si nécessaire, export privé.
+- Notifications : accusé réception, échéance et décision ; livraison non démontrée.
+- Web : Maquette. Android/iOS : aucun parcours dédié certifié ; respect des droits, minimisation et purge cache à vérifier.
+- Recette cible : Parent autorisé/non autorisé, demande multi-école, données de tiers masquées, rectification, exception légale, téléchargement expiré, délai et escalade. Non exécutée.
+- LOTS : 02,03,09,13,16 ; 14/15/16 transversaux. Priorité P1.
+
+### 14. SEC-PRV-05 — Accès aux données sensibles
+
+- Catalogue : implemented ; route /school/governance/permissions. Historique : PARTIAL.
+- Objectif : Accès aux données sensibles opérationnel, vérifiable, limité au périmètre autorisé.
+- État : Partiel ; **51 %** (UI 10/20, logique 15/30, persistance 17/25, autorisation 9/15, recette 0/10).
+- Preuves : permissions/page.tsx matrice fictive ; security/page.tsx mockSensitiveAccess ; protections réelles dans RLS et RPC REF004. v4_teacher_can, is_student_self et helpers parent constituent fondations, pas preuve d'accès minimal universel.
+- Données et dépendances : 359 politiques publiques, 77 SECDEF dans snapshot REF004 ; cinq buckets dont school-documents privé ; trois chemins historiques de rattachement parent ; grants financiers limités.
+- Espaces et rôles cibles : acteurs métier selon besoin, support exceptionnel mandaté et audité.
+- Règles et tâches : Matrice par champ et opération, moindre privilège, accès santé nominatif, séparation finance/RH/pédagogie, support exceptionnel justifié, liens signés courts, audit des lectures sensibles via chemin contrôlé ; tests négatifs.
+- Pièces jointes : preuve d'autorisation et journal expurgé.
+- Notifications : accès exceptionnel et anomalie ; livraison non démontrée.
+- Web : Partiel. Android/iOS : aucun parcours dédié certifié ; respect des droits, minimisation et purge cache à vérifier.
+- Recette cible : Parent autre enfant, enseignant autre classe, finance sans accès santé, support sans mandat, URL fichier autre école, révocation parent sur tous chemins. Non exécutée.
+- LOTS : 02,03,08,09,12,13 ; 14/15/16 transversaux. Priorité P0.
+
+### 15. SEC-BCP-01 — Sauvegardes
+
+- Catalogue : partial ; route /school/settings/backup. Historique : PARTIAL.
+- Objectif : Sauvegardes opérationnel, vérifiable, limité au périmètre autorisé.
+- État : Partiel ; **21 %** (UI 0/20, logique 8/30, persistance 10/25, autorisation 3/15, recette 0/10).
+- Preuves : Route /school/settings/backup absente de l'arbre ; live-baseline/01 à 11 SQL et restore-dev-v2.sql sont extractions de schéma. RESTORE-AUDIT.md précise pas un dump certifié.
+- Données et dépendances : Supabase DB, Auth, Storage, configuration et secrets à traiter séparément ; plan fournisseur, fréquence, PITR et rétention non vérifiés.
+- Espaces et rôles cibles : opérateur plateforme habilité, propriétaire école pour export logique limité.
+- Règles et tâches : Inventaire sauvegardes, chiffrement, séparation des accès et environnements, copie indépendante si autorisée, vérification checksum/manifeste, surveillance des échecs, politique rétention et procédure export école distincte.
+- Pièces jointes : manifeste et rapport intégrité privés.
+- Notifications : échec ou retard sauvegarde ; livraison non démontrée.
+- Web : Partiel. Android/iOS : aucun parcours dédié certifié ; résilience et communication incident à vérifier, administration technique web prioritaire.
+- Recette cible : Sauvegarde synthétique, manifeste complet, contrôle intégrité, échec détecté, accès non autorisé refusé, vérification couverture fichiers/Auth. Non exécutée.
+- LOTS : 02,16 ; 14/15/16 transversaux. Priorité P0.
+
+### 16. SEC-BCP-02 — Restauration testée
+
+- Catalogue : partial ; route /school/settings/backup. Historique : PARTIAL.
+- Objectif : Restauration testée opérationnel, vérifiable, limité au périmètre autorisé.
+- État : Partiel ; **29 %** (UI 0/20, logique 13/30, persistance 12/25, autorisation 4/15, recette 0/10).
+- Preuves : RESTORE-AUDIT.md : NO GO temporaire et aucune restauration à cette étape ; restore-dev-v2.sql schéma seul ; BASELINE-DEV-INTEGRATION-20261203.md rapporte application migrations et tests RPC, pas restauration complète de données et fichiers.
+- Données et dépendances : Historique reconstruction DEV, extensions, enums, tables, fonctions, contraintes, index, triggers, RLS, ACL et Storage ; données/Auth/secrets/cron exclus du plan historique.
+- Espaces et rôles cibles : opérateur restauration distinct du valideur, responsables métier pour recette.
+- Règles et tâches : Exercice isolé avec données synthétiques, restauration DB et fichiers cohérents, stratégie Auth et secrets, neutraliser effets externes, comparer comptes/checksums, tests RLS, mesure RPO/RTO, rapport et décision avant bascule.
+- Pièces jointes : rapport restauration et résultats tests privés.
+- Notifications : résultat exercice et échec ; livraison non démontrée.
+- Web : Partiel. Android/iOS : aucun parcours dédié certifié ; résilience et communication incident à vérifier, administration technique web prioritaire.
+- Recette cible : Restauration point choisi, intégrité FK, fichiers et liens, identité et droits, finance équilibrée, suppression antérieure réappliquée, rollback, mesure durée. Non exécutée.
+- LOTS : 02,16 ; 14/15/16 transversaux. Priorité P0.
+
+### 17. SEC-BCP-03 — Disponibilité et incidents
+
+- Catalogue : planned ; route aucune. Historique : NOT_IMPLEMENTED.
+- Objectif : Disponibilité et incidents opérationnel, vérifiable, limité au périmètre autorisé.
+- État : Partiel ; **14 %** (UI 5/20, logique 7/30, persistance 0/25, autorisation 2/15, recette 0/10).
+- Preuves : security/page.tsx alertes fictives ; workflow supabase-integration.yml typecheck/test/lint/build et mobile ; script HTTP lecture deux tables finance, étape ignorée avec succès si quatre secrets absents ; aucune supervision production continue démontrée.
+- Données et dépendances : CI et audit_logs fondations ; pas de registre incidents dédié identifié REF003 ; pas de preuve SLA/SLO, astreinte ou alertes uptime.
+- Espaces et rôles cibles : exploitation plateforme et référent établissement, statut limité pour utilisateurs.
+- Règles et tâches : Sondes synthétiques sans données personnelles, métriques erreurs/latence/disponibilité, alertes et astreinte, runbook, statut incident, communication, post-mortem ; CI doit distinguer SKIP et PASS, fixtures positives non vides.
+- Pièces jointes : rapport incident et post-mortem expurgés.
+- Notifications : incident, escalade, rétablissement ; livraison non démontrée.
+- Web : Partiel. Android/iOS : aucun parcours dédié certifié ; résilience et communication incident à vérifier, administration technique web prioritaire.
+- Recette cible : Panne DB simulée, erreur Auth, indisponibilité Storage, alerte reçue, escalade, rétablissement, preuve SLO, CI sans secrets bloquée pour gate sécurité. Non exécutée.
+- LOTS : 02,04,16 ; 14/15/16 transversaux. Priorité P0.
+
+### 18. SEC-BCP-04 — Plan de continuité
+
+- Catalogue : planned ; route aucune. Historique : NOT_IMPLEMENTED.
+- Objectif : Plan de continuité opérationnel, vérifiable, limité au périmètre autorisé.
+- État : Absent ; **0 %** (UI 0/20, logique 0/30, persistance 0/25, autorisation 0/15, recette 0/10).
+- Preuves : Aucun plan de continuité opérationnel identifié dans arbre et documents ciblés ; RESTORE-AUDIT.md plan technique provisoire de schéma DEV uniquement.
+- Données et dépendances : Dépendances Web, mobile, Supabase Auth/DB/Storage, hébergement, DNS, fournisseurs SMS/email/paiement et Massar ; disponibilité contractuelle non vérifiée.
+- Espaces et rôles cibles : direction plateforme et établissement, responsables métier et suppléants.
+- Règles et tâches : BIA, responsables et suppléants, RPO/RTO approuvés, procédures dégradées présence/finance, reprise et réconciliation, communication, exercice périodique, retour normal et revue.
+- Pièces jointes : plan et compte rendu exercice privés.
+- Notifications : activation plan et retour normal ; livraison non démontrée.
+- Web : Absent. Android/iOS : aucun parcours dédié certifié ; résilience et communication incident à vérifier, administration technique web prioritaire.
+- Recette cible : Exercice panne prolongée, indisponibilité fournisseur, perte accès admin, reprise finance sans doublon, présence réconciliée, communication école et rapport. Non exécutée.
+- LOTS : 04,16 ; 14/15/16 transversaux. Priorité P0.
+
+## Analyse transversale — Bloc 2
+
+### F. Classification et confidentialité par conception
+
+| Niveau proposé | Exemples | Contrôle cible |
+|---|---|---|
+| Public | Logo approuvé, présentation commerciale | Liste blanche de publication |
+| Interne | Procédures, planning non nominatif | Personnel autorisé |
+| Confidentiel | Identité élèves, notes, factures, contrats | Tenant, rôle, scope, minimisation, audit |
+| Restreint | Santé, justificatifs médicaux, secrets, données bancaires | Accès nominatif, besoin strict, protection renforcée, audit contrôlé |
+
+Ne pas confondre niveau interne de risque et catégorie juridique de données sensibles. Données mineurs protégées par conception ; biométrie non activée par défaut. Aucun chiffrement bout-en-bout n'est certifié par le texte de maquette. Inventorier traitements, finalités, destinataires, sous-traitants, pays, flux, durée, responsable et mesures ; séparer données métier école et données SaaS plateforme. Un administrateur plateforme ne reçoit pas automatiquement accès illimité aux dossiers scolaires. Groupe : agrégats par défaut, données individuelles sous mandat. Les cinq buckets REF004 incluent trois publics et deux privés ; vérifier contenu autorisé, chemins et droits effectifs avant upload. Un bucket public ne doit contenir aucun justificatif confidentiel. Ne pas journaliser tokens, mots de passe ou contenu médical inutile.
+
+### G. Cadre marocain à valider
+
+Référentiel de travail : loi marocaine 09-08 et CNDP ; qualification du responsable de traitement et du sous-traitant par finalité, information des personnes, base juridique, proportionnalité, sécurité, droits d'accès/rectification/opposition selon conditions, formalités déclaratives ou autorisations selon traitement, transferts hors Maroc à qualifier. Le snapshot DEV est en région européenne selon REF003 ; cela justifie une analyse des transferts, pas une conclusion automatique de conformité ou d'illégalité. Examiner aussi hébergement, support, EAS, SMS, email, paiement et Massar. Les obligations sectorielles école, travail, comptabilité et santé doivent être validées par juriste marocain et interlocuteur CNDP compétent. Le RGPD peut être pertinent selon son champ territorial, mais ne doit pas être appliqué automatiquement comme droit marocain. Les durées 2/3/5/10 ans, délais d'un mois, références françaises et statuts isImplemented de la maquette ne sont pas des règles validées. Aucune consultation juridique ou vérification réglementaire externe effectuée dans cette mission ; aucune certification de conformité.
+
+### H. Cycle de vie des données et droits
+
+Collecte minimale → information et base juridique documentées → usage limité → contrôle des destinataires → conservation selon événement et règle validée → gel si obligation → suppression/anonymisation vérifiée → preuve minimale. Consentement facultatif distinct des traitements nécessaires ; retrait arrête les traitements concernés sans effacer automatiquement les obligations légales. Vérifier représentation du mineur et changement de situation. Demande de droit : réception, vérification identité proportionnée, scope, recherche des données et tiers, décision motivée, réponse sécurisée, clôture. Délais configurables après validation juridique. Aucun export global sans filtrage tenant. Purge : simulation, validation, exécution idempotente, contrôle FK et Storage, reprise partielle, audit sans contenu supprimé ; sauvegardes expirent selon politique et restauration réapplique suppressions/gel pertinents. Un hash fictif ou même un hash réel seul ne prouve pas effacement.
+
+### I. Sauvegardes et restauration
+
+Distinguer quatre objets : sauvegarde DB, fichiers Storage, identité Auth, configuration/secret et dépendances. Une extraction DDL n'est pas un backup complet ; métadonnées Storage ne sont pas les octets des objets. Les scripts historiques excluent données métier, Auth, Vault et cron ; ne pas exécuter sur production. Les rapports historiques de migrations et RPC ne certifient pas restauration intégrale. Vérifier plan Supabase, fréquence, PITR, durée, accès et disponibilité réelle ; aucune hypothèse de couverture fournisseur n'est validée. Export école limité à son tenant, distinct du backup infrastructure. Prévoir manifeste, intégrité, chiffrement, stockage séparé autorisé, accès minimal, suivi échecs, rotation et test de restauration.
+
+Exercice cible : autorisation et environnement isolé → données synthétiques et point de récupération → restauration DB/Storage et stratégie Auth → neutralisation email/SMS/webhooks/cron → vérification schéma, grants, RLS, intégrité, fichiers, comptes, finance → mesure perte de données et durée → décision GO/NO GO et destruction contrôlée environnement de test. Ne jamais écraser SOURCE ou DEV actif pour exercice sans autorisation. RPO = perte maximale admissible ; RTO = délai maximal de reprise. Hypothèses de discussion, non engagements : RPO 1h/RTO 4h pour finance, présence et identité ; RPO 24h/RTO 24h pour reporting non critique. Faisabilité et coût à mesurer ; aucune valeur approuvée.
+
+### J. Disponibilité et continuité
+
+Le workflow CI déclenche tests/build sur branche DEV ; les quatre secrets HTTP absents provoquent notice puis exit 0. Un pipeline vert peut donc ne pas prouver isolation authentifiée. Le script vérifie deux tables financières, accepte une liste propre vide (every sur tableau vide), exige zéro ligne autre école ; prévoir fixtures positives connues et négatives existantes, matrice rôles et mutations séparées. Aucun test exécuté ici. Proposer gate sécurité distinguant PASS/FAIL/SKIP, preuve horodatée et versionnée.
+
+Supervision cible : sondes Web/Auth/DB/Storage et intégrations, métriques erreurs/latence, alertes, responsables et suppléants, journal incidents, communication et post-mortem. BIA par activité, dépendances, seuils et procédures dégradées ; présence hors service avec saisie minimale contrôlée et réconciliation ; finance sans double encaissement, références uniques et contrôle caisse ; aucun contournement des droits ni stockage local non protégé. Reprise progressive, validation métier, retour normal, exercice et mise à jour. Pas de promesse SLA ni disponibilité sans mesure et contrat.
+
+## Registre Bloc 2
+
+| ID | Priorité | Écart |
+|---|---|---|
+| SEC2-01 | P0 | Classification non persistée et non appliquée |
+| SEC2-02 | P0 | Consentements fictifs et absence de preuve de représentation |
+| SEC2-03 | P0 | Retrait de consentement non propagé |
+| SEC2-04 | P0 | Durées et bases légales de maquette non validées au Maroc |
+| SEC2-05 | P0 | Suppression automatisée et gel légal non démontrés |
+| SEC2-06 | P1 | Hashes et journaux de suppression fictifs |
+| SEC2-07 | P1 | Droits marqués implémentés sans workflow démontré |
+| SEC2-08 | P1 | Demandes individuelles fictives et échéances non validées |
+| SEC2-09 | P0 | Accès sensibles et journal de lecture fictifs |
+| SEC2-10 | P0 | Périmètres parent/enseignant/support à tester |
+| SEC2-11 | P0 | Couverture et configuration sauvegardes non vérifiées |
+| SEC2-12 | P1 | Route backup absente |
+| SEC2-13 | P0 | Extraction schéma non équivalente à sauvegarde complète |
+| SEC2-14 | P0 | Restauration intégrale non démontrée |
+| SEC2-15 | P0 | RPO/RTO non mesurés ni approuvés |
+| SEC2-16 | P0 | CI HTTP peut être ignorée avec succès |
+| SEC2-17 | P1 | Test HTTP positif accepte zéro ligne propre |
+| SEC2-18 | P0 | Supervision production et escalade non démontrées |
+| SEC2-19 | P0 | Plan de continuité métier absent du périmètre inspecté |
+| SEC2-20 | P1 | Procédures dégradées et réconciliation non démontrées |
+| SEC2-21 | P0 | Formalités CNDP et transferts internationaux à qualifier |
+| SEC2-22 | P1 | Restauration et réapplication des suppressions à concevoir |
+| SEC2-23 | P1 | Dépendances fournisseurs et engagements non inventoriés contractuellement |
+
+23 entrées : 15 P0, 8 P1. Risques et écarts, pas vulnérabilités exploitées. Dédupliquer avec Bloc 1 et REF004 en REF005-C/D.
+
+## Clôture REF-005-B9
+
+| Module | Fiches | Maturité moyenne |
+|---|---:|---:|
+| SEC-IAM | 5 | 45.60 % |
+| SEC-AUD | 4 | 19.25 % |
+| SEC-PRV | 5 | 23.60 % |
+| SEC-BCP | 4 | 16.00 % |
+| Total | 18 | 27.06 % |
+
+Bloc 1 : 33.89 %. Bloc 2 : 20.22 %. Total : 9 partiels, 8 maquettes, 1 absent, 0 certifié E2E. 45 entrées de registre brutes, recoupements possibles. 18/18 fiches ; couverture catalogue globale 244/244 (100 % documentaire, pas maturité produit). Les 16 LOTS sont conservés. Priorités : LOT02/03 sécurité et droits, LOT13 documents et confidentialité, LOT16 restauration/recette/production ; autres LOTS selon fiches. REF005-C/D/E restent à consolider. Aucun changement code, migrations, permissions, Auth, Storage ou données. Limites : source figée, snapshots historiques, aucune interrogation live nouvelle, aucune vérification juridique externe, aucun test ni restauration ; scores et architecture cible estimatifs. Verdict documentaire GO ; production NO GO.
