@@ -363,7 +363,364 @@ P1 — route rollover absente, year-transition ne fait que préparer/clôturer a
 
 ## Bloc 2/3 — Sous-modules 21 à 40
 
-En attente.
+Baseline identique au bloc 1. Comparaison avec inventaires DEV REF003/004, sans nouvelle connexion ni test. Scores estimés ; recette 0/10.
+
+| N° | ID | Libellé | État | Score |
+|---:|---|---|---|---:|
+| 21 | PED-TIM-01 | Créneaux et calendriers | Partiel | 61 % |
+| 22 | PED-TIM-02 | Salles et ressources | Partiel | 39 % |
+| 23 | PED-TIM-03 | Disponibilités enseignants | Absent | 0 % |
+| 24 | PED-TIM-04 | Génération sans conflits | Partiel | 20 % |
+| 25 | PED-TIM-05 | Remplacements ponctuels | Absent | 0 % |
+| 26 | PED-ATT-01 | Appel enseignant | Partiel | 69 % |
+| 27 | PED-ATT-02 | Absences et retards | Partiel | 72 % |
+| 28 | PED-ATT-03 | Justificatifs parents | Partiel | 60 % |
+| 29 | PED-ATT-04 | Alertes et suivi | Partiel | 28 % |
+| 30 | PED-HOM-01 | Leçons du jour | Partiel | 22 % |
+| 31 | PED-HOM-02 | Devoirs et échéances | Partiel | 63 % |
+| 32 | PED-HOM-03 | Pièces jointes | Partiel | 9 % |
+| 33 | PED-HOM-04 | Suivi des rendus | Partiel | 19 % |
+| 34 | PED-GRD-01 | Évaluations chiffrées | Partiel | 55 % |
+| 35 | PED-GRD-02 | Coefficients et moyennes | Partiel | 38 % |
+| 36 | PED-GRD-03 | Appréciations | Partiel | 49 % |
+| 37 | PED-GRD-04 | Validation des résultats | Partiel | 26 % |
+| 38 | PED-GRD-05 | Publication et PDF | Partiel | 20 % |
+| 39 | PED-CMP-01 | Référentiel de compétences | Partiel | 22 % |
+| 40 | PED-CMP-02 | Grilles d'évaluation | Partiel | 50 % |
+
+Moyenne : 36.10 %.
+
+### 21. PED-TIM-01 — Créneaux et calendriers
+
+- Statut TS : implemented ; route : /school/academics/timetable ; état réel : Partiel.
+- Objectif : Créneaux et calendriers, dans le périmètre école/année/classe autorisé.
+- Score : **61 %** (UI 16/20, logique 17/30, persistance 20/25, autorisation 8/15, recette 0/10).
+- Code : academics/timetable/page.tsx ; academics/actions.ts create/update/deleteTimetableSlot (chemins relatifs apps/web/src/app/school/).
+- Tables/RPC : timetable_slots, classes, academic_years. Politiques REF004 associées par nom de table : 1, 2, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338 ; pas de preuve d'autorisation effective.
+- Rôles cibles : direction/planificateur habilité ; enseignant et famille lecture de leur périmètre. Interrupteur M03 ; dépendances catalogue à respecter.
+- Écarts et travaux : Liste et classes filtrées école seulement, enseignant imposé user.id, édition UI non démontrée, suppression sans filtre année ni contrôle ligne.
+- Dépendances : contexte école/année, inscriptions, classes, matières, identité, RLS, audit ; enseignants et salles.
+- Pièces jointes : pas de besoin obligatoire établi.
+- Notifications cibles : changement de planning ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Créer créneau N, vérifier absence en N+1, modifier et supprimer avec droits. Non exécutée.
+- LOTS 07, 02, 03, 14, 16 ; 09/10/15 pour portails/mobile.
+
+### 22. PED-TIM-02 — Salles et ressources
+
+- Statut TS : implemented ; route : /school/academics/timetable ; état réel : Partiel.
+- Objectif : Salles et ressources, dans le périmètre école/année/classe autorisé.
+- Score : **39 %** (UI 10/20, logique 8/30, persistance 15/25, autorisation 6/15, recette 0/10).
+- Code : timetable/page.tsx sélection salle existante (chemins relatifs apps/web/src/app/school/).
+- Tables/RPC : rooms, timetable_slots.room_id. Politiques REF004 associées par nom de table : 210, 211, 212, 213, 214, 215, 216, 217, 218, 219 ; pas de preuve d'autorisation effective.
+- Rôles cibles : direction/planificateur habilité ; enseignant et famille lecture de leur périmètre. Interrupteur M03 ; dépendances catalogue à respecter.
+- Écarts et travaux : Pas gestion ressources dédiée démontrée, capacité et disponibilité non contrôlées dans action.
+- Dépendances : contexte école/année, inscriptions, classes, matières, identité, RLS, audit ; enseignants et salles.
+- Pièces jointes : pas de besoin obligatoire établi.
+- Notifications cibles : changement de planning ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Réserver salle, refuser conflit et salle autre école. Non exécutée.
+- LOTS 07, 02, 03, 14, 16 ; 09/10/15 pour portails/mobile.
+
+### 23. PED-TIM-03 — Disponibilités enseignants
+
+- Statut TS : partial ; route : /school/academics/timetable ; état réel : Absent.
+- Objectif : Disponibilités enseignants, dans le périmètre école/année/classe autorisé.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, autorisation 0/15, recette 0/10).
+- Code : timetable/page.tsx enseignant caché user.id ; aucune disponibilité saisie (chemins relatifs apps/web/src/app/school/).
+- Tables/RPC : teachers, timetable_slots (fondations). Politiques REF004 associées par nom de table : 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338 ; pas de preuve d'autorisation effective.
+- Rôles cibles : direction/planificateur habilité ; enseignant et famille lecture de leur périmètre. Interrupteur M03 ; dépendances catalogue à respecter.
+- Écarts et travaux : Référentiel disponibilités, exceptions, sélection enseignant et affectations.
+- Dépendances : contexte école/année, inscriptions, classes, matières, identité, RLS, audit ; enseignants et salles.
+- Pièces jointes : pas de besoin obligatoire établi.
+- Notifications cibles : changement de planning ; livraison non vérifiée.
+- Web : parcours non démontré ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Déclarer indisponibilité puis refuser créneau. Non exécutée.
+- LOTS 07, 02, 03, 14, 16 ; 09/10/15 pour portails/mobile.
+
+### 24. PED-TIM-04 — Génération sans conflits
+
+- Statut TS : implemented ; route : /school/academics/timetable ; état réel : Partiel.
+- Objectif : Génération sans conflits, dans le périmètre école/année/classe autorisé.
+- Score : **20 %** (UI 3/20, logique 5/30, persistance 8/25, autorisation 4/15, recette 0/10).
+- Code : createTimetableSlot INSERT direct, validation format heure (chemins relatifs apps/web/src/app/school/).
+- Tables/RPC : timetable_slots ; contraintes de chevauchement non établies par inventaire. Politiques REF004 associées par nom de table : 329, 330, 331, 332, 333, 334, 335, 336, 337, 338 ; pas de preuve d'autorisation effective.
+- Rôles cibles : direction/planificateur habilité ; enseignant et famille lecture de leur périmètre. Interrupteur M03 ; dépendances catalogue à respecter.
+- Écarts et travaux : Aucun générateur ni contrôle chevauchement dans action ; vérifier contraintes/triggers, concurrence, début avant fin.
+- Dépendances : contexte école/année, inscriptions, classes, matières, identité, RLS, audit ; enseignants et salles.
+- Pièces jointes : pas de besoin obligatoire établi.
+- Notifications cibles : changement de planning ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Générer planning et refuser conflits classe/salle/enseignant concurrents. Non exécutée.
+- LOTS 07, 02, 03, 14, 16 ; 09/10/15 pour portails/mobile.
+
+### 25. PED-TIM-05 — Remplacements ponctuels
+
+- Statut TS : planned ; route : aucune ; état réel : Absent.
+- Objectif : Remplacements ponctuels, dans le périmètre école/année/classe autorisé.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, autorisation 0/15, recette 0/10).
+- Code : aucune route catalogue ni action remplacement identifiée (chemins relatifs apps/web/src/app/school/).
+- Tables/RPC : timetable_slots (fondation). Politiques REF004 associées par nom de table : 329, 330, 331, 332, 333, 334, 335, 336, 337, 338 ; pas de preuve d'autorisation effective.
+- Rôles cibles : direction/planificateur habilité ; enseignant et famille lecture de leur périmètre. Interrupteur M03 ; dépendances catalogue à respecter.
+- Écarts et travaux : Remplacement daté, droits temporaires, historique, notification.
+- Dépendances : contexte école/année, inscriptions, classes, matières, identité, RLS, audit ; enseignants et salles.
+- Pièces jointes : pas de besoin obligatoire établi.
+- Notifications cibles : changement de planning ; livraison non vérifiée.
+- Web : parcours non démontré ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Remplacer enseignant une séance sans changer titulaire. Non exécutée.
+- LOTS 07, 02, 03, 14, 16 ; 09/10/15 pour portails/mobile.
+
+### 26. PED-ATT-01 — Appel enseignant
+
+- Statut TS : implemented ; route : /school/attendance ; état réel : Partiel.
+- Objectif : Appel enseignant, dans le périmètre école/année/classe autorisé.
+- Score : **69 %** (UI 17/20, logique 20/30, persistance 22/25, autorisation 10/15, recette 0/10).
+- Code : attendance/page.tsx formulaire par élève ; attendance/actions.ts recordAttendance UPSERT (chemins relatifs apps/web/src/app/school/).
+- Tables/RPC : attendance_records, enrollments, timetable_slots. Politiques REF004 associées par nom de table : 33, 34, 35, 36, 37, 38, 39, 40, 98, 99, 100, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338 ; pas de preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné, secrétariat/direction habilités ; parent lié pour justificatif. Interrupteur M04 ; dépendances catalogue à respecter.
+- Écarts et travaux : Créneau nullable DB mais validation UUID rejette null ; liste issue enrollments, vérifier affectations et absence de faux succès.
+- Dépendances : contexte école/année, inscriptions, classes, matières, identité, RLS, audit ; créneaux et liens familiaux.
+- Pièces jointes : pas de besoin obligatoire établi.
+- Notifications cibles : absence/retard et décision justificatif ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Appel séance, réédition, appel sans créneau selon règle, enseignant hors classe refusé. Non exécutée.
+- LOTS 07, 02, 03, 14, 16 ; 09/10/15 pour portails/mobile.
+
+### 27. PED-ATT-02 — Absences et retards
+
+- Statut TS : implemented ; route : /school/attendance ; état réel : Partiel.
+- Objectif : Absences et retards, dans le périmètre école/année/classe autorisé.
+- Score : **72 %** (UI 18/20, logique 22/30, persistance 22/25, autorisation 10/15, recette 0/10).
+- Code : attendance/actions.ts statuts present/absent/late/excused, minutes, note, déduplication (chemins relatifs apps/web/src/app/school/).
+- Tables/RPC : attendance_records, attendance historique ; unique NULLS NOT DISTINCT. Politiques REF004 associées par nom de table : 17, 18, 19, 20, 21, 22, 23, 24, 33, 34, 35, 36, 37, 38, 39, 40 ; pas de preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné, secrétariat/direction habilités ; parent lié pour justificatif. Interrupteur M04 ; dépendances catalogue à respecter.
+- Écarts et travaux : Contrôle cohérence date/créneau, minutes max, droits modification et journal ; double modèle présence à cartographier.
+- Dépendances : contexte école/année, inscriptions, classes, matières, identité, RLS, audit ; créneaux et liens familiaux.
+- Pièces jointes : pas de besoin obligatoire établi.
+- Notifications cibles : absence/retard et décision justificatif ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Retard, absence, correction, relecture et refus hors école. Non exécutée.
+- LOTS 07, 02, 03, 14, 16 ; 09/10/15 pour portails/mobile.
+
+### 28. PED-ATT-03 — Justificatifs parents
+
+- Statut TS : implemented ; route : /school/attendance ; état réel : Partiel.
+- Objectif : Justificatifs parents, dans le périmètre école/année/classe autorisé.
+- Score : **60 %** (UI 10/20, logique 20/30, persistance 20/25, autorisation 10/15, recette 0/10).
+- Code : attendance/actions.ts submitJustification et reviewJustification RPC ; migration 20261202181413 (chemins relatifs apps/web/src/app/school/).
+- Tables/RPC : attendance_justifications, attendance_records, sms_review_attendance_justification. Politiques REF004 associées par nom de table : 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40 ; pas de preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné, secrétariat/direction habilités ; parent lié pour justificatif. Interrupteur M04 ; dépendances catalogue à respecter.
+- Écarts et travaux : Dépôt parent UI non vérifié, attachment_path texte sans upload démontré ; contrôle responsabilité/M04 dans RPC Git, accès Storage à tester.
+- Dépendances : contexte école/année, inscriptions, classes, matières, identité, RLS, audit ; créneaux et liens familiaux.
+- Pièces jointes : à prévoir avec Storage privé et contrôle entité.
+- Notifications cibles : absence/retard et décision justificatif ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Parent soumet pour enfant, autre parent refusé, revue atomique et rollback. Non exécutée.
+- LOTS 07, 02, 03, 14, 16 ; 09/10/15 pour portails/mobile.
+
+### 29. PED-ATT-04 — Alertes et suivi
+
+- Statut TS : partial ; route : /school/attendance ; état réel : Partiel.
+- Objectif : Alertes et suivi, dans le périmètre école/année/classe autorisé.
+- Score : **28 %** (UI 5/20, logique 8/30, persistance 10/25, autorisation 5/15, recette 0/10).
+- Code : attendance/page.tsx suivi et statuts ; RPC retard recensé REF003 (chemins relatifs apps/web/src/app/school/).
+- Tables/RPC : notifications_log, attendance_records, sms_notify_late (nom exact à vérifier dans inventaire). Politiques REF004 associées par nom de table : 33, 34, 35, 36, 37, 38, 39, 40, 184, 185, 186, 187, 188, 189, 190 ; pas de preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné, secrétariat/direction habilités ; parent lié pour justificatif. Interrupteur M04 ; dépendances catalogue à respecter.
+- Écarts et travaux : Aucun déclenchement notification démontré dans recordAttendance ; seuils, anti-doublons, livraison et suivi.
+- Dépendances : contexte école/année, inscriptions, classes, matières, identité, RLS, audit ; créneaux et liens familiaux.
+- Pièces jointes : pas de besoin obligatoire établi.
+- Notifications cibles : absence/retard et décision justificatif ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Retard déclenche une seule alerte au bon parent. Non exécutée.
+- LOTS 07, 02, 03, 14, 16 ; 09/10/15 pour portails/mobile.
+
+### 30. PED-HOM-01 — Leçons du jour
+
+- Statut TS : implemented ; route : /school/homework ; état réel : Partiel.
+- Objectif : Leçons du jour, dans le périmètre école/année/classe autorisé.
+- Score : **22 %** (UI 5/20, logique 5/30, persistance 8/25, autorisation 4/15, recette 0/10).
+- Code : homework/page.tsx formulaire devoir générique (chemins relatifs apps/web/src/app/school/).
+- Tables/RPC : homework_assignments. Politiques REF004 associées par nom de table : 142, 143, 144, 145, 146 ; pas de preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné ; élève et parent liés. Interrupteur M03 ; dépendances catalogue à respecter.
+- Écarts et travaux : Pas type leçon ni date pédagogique dédiée, distinction devoir/leçon à construire.
+- Dépendances : contexte école/année, inscriptions, classes, matières, identité, RLS, audit ; affectations enseignant et portail.
+- Pièces jointes : à prévoir avec Storage privé et contrôle entité.
+- Notifications cibles : publication, échéance et correction ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Publier leçon du jour pour classe et consulter côté élève. Non exécutée.
+- LOTS 07, 02, 03, 14, 16 ; 09/10/15 pour portails/mobile.
+
+### 31. PED-HOM-02 — Devoirs et échéances
+
+- Statut TS : implemented ; route : /school/homework ; état réel : Partiel.
+- Objectif : Devoirs et échéances, dans le périmètre école/année/classe autorisé.
+- Score : **63 %** (UI 17/20, logique 18/30, persistance 20/25, autorisation 8/15, recette 0/10).
+- Code : homework/page.tsx createHomework INSERT titre, consignes, échéance (chemins relatifs apps/web/src/app/school/).
+- Tables/RPC : homework_assignments. Politiques REF004 associées par nom de table : 142, 143, 144, 145, 146 ; pas de preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné ; élève et parent liés. Interrupteur M03 ; dépendances catalogue à respecter.
+- Écarts et travaux : Pas année explicite dans table, classes non filtrées année, datetime-local sans fuseau explicite, validation serveur limitée.
+- Dépendances : contexte école/année, inscriptions, classes, matières, identité, RLS, audit ; affectations enseignant et portail.
+- Pièces jointes : à prévoir avec Storage privé et contrôle entité.
+- Notifications cibles : publication, échéance et correction ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Créer devoir, vérifier échéance locale et accès classe. Non exécutée.
+- LOTS 07, 02, 03, 14, 16 ; 09/10/15 pour portails/mobile.
+
+### 32. PED-HOM-03 — Pièces jointes
+
+- Statut TS : partial ; route : /school/homework ; état réel : Partiel.
+- Objectif : Pièces jointes, dans le périmètre école/année/classe autorisé.
+- Score : **9 %** (UI 0/20, logique 2/30, persistance 5/25, autorisation 2/15, recette 0/10).
+- Code : homework/page.tsx aucun champ fichier ; homework_submissions.attachment_path (chemins relatifs apps/web/src/app/school/).
+- Tables/RPC : homework_submissions, school_documents. Politiques REF004 associées par nom de table : 147, 148, 249, 250, 251 ; pas de preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné ; élève et parent liés. Interrupteur M03 ; dépendances catalogue à respecter.
+- Écarts et travaux : Pas upload devoir ni rendu démontré, Storage privé, MIME/taille, liens signés et révocation.
+- Dépendances : contexte école/année, inscriptions, classes, matières, identité, RLS, audit ; affectations enseignant et portail.
+- Pièces jointes : à prévoir avec Storage privé et contrôle entité.
+- Notifications cibles : publication, échéance et correction ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Téléverser devoir/rendu et refuser lecture hors classe. Non exécutée.
+- LOTS 07, 02, 03, 14, 16 ; 09/10/15 pour portails/mobile.
+
+### 33. PED-HOM-04 — Suivi des rendus
+
+- Statut TS : implemented ; route : /school/homework ; état réel : Partiel.
+- Objectif : Suivi des rendus, dans le périmètre école/année/classe autorisé.
+- Score : **19 %** (UI 0/20, logique 3/30, persistance 12/25, autorisation 4/15, recette 0/10).
+- Code : homework/page.tsx ne lit pas homework_submissions (chemins relatifs apps/web/src/app/school/).
+- Tables/RPC : homework_submissions unique assignment_id/student_id, teacher_feedback/status. Politiques REF004 associées par nom de table : 147, 148 ; pas de preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné ; élève et parent liés. Interrupteur M03 ; dépendances catalogue à respecter.
+- Écarts et travaux : Parcours remise, correction, suivi, retards et retour enseignant non démontrés.
+- Dépendances : contexte école/année, inscriptions, classes, matières, identité, RLS, audit ; affectations enseignant et portail.
+- Pièces jointes : à prévoir avec Storage privé et contrôle entité.
+- Notifications cibles : publication, échéance et correction ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Remettre, corriger, relire, refuser autre élève. Non exécutée.
+- LOTS 07, 02, 03, 14, 16 ; 09/10/15 pour portails/mobile.
+
+### 34. PED-GRD-01 — Évaluations chiffrées
+
+- Statut TS : implemented ; route : /school/grades ; état réel : Partiel.
+- Objectif : Évaluations chiffrées, dans le périmètre école/année/classe autorisé.
+- Score : **55 %** (UI 15/20, logique 15/30, persistance 17/25, autorisation 8/15, recette 0/10).
+- Code : academics/evaluations/page.tsx ; academics/actions.ts createEvaluation/createGradeEntry ; grades/page.tsx (chemins relatifs apps/web/src/app/school/).
+- Tables/RPC : evaluations, grade_entries, grades historique. Politiques REF004 associées par nom de table : 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137 ; pas de preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné ; direction habilitée au visa ; famille après publication. Interrupteur M03 ; dépendances catalogue à respecter.
+- Écarts et travaux : Route redirect /school/grades/evaluations absente ; checkbox true vs on ; max_score absent formulaire et chaîne vide coercée 0 ; vérifier type obligatoire/default ; sélection élèves école entière.
+- Dépendances : contexte école/année, inscriptions, classes, matières, identité, RLS, audit ; évaluations verrouillées et coefficients.
+- Pièces jointes : pas de besoin obligatoire établi.
+- Notifications cibles : publication après visa ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Créer évaluation formative et chiffrée, saisir note, refuser hors classe. Non exécutée.
+- LOTS 07, 02, 03, 14, 16 ; 09/10/15 pour portails/mobile.
+
+### 35. PED-GRD-02 — Coefficients et moyennes
+
+- Statut TS : implemented ; route : /school/grades ; état réel : Partiel.
+- Objectif : Coefficients et moyennes, dans le périmètre école/année/classe autorisé.
+- Score : **38 %** (UI 8/20, logique 13/30, persistance 12/25, autorisation 5/15, recette 0/10).
+- Code : grades/actions.ts computeSubjectAverage/computeGeneralAverage/computeClassRankings (chemins relatifs apps/web/src/app/school/).
+- Tables/RPC : class_subject_coefficients, evaluations, grade_entries, report_card_snapshots. Politiques REF004 associées par nom de table : 74, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 126, 127, 128, 129, 130, 131, 132, 205, 206, 207 ; pas de preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné ; direction habilitée au visa ; famille après publication. Interrupteur M03 ; dépendances catalogue à respecter.
+- Écarts et travaux : Boucle par évaluation au lieu de matière, coefficient répété, pondération à vérifier ; rang N+1 requêtes, inscriptions sans filtre année/école ; INSERT snapshot incompatible.
+- Dépendances : contexte école/année, inscriptions, classes, matières, identité, RLS, audit ; évaluations verrouillées et coefficients.
+- Pièces jointes : pas de besoin obligatoire établi.
+- Notifications cibles : publication après visa ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Deux évaluations matière A et une B, coefficients distincts, absences, ex aequo, résultat attendu. Non exécutée.
+- LOTS 07, 02, 03, 14, 16 ; 09/10/15 pour portails/mobile.
+
+### 36. PED-GRD-03 — Appréciations
+
+- Statut TS : implemented ; route : /school/grades ; état réel : Partiel.
+- Objectif : Appréciations, dans le périmètre école/année/classe autorisé.
+- Score : **49 %** (UI 12/20, logique 12/30, persistance 18/25, autorisation 7/15, recette 0/10).
+- Code : grades/page.tsx champ comment ; createGradeEntry (chemins relatifs apps/web/src/app/school/).
+- Tables/RPC : grade_entries.comment. Politiques REF004 associées par nom de table : non identifiées dans cette fiche ; pas de preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné ; direction habilitée au visa ; famille après publication. Interrupteur M03 ; dépendances catalogue à respecter.
+- Écarts et travaux : Appréciation bulletin distincte non démontrée, validation longueur et visibilité famille à définir.
+- Dépendances : contexte école/année, inscriptions, classes, matières, identité, RLS, audit ; évaluations verrouillées et coefficients.
+- Pièces jointes : pas de besoin obligatoire établi.
+- Notifications cibles : publication après visa ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Saisir appréciation, modifier selon droit, vérifier visibilité après publication. Non exécutée.
+- LOTS 07, 02, 03, 14, 16 ; 09/10/15 pour portails/mobile.
+
+### 37. PED-GRD-04 — Validation des résultats
+
+- Statut TS : implemented ; route : /school/grades/bulletins ; état réel : Partiel.
+- Objectif : Validation des résultats, dans le périmètre école/année/classe autorisé.
+- Score : **26 %** (UI 8/20, logique 8/30, persistance 5/25, autorisation 5/15, recette 0/10).
+- Code : grades/actions.ts generateReportCard ; academics/actions.ts lockEvaluation (chemins relatifs apps/web/src/app/school/).
+- Tables/RPC : report_card_snapshots, evaluations. Politiques REF004 associées par nom de table : 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 205, 206, 207 ; pas de preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné ; direction habilitée au visa ; famille après publication. Interrupteur M03 ; dépendances catalogue à respecter.
+- Écarts et travaux : Visa et publication confondus à génération ; champs visa incompatibles, route bulletins absente, workflow validation séparé manquant.
+- Dépendances : contexte école/année, inscriptions, classes, matières, identité, RLS, audit ; évaluations verrouillées et coefficients.
+- Pièces jointes : pas de besoin obligatoire établi.
+- Notifications cibles : publication après visa ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Brouillon, visa par rôle habilité, refus modification après visa. Non exécutée.
+- LOTS 07, 02, 03, 14, 16 ; 09/10/15 pour portails/mobile.
+
+### 38. PED-GRD-05 — Publication et PDF
+
+- Statut TS : implemented ; route : /school/grades/bulletins ; état réel : Partiel.
+- Objectif : Publication et PDF, dans le périmètre école/année/classe autorisé.
+- Score : **20 %** (UI 8/20, logique 5/30, persistance 3/25, autorisation 4/15, recette 0/10).
+- Code : grades/page.tsx bouton publication ; grades/actions.ts publishReportCard/bulkGenerateReportCards (chemins relatifs apps/web/src/app/school/).
+- Tables/RPC : report_card_snapshots. Politiques REF004 associées par nom de table : 205, 206, 207 ; pas de preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné ; direction habilitée au visa ; famille après publication. Interrupteur M03 ; dépendances catalogue à respecter.
+- Écarts et travaux : published_at absent ; formulaire snapshot_id vs action id ; bulk incrémente succès sans génération ; PDF non démontré.
+- Dépendances : contexte école/année, inscriptions, classes, matières, identité, RLS, audit ; évaluations verrouillées et coefficients.
+- Pièces jointes : pas de besoin obligatoire établi.
+- Notifications cibles : publication après visa ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Publier snapshot signé, générer PDF, vérifier parent et refus faux succès. Non exécutée.
+- LOTS 07, 02, 03, 14, 16 ; 09/10/15 pour portails/mobile.
+
+### 39. PED-CMP-01 — Référentiel de compétences
+
+- Statut TS : partial ; route : /school/academics/competencies ; état réel : Partiel.
+- Objectif : Référentiel de compétences, dans le périmètre école/année/classe autorisé.
+- Score : **22 %** (UI 5/20, logique 5/30, persistance 8/25, autorisation 4/15, recette 0/10).
+- Code : academics/competencies/page.tsx addCompetency libellé libre (chemins relatifs apps/web/src/app/school/).
+- Tables/RPC : competency_assessments. Politiques REF004 associées par nom de table : 90, 91 ; pas de preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné ; direction pédagogique. Interrupteur M03 ; dépendances catalogue à respecter.
+- Écarts et travaux : Pas référentiel versionné, année absente, rattachement niveau/classe à construire.
+- Dépendances : contexte école/année, inscriptions, classes, matières, identité, RLS, audit ; référentiel pédagogique.
+- Pièces jointes : pas de besoin obligatoire établi.
+- Notifications cibles : résultat publié ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Créer référentiel, sélectionner compétence et conserver version. Non exécutée.
+- LOTS 07, 02, 03, 14, 16 ; 09/10/15 pour portails/mobile.
+
+### 40. PED-CMP-02 — Grilles d'évaluation
+
+- Statut TS : partial ; route : /school/academics/competencies ; état réel : Partiel.
+- Objectif : Grilles d'évaluation, dans le périmètre école/année/classe autorisé.
+- Score : **50 %** (UI 14/20, logique 12/30, persistance 17/25, autorisation 7/15, recette 0/10).
+- Code : academics/competencies/page.tsx formulaire élève/matière/trimestre/niveau, INSERT (chemins relatifs apps/web/src/app/school/).
+- Tables/RPC : competency_assessments. Politiques REF004 associées par nom de table : 90, 91 ; pas de preuve d'autorisation effective.
+- Rôles cibles : enseignant assigné ; direction pédagogique. Interrupteur M03 ; dépendances catalogue à respecter.
+- Écarts et travaux : Pas grille multi-critères, année absente, validation serveur limitée, pas édition ni agrégation démontrées.
+- Dépendances : contexte école/année, inscriptions, classes, matières, identité, RLS, audit ; référentiel pédagogique.
+- Pièces jointes : pas de besoin obligatoire établi.
+- Notifications cibles : résultat publié ; livraison non vérifiée.
+- Web : partiel ; Android/iOS : parcours dédié non vérifié.
+- Recette cible : Évaluer grille, recharger, refuser élève hors périmètre. Non exécutée.
+- LOTS 07, 02, 03, 14, 16 ; 09/10/15 pour portails/mobile.
+
+## Écarts prioritaires du bloc 2
+
+P0 — incompatibilité directe report_card_snapshots : generateReportCard utilise is_latest (lecture et UPDATE), average_score, rank, content_hash, visa_by_user_id, visa_at, published_at (INSERT), absents du schéma REF003. Colonnes recensées : general_average, class_rank, payload_hash, visa_signed_by, visa_signed_at, is_published_to_family. Ne pas assimiler timestamp de publication à booléen sans règle métier. Génération/publication non compatibles avec ce snapshot. publishReportCard lit id alors que formulaire envoie snapshot_id. Route /school/grades/bulletins absente du tree. bulkGenerateReportCards incrémente success sans appel de génération. Séparer brouillon/visa/publication, transaction versionnée et contrôle ligne affectée. PDF non démontré.
+
+P0 — calcul bulletin : boucle par évaluation, pas par matière, coefficient matière répété ; vérifier pondération et regroupement avec jeux de référence. Requêtes inscriptions/classe et coefficients sans filtre école/année explicite ; RLS et intégrité à tester.
+
+P0 — recordAttendance valide timetable_slot_id même null alors que colonne nullable et UI conditionnelle. Définir appel journalier vs séance. Contrôler appartenance élève/classe/date et rôle. RPC revue justificatif durci dans Git, pas de test live.
+
+P1 — createEvaluation lit max_score absent du formulaire (chaîne vide coercée en 0, positive échoue), checkbox value true mais action compare on ; redirect /school/grades/evaluations absent. Colonne type NOT NULL omise : default à vérifier. Absence max_score confirmée dans page.
+
+P1 — planning : listes école sans année, teacher_user_id caché user.id, pas générateur démontré ; vérifier contraintes de conflits, droits et capacité. Devoirs et compétences sans academic_year_id dans schéma ; année dérivable via classe pour devoirs, pas explicite pour compétences. Pas upload ni suivi des rendus dans page devoirs. Écarts documentés, aucune correction.
 
 ## Bloc 3/3 — Sous-modules 41 à 60
 
