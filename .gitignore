@@ -42,6 +42,9 @@ Thumbs.db
 .vscode/
 *.log
 
+# Kilo local config
+.kilo/
+
 # Additional security
 .env.*
 !.env.example
