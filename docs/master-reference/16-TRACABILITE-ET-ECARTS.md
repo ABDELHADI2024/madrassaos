@@ -272,3 +272,472 @@ Sources figées par blob SHA. Les identifiants GOV-R et PED-R sont attribués po
 | SEC2-21 | P0 | Formalités CNDP et transferts internationaux à qualifier | [rapport](poles-metier/09-Securite.md) |
 | SEC2-22 | P1 | Restauration et réapplication des suppressions à concevoir | [rapport](poles-metier/09-Securite.md) |
 | SEC2-23 | P1 | Dépendances fournisseurs et engagements non inventoriés contractuellement | [rapport](poles-metier/09-Securite.md) |
+
+
+## Sources complémentaires REF003 et REF004
+
+- [Base de données](04-BASE-DE-DONNEES.md) : eff479436d9c2de837330c2ca1ccb1f9c2a0e936
+- [Sécurité RLS](05-SECURITE-RLS.md) : 63a476bbc383a426943d44f67be4a29d52ac521b
+
+| ID source | Priorité | Constat et action source | Source |
+|---|---|---|---|
+| DB-REF-01 | P0 | 23 versions DEV seules, 2 Git seules — comparer statements et définitions effectives, sauvegarde, réconciliation revue ; ne pas réparer l'historique à l'aveugle | [rapport](04-BASE-DE-DONNEES.md) |
+| DB-REF-02 | P0 | Double adhésion — modèle canonique validé, tests de parité des droits et isolation inter-écoles | [rapport](04-BASE-DE-DONNEES.md) |
+| DB-REF-03 | P0 | RPC facture accessible anon — revue des helpers, moindre privilège, tests HTTP négatifs et concurrence | [rapport](04-BASE-DE-DONNEES.md) |
+| DB-REF-04 | P0 | Finance SaaS/scolaire et caisse — vérifier atomicité, idempotence, soldes et migration caisse manquante ; tests authentifiés | [rapport](04-BASE-DE-DONNEES.md) |
+| DB-REF-05 | P1 | 186 FK sans couverture — mesurer et indexer selon charge, vérifier plans | [rapport](04-BASE-DE-DONNEES.md) |
+| DB-REF-06 | P1 | 25 search_path public — revue des corps, qualification et droits CREATE, tests | [rapport](04-BASE-DE-DONNEES.md) |
+| DB-REF-07 | P1 | Double modèle SaaS — rapprochement financier et bascule contrôlée | [rapport](04-BASE-DE-DONNEES.md) |
+| DB-REF-08 | P1 | Prospection publique — validation, anti-abus, tests | [rapport](04-BASE-DE-DONNEES.md) |
+| DB-REF-09 | P2 | 3 paires d'index — vérifier dépendances puis retirer uniquement les index inutiles | [rapport](04-BASE-DE-DONNEES.md) |
+| DB-REF-10 | P2 | Branding public — vérifier contrat de publication et minimisation | [rapport](04-BASE-DE-DONNEES.md) |
+| DB-REF-11 | P3 | Documentation et conventions — nomenclature, dictionnaire des données, automatiser contrôle drift et inventaire | [rapport](04-BASE-DE-DONNEES.md) |
+| SEC-REF-01 | P0 | Risque — Autorité hybride et adhésions vides — memberships, school_memberships, school_roles, role_permissions; v4_user_roles, has_school_membership — Cartographier les consommateurs, choisir référentiel canonique, migrer sans perte des droits/dates; tester révocation et absence de membership | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-02 | P0 | Risque — Élévation de privilèges et délégations — delegations, memberships, role_permissions, school_roles, v4_school_responsibilities; v4_has_role — Interdire auto-attribution, droits supérieurs, cascade; contrôler mandant, mandat, expiration, révocation et audit | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-03 | P0 | Risque — Autorité plateforme et profil — platform_admins, profiles, user_profiles; is_platform_admin, is_super_admin; school-context.ts, session-view.ts — Aligner les sources d'autorité, protéger champs privilégiés, vérifier MFA et audit; tester profil modifié et admin révoqué | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-04 | P0 | Risque — Contexte école ambigu — school-context.ts, session-view.ts; schools — Exiger school_id explicite pour mutation, refuser sélection invalide, revalider droits côté serveur; tester A/B et onglets concurrents | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-05 | P0 | Risque partiellement mitigé — Écritures financières directes — fee_class_prices, fee_types, invoices, payments, school_fee_schedules; school_invoices, school_payments, school_cash_registers — Grants table INSERT/UPDATE/DELETE absents sur cinq tables vérifiées; vérifier grants colonne et autres tables, imposer RPC atomiques et tests HTTP négatifs | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-06 | P0 | Confirmé (grant) — RPC facture anon et surcharge — sms_create_school_invoice OID 23697 vs 23135 — Révoquer EXECUTE anon/PUBLIC sur signature six paramètres après cartographie; conserver contrôle auth.uid, M05, tenant; arbitrer school_admin et surcharge; tester refus | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-07 | P0 | Risque — Finance SaaS vs scolaire — platform_billing_documents, platform_plans/subscriptions, saas_invoices/payments/subscriptions; v4_saas_subscriptions_scope — Choisir modèle SaaS canonique, séparer écritures et droits; tester DELETE owner et absence de droit finance scolaire sur SaaS | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-08 | P0 | Risque — Mutations académiques et approbations — academic_years, approval_requests — Restreindre DELETE et transitions, protéger année active et séparation demandeur/approbateur; tester membre simple | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-09 | P0 | Risque — Fonctions privilégiées — 77 SECURITY DEFINER, 70 EXECUTE authenticated, propriétaires privilégiés — Revue de flux par signature, dépendances, contrôle identité/tenant avant effet, grants minimaux, tests négatifs; distinguer triggers/helpers/RPC | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-10 | P0 | Risque — Confidentialité documents — storage.objects v4_school_docs_read, v3_school_docs_write; school_documents, school_document_grants, attendance_justifications — Vérifier lecture staff/teacher à l'échelle école, imposer relation dossier et catégorie, cohérence chemin/tenant, expiration des grants; tester documents RH/élèves étrangers | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-11 | P1 | Manquant — Groupe scolaire — school_groups, /group/page.tsx — Construire adhésions groupe indépendantes, rattachement consenti, agrégats, délégation explicite; tester groupe sans mandat | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-12 | P1 | Confirmé (état DEV) — Matrice granulaire non peuplée — role_permissions, memberships, school_memberships, delegations, v4_school_responsibilities — Définir scopes et seed contrôlé après validation; ne pas assimiler tables vides à absence de droits | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-13 | P1 | Risque — Module souscrit vs permission — module-guard.ts; M01/M14; v4_module_enabled — Contrôler abonnement et permission séparément sur chaque action; tester module désactivé et accès direct | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-14 | P1 | Risque — Invitations et métadonnées — auth/continue/page.tsx, saas_invitation_send_reservations; saas_manage_owner_invitation — Ne jamais autoriser via user_metadata; valider identité, cible, expiration, usage unique et transitions serveur | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-15 | P1 | Risque — Affectations enseignants et mutations pédagogiques — v4_teacher_can, class_subject_coefficients, homework_assignments, timetable_slots, classes, memberships — Valider école/classe/matière et dates; arbitrer liste matières vide, homeroom et affectations historiques; restreindre DELETE | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-16 | P1 | Risque — Relations famille et élève — is_parent_of_student, is_student_self, student_guardians, guardian_relationships, students — Unifier liens actifs, vérifier révocation sur les trois branches OR et cohérence tenant; tester parent A/B et élève | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-17 | P1 | Risque — Messages — messages, v3_messages_access — Limiter lecture/effacement aux participants et droits de modération; tester tiers école | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-18 | P1 | Risque — Prospects publics — v3_submit_saas_prospect — Valider champs, taille, anti-abus, limitation débit et journalisation sans données sensibles | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-19 | P1 | Confirmé — Mots de passe compromis — Supabase Auth advisor — Activer protection selon offre, vérifier configuration et tests; MFA pour rôles sensibles | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-20 | P1 | Non vérifié — Auth, sessions et Data API — Dashboard Auth/Data API; SSR cookies, SecureStore — Vérifier JWT, refresh, MFA, révocation, confirmations, rate limits, schémas exposés; tests HTTP sans mutation réelle | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-21 | P1 | Risque — search_path et privilèges complémentaires — 25 SECDEF search_path public (REF003), vues, grants colonnes/séquences/default ACL — Durcir chemins, qualifier objets, vérifier pg_temp, security_invoker et droits hérités | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-22 | P1 | Risque — Storage public et chemins — logos, school-assets, madrassaos-branding; legacy guards, v3_branding_upload — Limiter public aux assets autorisés, vérifier UUID chemin, permissions cumulées, MIME réel, taille, upsert et suppression | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-23 | P2 | À arbitrer — Catalogues globaux — legal_articles, modules, platform_plans — Valider publication intentionnelle et absence de données privées; conserver lecture globale si légitime | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-24 | P2 | À arbitrer — Branding public — v3_branding_public — Minimiser données, vérifier école active et publication intentionnelle; conserver anon si justifié | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-25 | P2 | À vérifier — Compteurs RLS sans politique — school_credit_counters, school_invoice_counters — Conserver deny-by-default si RPC seules; vérifier grants et accès effectif | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-26 | P2 | Confirmé — Extension vector dans public — extension vector — Évaluer déplacement vers schéma dédié et dépendances avant migration | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-27 | P2 | Risque UX — Routes et refus d'accès — session-view.ts, auth/continue/page.tsx, module-guard.ts — Harmoniser routes et messages, éviter fuite de contexte, tester navigation multi-rôle | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-28 | P1 | Manquant / non vérifié — Couverture pièces jointes — school-documents, massar-imports; justificatifs, devoirs, messages, avatars, RH — Inventorier usages et droits par catégorie; pas de bucket dédié obligatoire; liens signés courts et tests de révocation | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-29 | P3 | Dette documentaire — Traçabilité et critères d'analyse — REF004 A–E, rapports, 359 politiques — Uniformiser identifiants, distinguer preuves et hypothèses, conserver snapshot et tests de non-régression | [rapport](05-SECURITE-RLS.md) |
+| SEC-REF-30 | P1 | Non vérifié — Recette de sécurité — RLS/RPC/Storage/Auth/PostgREST, toutes routes et Server Actions — Exécuter matrice JWT avec fixtures isolées, preuves de refus et absence d'effets; revue complète des chemins SECDEF | [rapport](05-SECURITE-RLS.md) |
+
+## Consolidation par chantier
+
+297 entrées sources (256 métier + 41 DB/RLS) rattachées une fois chacune à 50 chantiers. Ce sont des regroupements de travaux, pas 50 bugs uniques prouvés. Priorité chantier = priorité maximale des sources, conservatrice ; aucune baisse automatique. Les priorités mixtes P2/P3 des lignes finance restent P2. Les 3 lignes DOC-P1/P2/P3 sont des phases et non des anomalies. GOV-R1/R2 sont des paragraphes composites. Les catégories automatiques ci-dessous sont indicatives, non preuves d'exploitation.
+
+| Priorité | Entrées brutes | Chantiers |
+|---|---:|---:|
+| P0 | 123 | 40 |
+| P1 | 143 | 9 |
+| P2 | 29 | 0 |
+| P3 | 2 | 1 |
+
+| ID | Priorité | LOT principal | LOTS associés | Chantier | Sources | Critère d'acceptation cible |
+|---|---|---|---|---|---|---|
+| EC-001 | P0 | 02 | 01,16 | Drift et migration | DB-REF-01 | Comparer statements, sauvegarde restaurée et parité schéma sans perte |
+| EC-002 | P0 | 03 | 02,06,16 | Autorité canonique et permissions | GOV-R1, SEC1-05, SEC1-06, SEC1-07, SEC1-08, SEC-REF-01, SEC-REF-02, SEC-REF-12, DB-REF-02 | Parité droits, aucune auto-attribution, révocation et atomicité |
+| EC-003 | P0 | 03 | 02,04,16 | Autorité plateforme et invitations | SEC1-04, SEC-REF-03, SEC-REF-14, DOC2-08 | Admin révoqué refusé, metadata non autoritative, invitation unique |
+| EC-004 | P0 | 03 | 02,06,09,10,15,16 | Contexte tenant et activation | SEC1-09, SEC1-10, SEC1-11, SEC1-12, SEC1-22, SEC-REF-04, SEC-REF-13, SEC-REF-27, DOC1-03, LOG1-09 | JWT A/B, contexte invalide et module désactivé refusés, cache purgé |
+| EC-005 | P0 | 02 | 03,16 | SECDEF, grants et RLS | SEC-REF-09, SEC-REF-21, DB-REF-06, SEC-REF-25, SEC-REF-26 | Revue signatures, droits minimaux, refus anon et accès compteurs |
+| EC-006 | P0 | 02 | 03,15,16 | Auth MFA et sessions | SEC1-01, SEC1-02, SEC1-03, SEC1-13, SEC1-21, SEC-REF-19, SEC-REF-20 | AAL2 serveur, récupération, révocation et erreurs sûres |
+| EC-007 | P0 | 08 | 02,16 | Écritures financières et RPC facture | FIN1-05, FIN1-07, SEC-REF-05, SEC-REF-06, DB-REF-03 | Refus HTTP direct, RPC atomique, signatures non ambiguës |
+| EC-008 | P0 | 04 | 02,08,16 | SaaS canonique séparé | SEC-REF-07, DB-REF-07, PIL1-04 | Factures et abonnements rapprochés, agrégats devise, droits séparés |
+| EC-009 | P0 | 06 | 02,03,07,16 | Années et approbations | SEC-REF-08, SEC1-17, SEC1-18, PED-R4, PED-R20 | Année protégée, approbateur distinct, rollover et historique |
+| EC-010 | P0 | 13 | 02,03,09,10,11,12,15,16 | Fichiers privés | SEC-REF-10, SEC-REF-28, DOC1-01, DOC1-02, DOC1-04, DOC1-05, DOC1-07, DOC1-08, DOC1-09, COM2-01, RH2-12 | Upload réel, validation contenu, nettoyage, lien signé, révocation A/B |
+| EC-011 | P1 | 05 | 03,04,16 | Groupe réel | SEC-REF-11, PIL1-09 | Rattachement consenti, mandat et agrégats autorisés |
+| EC-012 | P0 | 06 | 03,07,08,09,10,16 | Inscriptions et familles | PED-R1, PED-R3, SEC-REF-16, PIL1-05 | Inscription annuelle canonique, révocation toutes branches parent |
+| EC-013 | P0 | 06 | 07,13,16 | Admissions | PED-R2, PED-R5, PED-R8 | Conversion idempotente, rollback, transitions et capacité |
+| EC-014 | P0 | 07 | 10,16 | Appel et justificatifs | PED-R11, PED-R14, PED-R15, COM1-02, COM1-10 | Appel journalier/séance, clé correcte, décision autorisée |
+| EC-015 | P0 | 07 | 09,10,13,16 | Devoirs et LMS | PED-R16, PED-R21, PED-R27, COM1-03, COM1-04, COM1-06 | Créer publier rendre corriger avec fichier privé et droits classe |
+| EC-016 | P0 | 07 | 09,10,16 | Notes et bulletins | PED-R7, PED-R9, PED-R10, PED-R12, PED-R17, PED-R18, COM1-05 | Calcul pondéré, mapping SQL, note zéro, visa et publication |
+| EC-017 | P1 | 07 | 06,10,16 | Planning examens compétences | PED-R6, PED-R13, PED-R23, PED-R24, SEC-REF-15 | Conflits horaires refusés, affectations datées, données persistantes |
+| EC-018 | P0 | 07 | 02,10,16 | Discipline et orientation | PED-R22, PED-R25, PED-R26 | Accès limité, historique et recours, mineurs protégés |
+| EC-019 | P0 | 08 | 06,14,16 | Tarifs échéances avoirs paiements | FIN1-01, FIN1-02, FIN1-03, FIN1-04, FIN1-06, FIN1-08, FIN1-09, FIN1-13 | 500 DH = 50000 centimes, échéances par élève, overdue encaissable, reverse idempotent |
+| EC-020 | P0 | 08 | 02,16 | Caisse et dépenses | DB-REF-04, FIN2-01, FIN2-02, FIN2-03, FIN2-04, FIN2-05 | Concurrence clôture/encaissement, mouvements et contrepassations équilibrés |
+| EC-021 | P0 | 08 | 12,13,16 | Comptabilité et budgets | FIN2-06, FIN2-07, FIN2-08, FIN2-10, FIN1-10 | Écritures persistantes, rapprochement et validation expert |
+| EC-022 | P0 | 09 | 03,06,07,08,15,16 | Portail parent | COM1-01, COM1-12 | Enfants liés uniquement, contexte explicite et demandes persistantes |
+| EC-023 | P1 | 10 | 03,07,15,16 | Portails enseignant élève | COM1-09, COM1-11 | Affectations école année classe et refus hors périmètre |
+| EC-024 | P0 | 11 | 02,09,10,13,16 | Messagerie annonces | COM1-07, COM1-08, COM2-11, SEC-REF-17 | Participants et audience contrôlés, modération autorisée |
+| EC-025 | P0 | 11 | 02,13,15,16 | Notifications outbox | COM2-02, COM2-03, COM2-04, COM2-05, COM2-06, COM2-07, PED-R19, FIN1-11, DOC2-06, DOC2-07 | Événement unique, audience, journal immuable, retries et reçus |
+| EC-026 | P1 | 11 | 06,12,16 | Calendrier événements enquêtes | COM2-08, COM2-09, COM2-10, PIL2-09 | Calendrier, inscriptions, consentements et anonymat |
+| EC-027 | P0 | 12 | 06,08,16 | Cantine | LOG1-02, LOG1-03, LOG1-05, LOG1-11 | Menu réservation consommation capacité et facture sans doublon |
+| EC-028 | P0 | 12 | 06,16 | Transport | LOG1-04, LOG1-06 | Lignes et affectations canoniques, pointage réel et capacité |
+| EC-029 | P0 | 12 | 16 | Bibliothèque | LOG1-07, LOG1-08, LOG1-12 | Prêt retour atomiques, stock exact, concurrence |
+| EC-030 | P0 | 12 | 02,13,16 | Santé | LOG1-10, LOG2-01, LOG2-02, LOG2-03 | Rôles santé, consentement, stock et visites, validation professionnelle |
+| EC-031 | P0 | 12 | 06,08,16 | Activités garderie | LOG2-04, LOG2-05, LOG2-06, LOG2-07 | Inscription capacité présence retrait autorisé et tarifs |
+| EC-032 | P0 | 12 | 06,08,16 | Patrimoine salles visiteurs | LOG2-08, LOG2-09, LOG2-10, LOG2-11, LOG2-12, LOG2-13 | Inventaire maintenance réservation sans conflit et confidentialité |
+| EC-033 | P0 | 12 | 02,03,13,16 | RH contrats temps | RH1-01, RH1-02, RH1-03, RH1-04, RH1-05, RH1-06, RH1-07, RH1-08, RH1-09, RH1-10 | Contrats versionnés, congés validés, tenant et confidentialité |
+| EC-034 | P0 | 12 | 08,13,16 | Paie et développement RH | RH2-01, RH2-02, RH2-03, RH2-04, RH2-05, RH2-06, RH2-07, RH2-08, RH2-09, RH2-10, RH2-11 | Barèmes validés, clôture atomique, bulletins privés, recrutement réel |
+| EC-035 | P0 | 06 | 04,05,07,08,12,16 | KPI fiables | PIL1-01, PIL1-02, PIL1-03, PIL1-06, PIL1-07, PIL1-08, PIL1-14 | KPI année statut tenant, agrégats complets, zéro distinct erreur |
+| EC-036 | P1 | 13 | 06,16 | Rapports exports diffusion | PIL1-10, PIL1-11, PIL1-12, PIL1-13, PIL1-17 | Exports autorisés, typage PDF et planification |
+| EC-037 | P0 | 06 | 03,11,16 | Tâches objectifs qualité | GOV-R2, PIL2-03, PIL2-04, PIL2-05, PIL2-06, PIL2-07, PIL2-08, PIL2-12, PIL2-14 | Assignation tenant, transitions, preuves, escalade et efficacité |
+| EC-038 | P0 | 06 | 02,11,13,16 | Risques incidents conformité | PIL2-01, PIL2-02, PIL2-10, PIL2-11, PIL2-13 | Registre confidentiel et référentiel pays validé |
+| EC-039 | P0 | 13 | 02,06,16 | Massar imports | DOC1-06, DOC1-13, DOC1-14, DOC1-15, DOC1-16, DOC1-17, DOC1-18, DOC1-20, DOC2-04, DOC2-05, DOC2-11, DOC2-12, DOC2-13, DOC2-14, DOC2-15, DOC2-17 | Format autorisé, preview réelle, collisions, commit idempotent et rejets |
+| EC-040 | P1 | 13 | 02,16 | Attestations PDF signatures | DOC1-10, DOC1-11, DOC1-12 | Modèle versionné, PDF réel et validation approuvée |
+| EC-041 | P0 | 13 | 02,08,16 | API webhooks paiement externe | DOC1-19, DOC2-01, DOC2-02, DOC2-03, DOC2-09, DOC2-10, DOC2-16 | Webhook signé, inbox durable, secrets serveur et rejeu sans double paiement |
+| EC-042 | P1 | 04 | 02,13,14,16 | Prospection et branding public | DB-REF-08, DB-REF-10, SEC-REF-18, SEC-REF-22, SEC-REF-23, SEC-REF-24 | Anti-abus, minimisation, école active et publication intentionnelle |
+| EC-043 | P0 | 02 | 03,13,16 | Confidentialité et consentements | SEC2-01, SEC2-02, SEC2-03, SEC2-04, SEC2-05, SEC2-06, SEC2-07, SEC2-08, SEC2-09, SEC2-10, SEC2-21, SEC2-22 | Classification, révocation, gel légal, demandes et suppression après validation locale |
+| EC-044 | P0 | 02 | 03,16 | Audit et alertes | SEC1-14, SEC1-15, SEC1-16, SEC1-19, SEC1-20 | Journal serveur fiable, acteur décision export et alerte réelle |
+| EC-045 | P0 | 16 | 02,03,15 | Recette authentifiée CI | SEC2-16, SEC2-17, SEC-REF-30 | CI échoue si fixtures absentes, positif exige ligne, négatifs sans effet |
+| EC-046 | P0 | 16 | 02,04,13 | Sauvegarde restauration continuité | SEC2-11, SEC2-12, SEC2-13, SEC2-14, SEC2-15, SEC2-18, SEC2-19, SEC2-20, SEC2-23 | Restauration isolée DB Auth Storage, RPO RTO mesurés et exercice |
+| EC-047 | P1 | 02 | 16 | Index performance | DB-REF-05, DB-REF-09 | Mesurer plans et charge, retirer doublons seulement après vérification |
+| EC-048 | P0 | 14 | 01,06,07,08,09,10,11,12,13,15,16 | Horizon DH routes erreurs | FIN1-14, FIN2-09, FIN2-11, COM1-14, COM2-12, LOG1-01, LOG1-13, LOG1-15, LOG2-14, RH1-12, RH1-13, RH2-13, RH2-14, PIL1-15, PIL1-16, PIL2-15, PIL2-16, DOC1-21, DOC1-22, DOC2-18 | Cartes alphabétiques DH FR AR EN RTL, états vides, pagination, accessibilité, aucun succès fictif |
+| EC-049 | P1 | 15 | 09,10,11,13,14,16 | Mobile transversal | PED-R28, FIN1-12, COM1-13, LOG1-14, LOG2-15, RH1-11 | Android iOS réels, session contexte, fichiers privés et notifications |
+| EC-050 | P3 | 01 | 16 | Référentiel traçabilité | DB-REF-11, SEC-REF-29 | Catalogue selon preuves, conventions et liens commit/test |
+
+## Traçabilité inverse
+
+| Source | Chantier | Nature indicative |
+|---|---|---|
+| GOV-R1 | EC-002 | Écart à qualifier |
+| GOV-R2 | EC-037 | Maquette |
+| PED-R1 | EC-012 | Risque / preuve manquante |
+| PED-R2 | EC-013 | Risque / preuve manquante |
+| PED-R3 | EC-012 | Écart à qualifier |
+| PED-R4 | EC-009 | Absence / incompatibilité |
+| PED-R5 | EC-013 | Maquette |
+| PED-R6 | EC-017 | Risque / preuve manquante |
+| PED-R7 | EC-016 | Risque / preuve manquante |
+| PED-R8 | EC-013 | Risque / preuve manquante |
+| PED-R9 | EC-016 | Risque / preuve manquante |
+| PED-R10 | EC-016 | Risque / preuve manquante |
+| PED-R11 | EC-014 | Écart à qualifier |
+| PED-R12 | EC-016 | Risque / preuve manquante |
+| PED-R13 | EC-017 | Écart à qualifier |
+| PED-R14 | EC-014 | Écart à qualifier |
+| PED-R15 | EC-014 | Écart à qualifier |
+| PED-R16 | EC-015 | Risque / preuve manquante |
+| PED-R17 | EC-016 | Écart à qualifier |
+| PED-R18 | EC-016 | Absence / incompatibilité |
+| PED-R19 | EC-025 | Risque / preuve manquante |
+| PED-R20 | EC-009 | Risque / preuve manquante |
+| PED-R21 | EC-015 | Écart à qualifier |
+| PED-R22 | EC-018 | Écart à qualifier |
+| PED-R23 | EC-017 | Maquette |
+| PED-R24 | EC-017 | Absence / incompatibilité |
+| PED-R25 | EC-018 | Risque / preuve manquante |
+| PED-R26 | EC-018 | Écart à qualifier |
+| PED-R27 | EC-015 | Écart à qualifier |
+| PED-R28 | EC-049 | Écart à qualifier |
+| FIN1-01 | EC-019 | Absence / incompatibilité |
+| FIN1-02 | EC-019 | Écart à qualifier |
+| FIN1-03 | EC-019 | Écart à qualifier |
+| FIN1-04 | EC-019 | Écart à qualifier |
+| FIN1-05 | EC-007 | Écart à qualifier |
+| FIN1-06 | EC-019 | Écart à qualifier |
+| FIN1-07 | EC-007 | Écart à qualifier |
+| FIN1-08 | EC-019 | Écart à qualifier |
+| FIN1-09 | EC-019 | Risque / preuve manquante |
+| FIN1-10 | EC-021 | Écart à qualifier |
+| FIN1-11 | EC-025 | Écart à qualifier |
+| FIN1-12 | EC-049 | Risque / preuve manquante |
+| FIN1-13 | EC-019 | Écart à qualifier |
+| FIN1-14 | EC-048 | Écart à qualifier |
+| FIN2-01 | EC-020 | Absence / incompatibilité |
+| FIN2-02 | EC-020 | Risque / preuve manquante |
+| FIN2-03 | EC-020 | Risque / preuve manquante |
+| FIN2-04 | EC-020 | Risque / preuve manquante |
+| FIN2-05 | EC-020 | Risque / preuve manquante |
+| FIN2-06 | EC-021 | Maquette |
+| FIN2-07 | EC-021 | Écart à qualifier |
+| FIN2-08 | EC-021 | Écart à qualifier |
+| FIN2-09 | EC-048 | Écart à qualifier |
+| FIN2-10 | EC-021 | Écart à qualifier |
+| FIN2-11 | EC-048 | Écart à qualifier |
+| COM1-01 | EC-022 | Maquette |
+| COM1-02 | EC-014 | Absence / incompatibilité |
+| COM1-03 | EC-015 | Absence / incompatibilité |
+| COM1-04 | EC-015 | Absence / incompatibilité |
+| COM1-05 | EC-016 | Écart à qualifier |
+| COM1-06 | EC-015 | Écart à qualifier |
+| COM1-07 | EC-024 | Absence / incompatibilité |
+| COM1-08 | EC-024 | Écart à qualifier |
+| COM1-09 | EC-023 | Écart à qualifier |
+| COM1-10 | EC-014 | Absence / incompatibilité |
+| COM1-11 | EC-023 | Écart à qualifier |
+| COM1-12 | EC-022 | Absence / incompatibilité |
+| COM1-13 | EC-049 | Écart à qualifier |
+| COM1-14 | EC-048 | Écart à qualifier |
+| COM2-01 | EC-010 | Écart à qualifier |
+| COM2-02 | EC-025 | Absence / incompatibilité |
+| COM2-03 | EC-025 | Absence / incompatibilité |
+| COM2-04 | EC-025 | Écart à qualifier |
+| COM2-05 | EC-025 | Écart à qualifier |
+| COM2-06 | EC-025 | Écart à qualifier |
+| COM2-07 | EC-025 | Absence / incompatibilité |
+| COM2-08 | EC-026 | Absence / incompatibilité |
+| COM2-09 | EC-026 | Maquette |
+| COM2-10 | EC-026 | Absence / incompatibilité |
+| COM2-11 | EC-024 | Risque / preuve manquante |
+| COM2-12 | EC-048 | Écart à qualifier |
+| LOG1-01 | EC-048 | Maquette |
+| LOG1-02 | EC-027 | Absence / incompatibilité |
+| LOG1-03 | EC-027 | Absence / incompatibilité |
+| LOG1-04 | EC-028 | Absence / incompatibilité |
+| LOG1-05 | EC-027 | Risque / preuve manquante |
+| LOG1-06 | EC-028 | Écart à qualifier |
+| LOG1-07 | EC-029 | Écart à qualifier |
+| LOG1-08 | EC-029 | Écart à qualifier |
+| LOG1-09 | EC-004 | Écart à qualifier |
+| LOG1-10 | EC-030 | Maquette |
+| LOG1-11 | EC-027 | Écart à qualifier |
+| LOG1-12 | EC-029 | Absence / incompatibilité |
+| LOG1-13 | EC-048 | Absence / incompatibilité |
+| LOG1-14 | EC-049 | Écart à qualifier |
+| LOG1-15 | EC-048 | Maquette |
+| LOG2-01 | EC-030 | Maquette |
+| LOG2-02 | EC-030 | Maquette |
+| LOG2-03 | EC-030 | Maquette |
+| LOG2-04 | EC-031 | Écart à qualifier |
+| LOG2-05 | EC-031 | Écart à qualifier |
+| LOG2-06 | EC-031 | Absence / incompatibilité |
+| LOG2-07 | EC-031 | Écart à qualifier |
+| LOG2-08 | EC-032 | Maquette |
+| LOG2-09 | EC-032 | Écart à qualifier |
+| LOG2-10 | EC-032 | Absence / incompatibilité |
+| LOG2-11 | EC-032 | Risque / preuve manquante |
+| LOG2-12 | EC-032 | Absence / incompatibilité |
+| LOG2-13 | EC-032 | Écart à qualifier |
+| LOG2-14 | EC-048 | Écart à qualifier |
+| LOG2-15 | EC-049 | Écart à qualifier |
+| RH1-01 | EC-033 | Écart à qualifier |
+| RH1-02 | EC-033 | Écart à qualifier |
+| RH1-03 | EC-033 | Écart à qualifier |
+| RH1-04 | EC-033 | Risque / preuve manquante |
+| RH1-05 | EC-033 | Écart à qualifier |
+| RH1-06 | EC-033 | Écart à qualifier |
+| RH1-07 | EC-033 | Écart à qualifier |
+| RH1-08 | EC-033 | Écart à qualifier |
+| RH1-09 | EC-033 | Écart à qualifier |
+| RH1-10 | EC-033 | Absence / incompatibilité |
+| RH1-11 | EC-049 | Écart à qualifier |
+| RH1-12 | EC-048 | Écart à qualifier |
+| RH1-13 | EC-048 | Risque / preuve manquante |
+| RH2-01 | EC-034 | Écart à qualifier |
+| RH2-02 | EC-034 | Écart à qualifier |
+| RH2-03 | EC-034 | Écart à qualifier |
+| RH2-04 | EC-034 | Écart à qualifier |
+| RH2-05 | EC-034 | Écart à qualifier |
+| RH2-06 | EC-034 | Maquette |
+| RH2-07 | EC-034 | Écart à qualifier |
+| RH2-08 | EC-034 | Maquette |
+| RH2-09 | EC-034 | Écart à qualifier |
+| RH2-10 | EC-034 | Absence / incompatibilité |
+| RH2-11 | EC-034 | Écart à qualifier |
+| RH2-12 | EC-010 | Écart à qualifier |
+| RH2-13 | EC-048 | Écart à qualifier |
+| RH2-14 | EC-048 | Écart à qualifier |
+| PIL1-01 | EC-035 | Écart à qualifier |
+| PIL1-02 | EC-035 | Risque / preuve manquante |
+| PIL1-03 | EC-035 | Risque / preuve manquante |
+| PIL1-04 | EC-008 | Risque / preuve manquante |
+| PIL1-05 | EC-012 | Écart à qualifier |
+| PIL1-06 | EC-035 | Écart à qualifier |
+| PIL1-07 | EC-035 | Absence / incompatibilité |
+| PIL1-08 | EC-035 | Absence / incompatibilité |
+| PIL1-09 | EC-011 | Maquette |
+| PIL1-10 | EC-036 | Absence / incompatibilité |
+| PIL1-11 | EC-036 | Écart à qualifier |
+| PIL1-12 | EC-036 | Écart à qualifier |
+| PIL1-13 | EC-036 | Absence / incompatibilité |
+| PIL1-14 | EC-035 | Écart à qualifier |
+| PIL1-15 | EC-048 | Écart à qualifier |
+| PIL1-16 | EC-048 | Écart à qualifier |
+| PIL1-17 | EC-036 | Écart à qualifier |
+| PIL2-01 | EC-038 | Maquette |
+| PIL2-02 | EC-038 | Risque / preuve manquante |
+| PIL2-03 | EC-037 | Écart à qualifier |
+| PIL2-04 | EC-037 | Écart à qualifier |
+| PIL2-05 | EC-037 | Écart à qualifier |
+| PIL2-06 | EC-037 | Écart à qualifier |
+| PIL2-07 | EC-037 | Écart à qualifier |
+| PIL2-08 | EC-037 | Absence / incompatibilité |
+| PIL2-09 | EC-026 | Écart à qualifier |
+| PIL2-10 | EC-038 | Risque / preuve manquante |
+| PIL2-11 | EC-038 | Écart à qualifier |
+| PIL2-12 | EC-037 | Écart à qualifier |
+| PIL2-13 | EC-038 | Absence / incompatibilité |
+| PIL2-14 | EC-037 | Écart à qualifier |
+| PIL2-15 | EC-048 | Écart à qualifier |
+| PIL2-16 | EC-048 | Écart à qualifier |
+| DOC1-01 | EC-010 | Écart à qualifier |
+| DOC1-02 | EC-010 | Écart à qualifier |
+| DOC1-03 | EC-004 | Écart à qualifier |
+| DOC1-04 | EC-010 | Risque / preuve manquante |
+| DOC1-05 | EC-010 | Risque / preuve manquante |
+| DOC1-06 | EC-039 | Maquette |
+| DOC1-07 | EC-010 | Absence / incompatibilité |
+| DOC1-08 | EC-010 | Risque / preuve manquante |
+| DOC1-09 | EC-010 | Écart à qualifier |
+| DOC1-10 | EC-040 | Absence / incompatibilité |
+| DOC1-11 | EC-040 | Absence / incompatibilité |
+| DOC1-12 | EC-040 | Écart à qualifier |
+| DOC1-13 | EC-039 | Absence / incompatibilité |
+| DOC1-14 | EC-039 | Absence / incompatibilité |
+| DOC1-15 | EC-039 | Écart à qualifier |
+| DOC1-16 | EC-039 | Absence / incompatibilité |
+| DOC1-17 | EC-039 | Écart à qualifier |
+| DOC1-18 | EC-039 | Écart à qualifier |
+| DOC1-19 | EC-041 | Risque / preuve manquante |
+| DOC1-20 | EC-039 | Écart à qualifier |
+| DOC1-21 | EC-048 | Écart à qualifier |
+| DOC1-22 | EC-048 | Écart à qualifier |
+| DOC2-01 | EC-041 | Absence / incompatibilité |
+| DOC2-02 | EC-041 | Écart à qualifier |
+| DOC2-03 | EC-041 | Risque / preuve manquante |
+| DOC2-04 | EC-039 | Absence / incompatibilité |
+| DOC2-05 | EC-039 | Écart à qualifier |
+| DOC2-06 | EC-025 | Absence / incompatibilité |
+| DOC2-07 | EC-025 | Écart à qualifier |
+| DOC2-08 | EC-003 | Risque / preuve manquante |
+| DOC2-09 | EC-041 | Absence / incompatibilité |
+| DOC2-10 | EC-041 | Risque / preuve manquante |
+| DOC2-11 | EC-039 | Absence / incompatibilité |
+| DOC2-12 | EC-039 | Absence / incompatibilité |
+| DOC2-13 | EC-039 | Risque / preuve manquante |
+| DOC2-14 | EC-039 | Absence / incompatibilité |
+| DOC2-15 | EC-039 | Risque / preuve manquante |
+| DOC2-16 | EC-041 | Écart à qualifier |
+| DOC2-17 | EC-039 | Écart à qualifier |
+| DOC2-18 | EC-048 | Risque / preuve manquante |
+| SEC1-01 | EC-006 | Risque / preuve manquante |
+| SEC1-02 | EC-006 | Écart à qualifier |
+| SEC1-03 | EC-006 | Risque / preuve manquante |
+| SEC1-04 | EC-003 | Écart à qualifier |
+| SEC1-05 | EC-002 | Écart à qualifier |
+| SEC1-06 | EC-002 | Écart à qualifier |
+| SEC1-07 | EC-002 | Écart à qualifier |
+| SEC1-08 | EC-002 | Écart à qualifier |
+| SEC1-09 | EC-004 | Écart à qualifier |
+| SEC1-10 | EC-004 | Écart à qualifier |
+| SEC1-11 | EC-004 | Absence / incompatibilité |
+| SEC1-12 | EC-004 | Écart à qualifier |
+| SEC1-13 | EC-006 | Risque / preuve manquante |
+| SEC1-14 | EC-044 | Écart à qualifier |
+| SEC1-15 | EC-044 | Risque / preuve manquante |
+| SEC1-16 | EC-044 | Maquette |
+| SEC1-17 | EC-009 | Écart à qualifier |
+| SEC1-18 | EC-009 | Écart à qualifier |
+| SEC1-19 | EC-044 | Écart à qualifier |
+| SEC1-20 | EC-044 | Risque / preuve manquante |
+| SEC1-21 | EC-006 | Écart à qualifier |
+| SEC1-22 | EC-004 | Écart à qualifier |
+| SEC2-01 | EC-043 | Écart à qualifier |
+| SEC2-02 | EC-043 | Maquette |
+| SEC2-03 | EC-043 | Écart à qualifier |
+| SEC2-04 | EC-043 | Maquette |
+| SEC2-05 | EC-043 | Risque / preuve manquante |
+| SEC2-06 | EC-043 | Maquette |
+| SEC2-07 | EC-043 | Écart à qualifier |
+| SEC2-08 | EC-043 | Écart à qualifier |
+| SEC2-09 | EC-043 | Maquette |
+| SEC2-10 | EC-043 | Risque / preuve manquante |
+| SEC2-11 | EC-046 | Risque / preuve manquante |
+| SEC2-12 | EC-046 | Absence / incompatibilité |
+| SEC2-13 | EC-046 | Écart à qualifier |
+| SEC2-14 | EC-046 | Risque / preuve manquante |
+| SEC2-15 | EC-046 | Écart à qualifier |
+| SEC2-16 | EC-045 | Écart à qualifier |
+| SEC2-17 | EC-045 | Écart à qualifier |
+| SEC2-18 | EC-046 | Risque / preuve manquante |
+| SEC2-19 | EC-046 | Absence / incompatibilité |
+| SEC2-20 | EC-046 | Risque / preuve manquante |
+| SEC2-21 | EC-043 | Écart à qualifier |
+| SEC2-22 | EC-043 | Écart à qualifier |
+| SEC2-23 | EC-046 | Écart à qualifier |
+| DB-REF-01 | EC-001 | Écart à qualifier |
+| DB-REF-02 | EC-002 | Écart à qualifier |
+| DB-REF-03 | EC-007 | Écart à qualifier |
+| DB-REF-04 | EC-020 | Écart à qualifier |
+| DB-REF-05 | EC-047 | Écart à qualifier |
+| DB-REF-06 | EC-005 | Écart à qualifier |
+| DB-REF-07 | EC-008 | Écart à qualifier |
+| DB-REF-08 | EC-042 | Écart à qualifier |
+| DB-REF-09 | EC-047 | Écart à qualifier |
+| DB-REF-10 | EC-042 | Écart à qualifier |
+| DB-REF-11 | EC-050 | Écart à qualifier |
+| SEC-REF-01 | EC-002 | Risque / preuve manquante |
+| SEC-REF-02 | EC-002 | Risque / preuve manquante |
+| SEC-REF-03 | EC-003 | Risque / preuve manquante |
+| SEC-REF-04 | EC-004 | Risque / preuve manquante |
+| SEC-REF-05 | EC-007 | Risque / preuve manquante |
+| SEC-REF-06 | EC-007 | Constat snapshot |
+| SEC-REF-07 | EC-008 | Risque / preuve manquante |
+| SEC-REF-08 | EC-009 | Risque / preuve manquante |
+| SEC-REF-09 | EC-005 | Risque / preuve manquante |
+| SEC-REF-10 | EC-010 | Risque / preuve manquante |
+| SEC-REF-11 | EC-011 | Écart à qualifier |
+| SEC-REF-12 | EC-002 | Constat snapshot |
+| SEC-REF-13 | EC-004 | Risque / preuve manquante |
+| SEC-REF-14 | EC-003 | Risque / preuve manquante |
+| SEC-REF-15 | EC-017 | Risque / preuve manquante |
+| SEC-REF-16 | EC-012 | Risque / preuve manquante |
+| SEC-REF-17 | EC-024 | Risque / preuve manquante |
+| SEC-REF-18 | EC-042 | Risque / preuve manquante |
+| SEC-REF-19 | EC-006 | Constat snapshot |
+| SEC-REF-20 | EC-006 | Risque / preuve manquante |
+| SEC-REF-21 | EC-005 | Risque / preuve manquante |
+| SEC-REF-22 | EC-042 | Risque / preuve manquante |
+| SEC-REF-23 | EC-042 | Écart à qualifier |
+| SEC-REF-24 | EC-042 | Écart à qualifier |
+| SEC-REF-25 | EC-005 | Risque / preuve manquante |
+| SEC-REF-26 | EC-005 | Constat snapshot |
+| SEC-REF-27 | EC-004 | Risque / preuve manquante |
+| SEC-REF-28 | EC-010 | Risque / preuve manquante |
+| SEC-REF-29 | EC-050 | Écart à qualifier |
+| SEC-REF-30 | EC-045 | Risque / preuve manquante |
+
+## Rattachement aux 16 LOTS
+
+| LOT | Chantiers principaux | Chantiers associés |
+|---|---|---|
+| 01 | EC-050 | EC-001, EC-048 |
+| 02 | EC-001, EC-005, EC-006, EC-043, EC-044, EC-047 | EC-002, EC-003, EC-004, EC-007, EC-008, EC-009, EC-010, EC-018, EC-020, EC-024, EC-025, EC-030, EC-033, EC-038, EC-039, EC-040, EC-041, EC-042, EC-045, EC-046 |
+| 03 | EC-002, EC-003, EC-004 | EC-005, EC-006, EC-009, EC-010, EC-011, EC-012, EC-022, EC-023, EC-033, EC-037, EC-043, EC-044, EC-045 |
+| 04 | EC-008, EC-042 | EC-003, EC-011, EC-035, EC-046 |
+| 05 | EC-011 | EC-035 |
+| 06 | EC-009, EC-012, EC-013, EC-035, EC-037, EC-038 | EC-002, EC-004, EC-017, EC-019, EC-022, EC-026, EC-027, EC-028, EC-031, EC-032, EC-036, EC-039, EC-048 |
+| 07 | EC-014, EC-015, EC-016, EC-017, EC-018 | EC-009, EC-012, EC-013, EC-022, EC-023, EC-035, EC-048 |
+| 08 | EC-007, EC-019, EC-020, EC-021 | EC-008, EC-012, EC-022, EC-027, EC-031, EC-032, EC-034, EC-035, EC-041, EC-048 |
+| 09 | EC-022 | EC-004, EC-010, EC-012, EC-015, EC-016, EC-024, EC-048, EC-049 |
+| 10 | EC-023 | EC-004, EC-010, EC-012, EC-014, EC-015, EC-016, EC-017, EC-018, EC-024, EC-048, EC-049 |
+| 11 | EC-024, EC-025, EC-026 | EC-010, EC-037, EC-038, EC-048, EC-049 |
+| 12 | EC-027, EC-028, EC-029, EC-030, EC-031, EC-032, EC-033, EC-034 | EC-010, EC-021, EC-026, EC-035, EC-048 |
+| 13 | EC-010, EC-036, EC-039, EC-040, EC-041 | EC-013, EC-015, EC-021, EC-024, EC-025, EC-030, EC-033, EC-034, EC-038, EC-042, EC-043, EC-046, EC-048, EC-049 |
+| 14 | EC-048 | EC-019, EC-042, EC-049 |
+| 15 | EC-049 | EC-004, EC-006, EC-010, EC-022, EC-023, EC-025, EC-045, EC-048 |
+| 16 | EC-045, EC-046 | EC-001, EC-002, EC-003, EC-004, EC-005, EC-006, EC-007, EC-008, EC-009, EC-010, EC-011, EC-012, EC-013, EC-014, EC-015, EC-016, EC-017, EC-018, EC-019, EC-020, EC-021, EC-022, EC-023, EC-024, EC-025, EC-026, EC-027, EC-028, EC-029, EC-030, EC-031, EC-032, EC-033, EC-034, EC-035, EC-036, EC-037, EC-038, EC-039, EC-040, EC-041, EC-042, EC-043, EC-044, EC-047, EC-048, EC-049, EC-050 |
+
+## Dépendances et séquencement proposé
+
+- Vague 0 : EC-001, EC-045, EC-046, EC-050 — point de retour, fixtures isolées, CI bloquante et référentiel. Aucun changement DEV avant validation du point de retour.
+- Vague 1 : EC-002 à EC-006, EC-009, EC-043, EC-044 — autorité, contexte, RLS, Auth, approbations et audit ; dépend de V0. EC-047 peut être étudié en parallèle, sans suppression.
+- Vague 2 : EC-007, EC-008, EC-011 à EC-014, EC-019, EC-020 — référentiels, groupe, admissions, appel et finance ; dépend de V1. EC-012 avant EC-013/014/019 ; EC-007 avant EC-019/020.
+- Vague 3 : EC-010, EC-015 à EC-018, EC-022 à EC-026, EC-039 à EC-042 — documents privés, pédagogie, portails, communication et intégrations ; EC-010 avant uploads, EC-012 avant portails, EC-019/020 avant paiement externe.
+- Vague 4 : EC-021, EC-027 à EC-038 — services secondaires, RH et pilotage ; dépend des référentiels et contrats finance/documents ; EC-033 avant EC-034, sources métier avant KPI.
+- Vague 5 : EC-048/049 et recette finale EC-045/046 — UX/mobile transversaux dès les premières vagues, validation finale après parcours métier. Pas de production tant que P0 applicables ouverts ; modules non prêts désactivés, sans accès direct. Les vagues ne sont pas de nouveaux LOTS.
+
+## Arbitrages à valider avant implémentation
+
+| Sujet | Proposition à arbitrer | Chantiers |
+|---|---|---|
+| Modèles historiques | Canonique après inventaire consommateurs et données, migration réversible | EC-001/002/008/012 |
+| Groupe | Une école dans un groupe à la fois, consentement et mandat explicites | EC-011 |
+| Finance | Centimes internes, DH affiché, caisse immuable après clôture, contrepassation | EC-019/020/021 |
+| Pédagogie | Inscription annuelle, pondération par matière, visa et publication | EC-012/016 |
+| Fichiers | Catégories privées, droits objet, durée et nettoyage ; bucket dédié non obligatoire | EC-010/040 |
+| Massar | Formats et autorisations officiels à vérifier, aucun accès API supposé | EC-039 |
+| Fournisseurs | SMS/email/paiement configurables par école, secrets serveur, coûts et consentements | EC-025/041 |
+| Santé et paie | Validation professionnelle et locale avant activation | EC-030/034 |
+| Confidentialité | Formalités CNDP, rétention et transferts à qualifier avec spécialiste | EC-043 |
+| Continuité | RPO/RTO à approuver et exercice réel | EC-046 |
+
+## Critères communs de clôture
+
+Chaque chantier : source et baseline, reproduction ou qualification du risque, correction revue, migration réversible si applicable, tests positifs et négatifs authentifiés, tenant A/B, absence d'effets en cas de refus, concurrence/idempotence si mutation, preuves commit/CI et validation métier. Un risque non reproduit peut être clôturé seulement avec justification et preuves. Les 244 fiches REF005-C restent le référentiel de couverture fonctionnelle, y compris les absences non individualisées dans les registres. D ne prétend pas inventorier chaque bug latent ni remplacer REF006.
+
+## Verdict
+
+REF005-D consolidé documentairement. Aucun nouveau test ni accès DEV, aucune modification applicative ou Supabase. Les regroupements, séquencement, catégories et critères sont proposés, non résultats de recette. REF005-E reste ouvert. Production NO GO.
