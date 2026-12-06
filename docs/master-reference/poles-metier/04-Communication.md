@@ -294,4 +294,285 @@ Baseline code : 5d7b64ca2335783ccb6a86538803104a47a1b38b. Branche documentaire :
 
 ## Bloc 2/2 — Sous-modules 16 à 29
 
-En attente.
+Sources complémentaires : apps/web/src/app/school/communication/notifications/page.tsx et page.tsx ; school/logistics/activities/page.tsx et page.tsx ; school/documents/page.tsx ; platform/actions.ts ; apps/mobile/App.tsx, package.json, app.json ; migrations 20260831161051_services_communication_schema.sql, 20260831161504_services_communication_rls_full.sql, 20261202130000_attendance_late_notifications.sql ; REF003/004 historiques. Même grille et baseline. Aucun envoi ni test.
+
+| N° | ID | Libellé | État | Score |
+|---:|---|---|---|---:|
+| 16 | COM-MSG-04 | Pièces jointes | Partiel | 13 % |
+| 17 | COM-NTF-01 | E-mails transactionnels | Partiel | 7 % |
+| 18 | COM-NTF-02 | SMS | Absent | 0 % |
+| 19 | COM-NTF-03 | Notifications push | Partiel | 12 % |
+| 20 | COM-NTF-04 | Préférences et consentements | Absent | 0 % |
+| 21 | COM-NTF-05 | Journal d'envoi | Partiel | 29 % |
+| 22 | COM-CAL-01 | Calendrier scolaire | Absent | 0 % |
+| 23 | COM-CAL-02 | Réunions parents-enseignants | Absent | 0 % |
+| 24 | COM-CAL-03 | Sorties et événements | Absent | 0 % |
+| 25 | COM-CAL-04 | Inscriptions aux événements | Absent | 0 % |
+| 26 | COM-SRV-01 | Questionnaires | Absent | 0 % |
+| 27 | COM-SRV-02 | Campagnes et ciblage | Partiel | 13 % |
+| 28 | COM-SRV-03 | Résultats agrégés | Absent | 0 % |
+| 29 | COM-SRV-04 | Anonymisation | Absent | 0 % |
+
+### 16. COM-MSG-04 — Pièces jointes
+
+- Catalogue : planned ; route aucune. État réel : Partiel. Historique : NOT_IMPLEMENTED.
+- Objectif : Pièces jointes, avec contexte établissement, identité, audience et droits explicites.
+- Score : **13 %** (UI 0/20, logique 4/30, persistance 6/25, sécurité 3/15, recette 0/10).
+- Preuve code : messages ne possède ni attachment_path ni relation fichier ; documents/page.tsx upload school-documents et métadonnées génériques, non raccordé à messagerie.
+- Données et sécurité : school_documents, school_document_grants, bucket privé school-documents 20 MiB ; REF004 Storage. Snapshot historique, aucune recette authentifiée.
+- Espaces/rôles : direction et service habilité configurent/publient ; famille/élève selon lien et audience, enseignant selon affectation ; groupe agrégats par défaut, plateforme SaaS distincte.
+- Règles métier et tâches : Lier pièce à message et participants autorisés, contrôle MIME/taille, scan, URL signée, révocation et nettoyage orphelins ; ne jamais utiliser bucket public.
+- Dépendances : M01/M06, M14 pour portails, identité, tenant, audience, droits et activation ; M13 pour documents si applicable.
+- Pièces jointes : nécessaires, stockage privé et droits par objet ; non raccordées.
+- Notifications : événement métier vers audience autorisée, canal selon préférences ; non démontré.
+- Web : Partiel. Android/iOS : parcours dédié non démontré ; pas de push configuré dans manifest inspecté.
+- Recette cible : Envoyer PDF, destinataire autorisé ouvre, tiers et autre école refusés, fichier trop gros rejeté. Non exécutée.
+- LOTS : 11,13, 14/15/16 transversaux.
+
+### 17. COM-NTF-01 — E-mails transactionnels
+
+- Catalogue : planned ; route aucune. État réel : Partiel. Historique : NOT_IMPLEMENTED.
+- Objectif : E-mails transactionnels, avec contexte établissement, identité, audience et droits explicites.
+- Score : **7 %** (UI 0/20, logique 5/30, persistance 0/25, sécurité 2/15, recette 0/10).
+- Preuve code : platform/actions.ts sendOwnerInvitation utilise auth.admin.inviteUserByEmail avec réservation RPC ; flux SaaS distinct, aucun moteur email scolaire démontré.
+- Données et sécurité : saas_owner_invitations et saas_invitation_send_reservations uniquement pour invitation ; notifications_log interne. Snapshot historique, aucune recette authentifiée.
+- Espaces/rôles : direction et service habilité configurent/publient ; famille/élève selon lien et audience, enseignant selon affectation ; groupe agrégats par défaut, plateforme SaaS distincte.
+- Règles métier et tâches : Modèles FR/AR/EN, expéditeur par école, file durable, retries bornés, idempotence, webhook signé, confidentialité, coûts DH ; ne pas réutiliser service admin pour messages ordinaires.
+- Dépendances : M01/M06, M14 pour portails, identité, tenant, audience, droits et activation ; M13 pour documents si applicable.
+- Pièces jointes : selon besoin métier, aucune pièce sensible dans canal externe par défaut.
+- Notifications : fonctionnalité centrale, livraison non démontrée.
+- Web : Partiel. Android/iOS : parcours dédié non démontré ; pas de push configuré dans manifest inspecté.
+- Recette cible : Fournisseur sandbox : événement facture génère un email unique, échec/retry et retour livraison ; aucune adresse réelle. Non exécutée.
+- LOTS : 04,11,13, 14/15/16 transversaux.
+
+### 18. COM-NTF-02 — SMS
+
+- Catalogue : planned ; route aucune. État réel : Absent. Historique : NOT_IMPLEMENTED.
+- Objectif : SMS, avec contexte établissement, identité, audience et droits explicites.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : Aucun adaptateur SMS, écran de configuration ou worker identifié ; nom SMS PRO et préfixe sms_ des RPC ne prouvent pas un canal SMS.
+- Données et sécurité : notifications_log fondation interne non assimilable à SMS. Snapshot historique, aucune recette authentifiée.
+- Espaces/rôles : direction et service habilité configurent/publient ; famille/élève selon lien et audience, enseignant selon affectation ; groupe agrégats par défaut, plateforme SaaS distincte.
+- Règles métier et tâches : Activation par école, fournisseur et secret serveur, numéro normalisé, consentement, quotas et coûts DH, reçus de livraison, fallback autorisé.
+- Dépendances : M01/M06, M14 pour portails, identité, tenant, audience, droits et activation ; M13 pour documents si applicable.
+- Pièces jointes : selon besoin métier, aucune pièce sensible dans canal externe par défaut.
+- Notifications : fonctionnalité centrale, livraison non démontrée.
+- Web : Absent. Android/iOS : parcours dédié non démontré ; pas de push configuré dans manifest inspecté.
+- Recette cible : Fournisseur simulé, destinataire autorisé, opt-out applicable, retry sans doublon, quota et coût. Non exécutée.
+- LOTS : 11,13, 14/15/16 transversaux.
+
+### 19. COM-NTF-03 — Notifications push
+
+- Catalogue : partial ; route /school/communication. État réel : Partiel. Historique : PARTIAL.
+- Objectif : Notifications push, avec contexte établissement, identité, audience et droits explicites.
+- Score : **12 %** (UI 0/20, logique 5/30, persistance 5/25, sécurité 2/15, recette 0/10).
+- Preuve code : Migration 20261202130000_attendance_late_notifications.sql crée événement interne ; mobile package.json/app.json sans expo-notifications, App.tsx sans enregistrement token ni réception.
+- Données et sécurité : notifications_log, trigger sms_notify_attendance_late ; aucun registre appareils dédié dans 95 tables. Snapshot historique, aucune recette authentifiée.
+- Espaces/rôles : direction et service habilité configurent/publient ; famille/élève selon lien et audience, enseignant selon affectation ; groupe agrégats par défaut, plateforme SaaS distincte.
+- Règles métier et tâches : Tokens par appareil/utilisateur, permissions OS, révocation logout, file et receipts, deep link contexte autorisé, contenu minimal sur écran verrouillé.
+- Dépendances : M01/M06, M14 pour portails, identité, tenant, audience, droits et activation ; M13 pour documents si applicable.
+- Pièces jointes : selon besoin métier, aucune pièce sensible dans canal externe par défaut.
+- Notifications : fonctionnalité centrale, livraison non démontrée.
+- Web : Partiel. Android/iOS : parcours dédié non démontré ; pas de push configuré dans manifest inspecté.
+- Recette cible : Android/iOS réels : autoriser/refuser, recevoir, ouvrir bon contexte, logout et token invalide. Non exécutée.
+- LOTS : 11,15, 14/15/16 transversaux.
+
+### 20. COM-NTF-04 — Préférences et consentements
+
+- Catalogue : partial ; route /school/communication. État réel : Absent. Historique : PARTIAL.
+- Objectif : Préférences et consentements, avec contexte établissement, identité, audience et droits explicites.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : notifications/page.tsx réexporte communication/page.tsx ; aucun écran préférences, consentement ou action dédiée identifié.
+- Données et sécurité : Aucune table dédiée préférences/consentements notifications dans inventaire. Snapshot historique, aucune recette authentifiée.
+- Espaces/rôles : direction et service habilité configurent/publient ; famille/élève selon lien et audience, enseignant selon affectation ; groupe agrégats par défaut, plateforme SaaS distincte.
+- Règles métier et tâches : Préférences par canal/type/école, consentement versionné et révocable, distinguer communications obligatoires et facultatives, langue et plages horaires.
+- Dépendances : M01/M06, M14 pour portails, identité, tenant, audience, droits et activation ; M13 pour documents si applicable.
+- Pièces jointes : selon besoin métier, aucune pièce sensible dans canal externe par défaut.
+- Notifications : fonctionnalité centrale, livraison non démontrée.
+- Web : Absent. Android/iOS : parcours dédié non démontré ; pas de push configuré dans manifest inspecté.
+- Recette cible : Désactiver campagne SMS sans bloquer notification obligatoire applicable ; historique et isolation. Non exécutée.
+- LOTS : 03,11,13, 14/15/16 transversaux.
+
+### 21. COM-NTF-05 — Journal d'envoi
+
+- Catalogue : partial ; route /school/communication. État réel : Partiel. Historique : PARTIAL.
+- Objectif : Journal d'envoi, avec contexte établissement, identité, audience et droits explicites.
+- Score : **29 %** (UI 0/20, logique 10/30, persistance 14/25, sécurité 5/15, recette 0/10).
+- Preuve code : notifications_log contient événement interne ; trigger retard INSERT/UPDATE status, pas de lecture UI dédiée ni envoi ; read_by unique ne représente pas plusieurs destinataires.
+- Données et sécurité : notifications_log(id,school_id,student_id,type,message,read_by,created_at) ; RLS 184–190 ; REF004. Snapshot historique, aucune recette authentifiée.
+- Espaces/rôles : direction et service habilité configurent/publient ; famille/élève selon lien et audience, enseignant selon affectation ; groupe agrégats par défaut, plateforme SaaS distincte.
+- Règles métier et tâches : Séparer événement, destinataire, tentative et reçu ; journal append-only selon mandat, corrélation et rétention, statut queued/sent/delivered/failed, coût DH.
+- Dépendances : M01/M06, M14 pour portails, identité, tenant, audience, droits et activation ; M13 pour documents si applicable.
+- Pièces jointes : selon besoin métier, aucune pièce sensible dans canal externe par défaut.
+- Notifications : fonctionnalité centrale, livraison non démontrée.
+- Web : Partiel. Android/iOS : parcours dédié non démontré ; pas de push configuré dans manifest inspecté.
+- Recette cible : Retard crée événement ; deux parents ont lectures indépendantes ; retry idempotent, livraison et échec auditables. Non exécutée.
+- LOTS : 02,11,13, 14/15/16 transversaux.
+
+### 22. COM-CAL-01 — Calendrier scolaire
+
+- Catalogue : partial ; route /school/communication. État réel : Absent. Historique : PARTIAL.
+- Objectif : Calendrier scolaire, avec contexte établissement, identité, audience et droits explicites.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : communication/page.tsx affiche tâches et annonces/messages, aucune grille calendrier ; due_date tâche n'est pas calendrier scolaire.
+- Données et sécurité : academic_years et timetable_slots fondations distinctes ; aucune table calendrier événement dédiée. Snapshot historique, aucune recette authentifiée.
+- Espaces/rôles : direction et service habilité configurent/publient ; famille/élève selon lien et audience, enseignant selon affectation ; groupe agrégats par défaut, plateforme SaaS distincte.
+- Règles métier et tâches : Calendrier école/année, vacances, examens, événements, audiences, fuseau Africa/Casablanca, récurrence, conflits et export.
+- Dépendances : M01/M06, M14 pour portails, identité, tenant, audience, droits et activation ; M13 pour documents si applicable.
+- Pièces jointes : selon besoin métier, aucune pièce sensible dans canal externe par défaut.
+- Notifications : événement métier vers audience autorisée, canal selon préférences ; non démontré.
+- Web : Absent. Android/iOS : parcours dédié non démontré ; pas de push configuré dans manifest inspecté.
+- Recette cible : Créer événement, afficher par rôle et année, changement horaire, annulation et isolation. Non exécutée.
+- LOTS : 06,07,11, 14/15/16 transversaux.
+
+### 23. COM-CAL-02 — Réunions parents-enseignants
+
+- Catalogue : partial ; route /school/communication. État réel : Absent. Historique : PARTIAL.
+- Objectif : Réunions parents-enseignants, avec contexte établissement, identité, audience et droits explicites.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : Aucun parcours rendez-vous ; placeholder Réunion parents-professeurs dans formulaire annonce n'est pas réservation.
+- Données et sécurité : messages et timetable_slots non raccordés à rendez-vous. Snapshot historique, aucune recette authentifiée.
+- Espaces/rôles : direction et service habilité configurent/publient ; famille/élève selon lien et audience, enseignant selon affectation ; groupe agrégats par défaut, plateforme SaaS distincte.
+- Règles métier et tâches : Créneaux enseignants, réservation parent/enfant, capacité, prévention double réservation, annulation et rappels.
+- Dépendances : M01/M06, M14 pour portails, identité, tenant, audience, droits et activation ; M13 pour documents si applicable.
+- Pièces jointes : selon besoin métier, aucune pièce sensible dans canal externe par défaut.
+- Notifications : événement métier vers audience autorisée, canal selon préférences ; non démontré.
+- Web : Absent. Android/iOS : parcours dédié non démontré ; pas de push configuré dans manifest inspecté.
+- Recette cible : Deux parents réservent même créneau simultanément : un seul succès ; annulation libère créneau. Non exécutée.
+- LOTS : 09,10,11, 14/15/16 transversaux.
+
+### 24. COM-CAL-03 — Sorties et événements
+
+- Catalogue : partial ; route /school/logistics/activities. État réel : Absent. Historique : PARTIAL.
+- Objectif : Sorties et événements, avec contexte établissement, identité, audience et droits explicites.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : logistics/activities/page.tsx réexporte logistics/page.tsx ; quatre cartes fictives transport/cantine/bibliothèque/RH, aucune sortie/événement.
+- Données et sécurité : Aucune table événement dédiée ; approval_requests générique non raccordée. Snapshot historique, aucune recette authentifiée.
+- Espaces/rôles : direction et service habilité configurent/publient ; famille/élève selon lien et audience, enseignant selon affectation ; groupe agrégats par défaut, plateforme SaaS distincte.
+- Règles métier et tâches : Sortie avec dates, encadrement, capacité, autorisation parentale, documents, coût DH et sécurité ; module M10.
+- Dépendances : M01/M06, M14 pour portails, M10 activités, identité, tenant, audience, droits et activation ; M13 pour documents si applicable.
+- Pièces jointes : nécessaires, stockage privé et droits par objet ; non raccordées.
+- Notifications : événement métier vers audience autorisée, canal selon préférences ; non démontré.
+- Web : Absent. Android/iOS : parcours dédié non démontré ; pas de push configuré dans manifest inspecté.
+- Recette cible : Créer sortie, publier audience, recueillir consentement, annuler et notifier. Non exécutée.
+- LOTS : 11,12,13, 14/15/16 transversaux.
+
+### 25. COM-CAL-04 — Inscriptions aux événements
+
+- Catalogue : partial ; route /school/logistics/activities. État réel : Absent. Historique : PARTIAL.
+- Objectif : Inscriptions aux événements, avec contexte établissement, identité, audience et droits explicites.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : Même route activités fictive, aucun formulaire inscription ou liste participants.
+- Données et sécurité : Aucune table inscription événement dédiée ; enrollments concerne scolarité. Snapshot historique, aucune recette authentifiée.
+- Espaces/rôles : direction et service habilité configurent/publient ; famille/élève selon lien et audience, enseignant selon affectation ; groupe agrégats par défaut, plateforme SaaS distincte.
+- Règles métier et tâches : Inscription par enfant, capacité atomique, liste attente, consentement, paiement si requis, annulation.
+- Dépendances : M01/M06, M14 pour portails, M10 activités, identité, tenant, audience, droits et activation ; M13 pour documents si applicable.
+- Pièces jointes : selon besoin métier, aucune pièce sensible dans canal externe par défaut.
+- Notifications : événement métier vers audience autorisée, canal selon préférences ; non démontré.
+- Web : Absent. Android/iOS : parcours dédié non démontré ; pas de push configuré dans manifest inspecté.
+- Recette cible : Dernière place concurrente, refus doublon, parent étranger refusé, remboursement si applicable. Non exécutée.
+- LOTS : 08,11,12, 14/15/16 transversaux.
+
+### 26. COM-SRV-01 — Questionnaires
+
+- Catalogue : partial ; route /school/communication. État réel : Absent. Historique : PARTIAL.
+- Objectif : Questionnaires, avec contexte établissement, identité, audience et droits explicites.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : Communication générale ne contient ni éditeur questionnaire ni formulaire réponse.
+- Données et sécurité : Aucune table questionnaire/question/réponse dédiée. Snapshot historique, aucune recette authentifiée.
+- Espaces/rôles : direction et service habilité configurent/publient ; famille/élève selon lien et audience, enseignant selon affectation ; groupe agrégats par défaut, plateforme SaaS distincte.
+- Règles métier et tâches : Brouillon/publication, types questions, validation, audience, date limite, réponses uniques, accessibilité FR/AR/EN.
+- Dépendances : M01/M06, M14 pour portails, identité, tenant, audience, droits et activation ; M13 pour documents si applicable.
+- Pièces jointes : selon besoin métier, aucune pièce sensible dans canal externe par défaut.
+- Notifications : événement métier vers audience autorisée, canal selon préférences ; non démontré.
+- Web : Absent. Android/iOS : parcours dédié non démontré ; pas de push configuré dans manifest inspecté.
+- Recette cible : Créer questionnaire, répondre, empêcher doublon, clôturer et refuser réponse tardive. Non exécutée.
+- LOTS : 11,14, 14/15/16 transversaux.
+
+### 27. COM-SRV-02 — Campagnes et ciblage
+
+- Catalogue : planned ; route aucune. État réel : Partiel. Historique : NOT_IMPLEMENTED.
+- Objectif : Campagnes et ciblage, avec contexte établissement, identité, audience et droits explicites.
+- Score : **13 %** (UI 0/20, logique 4/30, persistance 6/25, sécurité 3/15, recette 0/10).
+- Preuve code : Migrations services_communication_schema et RLS définissent announcements/announcement_targets, mais page utilise messages et ne raccorde pas ciblage ; aucun moteur campagne.
+- Données et sécurité : announcements target all/classes, announcement_targets school_id/class_id ; RLS 6–15. Snapshot historique, aucune recette authentifiée.
+- Espaces/rôles : direction et service habilité configurent/publient ; famille/élève selon lien et audience, enseignant selon affectation ; groupe agrégats par défaut, plateforme SaaS distincte.
+- Règles métier et tâches : Audience par école/classe/rôle, aperçu, consentement, planification, approbation, déduplication et quotas ; vérifier FK même école.
+- Dépendances : M01/M06, M14 pour portails, identité, tenant, audience, droits et activation ; M13 pour documents si applicable.
+- Pièces jointes : selon besoin métier, aucune pièce sensible dans canal externe par défaut.
+- Notifications : événement métier vers audience autorisée, canal selon préférences ; non démontré.
+- Web : Partiel. Android/iOS : parcours dédié non démontré ; pas de push configuré dans manifest inspecté.
+- Recette cible : Campagne classe A exclut B et autre école ; parent multi-enfant reçoit selon règle déduplication ; simulation avant envoi. Non exécutée.
+- LOTS : 03,11,13, 14/15/16 transversaux.
+
+### 28. COM-SRV-03 — Résultats agrégés
+
+- Catalogue : partial ; route /school/communication. État réel : Absent. Historique : PARTIAL.
+- Objectif : Résultats agrégés, avec contexte établissement, identité, audience et droits explicites.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : Aucun écran résultats questionnaire ni agrégation dédiée identifié ; compteurs mobile non pertinents.
+- Données et sécurité : Aucune table réponse/questionnaire ni RPC agrégation dédiée identifiée dans inventaire. Snapshot historique, aucune recette authentifiée.
+- Espaces/rôles : direction et service habilité configurent/publient ; famille/élève selon lien et audience, enseignant selon affectation ; groupe agrégats par défaut, plateforme SaaS distincte.
+- Règles métier et tâches : Agrégats par audience autorisée, seuil minimum, suppression petits groupes, export sans identifiants, groupe agrégats par défaut.
+- Dépendances : M01/M06, M14 pour portails, identité, tenant, audience, droits et activation ; M13 pour documents si applicable.
+- Pièces jointes : selon besoin métier, aucune pièce sensible dans canal externe par défaut.
+- Notifications : événement métier vers audience autorisée, canal selon préférences ; non démontré.
+- Web : Absent. Android/iOS : parcours dédié non démontré ; pas de push configuré dans manifest inspecté.
+- Recette cible : Calcul sur réponses fictives connues, petit groupe masqué, export sans identifiant. Non exécutée.
+- LOTS : 11,16, 14/15/16 transversaux.
+
+### 29. COM-SRV-04 — Anonymisation
+
+- Catalogue : planned ; route aucune. État réel : Absent. Historique : NOT_IMPLEMENTED.
+- Objectif : Anonymisation, avec contexte établissement, identité, audience et droits explicites.
+- Score : **0 %** (UI 0/20, logique 0/30, persistance 0/25, sécurité 0/15, recette 0/10).
+- Preuve code : Aucun parcours anonymisation questionnaire ni politique dédiée démontrée ; absence de questionnaire réel.
+- Données et sécurité : Aucune structure dédiée ; audit_logs générique ne prouve pas anonymisation. Snapshot historique, aucune recette authentifiée.
+- Espaces/rôles : direction et service habilité configurent/publient ; famille/élève selon lien et audience, enseignant selon affectation ; groupe agrégats par défaut, plateforme SaaS distincte.
+- Règles métier et tâches : Distinguer anonyme/pseudonyme, minimiser métadonnées, éviter lien réidentifiant, seuils et rétention ; validation juridique locale.
+- Dépendances : M01/M06, M14 pour portails, identité, tenant, audience, droits et activation ; M13 pour documents si applicable.
+- Pièces jointes : selon besoin métier, aucune pièce sensible dans canal externe par défaut.
+- Notifications : événement métier vers audience autorisée, canal selon préférences ; non démontré.
+- Web : Absent. Android/iOS : parcours dédié non démontré ; pas de push configuré dans manifest inspecté.
+- Recette cible : Vérifier impossibilité de relier réponse anonyme à élève via UI/API/export et métadonnées accessibles. Non exécutée.
+- LOTS : 02,11,16, 14/15/16 transversaux.
+
+## Registre des écarts Bloc 2
+
+| ID | Priorité | Constat et action |
+|---|---|---|
+| COM2-01 | P0 | Pièces jointes messages non raccordées ; contrôler accès objet/participant et révocation. |
+| COM2-02 | P1 | Email scolaire et SMS absents ; invitation Auth SaaS distincte ; fournisseur configurable par école. |
+| COM2-03 | P1 | Push absent du client mobile, pas de tokens ni reçus ; événement interne ne prouve pas livraison. |
+| COM2-04 | P0 | RLS notifications 189/190 autorise membre/rôle école sans destinataire explicite ; tester confidentialité parent/élève/personnel et grants ; aucune fuite prouvée. |
+| COM2-05 | P0 | Journal notifications modifiable/supprimable selon politiques 184–186 ; read_by unique, aucun statut livraison ; séparer journal audit et boîte personnelle. |
+| COM2-06 | P1 | Trigger retard ne crée pas de nouvelle notification si statut reste late, y compris changement minutes ; retour à late peut créer nouvel événement ; définir correction, idempotence et test concurrence. Attachement trigger DEV non revérifié. |
+| COM2-07 | P1 | Préférences/consentements absents ; règles canal, finalité et révocation. |
+| COM2-08 | P1 | Calendrier et rendez-vous absents ; contexte année, fuseau et concurrence. |
+| COM2-09 | P1 | Activités route alias fictif ; événements/inscriptions/consentements absents. |
+| COM2-10 | P1 | Questionnaires, agrégats et anonymisation absents ; concevoir minimisation et seuils. |
+| COM2-11 | P0 | Annonces double modèle messages.is_announcement vs announcements/announcement_targets ; FK simples ne prouvent pas cohérence tenant ; RLS 6–15 staff/manager et garde membre, accès famille ciblée non démontré. Réconcilier sans suppression. |
+| COM2-12 | P2 | Routes alias, absence pagination et états livraison, accessibilité et localisation. |
+
+## Consolidation finale REF-005-B4
+
+| Module | Nombre | Moyenne |
+|---|---:|---:|
+| COM-PRT | 4 | 14.25 % |
+| COM-SPO | 4 | 36.50 % |
+| COM-TPO | 4 | 36.25 % |
+| COM-MSG | 4 | 15.75 % |
+| COM-NTF | 5 | 9.60 % |
+| COM-CAL | 4 | 0.00 % |
+| COM-SRV | 4 | 3.25 % |
+| Total | 29 | 16.28 % |
+
+- Bloc 1 : 26,53 % ; Bloc 2 : 5.29 %. Moyenne pondérée par fiche, pas par module.
+- États : 15 partiels, 3 maquettes, 11 absents, 0 certifiés E2E.
+- Registre consolidé : 26 entrées, 12 P0, 12 P1, 2 P2. Priorités estimées.
+- Couverture documentaire : 29/29, 7/7 modules ; catalogue global 146/244 (59,84 %), 4/9 pôles.
+- Architecture cible proposée : événement métier transactionnel → outbox durable → résolution audience et consentements → boîte interne et adaptateurs email/SMS/push → tentatives idempotentes → reçus fournisseur vérifiés → journal et coûts DH. Pas de contenu sensible dans push/SMS ; lien authentifié et contexte revalidé. Séparer annonces, conversations, demandes, événements et questionnaires. Fournisseurs et activation configurables par école, secrets serveur, budgets et quotas. Aucun envoi réel pendant recette documentaire.
+- Matrice droits cible : direction publie selon mandat ; enseignant communique avec classes affectées ; parent accède à enfants liés et demandes autorisées ; élève à son dossier et audience ; groupe agrégats sans données individuelles sauf mandat ; plateforme administre SaaS sans accès automatique au contenu scolaire.
+- Ordre proposé : LOT02/03 droits et contrats ; LOT09/10 portails ; LOT11 messages/notifications/événements/questionnaires ; LOT13 fichiers et fournisseurs ; LOT14 UX cartes alphabétiques, DH, FR/AR/EN ; LOT15 mobile ; LOT16 recette HTTP/E2E et appareils réels.
+- Limites : aucune nouvelle lecture DEV, aucun test ni envoi, pas de vérification des fournisseurs externes, pas de preuve d'exploitation RLS. Scores et architecture proposés, non certification. NO GO production.
+- Clôture documentaire REF-005-B4 ; aucune modification applicative ou Supabase.
