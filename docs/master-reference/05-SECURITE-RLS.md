@@ -1,6 +1,6 @@
 # MADRASSAOS — Sécurité et RLS (REF-004)
 
-Date 2026-12-06. DEV sms-pro-dev. Statut intermédiaire A/B1/B2/B3/B4/B5. Lecture seule, métadonnées et corps de helpers ; aucun test JWT ni modification. Référence : 04-BASE-DE-DONNEES.md, commit c0a093f5e56ccf846e707df4d99b4bfb7d84194f.
+Date 2026-12-06. DEV sms-pro-dev. Statut intermédiaire A/B1/B2/B3/B4/B5/B6. Lecture seule, métadonnées et corps de helpers ; aucun test JWT ni modification. Référence : 04-BASE-DE-DONNEES.md, commit c0a093f5e56ccf846e707df4d99b4bfb7d84194f.
 
 ## 1. REF-004-A — Architecture de sécurité
 
@@ -4208,9 +4208,805 @@ v4_has_role(school_id, ARRAY['secretary'::text, 'admissions'::text])
 
 Évaluation statique des expressions et catégories de risque, non preuve d'accès effectif. Tables aux frontières des lots potentiellement partielles. Aucun test JWT ni modification SQL.
 
-### REF-004-B6
+### REF-004-B6 — Politiques 301 à 359
 
-En attente (301–359).
+#### Politique 301 — students / students_staff_delete
+
+- Opération : DELETE ; mode : PERMISSIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_super_admin() OR (is_staff_or_admin() AND (school_id = get_user_school_id())))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité. Vérifier intégrité des identités et affectations, champs sensibles et droits cumulés.
+
+#### Politique 302 — students / students_staff_insert
+
+- Opération : INSERT ; mode : PERMISSIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+-- absent
+```
+- WITH CHECK :
+```sql
+(is_super_admin() OR (is_staff_or_admin() AND (school_id = get_user_school_id())))
+```
+- Évaluation : Permission OR avec les autres permissives applicables. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité. Vérifier intégrité des identités et affectations, champs sensibles et droits cumulés.
+
+#### Politique 303 — students / students_staff_select
+
+- Opération : SELECT ; mode : PERMISSIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_super_admin() OR (is_staff_or_admin() AND (school_id = get_user_school_id())))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité.
+
+#### Politique 304 — students / students_staff_update
+
+- Opération : UPDATE ; mode : PERMISSIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_super_admin() OR (is_staff_or_admin() AND (school_id = get_user_school_id())))
+```
+- WITH CHECK :
+```sql
+(is_super_admin() OR (is_staff_or_admin() AND (school_id = get_user_school_id())))
+```
+- Évaluation : Permission OR avec les autres permissives applicables. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité. Vérifier intégrité des identités et affectations, champs sensibles et droits cumulés.
+
+#### Politique 305 — students / v4_students_guard_del
+
+- Opération : DELETE ; mode : RESTRICTIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_platform_admin() OR v4_is_management(school_id))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Restriction AND, ne confère aucun accès seule. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité.
+
+#### Politique 306 — students / v4_students_guard_ins
+
+- Opération : INSERT ; mode : RESTRICTIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+-- absent
+```
+- WITH CHECK :
+```sql
+(is_platform_admin() OR v4_has_role(school_id, ARRAY['owner'::text, 'director'::text, 'pedagogic_director'::text, 'school_admin'::text, 'secretary'::text, 'admissions'::text]))
+```
+- Évaluation : Restriction AND, ne confère aucun accès seule. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité. Rôles v4 explicites ; vérifier adhésion active.
+
+#### Politique 307 — students / v4_students_guard_upd
+
+- Opération : UPDATE ; mode : RESTRICTIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_platform_admin() OR v4_has_role(school_id, ARRAY['owner'::text, 'director'::text, 'pedagogic_director'::text, 'school_admin'::text, 'secretary'::text, 'admissions'::text]))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Restriction AND, ne confère aucun accès seule. WITH CHECK implicite reprend USING. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité. Rôles v4 explicites ; vérifier adhésion active.
+
+#### Politique 308 — students / v4_students_read
+
+- Opération : SELECT ; mode : PERMISSIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_platform_admin() OR v4_is_office_staff(school_id) OR v4_teacher_sees_student(school_id, id) OR is_parent_of_student(id) OR is_student_self(id))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. Périmètre école mentionné ; tester changement de tenant et FK croisées. Lien famille/élève ; tester relation active et cohérence tenant. Exception plateforme ; vérifier autorité.
+
+#### Politique 309 — students / v4_students_scope
+
+- Opération : SELECT ; mode : RESTRICTIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_platform_admin() OR v4_is_office_staff(school_id) OR v4_teacher_sees_student(school_id, id) OR is_parent_of_student(id) OR is_student_self(id))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Restriction AND, ne confère aucun accès seule. Périmètre école mentionné ; tester changement de tenant et FK croisées. Lien famille/élève ; tester relation active et cohérence tenant. Exception plateforme ; vérifier autorité.
+
+#### Politique 310 — students / v4_students_write
+
+- Opération : ALL ; mode : PERMISSIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+v4_has_role(school_id, ARRAY['owner'::text, 'director'::text, 'pedagogic_director'::text, 'school_admin'::text, 'secretary'::text, 'admissions'::text])
+```
+- WITH CHECK :
+```sql
+v4_has_role(school_id, ARRAY['owner'::text, 'director'::text, 'pedagogic_director'::text, 'school_admin'::text, 'secretary'::text, 'admissions'::text])
+```
+- Évaluation : Permission OR avec les autres permissives applicables. ALL couvre les quatre opérations ; DELETE dépend de USING. Périmètre école mentionné ; tester changement de tenant et FK croisées. Rôles v4 explicites ; vérifier adhésion active. Vérifier intégrité des identités et affectations, champs sensibles et droits cumulés.
+
+#### Politique 311 — students / v4_tenant_boundary
+
+- Opération : SELECT ; mode : RESTRICTIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_platform_admin() OR v4_is_member(school_id) OR is_parent_of_student(id) OR is_student_self(id))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Restriction AND, ne confère aucun accès seule. Périmètre école mentionné ; tester changement de tenant et FK croisées. Lien famille/élève ; tester relation active et cohérence tenant. Exception plateforme ; vérifier autorité. Adhésion seule ne garantit pas permission métier.
+
+#### Politique 312 — subjects / School members can delete subjects
+
+- Opération : DELETE ; mode : PERMISSIVE ; rôles : `{public}`.
+- USING :
+```sql
+is_school_member(school_id)
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. PUBLIC inclut anon ; vérifier grants et refus sans identité. Périmètre école mentionné ; tester changement de tenant et FK croisées.
+
+#### Politique 313 — subjects / School members can insert subjects
+
+- Opération : INSERT ; mode : PERMISSIVE ; rôles : `{public}`.
+- USING :
+```sql
+-- absent
+```
+- WITH CHECK :
+```sql
+is_school_member(school_id)
+```
+- Évaluation : Permission OR avec les autres permissives applicables. PUBLIC inclut anon ; vérifier grants et refus sans identité. Périmètre école mentionné ; tester changement de tenant et FK croisées.
+
+#### Politique 314 — subjects / School members can read subjects
+
+- Opération : SELECT ; mode : PERMISSIVE ; rôles : `{public}`.
+- USING :
+```sql
+(is_super_admin() OR is_school_member(school_id))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. PUBLIC inclut anon ; vérifier grants et refus sans identité. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité.
+
+#### Politique 315 — subjects / School members can update subjects
+
+- Opération : UPDATE ; mode : PERMISSIVE ; rôles : `{public}`.
+- USING :
+```sql
+is_school_member(school_id)
+```
+- WITH CHECK :
+```sql
+is_school_member(school_id)
+```
+- Évaluation : Permission OR avec les autres permissives applicables. PUBLIC inclut anon ; vérifier grants et refus sans identité. Périmètre école mentionné ; tester changement de tenant et FK croisées.
+
+#### Politique 316 — subjects / v4_management_write
+
+- Opération : ALL ; mode : PERMISSIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_platform_admin() OR v4_is_management(school_id))
+```
+- WITH CHECK :
+```sql
+(is_platform_admin() OR v4_is_management(school_id))
+```
+- Évaluation : Permission OR avec les autres permissives applicables. ALL couvre les quatre opérations ; DELETE dépend de USING. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité.
+
+#### Politique 317 — subjects / v4_member_read
+
+- Opération : SELECT ; mode : PERMISSIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_platform_admin() OR v4_is_member(school_id))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité. Adhésion seule ne garantit pas permission métier.
+
+#### Politique 318 — subjects / v4_tenant_boundary
+
+- Opération : ALL ; mode : RESTRICTIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(( SELECT is_platform_admin() AS is_platform_admin) OR v4_is_member(school_id))
+```
+- WITH CHECK :
+```sql
+(( SELECT is_platform_admin() AS is_platform_admin) OR v4_is_member(school_id))
+```
+- Évaluation : Restriction AND, ne confère aucun accès seule. ALL couvre les quatre opérations ; DELETE dépend de USING. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité. Adhésion seule ne garantit pas permission métier.
+
+#### Politique 319 — subjects / v4_write_guard_del
+
+- Opération : DELETE ; mode : RESTRICTIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_platform_admin() OR v4_is_management(school_id))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Restriction AND, ne confère aucun accès seule. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité.
+
+#### Politique 320 — subjects / v4_write_guard_ins
+
+- Opération : INSERT ; mode : RESTRICTIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+-- absent
+```
+- WITH CHECK :
+```sql
+(is_platform_admin() OR v4_is_management(school_id))
+```
+- Évaluation : Restriction AND, ne confère aucun accès seule. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité.
+
+#### Politique 321 — subjects / v4_write_guard_upd
+
+- Opération : UPDATE ; mode : RESTRICTIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_platform_admin() OR v4_is_management(school_id))
+```
+- WITH CHECK :
+```sql
+(is_platform_admin() OR v4_is_management(school_id))
+```
+- Évaluation : Restriction AND, ne confère aucun accès seule. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité.
+
+#### Politique 322 — teachers / School members can delete teachers
+
+- Opération : DELETE ; mode : PERMISSIVE ; rôles : `{public}`.
+- USING :
+```sql
+(EXISTS ( SELECT 1
+   FROM user_profiles up
+  WHERE ((up.user_id = auth.uid()) AND (up.school_id = teachers.school_id))))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. PUBLIC inclut anon ; vérifier grants et refus sans identité. Périmètre école mentionné ; tester changement de tenant et FK croisées. Helper historique à comparer à v4. Identité liée à auth.uid ; vérifier champs modifiables. Vérifier intégrité des identités et affectations, champs sensibles et droits cumulés.
+
+#### Politique 323 — teachers / School members can insert teachers
+
+- Opération : INSERT ; mode : PERMISSIVE ; rôles : `{public}`.
+- USING :
+```sql
+-- absent
+```
+- WITH CHECK :
+```sql
+(EXISTS ( SELECT 1
+   FROM user_profiles up
+  WHERE ((up.user_id = auth.uid()) AND (up.school_id = teachers.school_id))))
+```
+- Évaluation : Permission OR avec les autres permissives applicables. PUBLIC inclut anon ; vérifier grants et refus sans identité. Périmètre école mentionné ; tester changement de tenant et FK croisées. Helper historique à comparer à v4. Identité liée à auth.uid ; vérifier champs modifiables. Vérifier intégrité des identités et affectations, champs sensibles et droits cumulés.
+
+#### Politique 324 — teachers / School members can read teachers
+
+- Opération : SELECT ; mode : PERMISSIVE ; rôles : `{public}`.
+- USING :
+```sql
+(is_super_admin() OR (EXISTS ( SELECT 1
+   FROM user_profiles up
+  WHERE ((up.user_id = auth.uid()) AND (up.school_id = teachers.school_id)))))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. PUBLIC inclut anon ; vérifier grants et refus sans identité. Périmètre école mentionné ; tester changement de tenant et FK croisées. Helper historique à comparer à v4. Identité liée à auth.uid ; vérifier champs modifiables. Exception plateforme ; vérifier autorité.
+
+#### Politique 325 — teachers / School members can update teachers
+
+- Opération : UPDATE ; mode : PERMISSIVE ; rôles : `{public}`.
+- USING :
+```sql
+(EXISTS ( SELECT 1
+   FROM user_profiles up
+  WHERE ((up.user_id = auth.uid()) AND (up.school_id = teachers.school_id))))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. PUBLIC inclut anon ; vérifier grants et refus sans identité. WITH CHECK implicite reprend USING. Périmètre école mentionné ; tester changement de tenant et FK croisées. Helper historique à comparer à v4. Identité liée à auth.uid ; vérifier champs modifiables. Vérifier intégrité des identités et affectations, champs sensibles et droits cumulés.
+
+#### Politique 326 — teachers / v4_teachers_read
+
+- Opération : SELECT ; mode : PERMISSIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_platform_admin() OR v4_is_office_staff(school_id) OR (user_id = auth.uid()))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. Périmètre école mentionné ; tester changement de tenant et FK croisées. Identité liée à auth.uid ; vérifier champs modifiables. Exception plateforme ; vérifier autorité.
+
+#### Politique 327 — teachers / v4_teachers_write_guard
+
+- Opération : INSERT ; mode : RESTRICTIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+-- absent
+```
+- WITH CHECK :
+```sql
+(is_platform_admin() OR v4_is_management(school_id))
+```
+- Évaluation : Restriction AND, ne confère aucun accès seule. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité.
+
+#### Politique 328 — teachers / v4_tenant_boundary
+
+- Opération : ALL ; mode : RESTRICTIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(( SELECT is_platform_admin() AS is_platform_admin) OR v4_is_member(school_id))
+```
+- WITH CHECK :
+```sql
+(( SELECT is_platform_admin() AS is_platform_admin) OR v4_is_member(school_id))
+```
+- Évaluation : Restriction AND, ne confère aucun accès seule. ALL couvre les quatre opérations ; DELETE dépend de USING. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité. Adhésion seule ne garantit pas permission métier.
+
+#### Politique 329 — timetable_slots / School members can delete timetable_slots
+
+- Opération : DELETE ; mode : PERMISSIVE ; rôles : `{public}`.
+- USING :
+```sql
+(EXISTS ( SELECT 1
+   FROM user_profiles up
+  WHERE ((up.user_id = auth.uid()) AND (up.school_id = timetable_slots.school_id))))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. PUBLIC inclut anon ; vérifier grants et refus sans identité. Périmètre école mentionné ; tester changement de tenant et FK croisées. Helper historique à comparer à v4. Identité liée à auth.uid ; vérifier champs modifiables.
+
+#### Politique 330 — timetable_slots / School members can insert timetable_slots
+
+- Opération : INSERT ; mode : PERMISSIVE ; rôles : `{public}`.
+- USING :
+```sql
+-- absent
+```
+- WITH CHECK :
+```sql
+(EXISTS ( SELECT 1
+   FROM user_profiles up
+  WHERE ((up.user_id = auth.uid()) AND (up.school_id = timetable_slots.school_id))))
+```
+- Évaluation : Permission OR avec les autres permissives applicables. PUBLIC inclut anon ; vérifier grants et refus sans identité. Périmètre école mentionné ; tester changement de tenant et FK croisées. Helper historique à comparer à v4. Identité liée à auth.uid ; vérifier champs modifiables.
+
+#### Politique 331 — timetable_slots / School members can read timetable_slots
+
+- Opération : SELECT ; mode : PERMISSIVE ; rôles : `{public}`.
+- USING :
+```sql
+(is_super_admin() OR (EXISTS ( SELECT 1
+   FROM user_profiles up
+  WHERE ((up.user_id = auth.uid()) AND (up.school_id = timetable_slots.school_id)))))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. PUBLIC inclut anon ; vérifier grants et refus sans identité. Périmètre école mentionné ; tester changement de tenant et FK croisées. Helper historique à comparer à v4. Identité liée à auth.uid ; vérifier champs modifiables. Exception plateforme ; vérifier autorité.
+
+#### Politique 332 — timetable_slots / School members can update timetable_slots
+
+- Opération : UPDATE ; mode : PERMISSIVE ; rôles : `{public}`.
+- USING :
+```sql
+(EXISTS ( SELECT 1
+   FROM user_profiles up
+  WHERE ((up.user_id = auth.uid()) AND (up.school_id = timetable_slots.school_id))))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. PUBLIC inclut anon ; vérifier grants et refus sans identité. WITH CHECK implicite reprend USING. Périmètre école mentionné ; tester changement de tenant et FK croisées. Helper historique à comparer à v4. Identité liée à auth.uid ; vérifier champs modifiables.
+
+#### Politique 333 — timetable_slots / v4_management_write
+
+- Opération : ALL ; mode : PERMISSIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_platform_admin() OR v4_is_management(school_id))
+```
+- WITH CHECK :
+```sql
+(is_platform_admin() OR v4_is_management(school_id))
+```
+- Évaluation : Permission OR avec les autres permissives applicables. ALL couvre les quatre opérations ; DELETE dépend de USING. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité.
+
+#### Politique 334 — timetable_slots / v4_member_read
+
+- Opération : SELECT ; mode : PERMISSIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_platform_admin() OR v4_is_member(school_id))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité. Adhésion seule ne garantit pas permission métier.
+
+#### Politique 335 — timetable_slots / v4_tenant_boundary
+
+- Opération : ALL ; mode : RESTRICTIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(( SELECT is_platform_admin() AS is_platform_admin) OR v4_is_member(school_id))
+```
+- WITH CHECK :
+```sql
+(( SELECT is_platform_admin() AS is_platform_admin) OR v4_is_member(school_id))
+```
+- Évaluation : Restriction AND, ne confère aucun accès seule. ALL couvre les quatre opérations ; DELETE dépend de USING. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité. Adhésion seule ne garantit pas permission métier.
+
+#### Politique 336 — timetable_slots / v4_write_guard_del
+
+- Opération : DELETE ; mode : RESTRICTIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_platform_admin() OR v4_is_management(school_id))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Restriction AND, ne confère aucun accès seule. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité.
+
+#### Politique 337 — timetable_slots / v4_write_guard_ins
+
+- Opération : INSERT ; mode : RESTRICTIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+-- absent
+```
+- WITH CHECK :
+```sql
+(is_platform_admin() OR v4_is_management(school_id))
+```
+- Évaluation : Restriction AND, ne confère aucun accès seule. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité.
+
+#### Politique 338 — timetable_slots / v4_write_guard_upd
+
+- Opération : UPDATE ; mode : RESTRICTIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_platform_admin() OR v4_is_management(school_id))
+```
+- WITH CHECK :
+```sql
+(is_platform_admin() OR v4_is_management(school_id))
+```
+- Évaluation : Restriction AND, ne confère aucun accès seule. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité.
+
+#### Politique 339 — transport_enrollments / v3_tenant_manager_write
+
+- Opération : ALL ; mode : PERMISSIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_platform_admin() OR has_school_role(school_id, ARRAY['owner'::text, 'director'::text, 'pedagogic_director'::text, 'school_admin'::text, 'staff'::text]))
+```
+- WITH CHECK :
+```sql
+(is_platform_admin() OR has_school_role(school_id, ARRAY['owner'::text, 'director'::text, 'pedagogic_director'::text, 'school_admin'::text, 'staff'::text]))
+```
+- Évaluation : Permission OR avec les autres permissives applicables. ALL couvre les quatre opérations ; DELETE dépend de USING. Périmètre école mentionné ; tester changement de tenant et FK croisées. Helper historique à comparer à v4. Exception plateforme ; vérifier autorité.
+
+#### Politique 340 — transport_enrollments / v3_tenant_staff_read
+
+- Opération : SELECT ; mode : PERMISSIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_platform_admin() OR has_school_membership(school_id))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. Périmètre école mentionné ; tester changement de tenant et FK croisées. Helper historique à comparer à v4. Exception plateforme ; vérifier autorité.
+
+#### Politique 341 — transport_enrollments / v4_module_guard
+
+- Opération : ALL ; mode : RESTRICTIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(( SELECT is_platform_admin() AS is_platform_admin) OR v4_module_enabled(school_id, 'M07'::text))
+```
+- WITH CHECK :
+```sql
+(( SELECT is_platform_admin() AS is_platform_admin) OR v4_module_enabled(school_id, 'M07'::text))
+```
+- Évaluation : Restriction AND, ne confère aucun accès seule. ALL couvre les quatre opérations ; DELETE dépend de USING. Périmètre école mentionné ; tester changement de tenant et FK croisées. Garde module ; tester désactivation. Exception plateforme ; vérifier autorité.
+
+#### Politique 342 — transport_routes / v3_tenant_manager_write
+
+- Opération : ALL ; mode : PERMISSIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_platform_admin() OR has_school_role(school_id, ARRAY['owner'::text, 'director'::text, 'pedagogic_director'::text, 'school_admin'::text, 'staff'::text]))
+```
+- WITH CHECK :
+```sql
+(is_platform_admin() OR has_school_role(school_id, ARRAY['owner'::text, 'director'::text, 'pedagogic_director'::text, 'school_admin'::text, 'staff'::text]))
+```
+- Évaluation : Permission OR avec les autres permissives applicables. ALL couvre les quatre opérations ; DELETE dépend de USING. Périmètre école mentionné ; tester changement de tenant et FK croisées. Helper historique à comparer à v4. Exception plateforme ; vérifier autorité.
+
+#### Politique 343 — transport_routes / v3_tenant_staff_read
+
+- Opération : SELECT ; mode : PERMISSIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_platform_admin() OR has_school_membership(school_id))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. Périmètre école mentionné ; tester changement de tenant et FK croisées. Helper historique à comparer à v4. Exception plateforme ; vérifier autorité.
+
+#### Politique 344 — transport_routes / v4_module_guard
+
+- Opération : ALL ; mode : RESTRICTIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(( SELECT is_platform_admin() AS is_platform_admin) OR v4_module_enabled(school_id, 'M07'::text))
+```
+- WITH CHECK :
+```sql
+(( SELECT is_platform_admin() AS is_platform_admin) OR v4_module_enabled(school_id, 'M07'::text))
+```
+- Évaluation : Restriction AND, ne confère aucun accès seule. ALL couvre les quatre opérations ; DELETE dépend de USING. Périmètre école mentionné ; tester changement de tenant et FK croisées. Garde module ; tester désactivation. Exception plateforme ; vérifier autorité.
+
+#### Politique 345 — user_modules / Directors can read user modules
+
+- Opération : SELECT ; mode : PERMISSIVE ; rôles : `{public}`.
+- USING :
+```sql
+(EXISTS ( SELECT 1
+   FROM user_profiles
+  WHERE ((user_profiles.user_id = auth.uid()) AND (user_profiles.role = 'director'::text) AND (user_profiles.school_id = user_modules.school_id))))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. PUBLIC inclut anon ; vérifier grants et refus sans identité. Périmètre école mentionné ; tester changement de tenant et FK croisées. Helper historique à comparer à v4. Identité liée à auth.uid ; vérifier champs modifiables.
+
+#### Politique 346 — user_modules / School admins can manage user modules
+
+- Opération : ALL ; mode : PERMISSIVE ; rôles : `{public}`.
+- USING :
+```sql
+(EXISTS ( SELECT 1
+   FROM user_profiles
+  WHERE ((user_profiles.user_id = auth.uid()) AND (user_profiles.role = 'school_admin'::text) AND (user_profiles.school_id = user_modules.school_id))))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. PUBLIC inclut anon ; vérifier grants et refus sans identité. ALL couvre les quatre opérations ; DELETE dépend de USING. WITH CHECK implicite reprend USING. Périmètre école mentionné ; tester changement de tenant et FK croisées. Helper historique à comparer à v4. Identité liée à auth.uid ; vérifier champs modifiables. Vérifier intégrité des identités et affectations, champs sensibles et droits cumulés.
+
+#### Politique 347 — user_modules / Super admins can read all user modules
+
+- Opération : SELECT ; mode : PERMISSIVE ; rôles : `{public}`.
+- USING :
+```sql
+(EXISTS ( SELECT 1
+   FROM user_profiles
+  WHERE ((user_profiles.user_id = auth.uid()) AND (user_profiles.role = 'super_admin'::text))))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. PUBLIC inclut anon ; vérifier grants et refus sans identité. Helper historique à comparer à v4. Identité liée à auth.uid ; vérifier champs modifiables.
+
+#### Politique 348 — user_modules / Users can read own modules
+
+- Opération : SELECT ; mode : PERMISSIVE ; rôles : `{public}`.
+- USING :
+```sql
+(auth.uid() = user_id)
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. PUBLIC inclut anon ; vérifier grants et refus sans identité. Identité liée à auth.uid ; vérifier champs modifiables.
+
+#### Politique 349 — user_modules / v4_tenant_boundary
+
+- Opération : ALL ; mode : RESTRICTIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(( SELECT is_platform_admin() AS is_platform_admin) OR v4_is_member(school_id))
+```
+- WITH CHECK :
+```sql
+(( SELECT is_platform_admin() AS is_platform_admin) OR v4_is_member(school_id))
+```
+- Évaluation : Restriction AND, ne confère aucun accès seule. ALL couvre les quatre opérations ; DELETE dépend de USING. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité. Adhésion seule ne garantit pas permission métier.
+
+#### Politique 350 — user_profiles / School admins can create profiles for their school
+
+- Opération : INSERT ; mode : PERMISSIVE ; rôles : `{public}`.
+- USING :
+```sql
+-- absent
+```
+- WITH CHECK :
+```sql
+is_school_admin(school_id)
+```
+- Évaluation : Permission OR avec les autres permissives applicables. PUBLIC inclut anon ; vérifier grants et refus sans identité. Périmètre école mentionné ; tester changement de tenant et FK croisées. Vérifier intégrité des identités et affectations, champs sensibles et droits cumulés.
+
+#### Politique 351 — user_profiles / School admins can read profiles of their school
+
+- Opération : SELECT ; mode : PERMISSIVE ; rôles : `{public}`.
+- USING :
+```sql
+is_school_admin(school_id)
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. PUBLIC inclut anon ; vérifier grants et refus sans identité. Périmètre école mentionné ; tester changement de tenant et FK croisées.
+
+#### Politique 352 — user_profiles / Super admins can create profiles
+
+- Opération : INSERT ; mode : PERMISSIVE ; rôles : `{public}`.
+- USING :
+```sql
+-- absent
+```
+- WITH CHECK :
+```sql
+is_super_admin()
+```
+- Évaluation : Permission OR avec les autres permissives applicables. PUBLIC inclut anon ; vérifier grants et refus sans identité. Exception plateforme ; vérifier autorité. Vérifier intégrité des identités et affectations, champs sensibles et droits cumulés.
+
+#### Politique 353 — user_profiles / Super admins can read all profiles
+
+- Opération : SELECT ; mode : PERMISSIVE ; rôles : `{public}`.
+- USING :
+```sql
+is_super_admin()
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. PUBLIC inclut anon ; vérifier grants et refus sans identité. Exception plateforme ; vérifier autorité.
+
+#### Politique 354 — user_profiles / Users can read own profile
+
+- Opération : SELECT ; mode : PERMISSIVE ; rôles : `{public}`.
+- USING :
+```sql
+(auth.uid() = user_id)
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. PUBLIC inclut anon ; vérifier grants et refus sans identité. Identité liée à auth.uid ; vérifier champs modifiables.
+
+#### Politique 355 — v1_grade_revisions / v1_revision_school_management_read
+
+- Opération : SELECT ; mode : PERMISSIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+v4_has_role(school_id, ARRAY['director'::text, 'school_admin'::text])
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. Périmètre école mentionné ; tester changement de tenant et FK croisées. Rôles v4 explicites ; vérifier adhésion active.
+
+#### Politique 356 — v1_platform_school_audit / v3_platform_school_audit_read
+
+- Opération : SELECT ; mode : PERMISSIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+is_platform_admin()
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. Exception plateforme ; vérifier autorité.
+
+#### Politique 357 — v2_platform_audit / v3_platform_audit_read
+
+- Opération : SELECT ; mode : PERMISSIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+is_platform_admin()
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. Exception plateforme ; vérifier autorité.
+
+#### Politique 358 — v4_school_responsibilities / v4_resp_read
+
+- Opération : SELECT ; mode : PERMISSIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+(is_platform_admin() OR v4_is_member(school_id))
+```
+- WITH CHECK :
+```sql
+-- absent
+```
+- Évaluation : Permission OR avec les autres permissives applicables. Périmètre école mentionné ; tester changement de tenant et FK croisées. Exception plateforme ; vérifier autorité. Adhésion seule ne garantit pas permission métier.
+
+#### Politique 359 — v4_school_responsibilities / v4_resp_write
+
+- Opération : ALL ; mode : PERMISSIVE ; rôles : `{authenticated}`.
+- USING :
+```sql
+v4_has_role(school_id, ARRAY['owner'::text, 'director'::text])
+```
+- WITH CHECK :
+```sql
+v4_has_role(school_id, ARRAY['owner'::text, 'director'::text])
+```
+- Évaluation : Permission OR avec les autres permissives applicables. ALL couvre les quatre opérations ; DELETE dépend de USING. Périmètre école mentionné ; tester changement de tenant et FK croisées. Rôles v4 explicites ; vérifier adhésion active. P0 candidat : mutation du référentiel d'autorité ; vérifier élévation de privilèges.
+
+### Synthèse B6
+
+41 permissives, 18 restrictives, 21 PUBLIC. Total live 359 ; inventaire 359/359. Alertes candidates :
+
+- P0 v4_school_responsibilities / v4_resp_write : mutation du référentiel d'autorité ; vérifier élévation de privilèges.
+
+Analyse statique, sans test JWT ; pagination sans snapshot commun.
+
 
 ## 3. REF-004-C à H
 
