@@ -1,6 +1,6 @@
 # MADRASSAOS — Base de données (REF-003)
 
-Date : 2026-12-06. Supabase DEV sms-pro-dev. Baseline applicative 5d7b64ca2335783ccb6a86538803104a47a1b38b. Statut intermédiaire : A, B1, B2, B3, B4. Lecture seule des catalogues, aucune donnée métier consultée.
+Date : 2026-12-06. Supabase DEV sms-pro-dev. Baseline applicative 5d7b64ca2335783ccb6a86538803104a47a1b38b. Statut intermédiaire : A, B1, B2, B3, B4, C1, C2. Lecture seule des catalogues, aucune donnée métier consultée.
 
 ## 1. Réconciliation des migrations (REF-003-A)
 
@@ -1622,7 +1622,817 @@ Index :
 
 ## 3. Fonctions et RPC
 
-En attente REF-003-C1 à C4.
+### REF-003-C1/C2 — Fonctions 1 à 100
+
+Ordre : proname puis OID (surcharges). Métadonnées pg_proc, droits effectifs via has_function_privilege (héritage inclus), PUBLIC via ACL explicite ou par défaut. Une autorisation EXECUTE ne garantit pas la réussite d'un appel. search_path absent signifie aucune configuration locale de la routine, pas nécessairement un chemin vide. Les routines d'extension ne sont pas automatiquement des RPC métier. Domaine indicatif par nom ; les corps SQL et autres rôles personnalisés ne sont pas audités ici. OID propre à DEV.
+
+#### REF-003-C1 — 1 à 50
+
+##### Fonction 1 — _saas_actor_profile_id
+
+- OID : 23008 ; domaine : Gouvernance / sécurité ; kind : f.
+- Signature : `_saas_actor_profile_id() → uuid`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 2 — array_to_halfvec
+
+- OID : 19669 ; domaine : Extension vector ; kind : f.
+- Signature : `array_to_halfvec(integer[], integer, boolean) → halfvec`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 3 — array_to_halfvec
+
+- OID : 19670 ; domaine : Extension vector ; kind : f.
+- Signature : `array_to_halfvec(real[], integer, boolean) → halfvec`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 4 — array_to_halfvec
+
+- OID : 19671 ; domaine : Extension vector ; kind : f.
+- Signature : `array_to_halfvec(double precision[], integer, boolean) → halfvec`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 5 — array_to_halfvec
+
+- OID : 19672 ; domaine : Extension vector ; kind : f.
+- Signature : `array_to_halfvec(numeric[], integer, boolean) → halfvec`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 6 — array_to_sparsevec
+
+- OID : 19793 ; domaine : Extension vector ; kind : f.
+- Signature : `array_to_sparsevec(integer[], integer, boolean) → sparsevec`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 7 — array_to_sparsevec
+
+- OID : 19794 ; domaine : Extension vector ; kind : f.
+- Signature : `array_to_sparsevec(real[], integer, boolean) → sparsevec`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 8 — array_to_sparsevec
+
+- OID : 19795 ; domaine : Extension vector ; kind : f.
+- Signature : `array_to_sparsevec(double precision[], integer, boolean) → sparsevec`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 9 — array_to_sparsevec
+
+- OID : 19796 ; domaine : Extension vector ; kind : f.
+- Signature : `array_to_sparsevec(numeric[], integer, boolean) → sparsevec`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 10 — array_to_vector
+
+- OID : 19554 ; domaine : Extension vector ; kind : f.
+- Signature : `array_to_vector(integer[], integer, boolean) → vector`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 11 — array_to_vector
+
+- OID : 19555 ; domaine : Extension vector ; kind : f.
+- Signature : `array_to_vector(real[], integer, boolean) → vector`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 12 — array_to_vector
+
+- OID : 19556 ; domaine : Extension vector ; kind : f.
+- Signature : `array_to_vector(double precision[], integer, boolean) → vector`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 13 — array_to_vector
+
+- OID : 19557 ; domaine : Extension vector ; kind : f.
+- Signature : `array_to_vector(numeric[], integer, boolean) → vector`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 14 — avg
+
+- OID : 19551 ; domaine : Extension vector ; kind : a.
+- Signature : `avg(vector) → vector`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 15 — avg
+
+- OID : 19664 ; domaine : Extension vector ; kind : a.
+- Signature : `avg(halfvec) → halfvec`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 16 — binary_quantize
+
+- OID : 19532 ; domaine : Extension vector ; kind : f.
+- Signature : `binary_quantize(vector) → bit`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 17 — binary_quantize
+
+- OID : 19645 ; domaine : Extension vector ; kind : f.
+- Signature : `binary_quantize(halfvec) → bit`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 18 — cosine_distance
+
+- OID : 19527 ; domaine : Extension vector ; kind : f.
+- Signature : `cosine_distance(vector, vector) → double precision`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 19 — cosine_distance
+
+- OID : 19640 ; domaine : Extension vector ; kind : f.
+- Signature : `cosine_distance(halfvec, halfvec) → double precision`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 20 — cosine_distance
+
+- OID : 19775 ; domaine : Extension vector ; kind : f.
+- Signature : `cosine_distance(sparsevec, sparsevec) → double precision`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 21 — debug_rls_context
+
+- OID : 20748 ; domaine : Transversal / à qualifier ; kind : f.
+- Signature : `debug_rls_context() → json`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path="" ; configuration complète : `["search_path=\"\"","row_security=off"]`.
+- EXECUTE : anon non ; authenticated non ; service_role oui ; PUBLIC non.
+
+##### Fonction 22 — get_user_school_id
+
+- OID : 20749 ; domaine : Gouvernance / sécurité ; kind : f.
+- Signature : `get_user_school_id() → uuid`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path="" ; configuration complète : `["search_path=\"\"","row_security=off"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 23 — guard_delegation_lifecycle
+
+- OID : 23083 ; domaine : Gouvernance / sécurité ; kind : f.
+- Signature : `guard_delegation_lifecycle() → trigger`.
+- Exécution : SECURITY INVOKER ; propriétaire : postgres.
+- search_path : search_path="" ; configuration complète : `["search_path=\"\""]`.
+- EXECUTE : anon non ; authenticated non ; service_role oui ; PUBLIC non.
+
+##### Fonction 24 — halfvec
+
+- OID : 19666 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec(halfvec, integer, boolean) → halfvec`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 25 — halfvec_accum
+
+- OID : 19661 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_accum(double precision[], halfvec) → double precision[]`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 26 — halfvec_add
+
+- OID : 19647 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_add(halfvec, halfvec) → halfvec`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 27 — halfvec_avg
+
+- OID : 19662 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_avg(double precision[]) → halfvec`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 28 — halfvec_cmp
+
+- OID : 19657 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_cmp(halfvec, halfvec) → integer`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 29 — halfvec_combine
+
+- OID : 19663 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_combine(double precision[], double precision[]) → double precision[]`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 30 — halfvec_concat
+
+- OID : 19650 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_concat(halfvec, halfvec) → halfvec`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 31 — halfvec_eq
+
+- OID : 19653 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_eq(halfvec, halfvec) → boolean`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 32 — halfvec_ge
+
+- OID : 19655 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_ge(halfvec, halfvec) → boolean`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 33 — halfvec_gt
+
+- OID : 19656 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_gt(halfvec, halfvec) → boolean`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 34 — halfvec_in
+
+- OID : 19632 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_in(cstring, oid, integer) → halfvec`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 35 — halfvec_l2_squared_distance
+
+- OID : 19658 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_l2_squared_distance(halfvec, halfvec) → double precision`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 36 — halfvec_le
+
+- OID : 19652 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_le(halfvec, halfvec) → boolean`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 37 — halfvec_lt
+
+- OID : 19651 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_lt(halfvec, halfvec) → boolean`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 38 — halfvec_mul
+
+- OID : 19649 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_mul(halfvec, halfvec) → halfvec`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 39 — halfvec_ne
+
+- OID : 19654 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_ne(halfvec, halfvec) → boolean`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 40 — halfvec_negative_inner_product
+
+- OID : 19659 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_negative_inner_product(halfvec, halfvec) → double precision`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 41 — halfvec_out
+
+- OID : 19633 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_out(halfvec) → cstring`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 42 — halfvec_recv
+
+- OID : 19635 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_recv(internal, oid, integer) → halfvec`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 43 — halfvec_send
+
+- OID : 19636 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_send(halfvec) → bytea`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 44 — halfvec_spherical_distance
+
+- OID : 19660 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_spherical_distance(halfvec, halfvec) → double precision`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 45 — halfvec_sub
+
+- OID : 19648 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_sub(halfvec, halfvec) → halfvec`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 46 — halfvec_to_float4
+
+- OID : 19673 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_to_float4(halfvec, integer, boolean) → real[]`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 47 — halfvec_to_sparsevec
+
+- OID : 19791 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_to_sparsevec(halfvec, integer, boolean) → sparsevec`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 48 — halfvec_to_vector
+
+- OID : 19667 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_to_vector(halfvec, integer, boolean) → vector`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 49 — halfvec_typmod_in
+
+- OID : 19634 ; domaine : Extension vector ; kind : f.
+- Signature : `halfvec_typmod_in(cstring[]) → integer`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 50 — hamming_distance
+
+- OID : 19746 ; domaine : Extension vector ; kind : f.
+- Signature : `hamming_distance(bit, bit) → double precision`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+#### REF-003-C2 — 51 à 100
+
+##### Fonction 51 — has_school_membership
+
+- OID : 20750 ; domaine : Gouvernance / sécurité ; kind : f.
+- Signature : `has_school_membership(p_school_id uuid) → boolean`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 52 — has_school_role
+
+- OID : 20751 ; domaine : Gouvernance / sécurité ; kind : f.
+- Signature : `has_school_role(p_school_id uuid, p_roles text[]) → boolean`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 53 — hnsw_bit_support
+
+- OID : 19586 ; domaine : Extension vector ; kind : f.
+- Signature : `hnsw_bit_support(internal) → internal`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 54 — hnsw_halfvec_support
+
+- OID : 19585 ; domaine : Extension vector ; kind : f.
+- Signature : `hnsw_halfvec_support(internal) → internal`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 55 — hnsw_sparsevec_support
+
+- OID : 19587 ; domaine : Extension vector ; kind : f.
+- Signature : `hnsw_sparsevec_support(internal) → internal`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 56 — hnswhandler
+
+- OID : 19581 ; domaine : Extension vector ; kind : f.
+- Signature : `hnswhandler(internal) → index_am_handler`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 57 — inner_product
+
+- OID : 19526 ; domaine : Extension vector ; kind : f.
+- Signature : `inner_product(vector, vector) → double precision`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 58 — inner_product
+
+- OID : 19639 ; domaine : Extension vector ; kind : f.
+- Signature : `inner_product(halfvec, halfvec) → double precision`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 59 — inner_product
+
+- OID : 19774 ; domaine : Extension vector ; kind : f.
+- Signature : `inner_product(sparsevec, sparsevec) → double precision`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 60 — invoice_status
+
+- OID : 20752 ; domaine : Finance ; kind : f.
+- Signature : `invoice_status(p_amount_due numeric, p_amount_paid numeric, p_due_date date) → text`.
+- Exécution : SECURITY INVOKER ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 61 — is_aal2_verified
+
+- OID : 20753 ; domaine : Transversal / à qualifier ; kind : f.
+- Signature : `is_aal2_verified() → boolean`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 62 — is_parent_of_student
+
+- OID : 20754 ; domaine : Pédagogie ; kind : f.
+- Signature : `is_parent_of_student(p_student_id uuid) → boolean`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 63 — is_platform_admin
+
+- OID : 20755 ; domaine : Gouvernance / sécurité ; kind : f.
+- Signature : `is_platform_admin() → boolean`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 64 — is_school_admin
+
+- OID : 20756 ; domaine : Gouvernance / sécurité ; kind : f.
+- Signature : `is_school_admin(target_school_id uuid) → boolean`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 65 — is_school_manager
+
+- OID : 20757 ; domaine : Gouvernance / sécurité ; kind : f.
+- Signature : `is_school_manager(target_school_id uuid) → boolean`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 66 — is_school_member
+
+- OID : 20758 ; domaine : Gouvernance / sécurité ; kind : f.
+- Signature : `is_school_member(target_school_id uuid) → boolean`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 67 — is_school_owner
+
+- OID : 20759 ; domaine : Gouvernance / sécurité ; kind : f.
+- Signature : `is_school_owner(p_school_id uuid) → boolean`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 68 — is_school_staff
+
+- OID : 20760 ; domaine : Gouvernance / sécurité ; kind : f.
+- Signature : `is_school_staff(target_school_id uuid) → boolean`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 69 — is_staff_member
+
+- OID : 20761 ; domaine : Transversal / à qualifier ; kind : f.
+- Signature : `is_staff_member() → boolean`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 70 — is_staff_or_admin
+
+- OID : 20762 ; domaine : Transversal / à qualifier ; kind : f.
+- Signature : `is_staff_or_admin() → boolean`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path="" ; configuration complète : `["search_path=\"\"","row_security=off"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 71 — is_strict_school_owner
+
+- OID : 23068 ; domaine : Gouvernance / sécurité ; kind : f.
+- Signature : `is_strict_school_owner(p_school uuid) → boolean`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path="" ; configuration complète : `["search_path=\"\""]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 72 — is_student_self
+
+- OID : 20763 ; domaine : Pédagogie ; kind : f.
+- Signature : `is_student_self(p_student_id uuid) → boolean`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 73 — is_super_admin
+
+- OID : 20764 ; domaine : Transversal / à qualifier ; kind : f.
+- Signature : `is_super_admin() → boolean`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path="" ; configuration complète : `["search_path=\"\"","row_security=off"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 74 — ivfflat_bit_support
+
+- OID : 19584 ; domaine : Extension vector ; kind : f.
+- Signature : `ivfflat_bit_support(internal) → internal`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 75 — ivfflat_halfvec_support
+
+- OID : 19583 ; domaine : Extension vector ; kind : f.
+- Signature : `ivfflat_halfvec_support(internal) → internal`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 76 — ivfflathandler
+
+- OID : 19579 ; domaine : Extension vector ; kind : f.
+- Signature : `ivfflathandler(internal) → index_am_handler`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 77 — jaccard_distance
+
+- OID : 19747 ; domaine : Extension vector ; kind : f.
+- Signature : `jaccard_distance(bit, bit) → double precision`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 78 — l1_distance
+
+- OID : 19528 ; domaine : Extension vector ; kind : f.
+- Signature : `l1_distance(vector, vector) → double precision`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 79 — l1_distance
+
+- OID : 19641 ; domaine : Extension vector ; kind : f.
+- Signature : `l1_distance(halfvec, halfvec) → double precision`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 80 — l1_distance
+
+- OID : 19776 ; domaine : Extension vector ; kind : f.
+- Signature : `l1_distance(sparsevec, sparsevec) → double precision`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 81 — l2_distance
+
+- OID : 19525 ; domaine : Extension vector ; kind : f.
+- Signature : `l2_distance(vector, vector) → double precision`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 82 — l2_distance
+
+- OID : 19638 ; domaine : Extension vector ; kind : f.
+- Signature : `l2_distance(halfvec, halfvec) → double precision`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 83 — l2_distance
+
+- OID : 19773 ; domaine : Extension vector ; kind : f.
+- Signature : `l2_distance(sparsevec, sparsevec) → double precision`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 84 — l2_norm
+
+- OID : 19643 ; domaine : Extension vector ; kind : f.
+- Signature : `l2_norm(halfvec) → double precision`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 85 — l2_norm
+
+- OID : 19777 ; domaine : Extension vector ; kind : f.
+- Signature : `l2_norm(sparsevec) → double precision`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 86 — l2_normalize
+
+- OID : 19531 ; domaine : Extension vector ; kind : f.
+- Signature : `l2_normalize(vector) → vector`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 87 — l2_normalize
+
+- OID : 19644 ; domaine : Extension vector ; kind : f.
+- Signature : `l2_normalize(halfvec) → halfvec`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 88 — l2_normalize
+
+- OID : 19778 ; domaine : Extension vector ; kind : f.
+- Signature : `l2_normalize(sparsevec) → sparsevec`.
+- Exécution : SECURITY INVOKER ; propriétaire : supabase_admin.
+- search_path : non configuré localement ; configuration complète : `[]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 89 — mark_overdue_invoices
+
+- OID : 20765 ; domaine : Finance ; kind : f.
+- Signature : `mark_overdue_invoices() → void`.
+- Exécution : SECURITY INVOKER ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+##### Fonction 90 — record_payment
+
+- OID : 20766 ; domaine : Finance ; kind : f.
+- Signature : `record_payment(p_school_id uuid, p_invoice_id uuid, p_amount_paid numeric, p_payment_method text, p_payment_date date, p_reference text, p_note text, p_recorded_by uuid) → payments`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated non ; service_role oui ; PUBLIC non.
+
+##### Fonction 91 — saas_complete_invitation_send
+
+- OID : 23063 ; domaine : Gouvernance / sécurité ; kind : f.
+- Signature : `saas_complete_invitation_send(p_send_key uuid, p_is_resend boolean) → jsonb`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 92 — saas_convert_prospect_to_school
+
+- OID : 23014 ; domaine : Gouvernance / sécurité ; kind : f.
+- Signature : `saas_convert_prospect_to_school(p_prospect_id uuid, p_school_name text, p_school_code text, p_city text, p_agreement_id uuid) → jsonb`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 93 — saas_create_subscription_with_invoice
+
+- OID : 23012 ; domaine : Finance ; kind : f.
+- Signature : `saas_create_subscription_with_invoice(p_school_id uuid, p_plan_id uuid, p_starts_on date, p_ends_on date, p_agreement_id uuid, p_currency_code character) → jsonb`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 94 — saas_manage_owner_invitation
+
+- OID : 23015 ; domaine : Gouvernance / sécurité ; kind : f.
+- Signature : `saas_manage_owner_invitation(p_action text, p_school_id uuid, p_email text, p_first_name text, p_last_name text, p_accepted_user_id uuid) → jsonb`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 95 — saas_record_payment
+
+- OID : 23010 ; domaine : Finance ; kind : f.
+- Signature : `saas_record_payment(p_invoice_id uuid, p_amount_cents integer, p_currency_code character, p_method payment_method, p_reference text, p_idempotency_key text) → jsonb`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 96 — saas_release_invitation_send
+
+- OID : 23064 ; domaine : Gouvernance / sécurité ; kind : f.
+- Signature : `saas_release_invitation_send(p_send_key uuid, p_error text) → jsonb`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 97 — saas_reserve_invitation_send
+
+- OID : 23062 ; domaine : Gouvernance / sécurité ; kind : f.
+- Signature : `saas_reserve_invitation_send(p_school_id uuid, p_email text, p_is_resend boolean) → jsonb`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 98 — saas_transition_school_status
+
+- OID : 23009 ; domaine : Gouvernance / sécurité ; kind : f.
+- Signature : `saas_transition_school_status(p_school_id uuid, p_next_status school_status, p_reason text) → jsonb`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 99 — saas_update_school_modules
+
+- OID : 23032 ; domaine : Gouvernance / sécurité ; kind : f.
+- Signature : `saas_update_school_modules(p_school_id uuid, p_modules text[]) → void`.
+- Exécution : SECURITY DEFINER — sensible ; propriétaire : postgres.
+- search_path : search_path="" ; configuration complète : `["search_path=\"\""]`.
+- EXECUTE : anon non ; authenticated oui ; service_role oui ; PUBLIC non.
+
+##### Fonction 100 — search_articles
+
+- OID : 20767 ; domaine : Transversal / à qualifier ; kind : f.
+- Signature : `search_articles(query_embedding vector, match_threshold double precision, match_count integer) → TABLE(id uuid, article_number character varying, content text, code_name character varying, book character varying, chapter character varying, page_number integer, similarity double precision)`.
+- Exécution : SECURITY INVOKER ; propriétaire : postgres.
+- search_path : search_path=public ; configuration complète : `["search_path=public"]`.
+- EXECUTE : anon oui ; authenticated oui ; service_role oui ; PUBLIC oui.
+
+### REF-003-C3/C4 — Fonctions 101 à 210
+
+En attente.
 
 ## 4. Anomalies et dettes SQL
 
