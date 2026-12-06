@@ -10272,6 +10272,146 @@ Paramètres Auth de gestion (durée JWT, rotation refresh, MFA, protection mots 
 
 Les alertes advisor sont des indices, pas une preuve de vulnérabilité exploitable. REF-004-E : inventaire SQL publié ; configuration Auth/Data API et tests HTTP/Storage restent non vérifiés.
 
-## 6. REF-004-F à H
+## 6. REF-004-F — Isolation des quatre espaces
 
-En attente : isolation quatre espaces, matrice des écarts, consolidation. NO GO production maintenu.
+Règles cibles (non certification). Le contexte sélectionné, une route et un abonnement ne confèrent aucun droit. Chaque requête doit combiner identité vérifiée, autorité active, tenant, opération, périmètre dossier, module et mandat éventuel. Refus par défaut ; exceptions plateforme explicites, auditables et minimales.
+
+| Espace | Autorité et périmètre | Interdictions / critères |
+|---|---|---|
+| Plateforme | Gouvernance SaaS, offres, abonnements, création/suspension groupe et école | Pas d'accès individuel systématique sans finalité autorisée ; aucune confusion entre paiement SaaS et scolaire |
+| Groupe | Un groupe par école à un instant donné ; création/suspension par plateforme ou validation ; rattachement école existante avec consentement explicite, sauf création par groupe | Agrégats par défaut ; accès individuel seulement sur mandat explicite ; rôles groupe distincts des rôles école ; conflits arbitrés dans cadre plateforme |
+| Établissement | Owner autorité locale complète, y compris facturation scolaire ; directeur et finance selon délégation ; autres rôles selon permission | Aucun accès école B via rôle école A ; aucune auto-attribution ; module actif ne suffit pas |
+| Famille/Élève | Parent uniquement enfants liés actifs ; élève uniquement dossier propre ; enseignant dans espace école selon affectations | Pas de listes globales, dossiers tiers, données RH ou financières d'autrui |
+
+### 6.1 Finances
+SaaS : platform_* et saas_* relèvent de plateforme et consultation abonnement propre ; finance scolaire : invoices/payments et school_invoices/school_payments/caisse relèvent de l'école. Owner conserve autorité scolaire ; finance/directeur opèrent selon mandat. Aucun héritage de rôle entre domaines. RPC atomiques, contrôle tenant des FK, montant et état, audit, idempotence et rapprochement ; grants directs minimaux. Les cinq tables vérifiées en E n'ont pas de grants table INSERT/UPDATE/DELETE pour authenticated ; colonnes et HTTP restent à vérifier. DELETE n'utilise pas WITH CHECK.
+
+### 6.2 Délégations et responsabilités
+Mandant autorisé, bénéficiaire identifié, école/groupe et opération explicites, début/fin ou durée permanente explicitement approuvée, révocation immédiate côté serveur, audit avant/après, pas de cascade ni droits supérieurs au mandant. Tester v3_delegations_access et v4_resp_write, role_permissions et memberships. Les tables de délégation et responsabilités étaient vides lors de C : aucun scénario effectif démontré.
+
+### 6.3 Enseignants et familles
+v4_teacher_can combine management/plateforme et rôle teacher avec affectations memberships, coefficients, timetable ou homeroom. Liste matières vide permet toute matière dans la branche membership ; homeroom ne filtre pas explicitement school_id dans le helper : vérifier intégrité FK et arbitrage métier. Vérifier dates, révocation et cohérence classe/matière/école. is_parent_of_student combine trois sources OR (student_guardians, guardian_relationships active, students.parent_user_id) : révocation doit neutraliser toutes les sources pertinentes. is_student_self utilise students.user_id. Aucun test JWT exécuté.
+
+### 6.4 Multi-établissements
+Sélection explicite et validation serveur à chaque mutation ; pas de fallback silencieux sur première école. Session et contexte doivent partager source canonique, rôle par école, année scolaire de même tenant, invalidation des caches au changement, absence de mélange entre onglets et mobile. Tester sélection invalide, changement de rôle, révocation, module désactivé et accès direct. Groupe non opérationnel selon C.
+
+### 6.5 Matrice de recette cible (à exécuter ultérieurement)
+| Acteur | Cas positif | Cas négatif |
+|---|---|---|
+| anon | Branding/prospect intentionnels | Facture, dossier, upload privé |
+| plateforme | Administration SaaS autorisée | Mutation scolaire hors mandat explicite |
+| groupe | Agrégats écoles rattachées | Dossier individuel sans mandat, école non rattachée |
+| owner A | Administration et finance A | Mutation B, gestion commerciale plateforme |
+| directeur/finance A | Opération déléguée A | Auto-attribution, mandat expiré, SaaS |
+| enseignant A | Classe/matière assignée | Classe non assignée, école B |
+| parent A | Enfant lié | Enfant tiers, lien révoqué |
+| élève A | Dossier propre | Dossier autre élève |
+| utilisateur multi-écoles | Droits propres au contexte choisi | Contexte invalide, fuite cache, mutation croisée |
+| rôle révoqué | Accès public légitime | Accès privé après révocation |
+| module désactivé | Modules autorisés | Action du module désactivé |
+
+Pour chaque cas : SELECT/INSERT/UPDATE/DELETE, RPC, route/action serveur, Storage et mobile si applicable ; vérifier statut, lignes et absence d'effet non autorisé. Fixtures isolées, aucune donnée réelle. Ces tests ne sont pas exécutés dans REF004.
+
+## 7. REF-004-G — Registre consolidé des écarts
+
+Priorités proposées : P0 bloqueur sécurité/intégrité à investiguer avant production ; P1 important ; P2 durcissement/arbitrage ; P3 documentation. Une alerte statique n'est pas une vulnérabilité confirmée. Les identifiants SEC-REF sont nouveaux et regroupent les causes, sans effacer les preuves A–E.
+
+| ID | Priorité | Statut | Écart | Objets concernés | Correction et critère d'acceptation | LOTS | Politiques B |
+|---|---|---|---|---|---|---|---|
+| SEC-REF-01 | P0 | Risque | Autorité hybride et adhésions vides | memberships, school_memberships, school_roles, role_permissions; v4_user_roles, has_school_membership | Cartographier les consommateurs, choisir référentiel canonique, migrer sans perte des droits/dates; tester révocation et absence de membership | 02,03,06,16 | A/C/D/E/F |
+| SEC-REF-02 | P0 | Risque | Élévation de privilèges et délégations | delegations, memberships, role_permissions, school_roles, v4_school_responsibilities; v4_has_role | Interdire auto-attribution, droits supérieurs, cascade; contrôler mandant, mandat, expiration, révocation et audit | 02,03,06,16 | 95, 176, 208, 276, 359 |
+| SEC-REF-03 | P0 | Risque | Autorité plateforme et profil | platform_admins, profiles, user_profiles; is_platform_admin, is_super_admin; school-context.ts, session-view.ts | Aligner les sources d'autorité, protéger champs privilégiés, vérifier MFA et audit; tester profil modifié et admin révoqué | 02,03,04,16 | A/C/D/E/F |
+| SEC-REF-04 | P0 | Risque | Contexte école ambigu | school-context.ts, session-view.ts; schools | Exiger school_id explicite pour mutation, refuser sélection invalide, revalider droits côté serveur; tester A/B et onglets concurrents | 03,06,09,10,15,16 | A/C/D/E/F |
+| SEC-REF-05 | P0 | Risque partiellement mitigé | Écritures financières directes | fee_class_prices, fee_types, invoices, payments, school_fee_schedules; school_invoices, school_payments, school_cash_registers | Grants table INSERT/UPDATE/DELETE absents sur cinq tables vérifiées; vérifier grants colonne et autres tables, imposer RPC atomiques et tests HTTP négatifs | 02,08,16 | 112, 113, 114, 116, 119, 120, 122, 123, 155, 156, 158, 159, 191, 192, 194, 195, 257 |
+| SEC-REF-06 | P0 | Confirmé (grant) | RPC facture anon et surcharge | sms_create_school_invoice OID 23697 vs 23135 | Révoquer EXECUTE anon/PUBLIC sur signature six paramètres après cartographie; conserver contrôle auth.uid, M05, tenant; arbitrer school_admin et surcharge; tester refus | 02,08,16 | A/C/D/E/F |
+| SEC-REF-07 | P0 | Risque | Finance SaaS vs scolaire | platform_billing_documents, platform_plans/subscriptions, saas_invoices/payments/subscriptions; v4_saas_subscriptions_scope | Choisir modèle SaaS canonique, séparer écritures et droits; tester DELETE owner et absence de droit finance scolaire sur SaaS | 02,04,08,16 | 199 |
+| SEC-REF-08 | P0 | Risque | Mutations académiques et approbations | academic_years, approval_requests | Restreindre DELETE et transitions, protéger année active et séparation demandeur/approbateur; tester membre simple | 02,06,07,16 | 2, 16 |
+| SEC-REF-09 | P0 | Risque | Fonctions privilégiées | 77 SECURITY DEFINER, 70 EXECUTE authenticated, propriétaires privilégiés | Revue de flux par signature, dépendances, contrôle identité/tenant avant effet, grants minimaux, tests négatifs; distinguer triggers/helpers/RPC | 02,03,08,16 | A/C/D/E/F |
+| SEC-REF-10 | P0 | Risque | Confidentialité documents | storage.objects v4_school_docs_read, v3_school_docs_write; school_documents, school_document_grants, attendance_justifications | Vérifier lecture staff/teacher à l'échelle école, imposer relation dossier et catégorie, cohérence chemin/tenant, expiration des grants; tester documents RH/élèves étrangers | 02,03,09,10,13,16 | A/C/D/E/F |
+| SEC-REF-11 | P1 | Manquant | Groupe scolaire | school_groups, /group/page.tsx | Construire adhésions groupe indépendantes, rattachement consenti, agrégats, délégation explicite; tester groupe sans mandat | 03,05,16 | A/C/D/E/F |
+| SEC-REF-12 | P1 | Confirmé (état DEV) | Matrice granulaire non peuplée | role_permissions, memberships, school_memberships, delegations, v4_school_responsibilities | Définir scopes et seed contrôlé après validation; ne pas assimiler tables vides à absence de droits | 01,03,06,16 | A/C/D/E/F |
+| SEC-REF-13 | P1 | Risque | Module souscrit vs permission | module-guard.ts; M01/M14; v4_module_enabled | Contrôler abonnement et permission séparément sur chaque action; tester module désactivé et accès direct | 03,06,07,09,10,16 | A/C/D/E/F |
+| SEC-REF-14 | P1 | Risque | Invitations et métadonnées | auth/continue/page.tsx, saas_invitation_send_reservations; saas_manage_owner_invitation | Ne jamais autoriser via user_metadata; valider identité, cible, expiration, usage unique et transitions serveur | 02,03,04,16 | 223, 225 |
+| SEC-REF-15 | P1 | Risque | Affectations enseignants et mutations pédagogiques | v4_teacher_can, class_subject_coefficients, homework_assignments, timetable_slots, classes, memberships | Valider école/classe/matière et dates; arbitrer liste matières vide, homeroom et affectations historiques; restreindre DELETE | 02,07,10,16 | 74, 142 |
+| SEC-REF-16 | P1 | Risque | Relations famille et élève | is_parent_of_student, is_student_self, student_guardians, guardian_relationships, students | Unifier liens actifs, vérifier révocation sur les trois branches OR et cohérence tenant; tester parent A/B et élève | 02,03,09,10,16 | A/C/D/E/F |
+| SEC-REF-17 | P1 | Risque | Messages | messages, v3_messages_access | Limiter lecture/effacement aux participants et droits de modération; tester tiers école | 02,11,16 | 177 |
+| SEC-REF-18 | P1 | Risque | Prospects publics | v3_submit_saas_prospect | Valider champs, taille, anti-abus, limitation débit et journalisation sans données sensibles | 02,04,16 | A/C/D/E/F |
+| SEC-REF-19 | P1 | Confirmé | Mots de passe compromis | Supabase Auth advisor | Activer protection selon offre, vérifier configuration et tests; MFA pour rôles sensibles | 02,16 | A/C/D/E/F |
+| SEC-REF-20 | P1 | Non vérifié | Auth, sessions et Data API | Dashboard Auth/Data API; SSR cookies, SecureStore | Vérifier JWT, refresh, MFA, révocation, confirmations, rate limits, schémas exposés; tests HTTP sans mutation réelle | 02,03,15,16 | A/C/D/E/F |
+| SEC-REF-21 | P1 | Risque | search_path et privilèges complémentaires | 25 SECDEF search_path public (REF003), vues, grants colonnes/séquences/default ACL | Durcir chemins, qualifier objets, vérifier pg_temp, security_invoker et droits hérités | 02,16 | A/C/D/E/F |
+| SEC-REF-22 | P1 | Risque | Storage public et chemins | logos, school-assets, madrassaos-branding; legacy guards, v3_branding_upload | Limiter public aux assets autorisés, vérifier UUID chemin, permissions cumulées, MIME réel, taille, upsert et suppression | 02,13,14,16 | A/C/D/E/F |
+| SEC-REF-23 | P2 | À arbitrer | Catalogues globaux | legal_articles, modules, platform_plans | Valider publication intentionnelle et absence de données privées; conserver lecture globale si légitime | 01,04,13,16 | 162, 180, 200 |
+| SEC-REF-24 | P2 | À arbitrer | Branding public | v3_branding_public | Minimiser données, vérifier école active et publication intentionnelle; conserver anon si justifié | 04,13,14,16 | A/C/D/E/F |
+| SEC-REF-25 | P2 | À vérifier | Compteurs RLS sans politique | school_credit_counters, school_invoice_counters | Conserver deny-by-default si RPC seules; vérifier grants et accès effectif | 02,08,16 | A/C/D/E/F |
+| SEC-REF-26 | P2 | Confirmé | Extension vector dans public | extension vector | Évaluer déplacement vers schéma dédié et dépendances avant migration | 02,16 | A/C/D/E/F |
+| SEC-REF-27 | P2 | Risque UX | Routes et refus d'accès | session-view.ts, auth/continue/page.tsx, module-guard.ts | Harmoniser routes et messages, éviter fuite de contexte, tester navigation multi-rôle | 03,14,15,16 | A/C/D/E/F |
+| SEC-REF-28 | P1 | Manquant / non vérifié | Couverture pièces jointes | school-documents, massar-imports; justificatifs, devoirs, messages, avatars, RH | Inventorier usages et droits par catégorie; pas de bucket dédié obligatoire; liens signés courts et tests de révocation | 09,10,11,12,13,15,16 | A/C/D/E/F |
+| SEC-REF-29 | P3 | Dette documentaire | Traçabilité et critères d'analyse | REF004 A–E, rapports, 359 politiques | Uniformiser identifiants, distinguer preuves et hypothèses, conserver snapshot et tests de non-régression | 01,16 | A/C/D/E/F |
+| SEC-REF-30 | P1 | Non vérifié | Recette de sécurité | RLS/RPC/Storage/Auth/PostgREST, toutes routes et Server Actions | Exécuter matrice JWT avec fixtures isolées, preuves de refus et absence d'effets; revue complète des chemins SECDEF | 02,03,16 | A/C/D/E/F |
+
+### 7.1 Traçabilité exhaustive des alertes explicites B
+- Politique 2 — academic_years / v3_academic_years_manage → SEC-REF-08
+- Politique 16 — approval_requests / v3_approval_requests_access → SEC-REF-08
+- Politique 74 — class_subject_coefficients / v3_csc_tenant → SEC-REF-15
+- Politique 95 — delegations / v3_delegations_access → SEC-REF-02
+- Politique 112 — fee_class_prices / P0 managers delete fee_class_prices → SEC-REF-05
+- Politique 113 — fee_class_prices / P0 managers insert fee_class_prices → SEC-REF-05
+- Politique 114 — fee_class_prices / P0 managers update fee_class_prices → SEC-REF-05
+- Politique 116 — fee_class_prices / v1_finance_role_boundary → SEC-REF-05
+- Politique 119 — fee_types / School members can delete fee_types → SEC-REF-05
+- Politique 120 — fee_types / School members can insert fee_types → SEC-REF-05
+- Politique 122 — fee_types / School members can update fee_types → SEC-REF-05
+- Politique 123 — fee_types / v1_finance_role_boundary → SEC-REF-05
+- Politique 142 — homework_assignments / v3_homework_assignments_access → SEC-REF-15
+- Politique 155 — invoices / School members can delete invoices → SEC-REF-05
+- Politique 156 — invoices / School members can insert invoices → SEC-REF-05
+- Politique 158 — invoices / School members can update invoices → SEC-REF-05
+- Politique 159 — invoices / v1_finance_role_boundary → SEC-REF-05
+- Politique 162 — legal_articles / v3_legal_articles_auth_read → SEC-REF-23
+- Politique 176 — memberships / v3_memberships_write → SEC-REF-02
+- Politique 177 — messages / v3_messages_access → SEC-REF-17
+- Politique 180 — modules / Lecture modules pour tous → SEC-REF-23
+- Politique 191 — payments / School members can delete payments → SEC-REF-05
+- Politique 192 — payments / School members can insert payments → SEC-REF-05
+- Politique 194 — payments / School members can update payments → SEC-REF-05
+- Politique 195 — payments / v1_finance_role_boundary → SEC-REF-05
+- Politique 199 — platform_billing_documents / v3_platform_billing_docs_admin → SEC-REF-07
+- Politique 200 — platform_plans / v1_plans_authenticated_read → SEC-REF-23
+- Politique 208 — role_permissions / v3_role_permissions_manage → SEC-REF-02
+- Politique 223 — saas_invitation_send_reservations / saas_invitation_send_reservations_insert → SEC-REF-14
+- Politique 225 — saas_invitation_send_reservations / saas_invitation_send_reservations_update → SEC-REF-14
+- Politique 257 — school_fee_schedules / v3_fee_schedules_access → SEC-REF-05
+- Politique 276 — school_roles / v3_school_roles_write → SEC-REF-02
+- Politique 359 — v4_school_responsibilities / v4_resp_write → SEC-REF-02
+
+### 7.2 Correspondance des 16 LOTS
+| LOT | Domaine | Registre associé |
+|---|---|---|
+| 01 | Référentiel produit | SEC-REF-12, SEC-REF-23, SEC-REF-29 |
+| 02 | Supabase sécurité | SEC-REF-01, SEC-REF-02, SEC-REF-03, SEC-REF-05, SEC-REF-06, SEC-REF-07, SEC-REF-08, SEC-REF-09, SEC-REF-10, SEC-REF-14, SEC-REF-15, SEC-REF-16, SEC-REF-17, SEC-REF-18, SEC-REF-19, SEC-REF-20, SEC-REF-21, SEC-REF-22, SEC-REF-25, SEC-REF-26, SEC-REF-30 |
+| 03 | Rôles permissions | SEC-REF-01, SEC-REF-02, SEC-REF-03, SEC-REF-04, SEC-REF-09, SEC-REF-10, SEC-REF-11, SEC-REF-12, SEC-REF-13, SEC-REF-14, SEC-REF-16, SEC-REF-20, SEC-REF-27, SEC-REF-30 |
+| 04 | Plateforme SaaS | SEC-REF-03, SEC-REF-07, SEC-REF-14, SEC-REF-18, SEC-REF-23, SEC-REF-24 |
+| 05 | Groupe | SEC-REF-11 |
+| 06 | Administration scolaire | SEC-REF-01, SEC-REF-02, SEC-REF-04, SEC-REF-08, SEC-REF-12, SEC-REF-13 |
+| 07 | Pédagogie | SEC-REF-08, SEC-REF-13, SEC-REF-15 |
+| 08 | Finance | SEC-REF-05, SEC-REF-06, SEC-REF-07, SEC-REF-09, SEC-REF-25 |
+| 09 | Parent | SEC-REF-04, SEC-REF-10, SEC-REF-13, SEC-REF-16, SEC-REF-28 |
+| 10 | Enseignant/élève | SEC-REF-04, SEC-REF-10, SEC-REF-13, SEC-REF-15, SEC-REF-16, SEC-REF-28 |
+| 11 | Communication | SEC-REF-17, SEC-REF-28 |
+| 12 | RH/logistique | SEC-REF-28 |
+| 13 | Documents/intégrations | SEC-REF-10, SEC-REF-22, SEC-REF-23, SEC-REF-24, SEC-REF-28 |
+| 14 | Design UX | SEC-REF-22, SEC-REF-24, SEC-REF-27 |
+| 15 | Mobile | SEC-REF-04, SEC-REF-20, SEC-REF-27, SEC-REF-28 |
+| 16 | Recette production | SEC-REF-01, SEC-REF-02, SEC-REF-03, SEC-REF-04, SEC-REF-05, SEC-REF-06, SEC-REF-07, SEC-REF-08, SEC-REF-09, SEC-REF-10, SEC-REF-11, SEC-REF-12, SEC-REF-13, SEC-REF-14, SEC-REF-15, SEC-REF-16, SEC-REF-17, SEC-REF-18, SEC-REF-19, SEC-REF-20, SEC-REF-21, SEC-REF-22, SEC-REF-23, SEC-REF-24, SEC-REF-25, SEC-REF-26, SEC-REF-27, SEC-REF-28, SEC-REF-29, SEC-REF-30 |
+
+Ordre proposé : autorité canonique et isolation (02/03), grants/RPC finance (02/08), SaaS/groupe (04/05), parcours métier et fichiers (06–15), recette transversale (16). LOT01 arbitre les règles avant changements. Ne pas appliquer de migration ni révoquer de privilège sans validation et tests de dépendance.
+
+## 8. REF-004-H — Consolidation et clôture documentaire
+
+- A : architecture et helpers ; B1–B6 : 359 politiques publiques ; C : rôles et permissions, cinq fichiers sources ; D : 77 signatures et corps SQL, analyse statique ; E : 315 couples relation/rôle, 5 buckets, 9 politiques Storage et advisor ; F : règles et matrice de recette ; G : 30 causes consolidées, 33 politiques explicitement signalées reliées au registre.
+- Couverture documentaire : 13/13 micro-missions traitées, E partielle pour paramètres Auth/Data API ; clôture du livrable, non validation intégrale de la sécurité.
+- Réserves : pas de nouveau snapshot DEV dans F/G/H, pas de test JWT/HTTP/Storage, pas de revue exhaustive des Server Actions ni de preuve de dominance des contrôles SECDEF. Les alertes advisor et les grants reflètent les extractions précédentes.
+- Erratum documentaire : dans E, l'expression Storage 3 v3_branding_upload présente une rupture de chaîne avant ::text (échappement du caractère dollar lors de génération). Ne pas utiliser cette transcription comme SQL exécutable ; vérifier la définition live avant correction. Les 77 corps SECDEF ont été comparés au live lors de D/E.
+- Aucun changement applicatif ou Supabase. Publication documentaire uniquement. NO GO production maintenu.
+- Suite : REF-005, catalogue des 244 sous-modules, traçabilité code/base/parcours/tests, distinction réel/partiel/maquette/absent.
+
