@@ -1,6 +1,6 @@
 # MADRASSAOS — Sécurité et RLS (REF-004)
 
-Date 2026-12-06. DEV sms-pro-dev. Statut intermédiaire A/B1/B2/B3/B4/B5/B6/C/D. Lecture seule, métadonnées et corps de helpers ; aucun test JWT ni modification. Référence : 04-BASE-DE-DONNEES.md, commit c0a093f5e56ccf846e707df4d99b4bfb7d84194f.
+Date 2026-12-06. DEV sms-pro-dev. Statut intermédiaire A/B1/B2/B3/B4/B5/B6/C/D/E (partiel Auth/Data API). Lecture seule, métadonnées et corps de helpers ; aucun test JWT ni modification. Référence : 04-BASE-DE-DONNEES.md, commit c0a093f5e56ccf846e707df4d99b4bfb7d84194f.
 
 ## 1. REF-004-A — Architecture de sécurité
 
@@ -34686,6 +34686,1397 @@ $function$
 
 EXECUTE anon : sms_create_school_invoice, v3_branding_public, v3_submit_saas_prospect. Priorité P0 : vérifier sms_create_school_invoice et toute mutation financière accessible sans identité ; P1 : vérifier limitation et abus de v3_submit_saas_prospect ; P2 : vérifier minimisation de v3_branding_public si publication intentionnelle. Ne révoquer aucun grant sans cartographie des dépendances et tests. Les helpers RLS et triggers nécessitent une analyse distincte des RPC métier. Recommandation : autorité canonique, contrôle explicite du tenant, paramètres non fiables, search_path durci, EXECUTE minimal par signature, tests JWT négatifs. Analyse de flux exhaustive et tests non réalisés.
 
-## 5. REF-004-E à H
+## 5. REF-004-E — Grants, PostgREST, Storage et Auth
 
-En attente : fonctions sensibles, grants/Storage/Auth, isolation quatre espaces, matrice des écarts, consolidation. NO GO production maintenu.
+### 5.1 Privilèges effectifs PostgreSQL
+
+315 couples relation/rôle ; inclut privilèges hérités. Ne prouve pas exposition HTTP ni accès aux lignes. Les grants de colonnes, séquences et ACL par défaut restent à vérifier.
+
+| Schéma | Relation | Type | RLS | FORCE | Rôle | Privilèges | Options |
+|---|---|---|---|---|---|---|---|
+| public | academic_years | r | true | false | anon | [] | null |
+| public | academic_years | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | academic_years | r | true | false | authenticated | ["SELECT"] | null |
+| public | admissions | r | true | false | anon | [] | null |
+| public | admissions | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | admissions | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | announcement_targets | r | true | false | anon | [] | null |
+| public | announcement_targets | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | announcement_targets | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | announcements | r | true | false | anon | [] | null |
+| public | announcements | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | announcements | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | approval_requests | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | approval_requests | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | approval_requests | r | true | false | anon | [] | null |
+| public | attendance | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | attendance | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | attendance | r | true | false | anon | [] | null |
+| public | attendance_justifications | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | attendance_justifications | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | attendance_justifications | r | true | false | anon | [] | null |
+| public | attendance_records | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | attendance_records | r | true | false | anon | [] | null |
+| public | attendance_records | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | audit_logs | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | audit_logs | r | true | false | anon | [] | null |
+| public | audit_logs | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | bus_assignments | r | true | false | anon | [] | null |
+| public | bus_assignments | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | bus_assignments | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | bus_lines | r | true | false | anon | [] | null |
+| public | bus_lines | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | bus_lines | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | bus_stops | r | true | false | anon | [] | null |
+| public | bus_stops | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | bus_stops | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | canteen_attendance | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | canteen_attendance | r | true | false | anon | [] | null |
+| public | canteen_attendance | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | canteen_menus | r | true | false | anon | [] | null |
+| public | canteen_menus | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | canteen_menus | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | canteen_plans | r | true | false | anon | [] | null |
+| public | canteen_plans | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | canteen_plans | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | canteen_reservations | r | true | false | anon | [] | null |
+| public | canteen_reservations | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | canteen_reservations | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | class_subject_coefficients | r | true | false | anon | [] | null |
+| public | class_subject_coefficients | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | class_subject_coefficients | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | class_subjects | r | true | false | anon | [] | null |
+| public | class_subjects | r | true | false | authenticated | ["SELECT","REFERENCES","TRIGGER"] | null |
+| public | class_subjects | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | classes | r | true | false | anon | [] | null |
+| public | classes | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | classes | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | competency_assessments | r | true | false | anon | [] | null |
+| public | competency_assessments | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | competency_assessments | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | delegations | r | true | false | anon | [] | null |
+| public | delegations | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | delegations | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | discipline_events | r | true | false | anon | [] | null |
+| public | discipline_events | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | discipline_events | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | enrollments | r | true | false | anon | [] | null |
+| public | enrollments | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | enrollments | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | evaluations | r | true | false | anon | [] | null |
+| public | evaluations | r | true | false | authenticated | ["SELECT","REFERENCES","TRIGGER"] | null |
+| public | evaluations | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | fee_class_prices | r | true | false | anon | [] | null |
+| public | fee_class_prices | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | fee_class_prices | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | fee_types | r | true | false | anon | [] | null |
+| public | fee_types | r | true | false | authenticated | ["SELECT","REFERENCES","TRIGGER"] | null |
+| public | fee_types | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | grade_entries | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | grade_entries | r | true | false | anon | [] | null |
+| public | grade_entries | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | grades | r | true | false | anon | [] | null |
+| public | grades | r | true | false | authenticated | ["SELECT","REFERENCES","TRIGGER"] | null |
+| public | grades | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | guardian_relationships | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | guardian_relationships | r | true | false | anon | [] | null |
+| public | guardian_relationships | r | true | false | authenticated | ["SELECT"] | null |
+| public | guardians | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | guardians | r | true | false | anon | [] | null |
+| public | guardians | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | homework_assignments | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | homework_assignments | r | true | false | anon | [] | null |
+| public | homework_assignments | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | homework_submissions | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | homework_submissions | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | homework_submissions | r | true | false | anon | [] | null |
+| public | hr_employees | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | hr_employees | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | hr_employees | r | true | false | anon | [] | null |
+| public | hr_leaves | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | hr_leaves | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | hr_leaves | r | true | false | anon | [] | null |
+| public | invoices | r | true | false | anon | [] | null |
+| public | invoices | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | invoices | r | true | false | authenticated | ["SELECT","REFERENCES","TRIGGER"] | null |
+| public | legal_articles | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | legal_articles | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | legal_articles | r | true | false | anon | [] | null |
+| public | library_books | r | true | false | anon | [] | null |
+| public | library_books | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | library_books | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | library_loans | r | true | false | anon | [] | null |
+| public | library_loans | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | library_loans | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | massar_import_batches | r | true | false | anon | [] | null |
+| public | massar_import_batches | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | massar_import_batches | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | memberships | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | memberships | r | true | false | anon | [] | null |
+| public | memberships | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | messages | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | messages | r | true | false | anon | [] | null |
+| public | messages | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | modules | r | true | false | authenticated | ["SELECT","REFERENCES","TRIGGER"] | null |
+| public | modules | r | true | false | anon | [] | null |
+| public | modules | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | notifications_log | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | notifications_log | r | true | false | anon | [] | null |
+| public | notifications_log | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | payments | r | true | false | authenticated | ["SELECT","REFERENCES","TRIGGER"] | null |
+| public | payments | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | payments | r | true | false | anon | [] | null |
+| public | platform_admins | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | platform_admins | r | true | false | anon | [] | null |
+| public | platform_admins | r | true | false | authenticated | ["SELECT","REFERENCES","TRIGGER"] | null |
+| public | platform_billing_documents | r | true | false | authenticated | [] | null |
+| public | platform_billing_documents | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | platform_billing_documents | r | true | false | anon | [] | null |
+| public | platform_plans | r | true | false | anon | [] | null |
+| public | platform_plans | r | true | false | authenticated | ["SELECT"] | null |
+| public | platform_plans | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | platform_subscriptions | r | true | false | anon | [] | null |
+| public | platform_subscriptions | r | true | false | authenticated | ["SELECT"] | null |
+| public | platform_subscriptions | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | profiles | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | profiles | r | true | false | authenticated | ["SELECT","REFERENCES","TRIGGER"] | null |
+| public | profiles | r | true | false | anon | [] | null |
+| public | report_card_snapshots | r | true | false | anon | [] | null |
+| public | report_card_snapshots | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | report_card_snapshots | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | role_permissions | r | true | false | anon | [] | null |
+| public | role_permissions | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | role_permissions | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | rooms | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | rooms | r | true | false | anon | [] | null |
+| public | rooms | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | saas_commercial_agreements | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | saas_commercial_agreements | r | true | false | anon | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | saas_commercial_agreements | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | saas_invitation_send_reservations | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | saas_invitation_send_reservations | r | true | false | authenticated | ["SELECT"] | null |
+| public | saas_invitation_send_reservations | r | true | false | anon | [] | null |
+| public | saas_invoices | r | true | false | authenticated | ["SELECT","REFERENCES","TRIGGER"] | null |
+| public | saas_invoices | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | saas_invoices | r | true | false | anon | [] | null |
+| public | saas_owner_invitations | r | true | false | authenticated | ["SELECT","REFERENCES","TRIGGER"] | null |
+| public | saas_owner_invitations | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | saas_owner_invitations | r | true | false | anon | [] | null |
+| public | saas_payments | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | saas_payments | r | true | false | anon | [] | null |
+| public | saas_payments | r | true | false | authenticated | ["SELECT","REFERENCES","TRIGGER"] | null |
+| public | saas_plans | r | true | false | anon | ["SELECT"] | null |
+| public | saas_plans | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | saas_plans | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | saas_prospect_events | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | saas_prospect_events | r | true | false | anon | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | saas_prospect_events | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | saas_prospects | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | saas_prospects | r | true | false | anon | [] | null |
+| public | saas_prospects | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | saas_subscriptions | r | true | false | authenticated | ["SELECT","REFERENCES","TRIGGER"] | null |
+| public | saas_subscriptions | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | saas_subscriptions | r | true | false | anon | [] | null |
+| public | saas_support_tickets | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | saas_support_tickets | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | saas_support_tickets | r | true | false | anon | [] | null |
+| public | school_branding | r | true | false | authenticated | [] | null |
+| public | school_branding | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | school_branding | r | true | false | anon | [] | null |
+| public | school_cash_registers | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | school_cash_registers | r | true | false | anon | [] | null |
+| public | school_cash_registers | r | true | false | authenticated | ["SELECT","REFERENCES","TRIGGER"] | null |
+| public | school_credit_counters | r | true | false | authenticated | ["SELECT","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | school_credit_counters | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | school_credit_counters | r | true | false | anon | ["SELECT","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | school_document_grants | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | school_document_grants | r | true | false | anon | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | school_document_grants | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | school_documents | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | school_documents | r | true | false | anon | [] | null |
+| public | school_documents | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | school_expenses | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | school_expenses | r | true | false | anon | [] | null |
+| public | school_expenses | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | school_fee_schedules | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | school_fee_schedules | r | true | false | anon | [] | null |
+| public | school_fee_schedules | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | school_groups | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | school_groups | r | true | false | anon | [] | null |
+| public | school_groups | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | school_invoice_counters | r | true | false | anon | [] | null |
+| public | school_invoice_counters | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | school_invoice_counters | r | true | false | authenticated | [] | null |
+| public | school_invoices | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | school_invoices | r | true | false | anon | [] | null |
+| public | school_invoices | r | true | false | authenticated | ["SELECT","REFERENCES","TRIGGER"] | null |
+| public | school_membership_audit | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | school_membership_audit | r | true | false | anon | [] | null |
+| public | school_membership_audit | r | true | false | authenticated | [] | null |
+| public | school_memberships | r | true | false | anon | [] | null |
+| public | school_memberships | r | true | false | authenticated | ["SELECT"] | null |
+| public | school_memberships | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | school_modules | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | school_modules | r | true | false | authenticated | ["SELECT","REFERENCES","TRIGGER"] | null |
+| public | school_modules | r | true | false | anon | [] | null |
+| public | school_payments | r | true | false | anon | [] | null |
+| public | school_payments | r | true | false | authenticated | ["SELECT","REFERENCES","TRIGGER"] | null |
+| public | school_payments | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | school_roles | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | school_roles | r | true | false | anon | [] | null |
+| public | school_roles | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | school_scholarships | r | true | false | anon | [] | null |
+| public | school_scholarships | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | school_scholarships | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | school_tasks | r | true | false | anon | [] | null |
+| public | school_tasks | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | school_tasks | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | schools | r | true | false | anon | [] | null |
+| public | schools | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | schools | r | true | false | authenticated | ["SELECT","REFERENCES","TRIGGER"] | null |
+| public | student_canteen_subscriptions | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | student_canteen_subscriptions | r | true | false | anon | [] | null |
+| public | student_canteen_subscriptions | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | student_enrollments | r | true | false | anon | [] | null |
+| public | student_enrollments | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | student_enrollments | r | true | false | authenticated | ["SELECT"] | null |
+| public | student_guardians | r | true | false | anon | [] | null |
+| public | student_guardians | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | student_guardians | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | students | r | true | false | anon | [] | null |
+| public | students | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | students | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | subjects | r | true | false | anon | [] | null |
+| public | subjects | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | subjects | r | true | false | authenticated | ["SELECT","REFERENCES","TRIGGER"] | null |
+| public | teachers | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | teachers | r | true | false | authenticated | ["SELECT","REFERENCES","TRIGGER"] | null |
+| public | teachers | r | true | false | anon | [] | null |
+| public | timetable_slots | r | true | false | anon | [] | null |
+| public | timetable_slots | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | timetable_slots | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | transport_enrollments | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | transport_enrollments | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | transport_enrollments | r | true | false | anon | [] | null |
+| public | transport_routes | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | transport_routes | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | transport_routes | r | true | false | anon | [] | null |
+| public | user_modules | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | user_modules | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | user_modules | r | true | false | anon | [] | null |
+| public | user_profiles | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | user_profiles | r | true | false | anon | [] | null |
+| public | user_profiles | r | true | false | authenticated | ["SELECT","REFERENCES","TRIGGER"] | null |
+| public | v1_grade_revisions | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | v1_grade_revisions | r | true | false | anon | [] | null |
+| public | v1_grade_revisions | r | true | false | authenticated | ["SELECT"] | null |
+| public | v1_platform_school_audit | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | v1_platform_school_audit | r | true | false | authenticated | [] | null |
+| public | v1_platform_school_audit | r | true | false | anon | [] | null |
+| public | v2_platform_audit | r | true | false | authenticated | [] | null |
+| public | v2_platform_audit | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | v2_platform_audit | r | true | false | anon | [] | null |
+| public | v4_school_responsibilities | r | true | false | anon | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| public | v4_school_responsibilities | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE","REFERENCES","TRIGGER"] | null |
+| public | v4_school_responsibilities | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| storage | bucket_lifecycle_states | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| storage | bucket_lifecycle_states | r | true | false | anon | [] | null |
+| storage | bucket_lifecycle_states | r | true | false | authenticated | [] | null |
+| storage | buckets | r | true | false | anon | ["SELECT","INSERT","UPDATE","DELETE"] | null |
+| storage | buckets | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| storage | buckets | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE"] | null |
+| storage | buckets_analytics | r | true | false | anon | ["SELECT","INSERT","UPDATE","DELETE"] | null |
+| storage | buckets_analytics | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE"] | null |
+| storage | buckets_analytics | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| storage | buckets_vectors | r | true | false | anon | ["SELECT"] | null |
+| storage | buckets_vectors | r | true | false | service_role | ["SELECT"] | null |
+| storage | buckets_vectors | r | true | false | authenticated | ["SELECT"] | null |
+| storage | lifecycle_abandoned_artifacts | r | true | false | authenticated | [] | null |
+| storage | lifecycle_abandoned_artifacts | r | true | false | anon | [] | null |
+| storage | lifecycle_abandoned_artifacts | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| storage | migrations | r | true | false | service_role | [] | null |
+| storage | migrations | r | true | false | anon | [] | null |
+| storage | migrations | r | true | false | authenticated | [] | null |
+| storage | objects | r | true | false | authenticated | ["SELECT","INSERT","UPDATE","DELETE"] | null |
+| storage | objects | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| storage | objects | r | true | false | anon | ["SELECT","INSERT","UPDATE","DELETE"] | null |
+| storage | s3_multipart_uploads | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| storage | s3_multipart_uploads | r | true | false | authenticated | ["SELECT"] | null |
+| storage | s3_multipart_uploads | r | true | false | anon | ["SELECT"] | null |
+| storage | s3_multipart_uploads_parts | r | true | false | service_role | ["SELECT","INSERT","UPDATE","DELETE","TRUNCATE","REFERENCES","TRIGGER"] | null |
+| storage | s3_multipart_uploads_parts | r | true | false | authenticated | ["SELECT"] | null |
+| storage | s3_multipart_uploads_parts | r | true | false | anon | ["SELECT"] | null |
+| storage | vector_indexes | r | true | false | anon | ["SELECT"] | null |
+| storage | vector_indexes | r | true | false | service_role | ["SELECT"] | null |
+| storage | vector_indexes | r | true | false | authenticated | ["SELECT"] | null |
+
+### 5.2 Schémas et accès PostgREST
+
+```json
+[{"schema":"auth","role":"anon","usage":true,"create_priv":false},{"schema":"auth","role":"authenticated","usage":true,"create_priv":false},{"schema":"auth","role":"service_role","usage":true,"create_priv":false},{"schema":"public","role":"anon","usage":true,"create_priv":false},{"schema":"public","role":"authenticated","usage":true,"create_priv":false},{"schema":"public","role":"service_role","usage":true,"create_priv":false},{"schema":"storage","role":"anon","usage":true,"create_priv":false},{"schema":"storage","role":"authenticated","usage":true,"create_priv":false},{"schema":"storage","role":"service_role","usage":true,"create_priv":false}]
+```
+
+Paramètres SQL visibles : `[{"name":"idle_in_transaction_session_timeout","setting":"0"},{"name":"password_encryption","setting":"scram-sha-256"},{"name":"row_security","setting":"on"},{"name":"statement_timeout","setting":"120000"},{"name":"pgrst.db_schemas","setting":"non visible"}]`. Un grant ne prouve pas exposition Data API. Aucun appel HTTP authentifié ou mutation effectué ; configuration effective des schémas exposés à confirmer dans Dashboard. P0 : vérifier écritures directes financières, rôles, adhésions et délégations ; révoquer seulement après tests de dépendances. P1 : contrôler vues sans security_invoker, droits de colonnes et privilèges par défaut. service_role strictement serveur.
+
+### 5.3 Storage
+
+Buckets observés : 5.
+
+```json
+[
+  {
+    "id": "logos",
+    "public": true,
+    "file_size_limit": 2097152,
+    "allowed_mime_types": [
+      "image/png",
+      "image/jpeg",
+      "image/webp"
+    ]
+  },
+  {
+    "id": "madrassaos-branding",
+    "public": true,
+    "file_size_limit": 2097152,
+    "allowed_mime_types": [
+      "image/png",
+      "image/jpeg",
+      "image/webp"
+    ]
+  },
+  {
+    "id": "massar-imports",
+    "public": false,
+    "file_size_limit": 10485760,
+    "allowed_mime_types": [
+      "text/csv",
+      "application/vnd.ms-excel",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    ]
+  },
+  {
+    "id": "school-assets",
+    "public": true,
+    "file_size_limit": 5242880,
+    "allowed_mime_types": [
+      "image/png",
+      "image/jpeg",
+      "image/webp"
+    ]
+  },
+  {
+    "id": "school-documents",
+    "public": false,
+    "file_size_limit": 20971520,
+    "allowed_mime_types": [
+      "application/pdf",
+      "image/png",
+      "image/jpeg",
+      "image/webp",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    ]
+  }
+]
+```
+
+Politiques Storage observées : 9.
+
+#### Storage 1 — objects / Auth Upload school-assets
+
+- INSERT ; PERMISSIVE ; {authenticated}
+- USING : `absent`
+- WITH CHECK : `(bucket_id = ANY (ARRAY['school-assets'::text, 'logos'::text]))`
+- Évaluation : vérifier bucket_id, préfixe tenant, identité et relation métier, droits de lecture/écriture/suppression et URLs signées ; 
+
+#### Storage 2 — objects / Public Read school-assets
+
+- SELECT ; PERMISSIVE ; {public}
+- USING : `(bucket_id = ANY (ARRAY['school-assets'::text, 'logos'::text]))`
+- WITH CHECK : `absent`
+- Évaluation : vérifier bucket_id, préfixe tenant, identité et relation métier, droits de lecture/écriture/suppression et URLs signées ; PUBLIC inclut anon.
+
+#### Storage 3 — objects / v3_branding_upload
+
+- INSERT ; PERMISSIVE ; {authenticated}
+- USING : `absent`
+- WITH CHECK : `((bucket_id = 'madrassaos-branding'::text) AND (name ~ '^[a-f0-9-]{36}/[a-f0-9-]{36}[.](png|jpg|jpeg|webp)
+::text) AND v3_branding_can_manage(((storage.foldername(name))[1])::uuid))`
+- Évaluation : vérifier bucket_id, préfixe tenant, identité et relation métier, droits de lecture/écriture/suppression et URLs signées ; 
+
+#### Storage 4 — objects / v3_legacy_assets_insert_guard
+
+- INSERT ; RESTRICTIVE ; {authenticated}
+- USING : `absent`
+- WITH CHECK : `((bucket_id <> ALL (ARRAY['school-assets'::text, 'logos'::text])) OR is_platform_admin() OR is_school_owner(((storage.foldername(name))[1])::uuid))`
+- Évaluation : vérifier bucket_id, préfixe tenant, identité et relation métier, droits de lecture/écriture/suppression et URLs signées ; 
+
+#### Storage 5 — objects / v3_legacy_assets_update_guard
+
+- UPDATE ; RESTRICTIVE ; {authenticated}
+- USING : `((bucket_id <> ALL (ARRAY['school-assets'::text, 'logos'::text])) OR is_platform_admin() OR is_school_owner(((storage.foldername(name))[1])::uuid))`
+- WITH CHECK : `((bucket_id <> ALL (ARRAY['school-assets'::text, 'logos'::text])) OR is_platform_admin() OR is_school_owner(((storage.foldername(name))[1])::uuid))`
+- Évaluation : vérifier bucket_id, préfixe tenant, identité et relation métier, droits de lecture/écriture/suppression et URLs signées ; 
+
+#### Storage 6 — objects / v3_massar_imports_access
+
+- ALL ; PERMISSIVE ; {authenticated}
+- USING : `((bucket_id = 'massar-imports'::text) AND (is_platform_admin() OR has_school_role(((storage.foldername(name))[1])::uuid, ARRAY['owner'::text, 'director'::text, 'pedagogic_director'::text, 'school_admin'::text])))`
+- WITH CHECK : `((bucket_id = 'massar-imports'::text) AND (is_platform_admin() OR has_school_role(((storage.foldername(name))[1])::uuid, ARRAY['owner'::text, 'director'::text, 'pedagogic_director'::text, 'school_admin'::text])))`
+- Évaluation : vérifier bucket_id, préfixe tenant, identité et relation métier, droits de lecture/écriture/suppression et URLs signées ; 
+
+#### Storage 7 — objects / v3_school_docs_write
+
+- INSERT ; PERMISSIVE ; {authenticated}
+- USING : `absent`
+- WITH CHECK : `((bucket_id = 'school-documents'::text) AND (is_platform_admin() OR has_school_role(((storage.foldername(name))[1])::uuid, ARRAY['owner'::text, 'director'::text, 'pedagogic_director'::text, 'school_admin'::text, 'staff'::text, 'teacher'::text])))`
+- Évaluation : vérifier bucket_id, préfixe tenant, identité et relation métier, droits de lecture/écriture/suppression et URLs signées ; 
+
+#### Storage 8 — objects / v4_school_docs_delete
+
+- DELETE ; PERMISSIVE ; {authenticated}
+- USING : `((bucket_id = 'school-documents'::text) AND (is_platform_admin() OR has_school_role(((storage.foldername(name))[1])::uuid, ARRAY['owner'::text, 'director'::text, 'school_admin'::text])))`
+- WITH CHECK : `absent`
+- Évaluation : vérifier bucket_id, préfixe tenant, identité et relation métier, droits de lecture/écriture/suppression et URLs signées ; 
+
+#### Storage 9 — objects / v4_school_docs_read
+
+- SELECT ; PERMISSIVE ; {authenticated}
+- USING : `((bucket_id = 'school-documents'::text) AND (is_platform_admin() OR has_school_role(((storage.foldername(name))[1])::uuid, ARRAY['owner'::text, 'director'::text, 'pedagogic_director'::text, 'school_admin'::text, 'staff'::text, 'teacher'::text]) OR (EXISTS ( SELECT 1
+   FROM school_documents d
+  WHERE ((d.storage_bucket = 'school-documents'::text) AND (d.storage_path = objects.name) AND (d.owner_entity_type = 'student'::text) AND (is_parent_of_student(d.owner_entity_id) OR is_student_self(d.owner_entity_id))))) OR (EXISTS ( SELECT 1
+   FROM attendance_justifications aj
+  WHERE ((aj.attachment_path = objects.name) AND ((aj.submitted_by = auth.uid()) OR v4_has_responsibility(aj.school_id, 'attendance.justification.review'::text))))) OR (EXISTS ( SELECT 1
+   FROM school_document_grants g
+  WHERE ((g.storage_bucket = 'school-documents'::text) AND (g.storage_path = objects.name) AND (g.user_id = auth.uid()) AND ((g.expires_at IS NULL) OR (g.expires_at > now())))))))`
+- WITH CHECK : `absent`
+- Évaluation : vérifier bucket_id, préfixe tenant, identité et relation métier, droits de lecture/écriture/suppression et URLs signées ; 
+
+Cible : justificatifs et pièces jointes privés, contrôle école + dossier + acteur, limites MIME/taille, liens signés courts, révocation et audit ; avatars publics uniquement sur décision explicite et sans donnée sensible. Aucun objet ni contenu personnel lu. Aucun upload/test de téléchargement.
+
+### 5.4 Auth et sessions
+
+Paramètres Auth de gestion (durée JWT, rotation refresh, MFA, protection mots de passe compromis, confirmations, limites, sessions) non accessibles via les requêtes SQL de métadonnées ; ne pas confondre password_encryption PostgreSQL et Supabase Auth. Vérification Dashboard requise. Cible : MFA pour rôles sensibles, rotation et révocation, validation serveur des invitations, aucun user_metadata comme autorité, sessions courtes pour actions sensibles, cookies SSR et SecureStore mobile à vérifier. Aucun token ni identité personnelle extrait.
+
+### 5.5 Security Advisor
+
+```json
+{
+  "result": {
+    "lints": [
+      {
+        "name": "rls_enabled_no_policy",
+        "title": "RLS Enabled No Policy",
+        "level": "INFO",
+        "facing": "EXTERNAL",
+        "categories": [
+          "SECURITY"
+        ],
+        "description": "Detects cases where row level security (RLS) has been enabled on a table but no RLS policies have been created.",
+        "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy",
+        "count": 2,
+        "findings": [
+          {
+            "detail": "Table \\`public.school_credit_counters\\` has RLS enabled, but no policies exist",
+            "metadata": {
+              "name": "school_credit_counters",
+              "type": "table",
+              "schema": "public"
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Table \\`public.school_invoice_counters\\` has RLS enabled, but no policies exist",
+            "metadata": {
+              "name": "school_invoice_counters",
+              "type": "table",
+              "schema": "public"
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          }
+        ]
+      },
+      {
+        "name": "extension_in_public",
+        "title": "Extension in Public",
+        "level": "WARN",
+        "facing": "EXTERNAL",
+        "categories": [
+          "SECURITY"
+        ],
+        "description": "Detects extensions installed in the \\`public\\` schema.",
+        "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0014_extension_in_public",
+        "count": 1,
+        "findings": [
+          {
+            "detail": "Extension \\`vector\\` is installed in the public schema. Move it to another schema.",
+            "metadata": {
+              "name": "vector",
+              "type": "extension",
+              "schema": "public"
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          }
+        ]
+      },
+      {
+        "name": "anon_security_definer_function_executable",
+        "title": "Public Can Execute SECURITY DEFINER Function",
+        "level": "WARN",
+        "facing": "EXTERNAL",
+        "categories": [
+          "SECURITY"
+        ],
+        "description": "Detects `SECURITY DEFINER` functions that are callable without signing in. Revoke `EXECUTE`, switch the function to `SECURITY INVOKER`, or move it out of your exposed API schema if it is not meant to be public.",
+        "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable",
+        "count": 3,
+        "findings": [
+          {
+            "detail": "Function `public.sms_create_school_invoice(p_school_id uuid, p_student_id uuid, p_academic_year_id uuid, p_amount_cents integer, p_due_date date, p_label text)` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/sms_create_school_invoice`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "sms_create_school_invoice",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_student_id uuid, p_academic_year_id uuid, p_amount_cents integer, p_due_date date, p_label text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v3_branding_public(p_school_slug text)` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v3_branding_public`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v3_branding_public",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_slug text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v3_submit_saas_prospect(p_school_name text, p_contact_name text, p_contact_email text, p_contact_phone text, p_city text, p_notes text)` can be executed by the `anon` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v3_submit_saas_prospect`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v3_submit_saas_prospect",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_name text, p_contact_name text, p_contact_email text, p_contact_phone text, p_city text, p_notes text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          }
+        ]
+      },
+      {
+        "name": "authenticated_security_definer_function_executable",
+        "title": "Signed-In Users Can Execute SECURITY DEFINER Function",
+        "level": "WARN",
+        "facing": "EXTERNAL",
+        "categories": [
+          "SECURITY"
+        ],
+        "description": "Detects `SECURITY DEFINER` functions that are callable by signed-in users. Revoke `EXECUTE`, switch the function to `SECURITY INVOKER`, or move it out of your exposed API schema if signed-in users should not call it.",
+        "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable",
+        "count": 70,
+        "findings": [
+          {
+            "detail": "Function `public._saas_actor_profile_id()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/_saas_actor_profile_id`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "_saas_actor_profile_id",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.get_user_school_id()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/get_user_school_id`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "get_user_school_id",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.has_school_membership(p_school_id uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/has_school_membership`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "has_school_membership",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "p_school_id uuid",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.has_school_role(p_school_id uuid, p_roles text[])` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/has_school_role`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "has_school_role",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "p_school_id uuid, p_roles text[]",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.is_aal2_verified()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/is_aal2_verified`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "is_aal2_verified",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.is_parent_of_student(p_student_id uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/is_parent_of_student`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "is_parent_of_student",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "p_student_id uuid",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.is_platform_admin()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/is_platform_admin`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "is_platform_admin",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.is_school_admin(target_school_id uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/is_school_admin`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "is_school_admin",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "target_school_id uuid",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.is_school_manager(target_school_id uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/is_school_manager`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "is_school_manager",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "target_school_id uuid",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.is_school_member(target_school_id uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/is_school_member`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "is_school_member",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "target_school_id uuid",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.is_school_owner(p_school_id uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/is_school_owner`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "is_school_owner",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "p_school_id uuid",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.is_school_staff(target_school_id uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/is_school_staff`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "is_school_staff",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "target_school_id uuid",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.is_staff_member()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/is_staff_member`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "is_staff_member",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.is_staff_or_admin()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/is_staff_or_admin`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "is_staff_or_admin",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.is_strict_school_owner(p_school uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/is_strict_school_owner`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "is_strict_school_owner",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "p_school uuid",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.is_student_self(p_student_id uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/is_student_self`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "is_student_self",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "p_student_id uuid",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.is_super_admin()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/is_super_admin`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "is_super_admin",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.saas_complete_invitation_send(p_send_key uuid, p_is_resend boolean)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/saas_complete_invitation_send`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "saas_complete_invitation_send",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_send_key uuid, p_is_resend boolean",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.saas_convert_prospect_to_school(p_prospect_id uuid, p_school_name text, p_school_code text, p_city text, p_agreement_id uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/saas_convert_prospect_to_school`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "saas_convert_prospect_to_school",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_prospect_id uuid, p_school_name text, p_school_code text, p_city text, p_agreement_id uuid",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.saas_create_subscription_with_invoice(p_school_id uuid, p_plan_id uuid, p_starts_on date, p_ends_on date, p_agreement_id uuid, p_currency_code character)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/saas_create_subscription_with_invoice`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "saas_create_subscription_with_invoice",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_plan_id uuid, p_starts_on date, p_ends_on date, p_agreement_id uuid, p_currency_code character",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.saas_manage_owner_invitation(p_action text, p_school_id uuid, p_email text, p_first_name text, p_last_name text, p_accepted_user_id uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/saas_manage_owner_invitation`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "saas_manage_owner_invitation",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_action text, p_school_id uuid, p_email text, p_first_name text, p_last_name text, p_accepted_user_id uuid",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.saas_record_payment(p_invoice_id uuid, p_amount_cents integer, p_currency_code character, p_method public.payment_method, p_reference text, p_idempotency_key text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/saas_record_payment`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "saas_record_payment",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_invoice_id uuid, p_amount_cents integer, p_currency_code character, p_method public.payment_method, p_reference text, p_idempotency_key text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.saas_release_invitation_send(p_send_key uuid, p_error text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/saas_release_invitation_send`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "saas_release_invitation_send",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_send_key uuid, p_error text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.saas_reserve_invitation_send(p_school_id uuid, p_email text, p_is_resend boolean)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/saas_reserve_invitation_send`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "saas_reserve_invitation_send",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_email text, p_is_resend boolean",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.saas_transition_school_status(p_school_id uuid, p_next_status public.school_status, p_reason text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/saas_transition_school_status`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "saas_transition_school_status",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_next_status public.school_status, p_reason text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.saas_update_school_modules(p_school_id uuid, p_modules text[])` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/saas_update_school_modules`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "saas_update_school_modules",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_modules text[]",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.sms_cancel_school_invoice(p_school_id uuid, p_year_id uuid, p_invoice_id uuid, p_reason text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/sms_cancel_school_invoice`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "sms_cancel_school_invoice",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_year_id uuid, p_invoice_id uuid, p_reason text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.sms_close_school_cash_register(p_school_id uuid, p_register_id uuid, p_closing_balance_cents integer)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/sms_close_school_cash_register`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "sms_close_school_cash_register",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_register_id uuid, p_closing_balance_cents integer",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.sms_convert_admission(p_school uuid, p_year uuid, p_admission uuid, p_class uuid, p_student uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/sms_convert_admission`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "sms_convert_admission",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school uuid, p_year uuid, p_admission uuid, p_class uuid, p_student uuid",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.sms_create_school_credit_note(p_school_id uuid, p_year_id uuid, p_origin_invoice_id uuid, p_amount_cents integer, p_reason text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/sms_create_school_credit_note`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "sms_create_school_credit_note",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_year_id uuid, p_origin_invoice_id uuid, p_amount_cents integer, p_reason text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.sms_create_school_invoice(p_school_id uuid, p_student_id uuid, p_academic_year_id uuid, p_amount_cents integer, p_due_date date)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/sms_create_school_invoice`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "sms_create_school_invoice",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_student_id uuid, p_academic_year_id uuid, p_amount_cents integer, p_due_date date",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.sms_create_school_invoice(p_school_id uuid, p_student_id uuid, p_academic_year_id uuid, p_amount_cents integer, p_due_date date, p_label text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/sms_create_school_invoice`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "sms_create_school_invoice",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_student_id uuid, p_academic_year_id uuid, p_amount_cents integer, p_due_date date, p_label text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.sms_generate_schedule_invoices(p_school_id uuid, p_year_id uuid, p_student_id uuid, p_first_due_date date, p_interval_days integer)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/sms_generate_schedule_invoices`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "sms_generate_schedule_invoices",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_year_id uuid, p_student_id uuid, p_first_due_date date, p_interval_days integer",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.sms_mark_overdue_school_invoices(p_school_id uuid, p_year_id uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/sms_mark_overdue_school_invoices`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "sms_mark_overdue_school_invoices",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_year_id uuid",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.sms_open_school_cash_register(p_school_id uuid, p_opening_balance_cents integer)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/sms_open_school_cash_register`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "sms_open_school_cash_register",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_opening_balance_cents integer",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.sms_record_school_payment(p_school_id uuid, p_year_id uuid, p_invoice_id uuid, p_amount integer, p_method public.payment_method, p_reference text, p_key text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/sms_record_school_payment`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "sms_record_school_payment",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_year_id uuid, p_invoice_id uuid, p_amount integer, p_method public.payment_method, p_reference text, p_key text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.sms_reverse_school_payment(p_school_id uuid, p_year_id uuid, p_payment_id uuid, p_reason text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/sms_reverse_school_payment`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "sms_reverse_school_payment",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_year_id uuid, p_payment_id uuid, p_reason text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.sms_review_attendance_justification(p_school uuid, p_year uuid, p_id uuid, p_status text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/sms_review_attendance_justification`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "sms_review_attendance_justification",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school uuid, p_year uuid, p_id uuid, p_status text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.tg_guard_school_activation()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/tg_guard_school_activation`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "tg_guard_school_activation",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.tg_seed_default_school_roles()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/tg_seed_default_school_roles`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "tg_seed_default_school_roles",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v1_assign_teacher(p_school_id uuid, p_class_id uuid, p_subject_id uuid, p_teacher_id uuid, p_coefficient numeric)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v1_assign_teacher`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v1_assign_teacher",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_class_id uuid, p_subject_id uuid, p_teacher_id uuid, p_coefficient numeric",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v1_create_class(p_school_id uuid, p_name text, p_level text, p_year_id uuid, p_capacity integer)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v1_create_class`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v1_create_class",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_name text, p_level text, p_year_id uuid, p_capacity integer",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v1_create_evaluation(p_school_id uuid, p_class_id uuid, p_subject_id uuid, p_title text, p_max_score numeric, p_type text, p_date date, p_coefficient numeric)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v1_create_evaluation`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v1_create_evaluation",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_class_id uuid, p_subject_id uuid, p_title text, p_max_score numeric, p_type text, p_date date, p_coefficient numeric",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v1_create_invoice(p_school_id uuid, p_student_id uuid, p_title text, p_amount_due numeric, p_reference text, p_due_date date, p_fee_type_id uuid, p_note text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v1_create_invoice`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v1_create_invoice",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_student_id uuid, p_title text, p_amount_due numeric, p_reference text, p_due_date date, p_fee_type_id uuid, p_note text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v1_create_student(p_school_id uuid, p_matricule text, p_first_name text, p_last_name text, p_birth_date date, p_gender text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v1_create_student`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v1_create_student",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_matricule text, p_first_name text, p_last_name text, p_birth_date date, p_gender text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v1_create_subject(p_school_id uuid, p_name text, p_code text, p_coefficient numeric)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v1_create_subject`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v1_create_subject",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_name text, p_code text, p_coefficient numeric",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v1_enroll_student(p_school_id uuid, p_student_id uuid, p_year_id uuid, p_class_id uuid, p_enrolled_on date)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v1_enroll_student`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v1_enroll_student",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_student_id uuid, p_year_id uuid, p_class_id uuid, p_enrolled_on date",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v1_link_guardian(p_school_id uuid, p_student_id uuid, p_guardian_user_id uuid, p_relationship text, p_is_primary boolean)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v1_link_guardian`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v1_link_guardian",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_student_id uuid, p_guardian_user_id uuid, p_relationship text, p_is_primary boolean",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v1_manage_academic_year(p_school_id uuid, p_name text, p_starts_on date, p_ends_on date, p_status text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v1_manage_academic_year`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v1_manage_academic_year",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_name text, p_starts_on date, p_ends_on date, p_status text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v1_manage_school_membership(p_school_id uuid, p_user_id uuid, p_role text, p_status text, p_effective_from timestamp with time zone, p_effective_to timestamp with time zone)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v1_manage_school_membership`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v1_manage_school_membership",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_user_id uuid, p_role text, p_status text, p_effective_from timestamp with time zone, p_effective_to timestamp with time zone",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v1_platform_manage_school(p_action text, p_school_id uuid, p_name text, p_slug text, p_city text, p_email text, p_phone text, p_address text, p_is_active boolean)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v1_platform_manage_school`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v1_platform_manage_school",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_action text, p_school_id uuid, p_name text, p_slug text, p_city text, p_email text, p_phone text, p_address text, p_is_active boolean",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v1_record_payment(p_school_id uuid, p_invoice_id uuid, p_amount numeric, p_method text, p_idempotency_key uuid, p_reference text, p_note text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v1_record_payment`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v1_record_payment",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_invoice_id uuid, p_amount numeric, p_method text, p_idempotency_key uuid, p_reference text, p_note text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v1_register_teacher(p_school_id uuid, p_user_id uuid, p_first_name text, p_last_name text, p_specialty text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v1_register_teacher`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v1_register_teacher",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_user_id uuid, p_first_name text, p_last_name text, p_specialty text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v1_save_grade(p_school_id uuid, p_evaluation_id uuid, p_student_id uuid, p_score numeric, p_comment text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v1_save_grade`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v1_save_grade",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_evaluation_id uuid, p_student_id uuid, p_score numeric, p_comment text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v2_platform_execute(p_action text, p_payload jsonb)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v2_platform_execute`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v2_platform_execute",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_action text, p_payload jsonb",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v2_platform_snapshot()` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v2_platform_snapshot`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v2_platform_snapshot",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v3_branding_can_manage(p_school_id uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v3_branding_can_manage`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v3_branding_can_manage",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "p_school_id uuid",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v3_branding_manage(p_school_id uuid, p_action text, p_brand jsonb)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v3_branding_manage`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v3_branding_manage",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_id uuid, p_action text, p_brand jsonb",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v3_branding_public(p_school_slug text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v3_branding_public`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v3_branding_public",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_slug text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v3_submit_saas_prospect(p_school_name text, p_contact_name text, p_contact_email text, p_contact_phone text, p_city text, p_notes text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v3_submit_saas_prospect`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v3_submit_saas_prospect",
+              "schema": "public",
+              "language": "plpgsql",
+              "arguments": "p_school_name text, p_contact_name text, p_contact_email text, p_contact_phone text, p_city text, p_notes text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v4_has_responsibility(p_school uuid, p_code text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v4_has_responsibility`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v4_has_responsibility",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "p_school uuid, p_code text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v4_has_role(p_school uuid, p_roles text[])` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v4_has_role`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v4_has_role",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "p_school uuid, p_roles text[]",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v4_is_management(p_school uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v4_is_management`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v4_is_management",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "p_school uuid",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v4_is_member(p_school uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v4_is_member`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v4_is_member",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "p_school uuid",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v4_is_office_staff(p_school uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v4_is_office_staff`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v4_is_office_staff",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "p_school uuid",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v4_module_enabled(p_school uuid, p_code text)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v4_module_enabled`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v4_module_enabled",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "p_school uuid, p_code text",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v4_roles_for_policy(p_school uuid, p_user uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v4_roles_for_policy`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v4_roles_for_policy",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "p_school uuid, p_user uuid",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v4_teacher_can(p_school uuid, p_class uuid, p_subject uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v4_teacher_can`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v4_teacher_can",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "p_school uuid, p_class uuid, p_subject uuid",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v4_teacher_sees_student(p_school uuid, p_student uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v4_teacher_sees_student`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v4_teacher_sees_student",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "p_school uuid, p_student uuid",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          },
+          {
+            "detail": "Function `public.v4_user_roles(p_school uuid)` can be executed by the `authenticated` role as a `SECURITY DEFINER` function via `/rest/v1/rpc/v4_user_roles`. Revoke `EXECUTE` or switch it to `SECURITY INVOKER` if that is not intentional.",
+            "metadata": {
+              "name": "v4_user_roles",
+              "schema": "public",
+              "language": "sql",
+              "arguments": "p_school uuid",
+              "security_definer": true
+            },
+            "observed_at": "2026-12-06T10:17:45.660Z"
+          }
+        ]
+      },
+      {
+        "name": "auth_leaked_password_protection",
+        "title": "Leaked Password Protection Disabled",
+        "level": "WARN",
+        "facing": "EXTERNAL",
+        "categories": [
+          "SECURITY"
+        ],
+        "description": "Leaked password protection is currently disabled.",
+        "remediation": "https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection",
+        "count": 1,
+        "findings": [
+          {
+            "detail": "Supabase Auth prevents the use of compromised passwords by checking against HaveIBeenPwned.org. Enable this feature to enhance security.",
+            "metadata": {
+              "type": "auth",
+              "entity": "Auth"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+Les alertes advisor sont des indices, pas une preuve de vulnérabilité exploitable. REF-004-E : inventaire SQL publié ; configuration Auth/Data API et tests HTTP/Storage restent non vérifiés.
+
+## 6. REF-004-F à H
+
+En attente : isolation quatre espaces, matrice des écarts, consolidation. NO GO production maintenu.
