@@ -8,7 +8,7 @@ const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 
 const roleSchema = z.object({
   code: z.string().min(2).max(50),
-  name: z.string().min(2).max(100),
+  label: z.string().min(2).max(100),
   origin: z.string().min(2).max(100),
   route: z.string().min(1).max(200),
   is_system: z.coerce.boolean().default(false),
@@ -18,13 +18,13 @@ const roleSchema = z.object({
 const membershipSchema = z.object({
   user_id: z.string().uuid(),
   role_id: z.string().uuid(),
-  class_assignments: z.array(z.string().uuid()).optional(),
-  subject_assignments: z.array(z.string().uuid()).optional(),
+  assigned_class_ids: z.array(z.string().uuid()).optional(),
+  assigned_subject_ids: z.array(z.string().uuid()).optional(),
 });
 
 const delegationSchema = z.object({
   delegate_user_id: z.string().uuid(),
-  permissions: z.array(z.string()).min(1),
+  granted_permissions: z.array(z.string()).min(1),
   reason: z.string().min(5).max(500),
   starts_at: z.string().datetime(),
   ends_at: z.string().datetime().nullable().optional(),
@@ -39,7 +39,7 @@ export async function createRole(formData: FormData) {
 
   const parsed = roleSchema.safeParse({
     code: field(formData, 'code'),
-    name: field(formData, 'name'),
+    label: field(formData, 'name'),
     origin: field(formData, 'origin'),
     route: field(formData, 'route'),
     is_system: field(formData, 'is_system') === 'on',
@@ -89,7 +89,7 @@ export async function updateRole(formData: FormData) {
 
   const parsed = roleSchema.safeParse({
     code: field(formData, 'code'),
-    name: field(formData, 'name'),
+    label: field(formData, 'name'),
     origin: field(formData, 'origin'),
     route: field(formData, 'route'),
     is_system: field(formData, 'is_system') === 'on',
@@ -159,20 +159,14 @@ export async function createMembership(formData: FormData) {
 
   const school_id = field(formData, 'school_id');
 
-  let classAssignments: string[] = [];
-  let subjectAssignments: string[] = [];
-  try {
-    classAssignments = JSON.parse(field(formData, 'class_assignments') || '[]');
-    subjectAssignments = JSON.parse(field(formData, 'subject_assignments') || '[]');
-  } catch {
-    // Ignore
-  }
+  const classAssignments = z.array(z.string().uuid()).parse(formData.getAll('assigned_class_ids'));
+  const subjectAssignments = z.array(z.string().uuid()).parse(formData.getAll('assigned_subject_ids'));
 
   const parsed = membershipSchema.safeParse({
     user_id: field(formData, 'user_id'),
     role_id: field(formData, 'role_id'),
-    class_assignments: classAssignments,
-    subject_assignments: subjectAssignments,
+    assigned_class_ids: classAssignments,
+    assigned_subject_ids: subjectAssignments,
   });
 
   if (!parsed.success) {
@@ -199,22 +193,16 @@ export async function updateMembership(formData: FormData) {
   const school_id = field(formData, 'school_id');
   const id = field(formData, 'id');
 
-  let classAssignments: string[] = [];
-  let subjectAssignments: string[] = [];
-  try {
-    classAssignments = JSON.parse(field(formData, 'class_assignments') || '[]');
-    subjectAssignments = JSON.parse(field(formData, 'subject_assignments') || '[]');
-  } catch {
-    // Ignore
-  }
+  const classAssignments = z.array(z.string().uuid()).parse(formData.getAll('assigned_class_ids'));
+  const subjectAssignments = z.array(z.string().uuid()).parse(formData.getAll('assigned_subject_ids'));
 
   const { error } = await db
     .from('memberships')
     .update({
       role_id: field(formData, 'role_id'),
       status: field(formData, 'status'),
-      class_assignments: classAssignments,
-      subject_assignments: subjectAssignments,
+      assigned_class_ids: classAssignments,
+      assigned_subject_ids: subjectAssignments,
       updated_at: new Date().toISOString(),
     })
     .eq('id', id)
@@ -251,7 +239,7 @@ export async function createDelegation(formData: FormData) {
 
   const parsed = delegationSchema.safeParse({
     delegate_user_id: field(formData, 'delegate_user_id'),
-    permissions: JSON.parse(field(formData, 'permissions') || '[]'),
+    granted_permissions: JSON.parse(field(formData, 'permissions') || '[]'),
     reason: field(formData, 'reason'),
     starts_at: field(formData, 'starts_at'),
     ends_at: field(formData, 'ends_at') || null,
