@@ -7,3 +7,4 @@ export * from './finance';
 export * from './massar';
 export * from './saas';
 export * from './portals';
+export * from './hr-logistics';
