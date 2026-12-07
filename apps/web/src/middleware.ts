@@ -33,6 +33,13 @@ export async function middleware(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return login();
 
+  if (path === '/platform' || path.startsWith('/platform/')) {
+    const { data: isAdmin, error: adminErr } = await supabase.rpc('is_platform_admin');
+    if (adminErr || isAdmin !== true) {
+      return NextResponse.redirect(new URL('/school/dashboard?error=platform_admin_required', request.url));
+    }
+  }
+
   const requiredModule = resolveModuleForPath(path);
   if (requiredModule) {
     const [{ data: isAdmin }, { data: schools }] = await Promise.all([
@@ -40,8 +47,11 @@ export async function middleware(request: NextRequest) {
       supabase.from('schools').select('id, enabled_modules'),
     ]);
     if (isAdmin !== true && Array.isArray(schools) && schools.length > 0) {
-      const anySubscribed = schools.some((s) => isModuleSubscribed(s.enabled_modules as string[] | null, requiredModule));
-      if (!anySubscribed) {
+      const selectedSchoolId = request.nextUrl.searchParams.get('school');
+      const targetSchool = selectedSchoolId
+        ? schools.find((s: { id: string }) => s.id === selectedSchoolId)
+        : schools[0];
+      if (targetSchool && !isModuleSubscribed(targetSchool.enabled_modules as string[] | null, requiredModule)) {
         return NextResponse.redirect(new URL('/school/dashboard?error=module_not_subscribed', request.url));
       }
     }

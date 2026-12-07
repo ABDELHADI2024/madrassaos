@@ -210,20 +210,24 @@ DECLARE
   v_inv RECORD;
   v_plan RECORD;
   v_agr RECORD;
-  v_is_verified TEXT;
 BEGIN
-  v_is_verified := current_setting('app.saas_rpc_verified', true);
+  IF TG_OP = 'INSERT' THEN
+    IF NEW.status IN ('active', 'trial') OR NEW.is_active IS TRUE THEN
+      RAISE EXCEPTION 'SCHOOL_MUST_BE_CREATED_INACTIVE';
+    END IF;
+    NEW.is_active := FALSE;
+    RETURN NEW;
+  END IF;
 
   IF (NEW.status IN ('active', 'trial') OR NEW.is_active = TRUE)
-     AND (OLD.status IS DISTINCT FROM NEW.status OR OLD.is_active IS DISTINCT FROM NEW.is_active)
-     AND COALESCE(v_is_verified, '') <> 'true' THEN
+     AND (OLD.status IS DISTINCT FROM NEW.status OR OLD.is_active IS DISTINCT FROM NEW.is_active OR OLD.enabled_modules IS DISTINCT FROM NEW.enabled_modules) THEN
 
     SELECT * INTO v_sub
       FROM public.saas_subscriptions
      WHERE school_id = NEW.id AND status <> 'cancelled'
      ORDER BY created_at DESC LIMIT 1;
 
-    IF NOT FOUND OR v_sub.ends_on < CURRENT_DATE THEN
+    IF NOT FOUND OR v_sub.starts_on > CURRENT_DATE OR v_sub.ends_on < CURRENT_DATE OR v_sub.ends_on <= v_sub.starts_on THEN
       RAISE EXCEPTION 'SCHOOL_ACTIVATION_REQUIRES_VALID_SUBSCRIPTION';
     END IF;
 
@@ -235,6 +239,16 @@ BEGIN
     END IF;
 
     SELECT * INTO v_plan FROM public.saas_plans WHERE id = v_sub.plan_id;
+    IF NOT FOUND THEN RAISE EXCEPTION 'SAAS_PLAN_NOT_FOUND'; END IF;
+    IF NOT v_plan.is_trial_plan AND v_sub.agreement_id IS NULL THEN
+      RAISE EXCEPTION 'PAID_ACTIVATION_REQUIRES_AGREEMENT';
+    END IF;
+    IF (NEW.status = 'trial') IS DISTINCT FROM v_plan.is_trial_plan THEN
+      RAISE EXCEPTION 'SCHOOL_STATUS_PLAN_MISMATCH';
+    END IF;
+    IF v_sub.agreement_id IS NOT NULL AND (v_agr.school_id IS DISTINCT FROM NEW.id OR v_agr.plan_id IS DISTINCT FROM v_sub.plan_id OR NOT ((ARRAY['M01','M02']::TEXT[] || v_agr.included_modules || v_agr.optional_modules) @> NEW.enabled_modules)) THEN
+      RAISE EXCEPTION 'SCHOOL_AGREEMENT_MISMATCH';
+    END IF;
     SELECT * INTO v_inv
       FROM public.saas_invoices
      WHERE subscription_id = v_sub.id
@@ -259,7 +273,7 @@ $$;
 
 DROP TRIGGER IF EXISTS trg_schools_status_guard ON public.schools;
 CREATE TRIGGER trg_schools_status_guard
-  BEFORE UPDATE ON public.schools
+  BEFORE INSERT OR UPDATE ON public.schools
   FOR EACH ROW EXECUTE FUNCTION public.tg_guard_school_activation();
 
 -- 8. Helper to safely resolve profile id for audit_logs
@@ -315,7 +329,7 @@ BEGIN
     IF NOT FOUND THEN
       RAISE EXCEPTION 'SUBSCRIPTION_REQUIRED';
     END IF;
-    IF v_sub.ends_on < CURRENT_DATE OR v_sub.ends_on <= v_sub.starts_on THEN
+    IF v_sub.starts_on > CURRENT_DATE OR v_sub.ends_on < CURRENT_DATE OR v_sub.ends_on <= v_sub.starts_on THEN
       RAISE EXCEPTION 'SUBSCRIPTION_DATES_INVALID_OR_EXPIRED';
     END IF;
 
@@ -324,7 +338,7 @@ BEGIN
       IF NOT FOUND OR v_agr.status <> 'validated' THEN
         RAISE EXCEPTION 'AGREEMENT_NOT_VALIDATED';
       END IF;
-      IF NOT ((v_agr.included_modules || v_agr.optional_modules) @> COALESCE(v_school.enabled_modules, ARRAY[]::TEXT[])) THEN
+      IF NOT ((ARRAY['M01','M02']::TEXT[] || v_agr.included_modules || v_agr.optional_modules) @> COALESCE(v_school.enabled_modules, ARRAY[]::TEXT[])) THEN
         RAISE EXCEPTION 'SCHOOL_MODULES_EXCEED_AGREEMENT';
       END IF;
     END IF;
@@ -355,8 +369,6 @@ BEGIN
   ELSE
     v_mode := p_next_status::text;
   END IF;
-
-  PERFORM set_config('app.saas_rpc_verified', 'true', true);
 
   UPDATE public.schools
      SET status = p_next_status,
@@ -497,6 +509,14 @@ BEGIN
          status = v_new_status
    WHERE id = p_invoice_id;
 
+  IF v_new_status = 'paid' AND v_inv.subscription_id IS NOT NULL THEN
+    UPDATE public.saas_subscriptions
+       SET status = 'active'::public.subscription_status,
+           updated_at = NOW()
+     WHERE id = v_inv.subscription_id
+       AND status = 'suspended';
+  END IF;
+
   INSERT INTO public.audit_logs (domain, school_id, actor_user_id, action_code, entity_type, entity_id, metadata)
   VALUES (
     'saas',
@@ -546,6 +566,7 @@ DECLARE
   v_sub_id UUID;
   v_inv_id UUID;
   v_inv_num TEXT;
+  v_inv_seq TEXT;
   v_amount INTEGER;
   v_currency CHAR(3);
   v_actor UUID;
@@ -558,7 +579,8 @@ BEGIN
     RAISE EXCEPTION 'INVALID_SUBSCRIPTION_DATES';
   END IF;
 
-  IF NOT EXISTS (SELECT 1 FROM public.schools WHERE id = p_school_id) THEN
+  PERFORM 1 FROM public.schools WHERE id = p_school_id FOR UPDATE;
+  IF NOT FOUND THEN
     RAISE EXCEPTION 'SCHOOL_NOT_FOUND';
   END IF;
 
@@ -571,9 +593,12 @@ BEGIN
   v_amount := CASE WHEN v_plan.is_trial_plan THEN 0 ELSE v_plan.price_cents END;
 
   IF p_agreement_id IS NOT NULL THEN
-    SELECT * INTO v_agr FROM public.saas_commercial_agreements WHERE id = p_agreement_id FOR SHARE;
+    SELECT * INTO v_agr FROM public.saas_commercial_agreements WHERE id = p_agreement_id FOR UPDATE;
     IF NOT FOUND OR v_agr.status <> 'validated' THEN
       RAISE EXCEPTION 'AGREEMENT_NOT_FOUND_OR_NOT_VALIDATED';
+    END IF;
+    IF v_agr.plan_id IS DISTINCT FROM p_plan_id OR v_agr.starts_on IS DISTINCT FROM p_starts_on OR v_agr.ends_on IS DISTINCT FROM p_ends_on THEN
+      RAISE EXCEPTION 'AGREEMENT_PLAN_OR_DATES_MISMATCH';
     END IF;
     IF v_agr.school_id IS NOT NULL AND v_agr.school_id <> p_school_id THEN
       RAISE EXCEPTION 'AGREEMENT_SCHOOL_MISMATCH';
@@ -589,6 +614,9 @@ BEGIN
      WHERE id = p_school_id;
   END IF;
 
+  IF NOT v_plan.is_trial_plan AND p_agreement_id IS NULL THEN
+    RAISE EXCEPTION 'PAID_SUBSCRIPTION_REQUIRES_AGREEMENT';
+  END IF;
   IF NOT v_plan.is_trial_plan AND v_amount <= 0 THEN
     RAISE EXCEPTION 'NON_TRIAL_REQUIRES_POSITIVE_AMOUNT';
   END IF;
@@ -599,12 +627,13 @@ BEGIN
   )
   VALUES (
     p_school_id, p_plan_id, p_agreement_id,
-    CASE WHEN v_plan.is_trial_plan THEN 'trial'::public.subscription_status ELSE 'active'::public.subscription_status END,
+    CASE WHEN v_plan.is_trial_plan THEN 'trial'::public.subscription_status ELSE 'suspended'::public.subscription_status END,
     p_starts_on, p_ends_on, true, v_currency, v_amount
   )
   RETURNING id INTO v_sub_id;
 
-  v_inv_num := 'SAAS-' || to_char(CURRENT_DATE, 'YYYY') || '-' || lpad(nextval('public.saas_invoice_number_seq')::text, 6, '0');
+  v_inv_seq := nextval('public.saas_invoice_number_seq')::text;
+  v_inv_num := 'SAAS-' || to_char(CURRENT_DATE, 'YYYY') || '-' || lpad(v_inv_seq, greatest(6, length(v_inv_seq)), '0');
 
   INSERT INTO public.saas_invoices (
     school_id, subscription_id, agreement_id, invoice_number,
@@ -685,6 +714,9 @@ BEGIN
     IF NOT FOUND OR v_agr.status <> 'validated' THEN
       RAISE EXCEPTION 'AGREEMENT_MUST_BE_VALIDATED';
     END IF;
+    IF v_agr.prospect_id IS DISTINCT FROM p_prospect_id OR v_agr.school_id IS NOT NULL THEN
+      RAISE EXCEPTION 'AGREEMENT_PROSPECT_OR_SCHOOL_MISMATCH';
+    END IF;
     v_modules := ARRAY(SELECT DISTINCT unnest(ARRAY['M01','M02']::TEXT[] || v_agr.included_modules || v_agr.optional_modules));
   END IF;
 
@@ -763,11 +795,14 @@ BEGIN
     IF auth.uid() IS NULL OR p_accepted_user_id IS DISTINCT FROM auth.uid() THEN
       RAISE EXCEPTION 'FORBIDDEN_ACCEPT_SELF_ONLY';
     END IF;
+    IF NOT EXISTS (SELECT 1 FROM auth.users u WHERE u.id = auth.uid() AND lower(btrim(u.email)) = v_email AND u.email_confirmed_at IS NOT NULL) THEN
+      RAISE EXCEPTION 'INVITATION_EMAIL_MISMATCH_OR_UNVERIFIED';
+    END IF;
   ELSE
     RAISE EXCEPTION 'UNKNOWN_INVITATION_ACTION';
   END IF;
 
-  SELECT * INTO v_school FROM public.schools WHERE id = p_school_id;
+  SELECT * INTO v_school FROM public.schools WHERE id = p_school_id FOR UPDATE;
   IF NOT FOUND THEN
     RAISE EXCEPTION 'SCHOOL_NOT_FOUND';
   END IF;
@@ -775,7 +810,7 @@ BEGIN
   IF p_action <> 'revoke' THEN
     IF v_school.status = 'trial' THEN
       SELECT * INTO v_sub FROM public.saas_subscriptions WHERE school_id = p_school_id AND status = 'trial' ORDER BY created_at DESC LIMIT 1;
-      IF NOT FOUND OR v_sub.ends_on < CURRENT_DATE THEN
+      IF NOT FOUND OR v_sub.starts_on > CURRENT_DATE OR v_sub.ends_on < CURRENT_DATE THEN
         RAISE EXCEPTION 'TRIAL_EXPIRED_CANNOT_INVITE';
       END IF;
     ELSIF v_school.status <> 'active' THEN
@@ -784,13 +819,30 @@ BEGIN
   END IF;
 
   SELECT * INTO v_inv FROM public.saas_owner_invitations WHERE school_id = p_school_id AND email = v_email FOR UPDATE;
+  IF p_action = 'accept' THEN
+    IF v_inv.id IS NULL OR v_inv.status <> 'sent' OR v_inv.sent_at IS NULL THEN
+      RAISE EXCEPTION 'INVITATION_NOT_ACCEPTABLE';
+    END IF;
+    IF v_inv.expires_at IS NOT NULL AND v_inv.expires_at < NOW() THEN
+      UPDATE public.saas_owner_invitations SET status = 'expired' WHERE id = v_inv.id;
+      RETURN jsonb_build_object('invitation_id', v_inv.id, 'status', 'expired', 'error', 'INVITATION_EXPIRED');
+    END IF;
+    INSERT INTO public.profiles (id, school_id, role, first_name, last_name, email, full_name)
+    VALUES (auth.uid(), p_school_id, 'school_admin', v_inv.first_name, v_inv.last_name, v_email,
+            btrim(v_inv.first_name || ' ' || v_inv.last_name))
+    ON CONFLICT (id) DO NOTHING;
+  END IF;
   v_actor := public._saas_actor_profile_id();
 
+  IF p_action IN ('prepare', 'mark_sent', 'resend') AND v_school.owner_user_id IS NOT NULL THEN
+    RAISE EXCEPTION 'SCHOOL_OWNER_ALREADY_ASSIGNED';
+  END IF;
+
   IF p_action = 'prepare' THEN
-    IF FOUND AND v_inv.status IN ('accepted', 'revoked') THEN
+    IF v_inv.id IS NOT NULL AND v_inv.status IN ('accepted', 'revoked') THEN
       RAISE EXCEPTION 'INVITATION_TERMINAL_STATE_CANNOT_REPREPARE';
     END IF;
-    IF NOT FOUND THEN
+    IF v_inv.id IS NULL THEN
       INSERT INTO public.saas_owner_invitations (school_id, email, first_name, last_name, status, invited_by, expires_at)
       VALUES (p_school_id, v_email, COALESCE(p_first_name, ''), COALESCE(p_last_name, ''), 'pending', v_actor, NOW() + INTERVAL '7 days')
       RETURNING * INTO v_inv;
@@ -803,7 +855,7 @@ BEGIN
       RETURNING * INTO v_inv;
     END IF;
   ELSIF p_action IN ('mark_sent', 'resend') THEN
-    IF NOT FOUND THEN
+    IF v_inv.id IS NULL THEN
       RAISE EXCEPTION 'INVITATION_NOT_FOUND';
     END IF;
     IF v_inv.status IN ('accepted', 'revoked') THEN
@@ -828,12 +880,16 @@ BEGIN
      WHERE id = v_inv.id
     RETURNING * INTO v_inv;
   ELSIF p_action = 'accept' THEN
-    IF NOT FOUND OR v_inv.status NOT IN ('pending', 'sent') THEN
+    IF v_inv.id IS NULL OR v_inv.status <> 'sent' OR v_inv.sent_at IS NULL THEN
       RAISE EXCEPTION 'INVITATION_NOT_ACCEPTABLE';
     END IF;
     IF v_inv.expires_at IS NOT NULL AND v_inv.expires_at < NOW() THEN
       UPDATE public.saas_owner_invitations SET status = 'expired' WHERE id = v_inv.id;
-      RAISE EXCEPTION 'INVITATION_EXPIRED';
+      RETURN jsonb_build_object('invitation_id', v_inv.id, 'status', 'expired', 'error', 'INVITATION_EXPIRED');
+    END IF;
+
+    IF v_school.owner_user_id IS NOT NULL AND v_school.owner_user_id IS DISTINCT FROM p_accepted_user_id THEN
+      RAISE EXCEPTION 'SCHOOL_ALREADY_HAS_OWNER';
     END IF;
 
     UPDATE public.saas_owner_invitations
@@ -841,14 +897,21 @@ BEGIN
      WHERE id = v_inv.id
     RETURNING * INTO v_inv;
 
-    PERFORM set_config('app.saas_rpc_verified', 'true', true);
-    UPDATE public.schools SET owner_user_id = p_accepted_user_id WHERE id = p_school_id;
+    UPDATE public.schools SET owner_user_id = p_accepted_user_id
+     WHERE id = p_school_id AND (owner_user_id IS NULL OR owner_user_id = p_accepted_user_id);
+    IF NOT FOUND THEN
+      RAISE EXCEPTION 'SCHOOL_OWNER_ALREADY_ASSIGNED';
+    END IF;
 
     SELECT id INTO v_owner_role_id FROM public.school_roles WHERE school_id = p_school_id AND code = 'owner' LIMIT 1;
-    IF v_owner_role_id IS NOT NULL THEN
-      INSERT INTO public.memberships (school_id, user_id, role_id, status)
-      VALUES (p_school_id, p_accepted_user_id, v_owner_role_id, 'active')
-      ON CONFLICT DO NOTHING;
+    IF v_owner_role_id IS NULL THEN
+      RAISE EXCEPTION 'OWNER_ROLE_NOT_CONFIGURED';
+    END IF;
+    INSERT INTO public.memberships (school_id, user_id, role_id, status)
+    VALUES (p_school_id, p_accepted_user_id, v_owner_role_id, 'active')
+    ON CONFLICT DO NOTHING;
+    IF NOT EXISTS (SELECT 1 FROM public.memberships WHERE school_id = p_school_id AND user_id = p_accepted_user_id AND role_id = v_owner_role_id AND status = 'active') THEN
+      RAISE EXCEPTION 'OWNER_MEMBERSHIP_NOT_ACTIVE';
     END IF;
   END IF;
 
@@ -863,18 +926,167 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.tg_block_commercial_history_mutation() FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.tg_guard_owner_invitation_transition() FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.tg_guard_school_activation() FROM PUBLIC;
-REVOKE ALL ON FUNCTION public._saas_actor_profile_id() FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.saas_transition_school_status(UUID, public.school_status, TEXT) FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.saas_record_payment(UUID, INTEGER, CHAR(3), public.payment_method, TEXT, TEXT) FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.saas_create_subscription_with_invoice(UUID, UUID, DATE, DATE, UUID, CHAR(3)) FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.saas_convert_prospect_to_school(UUID, TEXT, TEXT, TEXT, UUID) FROM PUBLIC;
-REVOKE ALL ON FUNCTION public.saas_manage_owner_invitation(TEXT, UUID, TEXT, TEXT, TEXT, UUID) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.tg_block_commercial_history_mutation() FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.tg_guard_owner_invitation_transition() FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.tg_guard_school_activation() FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public._saas_actor_profile_id() FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.saas_transition_school_status(UUID, public.school_status, TEXT) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.saas_record_payment(UUID, INTEGER, CHAR(3), public.payment_method, TEXT, TEXT) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.saas_create_subscription_with_invoice(UUID, UUID, DATE, DATE, UUID, CHAR(3)) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.saas_convert_prospect_to_school(UUID, TEXT, TEXT, TEXT, UUID) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.saas_manage_owner_invitation(TEXT, UUID, TEXT, TEXT, TEXT, UUID) FROM PUBLIC, anon;
 
 GRANT EXECUTE ON FUNCTION public.saas_transition_school_status(UUID, public.school_status, TEXT) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.saas_record_payment(UUID, INTEGER, CHAR(3), public.payment_method, TEXT, TEXT) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.saas_create_subscription_with_invoice(UUID, UUID, DATE, DATE, UUID, CHAR(3)) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.saas_convert_prospect_to_school(UUID, TEXT, TEXT, TEXT, UUID) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.saas_manage_owner_invitation(TEXT, UUID, TEXT, TEXT, TEXT, UUID) TO authenticated;
+
+-- CTO 03: provision the mandatory owner role for newly created schools.
+CREATE OR REPLACE FUNCTION public.tg_seed_school_owner_role()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+BEGIN
+  INSERT INTO public.school_roles (school_id, code, origin, route, label, is_sensitive)
+  VALUES (NEW.id, 'owner', 'system', '/school/dashboard', 'Propriétaire / Fondateur', TRUE)
+  ON CONFLICT DO NOTHING;
+  RETURN NEW;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.tg_seed_school_owner_role() FROM PUBLIC, anon, authenticated;
+DROP TRIGGER IF EXISTS trg_seed_school_owner_role ON public.schools;
+CREATE TRIGGER trg_seed_school_owner_role AFTER INSERT ON public.schools
+FOR EACH ROW EXECUTE FUNCTION public.tg_seed_school_owner_role();
+
+-- Auto-seed canonical system roles for every new school (ANO-01)
+CREATE OR REPLACE FUNCTION public.tg_seed_default_school_roles()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+BEGIN
+  INSERT INTO public.school_roles (school_id, code, origin, route, label, is_sensitive)
+  VALUES
+    (NEW.id, 'owner', 'system', '/school/dashboard', 'Propriétaire / Fondateur', TRUE),
+    (NEW.id, 'director', 'system', '/school/dashboard', 'Directeur Général', TRUE),
+    (NEW.id, 'pedagogic_director', 'system', '/school/academics', 'Directeur Pédagogique', FALSE),
+    (NEW.id, 'school_admin', 'system', '/school/workspace', 'Administration & Secrétariat', FALSE),
+    (NEW.id, 'finance', 'system', '/school/finance', 'Direction Financière / Économat', TRUE),
+    (NEW.id, 'teacher', 'system', '/portal/teacher', 'Enseignant', FALSE),
+    (NEW.id, 'parent', 'system', '/portal/parent', 'Parent / Tuteur', FALSE),
+    (NEW.id, 'student', 'system', '/portal/student', 'Élève', FALSE)
+  ON CONFLICT (school_id, code) DO NOTHING;
+
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_schools_seed_default_roles ON public.schools;
+CREATE TRIGGER trg_schools_seed_default_roles
+  AFTER INSERT ON public.schools
+  FOR EACH ROW EXECUTE FUNCTION public.tg_seed_default_school_roles();
+
+REVOKE ALL ON FUNCTION public.tg_seed_default_school_roles() FROM PUBLIC;
+
+-- Backfill canonical system roles for any existing schools missing them
+INSERT INTO public.school_roles (school_id, code, origin, route, label, is_sensitive)
+SELECT s.id, r.code, 'system', r.route, r.label, r.is_sensitive
+FROM public.schools s
+CROSS JOIN (VALUES
+  ('owner', '/school/dashboard', 'Propriétaire / Fondateur', TRUE),
+  ('director', '/school/dashboard', 'Directeur Général', TRUE),
+  ('pedagogic_director', '/school/academics', 'Directeur Pédagogique', FALSE),
+  ('school_admin', '/school/workspace', 'Administration & Secrétariat', FALSE),
+  ('finance', '/school/finance', 'Direction Financière / Économat', TRUE),
+  ('teacher', '/portal/teacher', 'Enseignant', FALSE),
+  ('parent', '/portal/parent', 'Parent / Tuteur', FALSE),
+  ('student', '/portal/student', 'Élève', FALSE)
+) AS r(code, route, label, is_sensitive)
+ON CONFLICT (school_id, code) DO NOTHING;
+
+-- CTO 03: financial writes are restricted to checked transactional RPCs.
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON public.saas_subscriptions, public.saas_invoices, public.saas_payments, public.saas_owner_invitations FROM PUBLIC, anon, authenticated;
+DROP POLICY IF EXISTS v3_saas_subscriptions_access ON public.saas_subscriptions;
+CREATE POLICY v3_saas_subscriptions_read ON public.saas_subscriptions FOR SELECT TO authenticated USING (public.is_platform_admin() OR public.is_school_owner(school_id));
+DROP POLICY IF EXISTS v3_saas_invoices_access ON public.saas_invoices;
+CREATE POLICY v3_saas_invoices_read ON public.saas_invoices FOR SELECT TO authenticated USING (public.is_platform_admin() OR public.is_school_owner(school_id));
+DROP POLICY IF EXISTS v3_saas_payments_admin ON public.saas_payments;
+CREATE POLICY v3_saas_payments_read ON public.saas_payments FOR SELECT TO authenticated USING (public.is_platform_admin());
+DROP POLICY IF EXISTS saas_owner_invitations_insert ON public.saas_owner_invitations;
+DROP POLICY IF EXISTS saas_owner_invitations_update ON public.saas_owner_invitations;
+GRANT SELECT ON public.saas_subscriptions, public.saas_invoices, public.saas_payments, public.saas_owner_invitations TO authenticated;
+
+-- Protect commercial fields even when historical school UPDATE policies allow a row.
+-- SECURITY INVOKER preserves the effective role of the calling statement.
+CREATE OR REPLACE FUNCTION public.tg_guard_school_commercial_fields()
+RETURNS trigger LANGUAGE plpgsql SECURITY INVOKER SET search_path = '' AS $$
+BEGIN
+  IF current_user IN ('authenticated', 'anon') THEN
+    IF OLD.status IS DISTINCT FROM NEW.status OR OLD.is_active IS DISTINCT FROM NEW.is_active
+       OR OLD.owner_user_id IS DISTINCT FROM NEW.owner_user_id
+       OR OLD.enabled_modules IS DISTINCT FROM NEW.enabled_modules THEN
+      RAISE EXCEPTION 'SCHOOL_COMMERCIAL_FIELDS_REQUIRE_RPC';
+    END IF;
+  END IF;
+  RETURN NEW;
+END;
+$$;
+REVOKE ALL ON FUNCTION public.tg_guard_school_commercial_fields() FROM PUBLIC, anon, authenticated;
+DROP TRIGGER IF EXISTS trg_school_commercial_fields ON public.schools;
+CREATE TRIGGER trg_school_commercial_fields BEFORE UPDATE ON public.schools
+FOR EACH ROW EXECUTE FUNCTION public.tg_guard_school_commercial_fields();
+
+CREATE OR REPLACE FUNCTION public.saas_update_school_modules(p_school_id uuid, p_modules text[])
+RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
+DECLARE v_school public.schools%ROWTYPE; v_allowed text[]; v_modules text[];
+BEGIN
+  IF auth.uid() IS NULL OR NOT public.is_platform_admin() THEN RAISE EXCEPTION 'FORBIDDEN_PLATFORM_ADMIN_REQUIRED'; END IF;
+  SELECT * INTO v_school FROM public.schools WHERE id=p_school_id FOR UPDATE;
+  IF NOT FOUND THEN RAISE EXCEPTION 'SCHOOL_NOT_FOUND'; END IF;
+  IF v_school.status='archived' THEN RAISE EXCEPTION 'SCHOOL_ARCHIVED'; END IF;
+  SELECT ARRAY['M01','M02']::text[] || a.included_modules || a.optional_modules INTO v_allowed
+    FROM public.saas_subscriptions s JOIN public.saas_commercial_agreements a ON a.id=s.agreement_id
+    WHERE s.school_id=p_school_id AND a.school_id=p_school_id AND a.status='validated' AND s.status<>'cancelled'
+    ORDER BY s.created_at DESC LIMIT 1;
+  IF v_allowed IS NULL THEN RAISE EXCEPTION 'VALIDATED_AGREEMENT_REQUIRED'; END IF;
+  SELECT ARRAY(SELECT DISTINCT m FROM unnest(ARRAY['M01','M02']::text[] || coalesce(p_modules,ARRAY[]::text[])) AS t(m) ORDER BY m) INTO v_modules;
+  IF NOT (v_allowed @> v_modules) THEN RAISE EXCEPTION 'MODULES_OUTSIDE_AGREEMENT'; END IF;
+  UPDATE public.schools SET enabled_modules=v_modules WHERE id=p_school_id;
+  INSERT INTO public.audit_logs(domain,school_id,actor_user_id,action_code,entity_type,entity_id,metadata)
+  VALUES ('saas',p_school_id,public._saas_actor_profile_id(),'SAAS_SCHOOL_MODULES_UPDATED','school',p_school_id::text,jsonb_build_object('enabled_modules',v_modules));
+END;
+$$;
+REVOKE ALL ON FUNCTION public.saas_update_school_modules(uuid,text[]) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.saas_update_school_modules(uuid,text[]) TO authenticated;
+
+-- RLS Hardening (ANO-04, ANO-05)
+-- ANO-04: Prevent owners from directly updating public.schools outside controlled RPCs
+DROP POLICY IF EXISTS v3_schools_owner_update ON public.schools;
+
+-- ANO-05: Replace broad FOR ALL policies on historical SaaS tables with granular / RPC-only policies
+DROP POLICY IF EXISTS v3_saas_prospects_admin ON public.saas_prospects;
+CREATE POLICY v4_saas_prospects_select ON public.saas_prospects
+  FOR SELECT TO authenticated
+  USING (public.is_platform_admin());
+CREATE POLICY v4_saas_prospects_insert ON public.saas_prospects
+  FOR INSERT TO authenticated
+  WITH CHECK (public.is_platform_admin());
+CREATE POLICY v4_saas_prospects_update ON public.saas_prospects
+  FOR UPDATE TO authenticated
+  USING (public.is_platform_admin())
+  WITH CHECK (public.is_platform_admin());
+
+DROP POLICY IF EXISTS v3_saas_subscriptions_access ON public.saas_subscriptions;
+CREATE POLICY v4_saas_subscriptions_select ON public.saas_subscriptions
+  FOR SELECT TO authenticated
+  USING (public.is_platform_admin() OR public.is_school_owner(school_id));
+
+DROP POLICY IF EXISTS v3_saas_invoices_access ON public.saas_invoices;
+CREATE POLICY v4_saas_invoices_select ON public.saas_invoices
+  FOR SELECT TO authenticated
+  USING (public.is_platform_admin() OR public.is_school_owner(school_id));
+
+DROP POLICY IF EXISTS v3_saas_payments_admin ON public.saas_payments;
+CREATE POLICY v4_saas_payments_select ON public.saas_payments
+  FOR SELECT TO authenticated
+  USING (public.is_platform_admin());

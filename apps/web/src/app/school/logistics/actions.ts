@@ -1,299 +1,314 @@
 'use server';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
-import { redirect } from 'next/navigation';
+
+import { requireSchoolPermission } from '@/lib/rbac';
+import { computeStockAfterMovement, hasTransportCapacity } from '@sms-pro/domain';
 import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
 import { z } from 'zod';
 
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 
-const transportRouteSchema = z.object({
-  code: z.string().min(1).max(20),
-  name: z.string().min(2).max(100),
-  driver_user_id: z.string().uuid().nullable().optional(),
-  vehicle_plate: z.string().max(20).nullable().optional(),
-  capacity: z.coerce.number().int().positive().default(24),
-});
+function assertModuleEnabled(enabledModules: string[] | null | undefined, code: string) {
+  if (Array.isArray(enabledModules) && !enabledModules.includes(code)) {
+    throw new Error(`MODULE_DISABLED:${code}`);
+  }
+}
 
-const transportEnrollmentSchema = z.object({
-  route_id: z.string().uuid(),
-  student_id: z.string().uuid(),
-  stop_name: z.string().min(1).max(100),
-});
-
-const canteenMenuSchema = z.object({
-  menu_date: z.string().date(),
-  title: z.string().min(2).max(200),
-  allergens: z.string().optional(),
-  capacity: z.coerce.number().int().positive().default(150),
-});
-
-const canteenReservationSchema = z.object({
-  menu_id: z.string().uuid(),
-  student_id: z.string().uuid(),
-});
-
-const libraryBookSchema = z.object({
-  isbn: z.string().max(20).nullable().optional(),
-  title: z.string().min(2).max(200),
-  author: z.string().max(200).nullable().optional(),
-  total_copies: z.coerce.number().int().nonnegative().default(1),
-});
-
-const libraryLoanSchema = z.object({
-  book_id: z.string().uuid(),
-  student_id: z.string().uuid(),
-  due_on: z.string().date(),
-});
+function redirectLog(path: string, schoolId: string, extra: { saved?: string; error?: string }): never {
+  const sp = new URLSearchParams();
+  if (schoolId) sp.set('school', schoolId);
+  if (extra.saved) sp.set('saved', extra.saved);
+  if (extra.error) sp.set('error', extra.error);
+  redirect(`${path}?${sp.toString()}`);
+}
 
 export async function createTransportRoute(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
+  const { db, school } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+  assertModuleEnabled(school.enabled_modules, 'M07');
 
-  const parsed = transportRouteSchema.safeParse({
+  const schema = z.object({
+    code: z.string().min(1).max(20),
+    label: z.string().min(2).max(100),
+    driver_name: z.string().max(100).nullable().optional(),
+    vehicle_plate: z.string().max(20).nullable().optional(),
+    capacity: z.coerce.number().int().positive().default(30),
+  });
+
+  const parsed = schema.safeParse({
     code: field(formData, 'code'),
-    name: field(formData, 'name'),
-    driver_user_id: field(formData, 'driver_user_id') || null,
+    label: field(formData, 'label'),
+    driver_name: field(formData, 'driver_name') || null,
     vehicle_plate: field(formData, 'vehicle_plate') || null,
-    capacity: field(formData, 'capacity'),
+    capacity: field(formData, 'capacity') || 30,
   });
 
   if (!parsed.success) {
-    redirect('/school/logistics/transport?school=' + encodeURIComponent(school_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
+    redirectLog('/school/logistics/transport', school_id, {
+      error: parsed.error.errors.map((e) => e.message).join(', '),
+    });
   }
 
-  const { error } = await db
-    .from('transport_routes')
-    .insert({ school_id, ...parsed.data });
-
+  const { error } = await db.from('transport_routes').insert({ school_id, ...parsed.data });
   revalidatePath('/school/logistics/transport');
-  redirect('/school/logistics/transport?school=' + encodeURIComponent(school_id) + (error ? '&error=1' : '&saved=1'));
+  redirectLog('/school/logistics/transport', school_id, error ? { error: error.message } : { saved: '1' });
 }
 
 export async function createTransportEnrollment(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
+  const { db, school } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+  assertModuleEnabled(school.enabled_modules, 'M07');
 
-  const parsed = transportEnrollmentSchema.safeParse({
-    route_id: field(formData, 'route_id'),
-    student_id: field(formData, 'student_id'),
-    stop_name: field(formData, 'stop_name'),
-  });
+  const route_id = field(formData, 'route_id');
+  const student_id = field(formData, 'student_id');
+  const stop_name = field(formData, 'stop_name');
 
-  if (!parsed.success) {
-    redirect('/school/logistics/transport/enrollments?school=' + encodeURIComponent(school_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
+  if (!route_id || !student_id || !stop_name) {
+    redirectLog('/school/logistics/transport', school_id, { error: 'Circuit, élève et arrêt requis' });
+  }
+
+  const [{ data: route }, { count }] = await Promise.all([
+    db.from('transport_routes').select('capacity').eq('id', route_id).eq('school_id', school_id).maybeSingle(),
+    db
+      .from('transport_enrollments')
+      .select('id', { count: 'exact', head: true })
+      .eq('school_id', school_id)
+      .eq('route_id', route_id)
+      .eq('active', true),
+  ]);
+
+  if (!route || !hasTransportCapacity(count ?? 0, route.capacity)) {
+    redirectLog('/school/logistics/transport', school_id, { error: 'Capacité du circuit atteinte' });
   }
 
   const { error } = await db
     .from('transport_enrollments')
-    .upsert({ school_id, ...parsed.data }, { onConflict: 'route_id,student_id' });
-
-  revalidatePath('/school/logistics/transport/enrollments');
-  redirect('/school/logistics/transport/enrollments?school=' + encodeURIComponent(school_id) + (error ? '&error=1' : '&saved=1'));
-}
-
-export async function recordBoarding(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
-  const school_id = field(formData, 'school_id');
-  const route_id = field(formData, 'route_id');
-  const student_id = field(formData, 'student_id');
-  const direction = field(formData, 'direction') as 'boarding' | 'alighting';
-
-  // This would typically create a boarding record in a separate table
-  // For now, we'll log it as a message or task
-  const { error } = await db
-    .from('school_tasks')
-    .insert({
-      school_id,
-      title: `Boarding: ${direction}`,
-      description: `Student ${student_id} ${direction} on route ${route_id}`,
-      assigned_to: user.id,
-      status: 'done',
-      created_by: user.id,
-    });
+    .upsert({ school_id, route_id, student_id, stop_name, active: true }, { onConflict: 'route_id,student_id' });
 
   revalidatePath('/school/logistics/transport');
-  redirect('/school/logistics/transport?school=' + encodeURIComponent(school_id) + (error ? '&error=1' : '&saved=1'));
+  redirectLog('/school/logistics/transport', school_id, error ? { error: error.message } : { saved: '1' });
 }
 
 export async function createCanteenMenu(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
+  const { db, school } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+  assertModuleEnabled(school.enabled_modules, 'M08');
 
-  const parsed = canteenMenuSchema.safeParse({
-    menu_date: field(formData, 'menu_date'),
-    title: field(formData, 'title'),
-    allergens: field(formData, 'allergens') || null,
-    capacity: field(formData, 'capacity'),
-  });
+  const menu_date = field(formData, 'menu_date');
+  const title = field(formData, 'title');
+  const itemsRaw = field(formData, 'items');
+  const items = itemsRaw ? itemsRaw.split(',').map((s) => s.trim()).filter(Boolean) : [];
 
-  if (!parsed.success) {
-    redirect('/school/logistics/canteen?school=' + encodeURIComponent(school_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
+  if (!menu_date || title.length < 2) {
+    redirectLog('/school/logistics/canteen', school_id, { error: 'Date et titre requis' });
   }
 
-  const { error } = await db
-    .from('canteen_menus')
-    .insert({ school_id, ...parsed.data });
+  const { error } = await db.from('canteen_menus').upsert(
+    { school_id, menu_date, title, items },
+    { onConflict: 'school_id,menu_date' }
+  );
 
   revalidatePath('/school/logistics/canteen');
-  redirect('/school/logistics/canteen?school=' + encodeURIComponent(school_id) + (error ? '&error=1' : '&saved=1'));
+  redirectLog('/school/logistics/canteen', school_id, error ? { error: error.message } : { saved: '1' });
 }
 
 export async function createCanteenReservation(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
+  const { db, school } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+  assertModuleEnabled(school.enabled_modules, 'M08');
 
-  const parsed = canteenReservationSchema.safeParse({
-    menu_id: field(formData, 'menu_id'),
-    student_id: field(formData, 'student_id'),
-  });
+  const student_id = field(formData, 'student_id');
+  const service_date = field(formData, 'service_date');
 
-  if (!parsed.success) {
-    redirect('/school/logistics/canteen/reservations?school=' + encodeURIComponent(school_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
+  if (!student_id || !service_date) {
+    redirectLog('/school/logistics/canteen', school_id, { error: 'Élève et date requis' });
   }
 
   const { error } = await db
     .from('canteen_reservations')
-    .upsert({ school_id, ...parsed.data, consumed: false }, { onConflict: 'menu_id,student_id' });
+    .upsert({ school_id, student_id, service_date, status: 'reserved' }, { onConflict: 'student_id,service_date' });
 
-  revalidatePath('/school/logistics/canteen/reservations');
-  redirect('/school/logistics/canteen/reservations?school=' + encodeURIComponent(school_id) + (error ? '&error=1' : '&saved=1'));
+  revalidatePath('/school/logistics/canteen');
+  redirectLog('/school/logistics/canteen', school_id, error ? { error: error.message } : { saved: '1' });
 }
 
 export async function recordConsumption(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
-  const menu_id = field(formData, 'menu_id');
-  const student_id = field(formData, 'student_id');
-  const consumed = field(formData, 'consumed') === 'true';
+  const id = field(formData, 'id');
+  const status = field(formData, 'status') === 'cancelled' ? 'cancelled' : 'consumed';
+  const { db, school } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+  assertModuleEnabled(school.enabled_modules, 'M08');
 
   const { error } = await db
     .from('canteen_reservations')
-    .update({ consumed })
-    .eq('menu_id', menu_id)
-    .eq('student_id', student_id)
+    .update({ status })
+    .eq('id', id)
     .eq('school_id', school_id);
 
   revalidatePath('/school/logistics/canteen');
-  redirect('/school/logistics/canteen?school=' + encodeURIComponent(school_id) + (error ? '&error=1' : '&saved=1'));
+  redirectLog('/school/logistics/canteen', school_id, error ? { error: error.message } : { saved: '1' });
 }
 
 export async function createLibraryBook(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
+  const { db, school } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+  assertModuleEnabled(school.enabled_modules, 'M09');
 
-  const parsed = libraryBookSchema.safeParse({
-    isbn: field(formData, 'isbn') || null,
-    title: field(formData, 'title'),
-    author: field(formData, 'author') || null,
-    total_copies: field(formData, 'total_copies'),
-  });
+  const isbn = field(formData, 'isbn') || null;
+  const title = field(formData, 'title');
+  const author = field(formData, 'author') || 'Auteur non précisé';
+  const copies_total = Math.max(1, Number(field(formData, 'copies_total') || 1));
 
-  if (!parsed.success) {
-    redirect('/school/logistics/library?school=' + encodeURIComponent(school_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
+  if (title.length < 2) {
+    redirectLog('/school/logistics/library', school_id, { error: 'Titre requis' });
   }
 
-  const { error } = await db
-    .from('library_books')
-    .insert({ school_id, ...parsed.data, available_copies: parsed.data.total_copies });
+  const { error } = await db.from('library_books').insert({
+    school_id,
+    isbn,
+    title,
+    author,
+    copies_total,
+    copies_available: copies_total,
+  });
 
   revalidatePath('/school/logistics/library');
-  redirect('/school/logistics/library?school=' + encodeURIComponent(school_id) + (error ? '&error=1' : '&saved=1'));
+  redirectLog('/school/logistics/library', school_id, error ? { error: error.message } : { saved: '1' });
 }
 
 export async function createLibraryLoan(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
+  const book_id = field(formData, 'book_id');
+  const borrower_profile_id = field(formData, 'borrower_profile_id');
+  const due_date = field(formData, 'due_date');
+  const { db, school } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+  assertModuleEnabled(school.enabled_modules, 'M09');
 
-  const parsed = libraryLoanSchema.safeParse({
-    book_id: field(formData, 'book_id'),
-    student_id: field(formData, 'student_id'),
-    due_on: field(formData, 'due_on'),
+  const { error } = await db.rpc('sms_borrow_library_book', {
+    p_school_id: school_id,
+    p_book_id: book_id,
+    p_borrower_profile_id: borrower_profile_id,
+    p_due_date: due_date,
   });
 
-  if (!parsed.success) {
-    redirect('/school/logistics/library/loans?school=' + encodeURIComponent(school_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
-  }
-
-  // Check availability
-  const { data: book } = await db
-    .from('library_books')
-    .select('available_copies')
-    .eq('id', parsed.data.book_id)
-    .eq('school_id', school_id)
-    .single();
-
-  if (!book || book.available_copies <= 0) {
-    redirect('/school/logistics/library/loans?school=' + encodeURIComponent(school_id) + '&error=No+available+copies');
-  }
-
-  const { error } = await db
-    .from('library_loans')
-    .insert({ school_id, ...parsed.data });
-
-  // Decrement available copies
-  await db
-    .from('library_books')
-    .update({ available_copies: book.available_copies - 1 })
-    .eq('id', parsed.data.book_id)
-    .eq('school_id', school_id);
-
   revalidatePath('/school/logistics/library');
-  redirect('/school/logistics/library/loans?school=' + encodeURIComponent(school_id) + (error ? '&error=1' : '&saved=1'));
+  redirectLog('/school/logistics/library', school_id, error ? { error: error.message } : { saved: '1' });
 }
 
 export async function returnLibraryBook(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const loan_id = field(formData, 'loan_id');
+  const { db, school } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+  assertModuleEnabled(school.enabled_modules, 'M09');
 
-  const { data: loan } = await db
-    .from('library_loans')
-    .select('book_id')
-    .eq('id', loan_id)
+  const { error } = await db.rpc('sms_return_library_book', {
+    p_school_id: school_id,
+    p_loan_id: loan_id,
+  });
+
+  revalidatePath('/school/logistics/library');
+  redirectLog('/school/logistics/library', school_id, error ? { error: error.message } : { saved: '1' });
+}
+
+export async function createInventoryItem(formData: FormData) {
+  const school_id = field(formData, 'school_id');
+  const { db, user } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+
+  const { error } = await db.from('logistics_inventory').insert({
+    school_id,
+    item_code: field(formData, 'item_code'),
+    label: field(formData, 'label'),
+    category: field(formData, 'category') || 'matériel',
+    quantity_on_hand: Math.max(0, Number(field(formData, 'quantity_on_hand') || 0)),
+    min_alert_threshold: Math.max(0, Number(field(formData, 'min_alert_threshold') || 0)),
+    location: field(formData, 'location') || null,
+    created_by: user.id,
+  });
+
+  revalidatePath('/school/logistics/facilities');
+  redirectLog('/school/logistics/facilities', school_id, error ? { error: error.message } : { saved: '1' });
+}
+
+export async function recordStockMovement(formData: FormData) {
+  const school_id = field(formData, 'school_id');
+  const inventory_id = field(formData, 'inventory_id');
+  const movement_type = field(formData, 'movement_type') as 'in' | 'out' | 'adjustment' | 'transfer';
+  const quantity = Number(field(formData, 'quantity'));
+  const notes = field(formData, 'notes') || null;
+  const { db, user } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+
+  const { data: item } = await db
+    .from('logistics_inventory')
+    .select('quantity_on_hand')
+    .eq('id', inventory_id)
     .eq('school_id', school_id)
-    .single();
+    .maybeSingle();
 
-  const { error } = await db
-    .from('library_loans')
-    .update({ returned_at: new Date().toISOString() })
-    .eq('id', loan_id)
-    .eq('school_id', school_id);
+  if (!item) {
+    redirectLog('/school/logistics/facilities', school_id, { error: 'Article introuvable' });
+  }
 
-  if (loan) {
+  let nextQty = 0;
+  try {
+    nextQty = computeStockAfterMovement(item.quantity_on_hand, movement_type, quantity);
+  } catch (err) {
+    redirectLog('/school/logistics/facilities', school_id, {
+      error: err instanceof Error ? err.message : 'Mouvement invalide',
+    });
+  }
+
+  const { error: movErr } = await db.from('logistics_movements').insert({
+    school_id,
+    inventory_id,
+    movement_type,
+    quantity,
+    notes,
+    created_by: user.id,
+  });
+
+  if (!movErr) {
     await db
-      .from('library_books')
-      .update({ available_copies: 1 }) // In production, use increment
-      .eq('id', loan.book_id)
+      .from('logistics_inventory')
+      .update({ quantity_on_hand: nextQty, updated_at: new Date().toISOString() })
+      .eq('id', inventory_id)
       .eq('school_id', school_id);
   }
 
-  revalidatePath('/school/logistics/library');
-  redirect('/school/logistics/library/loans?school=' + encodeURIComponent(school_id) + (error ? '&error=1' : '&saved=1'));
+  revalidatePath('/school/logistics/facilities');
+  redirectLog('/school/logistics/facilities', school_id, movErr ? { error: movErr.message } : { saved: '1' });
+}
+
+export async function createFacility(formData: FormData) {
+  const school_id = field(formData, 'school_id');
+  const { db, user } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+
+  const { error } = await db.from('logistics_facilities').insert({
+    school_id,
+    name: field(formData, 'name'),
+    type: field(formData, 'type') || 'salle',
+    capacity: field(formData, 'capacity') ? Number(field(formData, 'capacity')) : null,
+    location: field(formData, 'location') || null,
+    created_by: user.id,
+  });
+
+  revalidatePath('/school/logistics/facilities');
+  redirectLog('/school/logistics/facilities', school_id, error ? { error: error.message } : { saved: '1' });
+}
+
+export async function createInfirmaryVisit(formData: FormData) {
+  const school_id = field(formData, 'school_id');
+  const { db, user } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+
+  const { error } = await db.from('logistics_infirmary').insert({
+    school_id,
+    student_id: field(formData, 'student_id') || null,
+    visit_date: field(formData, 'visit_date') || new Date().toISOString().slice(0, 10),
+    reason: field(formData, 'reason'),
+    treatment: field(formData, 'treatment') || null,
+    nurse_id: user.id,
+    status: (field(formData, 'status') || 'resolved') as 'resolved' | 'referred' | 'pending',
+  });
+
+  revalidatePath('/school/logistics/infirmary');
+  redirectLog('/school/logistics/infirmary', school_id, error ? { error: error.message } : { saved: '1' });
 }

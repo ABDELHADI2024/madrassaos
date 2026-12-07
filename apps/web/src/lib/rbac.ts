@@ -1,0 +1,99 @@
+import { requireSchoolContext } from './school-context';
+import {
+  computeEffectivePermissions,
+  hasEffectivePermission,
+  type EffectivePermissionsResult,
+} from './rbac-core';
+
+export { computeEffectivePermissions, hasEffectivePermission, type EffectivePermissionsResult };
+
+export async function getEffectivePermissionsForUser(
+  db: Awaited<ReturnType<typeof requireSchoolContext>>['db'],
+  schoolId: string,
+  userId: string,
+  isPlatformAdmin: boolean,
+  isOwner: boolean
+): Promise<EffectivePermissionsResult> {
+  if (isPlatformAdmin || isOwner) {
+    return computeEffectivePermissions({
+      isPlatformAdmin,
+      isOwner,
+      roleCodes: [],
+      rolePermissions: [],
+      delegations: [],
+    });
+  }
+
+  const [{ data: memberships }, { data: delegations }] = await Promise.all([
+    db
+      .from('memberships')
+      .select('role_id, school_roles!inner(code)')
+      .eq('school_id', schoolId)
+      .eq('user_id', userId)
+      .eq('status', 'active'),
+    db
+      .from('delegations')
+      .select('status, starts_at, ends_at, granted_permissions')
+      .eq('school_id', schoolId)
+      .eq('delegate_user_id', userId)
+      .eq('status', 'active'),
+  ]);
+
+  const roleIds = (memberships ?? []).map((m) => String(m.role_id));
+  const roleCodes = (memberships ?? []).flatMap((m) => {
+    const raw = m.school_roles as unknown as { code: string } | { code: string }[] | null;
+    if (!raw) return [];
+    return Array.isArray(raw) ? raw.map((r) => r.code) : [raw.code];
+  });
+
+  let rolePermissions: string[] = [];
+  if (roleIds.length > 0) {
+    const { data: rpRows } = await db
+      .from('role_permissions')
+      .select('permission_code')
+      .in('role_id', roleIds);
+    rolePermissions = (rpRows ?? []).map((r) => String(r.permission_code));
+  }
+
+  return computeEffectivePermissions({
+    isPlatformAdmin,
+    isOwner,
+    roleCodes,
+    rolePermissions,
+    delegations: (delegations ?? []) as Array<{
+      status: string;
+      starts_at: string;
+      ends_at: string | null;
+      granted_permissions: string[] | null;
+    }>,
+  });
+}
+
+export async function requireSchoolPermission(
+  selectedSchoolId: string | undefined,
+  requiredPermission: string,
+  mode: 'read' | 'mutation' = 'mutation'
+) {
+  const ctx = await requireSchoolContext(selectedSchoolId, undefined, mode);
+  if (!ctx.school) {
+    throw new Error('Explicit authorized school required');
+  }
+
+  const effective = await getEffectivePermissionsForUser(
+    ctx.db,
+    ctx.school.id,
+    ctx.user.id,
+    ctx.isPlatformAdmin,
+    ctx.isOwner
+  );
+
+  if (!hasEffectivePermission(effective, requiredPermission)) {
+    throw new Error(`PERMISSION_DENIED:${requiredPermission}`);
+  }
+
+  return {
+    ...ctx,
+    school: ctx.school,
+    effectivePermissions: effective,
+  };
+}

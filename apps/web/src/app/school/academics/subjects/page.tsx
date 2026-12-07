@@ -1,4 +1,5 @@
-import { requireSchoolContext } from '@/lib/school-context';
+import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { requireSchoolPermission } from '@/lib/rbac';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
@@ -12,7 +13,9 @@ async function createSubject(formData: FormData) {
   const name_ar = String(formData.get('name_ar') ?? '').trim();
   const name_en = String(formData.get('name_en') ?? '').trim();
   const coefficient = Number(formData.get('coefficient') ?? 1);
-  const { db } = await requireSchoolContext(school_id);
+
+  const ctx = await requireSchoolPermission(school_id, 'academics.manage');
+  const { db } = ctx;
 
   const { error } = await db.from('subjects').insert({
     school_id,
@@ -34,7 +37,8 @@ export default async function SubjectsPage({
   searchParams: Promise<{ school?: string; saved?: string; error?: string }>;
 }) {
   const q = await searchParams;
-  const { db, school } = await requireSchoolContext(q.school);
+  const ctx = await requireSchoolPermission(q.school, 'academics.read', 'read');
+  const { db, school } = ctx;
   if (!school) return <p className="p-6">Aucun établissement accessible.</p>;
 
   const { data: subjects } = await db

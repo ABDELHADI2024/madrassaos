@@ -2,7 +2,7 @@
   "name": "sms-pro-v2",
   "version": "2.0.0",
   "private": true,
-  "description": "MadrassaOS / SMS-PRO-V1 \u2014 Plateforme SaaS multi-\u00e9tablissements de gestion scolaire (Web Next.js, Mobile Expo, Supabase PostgreSQL/RLS)",
+  "description": "MadrassaOS / SMS-PRO-V1 — Plateforme SaaS multi-établissements de gestion scolaire (Web Next.js, Mobile Expo, Supabase PostgreSQL/RLS)",
   "packageManager": "pnpm@11.2.2",
   "engines": {
     "node": ">=22.0.0",
@@ -20,7 +20,8 @@
     "test:v4": "pnpm typecheck && pnpm lint && pnpm test && pnpm build:web && node scripts/test-supabase-integration.mjs",
     "test:domain": "pnpm --filter @sms-pro/domain test",
     "test:i18n": "pnpm --filter @sms-pro/i18n test",
-    "test:types": "pnpm --filter @sms-pro/types test"
+    "test:types": "pnpm --filter @sms-pro/types test",
+    "test:auth-http": "node scripts/test-supabase-authenticated-http.mjs"
   },
   "devDependencies": {
     "typescript": "^5.7.3",

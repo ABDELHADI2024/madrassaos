@@ -1,4 +1,4 @@
-import { requireSchoolContext } from '@/lib/school-context';
+import { requireSchoolPermission } from '@/lib/rbac';
 import { createTimetableSlot, deleteTimetableSlot } from '../actions';
 
 export const dynamic = 'force-dynamic';
@@ -11,7 +11,8 @@ export default async function TimetablePage({
   searchParams: Promise<{ school?: string; saved?: string; error?: string }>;
 }) {
   const q = await searchParams;
-  const { db, school, activeYear, user } = await requireSchoolContext(q.school);
+  const ctx = await requireSchoolPermission(q.school, 'academics.read', 'read');
+  const { db, school, activeYear, user } = ctx;
   if (!school) return <p className="p-6">Aucun établissement accessible.</p>;
 
   const [{ data: slots }, { data: classes }, { data: subjects }, { data: rooms }] = await Promise.all([

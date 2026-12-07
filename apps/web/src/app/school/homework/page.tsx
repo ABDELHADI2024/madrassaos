@@ -1,4 +1,4 @@
-import { requireSchoolContext } from '@/lib/school-context';
+import { requireSchoolPermission } from '@/lib/rbac';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
@@ -12,7 +12,9 @@ async function createHomework(formData: FormData) {
   const title = String(formData.get('title') ?? '').trim();
   const instructions = String(formData.get('instructions') ?? '').trim();
   const due_at = String(formData.get('due_at') ?? '');
-  const { db, user } = await requireSchoolContext(school_id);
+
+  const ctx = await requireSchoolPermission(school_id, 'homework.manage');
+  const { db, user } = ctx;
 
   const { error } = await db.from('homework_assignments').insert({
     school_id,
@@ -34,7 +36,8 @@ export default async function HomeworkPage({
   searchParams: Promise<{ school?: string; saved?: string; error?: string }>;
 }) {
   const q = await searchParams;
-  const { db, school } = await requireSchoolContext(q.school);
+  const ctx = await requireSchoolPermission(q.school, 'homework.read', 'read');
+  const { db, school } = ctx;
   if (!school) return <p className="p-6">Aucun établissement accessible.</p>;
 
   const [{ data: assignments }, { data: classes }, { data: subjects }] = await Promise.all([
@@ -55,8 +58,8 @@ export default async function HomeworkPage({
 
       <form action={createHomework} className="grid gap-3 rounded-xl border border-[#DCE4ED] bg-white p-5 sm:grid-cols-2">
         <input type="hidden" name="school_id" value={school.id} />
-        <label className="block text-xs font-medium">Classe<select required name="class_id" className={input}>{(classes ?? []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
-        <label className="block text-xs font-medium">Matière<select required name="subject_id" className={input}>{(subjects ?? []).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
+        <label className="block text-xs font-medium">Classe<select required name="class_id" className={input}>{(classes ?? []).map((c: { id: string; name: string }) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
+        <label className="block text-xs font-medium">Matière<select required name="subject_id" className={input}>{(subjects ?? []).map((s: { id: string; name: string }) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
         <label className="block text-xs font-medium">Titre<input required name="title" className={input} placeholder="Exercices chapitre 3" /></label>
         <label className="block text-xs font-medium">Échéance<input required type="datetime-local" name="due_at" className={input} /></label>
         <label className="block text-xs font-medium sm:col-span-2">Consignes<textarea required name="instructions" rows={2} className={input} /></label>
@@ -66,7 +69,7 @@ export default async function HomeworkPage({
       </form>
 
       <div className="space-y-2">
-        {(assignments ?? []).map((a) => (
+        {(assignments ?? []).map((a: { id: string; title: string; due_at: string; instructions: string }) => (
           <div key={a.id} className="rounded-xl border border-[#DCE4ED] bg-white p-4 text-sm">
             <div className="flex items-center justify-between">
               <p className="font-semibold text-[#10243A]">{a.title}</p>

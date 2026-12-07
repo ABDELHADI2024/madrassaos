@@ -51,7 +51,7 @@ export async function createRecord(formData: FormData) {
     } else {
       const { error: dbError } = await db
         .from('academic_years')
-        .insert({ school_id, ...parsed.data, status: 'preparation' });
+        .insert({ school_id, ...parsed.data, name: parsed.data.label, status: 'preparation' });
       error = dbError;
     }
   } else if (kind === 'class') {
@@ -132,6 +132,7 @@ export async function updateRecord(formData: FormData) {
       .update({
         code: field(formData, 'code'),
         label: field(formData, 'label'),
+        name: field(formData, 'label'),
         starts_on: field(formData, 'starts_on'),
         ends_on: field(formData, 'ends_on'),
       })

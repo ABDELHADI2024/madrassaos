@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Users, ClipboardList, CalendarCheck, Wallet } from 'lucide-react';
 import { requireSchoolContext } from '@/lib/school-context';
 import { formatMoneyCents } from '@sms-pro/ui';
+import { KpiCard } from '@sms-pro/ui';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,7 +12,7 @@ export default async function SchoolDashboardPage({
   searchParams: Promise<{ school?: string }>;
 }) {
   const q = await searchParams;
-  const { db, schools, school, activeYear, isPlatformAdmin, isOwner } = await requireSchoolContext(q.school);
+  const { db, schools, school, activeYear, isPlatformAdmin, isOwner } = await requireSchoolContext(q.school, undefined, 'read');
 
   if (!school) {
     return (
@@ -90,13 +91,13 @@ export default async function SchoolDashboardPage({
       {isOwner && !activeYear && <section className="rounded-2xl border border-teal-200 bg-white p-6 shadow-sm"><p className="text-xs font-semibold uppercase tracking-widest text-teal-700">Premiers pas</p><h2 className="mt-2 text-xl font-bold">Bienvenue dans votre établissement</h2><p className="mt-2 text-sm text-slate-600">Configurez votre année scolaire avant de créer les classes et les inscriptions.</p><div className="mt-5 grid gap-3 md:grid-cols-3">{[{title:'01 · Année scolaire',href:'/school/academics/years'},{title:'02 · Classes et groupes',href:'/school/academics/classes'},{title:'03 · Admissions',href:'/school/admissions'}].map(step=><Link key={step.href} href={`${step.href}?school=${school.id}`} className="rounded-xl border border-slate-200 p-4 font-semibold text-teal-800 hover:bg-teal-50">{step.title} →</Link>)}</div></section>}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {kpis.map((k) => (
-          <div key={k.label} className="premium-kpi rounded-2xl border border-[#DCE4ED] bg-white p-5 shadow-sm">
-            <div className="mb-4 inline-flex rounded-xl bg-teal-50 p-3 text-[#087F78]"><k.icon size={22}/></div><p className="text-sm font-medium text-slate-500">{k.label}</p>
-            <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
-              <p className="text-2xl font-bold text-[#10243A]">{k.value}</p>
-              <span className="rounded-full bg-[#F4F7FB] px-2 py-0.5 text-[11px] font-medium text-[#087F78]">{k.badge}</span>
-            </div>
-          </div>
+          <KpiCard
+            key={k.label}
+            icon={k.icon}
+            label={k.label}
+            value={k.value}
+            badge={k.badge}
+          />
         ))}
       </div>
 

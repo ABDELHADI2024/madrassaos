@@ -210,11 +210,17 @@ export function validateSchoolStatusTransition(
   if (!input.hasSubscription || !input.subscriptionStartsOn || !input.subscriptionEndsOn) {
     return { valid: false, reason: 'SUBSCRIPTION_REQUIRED' };
   }
-  if (input.subscriptionEndsOn <= input.subscriptionStartsOn || input.subscriptionEndsOn < input.todayIso) {
+  if (input.subscriptionStartsOn > input.todayIso || input.subscriptionEndsOn <= input.subscriptionStartsOn || input.subscriptionEndsOn < input.todayIso) {
     return { valid: false, reason: 'SUBSCRIPTION_DATES_INVALID_OR_EXPIRED' };
   }
   if (input.agreementStatus !== undefined && input.agreementStatus !== null && input.agreementStatus !== 'validated') {
     return { valid: false, reason: 'AGREEMENT_NOT_VALIDATED' };
+  }
+  if (input.isTrialPlan !== true && input.agreementStatus !== 'validated') {
+    return { valid: false, reason: 'AGREEMENT_NOT_VALIDATED' };
+  }
+  if ((input.nextStatus === 'trial') !== (input.isTrialPlan === true)) {
+    return { valid: false, reason: 'SCHOOL_STATUS_PLAN_MISMATCH' };
   }
   if (input.agreementModules && input.schoolEnabledModules) {
     const allowed = new Set(input.agreementModules);
@@ -280,7 +286,7 @@ export function validateOwnerInvitationTransition(
       if (!currentStatus) return { valid: false, reason: 'INVITATION_NOT_FOUND' };
       return { valid: true, nextStatus: 'sent' };
     case 'accept':
-      if (currentStatus !== 'pending' && currentStatus !== 'sent') {
+      if (currentStatus !== 'sent') {
         return { valid: false, reason: 'INVITATION_NOT_ACCEPTABLE' };
       }
       return { valid: true, nextStatus: 'accepted' };

@@ -1,4 +1,4 @@
-import { requireSchoolContext } from '@/lib/school-context';
+import { requireSchoolPermission } from '@/lib/rbac';
 import { createGradeEntry } from '@/app/school/academics/actions';
 import { generateReportCard, publishReportCard } from './actions';
 
@@ -10,7 +10,8 @@ export default async function GradesPage({
   searchParams: Promise<{ school?: string; saved?: string; error?: string }>;
 }) {
   const q = await searchParams;
-  const { db, school, activeYear } = await requireSchoolContext(q.school);
+  const ctx = await requireSchoolPermission(q.school, 'grades.read', 'read');
+  const { db, school, activeYear } = ctx;
   if (!school) return <p className="p-6">Aucun établissement accessible.</p>;
 
   const [{ data: evaluations }, { data: students }, { data: classes }, { data: snapshots }] = await Promise.all([

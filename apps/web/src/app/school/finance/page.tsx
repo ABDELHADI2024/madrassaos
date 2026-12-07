@@ -1,111 +1,159 @@
-'use client';
-
-import * as React from 'react';
-import { calculateBalanceCents, deriveInvoiceStatus, validateSchoolPayment } from '@sms-pro/domain';
-import type { SchoolInvoice, SchoolPayment } from '@sms-pro/types';
+import { requireSchoolContext } from '@/lib/school-context';
+import { getEffectivePermissionsForUser, hasEffectivePermission } from '@/lib/rbac';
 import { formatMoneyCents } from '@sms-pro/ui';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { useApp } from '@/components/app-provider';
+import Link from 'next/link';
 
-export default function SchoolFinancePage() {
-  const { t } = useApp();
-  const [invoice, setInvoice] = React.useState<SchoolInvoice>({
-    id: 'inv-2026-001',
-    schoolId: 'sch-1',
-    studentId: 'st-1',
-    academicYearId: 'y-2026',
-    invoiceNumber: 'FAC-2026-001',
-    amountCents: 250000, // 2 500.00 MAD
-    paidCents: 100000,   // 1 000.00 MAD
-    status: 'partial',
-    dueDate: '2026-10-05',
-  });
-  const [payments, setPayments] = React.useState<SchoolPayment[]>([]);
-  const [amountMad, setAmountMad] = React.useState('500');
-  const [message, setMessage] = React.useState<string | null>(null);
+export const dynamic = 'force-dynamic';
 
-  const handlePay = () => {
-    const cents = Math.round(Number(amountMad) * 100);
-    const idempotencyKey = `pay-${invoice.id}-${cents}-${payments.length + 1}`;
-    const check = validateSchoolPayment(invoice, cents, idempotencyKey, payments);
-    if (!check.valid) {
-      setMessage(`Rejeté : ${check.reason}`);
-      return;
-    }
-    const nextPaid = invoice.paidCents + cents;
-    const nextStatus = deriveInvoiceStatus(invoice.amountCents, nextPaid, invoice.status);
-    setInvoice({ ...invoice, paidCents: nextPaid, status: nextStatus });
-    setPayments((prev) => [
-      ...prev,
-      {
-        id: `p-${prev.length + 1}`,
-        schoolId: invoice.schoolId,
-        invoiceId: invoice.id,
-        amountCents: cents,
-        method: 'cash',
-        reference: `REC-${prev.length + 1}`,
-        idempotencyKey,
-        status: 'recorded',
-        recordedBy: 'cashier-1',
-        recordedAt: new Date().toISOString(),
-      },
-    ]);
-    setMessage(`Règlement de ${formatMoneyCents(cents)} enregistré avec succès.`);
-  };
+export default async function SchoolFinanceDashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ school?: string; year?: string }>;
+}) {
+  const q = await searchParams;
+  const ctx = await requireSchoolContext(q.school, q.year, 'read');
+  if (!ctx.school) {
+    return <main className="p-6 text-sm text-slate-600">Aucun établissement accessible.</main>;
+  }
 
-  const balance = calculateBalanceCents(invoice.amountCents, invoice.paidCents);
+  const effective = await getEffectivePermissionsForUser(
+    ctx.db,
+    ctx.school.id,
+    ctx.user.id,
+    ctx.isPlatformAdmin,
+    ctx.isOwner
+  );
+  if (!hasEffectivePermission(effective, 'finance.read')) {
+    return (
+      <main className="mx-auto max-w-4xl p-6">
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+          Accès refusé : permission <code>finance.read</code> requise pour consulter la finance scolaire.
+        </div>
+      </main>
+    );
+  }
+
+  const schoolId = ctx.school.id;
+  const yearId = ctx.activeYear?.id;
+
+  const [{ data: invoices }, { data: payments }, { data: openRegister }, { data: pendingExpenses }] = await Promise.all([
+    yearId
+      ? ctx.db
+          .from('school_invoices')
+          .select('id, total_cents, paid_cents, credit_cents, status')
+          .eq('school_id', schoolId)
+          .eq('academic_year_id', yearId)
+      : Promise.resolve({ data: [] }),
+    ctx.db
+      .from('school_payments')
+      .select('id, amount_cents, method, status')
+      .eq('school_id', schoolId)
+      .eq('status', 'recorded'),
+    ctx.db
+      .from('school_cash_registers')
+      .select('id, opening_balance_cents, opened_at')
+      .eq('school_id', schoolId)
+      .eq('status', 'open')
+      .maybeSingle(),
+    ctx.db
+      .from('school_expenses')
+      .select('id, amount_cents')
+      .eq('school_id', schoolId)
+      .eq('status', 'pending'),
+  ]);
+
+  const activeInvoices = (invoices ?? []).filter((i) => i.status !== 'cancelled');
+  const totalInvoicedCents = activeInvoices.reduce((s, i) => s + Math.max(0, (i.total_cents ?? 0) - (i.credit_cents ?? 0)), 0);
+  const totalPaidCents = activeInvoices.reduce((s, i) => s + (i.paid_cents ?? 0), 0);
+  const totalBalanceCents = Math.max(0, totalInvoicedCents - totalPaidCents);
+  const overdueCount = activeInvoices.filter((i) => i.status === 'overdue').length;
+  const recordedPaymentsCount = (payments ?? []).length;
+  const pendingExpensesCents = (pendingExpenses ?? []).reduce((s, e) => s + (e.amount_cents ?? 0), 0);
+
+  const qs = `school=${schoolId}${yearId ? `&year=${yearId}` : ''}`;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">{t.finance.schoolFinanceTitle}</h1>
-        <p className="text-sm text-slate-500">{t.finance.strictSeparationNotice}</p>
+    <main className="mx-auto max-w-6xl space-y-6 p-4 md:p-6">
+      <header className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p className="text-sm font-semibold text-teal-700">MadrassaOS · Finance scolaire (MAD)</p>
+          <h1 className="mt-1 text-3xl font-bold text-slate-900">Pilotage financier</h1>
+          <p className="mt-1 text-sm text-slate-500">
+            Données réelles · Séparation stricte finance scolaire / finance SaaS
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Link href={`/school/finance/fees?${qs}`} className="rounded-lg border bg-white px-3 py-2 text-sm hover:bg-slate-50">
+            Tarifs & Bourses
+          </Link>
+          <Link href={`/school/finance/invoices?${qs}`} className="rounded-lg border bg-white px-3 py-2 text-sm hover:bg-slate-50">
+            Factures & Avoirs
+          </Link>
+          <Link href={`/school/finance/payments?${qs}`} className="rounded-lg border bg-white px-3 py-2 text-sm hover:bg-slate-50">
+            Paiements
+          </Link>
+          <Link href={`/school/finance/cash?${qs}`} className="rounded-lg border bg-white px-3 py-2 text-sm hover:bg-slate-50">
+            Caisse
+          </Link>
+          <Link href={`/school/finance/expenses?${qs}`} className="rounded-lg border bg-white px-3 py-2 text-sm hover:bg-slate-50">
+            Dépenses
+          </Link>
+          <Link href={`/school/finance/accounting?${qs}`} className="rounded-lg border bg-white px-3 py-2 text-sm hover:bg-slate-50">
+            Rapprochement & Export
+          </Link>
+        </div>
+      </header>
+
+      <nav className="flex flex-wrap gap-2">
+        {ctx.schools.map((s) => (
+          <Link
+            key={s.id}
+            href={`?school=${s.id}`}
+            className={`rounded-lg border px-4 py-2 text-sm ${s.id === schoolId ? 'border-teal-700 bg-teal-700 text-white' : 'bg-white'}`}
+          >
+            {s.commercial_name ?? s.name}
+          </Link>
+        ))}
+      </nav>
+
+      <div className="flex flex-wrap gap-2">
+        {ctx.years.map((y) => (
+          <Link
+            key={y.id}
+            href={`?school=${schoolId}&year=${y.id}`}
+            className={`rounded border px-3 py-1.5 text-sm ${y.id === yearId ? 'border-teal-600 bg-teal-50 text-teal-800' : 'bg-white'}`}
+          >
+            {y.label ?? y.name}
+          </Link>
+        ))}
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-3">
-        <Card>
-          <CardHeader><CardDescription>{t.finance.amountDue}</CardDescription><CardTitle>{formatMoneyCents(invoice.amountCents)}</CardTitle></CardHeader>
-        </Card>
-        <Card>
-          <CardHeader><CardDescription>{t.finance.amountPaid}</CardDescription><CardTitle className="text-emerald-600">{formatMoneyCents(invoice.paidCents)}</CardTitle></CardHeader>
-        </Card>
-        <Card>
-          <CardHeader><CardDescription>{t.finance.balance}</CardDescription><CardTitle className="text-amber-600">{formatMoneyCents(balance)}</CardTitle></CardHeader>
-        </Card>
-      </div>
-
-      <Card>
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <div>
-              <CardTitle>Encaissement sur facture {invoice.invoiceNumber}</CardTitle>
-              <CardDescription>Stockage en centimes entiers · Protection anti-sur-encaissement &amp; clé d&apos;idempotence</CardDescription>
-            </div>
-            <Badge variant={invoice.status === 'paid' ? 'success' : 'warning'}>{invoice.status}</Badge>
-          </div>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <Input
-              type="number"
-              min="1"
-              value={amountMad}
-              onChange={(e) => setAmountMad(e.target.value)}
-              className="max-w-[180px]"
-            />
-            <span className="text-xs text-slate-500">MAD</span>
-            <Button onClick={handlePay}>{t.finance.recordPayment}</Button>
-          </div>
-          {message && (
-            <div className="rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs font-medium text-slate-800">
-              {message}
-            </div>
-          )}
-        </CardContent>
-      </Card>
-    </div>
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-xl border bg-white p-5 shadow-sm">
+          <p className="text-xs font-medium uppercase text-slate-500">Net facturé ({ctx.activeYear?.label ?? ctx.activeYear?.name ?? '—'})</p>
+          <p className="mt-2 text-2xl font-bold text-slate-900">{formatMoneyCents(totalInvoicedCents)}</p>
+          <p className="mt-1 text-xs text-slate-500">{activeInvoices.length} facture(s) active(s)</p>
+        </div>
+        <div className="rounded-xl border bg-white p-5 shadow-sm">
+          <p className="text-xs font-medium uppercase text-slate-500">Encaissé</p>
+          <p className="mt-2 text-2xl font-bold text-emerald-700">{formatMoneyCents(totalPaidCents)}</p>
+          <p className="mt-1 text-xs text-slate-500">{recordedPaymentsCount} règlement(s) actif(s)</p>
+        </div>
+        <div className="rounded-xl border bg-white p-5 shadow-sm">
+          <p className="text-xs font-medium uppercase text-slate-500">Reste à recouvrer</p>
+          <p className="mt-2 text-2xl font-bold text-amber-700">{formatMoneyCents(totalBalanceCents)}</p>
+          <p className="mt-1 text-xs text-slate-500">{overdueCount} facture(s) en retard</p>
+        </div>
+        <div className="rounded-xl border bg-white p-5 shadow-sm">
+          <p className="text-xs font-medium uppercase text-slate-500">Caisse & Dépenses</p>
+          <p className="mt-2 text-lg font-bold text-slate-900">
+            {openRegister ? `Caisse ouverte (${formatMoneyCents(openRegister.opening_balance_cents)})` : 'Caisse fermée'}
+          </p>
+          <p className="mt-1 text-xs text-slate-500">
+            {(pendingExpenses ?? []).length} dépense(s) en attente ({formatMoneyCents(pendingExpensesCents)})
+          </p>
+        </div>
+      </section>
+    </main>
   );
 }

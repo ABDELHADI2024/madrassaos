@@ -7,13 +7,81 @@ export function calculateBalanceCents(amountCents: number, paidCents: number): n
   return Math.max(0, amountCents - paidCents);
 }
 
+/**
+ * Exact decimal MAD -> integer centimes parser (max 2 decimal places, no float drift).
+ * Examples: "1500" -> 150000, "1500.5" -> 150050, "1500,25" -> 150025.
+ */
+export function parseMadToCents(input: string | number): number {
+  const raw = typeof input === 'number' ? String(input) : input.trim();
+  const normalized = raw.replace(/\s+/g, '').replace(',', '.');
+  if (!/^\d+(\.\d{1,2})?$/.test(normalized)) {
+    throw new Error('INVALID_MAD_AMOUNT');
+  }
+  const [whole, frac = ''] = normalized.split('.');
+  const cents = Number(whole) * 100 + Number(frac.padEnd(2, '0'));
+  if (!Number.isSafeInteger(cents) || cents < 0) {
+    throw new Error('INVALID_MAD_AMOUNT');
+  }
+  return cents;
+}
+
+/**
+ * Splits an integer centime amount across `count` installments,
+ * assigning any remainder to the final installment so the sum is exact.
+ */
+export function splitInstallmentsCents(totalCents: number, count: number): number[] {
+  if (!Number.isSafeInteger(totalCents) || totalCents < 0) {
+    throw new Error('INVALID_TOTAL_CENTS');
+  }
+  if (!Number.isSafeInteger(count) || count <= 0) {
+    throw new Error('INVALID_INSTALLMENT_COUNT');
+  }
+  const base = Math.floor(totalCents / count);
+  const remainder = totalCents - base * count;
+  return Array.from({ length: count }, (_, idx) => (idx === count - 1 ? base + remainder : base));
+}
+
+/**
+ * Applies a scholarship discount (either percentage or fixed cents) to a base amount in cents.
+ */
+export function applyScholarshipDiscount(
+  totalCents: number,
+  discountPercent: number | null | undefined,
+  discountCents: number | null | undefined
+): number {
+  if (!Number.isSafeInteger(totalCents) || totalCents < 0) {
+    throw new Error('INVALID_TOTAL_CENTS');
+  }
+  if (discountPercent != null && discountCents != null) {
+    throw new Error('AMBIGUOUS_DISCOUNT_MODE');
+  }
+  if (discountPercent != null) {
+    if (!Number.isFinite(discountPercent) || discountPercent < 0 || discountPercent > 100) {
+      throw new Error('INVALID_DISCOUNT_PERCENT');
+    }
+    const discount = Math.round((totalCents * discountPercent) / 100);
+    return Math.max(0, totalCents - discount);
+  }
+  if (discountCents != null) {
+    if (!Number.isSafeInteger(discountCents) || discountCents < 0) {
+      throw new Error('INVALID_DISCOUNT_CENTS');
+    }
+    return Math.max(0, totalCents - discountCents);
+  }
+  return totalCents;
+}
+
 export function deriveInvoiceStatus(
   amountCents: number,
   paidCents: number,
   currentStatus: SchoolInvoice['status']
 ): SchoolInvoice['status'] {
   if (currentStatus === 'cancelled') return 'cancelled';
-  if (paidCents <= 0) return currentStatus === 'draft' ? 'draft' : 'issued';
+  if (paidCents <= 0) {
+    if (currentStatus === 'draft') return 'draft';
+    if (currentStatus === 'overdue') return 'overdue';
+    return 'issued';
+  }
   if (paidCents >= amountCents) return 'paid';
   return 'partial';
 }
@@ -23,13 +91,15 @@ export function deriveInvoiceStatus(
  * - Rejects non-integer or non-positive cents
  * - Rejects cancelled invoices
  * - Prevents overpayment
- * - Prevents duplicate replay via idempotencyKey
+ * - Prevents duplicate replay via idempotencyKey and rejects payload conflicts
  */
 export function validateSchoolPayment(
   invoice: SchoolInvoice,
   amountCents: number,
   idempotencyKey: string,
-  existingPayments: readonly SchoolPayment[]
+  existingPayments: readonly SchoolPayment[],
+  method?: SchoolPayment['method'],
+  reference?: string | null
 ): { valid: boolean; reason?: string; isReplay?: boolean } {
   if (!Number.isSafeInteger(amountCents) || amountCents <= 0) {
     return { valid: false, reason: 'INVALID_AMOUNT_CENTS' };
@@ -39,6 +109,13 @@ export function validateSchoolPayment(
   }
   const replay = existingPayments.find((p) => p.idempotencyKey === idempotencyKey);
   if (replay) {
+    const sameInvoice = replay.invoiceId === invoice.id;
+    const sameAmount = replay.amountCents === amountCents;
+    const sameMethod = method === undefined || replay.method === method;
+    const sameRef = reference === undefined || (replay.reference ?? null) === (reference ?? null);
+    if (!sameInvoice || !sameAmount || !sameMethod || !sameRef || replay.status !== 'recorded') {
+      return { valid: false, reason: 'IDEMPOTENCY_CONFLICT' };
+    }
     return { valid: true, isReplay: true };
   }
   if (invoice.status === 'cancelled') {
@@ -49,6 +126,51 @@ export function validateSchoolPayment(
     return { valid: false, reason: 'OVERPAYMENT_REJECTED' };
   }
   return { valid: true, isReplay: false };
+}
+
+export function computeCashReconciliation(
+  openingCents: number,
+  cashInCents: number,
+  cashOutCents: number,
+  declaredCents: number
+): { theoreticalCents: number; discrepancyCents: number } {
+  for (const v of [openingCents, cashInCents, cashOutCents, declaredCents]) {
+    if (!Number.isSafeInteger(v) || v < 0) {
+      throw new Error('INVALID_CASH_BALANCE_CENTS');
+    }
+  }
+  const theoreticalCents = openingCents + cashInCents - cashOutCents;
+  const discrepancyCents = declaredCents - theoreticalCents;
+  return { theoreticalCents, discrepancyCents };
+}
+
+export type ExpenseStatus = 'pending' | 'approved' | 'paid' | 'rejected';
+
+export function validateExpenseTransition(
+  currentStatus: ExpenseStatus,
+  nextStatus: ExpenseStatus,
+  requestedBy: string,
+  actorId: string
+): { valid: boolean; reason?: string } {
+  if (!requestedBy || !actorId) {
+    return { valid: false, reason: 'ACTOR_REQUIRED' };
+  }
+  if (nextStatus === 'approved' || nextStatus === 'rejected') {
+    if (currentStatus !== 'pending') {
+      return { valid: false, reason: 'EXPENSE_NOT_PENDING' };
+    }
+    if (requestedBy === actorId) {
+      return { valid: false, reason: 'SELF_APPROVAL_FORBIDDEN' };
+    }
+    return { valid: true };
+  }
+  if (nextStatus === 'paid') {
+    if (currentStatus !== 'approved') {
+      return { valid: false, reason: 'EXPENSE_NOT_APPROVED' };
+    }
+    return { valid: true };
+  }
+  return { valid: false, reason: 'INVALID_EXPENSE_TRANSITION' };
 }
 
 /**

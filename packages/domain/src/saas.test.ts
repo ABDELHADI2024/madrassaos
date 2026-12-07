@@ -268,3 +268,20 @@ describe('Chantier 01 — Correctif CTO 01 (T01–T20)', () => {
     expect(isSameTenantSchool(['school-a'], 'school-b', true)).toBe(true);
   });
 });
+
+ describe('CTO 02 — additional regression cases', () => {
+  const input = { currentStatus: 'draft', nextStatus: 'active', hasSubscription: true, subscriptionStartsOn: '2026-12-01', subscriptionEndsOn: '2027-12-01', todayIso: '2026-12-01', agreementStatus: 'validated', hasInvoice: true, invoiceAmountCents: 100, invoicePaidCents: 100, invoiceStatus: 'paid', isTrialPlan: false } as const;
+  it('rejects future subscription', () => {
+    expect(validateSchoolStatusTransition({...input, subscriptionStartsOn: '2026-12-02'}).valid).toBe(false);
+  });
+  it('requires validated paid agreement', () => {
+    expect(validateSchoolStatusTransition({...input, agreementStatus: null}).valid).toBe(false);
+  });
+  it('rejects trial plan activation as paid', () => {
+    expect(validateSchoolStatusTransition({...input, isTrialPlan: true, invoiceAmountCents: 0}).valid).toBe(false);
+  });
+  it('rejects pending invitation acceptance', () => {
+    expect(validateOwnerInvitationTransition('pending', 'accept', 'active').valid).toBe(false);
+    expect(validateOwnerInvitationTransition('sent', 'accept', 'active').valid).toBe(true);
+  });
+});

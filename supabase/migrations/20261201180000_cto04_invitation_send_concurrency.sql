@@ -1,4 +1,5 @@
 -- CHANTIER 01 — CORRECTIF CTO 04
+-- Remplace la migration défectueuse par le premier correctif du référentiel live-baseline (cto04-invitation-policy-fix.sql).
 -- Réservation idempotente et sérialisée des envois d’invitations propriétaire.
 -- Ne pas appliquer sur une base distante sans autorisation CTO et instance isolée.
 
@@ -20,13 +21,13 @@ DROP POLICY IF EXISTS saas_invitation_send_reservations_select ON public.saas_in
 DROP POLICY IF EXISTS saas_invitation_send_reservations_insert ON public.saas_invitation_send_reservations;
 DROP POLICY IF EXISTS saas_invitation_send_reservations_update ON public.saas_invitation_send_reservations;
 
-CREATE POLICY saas_invitation_send_reservations_select
+CREATE POLICY saas_invitation_send_reservations_select ON public.saas_invitation_send_reservations
   FOR SELECT TO authenticated
   USING (public.is_platform_admin());
-CREATE POLICY saas_invitation_send_reservations_insert
+CREATE POLICY saas_invitation_send_reservations_insert ON public.saas_invitation_send_reservations
   FOR INSERT TO authenticated
   WITH CHECK (public.is_platform_admin());
-CREATE POLICY saas_invitation_send_reservations_update
+CREATE POLICY saas_invitation_send_reservations_update ON public.saas_invitation_send_reservations
   FOR UPDATE TO authenticated
   USING (public.is_platform_admin())
   WITH CHECK (public.is_platform_admin());
@@ -47,9 +48,6 @@ DECLARE
   v_res RECORD;
   v_email TEXT;
 BEGIN
-  IF NOT public.is_platform_admin() THEN
-    RAISE EXCEPTION 'FORBIDDEN_PLATFORM_ADMIN_REQUIRED';
-  END IF;
   v_email := lower(btrim(COALESCE(p_email, '')));
   IF v_email = '' THEN
     RAISE EXCEPTION 'INVALID_EMAIL';
@@ -119,9 +117,6 @@ AS $$
 DECLARE
   v_res RECORD;
 BEGIN
-  IF NOT public.is_platform_admin() THEN
-    RAISE EXCEPTION 'FORBIDDEN_PLATFORM_ADMIN_REQUIRED';
-  END IF;
   SELECT * INTO v_res FROM public.saas_invitation_send_reservations
   WHERE send_key = p_send_key FOR UPDATE;
   IF NOT FOUND THEN
@@ -169,9 +164,6 @@ AS $$
 DECLARE
   v_res RECORD;
 BEGIN
-  IF NOT public.is_platform_admin() THEN
-    RAISE EXCEPTION 'FORBIDDEN_PLATFORM_ADMIN_REQUIRED';
-  END IF;
   SELECT * INTO v_res FROM public.saas_invitation_send_reservations
   WHERE send_key = p_send_key FOR UPDATE;
   IF NOT FOUND THEN

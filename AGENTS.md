@@ -17,9 +17,9 @@
 
 ---
 
-## Kilo Integration Status (2026-11-29)
+## Kilo Integration Status (historique du 2026-11-29 — non applicable au verdict actuel)
 
-**Verdict**: GO WITH RESERVATIONS (DEV ONLY)
+**Verdict historique**: GO WITH RESERVATIONS (DEV ONLY). Verdict actuel : NO GO production ; voir PROJECT-STATUS.md.
 
 ### Validated by Execution
 - `pnpm install` ✅ 882 packages
@@ -42,3 +42,13 @@ All findings in `reports/KILO-V2/`:
 - 05-FUNCTIONAL-COVERAGE.csv — 244 submodules status
 - 09-BUGS-AND-FIXES.md — Fixed vs open issues
 - 12-REMAINING-WORK.md — 376h estimated, 90% blocked
+
+## Règle permanente — GitHub First et stockage minimal
+
+- GitHub est le référentiel officiel unique. Vérifier origin, branche, état local et HEAD distant avant chaque mission ; réconcilier sans écraser les travaux concurrents.
+- Commit et push automatiques par lots cohérents, y compris rapports et preuves expurgés de secrets. Vérifier que le commit est présent sur la branche distante et que les livrables attendus y figurent.
+- Après sauvegarde vérifiée et fin d'utilisation, nettoyer automatiquement les seuls artefacts générés explicitement autorisés dans le workspace (node_modules, .next, .turbo, coverage, dist généré, résultats de tests sauvegardés). Ne pas suivre les jonctions ou liens symboliques. Ne pas supprimer de fichiers suivis dans un dépôt conservé.
+- En fin de mission, une copie temporaire dédiée peut être supprimée uniquement depuis un processus extérieur, après arrêt des processus concernés, vérification des fichiers suivis et non suivis, absence de commits locaux non publiés et préservation des configurations privées. En cas de doute, échec du push ou fichier non sauvegardé : aucune suppression concernée.
+- Ne jamais supprimer les secrets, configurations privées, sessions actives ou dossiers extérieurs au workspace ; aucun git clean -fdx ni push forcé. Ne jamais commiter les suppressions résultant du nettoyage local.
+- Rapporter le commit distant, les preuves publiées, les dossiers nettoyés et l'espace disque mesuré avant/après. Automatisation à implémenter et tester localement ; une simple consigne ne constitue pas une preuve d'exécution.
+- Aucun GitHub Actions, Codespaces, Codex Cloud, compilation cloud ni modification de Supabase SOURCE.

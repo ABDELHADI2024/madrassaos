@@ -1,0 +1,81 @@
+name: SMS PRO validation
+
+on:
+  push:
+    branches: [dev/supabase-live-baseline-integration]
+  pull_request:
+    branches: [dev/supabase-live-baseline-integration]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: https://jnqxiggbzpbrbuydvlwf.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_VF_V6HOcVhanN2MoavJyng_IhXueUaJ
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.2.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - name: Monorepo TypeScript typecheck
+        run: pnpm typecheck
+      - name: Existing unit and business tests
+        run: pnpm test
+      - name: Authenticated read-only Supabase HTTP isolation
+        env:
+          SMS_HTTP_TEST_EMAIL: ${{ secrets.SMS_HTTP_TEST_EMAIL }}
+          SMS_HTTP_TEST_PASSWORD: ${{ secrets.SMS_HTTP_TEST_PASSWORD }}
+          SMS_HTTP_TEST_OWN_SCHOOL_ID: ${{ secrets.SMS_HTTP_TEST_OWN_SCHOOL_ID }}
+          SMS_HTTP_TEST_OTHER_SCHOOL_ID: ${{ secrets.SMS_HTTP_TEST_OTHER_SCHOOL_ID }}
+        run: |
+          if [ -z "$SMS_HTTP_TEST_EMAIL" ] || [ -z "$SMS_HTTP_TEST_PASSWORD" ] || [ -z "$SMS_HTTP_TEST_OWN_SCHOOL_ID" ] || [ -z "$SMS_HTTP_TEST_OTHER_SCHOOL_ID" ]; then
+            echo "::notice::Authenticated HTTP tests skipped: configure the four SMS_HTTP_TEST_* repository secrets."
+            exit 0
+          fi
+          node scripts/test-supabase-authenticated-http.mjs
+      - name: Web ESLint
+        run: pnpm --filter @sms-pro/web lint
+      - name: Web production build
+        run: pnpm build:web
+
+  mobile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.2.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: pnpm install --frozen-lockfile
+      - name: Build shared packages used by Metro
+        run: |
+          pnpm --filter @sms-pro/types build
+          pnpm --filter @sms-pro/i18n build
+          pnpm --filter @sms-pro/domain build
+      - name: Mobile TypeScript typecheck
+        run: pnpm --filter @sms-pro/mobile typecheck
+      - name: Expo Doctor
+        working-directory: apps/mobile
+        run: pnpm dlx expo-doctor@latest
+      - name: Mobile JS bundle check
+        run: pnpm --filter @sms-pro/mobile exec expo export --platform android --output-dir .expo-export-check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mobile-js-bundle
+          path: apps/mobile/.expo-export-check
+          retention-days: 7

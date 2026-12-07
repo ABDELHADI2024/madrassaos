@@ -3,8 +3,17 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { requireSchoolPermission } from '@/lib/rbac';
 
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
+
+function parseJson(value: string): unknown {
+  try {
+    return JSON.parse(value) as unknown;
+  } catch {
+    return null;
+  }
+}
 
 const timetableSlotSchema = z.object({
   class_id: z.string().uuid(),
@@ -36,12 +45,11 @@ const gradeEntrySchema = z.object({
 });
 
 export async function createTimetableSlot(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'academics.manage');
+  const { db, user } = ctx;
 
   const parsed = timetableSlotSchema.safeParse({
     class_id: field(formData, 'class_id'),
@@ -66,12 +74,12 @@ export async function createTimetableSlot(formData: FormData) {
 }
 
 export async function updateTimetableSlot(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'academics.manage');
+  const { db } = ctx;
+
   const id = field(formData, 'id');
 
   const parsed = timetableSlotSchema.safeParse({
@@ -99,12 +107,12 @@ export async function updateTimetableSlot(formData: FormData) {
 }
 
 export async function deleteTimetableSlot(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
+
+  await requireSchoolPermission(school_id, 'academics.manage');
+  const db = await createSupabaseServerClient();
+
   const id = field(formData, 'id');
 
   const { error } = await db
@@ -118,12 +126,11 @@ export async function deleteTimetableSlot(formData: FormData) {
 }
 
 export async function createEvaluation(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'grades.write');
+  const { db, user } = ctx;
 
   const parsed = evaluationSchema.safeParse({
     class_id: field(formData, 'class_id'),
@@ -149,12 +156,12 @@ export async function createEvaluation(formData: FormData) {
 }
 
 export async function updateEvaluation(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
+
+  await requireSchoolPermission(school_id, 'grades.write');
+  const db = await createSupabaseServerClient();
+
   const id = field(formData, 'id');
 
   const parsed = evaluationSchema.safeParse({
@@ -183,12 +190,12 @@ export async function updateEvaluation(formData: FormData) {
 }
 
 export async function lockEvaluation(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
+
+  await requireSchoolPermission(school_id, 'grades.validate');
+  const db = await createSupabaseServerClient();
+
   const id = field(formData, 'id');
 
   const { error } = await db
@@ -202,12 +209,11 @@ export async function lockEvaluation(formData: FormData) {
 }
 
 export async function createGradeEntry(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const evaluation_id = field(formData, 'evaluation_id');
+
+  await requireSchoolPermission(school_id, 'grades.write');
+  const db = await createSupabaseServerClient();
 
   const parsed = gradeEntrySchema.safeParse({
     evaluation_id,
@@ -229,25 +235,174 @@ export async function createGradeEntry(formData: FormData) {
   redirect('/school/grades/entries?school=' + encodeURIComponent(school_id) + '&evaluation=' + encodeURIComponent(evaluation_id) + (error ? '&error=1' : '&saved=1'));
 }
 
-export async function bulkCreateGradeEntries(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
+const examSessionSchema = z.object({
+  name: z.string().min(2).max(100),
+  type: z.enum(['midterm', 'final', 'mock', 'standardized']),
+  level: z.string().min(1).max(50),
+  starts_on: z.string().date(),
+  ends_on: z.string().date(),
+});
 
+const examSchema = z.object({
+  exam_session_id: z.string().uuid(),
+  class_id: z.string().uuid(),
+  subject_id: z.string().uuid(),
+  title: z.string().min(2).max(100),
+  exam_date: z.string().date(),
+  start_time: z.string().regex(/^\d{2}:\d{2}$/),
+  end_time: z.string().regex(/^\d{2}:\d{2}$/),
+  duration_minutes: z.coerce.number().int().positive(),
+  room_id: z.string().uuid().nullable().optional(),
+});
+
+const programmeSchema = z.object({
+  class_id: z.string().uuid(),
+  subject_id: z.string().uuid(),
+  term: z.coerce.number().int().min(1).max(3),
+  title: z.string().min(2).max(100),
+  description: z.string().optional(),
+  hours_planned: z.coerce.number().int().nonnegative().default(0),
+});
+
+const learningObjectiveSchema = z.object({
+  programme_id: z.string().uuid(),
+  code: z.string().min(1).max(50),
+  description: z.string().min(1).max(500),
+  domain: z.string().min(1).max(100),
+  bloom_level: z.enum(['remember', 'understand', 'apply', 'analyze', 'evaluate', 'create']),
+  level: z.string().min(1).max(50),
+});
+
+export async function createExamSession(formData: FormData) {
+  const school_id = field(formData, 'school_id');
+  const academic_year_id = field(formData, 'academic_year_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'academics.manage');
+  const { db } = ctx;
+
+  const parsed = examSessionSchema.safeParse({
+    name: field(formData, 'name'),
+    type: field(formData, 'type'),
+    level: field(formData, 'level'),
+    starts_on: field(formData, 'starts_on'),
+    ends_on: field(formData, 'ends_on'),
+  });
+
+  if (!parsed.success) {
+    redirect('/school/academics/exams?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
+  }
+
+  const { error } = await db
+    .from('exam_sessions')
+    .insert({ school_id, academic_year_id, ...parsed.data });
+
+  revalidatePath('/school/academics/exams');
+  redirect('/school/academics/exams?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
+}
+
+export async function createExam(formData: FormData) {
+  const school_id = field(formData, 'school_id');
+  const academic_year_id = field(formData, 'academic_year_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'academics.manage');
+  const { db } = ctx;
+
+  const parsed = examSchema.safeParse({
+    exam_session_id: field(formData, 'exam_session_id'),
+    class_id: field(formData, 'class_id'),
+    subject_id: field(formData, 'subject_id'),
+    title: field(formData, 'title'),
+    exam_date: field(formData, 'exam_date'),
+    start_time: field(formData, 'start_time'),
+    end_time: field(formData, 'end_time'),
+    duration_minutes: field(formData, 'duration_minutes'),
+    room_id: field(formData, 'room_id') || null,
+  });
+
+  if (!parsed.success) {
+    redirect('/school/academics/exams?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
+  }
+
+  const { error } = await db
+    .from('exams')
+    .insert({ school_id, academic_year_id, ...parsed.data });
+
+  revalidatePath('/school/academics/exams');
+  redirect('/school/academics/exams?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
+}
+
+export async function createProgramme(formData: FormData) {
+  const school_id = field(formData, 'school_id');
+  const academic_year_id = field(formData, 'academic_year_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'academics.manage');
+  const { db } = ctx;
+
+  const parsed = programmeSchema.safeParse({
+    class_id: field(formData, 'class_id'),
+    subject_id: field(formData, 'subject_id'),
+    term: field(formData, 'term'),
+    title: field(formData, 'title'),
+    description: field(formData, 'description') || null,
+    hours_planned: field(formData, 'hours_planned'),
+  });
+
+  if (!parsed.success) {
+    redirect('/school/academics/programs?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
+  }
+
+  const { error } = await db
+    .from('programmes')
+    .insert({ school_id, academic_year_id, ...parsed.data });
+
+  revalidatePath('/school/academics/programs');
+  redirect('/school/academics/programs?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
+}
+
+export async function createLearningObjective(formData: FormData) {
+  const school_id = field(formData, 'school_id');
+  const academic_year_id = field(formData, 'academic_year_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'academics.manage');
+  const { db } = ctx;
+
+  const parsed = learningObjectiveSchema.safeParse({
+    programme_id: field(formData, 'programme_id'),
+    code: field(formData, 'code'),
+    description: field(formData, 'description'),
+    domain: field(formData, 'domain'),
+    bloom_level: field(formData, 'bloom_level'),
+    level: field(formData, 'level'),
+  });
+
+  if (!parsed.success) {
+    redirect('/school/academics/programs?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
+  }
+
+  const { error } = await db
+    .from('learning_objectives')
+    .insert({ ...parsed.data });
+
+  revalidatePath('/school/academics/programs');
+  redirect('/school/academics/programs?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
+}
+
+export async function bulkCreateGradeEntries(formData: FormData) {
   const school_id = field(formData, 'school_id');
   const evaluation_id = field(formData, 'evaluation_id');
   const entriesJson = field(formData, 'entries_json');
 
-  let entries;
-  try {
-    entries = JSON.parse(entriesJson);
-  } catch {
+  await requireSchoolPermission(school_id, 'grades.write');
+  const db = await createSupabaseServerClient();
+
+  const parsedEntries = z.array(gradeEntrySchema.omit({ evaluation_id: true })).safeParse(parseJson(entriesJson));
+  if (!parsedEntries.success) {
     redirect('/school/grades/entries?school=' + encodeURIComponent(school_id) + '&evaluation=' + encodeURIComponent(evaluation_id) + '&error=Invalid+JSON');
   }
 
-  const validEntries = entries
-    .filter((e: any) => e.student_id && (e.score !== null && e.score !== undefined || e.special_status !== 'numeric'))
-    .map((e: any) => ({
+  const validEntries = parsedEntries.data
+    .filter((entry) => entry.student_id && (entry.score !== null && entry.score !== undefined || entry.special_status !== 'numeric'))
+    .map((e) => ({
       school_id,
       evaluation_id,
       student_id: e.student_id,

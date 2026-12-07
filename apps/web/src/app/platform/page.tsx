@@ -2,6 +2,7 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { PLATFORM_SWITCHES } from '@sms-pro/types';
 import { formatMoneyCents } from '@sms-pro/ui';
+import { computePlatformKpis, filterAndPaginateSchools } from '@/lib/platform-utils';
 import {
   createPlatformSchool,
   togglePlatformSchoolStatus,
@@ -18,6 +19,9 @@ import {
   createCommercialAgreement,
   validateCommercialAgreement,
   convertProspectToSchool,
+  createSchoolGroup,
+  assignSchoolToGroup,
+  updateSupportTicketStatus,
 } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -25,7 +29,15 @@ export const dynamic = 'force-dynamic';
 export default async function PlatformPage({
   searchParams,
 }: {
-  searchParams: Promise<{ saved?: string; error?: string; prospect?: string; stage?: string }>;
+  searchParams: Promise<{
+    saved?: string;
+    error?: string;
+    prospect?: string;
+    stage?: string;
+    schoolQuery?: string;
+    schoolStatus?: string;
+    page?: string;
+  }>;
 }) {
   const q = await searchParams;
   const db = await createSupabaseServerClient();
@@ -43,21 +55,35 @@ export default async function PlatformPage({
     { data: tickets },
     { data: agreements },
     { data: invitations },
+    { data: schoolGroups },
   ] = await Promise.all([
-    db.from('schools').select('id, name, commercial_name, code, city, status, is_active, enabled_modules, created_at').order('created_at', { ascending: false }),
+    db.from('schools').select('id, name, commercial_name, code, city, status, is_active, group_id, enabled_modules, created_at').order('created_at', { ascending: false }),
     db.from('saas_plans').select('id, code, name, price_cents, is_trial_plan, included_modules').order('price_cents'),
     db.from('saas_subscriptions').select('id, school_id, plan_id, status, starts_on, ends_on').order('created_at', { ascending: false }),
     db.from('saas_invoices').select('id, school_id, invoice_number, amount_cents, paid_cents, status, period_start, period_end').order('created_at', { ascending: false }),
     db.from('saas_prospects').select('id, school_name, contact_name, contact_email, contact_phone, city, notes, stage, created_at').order('created_at', { ascending: false }),
-    db.from('saas_support_tickets').select('id, subject, priority, status, created_at').order('created_at', { ascending: false }),
+    db.from('saas_support_tickets').select('id, school_id, subject, priority, status, created_at').order('created_at', { ascending: false }),
     db.from('saas_commercial_agreements').select('id, reference, prospect_id, school_id, plan_id, currency_code, agreed_amount_cents, status, starts_on, ends_on').order('created_at', { ascending: false }),
     db.from('saas_owner_invitations').select('id, school_id, email, first_name, last_name, status, resend_count, expires_at').order('created_at', { ascending: false }),
+    db.from('school_groups').select('id, code, name, created_at').order('name'),
   ]);
 
-  const activeSchools = (schools ?? []).filter((s) => s.status === 'active' || s.is_active).length;
-  const trialSubs = (subscriptions ?? []).filter((s) => s.status === 'trial').length;
-  const totalSaasPaidCents = (invoices ?? []).reduce((sum, inv) => sum + (inv.paid_cents ?? 0), 0);
-  const openTickets = (tickets ?? []).filter((t) => t.status === 'open' || t.status === 'in_progress').length;
+  const kpis = computePlatformKpis({
+    schools: schools ?? [],
+    subscriptions: subscriptions ?? [],
+    invoices: invoices ?? [],
+    tickets: tickets ?? [],
+  });
+  const activeSchools = kpis.activeSchools;
+  const trialSubs = kpis.trialSubs;
+  const totalSaasPaidCents = kpis.totalSaasPaidCents;
+  const openTickets = kpis.openTickets;
+  const pagedSchools = filterAndPaginateSchools(schools ?? [], {
+    query: q.schoolQuery,
+    status: q.schoolStatus,
+    page: Number(q.page) || 1,
+    pageSize: 10,
+  });
   const schoolNameMap = new Map((schools ?? []).map((s) => [s.id, s.commercial_name ?? s.name]));
   const prospectQuery = (q.prospect ?? '').trim().toLocaleLowerCase('fr');
   const prospectStage = q.stage ?? '';
@@ -263,9 +289,30 @@ export default async function PlatformPage({
 
       {/* Schools & M01-M14 Switches */}
       <section className="space-y-4 rounded-xl border border-[#DCE4ED] bg-white p-5">
-        <h2 className="text-lg font-semibold text-[#10243A]">Établissements &amp; Activations M01–M14</h2>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 className="text-lg font-semibold text-[#10243A]">
+            Établissements &amp; Activations M01–M14 ({pagedSchools.total})
+          </h2>
+          <form className="flex flex-wrap gap-2" method="get">
+            <input
+              name="schoolQuery"
+              defaultValue={q.schoolQuery}
+              placeholder="Rechercher école, code, ville"
+              className="rounded border border-[#DCE4ED] px-2.5 py-1 text-xs"
+            />
+            <select name="schoolStatus" defaultValue={q.schoolStatus} className="rounded border border-[#DCE4ED] px-2 py-1 text-xs">
+              <option value="">Tous les statuts</option>
+              {['draft', 'trial', 'active', 'suspended', 'archived'].map((st) => (
+                <option key={st} value={st}>{st}</option>
+              ))}
+            </select>
+            <button type="submit" className="rounded bg-[#10243A] px-2.5 py-1 text-xs font-semibold text-white">
+              Filtrer
+            </button>
+          </form>
+        </div>
         <div className="space-y-4">
-          {(schools ?? []).map((s) => {
+          {pagedSchools.items.map((s) => {
             const mods = new Set(s.enabled_modules ?? ['M01', 'M02']);
             const schoolInvitations = (invitations ?? []).filter((inv) => inv.school_id === s.id);
             const canInvite = s.status === 'active' || s.status === 'trial';
@@ -277,6 +324,25 @@ export default async function PlatformPage({
                     <p className="text-xs text-slate-500">{s.city ?? '—'} · Statut : <span className="font-semibold">{s.status}</span></p>
                   </div>
                   <div className="flex flex-wrap gap-2">
+                    <form action={assignSchoolToGroup} className="flex items-center gap-1">
+                      <input type="hidden" name="school_id" value={s.id} />
+                      <select
+                        name="group_id"
+                        defaultValue={s.group_id ?? ''}
+                        className="rounded border border-[#DCE4ED] bg-white px-2 py-1 text-xs"
+                        aria-label="Groupe scolaire"
+                      >
+                        <option value="">Indépendant (sans groupe)</option>
+                        {(schoolGroups ?? []).map((g) => (
+                          <option key={g.id} value={g.id}>
+                            {g.code} · {g.name}
+                          </option>
+                        ))}
+                      </select>
+                      <button type="submit" className="rounded border border-[#DCE4ED] bg-white px-2 py-1 text-xs font-medium text-[#10243A]">
+                        Lier
+                      </button>
+                    </form>
                     {s.status !== 'active' && (
                       <form action={activatePlatformSchool}>
                         <input type="hidden" name="school_id" value={s.id} />
@@ -498,6 +564,67 @@ export default async function PlatformPage({
             ))}
             {(prospects ?? []).length === 0 && (
               <p className="py-4 text-center text-xs text-slate-400">Aucun prospect enregistré.</p>
+            )}
+          </div>
+        </section>
+      </div>
+
+      {/* Groupes scolaires & Tickets support */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section className="rounded-xl border border-[#DCE4ED] bg-white p-5 space-y-3">
+          <h2 className="text-lg font-semibold text-[#10243A]">Groupes Scolaires ({schoolGroups?.length ?? 0})</h2>
+          <form action={createSchoolGroup} className="flex flex-wrap gap-2">
+            <input required name="code" placeholder="Code (ex: G002)" className="w-32 rounded border border-[#DCE4ED] px-2.5 py-1.5 text-xs" />
+            <input required name="name" placeholder="Nom du groupe scolaire" className="flex-1 rounded border border-[#DCE4ED] px-2.5 py-1.5 text-xs" />
+            <button type="submit" className="rounded bg-[#087F78] px-3 py-1.5 text-xs font-semibold text-white">
+              Créer groupe
+            </button>
+          </form>
+          <div className="space-y-2 text-xs">
+            {(schoolGroups ?? []).map((g) => {
+              const memberCount = (schools ?? []).filter((s) => s.group_id === g.id).length;
+              return (
+                <div key={g.id} className="flex items-center justify-between rounded border border-[#DCE4ED] p-2.5">
+                  <div>
+                    <span className="font-semibold text-[#10243A]">{g.name}</span>{' '}
+                    <span className="font-mono text-slate-500">({g.code})</span>
+                  </div>
+                  <span className="rounded bg-slate-100 px-2 py-0.5 font-medium text-slate-700">
+                    {memberCount} établissement(s)
+                  </span>
+                </div>
+              );
+            })}
+            {(schoolGroups ?? []).length === 0 && (
+              <p className="py-3 text-center text-slate-400">Aucun groupe scolaire enregistré.</p>
+            )}
+          </div>
+        </section>
+
+        <section className="rounded-xl border border-[#DCE4ED] bg-white p-5 space-y-3">
+          <h2 className="text-lg font-semibold text-[#10243A]">Tickets Support SaaS ({tickets?.length ?? 0})</h2>
+          <div className="space-y-2 text-xs">
+            {(tickets ?? []).map((t) => (
+              <div key={t.id} className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#DCE4ED] p-2.5">
+                <div>
+                  <p className="font-semibold text-[#10243A]">{t.subject}</p>
+                  <p className="text-slate-500">
+                    {t.school_id ? (schoolNameMap.get(t.school_id) ?? t.school_id) : 'Plateforme'} · Priorité : {t.priority}
+                  </p>
+                </div>
+                <form action={updateSupportTicketStatus} className="flex items-center gap-1.5">
+                  <input type="hidden" name="ticket_id" value={t.id} />
+                  <select name="status" defaultValue={t.status} className="rounded border border-[#DCE4ED] px-2 py-1 text-xs">
+                    {['open', 'in_progress', 'waiting_client', 'resolved', 'closed'].map((st) => (
+                      <option key={st} value={st}>{st}</option>
+                    ))}
+                  </select>
+                  <button type="submit" className="rounded bg-[#10243A] px-2 py-1 text-white">OK</button>
+                </form>
+              </div>
+            ))}
+            {(tickets ?? []).length === 0 && (
+              <p className="py-3 text-center text-slate-400">Aucun ticket support ouvert.</p>
             )}
           </div>
         </section>

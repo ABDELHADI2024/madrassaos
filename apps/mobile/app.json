@@ -3,8 +3,10 @@
     "name": "MadrassaOS",
     "slug": "madrassaos-sms-pro",
     "version": "1.0.0",
+    "owner": "galaxpraps-team",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
+    "scheme": "smspro",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.madrassaos.smspro"
@@ -12,6 +14,8 @@
     "android": {
       "package": "com.madrassaos.smspro"
     },
-    "plugins": ["expo-secure-store"]
+    "plugins": [
+      "expo-secure-store"
+    ]
   }
 }

@@ -1,41 +1,411 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { canStudentViewGrade, computeParentFinanceSummary } from '@sms-pro/domain';
 import { formatMoneyCents } from '@sms-pro/ui';
+import Link from 'next/link';
+import { sendParentMessage, submitAbsenceJustification, submitAuthorizationRequest } from './actions';
+import { getParentPortalContext } from './lib';
 
-export default function ParentPortalPage() {
-  const children = [
-    { name: 'Youssef Alami', className: '6A', school: 'École Al Madina', avgT1: '16.25 / 20', balanceCents: 0 },
-    { name: 'Sara Alami', className: '3B', school: 'École Al Madina', avgT1: '15.50 / 20', balanceCents: 75000 },
-  ];
+export const dynamic = 'force-dynamic';
+
+const DAY_NAMES = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+
+export default async function ParentPortalPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ student?: string; saved?: string; error?: string }>;
+}) {
+  const q = await searchParams;
+  const ctx = await getParentPortalContext(q.student);
+
+  if (!ctx.selectedChild) {
+    return (
+      <main className="mx-auto max-w-4xl p-6">
+        <div className="rounded-xl border border-[#DCE4ED] bg-white p-8">
+          <h1 className="text-xl font-bold text-[#10243A]">Portail Parents &amp; Familles (M14)</h1>
+          <p className="mt-2 text-sm text-slate-500">
+            Aucun enfant n&apos;est actuellement rattaché à votre compte parent. Contactez l&apos;administration de votre établissement.
+          </p>
+        </div>
+      </main>
+    );
+  }
+
+  const child = ctx.selectedChild;
+
+  const { data: enrollment } = await ctx.db
+    .from('enrollments')
+    .select('class_id, academic_year_id, classes(name)')
+    .eq('school_id', child.school_id)
+    .eq('student_id', child.id)
+    .in('status', ['enrolled', 'active'])
+    .order('created_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  const activeClassId = enrollment?.class_id ?? child.class_id;
+  const classRaw = enrollment?.classes as unknown as { name: string } | { name: string }[] | null;
+  const activeClassName = Array.isArray(classRaw) ? classRaw[0]?.name : classRaw?.name;
+
+  const [
+    { data: grades },
+    { data: homeworks },
+    { data: timetable },
+    { data: attendance },
+    { data: justifications },
+    { data: invoices },
+    { data: payments },
+    { data: authorizations },
+    { data: messages },
+  ] = await Promise.all([
+    ctx.db
+      .from('grade_entries')
+      .select('id, score, special_status, comment, evaluations!inner(title, max_score, term, status, subjects(name))')
+      .eq('student_id', child.id)
+      .in('evaluations.status', ['published', 'locked'])
+      .limit(25),
+    activeClassId
+      ? ctx.db
+          .from('homework_assignments')
+          .select('id, title, instructions, due_at, subjects(name)')
+          .eq('school_id', child.school_id)
+          .eq('class_id', activeClassId)
+          .eq('is_published', true)
+          .order('due_at', { ascending: false })
+          .limit(10)
+      : Promise.resolve({ data: [] }),
+    activeClassId
+      ? ctx.db
+          .from('timetable_slots')
+          .select('id, day_of_week, start_time, end_time, subjects(name), rooms(name)')
+          .eq('school_id', child.school_id)
+          .eq('class_id', activeClassId)
+          .order('day_of_week', { ascending: true })
+          .order('start_time', { ascending: true })
+          .limit(30)
+      : Promise.resolve({ data: [] }),
+    ctx.db
+      .from('attendance_records')
+      .select('id, attendance_date, status, late_minutes, note')
+      .eq('school_id', child.school_id)
+      .eq('student_id', child.id)
+      .order('attendance_date', { ascending: false })
+      .limit(15),
+    ctx.db
+      .from('attendance_justifications')
+      .select('id, attendance_record_id, reason, attachment_path, status, created_at')
+      .eq('school_id', child.school_id)
+      .order('created_at', { ascending: false })
+      .limit(15),
+    ctx.db
+      .from('school_invoices')
+      .select('id, invoice_number, label, total_cents, credit_cents, paid_cents, due_date, status')
+      .eq('school_id', child.school_id)
+      .eq('student_id', child.id)
+      .order('due_date', { ascending: false })
+      .limit(20),
+    ctx.db
+      .from('school_payments')
+      .select('id, invoice_id, amount_cents, method, reference, status, paid_at')
+      .eq('school_id', child.school_id)
+      .eq('status', 'recorded')
+      .order('paid_at', { ascending: false })
+      .limit(20),
+    ctx.db
+      .from('parent_authorizations')
+      .select('id, authorization_type, title, details, status, created_at')
+      .eq('school_id', child.school_id)
+      .eq('student_id', child.id)
+      .order('created_at', { ascending: false })
+      .limit(10),
+    ctx.db
+      .from('messages')
+      .select('id, subject, body, sender_user_id, created_at')
+      .eq('school_id', child.school_id)
+      .or(`sender_user_id.eq.${ctx.user.id},recipient_user_id.eq.${ctx.user.id}`)
+      .order('created_at', { ascending: false })
+      .limit(15),
+  ]);
+
+  const publishedGrades = (grades ?? []).filter((g) => {
+    const ev = Array.isArray(g.evaluations) ? g.evaluations[0] : g.evaluations;
+    return canStudentViewGrade(ev?.status);
+  });
+
+  const financeSummary = computeParentFinanceSummary(invoices ?? []);
+  const invoiceIds = new Set((invoices ?? []).map((i) => i.id));
+  const childPayments = (payments ?? []).filter((p) => invoiceIds.has(p.invoice_id));
+  const justifiableAttendance = (attendance ?? []).filter((a) => a.status === 'absent' || a.status === 'late');
+
+  const signedUrls = new Map<string, string>();
+  for (const j of justifications ?? []) {
+    if (j.attachment_path) {
+      const { data: signed } = await ctx.db.storage.from('school-documents').createSignedUrl(j.attachment_path, 300);
+      if (signed?.signedUrl) signedUrls.set(j.id, signed.signedUrl);
+    }
+  }
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">Portail Parents &amp; Familles (M14)</h1>
+    <main className="mx-auto max-w-6xl space-y-6 p-4 md:p-6">
+      <header className="space-y-2">
+        <p className="text-sm font-semibold text-[#087F78]">MadrassaOS · Portail Parents &amp; Familles (M14)</p>
+        <h1 className="text-2xl font-bold text-slate-900">
+          Suivi de {child.first_name} {child.last_name}
+        </h1>
         <p className="text-sm text-slate-500">
-          Étanchéité familiale stricte via RLS (`is_parent_of_student`). Seuls les bulletins publiés et visés sont visibles.
+          {child.school_name} {activeClassName ? `· Classe ${activeClassName}` : ''} · Étanchéité familiale stricte (`is_parent_of_student`)
         </p>
+      </header>
+
+      {ctx.unauthorizedRequest && (
+        <p role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+          Accès refusé à l&apos;élève demandé. Affichage de votre enfant autorisé.
+        </p>
+      )}
+      {q.saved && <p role="status" className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Opération enregistrée.</p>}
+      {q.error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">Erreur : {q.error}</p>}
+
+      {/* Sélecteur multi-enfants & multi-écoles (ordre alphabétique) */}
+      <nav aria-label="Sélection enfant" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {ctx.children.map((c) => (
+          <Link
+            key={c.id}
+            href={`/portal/parent?student=${c.id}`}
+            className={`rounded-xl border p-4 transition ${
+              c.id === child.id ? 'border-[#087F78] bg-teal-50/50 shadow-sm' : 'bg-white hover:bg-slate-50'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-semibold text-slate-900">
+                {c.last_name} {c.first_name}
+              </span>
+              {c.id === child.id && <Badge variant="success">Actif</Badge>}
+            </div>
+            <p className="mt-1 text-xs text-slate-500">{c.school_name}</p>
+          </Link>
+        ))}
+      </nav>
+
+      {/* KPI Finance Parent (MAD) */}
+      <section className="grid gap-4 sm:grid-cols-3">
+        <Card>
+          <CardHeader>
+            <CardDescription>Net facturé (MAD)</CardDescription>
+            <CardTitle>{formatMoneyCents(financeSummary.totalNetCents)}</CardTitle>
+          </CardHeader>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardDescription>Total réglé</CardDescription>
+            <CardTitle className="text-emerald-700">{formatMoneyCents(financeSummary.totalPaidCents)}</CardTitle>
+          </CardHeader>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardDescription>Reste à payer</CardDescription>
+            <CardTitle className={financeSummary.balanceCents === 0 ? 'text-emerald-700' : 'text-amber-700'}>
+              {formatMoneyCents(financeSummary.balanceCents)}
+            </CardTitle>
+          </CardHeader>
+        </Card>
+      </section>
+
+      {/* Pédagogie : Notes publiées, Devoirs, Emploi du temps */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section className="space-y-2 rounded-xl border bg-white p-5">
+          <h2 className="font-semibold text-slate-900">Résultats publiés ({publishedGrades.length})</h2>
+          {publishedGrades.length === 0 && <p className="text-sm text-slate-400">Aucune note publiée.</p>}
+          {publishedGrades.map((g) => {
+            const ev = Array.isArray(g.evaluations) ? g.evaluations[0] : g.evaluations;
+            const subjRaw = ev?.subjects as unknown as { name: string } | { name: string }[] | null;
+            const subjName = Array.isArray(subjRaw) ? subjRaw[0]?.name : subjRaw?.name;
+            return (
+              <div key={g.id} className="flex justify-between border-b border-slate-100 py-2 text-sm">
+                <div>
+                  <span className="font-medium">{ev?.title ?? 'Évaluation'}</span>
+                  {subjName && <span className="ml-2 text-xs text-slate-500">({subjName})</span>}
+                </div>
+                <span className="font-semibold text-[#087F78]">
+                  {g.special_status === 'numeric' ? `${g.score}/${ev?.max_score ?? 20}` : g.special_status}
+                </span>
+              </div>
+            );
+          })}
+        </section>
+
+        <section className="space-y-2 rounded-xl border bg-white p-5">
+          <h2 className="font-semibold text-slate-900">Devoirs publiés ({(homeworks ?? []).length})</h2>
+          {(homeworks ?? []).length === 0 && <p className="text-sm text-slate-400">Aucun devoir en cours.</p>}
+          {(homeworks ?? []).map((h) => {
+            const subjRaw = h.subjects as unknown as { name: string } | { name: string }[] | null;
+            const subjName = Array.isArray(subjRaw) ? subjRaw[0]?.name : subjRaw?.name;
+            return (
+              <div key={h.id} className="border-b border-slate-100 py-2 text-sm">
+                <p className="font-medium">
+                  {h.title} {subjName ? <span className="text-xs text-slate-500">· {subjName}</span> : null}
+                </p>
+                <p className="text-xs text-slate-500">{h.instructions}</p>
+                <p className="text-[11px] text-slate-400">Échéance : {h.due_at ? new Date(h.due_at).toLocaleDateString('fr-FR') : '—'}</p>
+              </div>
+            );
+          })}
+        </section>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
-        {children.map((c) => (
-          <Card key={c.name}>
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <Badge variant="outline">{c.className}</Badge>
-                <Badge variant={c.balanceCents === 0 ? 'success' : 'warning'}>
-                  {c.balanceCents === 0 ? 'À jour' : `Solde : ${formatMoneyCents(c.balanceCents)}`}
-                </Badge>
+      {/* Emploi du temps & Assiduité + Justificatif */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section className="space-y-2 rounded-xl border bg-white p-5">
+          <h2 className="font-semibold text-slate-900">Emploi du temps ({(timetable ?? []).length})</h2>
+          {(timetable ?? []).length === 0 && <p className="text-sm text-slate-400">Aucun créneau publié.</p>}
+          {(timetable ?? []).map((s) => {
+            const subj = Array.isArray(s.subjects) ? s.subjects[0] : s.subjects;
+            const room = Array.isArray(s.rooms) ? s.rooms[0] : s.rooms;
+            return (
+              <div key={s.id} className="flex justify-between border-b border-slate-100 py-1.5 text-sm">
+                <span>
+                  <strong>{DAY_NAMES[(s.day_of_week ?? 1) - 1] ?? `Jour ${s.day_of_week}`}</strong> {s.start_time} → {s.end_time}
+                </span>
+                <span className="text-xs text-slate-600">
+                  {(subj as { name?: string } | null)?.name ?? 'Matière'}
+                  {(room as { name?: string } | null)?.name ? ` · Salle ${(room as { name?: string }).name}` : ''}
+                </span>
               </div>
-              <CardTitle className="mt-2">{c.name}</CardTitle>
-              <CardDescription>{c.school}</CardDescription>
-            </CardHeader>
-            <CardContent className="text-sm text-slate-700">
-              Moyenne publiée T1 : <strong>{c.avgT1}</strong>
-            </CardContent>
-          </Card>
-        ))}
+            );
+          })}
+        </section>
+
+        <section className="space-y-3 rounded-xl border bg-white p-5">
+          <h2 className="font-semibold text-slate-900">Assiduité &amp; Justificatifs</h2>
+          {(attendance ?? []).length === 0 && <p className="text-sm text-slate-400">Aucun relevé.</p>}
+          {(attendance ?? []).slice(0, 8).map((a) => (
+            <div key={a.id} className="flex justify-between border-b border-slate-100 py-1 text-sm">
+              <span>{a.attendance_date}</span>
+              <span className="font-medium">
+                {a.status} {a.status === 'late' && a.late_minutes > 0 ? `(${a.late_minutes} min)` : ''}
+              </span>
+            </div>
+          ))}
+
+          {justifiableAttendance.length > 0 && (
+            <form action={submitAbsenceJustification} className="space-y-2 border-t pt-3 text-xs">
+              <p className="font-semibold text-slate-800">Déposer un justificatif (PDF/Image, max 5 Mo)</p>
+              <input type="hidden" name="school_id" value={child.school_id} />
+              <input type="hidden" name="student_id" value={child.id} />
+              <select name="attendance_record_id" required className="w-full rounded border px-2 py-1.5">
+                <option value="">Choisir l&apos;absence / retard…</option>
+                {justifiableAttendance.map((a) => (
+                  <option key={a.id} value={a.id}>
+                    {a.attendance_date} ({a.status})
+                  </option>
+                ))}
+              </select>
+              <input name="reason" required minLength={3} placeholder="Motif (ex: Certificat médical)" className="w-full rounded border px-2 py-1.5" />
+              <input type="file" name="attachment" accept=".pdf,image/jpeg,image/png,image/webp" className="w-full text-xs" />
+              <button type="submit" className="rounded bg-[#087F78] px-3 py-1.5 font-semibold text-white">
+                Soumettre le justificatif
+              </button>
+            </form>
+          )}
+
+          {(justifications ?? []).length > 0 && (
+            <div className="space-y-1 border-t pt-2 text-xs">
+              {(justifications ?? []).map((j) => (
+                <div key={j.id} className="flex items-center justify-between gap-2">
+                  <span>{j.reason} ({j.status})</span>
+                  {signedUrls.get(j.id) && (
+                    <a href={signedUrls.get(j.id)} target="_blank" rel="noreferrer" className="text-teal-700 underline">
+                      Pièce jointe
+                    </a>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
       </div>
-    </div>
+
+      {/* Finance détaillée (Factures & Reçus) */}
+      <section className="grid gap-6 lg:grid-cols-2">
+        <div className="space-y-2 rounded-xl border bg-white p-5">
+          <h2 className="font-semibold text-slate-900">Factures ({(invoices ?? []).length})</h2>
+          {(invoices ?? []).length === 0 && <p className="text-sm text-slate-400">Aucune facture.</p>}
+          {(invoices ?? []).map((inv) => {
+            const net = Math.max(0, (inv.total_cents ?? 0) - (inv.credit_cents ?? 0));
+            return (
+              <div key={inv.id} className="flex justify-between border-b border-slate-100 py-2 text-sm">
+                <div>
+                  <p className="font-medium">{inv.invoice_number} {inv.label ? `· ${inv.label}` : ''}</p>
+                  <p className="text-xs text-slate-500">Échéance {inv.due_date} · {inv.status}</p>
+                </div>
+                <div className="text-right">
+                  <p className="font-semibold">{formatMoneyCents(net)}</p>
+                  <p className="text-xs text-emerald-700">Payé {formatMoneyCents(inv.paid_cents ?? 0)}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="space-y-2 rounded-xl border bg-white p-5">
+          <h2 className="font-semibold text-slate-900">Paiements &amp; Reçus ({childPayments.length})</h2>
+          {childPayments.length === 0 && <p className="text-sm text-slate-400">Aucun paiement enregistré.</p>}
+          {childPayments.map((p) => (
+            <div key={p.id} className="flex justify-between border-b border-slate-100 py-2 text-sm">
+              <div>
+                <p className="font-medium">{formatMoneyCents(p.amount_cents)} · {p.method}</p>
+                <p className="text-xs text-slate-500">{p.reference ? `Réf. ${p.reference}` : 'Reçu enregistré'}</p>
+              </div>
+              <span className="text-xs text-slate-400">{p.paid_at ? new Date(p.paid_at).toLocaleDateString('fr-FR') : ''}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Autorisations & Messagerie parent-école */}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <section className="space-y-3 rounded-xl border bg-white p-5">
+          <h2 className="font-semibold text-slate-900">Autorisations parentales ({(authorizations ?? []).length})</h2>
+          <form action={submitAuthorizationRequest} className="grid gap-2 text-xs">
+            <input type="hidden" name="school_id" value={child.school_id} />
+            <input type="hidden" name="student_id" value={child.id} />
+            <select name="authorization_type" className="rounded border px-2 py-1.5">
+              <option value="exit">Autorisation de sortie</option>
+              <option value="pickup">Personne autorisée à récupérer l&apos;enfant</option>
+              <option value="trip">Sortie scolaire</option>
+              <option value="medical">Autorisation médicale</option>
+              <option value="other">Autre</option>
+            </select>
+            <input name="title" required minLength={2} placeholder="Objet" className="rounded border px-2 py-1.5" />
+            <textarea name="details" required minLength={3} rows={2} placeholder="Détails…" className="rounded border px-2 py-1.5" />
+            <button className="rounded bg-slate-800 px-3 py-1.5 font-semibold text-white">Soumettre l&apos;autorisation</button>
+          </form>
+          {(authorizations ?? []).map((a) => (
+            <div key={a.id} className="flex justify-between border-t pt-2 text-xs">
+              <span>{a.title}</span>
+              <span className="rounded bg-slate-100 px-2 py-0.5">{a.status}</span>
+            </div>
+          ))}
+        </section>
+
+        <section className="space-y-3 rounded-xl border bg-white p-5">
+          <h2 className="font-semibold text-slate-900">Messagerie avec l&apos;établissement</h2>
+          <form action={sendParentMessage} className="grid gap-2 text-xs">
+            <input type="hidden" name="school_id" value={child.school_id} />
+            <input type="hidden" name="student_id" value={child.id} />
+            <input name="subject" required minLength={2} placeholder="Objet" className="rounded border px-2 py-1.5" />
+            <textarea name="body" required minLength={2} rows={2} placeholder="Votre message à l’école…" className="rounded border px-2 py-1.5" />
+            <button className="rounded bg-[#087F78] px-3 py-1.5 font-semibold text-white">Envoyer</button>
+          </form>
+          <div className="divide-y pt-2">
+            {(messages ?? []).map((m) => (
+              <div key={m.id} className="py-2 text-xs">
+                <p className="font-semibold text-slate-800">{m.subject}</p>
+                <p className="text-slate-600">{m.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    </main>
   );
 }

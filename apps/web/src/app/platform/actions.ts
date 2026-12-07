@@ -9,6 +9,7 @@ import {
   calculateCommercialAgreement,
   validateSaasTrialZeroRule,
 } from '@sms-pro/domain';
+import { normalizePlatformModules } from '@/lib/platform-utils';
 
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 
@@ -170,49 +171,22 @@ export async function activatePlatformSchool(formData: FormData) {
 
 export async function updateSchoolEnabledModules(formData: FormData) {
   const { db, user } = await requirePlatformAdmin();
-
   const schoolId = field(formData, 'school_id');
-  const modulesRaw = formData.getAll('modules').map((v) => String(v));
-  const enabled_modules = Array.from(new Set(['M01', 'M02', ...modulesRaw]));
-
-  const { data: agreement } = await db
-    .from('saas_commercial_agreements')
-    .select('id, included_modules, optional_modules')
-    .eq('school_id', schoolId)
-    .eq('status', 'validated')
-    .order('created_at', { ascending: false })
-    .limit(1)
-    .maybeSingle();
-
-  if (agreement) {
-    const allowed = new Set(['M01', 'M02', ...(agreement.included_modules ?? []), ...(agreement.optional_modules ?? [])]);
-    const disallowed = enabled_modules.filter((m) => !allowed.has(m));
-    if (disallowed.length > 0) {
-      redirect('/platform?error=' + encodeURIComponent(`Modules hors accord commercial : ${disallowed.join(', ')}`));
-    }
+  if (!z.string().uuid().safeParse(schoolId).success) {
+    redirect('/platform?error=INVALID_SCHOOL_ID');
   }
+  const modules = normalizePlatformModules(formData.getAll('modules').map(String));
+  const { error } = await db.rpc('saas_update_school_modules', { p_school_id: schoolId, p_modules: modules });
+  if (error) redirect('/platform?error=' + encodeURIComponent(error.message));
 
-  const { error } = await db
-    .from('schools')
-    .update({ enabled_modules })
-    .eq('id', schoolId);
-
-  if (error) {
-    redirect('/platform?error=' + encodeURIComponent(error.message));
-  }
-
-  try {
-    await recordCriticalAudit(db, {
-      school_id: schoolId,
-      actor_user_id: user.id,
-      action_code: 'SAAS_SCHOOL_MODULES_UPDATED',
-      entity_type: 'school',
-      entity_id: schoolId,
-      metadata: { enabled_modules, result: 'success' },
-    });
-  } catch (err) {
-    redirect('/platform?error=' + encodeURIComponent(err instanceof Error ? err.message : 'Erreur audit'));
-  }
+  await recordCriticalAudit(db, {
+    school_id: schoolId,
+    actor_user_id: user.id,
+    action_code: 'SAAS_MODULES_UPDATED',
+    entity_type: 'school',
+    entity_id: schoolId,
+    metadata: { modules },
+  });
 
   revalidatePath('/platform');
   redirect('/platform?saved=modules');
@@ -622,34 +596,76 @@ export async function sendOwnerInvitation(formData: FormData) {
   const email = field(formData, 'email').toLowerCase();
   const isResend = field(formData, 'resend') === 'true';
 
+  const parsedSchool = z.string().uuid().safeParse(schoolId);
+  if (!parsedSchool.success) {
+    redirect('/platform?error=INVALID_SCHOOL_ID');
+  }
+
+  const {
+    data: reservation,
+    error: reserveError,
+  } = await db.rpc('saas_reserve_invitation_send', {
+    p_school_id: parsedSchool.data,
+    p_email: email,
+    p_is_resend: isResend,
+  });
+
+  if (reserveError || !(reservation as { send_key?: string } | null)?.send_key) {
+    redirect('/platform?error=INVITATION_SEND_BUSY');
+  }
+
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!supabaseUrl || !serviceRoleKey) {
-    redirect(
-      '/platform?error=' +
-        encodeURIComponent('Envoi réel impossible : SUPABASE_SERVICE_ROLE_KEY et configuration SMTP serveur requises')
-    );
+    await db.rpc('saas_release_invitation_send', {
+      p_send_key: (reservation as { send_key: string }).send_key,
+      p_error: 'ENVOI_REAL_IMPOSSIBLE',
+    });
+    redirect('/platform?error=ENVOI_REAL_IMPOSSIBLE');
   }
 
   const adminClient = createClient(supabaseUrl, serviceRoleKey, {
     auth: { autoRefreshToken: false, persistSession: false },
   });
 
-  const { error: inviteErr } = await adminClient.auth.admin.inviteUserByEmail(email, {
-    data: { school_id: schoolId, role: 'owner' },
-  });
-  if (inviteErr) {
-    redirect('/platform?error=' + encodeURIComponent('Erreur Supabase Auth Admin : ' + inviteErr.message));
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  let redirectTo: string;
+  try {
+    if (!siteUrl) throw new Error('missing site URL');
+    const target = new URL('/auth/callback', siteUrl);
+    if (target.protocol !== 'https:' && !(target.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(target.hostname))) {
+      throw new Error('invalid site URL');
+    }
+    target.searchParams.set('next', '/auth/accept-invitation');
+    target.searchParams.set('school_id', parsedSchool.data);
+    redirectTo = target.toString();
+  } catch {
+    await db.rpc('saas_release_invitation_send', {
+      p_send_key: (reservation as { send_key: string }).send_key,
+      p_error: 'INVALID_SITE_URL',
+    });
+    redirect('/platform?error=INVALID_SITE_URL');
   }
 
-  const { error } = await db.rpc('saas_manage_owner_invitation', {
-    p_action: isResend ? 'resend' : 'mark_sent',
-    p_school_id: schoolId,
-    p_email: email,
+  const { error: inviteErr } = await adminClient.auth.admin.inviteUserByEmail(email, {
+    redirectTo,
+    data: { school_id: parsedSchool.data, role: 'owner' },
+  });
+  if (inviteErr) {
+    await db.rpc('saas_release_invitation_send', {
+      p_send_key: (reservation as { send_key: string }).send_key,
+      p_error: 'INVITATION_EMAIL_FAILED',
+    });
+    redirect('/platform?error=INVITATION_EMAIL_FAILED');
+  }
+
+  const { error: completeError } = await db.rpc('saas_complete_invitation_send', {
+    p_send_key: (reservation as { send_key: string }).send_key,
+    p_is_resend: isResend,
   });
 
-  if (error) {
-    redirect('/platform?error=' + encodeURIComponent(error.message));
+  if (completeError) {
+    redirect('/platform?error=INVITATION_SEND_RECONCILIATION_REQUIRED');
   }
 
   revalidatePath('/platform');
@@ -673,4 +689,118 @@ export async function revokeOwnerInvitation(formData: FormData) {
 
   revalidatePath('/platform');
   redirect('/platform?saved=owner-invitation-revoked');
+}
+
+const createGroupSchema = z.object({
+  code: z.string().min(2).max(40).regex(/^[a-z0-9-]+$/i),
+  name: z.string().min(2).max(120),
+});
+
+export async function createSchoolGroup(formData: FormData) {
+  const { db, user } = await requirePlatformAdmin();
+  const parsed = createGroupSchema.safeParse({
+    code: field(formData, 'code').toUpperCase(),
+    name: field(formData, 'name'),
+  });
+
+  if (!parsed.success) {
+    redirect('/platform?error=' + encodeURIComponent('Données groupe scolaire invalides'));
+  }
+
+  const { data: group, error } = await db
+    .from('school_groups')
+    .insert({
+      code: parsed.data.code,
+      name: parsed.data.name,
+      owner_user_id: user.id,
+      shared_policies: {},
+    })
+    .select('id')
+    .single();
+
+  if (error || !group) {
+    redirect('/platform?error=' + encodeURIComponent(error?.message ?? 'Erreur création groupe'));
+  }
+
+  await recordCriticalAudit(db, {
+    school_id: null,
+    actor_user_id: user.id,
+    action_code: 'SAAS_GROUP_CREATED',
+    entity_type: 'school_group',
+    entity_id: group.id,
+    metadata: { code: parsed.data.code, name: parsed.data.name },
+  });
+
+  revalidatePath('/platform');
+  revalidatePath('/group');
+  redirect('/platform?saved=group');
+}
+
+export async function assignSchoolToGroup(formData: FormData) {
+  const { db, user } = await requirePlatformAdmin();
+  const schoolId = field(formData, 'school_id');
+  const rawGroupId = field(formData, 'group_id');
+  const groupId = rawGroupId === '' ? null : rawGroupId;
+
+  if (!z.string().uuid().safeParse(schoolId).success) {
+    redirect('/platform?error=INVALID_SCHOOL_ID');
+  }
+  if (groupId !== null && !z.string().uuid().safeParse(groupId).success) {
+    redirect('/platform?error=INVALID_GROUP_ID');
+  }
+
+  const { error } = await db
+    .from('schools')
+    .update({ group_id: groupId })
+    .eq('id', schoolId);
+
+  if (error) {
+    redirect('/platform?error=' + encodeURIComponent(error.message));
+  }
+
+  await recordCriticalAudit(db, {
+    school_id: schoolId,
+    actor_user_id: user.id,
+    action_code: 'SAAS_SCHOOL_GROUP_ASSIGNED',
+    entity_type: 'school',
+    entity_id: schoolId,
+    metadata: { group_id: groupId },
+  });
+
+  revalidatePath('/platform');
+  revalidatePath('/group');
+  redirect('/platform?saved=school-group');
+}
+
+export async function updateSupportTicketStatus(formData: FormData) {
+  const { db, user } = await requirePlatformAdmin();
+  const id = field(formData, 'ticket_id');
+  const status = z
+    .enum(['open', 'in_progress', 'waiting_client', 'resolved', 'closed'])
+    .safeParse(field(formData, 'status'));
+
+  if (!z.string().uuid().safeParse(id).success || !status.success) {
+    redirect('/platform?error=INVALID_TICKET_UPDATE');
+  }
+
+  const { error } = await db
+    .from('saas_support_tickets')
+    .update({ status: status.data, updated_at: new Date().toISOString() })
+    .eq('id', id);
+
+  if (error) {
+    redirect('/platform?error=' + encodeURIComponent(error.message));
+  }
+
+  await recordCriticalAudit(db, {
+    school_id: null,
+    actor_user_id: user.id,
+    action_code: 'SAAS_TICKET_UPDATED',
+    entity_type: 'saas_support_ticket',
+    entity_id: id,
+    metadata: { status: status.data },
+  });
+
+  revalidatePath('/platform');
+  redirect('/platform?saved=ticket');
 }

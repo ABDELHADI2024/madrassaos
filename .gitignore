@@ -39,8 +39,12 @@ supabase/**/backups/
 # OS & IDE
 .DS_Store
 Thumbs.db
+Desktop.ini
 .vscode/
 *.log
+
+# Kilo local config
+.kilo/
 
 # Additional security
 .env.*

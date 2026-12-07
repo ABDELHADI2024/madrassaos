@@ -48,7 +48,7 @@ export default async function YearTransitionPage({
   searchParams: Promise<{ school?: string; saved?: string; error?: string }>;
 }) {
   const q = await searchParams;
-  const { school, years } = await requireSchoolContext(q.school);
+  const { school, years } = await requireSchoolContext(q.school, undefined, 'read');
   if (!school) return <p className="p-6">Aucun établissement accessible.</p>;
 
   const input = 'w-full rounded-lg border border-[#DCE4ED] px-3 py-2 text-sm';

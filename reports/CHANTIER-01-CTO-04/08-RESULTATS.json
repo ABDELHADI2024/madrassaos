@@ -1,0 +1,36 @@
+{
+  "chantier": "CTO 04",
+  "depot": "https://github.com/ABDELHADI2024/madrassaos",
+  "branche": "dev/kilo/chantier-01-cto-04",
+  "commit_source_cto03": "9c8de306667a49b1dca7b7372116c9846fbae6de",
+  "commit_cto04": "7e2cae611b214095c994818fa3bb4053e1cf1872",
+  "verdict": "NO GO",
+  "motif_blocage": "Validation SQL et E2E obligatoires bloquées : aucune instance PostgreSQL locale isolée et aucun identifiant E2E Supabase DEV fourni. Aucun test cloud exécuté.",
+  "validations_locales": {
+    "typecheck": { "code": 0, "duree_ms": 8719, "resultat": "succès" },
+    "lint": { "code": 0, "duree_ms": 3845, "resultat": "succès" },
+    "test": { "code": 0, "duree_ms": 8218, "resultat": "succès" },
+    "test:domain": { "code": 0, "duree_ms": 2383, "tests": 35, "resultat": "succès" },
+    "test:web": { "code": 0, "duree_ms": 172, "tests": 20, "resultat": "succès" },
+    "build:web": { "code": 0, "duree_ms": 45801, "resultat": "succès" }
+  },
+  "sql_e2e": "BLOCKED",
+  "preuves": [
+    "00-SYNTHESE.md",
+    "01-CORRECTIONS-AUTH.md",
+    "02-SECURITE-CALLBACK.md",
+    "03-CONCURRENCE-INVITATIONS.md",
+    "04-AUDIT-RLS.md",
+    "05-VALIDATION-TECHNIQUE.md",
+    "06-REGISTRE-ANOMALIES.md",
+    "07-RAPPORT-FINAL.md",
+    "09-HANDOVER-CTO.md",
+    "preuves/01-domain-test.log",
+    "preuves/02-web-test.log",
+    "preuves/04-inventaire-rls.tsv",
+    "preuves/registre-controles-e2e.json"
+  ],
+  "rapports_publies": true,
+  "verification_remote_presence": true,
+  "fusion_main": false
+}

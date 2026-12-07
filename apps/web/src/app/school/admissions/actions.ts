@@ -1,5 +1,6 @@
 'use server';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { requireSchoolPermission } from '@/lib/rbac';
+import { canTransitionAdmissionStage, hasClassCapacity } from '@sms-pro/domain';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
@@ -12,29 +13,58 @@ const admissionSchema = z.object({
   guardian_name: z.string().min(1).max(100),
   guardian_phone: z.string().min(5).max(30),
   target_level: z.string().min(1).max(50),
-  documents_checklist: z.array(z.object({
-    label: z.string(),
-    required: z.boolean(),
-    provided: z.boolean(),
-  })).optional(),
+  documents_checklist: z
+    .array(
+      z.object({
+        label: z.string(),
+        required: z.boolean(),
+        provided: z.boolean(),
+      })
+    )
+    .optional(),
   academic_year_id: z.string().uuid(),
 });
 
 const enrollmentSchema = z.object({
   student_id: z.string().uuid(),
-  class_id: z.string().uuid().nullable().optional(),
+  class_id: z.string().uuid(),
   academic_year_id: z.string().uuid(),
   status: z.enum(['enrolled', 'promoted', 'retained', 'transferred', 'withdrawn']).default('enrolled'),
-  decision_note: z.string().optional(),
 });
 
-export async function createAdmission(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
+async function assertClassCapacityAvailable(
+  db: Awaited<ReturnType<typeof requireSchoolPermission>>['db'],
+  schoolId: string,
+  academicYearId: string,
+  classId: string,
+  additionalCount = 1
+): Promise<boolean> {
+  const [{ data: cls }, { count }] = await Promise.all([
+    db
+      .from('classes')
+      .select('id, capacity, max_students')
+      .eq('id', classId)
+      .eq('school_id', schoolId)
+      .eq('academic_year_id', academicYearId)
+      .maybeSingle(),
+    db
+      .from('enrollments')
+      .select('id', { count: 'exact', head: true })
+      .eq('school_id', schoolId)
+      .eq('academic_year_id', academicYearId)
+      .eq('class_id', classId)
+      .in('status', ['enrolled', 'active']),
+  ]);
 
+  if (!cls) return false;
+  const cap = cls.capacity ?? cls.max_students ?? 30;
+  return hasClassCapacity((count ?? 0) + additionalCount - 1, cap);
+}
+
+export async function createAdmission(formData: FormData) {
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
+  const { db } = await requireSchoolPermission(school_id, 'admissions.manage', 'mutation');
 
   let documents_checklist;
   try {
@@ -54,215 +84,272 @@ export async function createAdmission(formData: FormData) {
   });
 
   if (!parsed.success) {
-    redirect('/school/admissions?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
+    redirect(
+      '/school/admissions?school=' +
+        encodeURIComponent(school_id) +
+        '&year=' +
+        encodeURIComponent(academic_year_id) +
+        '&error=' +
+        encodeURIComponent(parsed.error.errors.map((e) => e.message).join(', '))
+    );
   }
 
-  const { error } = await db
-    .from('admissions')
-    .insert({ school_id, ...parsed.data, status: 'declared' });
+  const { error } = await db.from('admissions').insert({
+    school_id,
+    target_academic_year_id: academic_year_id,
+    desired_level: parsed.data.target_level,
+    candidate_first_name: parsed.data.candidate_first_name,
+    candidate_last_name: parsed.data.candidate_last_name,
+    guardian_name: parsed.data.guardian_name,
+    guardian_phone: parsed.data.guardian_phone,
+    documents_checklist: parsed.data.documents_checklist ?? [],
+    stage: 'submitted',
+  });
 
   revalidatePath('/school/admissions');
-  redirect('/school/admissions?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
+  redirect(
+    '/school/admissions?school=' +
+      encodeURIComponent(school_id) +
+      '&year=' +
+      encodeURIComponent(academic_year_id) +
+      (error ? '&error=1' : '&saved=1')
+  );
 }
 
 export async function updateAdmissionStatus(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
   const id = field(formData, 'id');
-  const status = field(formData, 'status') as 'declared' | 'reviewing' | 'waitlist' | 'admitted' | 'rejected' | 'enrolled';
+  const rawStatus = field(formData, 'status');
+  const { db } = await requireSchoolPermission(school_id, 'admissions.manage', 'mutation');
 
-  const { error } = await db
+  if (![school_id, academic_year_id, id].every((v) => z.string().uuid().safeParse(v).success)) {
+    redirect('/school/admissions?school=' + encodeURIComponent(school_id) + '&error=INVALID_IDENTIFIERS');
+  }
+
+  if (!['declared', 'reviewing', 'waitlist', 'admitted', 'rejected'].includes(rawStatus)) {
+    redirect('/school/admissions?school=' + encodeURIComponent(school_id) + '&error=invalid_status');
+  }
+
+  const nextStage = rawStatus === 'declared' ? 'submitted' : rawStatus === 'admitted' ? 'accepted' : rawStatus;
+
+  const { data: existing } = await db
     .from('admissions')
-    .update({ status, decided_by: user.id })
+    .select('id, stage')
     .eq('id', id)
-    .eq('school_id', school_id);
+    .eq('school_id', school_id)
+    .eq('target_academic_year_id', academic_year_id)
+    .maybeSingle();
+
+  if (!existing || !canTransitionAdmissionStage(existing.stage, nextStage)) {
+    redirect(
+      '/school/admissions?school=' +
+        encodeURIComponent(school_id) +
+        '&year=' +
+        encodeURIComponent(academic_year_id) +
+        '&error=INVALID_STAGE_TRANSITION'
+    );
+  }
+
+  const { data: updated, error } = await db
+    .from('admissions')
+    .update({ stage: nextStage, updated_at: new Date().toISOString() })
+    .eq('id', id)
+    .eq('school_id', school_id)
+    .eq('target_academic_year_id', academic_year_id)
+    .neq('stage', 'converted')
+    .select('id')
+    .maybeSingle();
 
   revalidatePath('/school/admissions');
-  redirect('/school/admissions?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
+  redirect(
+    '/school/admissions?school=' +
+      encodeURIComponent(school_id) +
+      '&year=' +
+      encodeURIComponent(academic_year_id) +
+      (error || !updated ? '&error=1' : '&saved=1')
+  );
 }
 
 export async function enrollAdmittedStudent(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
   const admission_id = field(formData, 'admission_id');
   const student_id = field(formData, 'student_id');
+  const class_id = field(formData, 'class_id');
+  const { db } = await requireSchoolPermission(school_id, 'admissions.manage', 'mutation');
 
-  // Get admission details
-  const { data: admission, error: admissionError } = await db
-    .from('admissions')
-    .select('*')
-    .eq('id', admission_id)
-    .eq('school_id', school_id)
-    .single();
-
-  if (admissionError || !admission) {
-    redirect('/school/admissions?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=Admission+not+found');
+  if (
+    ![school_id, academic_year_id, admission_id, class_id].every((v) => z.string().uuid().safeParse(v).success) ||
+    (student_id && !z.string().uuid().safeParse(student_id).success)
+  ) {
+    redirect('/school/admissions?school=' + encodeURIComponent(school_id) + '&error=invalid_identifiers');
   }
 
-  // Create or update student
-  let studentId = student_id;
-  if (!studentId) {
-    const { data: newStudent, error: studentError } = await db
-      .from('students')
-      .insert({
-        school_id,
-        student_number: `STU-${Date.now()}`,
-        first_name: admission.candidate_first_name,
-        last_name: admission.candidate_last_name,
-      })
-      .select('id')
-      .single();
-
-    if (studentError || !newStudent) {
-      redirect('/school/admissions?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=Failed+to+create+student');
-    }
-    studentId = newStudent.id;
+  const hasCapacity = await assertClassCapacityAvailable(db, school_id, academic_year_id, class_id, 1);
+  if (!hasCapacity) {
+    redirect(
+      '/school/admissions?school=' +
+        encodeURIComponent(school_id) +
+        '&year=' +
+        encodeURIComponent(academic_year_id) +
+        '&error=CLASS_CAPACITY_FULL'
+    );
   }
 
-  // Create enrollment
-  const { error } = await db
-    .from('enrollments')
-    .upsert({
-      school_id,
-      student_id: studentId,
-      academic_year_id,
-      class_id: field(formData, 'class_id') || null,
-      status: 'enrolled',
-      revision: 1,
-    }, { onConflict: 'student_id,academic_year_id' });
-
-  // Update admission status
-  await db
-    .from('admissions')
-    .update({ status: 'enrolled', decided_by: user.id })
-    .eq('id', admission_id)
-    .eq('school_id', school_id);
-
-  // Create guardian if provided
-  const guardianName = field(formData, 'guardian_name');
-  const guardianPhone = field(formData, 'guardian_phone');
-  if (guardianName && guardianPhone) {
-    const { data: guardian } = await db
-      .from('guardians')
-      .insert({
-        school_id,
-        full_name: guardianName,
-        phone: guardianPhone,
-        email: field(formData, 'guardian_email') || null,
-        relationship: 'parent',
-      })
-      .select('id')
-      .single();
-
-    if (guardian) {
-      await db
-        .from('student_guardians')
-        .insert({
-          student_id: studentId,
-          guardian_id: guardian.id,
-          is_primary: true,
-        });
-    }
-  }
+  const { error } = await db.rpc('sms_convert_admission', {
+    p_school: school_id,
+    p_year: academic_year_id,
+    p_admission: admission_id,
+    p_class: class_id,
+    p_student: student_id || null,
+  });
 
   revalidatePath('/school/admissions');
-  redirect('/school/admissions?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
+  revalidatePath('/school/students');
+  redirect(
+    '/school/admissions?school=' +
+      encodeURIComponent(school_id) +
+      '&year=' +
+      encodeURIComponent(academic_year_id) +
+      (error ? '&error=' + encodeURIComponent(error.message) : '&saved=1')
+  );
 }
 
 export async function createEnrollment(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
+  const { db } = await requireSchoolPermission(school_id, 'admissions.manage', 'mutation');
 
   const parsed = enrollmentSchema.safeParse({
     student_id: field(formData, 'student_id'),
-    class_id: field(formData, 'class_id') || null,
+    class_id: field(formData, 'class_id'),
     academic_year_id,
     status: field(formData, 'status') || 'enrolled',
-    decision_note: field(formData, 'decision_note') || null,
   });
 
   if (!parsed.success) {
-    redirect('/school/admissions/enrollments?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
+    redirect(
+      '/school/admissions/enrollments?school=' +
+        encodeURIComponent(school_id) +
+        '&year=' +
+        encodeURIComponent(academic_year_id) +
+        '&error=' +
+        encodeURIComponent(parsed.error.errors.map((e) => e.message).join(', '))
+    );
   }
 
-  const { error } = await db
-    .from('enrollments')
-    .upsert({
-      school_id,
-      ...parsed.data,
-      revision: 1,
-    }, { onConflict: 'student_id,academic_year_id' });
+  const hasCapacity = await assertClassCapacityAvailable(db, school_id, academic_year_id, parsed.data.class_id, 1);
+  if (!hasCapacity) {
+    redirect(
+      '/school/admissions/enrollments?school=' +
+        encodeURIComponent(school_id) +
+        '&year=' +
+        encodeURIComponent(academic_year_id) +
+        '&error=CLASS_CAPACITY_FULL'
+    );
+  }
+
+  const { error } = await db.from('enrollments').insert({ school_id, ...parsed.data });
 
   revalidatePath('/school/admissions/enrollments');
-  redirect('/school/admissions/enrollments?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
+  redirect(
+    '/school/admissions/enrollments?school=' +
+      encodeURIComponent(school_id) +
+      '&year=' +
+      encodeURIComponent(academic_year_id) +
+      (error ? '&error=1' : '&saved=1')
+  );
 }
 
 export async function updateEnrollment(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
   const id = field(formData, 'id');
+  const { db } = await requireSchoolPermission(school_id, 'admissions.manage', 'mutation');
 
-  const { error } = await db
-    .from('enrollments')
-    .update({
-      class_id: field(formData, 'class_id') || null,
-      status: field(formData, 'status'),
-      decision_note: field(formData, 'decision_note') || null,
-      revision: 1, // In production, increment properly
+  const parsed = z
+    .object({
+      class_id: z.string().uuid(),
+      status: z.enum(['enrolled', 'promoted', 'retained', 'transferred', 'withdrawn']),
     })
+    .safeParse({ class_id: field(formData, 'class_id'), status: field(formData, 'status') });
+  if (!parsed.success || ![id, school_id, academic_year_id].every((v) => z.string().uuid().safeParse(v).success)) {
+    redirect('/school/admissions/enrollments?school=' + encodeURIComponent(school_id) + '&error=invalid_identifiers');
+  }
+
+  const { data: updated, error } = await db
+    .from('enrollments')
+    .update(parsed.data)
     .eq('id', id)
-    .eq('school_id', school_id);
+    .eq('school_id', school_id)
+    .eq('academic_year_id', academic_year_id)
+    .select('id')
+    .maybeSingle();
 
   revalidatePath('/school/admissions/enrollments');
-  redirect('/school/admissions/enrollments?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
+  redirect(
+    '/school/admissions/enrollments?school=' +
+      encodeURIComponent(school_id) +
+      '&year=' +
+      encodeURIComponent(academic_year_id) +
+      (error || !updated ? '&error=1' : '&saved=1')
+  );
 }
 
 export async function bulkEnrollStudents(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
   const class_id = field(formData, 'class_id');
   const studentIdsJson = field(formData, 'student_ids_json');
+  const { db } = await requireSchoolPermission(school_id, 'admissions.manage', 'mutation');
 
   let studentIds: string[];
   try {
     studentIds = JSON.parse(studentIdsJson);
   } catch {
-    redirect('/school/admissions/enrollments?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=Invalid+JSON');
+    redirect(
+      '/school/admissions/enrollments?school=' +
+        encodeURIComponent(school_id) +
+        '&year=' +
+        encodeURIComponent(academic_year_id) +
+        '&error=Invalid+JSON'
+    );
   }
 
-  const enrollments = studentIds.map(student_id => ({
+  const ids = z.array(z.string().uuid()).min(1).max(500).safeParse(studentIds);
+  if (!ids.success || ![school_id, academic_year_id, class_id].every((v) => z.string().uuid().safeParse(v).success)) {
+    redirect('/school/admissions/enrollments?school=' + encodeURIComponent(school_id) + '&error=invalid_identifiers');
+  }
+
+  const uniqueIds = [...new Set(ids.data)];
+  const hasCapacity = await assertClassCapacityAvailable(db, school_id, academic_year_id, class_id, uniqueIds.length);
+  if (!hasCapacity) {
+    redirect(
+      '/school/admissions/enrollments?school=' +
+        encodeURIComponent(school_id) +
+        '&year=' +
+        encodeURIComponent(academic_year_id) +
+        '&error=CLASS_CAPACITY_FULL'
+    );
+  }
+
+  const enrollments = uniqueIds.map((student_id) => ({
     school_id,
     student_id,
     academic_year_id,
-    class_id: class_id || null,
+    class_id,
     status: 'enrolled' as const,
-    revision: 1,
   }));
 
-  const { error } = await db
-    .from('enrollments')
-    .upsert(enrollments, { onConflict: 'student_id,academic_year_id' });
+  const { error } = await db.from('enrollments').insert(enrollments);
 
   revalidatePath('/school/admissions/enrollments');
-  redirect('/school/admissions/enrollments?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
+  redirect(
+    '/school/admissions/enrollments?school=' +
+      encodeURIComponent(school_id) +
+      '&year=' +
+      encodeURIComponent(academic_year_id) +
+      (error ? '&error=1' : '&saved=1')
+  );
 }
