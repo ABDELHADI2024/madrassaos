@@ -1,5 +1,6 @@
 import { requireSchoolContext } from '@/lib/school-context';
 import { getEffectivePermissionsForUser, hasEffectivePermission, requireSchoolPermission } from '@/lib/rbac';
+import { requireSchoolModule } from '@/lib/module-guard';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
@@ -66,12 +67,14 @@ export default async function DocumentsPage({
   const { db, user, school, isPlatformAdmin, isOwner } = await requireSchoolContext(q.school, undefined, 'read');
   if (!school) return <p className="p-6">Aucun établissement accessible.</p>;
 
+  await requireSchoolModule('M13', q.school);
+
   const effective = await getEffectivePermissionsForUser(db, school.id, user.id, isPlatformAdmin, isOwner);
   const canManageDocs = hasEffectivePermission(effective, 'documents.manage');
 
   let docQuery = db
     .from('school_documents')
-    .select('id, file_name, owner_entity_type, storage_path, mime_type, size_bytes, created_at')
+    .select('id, file_name, owner_entity_type, storage_path, mime_type, size_bytes, version, created_at')
     .eq('school_id', school.id)
     .order('created_at', { ascending: false })
     .limit(100);

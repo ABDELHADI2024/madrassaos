@@ -240,6 +240,113 @@ export interface SaasPayment {
   recordedAt: string;
 }
 
+// --- Documents (LOT-13 GED) ---
+
+export interface SchoolDocument {
+  id: string;
+  school_id: string;
+  owner_entity_type: string;
+  owner_entity_id: string | null;
+  storage_bucket: string;
+  storage_path: string;
+  file_name: string;
+  mime_type: string;
+  size_bytes: number;
+  uploaded_by: string | null;
+  created_at: string;
+}
+
+export interface GedCategory {
+  id: string;
+  school_id: string;
+  code: string;
+  label: string;
+  description: string | null;
+  allowed_mime_types: string[];
+  max_size_bytes: number;
+  is_active: boolean;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface GedDocumentVersion {
+  id: string;
+  school_id: string;
+  document_id: string;
+  version: number;
+  storage_bucket: string;
+  storage_path: string;
+  file_name: string;
+  mime_type: string;
+  size_bytes: number;
+  checksum: string | null;
+  change_note: string | null;
+  uploaded_by: string;
+  created_at: string;
+}
+
+export interface GedDocumentLink {
+  id: string;
+  school_id: string;
+  document_id: string;
+  entity_type: string;
+  entity_id: string;
+  link_type: string;
+  created_by: string | null;
+  created_at: string;
+}
+
+export interface MassarImportFile {
+  id: string;
+  school_id: string;
+  batch_id: string | null;
+  storage_bucket: string;
+  storage_path: string;
+  file_name: string;
+  mime_type: string;
+  size_bytes: number;
+  row_count: number;
+  valid_row_count: number;
+  error_row_count: number;
+  status: string;
+  uploaded_by: string;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface IntegrationWebhook {
+  id: string;
+  school_id: string;
+  name: string;
+  url: string;
+  secret: string;
+  events: string[];
+  is_active: boolean;
+  last_triggered_at: string | null;
+  failure_count: number;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface IntegrationCallLog {
+  id: string;
+  school_id: string;
+  webhook_id: string | null;
+  event_type: string;
+  idempotency_key: string;
+  request_payload: Record<string, unknown> | null;
+  response_payload: Record<string, unknown> | null;
+  status_code: number | null;
+  status: string;
+  attempt: number;
+  max_attempts: number;
+  next_retry_at: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
 // --- Zod Schemas for Input Validation ---
 
 export const schoolBrandingSchema = z.object({
