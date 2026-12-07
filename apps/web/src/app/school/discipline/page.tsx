@@ -1,4 +1,4 @@
-import { requireSchoolContext } from '@/lib/school-context';
+import { requireSchoolPermission } from '@/lib/rbac';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
@@ -11,7 +11,9 @@ async function recordDiscipline(formData: FormData) {
   const event_type = String(formData.get('event_type') ?? 'incident');
   const severity = String(formData.get('severity') ?? 'low');
   const description = String(formData.get('description') ?? '').trim();
-  const { db, user } = await requireSchoolContext(school_id);
+
+  const ctx = await requireSchoolPermission(school_id, 'discipline.manage');
+  const { db, user } = ctx;
 
   const { error } = await db.from('discipline_events').insert({
     school_id,
@@ -32,7 +34,8 @@ export default async function DisciplinePage({
   searchParams: Promise<{ school?: string; saved?: string; error?: string }>;
 }) {
   const q = await searchParams;
-  const { db, school } = await requireSchoolContext(q.school, undefined, 'read');
+  const ctx = await requireSchoolPermission(q.school, 'discipline.read', 'read');
+  const { db, school } = ctx;
   if (!school) return <p className="p-6">Aucun établissement accessible.</p>;
 
   const [{ data: events }, { data: students }] = await Promise.all([
@@ -40,7 +43,7 @@ export default async function DisciplinePage({
     db.from('students').select('id, first_name, last_name').eq('school_id', school.id).order('last_name'),
   ]);
 
-  const studentMap = new Map((students ?? []).map((s) => [s.id, `${s.last_name} ${s.first_name}`]));
+  const studentMap = new Map((students ?? []).map((s: { id: string; last_name: string; first_name: string }) => [s.id, `${s.last_name} ${s.first_name}`]));
   const input = 'w-full rounded-lg border border-[#DCE4ED] px-3 py-2 text-sm';
 
   return (
@@ -53,7 +56,7 @@ export default async function DisciplinePage({
 
       <form action={recordDiscipline} className="grid gap-3 rounded-xl border border-[#DCE4ED] bg-white p-5 sm:grid-cols-4">
         <input type="hidden" name="school_id" value={school.id} />
-        <label className="block text-xs font-medium">Élève<select required name="student_id" className={input}>{(students ?? []).map((s) => <option key={s.id} value={s.id}>{s.last_name} {s.first_name}</option>)}</select></label>
+        <label className="block text-xs font-medium">Élève<select required name="student_id" className={input}>{(students ?? []).map((s: { id: string; last_name: string; first_name: string }) => <option key={s.id} value={s.id}>{s.last_name} {s.first_name}</option>)}</select></label>
         <label className="block text-xs font-medium">Type<select name="event_type" className={input}><option value="incident">Incident</option><option value="warning">Avertissement</option><option value="sanction">Sanction</option><option value="reward">Félicitation</option></select></label>
         <label className="block text-xs font-medium">Gravité<select name="severity" className={input}><option value="low">Faible</option><option value="medium">Moyenne</option><option value="high">Élevée</option></select></label>
         <label className="block text-xs font-medium sm:col-span-4">Description<input required name="description" className={input} /></label>
@@ -63,7 +66,7 @@ export default async function DisciplinePage({
       </form>
 
       <div className="space-y-2">
-        {(events ?? []).map((ev) => (
+        {(events ?? []).map((ev: { id: string; student_id: string; event_type: string; severity: string; description: string; occurred_at: string }) => (
           <div key={ev.id} className="flex items-center justify-between rounded-xl border border-[#DCE4ED] bg-white p-4 text-sm">
             <div>
               <p className="font-semibold text-[#10243A]">{studentMap.get(ev.student_id) ?? 'Élève'} · {ev.event_type} ({ev.severity})</p>

@@ -3,6 +3,7 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { requireSchoolPermission } from '@/lib/rbac';
 
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 
@@ -44,12 +45,11 @@ const gradeEntrySchema = z.object({
 });
 
 export async function createTimetableSlot(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'academics.manage');
+  const { db, user } = ctx;
 
   const parsed = timetableSlotSchema.safeParse({
     class_id: field(formData, 'class_id'),
@@ -74,12 +74,12 @@ export async function createTimetableSlot(formData: FormData) {
 }
 
 export async function updateTimetableSlot(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'academics.manage');
+  const { db } = ctx;
+
   const id = field(formData, 'id');
 
   const parsed = timetableSlotSchema.safeParse({
@@ -107,12 +107,12 @@ export async function updateTimetableSlot(formData: FormData) {
 }
 
 export async function deleteTimetableSlot(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
+
+  await requireSchoolPermission(school_id, 'academics.manage');
+  const db = await createSupabaseServerClient();
+
   const id = field(formData, 'id');
 
   const { error } = await db
@@ -126,12 +126,11 @@ export async function deleteTimetableSlot(formData: FormData) {
 }
 
 export async function createEvaluation(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'grades.write');
+  const { db, user } = ctx;
 
   const parsed = evaluationSchema.safeParse({
     class_id: field(formData, 'class_id'),
@@ -157,12 +156,12 @@ export async function createEvaluation(formData: FormData) {
 }
 
 export async function updateEvaluation(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
+
+  await requireSchoolPermission(school_id, 'grades.write');
+  const db = await createSupabaseServerClient();
+
   const id = field(formData, 'id');
 
   const parsed = evaluationSchema.safeParse({
@@ -191,12 +190,12 @@ export async function updateEvaluation(formData: FormData) {
 }
 
 export async function lockEvaluation(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
+
+  await requireSchoolPermission(school_id, 'grades.validate');
+  const db = await createSupabaseServerClient();
+
   const id = field(formData, 'id');
 
   const { error } = await db
@@ -210,12 +209,11 @@ export async function lockEvaluation(formData: FormData) {
 }
 
 export async function createGradeEntry(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const evaluation_id = field(formData, 'evaluation_id');
+
+  await requireSchoolPermission(school_id, 'grades.write');
+  const db = await createSupabaseServerClient();
 
   const parsed = gradeEntrySchema.safeParse({
     evaluation_id,
@@ -238,13 +236,12 @@ export async function createGradeEntry(formData: FormData) {
 }
 
 export async function bulkCreateGradeEntries(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const evaluation_id = field(formData, 'evaluation_id');
   const entriesJson = field(formData, 'entries_json');
+
+  await requireSchoolPermission(school_id, 'grades.write');
+  const db = await createSupabaseServerClient();
 
   const parsedEntries = z.array(gradeEntrySchema.omit({ evaluation_id: true })).safeParse(parseJson(entriesJson));
   if (!parsedEntries.success) {
