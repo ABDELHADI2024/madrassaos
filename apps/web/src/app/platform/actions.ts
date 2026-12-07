@@ -9,6 +9,7 @@ import {
   calculateCommercialAgreement,
   validateSaasTrialZeroRule,
 } from '@sms-pro/domain';
+import { normalizePlatformModules } from '@/lib/platform-utils';
 
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 
@@ -169,11 +170,24 @@ export async function activatePlatformSchool(formData: FormData) {
 }
 
 export async function updateSchoolEnabledModules(formData: FormData) {
-  const { db } = await requirePlatformAdmin();
+  const { db, user } = await requirePlatformAdmin();
   const schoolId = field(formData, 'school_id');
-  const modules = formData.getAll('modules').map(String);
+  if (!z.string().uuid().safeParse(schoolId).success) {
+    redirect('/platform?error=INVALID_SCHOOL_ID');
+  }
+  const modules = normalizePlatformModules(formData.getAll('modules').map(String));
   const { error } = await db.rpc('saas_update_school_modules', { p_school_id: schoolId, p_modules: modules });
   if (error) redirect('/platform?error=' + encodeURIComponent(error.message));
+
+  await recordCriticalAudit(db, {
+    school_id: schoolId,
+    actor_user_id: user.id,
+    action_code: 'SAAS_MODULES_UPDATED',
+    entity_type: 'school',
+    entity_id: schoolId,
+    metadata: { modules },
+  });
+
   revalidatePath('/platform');
   redirect('/platform?saved=modules');
 }
@@ -675,4 +689,118 @@ export async function revokeOwnerInvitation(formData: FormData) {
 
   revalidatePath('/platform');
   redirect('/platform?saved=owner-invitation-revoked');
+}
+
+const createGroupSchema = z.object({
+  code: z.string().min(2).max(40).regex(/^[a-z0-9-]+$/i),
+  name: z.string().min(2).max(120),
+});
+
+export async function createSchoolGroup(formData: FormData) {
+  const { db, user } = await requirePlatformAdmin();
+  const parsed = createGroupSchema.safeParse({
+    code: field(formData, 'code').toUpperCase(),
+    name: field(formData, 'name'),
+  });
+
+  if (!parsed.success) {
+    redirect('/platform?error=' + encodeURIComponent('Données groupe scolaire invalides'));
+  }
+
+  const { data: group, error } = await db
+    .from('school_groups')
+    .insert({
+      code: parsed.data.code,
+      name: parsed.data.name,
+      owner_user_id: user.id,
+      shared_policies: {},
+    })
+    .select('id')
+    .single();
+
+  if (error || !group) {
+    redirect('/platform?error=' + encodeURIComponent(error?.message ?? 'Erreur création groupe'));
+  }
+
+  await recordCriticalAudit(db, {
+    school_id: null,
+    actor_user_id: user.id,
+    action_code: 'SAAS_GROUP_CREATED',
+    entity_type: 'school_group',
+    entity_id: group.id,
+    metadata: { code: parsed.data.code, name: parsed.data.name },
+  });
+
+  revalidatePath('/platform');
+  revalidatePath('/group');
+  redirect('/platform?saved=group');
+}
+
+export async function assignSchoolToGroup(formData: FormData) {
+  const { db, user } = await requirePlatformAdmin();
+  const schoolId = field(formData, 'school_id');
+  const rawGroupId = field(formData, 'group_id');
+  const groupId = rawGroupId === '' ? null : rawGroupId;
+
+  if (!z.string().uuid().safeParse(schoolId).success) {
+    redirect('/platform?error=INVALID_SCHOOL_ID');
+  }
+  if (groupId !== null && !z.string().uuid().safeParse(groupId).success) {
+    redirect('/platform?error=INVALID_GROUP_ID');
+  }
+
+  const { error } = await db
+    .from('schools')
+    .update({ group_id: groupId })
+    .eq('id', schoolId);
+
+  if (error) {
+    redirect('/platform?error=' + encodeURIComponent(error.message));
+  }
+
+  await recordCriticalAudit(db, {
+    school_id: schoolId,
+    actor_user_id: user.id,
+    action_code: 'SAAS_SCHOOL_GROUP_ASSIGNED',
+    entity_type: 'school',
+    entity_id: schoolId,
+    metadata: { group_id: groupId },
+  });
+
+  revalidatePath('/platform');
+  revalidatePath('/group');
+  redirect('/platform?saved=school-group');
+}
+
+export async function updateSupportTicketStatus(formData: FormData) {
+  const { db, user } = await requirePlatformAdmin();
+  const id = field(formData, 'ticket_id');
+  const status = z
+    .enum(['open', 'in_progress', 'waiting_client', 'resolved', 'closed'])
+    .safeParse(field(formData, 'status'));
+
+  if (!z.string().uuid().safeParse(id).success || !status.success) {
+    redirect('/platform?error=INVALID_TICKET_UPDATE');
+  }
+
+  const { error } = await db
+    .from('saas_support_tickets')
+    .update({ status: status.data, updated_at: new Date().toISOString() })
+    .eq('id', id);
+
+  if (error) {
+    redirect('/platform?error=' + encodeURIComponent(error.message));
+  }
+
+  await recordCriticalAudit(db, {
+    school_id: null,
+    actor_user_id: user.id,
+    action_code: 'SAAS_TICKET_UPDATED',
+    entity_type: 'saas_support_ticket',
+    entity_id: id,
+    metadata: { status: status.data },
+  });
+
+  revalidatePath('/platform');
+  redirect('/platform?saved=ticket');
 }

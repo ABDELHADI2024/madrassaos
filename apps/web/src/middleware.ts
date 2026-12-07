@@ -33,6 +33,13 @@ export async function middleware(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return login();
 
+  if (path === '/platform' || path.startsWith('/platform/')) {
+    const { data: isAdmin, error: adminErr } = await supabase.rpc('is_platform_admin');
+    if (adminErr || isAdmin !== true) {
+      return NextResponse.redirect(new URL('/school/dashboard?error=platform_admin_required', request.url));
+    }
+  }
+
   const requiredModule = resolveModuleForPath(path);
   if (requiredModule) {
     const [{ data: isAdmin }, { data: schools }] = await Promise.all([
