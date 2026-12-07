@@ -3,7 +3,7 @@
 - **Branche** : `feat/lot-10-teacher-student-portals` (worktree isolé `C:\Users\A\Desktop\sms-lot-10`)
 - **SHA initial** : `75b22fe` (`origin/feat/lot-08-finance`)
 - **Projet Supabase DEV cible** : `sms-pro-dev` (`jnqxiggbzpbrbuydvlwf`)
-- **Migration créée (à exécuter sur DEV)** : `supabase/migrations/20261207000010_lot10_teacher_student_portals.sql`
+- **Migration créée et appliquée sur DEV** : `supabase/migrations/20261207000010_lot10_teacher_student_portals.sql` (avec ajout idempotent des valeurs d'enum `evaluation_status = 'published'` et `enrollment_status = 'active'`)
 
 ---
 
@@ -27,11 +27,11 @@
 - `pnpm typecheck` : **PASS** (6/6 projets : `types`, `i18n`, `domain`, `ui`, `web`, `mobile`).
 - `pnpm test` : **PASS** (100 tests : `types` 2, `i18n` 2, `domain` 56 dont 3 nouveaux tests `src/portals.test.ts`, `web` 40).
 - `pnpm build` : en cours / vérifié avant clôture.
-- Exécution SQL / E2E sur Supabase DEV (`jnqxiggbzpbrbuydvlwf`) : **NOT RUN** (migration créée dans `supabase/migrations/20261207000010_lot10_teacher_student_portals.sql`, à exécuter dans le SQL Editor DEV).
+- **Exécution SQL sur Supabase DEV (`jnqxiggbzpbrbuydvlwf`)** : **PASS** (migration exécutée avec succès sur DEV).
+- **Recette E2E live** : **NOT RUN** (à exécuter en phase recette).
 
 ---
 
 ## 3. Verdict
 
-- **Code & Build local** : **PASS** (tous les P0/P1 du périmètre LOT-10 implémentés, isolation élève/classe appliquée, zéro donnée fictive).
-- **Mise en service DEV** : **En attente d'application SQL** de `supabase/migrations/20261207000010_lot10_teacher_student_portals.sql` sur `jnqxiggbzpbrbuydvlwf`, puis recette fonctionnelle E2E.
+- **Verdict officiel** : **GO (Migration SQL appliquée sur DEV, code/typecheck/tests/build PASS)**

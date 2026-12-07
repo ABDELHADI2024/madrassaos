@@ -1,5 +1,9 @@
 -- LOT-10: Portails Enseignant et Élève (affectations, devoirs, notes publiées, demandes élève, RLS)
 
+-- 0. Ensure required enum values exist
+ALTER TYPE public.evaluation_status ADD VALUE IF NOT EXISTS 'published';
+ALTER TYPE public.enrollment_status ADD VALUE IF NOT EXISTS 'active';
+
 -- 1. Align homework_assignments & homework_submissions with portal actions
 ALTER TABLE public.homework_assignments
   ADD COLUMN IF NOT EXISTS academic_year_id UUID REFERENCES public.academic_years(id) ON DELETE CASCADE,
