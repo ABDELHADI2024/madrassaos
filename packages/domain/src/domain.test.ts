@@ -4,6 +4,7 @@ import {
   computeClassRankings,
   computeGeneralAverage,
   computeSubjectAverage,
+  detectTimetableConflicts,
   formatMinimizedStudentExport,
   neutralizeSpreadsheetCell,
   prepareYearRollover,
@@ -14,6 +15,7 @@ import {
   validateSaasTrialZeroRule,
   validateSchoolPayment,
   validateSeparationOfDuties,
+  validateTimetableSlot,
 } from './index';
 import type { Enrollment, Evaluation, GradeEntry, School, StableRole, Student, UserMembership } from '@sms-pro/types';
 
@@ -181,6 +183,180 @@ describe('Academics Engine (C05 & C06)', () => {
     expect(res.errors).toHaveLength(0);
     expect(res.nextEnrollments[0]?.classId).toBe('c2');
     expect(res.nextEnrollments[1]?.classId).toBeNull();
+  });
+});
+
+describe('Timetable conflict detection (LOT-07)', () => {
+  const slots = [
+    {
+      id: 'slot-1',
+      classId: 'c1',
+      teacherUserId: 't1',
+      roomId: 'r1',
+      dayOfWeek: 1,
+      startTime: '08:30',
+      endTime: '09:30',
+    },
+    {
+      id: 'slot-2',
+      classId: 'c2',
+      teacherUserId: 't1',
+      roomId: 'r2',
+      dayOfWeek: 1,
+      startTime: '09:30',
+      endTime: '10:30',
+    },
+    {
+      id: 'slot-3',
+      classId: 'c1',
+      teacherUserId: 't2',
+      roomId: 'r3',
+      dayOfWeek: 1,
+      startTime: '10:30',
+      endTime: '11:30',
+    },
+    {
+      id: 'slot-4',
+      classId: 'c3',
+      teacherUserId: 't3',
+      roomId: 'r1',
+      dayOfWeek: 2,
+      startTime: '08:30',
+      endTime: '09:30',
+    },
+  ];
+
+  it('detects teacher conflict on overlapping slot', () => {
+    const conflicts = detectTimetableConflicts(slots, {
+      classId: 'c4',
+      teacherUserId: 't1',
+      roomId: 'r5',
+      dayOfWeek: 1,
+      startTime: '09:00',
+      endTime: '10:00',
+    });
+    // Overlaps slot-1 (teacher t1, 08:30-09:30) and slot-2 (teacher t1, 09:30-10:30)
+    expect(conflicts.length).toBeGreaterThanOrEqual(1);
+    expect(conflicts.some((c) => c.conflictType === 'teacher' && c.conflictingSlotId === 'slot-1')).toBe(true);
+    expect(conflicts.some((c) => c.conflictType === 'teacher' && c.conflictingSlotId === 'slot-2')).toBe(true);
+  });
+
+  it('detects class conflict on overlapping slot', () => {
+    const conflicts = detectTimetableConflicts(slots, {
+      classId: 'c1',
+      teacherUserId: 't5',
+      roomId: 'r5',
+      dayOfWeek: 1,
+      startTime: '09:00',
+      endTime: '10:00',
+    });
+    expect(conflicts).toHaveLength(1);
+    expect(conflicts[0]!.conflictType).toBe('class');
+    expect(conflicts[0]!.conflictingSlotId).toBe('slot-1');
+  });
+
+  it('detects room conflict on overlapping slot', () => {
+    const conflicts = detectTimetableConflicts(slots, {
+      classId: 'c4',
+      teacherUserId: 't5',
+      roomId: 'r1',
+      dayOfWeek: 1,
+      startTime: '09:00',
+      endTime: '10:00',
+    });
+    expect(conflicts).toHaveLength(1);
+    expect(conflicts[0]!.conflictType).toBe('room');
+    expect(conflicts[0]!.conflictingSlotId).toBe('slot-1');
+  });
+
+  it('detects multiple conflicts on same slot', () => {
+    const conflicts = detectTimetableConflicts(slots, {
+      classId: 'c1',
+      teacherUserId: 't1',
+      roomId: 'r1',
+      dayOfWeek: 1,
+      startTime: '09:00',
+      endTime: '10:00',
+    });
+    expect(conflicts.length).toBeGreaterThanOrEqual(3);
+    const types = conflicts.map((c) => c.conflictType);
+    expect(types).toContain('teacher');
+    expect(types).toContain('class');
+    expect(types).toContain('room');
+  });
+
+  it('returns no conflicts for non-overlapping time on same day', () => {
+    const conflicts = detectTimetableConflicts(slots, {
+      classId: 'c4',
+      teacherUserId: 't5',
+      roomId: 'r5',
+      dayOfWeek: 1,
+      startTime: '11:30',
+      endTime: '12:30',
+    });
+    expect(conflicts).toHaveLength(0);
+  });
+
+  it('returns no conflicts for different day', () => {
+    const conflicts = detectTimetableConflicts(slots, {
+      classId: 'c1',
+      teacherUserId: 't1',
+      roomId: 'r1',
+      dayOfWeek: 3,
+      startTime: '08:30',
+      endTime: '09:30',
+    });
+    expect(conflicts).toHaveLength(0);
+  });
+
+  it('excludes the slot being updated from conflict detection', () => {
+    const conflicts = detectTimetableConflicts(slots, {
+      classId: 'c1',
+      teacherUserId: 't1',
+      roomId: 'r1',
+      dayOfWeek: 1,
+      startTime: '08:30',
+      endTime: '09:30',
+      excludeSlotId: 'slot-1',
+    });
+    expect(conflicts).toHaveLength(0);
+  });
+
+  it('detects adjacent slots as non-conflicting (end == start)', () => {
+    const conflicts = detectTimetableConflicts(slots, {
+      classId: 'c4',
+      teacherUserId: 't1',
+      roomId: 'r5',
+      dayOfWeek: 1,
+      startTime: '10:30',
+      endTime: '11:30',
+    });
+    expect(conflicts).toHaveLength(0);
+  });
+});
+
+describe('Timetable slot validation (LOT-07)', () => {
+  it('accepts valid time slots', () => {
+    expect(validateTimetableSlot('08:30', '09:30').valid).toBe(true);
+    expect(validateTimetableSlot('14:00', '15:30').valid).toBe(true);
+  });
+
+  it('rejects end before start', () => {
+    const res = validateTimetableSlot('10:00', '09:00');
+    expect(res.valid).toBe(false);
+    expect(res.reason).toBe('END_BEFORE_START');
+  });
+
+  it('rejects equal start and end', () => {
+    const res = validateTimetableSlot('09:00', '09:00');
+    expect(res.valid).toBe(false);
+    expect(res.reason).toBe('END_BEFORE_START');
+  });
+
+  it('rejects invalid time format', () => {
+    const res = validateTimetableSlot('25:00', '26:00');
+    expect(res.valid).toBe(false);
+    expect(res.reason).toBe('INVALID_TIME_FORMAT');
   });
 });
 

@@ -4,6 +4,7 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { requireSchoolPermission } from '@/lib/rbac';
 
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 
@@ -107,21 +108,18 @@ function collectEntriesFromForm(
 }
 
 export async function recordAttendance(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
   const class_id = field(formData, 'class_id');
   const attendance_date = field(formData, 'attendance_date');
   const timetable_slot_id = field(formData, 'timetable_slot_id') || null;
 
+  const ctx = await requireSchoolPermission(school_id, 'attendance.manage');
+  const { db, user } = ctx;
+
   const entries = collectEntriesFromForm(formData, class_id, attendance_date, timetable_slot_id);
 
-  if (entries.length === 0 || ![school_id,academic_year_id,class_id,timetable_slot_id].every(v=>z.string().uuid().safeParse(v).success)) {
+  if (entries.length === 0 || ![school_id,academic_year_id,class_id].every(v=>z.string().uuid().safeParse(v).success)) {
     const qs = new URLSearchParams({
       school: school_id,
       year: academic_year_id,
@@ -164,14 +162,11 @@ export async function recordAttendance(formData: FormData) {
 }
 
 export async function submitJustification(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'attendance.manage');
+  const { db, user } = ctx;
 
   const parsed = justificationSchema.safeParse({
     attendance_id: field(formData, 'attendance_id'),
@@ -201,16 +196,13 @@ export async function submitJustification(formData: FormData) {
 }
 
 export async function reviewJustification(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
   const id = field(formData, 'id');
   const review_status = field(formData, 'review_status') as 'accepted' | 'rejected';
+
+  await requireSchoolPermission(school_id, 'attendance.manage');
+  const db = await createSupabaseServerClient();
 
   if (!['accepted', 'rejected'].includes(review_status)) {
     redirect(

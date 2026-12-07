@@ -3,6 +3,7 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { requireSchoolPermission } from '@/lib/rbac';
 import { computeSubjectAverage, computeGeneralAverage, computeClassRankings, roundQuarterPoint, computeCanonicalContentHash } from '@sms-pro/domain';
 
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
@@ -15,12 +16,13 @@ const reportCardSchema = z.object({
 });
 
 export async function generateReportCard(formData: FormData) {
+  const school_id = field(formData, 'school_id');
+  const academic_year_id = field(formData, 'academic_year_id');
+
+  await requireSchoolPermission(school_id, 'grades.read');
   const db = await createSupabaseServerClient();
   const { data: { user } } = await db.auth.getUser();
   if (!user) redirect('/auth/login');
-
-  const school_id = field(formData, 'school_id');
-  const academic_year_id = field(formData, 'academic_year_id');
 
   const parsed = reportCardSchema.safeParse({
     student_id: field(formData, 'student_id'),
@@ -198,13 +200,14 @@ export async function generateReportCard(formData: FormData) {
 }
 
 export async function publishReportCard(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
   const id = field(formData, 'id');
+
+  await requireSchoolPermission(school_id, 'grades.validate');
+  const db = await createSupabaseServerClient();
+  const { data: { user } } = await db.auth.getUser();
+  if (!user) redirect('/auth/login');
 
   const { error } = await db
     .from('report_card_snapshots')

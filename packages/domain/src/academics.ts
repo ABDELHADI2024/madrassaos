@@ -104,6 +104,118 @@ export function computeCanonicalContentHash(payload: unknown): string {
   return `fnv1a_${(hash >>> 0).toString(16).padStart(8, '0')}`;
 }
 
+export interface TimetableSlotInput {
+  classId: string;
+  teacherUserId: string;
+  roomId: string | null;
+  dayOfWeek: number;
+  startTime: string;
+  endTime: string;
+  excludeSlotId?: string;
+}
+
+export interface TimetableConflict {
+  conflictType: 'teacher' | 'class' | 'room';
+  conflictingSlotId: string;
+  conflictingClassId: string;
+  conflictingTeacherId: string;
+  conflictingRoomId: string | null;
+  message: string;
+}
+
+/**
+ * Detect overlapping timetable slots for a given time window.
+ * Two slots overlap if they share the same day and their time intervals intersect.
+ */
+export function detectTimetableConflicts(
+  existingSlots: readonly {
+    id: string;
+    classId: string;
+    teacherUserId: string;
+    roomId: string | null;
+    dayOfWeek: number;
+    startTime: string;
+    endTime: string;
+  }[],
+  input: TimetableSlotInput
+): TimetableConflict[] {
+  const { classId, teacherUserId, roomId, dayOfWeek, startTime, endTime, excludeSlotId } = input;
+
+  const conflicts: TimetableConflict[] = [];
+
+  for (const slot of existingSlots) {
+    if (slot.id === excludeSlotId) continue;
+    if (slot.dayOfWeek !== dayOfWeek) continue;
+
+    const overlaps = slot.startTime < endTime && slot.endTime > startTime;
+    if (!overlaps) continue;
+
+    if (slot.teacherUserId === teacherUserId) {
+      conflicts.push({
+        conflictType: 'teacher',
+        conflictingSlotId: slot.id,
+        conflictingClassId: slot.classId,
+        conflictingTeacherId: slot.teacherUserId,
+        conflictingRoomId: slot.roomId,
+        message: 'Conflit enseignant : déjà affecté sur ce créneau',
+      });
+    }
+    if (slot.classId === classId) {
+      conflicts.push({
+        conflictType: 'class',
+        conflictingSlotId: slot.id,
+        conflictingClassId: slot.classId,
+        conflictingTeacherId: slot.teacherUserId,
+        conflictingRoomId: slot.roomId,
+        message: 'Conflit classe : déjà occupée sur ce créneau',
+      });
+    }
+    if (roomId && slot.roomId && slot.roomId === roomId) {
+      conflicts.push({
+        conflictType: 'room',
+        conflictingSlotId: slot.id,
+        conflictingClassId: slot.classId,
+        conflictingTeacherId: slot.teacherUserId,
+        conflictingRoomId: slot.roomId,
+        message: 'Conflit salle : déjà occupée sur ce créneau',
+      });
+    }
+  }
+
+  return conflicts;
+}
+
+/**
+ * Validate that a time slot is well-formed (start before end, same day).
+ */
+export function validateTimetableSlot(startTime: string, endTime: string): { valid: boolean; reason?: string } {
+  const parts = /^(\d{2}):(\d{2})$/;
+  const m1 = startTime.match(parts);
+  const m2 = endTime.match(parts);
+
+  if (!m1 || !m2) {
+    return { valid: false, reason: 'INVALID_TIME_FORMAT' };
+  }
+
+  const sh = Number(m1[1]);
+  const sm = Number(m1[2]);
+  const eh = Number(m2[1]);
+  const em = Number(m2[2]);
+
+  if (sh > 23 || sm > 59 || eh > 23 || em > 59) {
+    return { valid: false, reason: 'INVALID_TIME_FORMAT' };
+  }
+
+  const startMinutes = sh * 60 + sm;
+  const endMinutes = eh * 60 + em;
+
+  if (endMinutes <= startMinutes) {
+    return { valid: false, reason: 'END_BEFORE_START' };
+  }
+
+  return { valid: true };
+}
+
 export interface RolloverDecision {
   studentId: string;
   decision: Extract<EnrollmentStatus, 'promoted' | 'retained' | 'transferred' | 'withdrawn'>;

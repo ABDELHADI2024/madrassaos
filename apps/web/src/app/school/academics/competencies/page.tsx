@@ -1,4 +1,4 @@
-import { requireSchoolContext } from '@/lib/school-context';
+import { requireSchoolPermission } from '@/lib/rbac';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
@@ -12,7 +12,9 @@ async function addCompetency(formData: FormData) {
   const term = String(formData.get('term') ?? 'T1');
   const competency_label = String(formData.get('competency_label') ?? '').trim();
   const level = String(formData.get('level') ?? 'acquired');
-  const { db, user } = await requireSchoolContext(school_id);
+
+  const ctx = await requireSchoolPermission(school_id, 'grades.write');
+  const { db, user } = ctx;
 
   const { error } = await db.from('competency_assessments').insert({
     school_id,
@@ -34,7 +36,8 @@ export default async function CompetenciesPage({
   searchParams: Promise<{ school?: string; saved?: string; error?: string }>;
 }) {
   const q = await searchParams;
-  const { db, school } = await requireSchoolContext(q.school, undefined, 'read');
+  const ctx = await requireSchoolPermission(q.school, 'grades.read', 'read');
+  const { db, school } = ctx;
   if (!school) return <p className="p-6">Aucun établissement accessible.</p>;
 
   const [{ data: items }, { data: students }, { data: subjects }] = await Promise.all([
@@ -55,8 +58,8 @@ export default async function CompetenciesPage({
 
       <form action={addCompetency} className="grid gap-3 rounded-xl border border-[#DCE4ED] bg-white p-5 sm:grid-cols-5">
         <input type="hidden" name="school_id" value={school.id} />
-        <label className="block text-xs font-medium">Élève<select required name="student_id" className={input}>{(students ?? []).map((s) => <option key={s.id} value={s.id}>{s.last_name} {s.first_name}</option>)}</select></label>
-        <label className="block text-xs font-medium">Matière<select required name="subject_id" className={input}>{(subjects ?? []).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
+        <label className="block text-xs font-medium">Élève<select required name="student_id" className={input}>{(students ?? []).map((s: { id: string; last_name: string; first_name: string }) => <option key={s.id} value={s.id}>{s.last_name} {s.first_name}</option>)}</select></label>
+        <label className="block text-xs font-medium">Matière<select required name="subject_id" className={input}>{(subjects ?? []).map((s: { id: string; name: string }) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
         <label className="block text-xs font-medium">Trimestre<select name="term" className={input}><option value="T1">T1</option><option value="T2">T2</option><option value="T3">T3</option></select></label>
         <label className="block text-xs font-medium">Compétence<input required name="competency_label" className={input} placeholder="Résolution de problèmes" /></label>
         <label className="block text-xs font-medium">Niveau<select name="level" className={input}><option value="not_acquired">Non acquise</option><option value="in_progress">En cours</option><option value="acquired">Acquise</option><option value="mastered">Maîtrisée</option></select></label>
@@ -66,7 +69,7 @@ export default async function CompetenciesPage({
       </form>
 
       <div className="space-y-2">
-        {(items ?? []).map((c) => (
+        {(items ?? []).map((c: { id: string; term: string; competency_label: string; level: string }) => (
           <div key={c.id} className="flex items-center justify-between rounded-xl border border-[#DCE4ED] bg-white p-4 text-sm">
             <span className="font-medium text-[#10243A]">{c.term} · {c.competency_label}</span>
             <span className="rounded-full bg-[#F4F7FB] px-2.5 py-0.5 text-xs font-semibold text-[#087F78]">{c.level}</span>
