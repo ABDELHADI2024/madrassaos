@@ -1,10 +1,10 @@
 # LOT-02 — Bilan de finalisation locale
-Date 2026-12-06. Branche fix/lot-02-supabase-security-p0. DEV jnqxiggbzpbrbuydvlwf. SQL DEV PASS annoncé par utilisateur, non contre-vérifié ici. Aucune mutation distante Supabase effectuée.
+Date 2026-12-07. Branche `fix/lot-02-supabase-security-p0`. DEV `jnqxiggbzpbrbuydvlwf`. SQL DEV PASS annoncé par l'utilisateur, non contre-vérifié ici. Aucune mutation distante Supabase effectuée.
 
 ## Synchronisation Git
-- `git fetch origin --prune` : exécuté avec succès.
-- `git pull --ff-only origin fix/lot-02-supabase-security-p0` : `Already up to date`.
-- Référence commune locale/distante avant finalisation : `ba4d479` (`docs(lot-02): record partial synchronization and outstanding checks`).
+- `git -c http.sslBackend=openssl fetch origin --prune` : exécuté avec succès.
+- Branche locale `fix/lot-02-supabase-security-p0` alignée sur `origin/fix/lot-02-supabase-security-p0` jusqu'au commit `ffbd36f` (`fix(lot-02): finalize school context read consumers`).
+- `.gitignore` mis à jour pour ignorer `Desktop.ini` sous `# OS & IDE`.
 
 | Chantier | Commit | État |
 |---|---|---|
@@ -24,15 +24,16 @@ Les 30 appels de `requireSchoolContext` hors définition ont été contrôlés :
 
 Cette séparation évite qu'une action d'écriture choisisse implicitement un établissement, tout en permettant aux pages de lecture de conserver leur comportement.
 
-## Vérifications exécutées localement
+## Vérifications exécutées localement (2026-12-07)
 | Commande | Résultat réel |
 |---|---|
-| `pnpm typecheck` | **PASS**, code de sortie 0. Six workspaces sur six : types, i18n, domain, ui, mobile et web. |
+| `pnpm typecheck` | **PASS**, code de sortie 0. Six workspaces sur six : `packages/types`, `packages/i18n`, `packages/domain`, `packages/ui`, `apps/mobile` et `apps/web`. |
+| `pnpm test` | **PASS**, code de sortie 0. 7 fichiers / 70 tests réussis : `packages/types` (2/2), `packages/i18n` (2/2), `packages/domain` (35/35), `apps/web` (31/31). |
 | `pnpm build` | **PASS**, code de sortie 0. Builds TypeScript des quatre packages réussis ; `next build` Next.js 15.5.29 compilé avec succès ; 35/35 pages statiques générées. |
 
-Le build émet des avertissements non bloquants, notamment des variables inutilisées et la détection d'un `C:\Users\A\package-lock.json` externe au dépôt pour l'inférence de la racine Next.js. Aucun fichier externe n'a été modifié ou supprimé. Ces avertissements ne sont pas des erreurs TypeScript liées au LOT-02.
+Le build émet des avertissements ESLint non bloquants (variables/imports inutilisés, quelques `any` préexistants dans `modal.tsx`) et la détection d'un `C:\Users\A\package-lock.json` externe au dépôt pour l'inférence de la racine Next.js. Aucun fichier externe n'a été modifié ou supprimé. Ces avertissements ne sont pas des erreurs de compilation liées au LOT-02.
 
 ## Périmètre de la clôture
-Clôture de la synchronisation Web/Mobile/packages et de la compilation locale uniquement. Les tests négatifs d'autorisation, les contrôles HTTP JWT et la contre-vérification de l'état SQL de DEV restent hors de cette exécution. Ne pas interpréter ce rapport comme une recette fonctionnelle ou une validation production.
+Clôture technique de la synchronisation Web/Mobile/packages, des tests unitaires et de la compilation locale uniquement. Les tests négatifs d'autorisation, les contrôles HTTP JWT et la contre-vérification de l'état SQL de DEV restent hors de cette exécution. Ne pas interpréter ce rapport comme une recette fonctionnelle ou une validation production.
 
-**Verdict : PASS local pour les contrôles demandés ; validation SQL DEV déclarée mais non revérifiée. Aucun lancement de LOT-03 dans cette mission.**
+**Verdict final : PASS technique local (typecheck 6/6, tests 70/70, build OK) — LOT-02 techniquement clôturé sur `fix/lot-02-supabase-security-p0`. Aucun lancement de LOT-03 dans cette mission.**

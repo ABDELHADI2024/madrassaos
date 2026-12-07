@@ -39,6 +39,7 @@ supabase/**/backups/
 # OS & IDE
 .DS_Store
 Thumbs.db
+Desktop.ini
 .vscode/
 *.log
 
