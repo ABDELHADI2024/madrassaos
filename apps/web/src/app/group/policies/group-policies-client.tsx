@@ -14,11 +14,25 @@ export interface GroupPolicyRow {
   schoolCount: number;
 }
 
+export interface GroupOverrideRow {
+  id: string;
+  schoolId: string;
+  schoolName: string;
+  policyKey: string;
+  status: string;
+  customValue: string | null;
+  reason: string | null;
+  effectiveFrom: string | null;
+  effectiveTo: string | null;
+}
+
 export function GroupPoliciesClient({
   policies,
+  overrides,
   schoolCount,
 }: {
   policies: GroupPolicyRow[];
+  overrides: GroupOverrideRow[];
   schoolCount: number;
 }) {
   const [filter, setFilter] = React.useState('');
@@ -34,18 +48,10 @@ export function GroupPoliciesClient({
   });
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold text-slate-900">Politiques communes &amp; Autonomie locale</h1>
-        <p className="text-sm text-slate-500">
-          Référentiel groupe issu de <code className="text-xs">school_groups.shared_policies</code> ({schoolCount}{' '}
-          établissement(s) rattaché(s))
-        </p>
-      </div>
-
+    <div className="space-y-6">
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle>Politiques partagées</CardTitle>
+          <CardTitle>Politiques partagées ({schoolCount} établissement(s))</CardTitle>
           <Badge variant="outline">{policies.length} règle(s)</Badge>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -81,6 +87,56 @@ export function GroupPoliciesClient({
                   <TableRow>
                     <TableCell colSpan={4} className="py-6 text-center text-sm text-slate-400">
                       Aucune politique partagée définie dans <code>school_groups.shared_policies</code>.
+                    </TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader className="flex flex-row items-center justify-between">
+          <CardTitle>Dérogations &amp; Autonomie locale</CardTitle>
+          <Badge variant="outline">{overrides.length} dérogation(s)</Badge>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Établissement</TableHead>
+                  <TableHead>Clé</TableHead>
+                  <TableHead>Statut</TableHead>
+                  <TableHead>Valeur locale</TableHead>
+                  <TableHead>Motif &amp; Validité</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {overrides.map((o) => (
+                  <TableRow key={o.id}>
+                    <TableCell className="font-medium">{o.schoolName}</TableCell>
+                    <TableCell className="font-mono text-xs">{o.policyKey}</TableCell>
+                    <TableCell>
+                      <Badge variant="outline">{o.status}</Badge>
+                    </TableCell>
+                    <TableCell className="text-sm">{o.customValue ?? '—'}</TableCell>
+                    <TableCell className="text-xs text-slate-500">
+                      {o.reason ?? '—'}
+                      {(o.effectiveFrom || o.effectiveTo) && (
+                        <span>
+                          {' '}
+                          ({o.effectiveFrom ?? '…'} → {o.effectiveTo ?? '…'})
+                        </span>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                ))}
+                {overrides.length === 0 && (
+                  <TableRow>
+                    <TableCell colSpan={5} className="py-6 text-center text-sm text-slate-400">
+                      Aucune dérogation locale enregistrée.
                     </TableCell>
                   </TableRow>
                 )}
