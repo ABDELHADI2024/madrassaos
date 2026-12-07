@@ -70,33 +70,45 @@ function unwrapSingle<T>(value: T | T[] | null | undefined): T | null {
 export async function fetchUserContext(userId: string): Promise<DataResult<MobileUserContext>> {
   mobileCache.setActiveUser(userId);
   try {
-    const [schoolsRes, membershipsRes, guardiansRes, selfStudentsRes] = await Promise.all([
-      supabaseMobile
-        .from('schools')
-        .select('id, name, commercial_name, primary_color, secondary_color, accent_color, logo_url, code, currency_code')
-        .order('name'),
-      supabaseMobile
-        .from('memberships')
-        .select('school_id, role, status')
-        .eq('user_id', userId)
-        .eq('status', 'active'),
-      supabaseMobile
-        .from('guardians')
-        .select('id, school_id')
-        .eq('user_id', userId),
-      supabaseMobile
-        .from('students')
-        .select('id, school_id, first_name, last_name, student_number')
-        .eq('user_id', userId),
-    ]);
+    const [schoolsRes, membershipsRes, guardiansRes, selfStudentsRes, platformAdminsRes] =
+      await Promise.all([
+        supabaseMobile
+          .from('schools')
+          .select('id, name, commercial_name, primary_color, secondary_color, accent_color, logo_url, code, currency_code')
+          .order('name'),
+        supabaseMobile
+          .from('memberships')
+          .select('school_id, role, status')
+          .eq('user_id', userId)
+          .eq('status', 'active'),
+        supabaseMobile
+          .from('guardians')
+          .select('id, school_id')
+          .eq('user_id', userId),
+        supabaseMobile
+          .from('students')
+          .select('id, school_id, first_name, last_name, student_number')
+          .eq('user_id', userId),
+        supabaseMobile
+          .from('platform_admins')
+          .select('id')
+          .eq('user_id', userId)
+          .eq('role_code', 'super_admin')
+          .eq('is_active', true)
+          .limit(1),
+      ]);
 
     if (schoolsRes.error) {
       throw new Error(schoolsRes.error.message);
+    }
+    if (platformAdminsRes.error) {
+      throw new Error(platformAdminsRes.error.message);
     }
 
     const schools = (schoolsRes.data ?? []) as MobileSchool[];
     const rolesBySchool: Record<string, MobileRole[]> = {};
     const studentsBySchool: Record<string, MobileStudent[]> = {};
+    const isPlatformAdmin = (platformAdminsRes.data?.length ?? 0) > 0;
 
     const addRole = (schoolId: string, role: MobileRole) => {
       const list = rolesBySchool[schoolId] ?? [];
@@ -180,17 +192,21 @@ export async function fetchUserContext(userId: string): Promise<DataResult<Mobil
       }
     }
 
-    const ctx: MobileUserContext = { schools, rolesBySchool, studentsBySchool };
+    const ctx: MobileUserContext = { schools, rolesBySchool, studentsBySchool, isPlatformAdmin };
     mobileCache.set(userId, 'global', 'context', ctx);
     return { data: ctx, fromCache: false, error: null };
   } catch (err) {
     const cached = mobileCache.get<MobileUserContext>(userId, 'global', 'context');
     const message = err instanceof Error ? err.message : 'Erreur réseau';
     if (cached) {
-      return { data: cached, fromCache: true, error: message };
+      return {
+        data: { ...cached, isPlatformAdmin: cached.isPlatformAdmin ?? false },
+        fromCache: true,
+        error: message,
+      };
     }
     return {
-      data: { schools: [], rolesBySchool: {}, studentsBySchool: {} },
+      data: { schools: [], rolesBySchool: {}, studentsBySchool: {}, isPlatformAdmin: false },
       fromCache: false,
       error: message,
     };

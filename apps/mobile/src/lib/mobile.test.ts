@@ -2,6 +2,36 @@ import { describe, expect, it } from 'vitest';
 import { MobileIsolatedCache } from './cache';
 import { isDeepLinkAllowedForRole, parseMobileDeepLink } from './deepLinks';
 import { formatMad, getMobileLabels, getRoleLabel } from './i18n-mobile';
+import { isAdminOnlyMobileAccount } from './mobileAccess';
+
+describe('Mobile role access', () => {
+  it('identifies administrative accounts without a parent, student, or teacher profile', () => {
+    expect(
+      isAdminOnlyMobileAccount({
+        isPlatformAdmin: true,
+        rolesBySchool: {},
+      })
+    ).toBe(true);
+    expect(
+      isAdminOnlyMobileAccount({
+        isPlatformAdmin: false,
+        rolesBySchool: { school: ['staff'] },
+      })
+    ).toBe(true);
+    expect(
+      isAdminOnlyMobileAccount({
+        isPlatformAdmin: true,
+        rolesBySchool: { school: ['teacher'] },
+      })
+    ).toBe(false);
+    expect(
+      isAdminOnlyMobileAccount({
+        isPlatformAdmin: false,
+        rolesBySchool: {},
+      })
+    ).toBe(false);
+  });
+});
 
 describe('LOT-15 Mobile Deep Links', () => {
   it('parses valid smspro:// deep links with subTab and UUID params', () => {
@@ -61,9 +91,10 @@ describe('LOT-15 Mobile i18n & MAD Currency Formatting', () => {
   });
 
   it('provides complete bilingual FR/AR/EN labels and role names', () => {
-    expect(getMobileLabels('fr').tabs.pedagogy).toBe('Pédagogie');
-    expect(getMobileLabels('ar').tabs.pedagogy).toBe('البيداغوجيا');
+    expect(getMobileLabels('fr').tabs.pedagogy).toBe('Notes & Bulletins');
+    expect(getMobileLabels('ar').tabs.pedagogy).toBe('النقط والبيانات');
     expect(getRoleLabel('parent', 'ar')).toBe('ولي الأمر');
     expect(getRoleLabel('teacher', 'fr')).toBe('Enseignant');
+    expect(getMobileLabels('en').admin.superAdmin).toBe('Super Admin');
   });
 });

@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Linking,
-  SafeAreaView,
   ScrollView,
   StyleSheet,
   Switch,
@@ -10,7 +9,9 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import type { Session } from '@supabase/supabase-js';
 import type { Locale } from '@sms-pro/types';
 import { getDictionary, getDirection } from '@sms-pro/i18n';
@@ -18,6 +19,7 @@ import { isSupabaseConfigured, supabaseMobile } from './src/lib/supabase';
 import { mobileCache } from './src/lib/cache';
 import { isDeepLinkAllowedForRole, parseMobileDeepLink } from './src/lib/deepLinks';
 import { formatMad, getMobileLabels, getRoleLabel } from './src/lib/i18n-mobile';
+import { isAdminOnlyMobileAccount } from './src/lib/mobileAccess';
 import type {
   MobileInvoiceItem,
   MobileMessageItem,
@@ -43,6 +45,7 @@ import {
 } from './src/services/mobileData';
 import {
   EmptyState,
+  ContextualEmptyState,
   ErrorState,
   HORIZON,
   LoadingState,
@@ -54,6 +57,7 @@ const EMPTY_CONTEXT: MobileUserContext = {
   schools: [],
   rolesBySchool: {},
   studentsBySchool: {},
+  isPlatformAdmin: false,
 };
 
 const EMPTY_PEDAGOGY: StudentPedagogyBundle = {
@@ -79,6 +83,24 @@ const DEFAULT_PREFS: MobileNotificationPrefs = {
 };
 
 export default function App() {
+  return (
+    <SafeAreaProvider>
+      <MobileApp />
+    </SafeAreaProvider>
+  );
+}
+
+const WEB_CONSOLE_URL = 'https://vercel.app/school/dashboard';
+
+const TAB_ICONS: Record<MobileTabKey, keyof typeof Ionicons.glyphMap> = {
+  home: 'home-outline',
+  pedagogy: 'school-outline',
+  messages: 'chatbubbles-outline',
+  finance: 'wallet-outline',
+  context: 'business-outline',
+};
+
+function MobileApp() {
   const [locale, setLocale] = useState<Locale>('fr');
   const [tab, setTab] = useState<MobileTabKey>('home');
   const [subTab, setSubTab] = useState<PedagogySubTab>('grades');
@@ -123,6 +145,7 @@ export default function App() {
   // Push notification preferences
   const [notifPrefs, setNotifPrefs] = useState<MobileNotificationPrefs>(DEFAULT_PREFS);
   const [prefsFeedback, setPrefsFeedback] = useState<string | null>(null);
+  const [webConsoleError, setWebConsoleError] = useState<string | null>(null);
 
   const t = getDictionary(locale);
   const ml = getMobileLabels(locale);
@@ -151,6 +174,16 @@ export default function App() {
   const primary = activeSchool?.primary_color || HORIZON.primary;
   const currency = activeSchool?.currency_code || 'MAD';
   const canViewFinance = activeRole === 'parent' || activeRole === 'staff';
+  const isAdminOnlyAccount = isAdminOnlyMobileAccount(context);
+  const activeRoleLabel = context.isPlatformAdmin && isAdminOnlyAccount
+    ? ml.admin.superAdmin
+    : getRoleLabel(activeRole, locale);
+  const activeSchoolName = activeSchool?.commercial_name ?? activeSchool?.name ?? null;
+  const activeSchoolDetails = activeSchool
+    ? [activeSchool.code, activeSchool.currency_code]
+        .filter((value): value is string => Boolean(value))
+        .join(' · ') || null
+    : null;
 
   // 1. Bootstrap auth session
   useEffect(() => {
@@ -167,11 +200,17 @@ export default function App() {
       setSession(s);
       if (!s) {
         setContext(EMPTY_CONTEXT);
+        setContextError(null);
+        setDataError(null);
+        setWebConsoleError(null);
+        setContextLoading(false);
+        setDataLoading(false);
         setPedagogy(EMPTY_PEDAGOGY);
         setTeacherOverview(EMPTY_TEACHER);
         setMessages([]);
         setInvoices([]);
         setActiveSchoolId(null);
+        setActiveRole('parent');
         setActiveStudentId(null);
       }
     });
@@ -205,6 +244,8 @@ export default function App() {
       setActiveStudentId((prev) =>
         prev && students.some((st) => st.id === prev) ? prev : (students[0]?.id ?? null)
       );
+    } else if (res.data.isPlatformAdmin) {
+      setActiveRole('staff');
     }
   }, [session, activeSchoolId]);
 
@@ -216,7 +257,7 @@ export default function App() {
 
   // 3. Load domain data for active school / role / student
   const loadActiveData = useCallback(async () => {
-    if (!session || !activeSchool) return;
+    if (!session || !activeSchool || isAdminOnlyAccount) return;
     setDataLoading(true);
     setDataError(null);
 
@@ -254,7 +295,7 @@ export default function App() {
       setDataError(firstError);
     }
     setDataLoading(false);
-  }, [session, activeSchool, activeRole, activeStudent, canViewFinance]);
+  }, [session, activeSchool, activeRole, activeStudent, canViewFinance, isAdminOnlyAccount]);
 
   useEffect(() => {
     if (session && activeSchool) {
@@ -314,6 +355,15 @@ export default function App() {
     await supabaseMobile.auth.signOut();
     setTab('home');
     setPassword('');
+  };
+
+  const handleOpenWebConsole = async () => {
+    setWebConsoleError(null);
+    try {
+      await Linking.openURL(WEB_CONSOLE_URL);
+    } catch {
+      setWebConsoleError(ml.admin.webConsoleError);
+    }
   };
 
   const handleSchoolSwitch = (schoolId: string) => {
@@ -389,23 +439,21 @@ export default function App() {
     return { totalDue, totalPaid, remaining: Math.max(0, totalDue - totalPaid) };
   }, [invoices]);
 
-  const visibleTabs: MobileTabKey[] = canViewFinance
-    ? ['home', 'pedagogy', 'messages', 'finance', 'context']
-    : ['home', 'pedagogy', 'messages', 'context'];
+  const visibleTabs: MobileTabKey[] = ['home', 'pedagogy', 'finance', 'context'];
 
   const rowDir = isRtl ? 'row-reverse' : 'row';
   const textAlignStyle = isRtl ? styles.rtlText : undefined;
 
   return (
-    <SafeAreaView style={styles.container}>
-      <StatusBar style="light" />
+    <SafeAreaView style={styles.container} edges={['top']}>
+      <StatusBar style="light" backgroundColor={HORIZON.ink} />
       <View style={[styles.header, { backgroundColor: HORIZON.ink, flexDirection: rowDir }]}>
         <View style={styles.headerMeta}>
           <Text style={[styles.headerTitle, textAlignStyle]} numberOfLines={1}>
             {activeSchool?.commercial_name ?? activeSchool?.name ?? 'MadrassaOS Horizon'}
           </Text>
           <Text style={[styles.headerSubtitle, textAlignStyle]}>
-            {session ? `${getRoleLabel(activeRole, locale)} · ` : ''}
+            {session ? `${activeRoleLabel} · ` : ''}
             {t.common.appName}
           </Text>
         </View>
@@ -426,7 +474,7 @@ export default function App() {
         </View>
       </View>
 
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView style={styles.scrollView} contentContainerStyle={styles.content}>
         {!isSupabaseConfigured ? (
           <View style={[styles.card, { borderColor: '#FCA5A5' }]}>
             <Text style={[styles.cardTitle, { color: HORIZON.danger }, textAlignStyle]}>
@@ -517,21 +565,63 @@ export default function App() {
               <View style={styles.card}>
                 <View style={[styles.rowBetween, { flexDirection: rowDir }]}>
                   <Text style={[styles.cardTitle, textAlignStyle]}>{t.nav.dashboard}</Text>
-                  <TouchableOpacity
-                    onPress={() => void loadActiveData()}
-                    style={styles.smallGhostBtn}
-                  >
-                    <Text style={[styles.smallGhostText, { color: primary }]}>
-                      {ml.states.refresh}
-                    </Text>
-                  </TouchableOpacity>
+                  {!isAdminOnlyAccount ? (
+                    <TouchableOpacity
+                      onPress={() => void loadActiveData()}
+                      style={styles.smallGhostBtn}
+                    >
+                      <Text style={[styles.smallGhostText, { color: primary }]}>
+                        {ml.states.refresh}
+                      </Text>
+                    </TouchableOpacity>
+                  ) : null}
                 </View>
                 <Text style={[styles.cardDesc, textAlignStyle]}>
-                  {session.user.email} · {getRoleLabel(activeRole, locale)}
+                  {session.user.email} · {activeRoleLabel}
                   {activeStudent ? ` · ${activeStudent.first_name} ${activeStudent.last_name}` : ''}
                 </Text>
 
-                {dataLoading ? (
+                {isAdminOnlyAccount ? (
+                  <View style={styles.adminNotice}>
+                    <Ionicons name="shield-checkmark-outline" size={30} color={HORIZON.primary} />
+                    <Text style={[styles.cardTitle, textAlignStyle]}>
+                      {ml.admin.mobileOnlyTitle}
+                    </Text>
+                    <Text style={[styles.cardDesc, textAlignStyle]}>
+                      {ml.admin.mobileOnlyDescription}
+                    </Text>
+                    <Text style={[styles.adminDetail, textAlignStyle]}>
+                      {ml.admin.currentRole}: {activeRoleLabel}
+                    </Text>
+                    {activeSchoolName ? (
+                      <Text style={[styles.adminDetail, textAlignStyle]}>
+                        {ml.admin.activeSchool}: {activeSchoolName}
+                        {activeSchoolDetails ? ` · ${activeSchoolDetails}` : ''}
+                      </Text>
+                    ) : (
+                      <Text style={[styles.adminDetail, textAlignStyle]}>
+                        {ml.context.noSchools}
+                      </Text>
+                    )}
+                    {webConsoleError ? (
+                      <Text style={[styles.errorText, textAlignStyle]}>{webConsoleError}</Text>
+                    ) : null}
+                    <TouchableOpacity
+                      style={[styles.primaryBtn, { backgroundColor: primary }]}
+                      onPress={() => void handleOpenWebConsole()}
+                      accessibilityRole="button"
+                    >
+                      <Text style={styles.primaryBtnText}>{ml.admin.webConsole}</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={styles.logoutBtn}
+                      onPress={() => void handleLogout()}
+                      accessibilityRole="button"
+                    >
+                      <Text style={styles.logoutBtnText}>{ml.admin.switchAccount}</Text>
+                    </TouchableOpacity>
+                  </View>
+                ) : dataLoading ? (
                   <LoadingState label={ml.states.loading} />
                 ) : dataError ? (
                   <ErrorState
@@ -570,6 +660,20 @@ export default function App() {
                     </View>
                   </View>
                 )}
+
+                {activeRole === 'parent' && availableStudents.length === 0 ? (
+                  <ContextualEmptyState
+                    icon="people-outline"
+                    title={ml.context.noChildren}
+                    description={ml.emptyStates.roleDescriptions[activeRole]}
+                    roleLine={ml.emptyStates.roleLine}
+                    schoolLine={ml.emptyStates.schoolLine}
+                    role={activeRoleLabel}
+                    schoolName={activeSchoolName}
+                    schoolDetails={activeSchoolDetails}
+                    isRtl={isRtl}
+                  />
+                ) : null}
 
                 {canViewFinance && invoices.length > 0 ? (
                   <View style={[styles.summaryStrip, { flexDirection: rowDir }]}>
@@ -623,7 +727,17 @@ export default function App() {
                       {ml.pedagogy.teacherClasses}
                     </Text>
                     {teacherOverview.classes.length === 0 ? (
-                      <EmptyState message={ml.pedagogy.noClasses} isRtl={isRtl} />
+                      <ContextualEmptyState
+                        icon="people-outline"
+                        title={ml.pedagogy.noClasses}
+                        description={ml.emptyStates.roleDescriptions[activeRole]}
+                        roleLine={ml.emptyStates.roleLine}
+                        schoolLine={ml.emptyStates.schoolLine}
+                        role={activeRoleLabel}
+                        schoolName={activeSchoolName}
+                        schoolDetails={activeSchoolDetails}
+                        isRtl={isRtl}
+                      />
                     ) : (
                       teacherOverview.classes.map((cls) => (
                         <View key={cls.id} style={styles.listItem}>
@@ -637,7 +751,17 @@ export default function App() {
                   </>
                 ) : subTab === 'grades' ? (
                   pedagogy.grades.length === 0 ? (
-                    <EmptyState message={ml.pedagogy.noGrades} isRtl={isRtl} />
+                    <ContextualEmptyState
+                      icon="ribbon-outline"
+                      title={ml.pedagogy.noGrades}
+                      description={ml.emptyStates.roleDescriptions[activeRole]}
+                      roleLine={ml.emptyStates.roleLine}
+                      schoolLine={ml.emptyStates.schoolLine}
+                      role={activeRoleLabel}
+                      schoolName={activeSchoolName}
+                      schoolDetails={activeSchoolDetails}
+                      isRtl={isRtl}
+                    />
                   ) : (
                     pedagogy.grades.map((g) => (
                       <View key={g.id} style={styles.listItem}>
@@ -852,8 +976,28 @@ export default function App() {
                   {t.finance.strictSeparationNotice}
                 </Text>
 
-                {!canViewFinance ? (
-                  <EmptyState message={ml.finance.studentRestricted} isRtl={isRtl} />
+                {!canViewFinance || isAdminOnlyAccount ? (
+                  <ContextualEmptyState
+                    icon={isAdminOnlyAccount ? 'shield-checkmark-outline' : 'lock-closed-outline'}
+                    title={
+                      isAdminOnlyAccount ? ml.admin.mobileOnlyTitle : ml.finance.studentRestricted
+                    }
+                    description={
+                      isAdminOnlyAccount
+                        ? ml.admin.mobileOnlyDescription
+                        : ml.emptyStates.roleDescriptions[activeRole]
+                    }
+                    roleLine={
+                      isAdminOnlyAccount
+                        ? `${ml.admin.currentRole}:`
+                        : ml.emptyStates.roleLine
+                    }
+                    schoolLine={ml.emptyStates.schoolLine}
+                    role={activeRoleLabel}
+                    schoolName={activeSchoolName}
+                    schoolDetails={activeSchoolDetails}
+                    isRtl={isRtl}
+                  />
                 ) : (
                   <>
                     <View style={[styles.kpiRow, { flexDirection: rowDir }]}>
@@ -878,7 +1022,17 @@ export default function App() {
                     </View>
 
                     {invoices.length === 0 ? (
-                      <EmptyState message={ml.finance.noInvoices} isRtl={isRtl} />
+                      <ContextualEmptyState
+                        icon="receipt-outline"
+                        title={ml.finance.noInvoices}
+                        description={ml.emptyStates.roleDescriptions[activeRole]}
+                        roleLine={ml.emptyStates.roleLine}
+                        schoolLine={ml.emptyStates.schoolLine}
+                        role={activeRoleLabel}
+                        schoolName={activeSchoolName}
+                        schoolDetails={activeSchoolDetails}
+                        isRtl={isRtl}
+                      />
                     ) : (
                       invoices.map((inv) => {
                         const bal = Math.max(0, inv.total_cents - inv.paid_cents);
@@ -919,8 +1073,31 @@ export default function App() {
                   <Text style={[styles.cardTitle, textAlignStyle]}>
                     {ml.context.schoolSection}
                   </Text>
+                  {isAdminOnlyAccount ? (
+                    <ContextualEmptyState
+                      icon="shield-checkmark-outline"
+                      title={ml.admin.mobileOnlyTitle}
+                      description={ml.admin.mobileOnlyDescription}
+                      roleLine={ml.admin.currentRole + ':'}
+                      schoolLine={ml.admin.activeSchool + ':'}
+                      role={activeRoleLabel}
+                      schoolName={activeSchoolName}
+                      schoolDetails={activeSchoolDetails}
+                      isRtl={isRtl}
+                    />
+                  ) : null}
                   {context.schools.length === 0 ? (
-                    <EmptyState message={ml.context.noSchools} isRtl={isRtl} />
+                    <ContextualEmptyState
+                      icon="business-outline"
+                      title={ml.context.noSchools}
+                      description={ml.emptyStates.roleDescriptions[activeRole]}
+                      roleLine={ml.emptyStates.roleLine}
+                      schoolLine={ml.emptyStates.schoolLine}
+                      role={activeRoleLabel}
+                      schoolName={null}
+                      schoolDetails={null}
+                      isRtl={isRtl}
+                    />
                   ) : (
                     context.schools.map((s) => (
                       <TouchableOpacity
@@ -995,6 +1172,20 @@ export default function App() {
                 </View>
 
                 <View style={styles.card}>
+                  <Text style={[styles.cardTitle, textAlignStyle]}>{ml.messages.title}</Text>
+                  <TouchableOpacity
+                    style={styles.messageShortcut}
+                    onPress={() => setTab('messages')}
+                    accessibilityRole="button"
+                  >
+                    <Ionicons name="chatbubbles-outline" size={20} color={primary} />
+                    <Text style={[styles.smallGhostText, { color: primary }]}>
+                      {ml.messages.title}
+                    </Text>
+                  </TouchableOpacity>
+                </View>
+
+                <View style={styles.card}>
                   <Text style={[styles.cardTitle, textAlignStyle]}>
                     {ml.context.notificationsSection}
                   </Text>
@@ -1055,31 +1246,39 @@ export default function App() {
       </ScrollView>
 
       {session ? (
-        <View style={[styles.tabBar, { flexDirection: rowDir }]}>
-          {visibleTabs.map((k) => (
-            <TouchableOpacity
-              key={k}
-              onPress={() => setTab(k)}
-              style={[styles.tabItem, tab === k && styles.tabActive]}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: tab === k }}
-            >
-              <Text
-                style={[styles.tabText, tab === k && { color: primary, fontWeight: '700' }]}
-                numberOfLines={1}
+        <SafeAreaView edges={['bottom']} style={styles.tabBarSafe}>
+          <View style={[styles.tabBar, { flexDirection: rowDir }]}>
+            {visibleTabs.map((k) => (
+              <TouchableOpacity
+                key={k}
+                onPress={() => setTab(k)}
+                style={[styles.tabItem, tab === k && styles.tabActive]}
+                accessibilityRole="tab"
+                accessibilityState={{ selected: tab === k }}
               >
-                {ml.tabs[k]}
-              </Text>
-            </TouchableOpacity>
-          ))}
-        </View>
+                <Ionicons
+                  name={TAB_ICONS[k]}
+                  size={21}
+                  color={tab === k ? primary : HORIZON.inkMuted}
+                />
+                <Text
+                  style={[styles.tabText, tab === k && { color: primary, fontWeight: '700' }]}
+                  numberOfLines={1}
+                >
+                  {ml.tabs[k]}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        </SafeAreaView>
       ) : null}
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: HORIZON.bg },
+  container: { flex: 1, backgroundColor: HORIZON.ink },
+  scrollView: { flex: 1, backgroundColor: HORIZON.bg },
   header: {
     paddingHorizontal: 16,
     paddingVertical: 14,
@@ -1110,6 +1309,14 @@ const styles = StyleSheet.create({
   },
   cardTitle: { fontSize: 16, fontWeight: '700', color: HORIZON.ink },
   cardDesc: { fontSize: 13, color: HORIZON.inkMuted },
+  adminNotice: {
+    alignItems: 'center',
+    backgroundColor: HORIZON.primarySoft,
+    padding: 14,
+    borderRadius: 12,
+    gap: 10,
+  },
+  adminDetail: { fontSize: 12, color: HORIZON.inkSoft, textAlign: 'center' },
   sectionHeading: { fontSize: 14, fontWeight: '700', color: HORIZON.ink, marginTop: 8 },
   input: {
     borderWidth: 1,
@@ -1193,6 +1400,13 @@ const styles = StyleSheet.create({
     borderColor: HORIZON.line,
   },
   schoolBtnText: { fontWeight: '600', color: HORIZON.ink },
+  messageShortcut: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    paddingVertical: 8,
+  },
   switchRow: {
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -1211,13 +1425,17 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: HORIZON.line,
     backgroundColor: '#FFFFFF',
-    paddingVertical: 8,
+    paddingTop: 6,
     paddingHorizontal: 4,
   },
+  tabBarSafe: { backgroundColor: '#FFFFFF' },
   tabItem: {
     flex: 1,
     alignItems: 'center',
-    paddingVertical: 8,
+    justifyContent: 'center',
+    gap: 4,
+    minHeight: 58,
+    paddingVertical: 7,
     marginHorizontal: 2,
     borderRadius: 10,
   },

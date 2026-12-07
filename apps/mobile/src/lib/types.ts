@@ -30,6 +30,7 @@ export interface MobileUserContext {
   schools: MobileSchool[];
   rolesBySchool: Record<string, MobileRole[]>;
   studentsBySchool: Record<string, MobileStudent[]>;
+  isPlatformAdmin: boolean;
 }
 
 export interface MobileGradeItem {

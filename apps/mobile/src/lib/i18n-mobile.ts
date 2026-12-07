@@ -2,6 +2,21 @@ import type { Locale } from '@sms-pro/types';
 import type { MobileRole } from './types';
 
 export interface MobileLabels {
+  admin: {
+    superAdmin: string;
+    mobileOnlyTitle: string;
+    mobileOnlyDescription: string;
+    currentRole: string;
+    activeSchool: string;
+    webConsole: string;
+    switchAccount: string;
+    webConsoleError: string;
+  };
+  emptyStates: {
+    roleLine: string;
+    schoolLine: string;
+    roleDescriptions: Record<MobileRole, string>;
+  };
   tabs: {
     home: string;
     pedagogy: string;
@@ -94,12 +109,33 @@ export interface MobileLabels {
 
 const LABELS: Record<Locale, MobileLabels> = {
   fr: {
+    admin: {
+      superAdmin: 'Super Admin',
+      mobileOnlyTitle: 'Espace mobile non disponible pour ce profil',
+      mobileOnlyDescription:
+        'L’application mobile est dédiée aux espaces Parent, Élève et Enseignant. Utilisez la console web pour gérer la plateforme et l’établissement.',
+      currentRole: 'Rôle détecté',
+      activeSchool: 'Établissement actif',
+      webConsole: 'Ouvrir la console web',
+      switchAccount: 'Changer de compte / Déconnexion',
+      webConsoleError: 'Impossible d’ouvrir la console web. Réessayez depuis votre navigateur.',
+    },
+    emptyStates: {
+      roleLine: 'Rôle connecté :',
+      schoolLine: 'Établissement actif :',
+      roleDescriptions: {
+        parent: 'Les données dépendent des élèves rattachés à ce compte parent.',
+        teacher: 'Seules les classes et données affectées à ce compte enseignant sont affichées.',
+        student: 'Les données dépendent du dossier et de l’inscription active de l’élève.',
+        staff: 'Ce compte d’administration n’a pas de dossier Parent, Élève ou Enseignant associé.',
+      },
+    },
     tabs: {
-      home: 'Accueil',
-      pedagogy: 'Pédagogie',
+      home: 'Tableau de bord',
+      pedagogy: 'Notes & Bulletins',
       messages: 'Messages',
-      finance: 'Finance',
-      context: 'Compte',
+      finance: 'Paiement scolaire',
+      context: 'École',
     },
     pedagogy: {
       grades: 'Notes',
@@ -184,12 +220,33 @@ const LABELS: Record<Locale, MobileLabels> = {
     days: ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'],
   },
   ar: {
+    admin: {
+      superAdmin: 'المشرف العام',
+      mobileOnlyTitle: 'هذا الملف غير متاح في تطبيق الهاتف',
+      mobileOnlyDescription:
+        'تطبيق الهاتف مخصص لفضاءات ولي الأمر والتلميذ والأستاذ. استخدم المنصة عبر الويب لإدارة المؤسسة والمنصة.',
+      currentRole: 'الدور المكتشف',
+      activeSchool: 'المؤسسة النشطة',
+      webConsole: 'فتح المنصة عبر الويب',
+      switchAccount: 'تغيير الحساب / تسجيل الخروج',
+      webConsoleError: 'تعذر فتح المنصة عبر الويب. حاول مجددا من المتصفح.',
+    },
+    emptyStates: {
+      roleLine: 'الدور الحالي:',
+      schoolLine: 'المؤسسة النشطة:',
+      roleDescriptions: {
+        parent: 'تعتمد البيانات على التلاميذ المرتبطين بحساب ولي الأمر.',
+        teacher: 'تظهر فقط الأقسام والبيانات المسندة إلى حساب الأستاذ.',
+        student: 'تعتمد البيانات على ملف التلميذ وتسجيله الدراسي النشط.',
+        staff: 'لا يرتبط هذا الحساب الإداري بملف ولي أمر أو تلميذ أو أستاذ.',
+      },
+    },
     tabs: {
-      home: 'الرئيسية',
-      pedagogy: 'البيداغوجيا',
+      home: 'لوحة القيادة',
+      pedagogy: 'النقط والبيانات',
       messages: 'الرسائل',
-      finance: 'المالية',
-      context: 'الحساب',
+      finance: 'الأداء المدرسي',
+      context: 'المؤسسة',
     },
     pedagogy: {
       grades: 'النقط',
@@ -274,12 +331,33 @@ const LABELS: Record<Locale, MobileLabels> = {
     days: ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
   },
   en: {
+    admin: {
+      superAdmin: 'Super Admin',
+      mobileOnlyTitle: 'This profile is not available in the mobile app',
+      mobileOnlyDescription:
+        'The mobile app is dedicated to Parent, Student, and Teacher workspaces. Use the web console to manage the platform and school.',
+      currentRole: 'Detected role',
+      activeSchool: 'Active school',
+      webConsole: 'Open web console',
+      switchAccount: 'Switch account / Sign out',
+      webConsoleError: 'Could not open the web console. Please try again in your browser.',
+    },
+    emptyStates: {
+      roleLine: 'Signed-in role:',
+      schoolLine: 'Active school:',
+      roleDescriptions: {
+        parent: 'Data depends on the students linked to this parent account.',
+        teacher: 'Only classes and data assigned to this teacher account are shown.',
+        student: 'Data depends on the student record and active enrollment.',
+        staff: 'This administrative account has no linked Parent, Student, or Teacher profile.',
+      },
+    },
     tabs: {
-      home: 'Home',
-      pedagogy: 'Academics',
+      home: 'Dashboard',
+      pedagogy: 'Grades & Reports',
       messages: 'Messages',
-      finance: 'Finance',
-      context: 'Account',
+      finance: 'School Payments',
+      context: 'School',
     },
     pedagogy: {
       grades: 'Grades',

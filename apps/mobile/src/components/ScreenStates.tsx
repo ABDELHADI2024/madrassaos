@@ -1,5 +1,6 @@
 import React from 'react';
 import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 export const HORIZON = {
   ink: '#10243A',
@@ -63,6 +64,45 @@ export function EmptyState({ message, isRtl }: { message: string; isRtl: boolean
   return (
     <View style={styles.emptyBox}>
       <Text style={[styles.mutedText, isRtl && styles.rtlText]}>{message}</Text>
+    </View>
+  );
+}
+
+export function ContextualEmptyState({
+  icon,
+  title,
+  description,
+  roleLine,
+  schoolLine,
+  role,
+  schoolName,
+  schoolDetails,
+  isRtl,
+}: {
+  icon: keyof typeof Ionicons.glyphMap;
+  title: string;
+  description: string;
+  roleLine: string;
+  schoolLine: string;
+  role: string;
+  schoolName: string | null;
+  schoolDetails: string | null;
+  isRtl: boolean;
+}) {
+  return (
+    <View style={styles.contextualEmptyBox}>
+      <Ionicons name={icon} size={28} color={HORIZON.primary} />
+      <Text style={[styles.contextualEmptyTitle, isRtl && styles.rtlText]}>{title}</Text>
+      <Text style={[styles.contextualEmptyText, isRtl && styles.rtlText]}>{description}</Text>
+      <Text style={[styles.contextualEmptyDetail, isRtl && styles.rtlText]}>
+        {roleLine} {role}
+      </Text>
+      {schoolName ? (
+        <Text style={[styles.contextualEmptyDetail, isRtl && styles.rtlText]}>
+          {schoolLine} {schoolName}
+          {schoolDetails ? ` · ${schoolDetails}` : ''}
+        </Text>
+      ) : null}
     </View>
   );
 }
@@ -143,6 +183,29 @@ const styles = StyleSheet.create({
   },
   emptyBox: {
     paddingVertical: 14,
+  },
+  contextualEmptyBox: {
+    alignItems: 'center',
+    paddingVertical: 18,
+    paddingHorizontal: 10,
+    gap: 8,
+  },
+  contextualEmptyTitle: {
+    color: HORIZON.ink,
+    fontSize: 14,
+    fontWeight: '700',
+    textAlign: 'center',
+  },
+  contextualEmptyText: {
+    color: HORIZON.inkMuted,
+    fontSize: 13,
+    textAlign: 'center',
+    lineHeight: 19,
+  },
+  contextualEmptyDetail: {
+    color: HORIZON.inkSoft,
+    fontSize: 12,
+    textAlign: 'center',
   },
   badge: {
     paddingHorizontal: 8,
