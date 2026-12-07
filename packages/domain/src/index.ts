@@ -7,5 +7,6 @@ export * from './finance';
 export * from './massar';
 export * from './saas';
 export * from './portals';
+export * from './parent-portal';
 export * from './hr-logistics';
 export * from './ged';
