@@ -1,8 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  Linking,
   SafeAreaView,
   ScrollView,
   StyleSheet,
+  Switch,
   Text,
   TextInput,
   TouchableOpacity,
@@ -12,115 +14,400 @@ import { StatusBar } from 'expo-status-bar';
 import type { Session } from '@supabase/supabase-js';
 import type { Locale } from '@sms-pro/types';
 import { getDictionary, getDirection } from '@sms-pro/i18n';
-import { supabaseMobile } from './src/lib/supabase';
+import { isSupabaseConfigured, supabaseMobile } from './src/lib/supabase';
+import { mobileCache } from './src/lib/cache';
+import { isDeepLinkAllowedForRole, parseMobileDeepLink } from './src/lib/deepLinks';
+import { formatMad, getMobileLabels, getRoleLabel } from './src/lib/i18n-mobile';
+import type {
+  MobileInvoiceItem,
+  MobileMessageItem,
+  MobileNotificationPrefs,
+  MobileRole,
+  MobileTabKey,
+  MobileTeacherOverview,
+  MobileUserContext,
+  PedagogySubTab,
+} from './src/lib/types';
+import {
+  fetchMessages,
+  fetchNotificationPrefs,
+  fetchSchoolInvoices,
+  fetchStudentPedagogy,
+  fetchTeacherOverview,
+  fetchUserContext,
+  revokeUserDeviceTokens,
+  saveNotificationPrefs,
+  sendSchoolMessage,
+  submitAttendanceJustification,
+  type StudentPedagogyBundle,
+} from './src/services/mobileData';
+import {
+  EmptyState,
+  ErrorState,
+  HORIZON,
+  LoadingState,
+  OfflineBanner,
+  StatusBadge,
+} from './src/components/ScreenStates';
 
-const isSupabaseConfigured =
-  typeof process.env.EXPO_PUBLIC_SUPABASE_URL === 'string' &&
-  process.env.EXPO_PUBLIC_SUPABASE_URL.length > 0 &&
-  !process.env.EXPO_PUBLIC_SUPABASE_URL.includes('placeholder') &&
-  typeof process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY === 'string' &&
-  process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY.length > 0 &&
-  !process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY.includes('placeholder');
+const EMPTY_CONTEXT: MobileUserContext = {
+  schools: [],
+  rolesBySchool: {},
+  studentsBySchool: {},
+};
 
-type TabKey = 'home' | 'grades' | 'payments' | 'context';
+const EMPTY_PEDAGOGY: StudentPedagogyBundle = {
+  grades: [],
+  homework: [],
+  timetable: [],
+  attendance: [],
+};
 
-interface MobileSchool {
-  id: string;
-  name: string;
-  commercial_name: string | null;
-  primary_color: string | null;
-  code: string | null;
-}
+const EMPTY_TEACHER: MobileTeacherOverview = {
+  classes: [],
+  timetable: [],
+  homework: [],
+  attendanceCount: 0,
+};
+
+const DEFAULT_PREFS: MobileNotificationPrefs = {
+  grades_enabled: true,
+  attendance_enabled: true,
+  homework_enabled: true,
+  finance_enabled: true,
+  messages_enabled: true,
+};
 
 export default function App() {
   const [locale, setLocale] = useState<Locale>('fr');
-  const [tab, setTab] = useState<TabKey>('home');
+  const [tab, setTab] = useState<MobileTabKey>('home');
+  const [subTab, setSubTab] = useState<PedagogySubTab>('grades');
+
+  // Auth state
   const [session, setSession] = useState<Session | null>(null);
+  const [authBooting, setAuthBooting] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
-  const [schools, setSchools] = useState<MobileSchool[]>([]);
+
+  // Context state (multi-school, multi-role, multi-child)
+  const [context, setContext] = useState<MobileUserContext>(EMPTY_CONTEXT);
+  const [contextLoading, setContextLoading] = useState(false);
+  const [contextError, setContextError] = useState<string | null>(null);
+  const [isOfflineCache, setIsOfflineCache] = useState(false);
+  const [deepLinkNotice, setDeepLinkNotice] = useState<string | null>(null);
+
   const [activeSchoolId, setActiveSchoolId] = useState<string | null>(null);
-  const [stats, setStats] = useState({ students: 0, attendance: 0, invoices: 0 });
-  const [schoolsLoading, setSchoolsLoading] = useState(false);
-  const [schoolsError, setSchoolsError] = useState<string | null>(null);
+  const [activeRole, setActiveRole] = useState<MobileRole>('parent');
+  const [activeStudentId, setActiveStudentId] = useState<string | null>(null);
+
+  // Feature data
+  const [pedagogy, setPedagogy] = useState<StudentPedagogyBundle>(EMPTY_PEDAGOGY);
+  const [teacherOverview, setTeacherOverview] = useState<MobileTeacherOverview>(EMPTY_TEACHER);
+  const [messages, setMessages] = useState<MobileMessageItem[]>([]);
+  const [invoices, setInvoices] = useState<MobileInvoiceItem[]>([]);
+  const [dataLoading, setDataLoading] = useState(false);
+  const [dataError, setDataError] = useState<string | null>(null);
+
+  // Justification form
+  const [justifyingRecordId, setJustifyingRecordId] = useState<string | null>(null);
+  const [justificationText, setJustificationText] = useState('');
+  const [justificationFeedback, setJustificationFeedback] = useState<string | null>(null);
+
+  // Message composer
+  const [msgSubject, setMsgSubject] = useState('');
+  const [msgBody, setMsgBody] = useState('');
+  const [msgFeedback, setMsgFeedback] = useState<string | null>(null);
+
+  // Push notification preferences
+  const [notifPrefs, setNotifPrefs] = useState<MobileNotificationPrefs>(DEFAULT_PREFS);
+  const [prefsFeedback, setPrefsFeedback] = useState<string | null>(null);
 
   const t = getDictionary(locale);
+  const ml = getMobileLabels(locale);
   const isRtl = getDirection(locale) === 'rtl';
 
+  const activeSchool = useMemo(
+    () => context.schools.find((s) => s.id === activeSchoolId) ?? context.schools[0] ?? null,
+    [context.schools, activeSchoolId]
+  );
+
+  const availableRoles = useMemo<MobileRole[]>(
+    () => (activeSchool ? (context.rolesBySchool[activeSchool.id] ?? ['staff']) : []),
+    [context.rolesBySchool, activeSchool]
+  );
+
+  const availableStudents = useMemo(
+    () => (activeSchool ? (context.studentsBySchool[activeSchool.id] ?? []) : []),
+    [context.studentsBySchool, activeSchool]
+  );
+
+  const activeStudent = useMemo(
+    () => availableStudents.find((s) => s.id === activeStudentId) ?? availableStudents[0] ?? null,
+    [availableStudents, activeStudentId]
+  );
+
+  const primary = activeSchool?.primary_color || HORIZON.primary;
+  const currency = activeSchool?.currency_code || 'MAD';
+  const canViewFinance = activeRole === 'parent' || activeRole === 'staff';
+
+  // 1. Bootstrap auth session
   useEffect(() => {
+    let mounted = true;
     supabaseMobile.auth.getSession().then(({ data }) => {
-      setSession(data.session ?? null);
+      if (!mounted) return;
+      const nextSession = data.session ?? null;
+      mobileCache.setActiveUser(nextSession?.user.id ?? null);
+      setSession(nextSession);
+      setAuthBooting(false);
     });
     const { data: sub } = supabaseMobile.auth.onAuthStateChange((_evt, s) => {
+      mobileCache.setActiveUser(s?.user.id ?? null);
       setSession(s);
+      if (!s) {
+        setContext(EMPTY_CONTEXT);
+        setPedagogy(EMPTY_PEDAGOGY);
+        setTeacherOverview(EMPTY_TEACHER);
+        setMessages([]);
+        setInvoices([]);
+        setActiveSchoolId(null);
+        setActiveStudentId(null);
+      }
     });
     return () => {
+      mounted = false;
       sub.subscription.unsubscribe();
     };
   }, []);
 
-  useEffect(() => {
+  // 2. Load user context (schools, roles, children)
+  const loadContext = useCallback(async () => {
     if (!session) return;
-    setSchoolsLoading(true);
-    setSchoolsError(null);
-    supabaseMobile
-      .from('schools')
-      .select('id, name, commercial_name, primary_color, code')
-      .order('name')
-      .then(({ data, error }) => {
-        setSchoolsLoading(false);
-        if (error) {
-          setSchoolsError(error.message);
-          return;
-        }
-        const list = (data ?? []) as MobileSchool[];
-        setSchools(list);
-        if (list.length > 0 && !activeSchoolId) {
-          setActiveSchoolId(list[0]!.id);
-        }
-      });
+    setContextLoading(true);
+    setContextError(null);
+    const res = await fetchUserContext(session.user.id);
+    setContextLoading(false);
+    setContext(res.data);
+    setIsOfflineCache(res.fromCache);
+    if (res.error && !res.fromCache) {
+      setContextError(res.error);
+    }
+    if (res.data.schools.length > 0) {
+      const nextSchoolId =
+        activeSchoolId && res.data.schools.some((s) => s.id === activeSchoolId)
+          ? activeSchoolId
+          : res.data.schools[0]!.id;
+      setActiveSchoolId(nextSchoolId);
+      const roles = res.data.rolesBySchool[nextSchoolId] ?? ['staff'];
+      setActiveRole((prev) => (roles.includes(prev) ? prev : roles[0]!));
+      const students = res.data.studentsBySchool[nextSchoolId] ?? [];
+      setActiveStudentId((prev) =>
+        prev && students.some((st) => st.id === prev) ? prev : (students[0]?.id ?? null)
+      );
+    }
   }, [session, activeSchoolId]);
 
   useEffect(() => {
-    if (!session || !activeSchoolId) return;
-    Promise.all([
-      supabaseMobile.from('students').select('*', { count: 'exact', head: true }).eq('school_id', activeSchoolId),
-      supabaseMobile.from('attendance_records').select('*', { count: 'exact', head: true }).eq('school_id', activeSchoolId),
-      supabaseMobile.from('school_invoices').select('*', { count: 'exact', head: true }).eq('school_id', activeSchoolId),
-    ]).then(([st, att, inv]) => {
-      setStats({
-        students: st.count ?? 0,
-        attendance: att.count ?? 0,
-        invoices: inv.count ?? 0,
-      });
-    });
-  }, [session, activeSchoolId]);
+    if (session) {
+      void loadContext();
+    }
+  }, [session, loadContext]);
 
+  // 3. Load domain data for active school / role / student
+  const loadActiveData = useCallback(async () => {
+    if (!session || !activeSchool) return;
+    setDataLoading(true);
+    setDataError(null);
+
+    const [msgRes, invRes, prefsRes] = await Promise.all([
+      fetchMessages(session.user.id, activeSchool.id),
+      canViewFinance
+        ? fetchSchoolInvoices(session.user.id, activeSchool.id, activeRole === 'parent' ? activeStudent?.id : null)
+        : Promise.resolve({ data: [], fromCache: false, error: null }),
+      fetchNotificationPrefs(session.user.id, activeSchool.id),
+    ]);
+
+    setMessages(msgRes.data);
+    setInvoices(invRes.data);
+    setNotifPrefs(prefsRes);
+
+    let anyFromCache = msgRes.fromCache || invRes.fromCache;
+    let firstError = msgRes.error ?? invRes.error;
+
+    if (activeRole === 'teacher') {
+      const tRes = await fetchTeacherOverview(session.user.id, activeSchool.id);
+      setTeacherOverview(tRes.data);
+      anyFromCache = anyFromCache || tRes.fromCache;
+      firstError = firstError ?? tRes.error;
+    } else if (activeStudent) {
+      const pRes = await fetchStudentPedagogy(session.user.id, activeSchool.id, activeStudent);
+      setPedagogy(pRes.data);
+      anyFromCache = anyFromCache || pRes.fromCache;
+      firstError = firstError ?? pRes.error;
+    } else {
+      setPedagogy(EMPTY_PEDAGOGY);
+    }
+
+    setIsOfflineCache(anyFromCache);
+    if (firstError && !anyFromCache) {
+      setDataError(firstError);
+    }
+    setDataLoading(false);
+  }, [session, activeSchool, activeRole, activeStudent, canViewFinance]);
+
+  useEffect(() => {
+    if (session && activeSchool) {
+      void loadActiveData();
+    }
+  }, [session, activeSchool, activeRole, activeStudent, loadActiveData]);
+
+  // 4. Deep link handler (smspro://...)
+  const handleDeepLinkUrl = useCallback(
+    (url: string | null) => {
+      if (!url || !session) return;
+      const target = parseMobileDeepLink(url);
+      if (!target) return;
+      if (!isDeepLinkAllowedForRole(target, activeRole)) {
+        setDeepLinkNotice(ml.states.deepLinkBlocked);
+        return;
+      }
+      setDeepLinkNotice(null);
+      if (target.schoolId && context.schools.some((s) => s.id === target.schoolId)) {
+        setActiveSchoolId(target.schoolId);
+      }
+      if (target.studentId && availableStudents.some((st) => st.id === target.studentId)) {
+        setActiveStudentId(target.studentId);
+      }
+      setTab(target.tab);
+      if (target.subTab) {
+        setSubTab(target.subTab);
+      }
+    },
+    [session, activeRole, context.schools, availableStudents, ml.states.deepLinkBlocked]
+  );
+
+  useEffect(() => {
+    Linking.getInitialURL().then(handleDeepLinkUrl).catch(() => {});
+    const sub = Linking.addEventListener('url', ({ url }) => handleDeepLinkUrl(url));
+    return () => {
+      sub.remove();
+    };
+  }, [handleDeepLinkUrl]);
+
+  // Actions
   const handleLogin = async () => {
     setAuthError(null);
-    const { error } = await supabaseMobile.auth.signInWithPassword({ email: email.trim(), password });
-    if (error) setAuthError(error.message);
+    setAuthLoading(true);
+    const { error } = await supabaseMobile.auth.signInWithPassword({
+      email: email.trim(),
+      password,
+    });
+    setAuthLoading(false);
+    if (error) {
+      setAuthError(error.message);
+    }
   };
 
   const handleLogout = async () => {
+    mobileCache.clearAll();
     await supabaseMobile.auth.signOut();
-    setSchools([]);
-    setActiveSchoolId(null);
+    setTab('home');
+    setPassword('');
   };
 
-  const activeSchool = schools.find((s) => s.id === activeSchoolId) ?? schools[0];
-  const primary = activeSchool?.primary_color || '#087F78';
+  const handleSchoolSwitch = (schoolId: string) => {
+    setActiveSchoolId(schoolId);
+    const roles = context.rolesBySchool[schoolId] ?? ['staff'];
+    setActiveRole(roles[0] ?? 'staff');
+    const students = context.studentsBySchool[schoolId] ?? [];
+    setActiveStudentId(students[0]?.id ?? null);
+  };
+
+  const handleSubmitJustification = async (attendanceRecordId: string) => {
+    if (!session || !activeSchool) return;
+    setJustificationFeedback(null);
+    const { error } = await submitAttendanceJustification(
+      activeSchool.id,
+      attendanceRecordId,
+      session.user.id,
+      justificationText
+    );
+    if (error) {
+      setJustificationFeedback(error);
+      return;
+    }
+    setJustificationText('');
+    setJustifyingRecordId(null);
+    setJustificationFeedback(ml.pedagogy.justificationSent);
+    void loadActiveData();
+  };
+
+  const handleSendMessage = async () => {
+    if (!session || !activeSchool) return;
+    setMsgFeedback(null);
+    const { error } = await sendSchoolMessage(
+      activeSchool.id,
+      session.user.id,
+      msgSubject,
+      msgBody,
+      activeStudent?.id ?? null
+    );
+    if (error) {
+      setMsgFeedback(error);
+      return;
+    }
+    setMsgSubject('');
+    setMsgBody('');
+    setMsgFeedback(ml.messages.sentSuccess);
+    void loadActiveData();
+  };
+
+  const handleSavePrefs = async () => {
+    if (!session || !activeSchool) return;
+    setPrefsFeedback(null);
+    const { error } = await saveNotificationPrefs(session.user.id, activeSchool.id, notifPrefs);
+    setPrefsFeedback(error ?? ml.context.prefsSaved);
+  };
+
+  const handleRevokeDevice = async () => {
+    if (!session) return;
+    setPrefsFeedback(null);
+    const { error } = await revokeUserDeviceTokens(session.user.id);
+    setPrefsFeedback(error ?? ml.context.deviceRevoked);
+  };
+
+  // Finance totals (integer cents)
+  const financeTotals = useMemo(() => {
+    let totalDue = 0;
+    let totalPaid = 0;
+    for (const inv of invoices) {
+      if (inv.status === 'cancelled') continue;
+      totalDue += inv.total_cents;
+      totalPaid += inv.paid_cents;
+    }
+    return { totalDue, totalPaid, remaining: Math.max(0, totalDue - totalPaid) };
+  }, [invoices]);
+
+  const visibleTabs: MobileTabKey[] = canViewFinance
+    ? ['home', 'pedagogy', 'messages', 'finance', 'context']
+    : ['home', 'pedagogy', 'messages', 'context'];
+
+  const rowDir = isRtl ? 'row-reverse' : 'row';
+  const textAlignStyle = isRtl ? styles.rtlText : undefined;
 
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar style="light" />
-      <View style={[styles.header, { backgroundColor: '#10243A', flexDirection: isRtl ? 'row-reverse' : 'row' }]}>
-        <View>
-          <Text style={styles.headerTitle}>
+      <View style={[styles.header, { backgroundColor: HORIZON.ink, flexDirection: rowDir }]}>
+        <View style={styles.headerMeta}>
+          <Text style={[styles.headerTitle, textAlignStyle]} numberOfLines={1}>
             {activeSchool?.commercial_name ?? activeSchool?.name ?? 'MadrassaOS Horizon'}
           </Text>
-          <Text style={styles.headerSubtitle}>{t.common.appName} · SMS-PRO V3</Text>
+          <Text style={[styles.headerSubtitle, textAlignStyle]}>
+            {session ? `${getRoleLabel(activeRole, locale)} · ` : ''}
+            {t.common.appName}
+          </Text>
         </View>
         <View style={styles.langRow}>
           {(['fr', 'ar', 'en'] as Locale[]).map((l) => (
@@ -128,8 +415,12 @@ export default function App() {
               key={l}
               onPress={() => setLocale(l)}
               style={[styles.langPill, locale === l && styles.langPillActive]}
+              accessibilityRole="button"
+              accessibilityLabel={`Langue ${l.toUpperCase()}`}
             >
-              <Text style={[styles.langText, locale === l && { color: '#10243A' }]}>{l.toUpperCase()}</Text>
+              <Text style={[styles.langText, locale === l && { color: HORIZON.ink }]}>
+                {l.toUpperCase()}
+              </Text>
             </TouchableOpacity>
           ))}
         </View>
@@ -138,155 +429,799 @@ export default function App() {
       <ScrollView contentContainerStyle={styles.content}>
         {!isSupabaseConfigured ? (
           <View style={[styles.card, { borderColor: '#FCA5A5' }]}>
-            <Text style={[styles.cardTitle, { color: '#B91C1C' }]}>
-              {locale === 'ar' ? 'التطبيق غير مهيأ' : locale === 'en' ? 'App not configured' : 'Application non configurée'}
+            <Text style={[styles.cardTitle, { color: HORIZON.danger }, textAlignStyle]}>
+              {ml.states.notConfiguredTitle}
             </Text>
-            <Text style={styles.cardDesc}>
-              {locale === 'ar'
-                ? 'متغيرات EXPO_PUBLIC_SUPABASE_URL و EXPO_PUBLIC_SUPABASE_ANON_KEY مفقودة.'
-                : locale === 'en'
-                  ? 'EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY are missing.'
-                  : 'Les variables EXPO_PUBLIC_SUPABASE_URL et EXPO_PUBLIC_SUPABASE_ANON_KEY sont manquantes.'}
-            </Text>
+            <Text style={[styles.cardDesc, textAlignStyle]}>{ml.states.notConfiguredDesc}</Text>
           </View>
         ) : null}
 
-        {!session ? (
+        {isOfflineCache ? <OfflineBanner message={ml.states.offlineBanner} /> : null}
+        {deepLinkNotice ? <OfflineBanner message={deepLinkNotice} /> : null}
+
+        {authBooting ? (
+          <LoadingState label={ml.states.loading} />
+        ) : !session ? (
           <View style={styles.card}>
-            <Text style={styles.cardTitle}>{t.auth.loginTitle}</Text>
-            <Text style={styles.cardDesc}>{t.auth.loginSubtitle}</Text>
+            <Text style={[styles.cardTitle, textAlignStyle]}>{t.auth.loginTitle}</Text>
+            <Text style={[styles.cardDesc, textAlignStyle]}>{t.auth.loginSubtitle}</Text>
             <TextInput
-              style={styles.input}
+              style={[styles.input, textAlignStyle]}
               placeholder="nom@etablissement.ma"
               autoCapitalize="none"
               keyboardType="email-address"
               value={email}
               onChangeText={setEmail}
+              accessibilityLabel={t.auth.email}
             />
             <TextInput
-              style={styles.input}
+              style={[styles.input, textAlignStyle]}
               placeholder="••••••••"
               secureTextEntry
               value={password}
               onChangeText={setPassword}
+              accessibilityLabel={t.auth.password}
             />
-            {authError && <Text style={styles.errorText}>{authError}</Text>}
-            <TouchableOpacity style={[styles.primaryBtn, { backgroundColor: primary }]} onPress={handleLogin}>
-              <Text style={styles.primaryBtnText}>{t.auth.signIn}</Text>
+            {authError ? <Text style={[styles.errorText, textAlignStyle]}>{authError}</Text> : null}
+            <TouchableOpacity
+              style={[styles.primaryBtn, { backgroundColor: primary }]}
+              onPress={() => void handleLogin()}
+              disabled={authLoading}
+              accessibilityRole="button"
+            >
+              <Text style={styles.primaryBtnText}>
+                {authLoading ? ml.states.loading : t.auth.signIn}
+              </Text>
             </TouchableOpacity>
           </View>
         ) : (
           <>
+            {/* Quick child switcher bar when parent has multiple children */}
+            {activeRole === 'parent' && availableStudents.length > 1 ? (
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={[styles.pillBar, { flexDirection: rowDir }]}
+              >
+                {availableStudents.map((st) => {
+                  const selected = st.id === activeStudent?.id;
+                  return (
+                    <TouchableOpacity
+                      key={st.id}
+                      onPress={() => setActiveStudentId(st.id)}
+                      style={[
+                        styles.selectorPill,
+                        selected && { backgroundColor: primary, borderColor: primary },
+                      ]}
+                    >
+                      <Text style={[styles.selectorPillText, selected && { color: '#FFFFFF' }]}>
+                        {st.first_name} {st.last_name}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                })}
+              </ScrollView>
+            ) : null}
+
+            {contextLoading ? <LoadingState label={ml.states.loading} /> : null}
+            {contextError ? (
+              <ErrorState
+                message={contextError}
+                retryLabel={ml.states.retry}
+                onRetry={() => void loadContext()}
+              />
+            ) : null}
+
+            {/* TAB 1: HOME */}
             {tab === 'home' && (
               <View style={styles.card}>
-                <Text style={styles.cardTitle}>{t.nav.dashboard}</Text>
-                <Text style={styles.cardDesc}>
-                  Connecté en temps réel à Supabase ({session.user.email}) · RLS actif.
-                </Text>
-                <View style={styles.kpiRow}>
-                  <View style={styles.kpiBox}>
-                    <Text style={styles.kpiValue}>{stats.students}</Text>
-                    <Text style={styles.kpiLabel}>Élèves</Text>
-                  </View>
-                  <View style={styles.kpiBox}>
-                    <Text style={styles.kpiValue}>{stats.attendance}</Text>
-                    <Text style={styles.kpiLabel}>{t.nav.attendance}</Text>
-                  </View>
-                </View>
-              </View>
-            )}
-
-            {tab === 'grades' && (
-              <View style={styles.card}>
-                <Text style={styles.cardTitle}>{t.academics.reportCards}</Text>
-                <Text style={styles.cardDesc}>{t.academics.visaRequired}</Text>
-                <Text style={styles.itemText}>{locale === 'ar' ? 'عرض الدرجات غير متاح بعد' : locale === 'en' ? 'Grade details are not available yet' : 'Le détail des notes n’est pas encore disponible'}</Text>
-              </View>
-            )}
-
-            {tab === 'payments' && (
-              <View style={styles.card}>
-                <Text style={styles.cardTitle}>{t.finance.schoolFinanceTitle}</Text>
-                <Text style={styles.cardDesc}>{t.finance.strictSeparationNotice}</Text>
-                <Text style={styles.itemText}>Factures scolaires accessibles : {stats.invoices}</Text>
-              </View>
-            )}
-
-            {tab === 'context' && (
-              <View style={styles.card}>
-                <Text style={styles.cardTitle}>{t.auth.selectContextTitle}</Text>
-                {schoolsLoading && <Text style={styles.cardDesc}>…</Text>}
-                {schoolsError && <Text style={styles.errorText}>{schoolsError}</Text>}
-                {!schoolsLoading && !schoolsError && schools.length === 0 && (
-                  <Text style={styles.cardDesc}>
-                    {locale === 'ar'
-                      ? 'لا توجد مؤسسة مرتبطة بهذا الحساب.'
-                      : locale === 'en'
-                        ? 'No school is linked to this account.'
-                        : 'Aucun établissement n’est lié à ce compte.'}
-                  </Text>
-                )}
-                {schools.map((s) => (
+                <View style={[styles.rowBetween, { flexDirection: rowDir }]}>
+                  <Text style={[styles.cardTitle, textAlignStyle]}>{t.nav.dashboard}</Text>
                   <TouchableOpacity
-                    key={s.id}
-                    onPress={() => setActiveSchoolId(s.id)}
-                    style={[styles.schoolBtn, s.id === activeSchool?.id && { borderColor: primary, borderWidth: 2 }]}
+                    onPress={() => void loadActiveData()}
+                    style={styles.smallGhostBtn}
                   >
-                    <Text style={styles.schoolBtnText}>{s.commercial_name ?? s.name}</Text>
+                    <Text style={[styles.smallGhostText, { color: primary }]}>
+                      {ml.states.refresh}
+                    </Text>
                   </TouchableOpacity>
-                ))}
-                <TouchableOpacity style={styles.logoutBtn} onPress={handleLogout}>
-                  <Text style={styles.logoutBtnText}>Déconnexion</Text>
-                </TouchableOpacity>
+                </View>
+                <Text style={[styles.cardDesc, textAlignStyle]}>
+                  {session.user.email} · {getRoleLabel(activeRole, locale)}
+                  {activeStudent ? ` · ${activeStudent.first_name} ${activeStudent.last_name}` : ''}
+                </Text>
+
+                {dataLoading ? (
+                  <LoadingState label={ml.states.loading} />
+                ) : dataError ? (
+                  <ErrorState
+                    message={dataError}
+                    retryLabel={ml.states.retry}
+                    onRetry={() => void loadActiveData()}
+                  />
+                ) : activeRole === 'teacher' ? (
+                  <View style={[styles.kpiRow, { flexDirection: rowDir }]}>
+                    <View style={styles.kpiBox}>
+                      <Text style={styles.kpiValue}>{teacherOverview.classes.length}</Text>
+                      <Text style={styles.kpiLabel}>{ml.pedagogy.teacherClasses}</Text>
+                    </View>
+                    <View style={styles.kpiBox}>
+                      <Text style={styles.kpiValue}>{teacherOverview.homework.length}</Text>
+                      <Text style={styles.kpiLabel}>{ml.pedagogy.homework}</Text>
+                    </View>
+                    <View style={styles.kpiBox}>
+                      <Text style={styles.kpiValue}>{teacherOverview.attendanceCount}</Text>
+                      <Text style={styles.kpiLabel}>{ml.pedagogy.attendance}</Text>
+                    </View>
+                  </View>
+                ) : (
+                  <View style={[styles.kpiRow, { flexDirection: rowDir }]}>
+                    <View style={styles.kpiBox}>
+                      <Text style={styles.kpiValue}>{pedagogy.grades.length}</Text>
+                      <Text style={styles.kpiLabel}>{ml.pedagogy.grades}</Text>
+                    </View>
+                    <View style={styles.kpiBox}>
+                      <Text style={styles.kpiValue}>{pedagogy.homework.length}</Text>
+                      <Text style={styles.kpiLabel}>{ml.pedagogy.homework}</Text>
+                    </View>
+                    <View style={styles.kpiBox}>
+                      <Text style={styles.kpiValue}>{pedagogy.attendance.length}</Text>
+                      <Text style={styles.kpiLabel}>{ml.pedagogy.attendance}</Text>
+                    </View>
+                  </View>
+                )}
+
+                {canViewFinance && invoices.length > 0 ? (
+                  <View style={[styles.summaryStrip, { flexDirection: rowDir }]}>
+                    <Text style={styles.summaryLabel}>{ml.finance.remaining}</Text>
+                    <Text style={[styles.summaryAmount, { color: primary }]}>
+                      {formatMad(financeTotals.remaining, locale, currency)}
+                    </Text>
+                  </View>
+                ) : null}
               </View>
+            )}
+
+            {/* TAB 2: PEDAGOGY */}
+            {tab === 'pedagogy' && (
+              <View style={styles.card}>
+                <View style={[styles.subTabBar, { flexDirection: rowDir }]}>
+                  {(['grades', 'homework', 'timetable', 'attendance'] as PedagogySubTab[]).map(
+                    (st) => (
+                      <TouchableOpacity
+                        key={st}
+                        onPress={() => setSubTab(st)}
+                        style={[
+                          styles.subTabBtn,
+                          subTab === st && { backgroundColor: primary },
+                        ]}
+                      >
+                        <Text
+                          style={[
+                            styles.subTabText,
+                            subTab === st && { color: '#FFFFFF', fontWeight: '700' },
+                          ]}
+                        >
+                          {ml.pedagogy[st]}
+                        </Text>
+                      </TouchableOpacity>
+                    )
+                  )}
+                </View>
+
+                {dataLoading ? (
+                  <LoadingState label={ml.states.loading} />
+                ) : dataError ? (
+                  <ErrorState
+                    message={dataError}
+                    retryLabel={ml.states.retry}
+                    onRetry={() => void loadActiveData()}
+                  />
+                ) : activeRole === 'teacher' ? (
+                  <>
+                    <Text style={[styles.sectionHeading, textAlignStyle]}>
+                      {ml.pedagogy.teacherClasses}
+                    </Text>
+                    {teacherOverview.classes.length === 0 ? (
+                      <EmptyState message={ml.pedagogy.noClasses} isRtl={isRtl} />
+                    ) : (
+                      teacherOverview.classes.map((cls) => (
+                        <View key={cls.id} style={styles.listItem}>
+                          <Text style={[styles.itemTitle, textAlignStyle]}>{cls.name}</Text>
+                          {cls.level ? (
+                            <Text style={[styles.itemSub, textAlignStyle]}>{cls.level}</Text>
+                          ) : null}
+                        </View>
+                      ))
+                    )}
+                  </>
+                ) : subTab === 'grades' ? (
+                  pedagogy.grades.length === 0 ? (
+                    <EmptyState message={ml.pedagogy.noGrades} isRtl={isRtl} />
+                  ) : (
+                    pedagogy.grades.map((g) => (
+                      <View key={g.id} style={styles.listItem}>
+                        <View style={[styles.rowBetween, { flexDirection: rowDir }]}>
+                          <Text style={[styles.itemTitle, textAlignStyle]}>{g.subject_name}</Text>
+                          <StatusBadge
+                            label={
+                              g.special_status === 'numeric' && g.score !== null
+                                ? `${g.score}/${g.max_score}`
+                                : g.special_status === 'absent'
+                                  ? ml.pedagogy.absent
+                                  : g.special_status === 'exempt'
+                                    ? ml.pedagogy.exempt
+                                    : ml.pedagogy.notEntered
+                            }
+                            tone={g.special_status === 'numeric' ? 'success' : 'warning'}
+                          />
+                        </View>
+                        <Text style={[styles.itemSub, textAlignStyle]}>{g.evaluation_title}</Text>
+                        {g.comment ? (
+                          <Text style={[styles.itemNote, textAlignStyle]}>{g.comment}</Text>
+                        ) : null}
+                      </View>
+                    ))
+                  )
+                ) : subTab === 'homework' ? (
+                  pedagogy.homework.length === 0 ? (
+                    <EmptyState message={ml.pedagogy.noHomework} isRtl={isRtl} />
+                  ) : (
+                    pedagogy.homework.map((hw) => (
+                      <View key={hw.id} style={styles.listItem}>
+                        <View style={[styles.rowBetween, { flexDirection: rowDir }]}>
+                          <Text style={[styles.itemTitle, textAlignStyle]}>{hw.title}</Text>
+                          <StatusBadge
+                            label={hw.submission_status}
+                            tone={hw.submission_status === 'reviewed' ? 'success' : 'neutral'}
+                          />
+                        </View>
+                        <Text style={[styles.itemSub, textAlignStyle]}>
+                          {hw.subject_name} · {ml.pedagogy.dueAt} {hw.due_at.slice(0, 10)}
+                        </Text>
+                        <Text style={[styles.itemNote, textAlignStyle]}>{hw.instructions}</Text>
+                      </View>
+                    ))
+                  )
+                ) : subTab === 'timetable' ? (
+                  pedagogy.timetable.length === 0 ? (
+                    <EmptyState message={ml.pedagogy.noTimetable} isRtl={isRtl} />
+                  ) : (
+                    pedagogy.timetable.map((slot) => (
+                      <View key={slot.id} style={styles.listItem}>
+                        <View style={[styles.rowBetween, { flexDirection: rowDir }]}>
+                          <Text style={[styles.itemTitle, textAlignStyle]}>{slot.subject_name}</Text>
+                          <Text style={styles.itemSub}>
+                            {ml.days[slot.day_of_week % 7] ?? ''} · {slot.start_time.slice(0, 5)}–
+                            {slot.end_time.slice(0, 5)}
+                          </Text>
+                        </View>
+                        {slot.room ? (
+                          <Text style={[styles.itemSub, textAlignStyle]}>
+                            {ml.pedagogy.room}: {slot.room}
+                          </Text>
+                        ) : null}
+                      </View>
+                    ))
+                  )
+                ) : (
+                  <>
+                    {justificationFeedback ? (
+                      <Text style={[styles.infoText, textAlignStyle]}>{justificationFeedback}</Text>
+                    ) : null}
+                    {pedagogy.attendance.length === 0 ? (
+                      <EmptyState message={ml.pedagogy.noAttendance} isRtl={isRtl} />
+                    ) : (
+                      pedagogy.attendance.map((att) => (
+                        <View key={att.id} style={styles.listItem}>
+                          <View style={[styles.rowBetween, { flexDirection: rowDir }]}>
+                            <Text style={[styles.itemTitle, textAlignStyle]}>
+                              {att.attendance_date}
+                            </Text>
+                            <StatusBadge
+                              label={
+                                att.status === 'present'
+                                  ? ml.pedagogy.present
+                                  : att.status === 'absent'
+                                    ? ml.pedagogy.absent
+                                    : att.status === 'late'
+                                      ? `${ml.pedagogy.late} (${att.late_minutes}m)`
+                                      : ml.pedagogy.excused
+                              }
+                              tone={
+                                att.status === 'present' || att.status === 'excused'
+                                  ? 'success'
+                                  : att.status === 'late'
+                                    ? 'warning'
+                                    : 'danger'
+                              }
+                            />
+                          </View>
+
+                          {att.justification_status !== 'none' ? (
+                            <Text style={[styles.itemNote, textAlignStyle]}>
+                              {att.justification_status === 'pending'
+                                ? ml.pedagogy.justificationPending
+                                : att.justification_status === 'accepted'
+                                  ? ml.pedagogy.justificationAccepted
+                                  : ml.pedagogy.justificationRejected}
+                              {att.justification_reason ? ` — ${att.justification_reason}` : ''}
+                            </Text>
+                          ) : (att.status === 'absent' || att.status === 'late') &&
+                            activeRole === 'parent' ? (
+                            justifyingRecordId === att.id ? (
+                              <View style={styles.inlineForm}>
+                                <TextInput
+                                  style={[styles.input, textAlignStyle]}
+                                  placeholder={ml.pedagogy.justificationPlaceholder}
+                                  value={justificationText}
+                                  onChangeText={setJustificationText}
+                                />
+                                <TouchableOpacity
+                                  style={[styles.primaryBtn, { backgroundColor: primary }]}
+                                  onPress={() => void handleSubmitJustification(att.id)}
+                                >
+                                  <Text style={styles.primaryBtnText}>
+                                    {ml.pedagogy.sendJustification}
+                                  </Text>
+                                </TouchableOpacity>
+                              </View>
+                            ) : (
+                              <TouchableOpacity
+                                onPress={() => {
+                                  setJustifyingRecordId(att.id);
+                                  setJustificationText('');
+                                }}
+                                style={styles.smallGhostBtn}
+                              >
+                                <Text style={[styles.smallGhostText, { color: primary }]}>
+                                  {ml.pedagogy.justifyBtn}
+                                </Text>
+                              </TouchableOpacity>
+                            )
+                          ) : null}
+                        </View>
+                      ))
+                    )}
+                  </>
+                )}
+              </View>
+            )}
+
+            {/* TAB 3: MESSAGES */}
+            {tab === 'messages' && (
+              <>
+                <View style={styles.card}>
+                  <Text style={[styles.cardTitle, textAlignStyle]}>{ml.messages.newMessage}</Text>
+                  <TextInput
+                    style={[styles.input, textAlignStyle]}
+                    placeholder={ml.messages.subjectPlaceholder}
+                    value={msgSubject}
+                    onChangeText={setMsgSubject}
+                  />
+                  <TextInput
+                    style={[styles.input, styles.textArea, textAlignStyle]}
+                    placeholder={ml.messages.bodyPlaceholder}
+                    value={msgBody}
+                    onChangeText={setMsgBody}
+                    multiline
+                  />
+                  {msgFeedback ? (
+                    <Text style={[styles.infoText, textAlignStyle]}>{msgFeedback}</Text>
+                  ) : null}
+                  <TouchableOpacity
+                    style={[styles.primaryBtn, { backgroundColor: primary }]}
+                    onPress={() => void handleSendMessage()}
+                  >
+                    <Text style={styles.primaryBtnText}>{ml.messages.send}</Text>
+                  </TouchableOpacity>
+                </View>
+
+                <View style={styles.card}>
+                  <Text style={[styles.cardTitle, textAlignStyle]}>{ml.messages.title}</Text>
+                  {messages.length === 0 ? (
+                    <EmptyState message={ml.messages.empty} isRtl={isRtl} />
+                  ) : (
+                    messages.map((m) => (
+                      <View key={m.id} style={styles.listItem}>
+                        <View style={[styles.rowBetween, { flexDirection: rowDir }]}>
+                          <Text style={[styles.itemTitle, textAlignStyle]}>{m.subject}</Text>
+                          <StatusBadge
+                            label={m.is_announcement ? ml.messages.announcements : ml.messages.inbox}
+                            tone={m.is_announcement ? 'warning' : 'neutral'}
+                          />
+                        </View>
+                        <Text style={[styles.itemNote, textAlignStyle]}>{m.body}</Text>
+                        <Text style={[styles.itemSub, textAlignStyle]}>
+                          {m.created_at.slice(0, 10)}
+                        </Text>
+                      </View>
+                    ))
+                  )}
+                </View>
+              </>
+            )}
+
+            {/* TAB 4: FINANCE (MAD, strictly isolated school_invoices) */}
+            {tab === 'finance' && (
+              <View style={styles.card}>
+                <Text style={[styles.cardTitle, textAlignStyle]}>
+                  {t.finance.schoolFinanceTitle}
+                </Text>
+                <Text style={[styles.cardDesc, textAlignStyle]}>
+                  {t.finance.strictSeparationNotice}
+                </Text>
+
+                {!canViewFinance ? (
+                  <EmptyState message={ml.finance.studentRestricted} isRtl={isRtl} />
+                ) : (
+                  <>
+                    <View style={[styles.kpiRow, { flexDirection: rowDir }]}>
+                      <View style={styles.kpiBox}>
+                        <Text style={styles.kpiAmount}>
+                          {formatMad(financeTotals.totalDue, locale, currency)}
+                        </Text>
+                        <Text style={styles.kpiLabel}>{ml.finance.totalDue}</Text>
+                      </View>
+                      <View style={styles.kpiBox}>
+                        <Text style={[styles.kpiAmount, { color: HORIZON.success }]}>
+                          {formatMad(financeTotals.totalPaid, locale, currency)}
+                        </Text>
+                        <Text style={styles.kpiLabel}>{ml.finance.totalPaid}</Text>
+                      </View>
+                    </View>
+                    <View style={[styles.summaryStrip, { flexDirection: rowDir }]}>
+                      <Text style={styles.summaryLabel}>{ml.finance.remaining}</Text>
+                      <Text style={[styles.summaryAmount, { color: primary }]}>
+                        {formatMad(financeTotals.remaining, locale, currency)}
+                      </Text>
+                    </View>
+
+                    {invoices.length === 0 ? (
+                      <EmptyState message={ml.finance.noInvoices} isRtl={isRtl} />
+                    ) : (
+                      invoices.map((inv) => {
+                        const bal = Math.max(0, inv.total_cents - inv.paid_cents);
+                        return (
+                          <View key={inv.id} style={styles.listItem}>
+                            <View style={[styles.rowBetween, { flexDirection: rowDir }]}>
+                              <Text style={[styles.itemTitle, textAlignStyle]}>
+                                {inv.invoice_number}
+                              </Text>
+                              <StatusBadge
+                                label={inv.status}
+                                tone={
+                                  inv.status === 'paid'
+                                    ? 'success'
+                                    : inv.status === 'overdue'
+                                      ? 'danger'
+                                      : 'warning'
+                                }
+                              />
+                            </View>
+                            <Text style={[styles.itemSub, textAlignStyle]}>
+                              {ml.finance.dueDate}: {inv.due_date} · {ml.finance.remaining}:{' '}
+                              {formatMad(bal, locale, currency)}
+                            </Text>
+                          </View>
+                        );
+                      })
+                    )}
+                  </>
+                )}
+              </View>
+            )}
+
+            {/* TAB 5: CONTEXT & PUSH PREFERENCES */}
+            {tab === 'context' && (
+              <>
+                <View style={styles.card}>
+                  <Text style={[styles.cardTitle, textAlignStyle]}>
+                    {ml.context.schoolSection}
+                  </Text>
+                  {context.schools.length === 0 ? (
+                    <EmptyState message={ml.context.noSchools} isRtl={isRtl} />
+                  ) : (
+                    context.schools.map((s) => (
+                      <TouchableOpacity
+                        key={s.id}
+                        onPress={() => handleSchoolSwitch(s.id)}
+                        style={[
+                          styles.schoolBtn,
+                          s.id === activeSchool?.id && { borderColor: primary, borderWidth: 2 },
+                        ]}
+                      >
+                        <Text style={[styles.schoolBtnText, textAlignStyle]}>
+                          {s.commercial_name ?? s.name}
+                        </Text>
+                      </TouchableOpacity>
+                    ))
+                  )}
+
+                  {availableRoles.length > 1 ? (
+                    <>
+                      <Text style={[styles.sectionHeading, textAlignStyle]}>
+                        {ml.context.roleSection}
+                      </Text>
+                      <View style={[styles.pillWrap, { flexDirection: rowDir }]}>
+                        {availableRoles.map((r) => (
+                          <TouchableOpacity
+                            key={r}
+                            onPress={() => setActiveRole(r)}
+                            style={[
+                              styles.selectorPill,
+                              activeRole === r && {
+                                backgroundColor: primary,
+                                borderColor: primary,
+                              },
+                            ]}
+                          >
+                            <Text
+                              style={[
+                                styles.selectorPillText,
+                                activeRole === r && { color: '#FFFFFF' },
+                              ]}
+                            >
+                              {getRoleLabel(r, locale)}
+                            </Text>
+                          </TouchableOpacity>
+                        ))}
+                      </View>
+                    </>
+                  ) : null}
+
+                  {availableStudents.length > 0 ? (
+                    <>
+                      <Text style={[styles.sectionHeading, textAlignStyle]}>
+                        {ml.context.childSection}
+                      </Text>
+                      {availableStudents.map((st) => (
+                        <TouchableOpacity
+                          key={st.id}
+                          onPress={() => setActiveStudentId(st.id)}
+                          style={[
+                            styles.schoolBtn,
+                            st.id === activeStudent?.id && { borderColor: primary, borderWidth: 2 },
+                          ]}
+                        >
+                          <Text style={[styles.schoolBtnText, textAlignStyle]}>
+                            {st.first_name} {st.last_name}
+                            {st.class_name ? ` · ${st.class_name}` : ''}
+                          </Text>
+                        </TouchableOpacity>
+                      ))}
+                    </>
+                  ) : null}
+                </View>
+
+                <View style={styles.card}>
+                  <Text style={[styles.cardTitle, textAlignStyle]}>
+                    {ml.context.notificationsSection}
+                  </Text>
+                  <Text style={[styles.cardDesc, textAlignStyle]}>
+                    {ml.context.notifPrivacyHint}
+                  </Text>
+
+                  {(
+                    [
+                      ['grades_enabled', ml.context.notifGrades],
+                      ['attendance_enabled', ml.context.notifAttendance],
+                      ['homework_enabled', ml.context.notifHomework],
+                      ['finance_enabled', ml.context.notifFinance],
+                      ['messages_enabled', ml.context.notifMessages],
+                    ] as Array<[keyof MobileNotificationPrefs, string]>
+                  ).map(([key, label]) => (
+                    <View key={key} style={[styles.switchRow, { flexDirection: rowDir }]}>
+                      <Text style={[styles.itemTitle, textAlignStyle]}>{label}</Text>
+                      <Switch
+                        value={notifPrefs[key]}
+                        onValueChange={(val) =>
+                          setNotifPrefs((prev) => ({ ...prev, [key]: val }))
+                        }
+                        trackColor={{ true: primary, false: HORIZON.line }}
+                      />
+                    </View>
+                  ))}
+
+                  {prefsFeedback ? (
+                    <Text style={[styles.infoText, textAlignStyle]}>{prefsFeedback}</Text>
+                  ) : null}
+
+                  <TouchableOpacity
+                    style={[styles.primaryBtn, { backgroundColor: primary }]}
+                    onPress={() => void handleSavePrefs()}
+                  >
+                    <Text style={styles.primaryBtnText}>{ml.context.savePrefs}</Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    style={styles.secondaryBtn}
+                    onPress={() => void handleRevokeDevice()}
+                  >
+                    <Text style={styles.secondaryBtnText}>{ml.context.revokeDevice}</Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    style={styles.logoutBtn}
+                    onPress={() => void handleLogout()}
+                  >
+                    <Text style={styles.logoutBtnText}>{ml.context.logout}</Text>
+                  </TouchableOpacity>
+                </View>
+              </>
             )}
           </>
         )}
       </ScrollView>
 
-      {session && (
-        <View style={[styles.tabBar, { flexDirection: isRtl ? 'row-reverse' : 'row' }]}>
-          {(['home', 'grades', 'payments', 'context'] as TabKey[]).map((k) => (
-            <TouchableOpacity key={k} onPress={() => setTab(k)} style={[styles.tabItem, tab === k && styles.tabActive]} accessibilityRole="tab" accessibilityState={{ selected: tab === k }}>
-              <Text style={[styles.tabText, tab === k && { color: primary, fontWeight: '700' }]}>
-                {k === 'home' ? t.nav.dashboard : k === 'grades' ? t.nav.grades : k === 'payments' ? t.nav.finance : 'École'}
+      {session ? (
+        <View style={[styles.tabBar, { flexDirection: rowDir }]}>
+          {visibleTabs.map((k) => (
+            <TouchableOpacity
+              key={k}
+              onPress={() => setTab(k)}
+              style={[styles.tabItem, tab === k && styles.tabActive]}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: tab === k }}
+            >
+              <Text
+                style={[styles.tabText, tab === k && { color: primary, fontWeight: '700' }]}
+                numberOfLines={1}
+              >
+                {ml.tabs[k]}
               </Text>
             </TouchableOpacity>
           ))}
         </View>
-      )}
+      ) : null}
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F4F7FB' },
-  header: { paddingHorizontal: 16, paddingVertical: 14, justifyContent: 'space-between', alignItems: 'center' },
-  headerTitle: { color: '#FFFFFF', fontSize: 18, fontWeight: '700' },
+  container: { flex: 1, backgroundColor: HORIZON.bg },
+  header: {
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: 10,
+  },
+  headerMeta: { flex: 1 },
+  headerTitle: { color: '#FFFFFF', fontSize: 17, fontWeight: '700' },
   headerSubtitle: { color: '#CBD5E1', fontSize: 12, marginTop: 2 },
   langRow: { flexDirection: 'row', gap: 6 },
-  langPill: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6, backgroundColor: 'rgba(255,255,255,0.2)' },
+  langPill: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 6,
+    backgroundColor: 'rgba(255,255,255,0.2)',
+  },
   langPillActive: { backgroundColor: '#FFFFFF' },
   langText: { color: '#FFFFFF', fontSize: 11, fontWeight: '700' },
-  content: { padding: 20, gap: 16 },
-  card: { backgroundColor: '#FFFFFF', borderRadius: 20, padding: 20, borderWidth: 1, borderColor: '#DCE4ED', gap: 10 },
-  cardTitle: { fontSize: 17, fontWeight: '700', color: '#10243A' },
-  cardDesc: { fontSize: 13, color: '#475569' },
-  input: { borderWidth: 1, borderColor: '#DCE4ED', borderRadius: 8, padding: 10, fontSize: 14, backgroundColor: '#FFFFFF' },
-  errorText: { color: '#B91C1C', fontSize: 12 },
-  primaryBtn: { borderRadius: 8, paddingVertical: 12, alignItems: 'center' },
+  content: { padding: 16, gap: 14 },
+  card: {
+    backgroundColor: HORIZON.surface,
+    borderRadius: 18,
+    padding: 16,
+    borderWidth: 1,
+    borderColor: HORIZON.line,
+    gap: 10,
+  },
+  cardTitle: { fontSize: 16, fontWeight: '700', color: HORIZON.ink },
+  cardDesc: { fontSize: 13, color: HORIZON.inkMuted },
+  sectionHeading: { fontSize: 14, fontWeight: '700', color: HORIZON.ink, marginTop: 8 },
+  input: {
+    borderWidth: 1,
+    borderColor: HORIZON.line,
+    borderRadius: 10,
+    padding: 10,
+    fontSize: 14,
+    backgroundColor: '#FFFFFF',
+    color: HORIZON.ink,
+  },
+  textArea: { minHeight: 72, textAlignVertical: 'top' },
+  errorText: { color: HORIZON.danger, fontSize: 12 },
+  infoText: { color: HORIZON.success, fontSize: 12, fontWeight: '600' },
+  primaryBtn: { borderRadius: 10, paddingVertical: 12, alignItems: 'center' },
   primaryBtnText: { color: '#FFFFFF', fontWeight: '700', fontSize: 14 },
-  kpiRow: { flexDirection: 'row', gap: 10, marginTop: 6 },
-  kpiBox: { flex: 1, backgroundColor: '#F4F7FB', padding: 12, borderRadius: 10 },
-  kpiValue: { fontSize: 24, fontWeight: '700', color: '#10243A' },
-  kpiLabel: { fontSize: 12, color: '#64748B', marginTop: 2 },
-  itemText: { fontSize: 13, color: '#1E293B', paddingVertical: 4 },
-  schoolBtn: { padding: 12, borderRadius: 10, borderWidth: 1, borderColor: '#DCE4ED', marginTop: 6 },
-  schoolBtnText: { fontWeight: '600', color: '#10243A' },
-  logoutBtn: { marginTop: 12, padding: 10, borderRadius: 8, borderWidth: 1, borderColor: '#FCA5A5', alignItems: 'center' },
-  logoutBtnText: { color: '#B91C1C', fontWeight: '600', fontSize: 13 },
-  tabBar: { borderTopWidth: 1, borderTopColor: '#DCE4ED', backgroundColor: '#FFFFFF', paddingVertical: 10 },
-  tabItem: { flex: 1, alignItems: 'center', paddingVertical: 10, marginHorizontal: 3, borderRadius: 12 },
-  tabActive: { backgroundColor: '#E5F3EF' },
-  tabText: { fontSize: 12, color: '#64748B' },
+  secondaryBtn: {
+    borderRadius: 10,
+    paddingVertical: 10,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: HORIZON.line,
+  },
+  secondaryBtnText: { color: HORIZON.inkSoft, fontWeight: '600', fontSize: 13 },
+  smallGhostBtn: { paddingVertical: 4, paddingHorizontal: 8 },
+  smallGhostText: { fontSize: 12, fontWeight: '700' },
+  kpiRow: { gap: 8, marginTop: 4 },
+  kpiBox: {
+    flex: 1,
+    backgroundColor: HORIZON.bg,
+    padding: 12,
+    borderRadius: 12,
+  },
+  kpiValue: { fontSize: 22, fontWeight: '700', color: HORIZON.ink },
+  kpiAmount: { fontSize: 15, fontWeight: '700', color: HORIZON.ink },
+  kpiLabel: { fontSize: 11, color: HORIZON.inkMuted, marginTop: 2 },
+  summaryStrip: {
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: HORIZON.primarySoft,
+    padding: 12,
+    borderRadius: 12,
+    marginTop: 4,
+  },
+  summaryLabel: { fontSize: 13, fontWeight: '600', color: HORIZON.ink },
+  summaryAmount: { fontSize: 15, fontWeight: '700' },
+  rowBetween: { justifyContent: 'space-between', alignItems: 'center', gap: 8 },
+  subTabBar: { gap: 6 },
+  subTabBtn: {
+    flex: 1,
+    paddingVertical: 8,
+    borderRadius: 10,
+    backgroundColor: HORIZON.bg,
+    alignItems: 'center',
+  },
+  subTabText: { fontSize: 12, color: HORIZON.inkSoft },
+  listItem: {
+    borderTopWidth: 1,
+    borderTopColor: HORIZON.line,
+    paddingTop: 10,
+    gap: 4,
+  },
+  itemTitle: { fontSize: 14, fontWeight: '600', color: HORIZON.ink },
+  itemSub: { fontSize: 12, color: HORIZON.inkMuted },
+  itemNote: { fontSize: 13, color: HORIZON.inkSoft },
+  inlineForm: { gap: 8, marginTop: 6 },
+  pillBar: { gap: 8 },
+  pillWrap: { flexWrap: 'wrap', gap: 8 },
+  selectorPill: {
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: HORIZON.line,
+    backgroundColor: '#FFFFFF',
+  },
+  selectorPillText: { fontSize: 12, fontWeight: '600', color: HORIZON.ink },
+  schoolBtn: {
+    padding: 12,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: HORIZON.line,
+  },
+  schoolBtnText: { fontWeight: '600', color: HORIZON.ink },
+  switchRow: {
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 4,
+  },
+  logoutBtn: {
+    marginTop: 4,
+    padding: 11,
+    borderRadius: 10,
+    borderWidth: 1,
+    borderColor: '#FCA5A5',
+    alignItems: 'center',
+  },
+  logoutBtnText: { color: HORIZON.danger, fontWeight: '700', fontSize: 13 },
+  tabBar: {
+    borderTopWidth: 1,
+    borderTopColor: HORIZON.line,
+    backgroundColor: '#FFFFFF',
+    paddingVertical: 8,
+    paddingHorizontal: 4,
+  },
+  tabItem: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: 8,
+    marginHorizontal: 2,
+    borderRadius: 10,
+  },
+  tabActive: { backgroundColor: HORIZON.primarySoft },
+  tabText: { fontSize: 11, color: HORIZON.inkMuted },
+  rtlText: { textAlign: 'right' },
 });
