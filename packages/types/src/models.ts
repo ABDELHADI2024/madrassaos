@@ -200,8 +200,10 @@ export interface SchoolInvoice {
   invoiceNumber: string;
   amountCents: number;
   paidCents: number;
-  status: 'draft' | 'issued' | 'partial' | 'paid' | 'cancelled';
+  status: 'draft' | 'issued' | 'partial' | 'paid' | 'overdue' | 'cancelled';
   dueDate: string;
+  label?: string | null;
+  creditCents?: number;
 }
 
 export interface SchoolPayment {
