@@ -10,3 +10,4 @@ export * from './portals';
 export * from './parent-portal';
 export * from './hr-logistics';
 export * from './ged';
+export * from './communication';
