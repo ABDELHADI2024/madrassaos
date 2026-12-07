@@ -3,7 +3,7 @@
 ## 1. Synthèse & Identification
 - **MISSION** : LOT-15 — Applications Mobiles Android & iOS (Expo SDK 52 / React Native 0.76)
 - **STATUT** : EXÉCUTÉ (Axes A–F implémentés, tests unitaires & typecheck verts ; migration SQL prête à appliquer sur DEV)
-- **VERDICT** : **GO DEV (sous réserve d'application de la migration `20261207000015_lot15_mobile_push_devices.sql` sur `jnqxiggbzpbrbuydvlwf` et de tests EAS / appareils physiques)** — **NO GO PRODUCTION** (hors périmètre LOT-15)
+- **VERDICT** : **GO DEV (migration `20261207000015_lot15_mobile_push_devices.sql` appliquée sur `jnqxiggbzpbrbuydvlwf`)** — **NO GO PRODUCTION** (hors périmètre LOT-15)
 - **BRANCHE** : `feat/lot-15-mobile-apps` (créée depuis `origin/feat/lot-14-design-ui-ux`)
 - **SHA INITIAL** : `e405bb5` (`feat(lot-14): Design System Horizon Premium — tokens, composants signatures, RTL/Responsive`)
 - **PROJET SUPABASE DEV** : `jnqxiggbzpbrbuydvlwf` (vérifié dans `apps/mobile/.env.local` et `apps/web/.env.local` ; ancien projet `zgdjnaycsydohikejskk` jamais touché)
