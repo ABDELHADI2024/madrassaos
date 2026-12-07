@@ -7,7 +7,7 @@ Projet Supabase DEV officiel : `jnqxiggbzpbrbuydvlwf` (aucune écriture sur `zgd
 
 ## 1. Baseline & Prérequis
 - **Prérequis LOT-02, LOT-03, LOT-04** : vérifiés (`e175ca9`, `5f5e521`, `b0ed6fe`).
-- **Migration SQL créée** : `supabase/migrations/20261207000002_lot05_school_group_governance.sql` (à appliquer dans le SQL Editor de `jnqxiggbzpbrbuydvlwf`).
+- **Migration SQL créée et appliquée** : `supabase/migrations/20261207000002_lot05_school_group_governance.sql` (exécutée dans le SQL Editor de `jnqxiggbzpbrbuydvlwf`).
 
 ---
 
@@ -30,6 +30,6 @@ Projet Supabase DEV officiel : `jnqxiggbzpbrbuydvlwf` (aucune écriture sur `zgd
 | `pnpm typecheck` | **PASS** (exit `0`) | 6/6 workspaces (`packages/types`, `packages/i18n`, `packages/domain`, `packages/ui`, `apps/mobile`, `apps/web`). |
 | `pnpm test` | **PASS** (exit `0`) | 12 fichiers / 86 tests réussis (`types` 2/2, `i18n` 2/2, `domain` 42/42, `web` 40/40). |
 | `pnpm build` | **PASS** (exit `0`) | Builds TypeScript des 4 packages + `next build` Next.js 15.5.29 (`/group`, `/group/policies` inclus). |
-| Application SQL DEV | **NOT RUN** | En attente d'exécution de `supabase/migrations/20261207000002_lot05_school_group_governance.sql` sur `jnqxiggbzpbrbuydvlwf`. |
+| Application SQL DEV | **APPLIQUÉE** | `20261207000002_lot05_school_group_governance.sql` exécutée sur `jnqxiggbzpbrbuydvlwf` (`group_memberships`, `group_school_links`, `group_policy_overrides`, `get_group_consolidated_kpis`). |
 
-**Verdict : PASS technique local (typecheck 6/6, tests 86/86, build OK) ; en attente d'application de la migration SQL sur DEV `jnqxiggbzpbrbuydvlwf` pour GO complet LOT-05.**
+**Verdict : GO — LOT-05 validé (Migration SQL appliquée sur DEV `jnqxiggbzpbrbuydvlwf`).**
