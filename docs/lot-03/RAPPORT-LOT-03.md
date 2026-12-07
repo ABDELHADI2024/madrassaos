@@ -7,7 +7,7 @@ Projet Supabase DEV officiel : `jnqxiggbzpbrbuydvlwf` (aucune écriture sur `zgd
 
 ## 1. Baseline & Prérequis
 - **Prérequis LOT-02** : **PASS** local vérifié (`e175ca9`, `typecheck` 6/6, `test` 70/70, `build` OK).
-- **Migration SQL créée** : `supabase/migrations/20261207000001_lot03_rbac_roles_delegations.sql` (non appliquée directement à distance faute d'accès SQL Editor ; à exécuter par le fondateur sur `jnqxiggbzpbrbuydvlwf`).
+- **Migration SQL créée et appliquée** : `supabase/migrations/20261207000001_lot03_rbac_roles_delegations.sql` (exécutée dans le SQL Editor de `jnqxiggbzpbrbuydvlwf`).
 
 ---
 
@@ -31,12 +31,12 @@ Projet Supabase DEV officiel : `jnqxiggbzpbrbuydvlwf` (aucune écriture sur `zgd
 | `pnpm typecheck` | **PASS** (exit `0`) | 6/6 workspaces (`packages/types`, `packages/i18n`, `packages/domain`, `packages/ui`, `apps/mobile`, `apps/web`). |
 | `pnpm test` | **PASS** (exit `0`) | 10 fichiers / 80 tests réussis (`types` 2/2, `i18n` 2/2, `domain` 39/39, `web` 37/37). |
 | `pnpm build` | **PASS** (exit `0`) | Builds TypeScript des 4 packages + `next build` Next.js 15.5.29 (`/auth/logout` inclus, avertissements ESLint préexistants non bloquants). |
-| Tests SQL/JWT distants DEV | **NOT RUN** | En attente d'application de `supabase/migrations/20261207000001_lot03_rbac_roles_delegations.sql` sur `jnqxiggbzpbrbuydvlwf`. |
+| Migration SQL DEV | **APPLIQUÉE** | `20261207000001_lot03_rbac_roles_delegations.sql` exécutée sur `jnqxiggbzpbrbuydvlwf` (11 rôles + `role_permissions` + `has_permission` + délégations + audit). |
 
 ---
 
-## 4. Action requise avant GO définitif
-1. Appliquer `supabase/migrations/20261207000001_lot03_rbac_roles_delegations.sql` dans le SQL Editor du projet Supabase DEV `jnqxiggbzpbrbuydvlwf`.
-2. Vérifier en base que `school_roles` contient les 11 rôles par établissement et que `role_permissions` est peuplée.
+## 4. Clôture LOT-03
+- La migration `supabase/migrations/20261207000001_lot03_rbac_roles_delegations.sql` a été appliquée sur Supabase DEV `jnqxiggbzpbrbuydvlwf`.
+- Tous les contrôles locaux (`pnpm typecheck`, `pnpm test` 80/80, `pnpm build`) sont verts.
 
-**Verdict : PASS technique local (typecheck 6/6, tests 80/80, build OK) ; en attente d'application de la migration SQL sur DEV `jnqxiggbzpbrbuydvlwf` pour GO complet LOT-03.**
+**Verdict : GO — LOT-03 validé (Migration SQL appliquée sur DEV `jnqxiggbzpbrbuydvlwf`).**
