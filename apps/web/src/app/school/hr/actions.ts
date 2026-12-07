@@ -3,6 +3,7 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { requireSchoolPermission } from '@/lib/rbac';
 
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 
@@ -22,11 +23,10 @@ const leaveSchema = z.object({
 });
 
 export async function createEmployee(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'hr.manage');
+  const { db } = ctx;
 
   const parsed = employeeSchema.safeParse({
     user_id: field(formData, 'user_id') || null,
@@ -49,11 +49,11 @@ export async function createEmployee(formData: FormData) {
 }
 
 export async function updateEmployee(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'hr.manage');
+  const { db } = ctx;
+
   const id = field(formData, 'id');
 
   const parsed = employeeSchema.safeParse({
@@ -79,11 +79,10 @@ export async function updateEmployee(formData: FormData) {
 }
 
 export async function createLeave(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'hr.manage');
+  const { db } = ctx;
 
   const parsed = leaveSchema.safeParse({
     employee_id: field(formData, 'employee_id'),
@@ -105,17 +104,17 @@ export async function createLeave(formData: FormData) {
 }
 
 export async function approveLeave(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'hr.manage');
+  const { db } = ctx;
+
   const id = field(formData, 'id');
   const status = field(formData, 'status') as 'approved' | 'rejected';
 
   const { error } = await db
     .from('hr_leaves')
-    .update({ status, approved_by: user.id })
+    .update({ status, approved_by: ctx.user.id })
     .eq('id', id)
     .eq('school_id', school_id);
 

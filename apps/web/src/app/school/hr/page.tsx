@@ -12,8 +12,18 @@ export default async function HrPage({
   const { db, school } = await requireSchoolContext(q.school, undefined, 'read');
   if (!school) return <p className="p-6">Aucun établissement accessible.</p>;
 
+  const hrEnabled = (school.enabled_modules ?? []).includes('M12');
+  if (!hrEnabled) {
+    return (
+      <div className="mx-auto max-w-6xl space-y-6 p-6">
+        <h1 className="text-2xl font-bold text-slate-900">Ressources Humaines</h1>
+        <p className="text-sm text-slate-500">Le module Ressources Humaines (M12) n'est pas activé pour cet établissement.</p>
+      </div>
+    );
+  }
+
   const [{ data: employees }, { data: leaves }] = await Promise.all([
-    db.from('hr_employees').select('id, employee_code, full_name, job_title, contract_type, hired_on').eq('school_id', school.id).order('full_name'),
+    db.from('hr_employees').select('id, employee_code, full_name, job_title, contract_type, hired_on, status').eq('school_id', school.id).order('full_name'),
     db.from('hr_leaves').select('id, employee_id, starts_on, ends_on, reason, status').eq('school_id', school.id).order('starts_on', { ascending: false }),
   ]);
 
@@ -36,7 +46,7 @@ export default async function HrPage({
             <label className="block text-xs font-medium">Matricule<input required name="employee_code" className={input} placeholder="EMP-001" /></label>
             <label className="block text-xs font-medium">Nom complet<input required name="full_name" className={input} placeholder="Nadia Tazi" /></label>
             <label className="block text-xs font-medium">Fonction<input required name="job_title" className={input} placeholder="Professeur Mathématiques" /></label>
-            <label className="block text-xs font-medium">Contrat<select name="contract_type" className={input}><option value="CDI">CDI</option><option value="CDD">CDD</option><option value="Vacataire">Vacataire</option></select></label>
+            <label className="block text-xs font-medium">Contrat<select name="contract_type" className={input}><option value="CDI">CDI</option><option value="CDD">CDD</option><option value="Vacataire">Vacataire</option><option value="Stage">Stage</option></select></label>
           </div>
           <button type="submit" className="rounded-lg bg-[#087F78] px-4 py-2 text-sm font-semibold text-white">Enregistrer</button>
         </form>
@@ -60,7 +70,7 @@ export default async function HrPage({
           {(employees ?? []).map((e) => (
             <div key={e.id} className="flex justify-between rounded-lg border border-[#DCE4ED] p-3 text-sm">
               <span className="font-semibold text-[#10243A]">{e.full_name} ({e.employee_code})</span>
-              <span className="text-xs text-slate-500">{e.job_title} · {e.contract_type}</span>
+              <span className="text-xs text-slate-500">{e.job_title} · {e.contract_type} · {e.status}</span>
             </div>
           ))}
         </section>

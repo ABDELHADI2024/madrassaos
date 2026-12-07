@@ -3,6 +3,7 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { requireSchoolPermission } from '@/lib/rbac';
 
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 
@@ -46,11 +47,10 @@ const libraryLoanSchema = z.object({
 });
 
 export async function createTransportRoute(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'logistics.manage');
+  const { db } = ctx;
 
   const parsed = transportRouteSchema.safeParse({
     code: field(formData, 'code'),
@@ -73,11 +73,10 @@ export async function createTransportRoute(formData: FormData) {
 }
 
 export async function createTransportEnrollment(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'logistics.manage');
+  const { db } = ctx;
 
   const parsed = transportEnrollmentSchema.safeParse({
     route_id: field(formData, 'route_id'),
@@ -98,26 +97,24 @@ export async function createTransportEnrollment(formData: FormData) {
 }
 
 export async function recordBoarding(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'logistics.manage');
+  const { db } = ctx;
+
   const route_id = field(formData, 'route_id');
   const student_id = field(formData, 'student_id');
   const direction = field(formData, 'direction') as 'boarding' | 'alighting';
 
-  // This would typically create a boarding record in a separate table
-  // For now, we'll log it as a message or task
   const { error } = await db
     .from('school_tasks')
     .insert({
       school_id,
       title: `Boarding: ${direction}`,
       description: `Student ${student_id} ${direction} on route ${route_id}`,
-      assigned_to: user.id,
+      assigned_to: ctx.user.id,
       status: 'done',
-      created_by: user.id,
+      created_by: ctx.user.id,
     });
 
   revalidatePath('/school/logistics/transport');
@@ -125,11 +122,10 @@ export async function recordBoarding(formData: FormData) {
 }
 
 export async function createCanteenMenu(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'logistics.manage');
+  const { db } = ctx;
 
   const parsed = canteenMenuSchema.safeParse({
     menu_date: field(formData, 'menu_date'),
@@ -151,11 +147,10 @@ export async function createCanteenMenu(formData: FormData) {
 }
 
 export async function createCanteenReservation(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'logistics.manage');
+  const { db } = ctx;
 
   const parsed = canteenReservationSchema.safeParse({
     menu_id: field(formData, 'menu_id'),
@@ -175,11 +170,11 @@ export async function createCanteenReservation(formData: FormData) {
 }
 
 export async function recordConsumption(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'logistics.manage');
+  const { db } = ctx;
+
   const menu_id = field(formData, 'menu_id');
   const student_id = field(formData, 'student_id');
   const consumed = field(formData, 'consumed') === 'true';
@@ -196,11 +191,10 @@ export async function recordConsumption(formData: FormData) {
 }
 
 export async function createLibraryBook(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'logistics.manage');
+  const { db } = ctx;
 
   const parsed = libraryBookSchema.safeParse({
     isbn: field(formData, 'isbn') || null,
@@ -222,11 +216,10 @@ export async function createLibraryBook(formData: FormData) {
 }
 
 export async function createLibraryLoan(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'logistics.manage');
+  const { db } = ctx;
 
   const parsed = libraryLoanSchema.safeParse({
     book_id: field(formData, 'book_id'),
@@ -266,11 +259,11 @@ export async function createLibraryLoan(formData: FormData) {
 }
 
 export async function returnLibraryBook(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
   const school_id = field(formData, 'school_id');
+
+  const ctx = await requireSchoolPermission(school_id, 'logistics.manage');
+  const { db } = ctx;
+
   const loan_id = field(formData, 'loan_id');
 
   const { data: loan } = await db
