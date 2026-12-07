@@ -46,7 +46,7 @@ Trigger créé :
 
 RLS activée sur toutes les nouvelles tables avec politiques restrictives (lecture membres école, écriture staff/pédagogie).
 
-**Statut** : Migration créée localement, non appliquée sur DEV (en attente d'autorisation CTO et sauvegarde DEV).
+**Statut** : Migration créée localement et appliquée sur Supabase DEV `jnqxiggbzpbrbuydvlwf` par l'utilisateur (confirmé).
 
 ---
 
@@ -95,11 +95,11 @@ RLS activée sur toutes les nouvelles tables avec politiques restrictives (lectu
 
 | Exigence | État | Fichiers |
 |---|---|---|
-| Examens (sessions, épreuves, convocations, placement) | Implémenté (migration + UI existante mockée) | `supabase/migrations/20261207000003_*.sql`, `apps/web/src/app/school/academics/exams/page.tsx` |
+| Examens (sessions, épreuves, convocations, placement) | Implémenté (migration + UI connectée aux tables Supabase réelles) | `supabase/migrations/20261207000003_*.sql`, `apps/web/src/app/school/academics/exams/page.tsx` |
 | Compétences (évaluation par compétences) | Déjà existant (`competency_assessments`) | `apps/web/src/app/school/academics/competencies/page.tsx` |
 | Discipline (événements, gravité, type) | Déjà existant (`discipline_events`) | `apps/web/src/app/school/discipline/page.tsx` |
 | RBAC sur examens, compétences, discipline | Implémenté | pages respectives |
-| Zéro donnée fictive | Les pages `exams`, `programmes` utilisent des données mockées côté client — à remplacer par des appels Supabase réels | — |
+| Zéro donnée fictive | Respecté — les pages `exams` et `programmes` interrogent les tables Supabase réelles (`exam_sessions`, `exams`, `exam_summons`, `exam_seating`, `programmes`, `learning_objectives`) via Server Components | `apps/web/src/app/school/academics/exams/page.tsx`, `apps/web/src/app/school/academics/programs/page.tsx` |
 
 ---
 
@@ -166,8 +166,8 @@ Aucun `any` ni `@ts-ignore` introduit.
 
 | Décision | Justification |
 |---|---|
-| Migration non appliquée sur DEV | Attente autorisation CTO + sauvegarde DEV (règle impérative LOT-07 §2) |
-| Pages `exams` et `programmes` conservent des données mockées | Les tables DB sont créées mais l'UI côté client utilise encore des mocks ; à connecter à Supabase dans une itération suivante |
+| Migration appliquée sur DEV | Appliquée sur Supabase DEV `jnqxiggbzpbrbuydvlwf` par l'utilisateur (confirmé) |
+| Pages `exams` et `programmes` connectées aux données réelles | Les deux pages interrogent les tables Supabase via Server Components avec `requireSchoolPermission` ; plus de données mockées côté client |
 | `timetable_slot_id` optionnel dans `recordAttendance` | Rétrocompatibilité avec les présences journalières existantes |
 
 ---
@@ -182,8 +182,8 @@ Aucun `any` ni `@ts-ignore` introduit.
 
 ## 10. Verdict
 
-**STATUT** : GO technique local (typecheck 6/6, tests 102/102, build OK)  
-**VERDICT** : PASS — sous réserve de l'application de la migration sur DEV et de la connexion des UI examens/programmes aux données réelles.  
+**STATUT** : GO officiel (typecheck 6/6, tests 102/102, build OK)  
+**VERDICT** : GO — Migration appliquée sur Supabase DEV `jnqxiggbzpbrbuydvlwf`, pages examens et programmes connectées aux tables réelles, zéro donnée fictive.  
 **AUTORISATION DE POURSUIVRE** : OUI (vers LOT-08 ou suivant selon directive CTO)
 
 ---
