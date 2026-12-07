@@ -1,6 +1,6 @@
-import { createSupabaseServerClient } from '@/lib/supabase/server';
-import { redirect } from 'next/navigation';
 import Link from 'next/link';
+import { requireSchoolContext } from '@/lib/school-context';
+import { getEffectivePermissionsForUser, hasEffectivePermission } from '@/lib/rbac';
 import { createAdmission, updateAdmissionStatus, enrollAdmittedStudent } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -26,21 +26,15 @@ const STATUS_COLORS: Record<string, string> = {
 export default async function AdmissionsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ school?: string; year?: string; error?: string; saved?: string }>;
+  searchParams: Promise<{ school?: string; year?: string; q?: string; stage?: string; error?: string; saved?: string }>;
 }) {
   const q = await searchParams;
-  const db = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
+  const { db, user, schools, school, years, activeYear, isPlatformAdmin, isOwner } = await requireSchoolContext(
+    q.school,
+    q.year,
+    'read'
+  );
 
-  const { data: schools } = await db
-    .from('schools')
-    .select('id, commercial_name')
-    .order('commercial_name');
-
-  const school = schools?.find((s) => s.id === q.school) ?? schools?.[0];
   if (!school) {
     return (
       <main className="mx-auto max-w-5xl p-6">
@@ -49,37 +43,58 @@ export default async function AdmissionsPage({
     );
   }
 
-  const { data: years } = await db
-    .from('academic_years')
-    .select('id, label, status')
-    .eq('school_id', school.id)
-    .order('label', { ascending: false });
+  const effective = await getEffectivePermissionsForUser(db, school.id, user.id, isPlatformAdmin, isOwner);
+  const canManageAdmissions = hasEffectivePermission(effective, 'admissions.manage');
 
-  const selectedYear = years?.find((y) => y.id === q.year) ?? years?.[0] ?? null;
-
-  const { data: admissions, error: admError } = selectedYear
-    ? await db
+  let admQuery = activeYear
+    ? db
         .from('admissions')
         .select(
           'id, candidate_first_name, candidate_last_name, guardian_name, guardian_phone, desired_level, stage, created_at, documents_checklist'
         )
         .eq('school_id', school.id)
-        .eq('target_academic_year_id', selectedYear.id)
+        .eq('target_academic_year_id', activeYear.id)
         .order('created_at', { ascending: false })
         .limit(200)
-    : { data: null, error: null };
+    : null;
 
-  const { data: classes } = selectedYear ? await db.from('classes').select('id, name').eq('school_id', school.id).eq('academic_year_id', selectedYear.id).order('name') : { data: null };
+  if (admQuery && q.stage && Object.prototype.hasOwnProperty.call(STATUS_LABELS, q.stage)) {
+    admQuery = admQuery.eq('stage', q.stage);
+  }
+  if (admQuery && q.q && q.q.trim().length >= 2) {
+    const term = q.q.trim();
+    admQuery = admQuery.or(`candidate_last_name.ilike.%${term}%,candidate_first_name.ilike.%${term}%,guardian_name.ilike.%${term}%`);
+  }
+
+  const [{ data: admissions, error: admError }, { data: classes }] = await Promise.all([
+    admQuery ?? Promise.resolve({ data: null, error: null }),
+    activeYear
+      ? db
+          .from('classes')
+          .select('id, name')
+          .eq('school_id', school.id)
+          .eq('academic_year_id', activeYear.id)
+          .order('name')
+      : Promise.resolve({ data: null }),
+  ]);
 
   return (
     <main className="mx-auto max-w-6xl space-y-6 p-4 md:p-6">
-      <header>
-        <p className="text-sm font-semibold text-teal-700">SMS PRO · Pédagogie</p>
-        <h1 className="mt-1 text-3xl font-bold text-slate-900">Admissions</h1>
-        <p className="mt-1 text-sm text-slate-500">
-          PED-ADM — Candidatures, pièces, décisions, liste d’attente. Dossier élève permanent distinct de
-          l’inscription annuelle (C06).
-        </p>
+      <header className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="text-sm font-semibold text-teal-700">SMS PRO · Pédagogie</p>
+          <h1 className="mt-1 text-3xl font-bold text-slate-900">Admissions</h1>
+          <p className="mt-1 text-sm text-slate-500">
+            PED-ADM — Candidatures, pièces, décisions, liste d’attente. Dossier élève permanent distinct de l’inscription
+            annuelle (C06).
+          </p>
+        </div>
+        <Link
+          href={`/school/admissions/enrollments?school=${encodeURIComponent(school.id)}${activeYear ? '&year=' + encodeURIComponent(activeYear.id) : ''}`}
+          className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+        >
+          Inscriptions annuelles
+        </Link>
       </header>
 
       {q.error && (
@@ -99,7 +114,7 @@ export default async function AdmissionsPage({
       )}
 
       <nav className="flex flex-wrap gap-2">
-        {schools?.map((s) => (
+        {schools.map((s) => (
           <Link
             key={s.id}
             href={`?school=${s.id}`}
@@ -107,31 +122,31 @@ export default async function AdmissionsPage({
               s.id === school.id ? 'border-teal-700 bg-teal-700 text-white' : 'bg-white hover:bg-slate-50'
             }`}
           >
-            {s.commercial_name}
+            {s.commercial_name ?? s.name}
           </Link>
         ))}
       </nav>
 
       <section className="flex flex-wrap gap-2">
-        {years?.map((y) => (
+        {years.map((y) => (
           <Link
             key={y.id}
             href={`?school=${school.id}&year=${y.id}`}
             className={`rounded border px-3 py-1.5 text-sm ${
-              y.id === selectedYear?.id ? 'border-teal-600 bg-teal-50 text-teal-800' : 'bg-white'
+              y.id === activeYear?.id ? 'border-teal-600 bg-teal-50 text-teal-800' : 'bg-white'
             }`}
           >
-            {y.label}
+            {y.label ?? y.name}
           </Link>
         ))}
       </section>
 
-      {selectedYear && (
+      {activeYear && canManageAdmissions && (
         <section className="rounded-xl border bg-white p-5 shadow-sm">
           <h2 className="mb-3 text-lg font-semibold">Nouvelle candidature</h2>
           <form action={createAdmission} className="grid gap-3 md:grid-cols-2">
             <input type="hidden" name="school_id" value={school.id} />
-            <input type="hidden" name="academic_year_id" value={selectedYear.id} />
+            <input type="hidden" name="academic_year_id" value={activeYear.id} />
             <div>
               <label className="mb-1 block text-xs font-medium text-slate-500">Prénom candidat</label>
               <input name="candidate_first_name" required className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm" />
@@ -167,8 +182,29 @@ export default async function AdmissionsPage({
       )}
 
       <section className="rounded-xl border bg-white shadow-sm">
-        <div className="border-b border-slate-200 px-5 py-3">
-          <h2 className="text-lg font-semibold">Dossiers de candidature</h2>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-3">
+          <h2 className="text-lg font-semibold">Dossiers de candidature ({admissions?.length ?? 0})</h2>
+          <form method="get" className="flex flex-wrap gap-2">
+            <input type="hidden" name="school" value={school.id} />
+            {activeYear && <input type="hidden" name="year" value={activeYear.id} />}
+            <input
+              name="q"
+              defaultValue={q.q ?? ''}
+              placeholder="Candidat ou responsable..."
+              className="rounded border border-slate-300 px-2.5 py-1 text-xs"
+            />
+            <select name="stage" defaultValue={q.stage ?? ''} className="rounded border border-slate-300 px-2.5 py-1 text-xs">
+              <option value="">Tous statuts</option>
+              {Object.entries(STATUS_LABELS).map(([k, v]) => (
+                <option key={k} value={k}>
+                  {v}
+                </option>
+              ))}
+            </select>
+            <button type="submit" className="rounded bg-slate-800 px-3 py-1 text-xs font-semibold text-white">
+              Filtrer
+            </button>
+          </form>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[720px] text-left text-sm">
@@ -205,37 +241,55 @@ export default async function AdmissionsPage({
                     </span>
                   </td>
                   <td className="px-4 py-3">
-                    {selectedYear && a.stage !== 'converted' && a.stage !== 'rejected' && (
+                    {activeYear && canManageAdmissions && a.stage !== 'converted' && (
                       <form action={updateAdmissionStatus} className="flex flex-wrap gap-1">
                         <input type="hidden" name="school_id" value={school.id} />
-                        <input type="hidden" name="academic_year_id" value={selectedYear.id} />
+                        <input type="hidden" name="academic_year_id" value={activeYear.id} />
                         <input type="hidden" name="id" value={a.id} />
-                        {a.stage === 'submitted' && (
+                        {(a.stage === 'submitted' || a.stage === 'rejected' || a.stage === 'waitlist') && (
                           <button name="status" value="reviewing" className="rounded border px-2 py-1 text-xs hover:bg-slate-50">
-                            Revue
+                            {a.stage === 'rejected' ? 'Réouvrir' : 'Revue'}
                           </button>
                         )}
-                        <button name="status" value="waitlist" className="rounded border px-2 py-1 text-xs hover:bg-blue-50">
-                          Attente
-                        </button>
-                        <button name="status" value="admitted" className="rounded border border-green-600 px-2 py-1 text-xs text-green-700 hover:bg-green-50">
-                          Admettre
-                        </button>
-                        <button name="status" value="rejected" className="rounded border border-red-600 px-2 py-1 text-xs text-red-700 hover:bg-red-50">
-                          Refuser
-                        </button>
+                        {a.stage !== 'rejected' && (
+                          <>
+                            <button name="status" value="waitlist" className="rounded border px-2 py-1 text-xs hover:bg-blue-50">
+                              Attente
+                            </button>
+                            <button
+                              name="status"
+                              value="admitted"
+                              className="rounded border border-green-600 px-2 py-1 text-xs text-green-700 hover:bg-green-50"
+                            >
+                              Admettre
+                            </button>
+                            <button
+                              name="status"
+                              value="rejected"
+                              className="rounded border border-red-600 px-2 py-1 text-xs text-red-700 hover:bg-red-50"
+                            >
+                              Refuser
+                            </button>
+                          </>
+                        )}
                       </form>
                     )}
-                    {selectedYear && a.stage === 'accepted' && (
+                    {activeYear && canManageAdmissions && a.stage === 'accepted' && (
                       <form action={enrollAdmittedStudent} className="mt-2 flex flex-wrap gap-2">
                         <input type="hidden" name="school_id" value={school.id} />
-                        <input type="hidden" name="academic_year_id" value={selectedYear.id} />
+                        <input type="hidden" name="academic_year_id" value={activeYear.id} />
                         <input type="hidden" name="admission_id" value={a.id} />
                         <select name="class_id" required aria-label="Classe" className="rounded border px-2 py-1 text-xs">
                           <option value="">Choisir une classe</option>
-                          {(classes || []).map(cl => <option key={cl.id} value={cl.id}>{cl.name}</option>)}
+                          {(classes || []).map((cl) => (
+                            <option key={cl.id} value={cl.id}>
+                              {cl.name}
+                            </option>
+                          ))}
                         </select>
-                        <button className="rounded bg-teal-700 px-2 py-1 text-xs text-white">Inscrire</button>
+                        <button type="submit" className="rounded bg-teal-700 px-2 py-1 text-xs text-white">
+                          Inscrire
+                        </button>
                       </form>
                     )}
                   </td>
