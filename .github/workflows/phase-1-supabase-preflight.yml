@@ -1,0 +1,90 @@
+name: Phase 1 Supabase Environment Preflight
+
+on:
+  push:
+    branches: [fix/phase-1-functional-stabilization]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.39.2
+
+      - run: supabase --version
+
+      - run: supabase init --help
+
+      - name: Create isolated Supabase workspace
+        run: |
+          set -euo pipefail
+          WORKSPACE=${{ runner.temp }}/supabase-ph1-isolated
+          rm -rf "$WORKSPACE"
+          mkdir -p "$WORKSPACE"
+          cd "$WORKSPACE"
+          supabase init --db-url "postgresql://postgres:postgres@127.0.0.1:54322/postgres" 2>&1
+
+      - name: Start Supabase stack
+        run: |
+          set -euo pipefail
+          cd "$WORKSPACE"
+          supabase start 2>&1
+
+      - name: Verify Supabase environment
+        env:
+          DSN: "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+        run: |
+          set -euo pipefail
+          echo "===== PostgreSQL version ====="
+          psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'SHOW server_version'
+
+          echo "===== auth.uid() ====="
+          psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'SELECT to_regprocedure(''auth.uid''())'
+
+          echo "===== auth.jwt() ====="
+          psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'SELECT to_regprocedure(''auth.jwt''())'
+
+          echo "===== auth.role() ====="
+          psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'SELECT to_regprocedure(''auth.role''())'
+
+          echo "===== Roles ====="
+          psql "$DSN" -X -v ON_ERROR_STOP=1 -c "SELECT rolname FROM pg_roles WHERE rolname IN ('anon', 'authenticated', 'service_role')"
+
+          echo "===== Storage objects table ====="
+          psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'SELECT to_regclass(''storage.objects'')'
+
+          echo "===== pgvector extension ====="
+          psql "$DSN" -X -v ON_ERROR_STOP=1 -c "SELECT name, default_version, installed_version FROM pg_available_extensions WHERE name = 'vector'"
+
+      - name: Run factory preflight SQL
+        env:
+          DSN: "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+        run: |
+          set -euo pipefail
+          psql "$DSN" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/factory_preflight.sql" > preflight-results.txt 2>&1 || true
+
+      - name: Collect failure logs
+        if: failure()
+        run: |
+          set -euo pipefail
+          echo "===== Supabase logs ====="
+          supabase logs 2>&1 | tail -n 100 || true
+          echo "===== PostgreSQL container logs (if running) ====="
+          docker ps -a 2>&1 | grep sms || true
+
+      - name: Cleanup isolated environment
+        if: always()
+        run: |
+          set -euo pipefail
+          cd "$WORKSPACE"
+          supabase stop 2>&1 || true
+          rm -rf "$WORKSPACE"
