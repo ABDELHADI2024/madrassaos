@@ -2,21 +2,22 @@
 -- 00_missing_tables_stub.sql — STUB DE BASELINE (PAS UNE MIGRATION)
 -- ============================================================================
 -- Ce fichier n'appartient PAS à l'historique des migrations. Il est appliqué
--- en préambule du `supabase db reset --local` par le job CI
--- `phase-1-validation.yml` (step `Apply baseline stub`) AVANT le replay des
--- migrations, puis ignoré ensuite.
+-- en préambule du replay par le job CI `phase-1-validation.yml` AVANT le
+-- replay des migrations, puis ignoré ensuite.
 --
 -- Pourquoi : les migrations "extracted verbatim" (v1, pilier pédagogie)
--- référencent public.schools, public.profiles, public.classes, public.subjects
--- et public.students sans jamais les créer — ces tables existaient uniquement
--- dans le baseline du projet Supabase d'origine (cf. docs/LOT-A-BASELINE-
--- DEPENDENCY-MAP.md). Le replay échoue donc dès 20260831132818 (ALTER TABLE
--- classes).
+-- référencent public.schools, public.profiles, public.classes, public.subjects,
+-- public.students, public.school_memberships, public.academic_years sans
+-- jamais les créer — ces tables existaient uniquement dans le baseline du
+-- projet Supabase d'origine (cf. docs/LOT-A-BASELINE-DEPENDENCY-MAP.md).
+-- Le replay échoue donc dès 20260831132818 (ALTER TABLE classes).
 --
--- Contenu volontairement MINIMAL : structure requise par les premières
--- migrations (clés primaires + colonnes référencées immédiatement :
--- school_id pour les index initiaux, matricule pour l'UPDATE de v3_02).
+-- Contenu : structure requise par les premières migrations (clés primaires +
+-- colonnes référencées immédiatement : school_id pour les index initiaux,
+-- matricule pour l'UPDATE de v3_02, FK vers auth.users pour memberships).
 -- Aucune donnée, aucune RLS, aucune politique. Ne pas enrichir ici.
+-- Provenance des définitions : migrations historiques 20261021122357 (school_memberships),
+-- 20261021122940 (academic_years), 20260831132818 (classes, subjects, students).
 -- ============================================================================
 
 create table if not exists public.schools (
@@ -46,4 +47,56 @@ create table if not exists public.students (
   school_id uuid not null references public.schools(id),
   matricule text,
   created_at timestamptz not null default now()
+);
+
+create table if not exists public.school_memberships (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  school_id uuid not null references public.schools(id) on delete cascade,
+  role text not null check (role in ('school_admin','director','staff','teacher','parent','student','finance')),
+  status text not null default 'active' check (status in ('active','suspended','revoked')),
+  effective_from timestamptz not null default now(),
+  effective_to timestamptz,
+  created_at timestamptz not null default now(),
+  unique (user_id, school_id)
+);
+
+create table if not exists public.academic_years (
+  id uuid primary key default gen_random_uuid(),
+  school_id uuid not null references public.schools(id),
+  name text not null,
+  starts_on date not null,
+  ends_on date not null,
+  status text not null default 'draft' check (status in ('draft','active','closed')),
+  created_at timestamptz not null default now(),
+  unique (school_id, name),
+  unique (id, school_id),
+  check (starts_on < ends_on)
+);
+
+create table if not exists public.modules (
+  id character varying(50) primary key,
+  name character varying(100) not null,
+  description text,
+  is_core boolean default false,
+  pillar text
+);
+
+create table if not exists public.school_modules (
+  id uuid primary key default gen_random_uuid(),
+  school_id uuid not null references public.schools(id),
+  module_id character varying(50) not null references public.modules(id),
+  is_enabled boolean default true,
+  activated_at timestamptz default now(),
+  created_at timestamptz not null default now(),
+  unique (school_id, module_id)
+);
+
+create table if not exists public.user_modules (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  school_id uuid not null references public.schools(id),
+  module_id text not null,
+  created_at timestamptz not null default now(),
+  unique (user_id, school_id, module_id)
 );

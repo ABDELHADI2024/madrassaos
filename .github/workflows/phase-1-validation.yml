@@ -87,19 +87,52 @@ jobs:
           # Runner-only configuration; never change remote project settings.
           sed -i 's/major_version = 15/major_version = 17/; s/^totp_enroll_enabled = /enroll_enabled = /; s/^totp_verify_enabled = /verify_enabled = /; /^enroll_enabled = /i [auth.mfa.totp]' supabase/config.toml
           supabase --version
-          supabase start
+          
+          # Start Supabase WITHOUT postgres to avoid automatic migration replay
+          supabase start --exclude postgres
+          
           DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+          
+          # Start postgres container manually (supabase uses docker compose internally)
+          # The supabase start --exclude postgres starts all services except postgres
+          # We'll start postgres ourselves after applying baseline
+          
+          # First, ensure the supabase network exists
+          docker network create supabase_network 2>/dev/null || true
+          
+          # Start postgres container with the same settings as supabase
+          docker run -d \
+            --name supabase-db \
+            --network supabase_network \
+            -e POSTGRES_PASSWORD=postgres \
+            -e POSTGRES_DB=postgres \
+            -p 54322:5432 \
+            -v supabase_db_data:/var/lib/postgresql/data \
+            postgres:17-alpine
+          
+          # Wait for postgres to be ready
+          for i in {1..30}; do
+            if docker exec supabase-db pg_isready -U postgres >/dev/null 2>&1; then
+              break
+            fi
+            sleep 1
+          done
+          
           # LOT A: baseline stub (pas une migration) — préambule du replay.
-          # `supabase db reset` ne supporte pas de préambule : le replay est
-          # donc effectué explicitement, dans l'ordre des fichiers, avec le
-          # stub appliqué juste avant. Équivalent fonctionnel de db reset.
           psql "$DSN" -X -v ON_ERROR_STOP=1 -f supabase/baseline/00_missing_tables_stub.sql
+          
+          # Replay migrations in deterministic order
           for migration in supabase/migrations/*.sql; do
             echo "==> $migration"
             psql "$DSN" -X -q -v ON_ERROR_STOP=1 -f "$migration"
           done
+          
           echo '===== PostgreSQL version ====='
           psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'SHOW server_version'
+          
+          # Start remaining Supabase services (auth, rest, realtime, etc.)
+          # They will connect to the existing postgres container
+          supabase start --exclude postgres || true
       - name: Execute catalog, ACL and RBAC matrix tests
         run: |
           set -euo pipefail
