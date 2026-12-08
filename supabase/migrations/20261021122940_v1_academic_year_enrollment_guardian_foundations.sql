@@ -48,6 +48,7 @@ begin
    execute format('alter table public.%I enable row level security',t);
    execute format('revoke all on public.%I from anon,authenticated',t);
    execute format('grant select on public.%I to authenticated',t);
+   execute format('drop policy if exists v1_membership_read on public.%I',t);
    execute format('create policy v1_membership_read on public.%I for select to authenticated using (
     exists(select 1 from public.school_memberships m where m.school_id=%I.school_id
       and m.user_id=(select auth.uid()) and m.status=''active''
@@ -56,6 +57,7 @@ begin
    )',t,t);
  end loop;
 end $$;
+ drop policy if exists v1_guardians_own_relationships on public.guardian_relationships;
 create policy v1_guardians_own_relationships on public.guardian_relationships
 for select to authenticated using (
   guardian_user_id=(select auth.uid()) and is_active
