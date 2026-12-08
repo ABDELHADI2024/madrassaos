@@ -94,10 +94,13 @@ jobs:
           docker network create supabase_network 2>/dev/null || true
           docker run -d --name supabase-db --network supabase_network -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres -p 54322:5432 -v supabase_db_data:/var/lib/postgresql/data postgres:17-alpine
           
-          # Wait for postgres to be ready
-          for i in {1..30}; do
+          # Wait for postgres to be fully ready
+          for i in {1..60}; do
             if docker exec supabase-db pg_isready -U postgres >/dev/null 2>&1; then
-              break
+              # Additional check: ensure we can actually connect and query
+              if docker exec supabase-db psql -U postgres -c "SELECT 1" >/dev/null 2>&1; then
+                break
+              fi
             fi
             sleep 1
           done
@@ -113,10 +116,6 @@ jobs:
           
           echo '===== PostgreSQL version ====='
           psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'SHOW server_version'
-          
-          # Start remaining Supabase services (auth, rest, realtime, etc.)
-          # They will connect to the existing postgres container
-          supabase start --exclude postgres || true
       - name: Execute catalog, ACL and RBAC matrix tests
         run: |
           set -euo pipefail
