@@ -224,3 +224,65 @@ as $$
       and up.school_id = target_school_id
   );
 $$;
+
+create or replace function public.is_school_staff(target_school_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1
+    from public.user_profiles
+    where user_id = auth.uid()
+      and school_id = target_school_id
+      and role in ('school_admin','director','staff','teacher')
+  );
+$$;
+
+create or replace function public.is_staff_member()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1
+    from public.user_profiles up
+    where up.user_id = auth.uid()
+      and up.role in ('school_admin','director','staff','teacher')
+  );
+$$;
+
+create or replace function public.is_staff_or_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+set row_security = off
+as $$
+  select exists (
+    select 1
+    from public.user_profiles up
+    where up.user_id = auth.uid()
+      and up.role in ('super_admin','school_admin','owner','director','teacher','staff')
+  );
+$$;
+
+create or replace function public.is_student_self(p_student_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1
+    from public.students s
+    where s.id = p_student_id
+      and s.user_id = auth.uid()
+  );
+$$;
