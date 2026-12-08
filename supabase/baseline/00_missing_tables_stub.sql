@@ -214,6 +214,16 @@ create table if not exists public.attendance (
   created_at timestamptz default now()
 );
 
+create table if not exists public.class_subjects (
+  id uuid primary key default gen_random_uuid(),
+  school_id uuid not null references public.schools(id),
+  class_id uuid not null references public.classes(id),
+  subject_id uuid not null references public.subjects(id),
+  teacher_id uuid,
+  coefficient numeric default 1,
+  created_at timestamptz default now()
+);
+
 create table if not exists public.announcements (
   id uuid primary key default gen_random_uuid(),
   school_id uuid not null references public.schools(id),
