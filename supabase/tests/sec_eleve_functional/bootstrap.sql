@@ -49,13 +49,6 @@ JOIN auth.users au ON au.email = u.key || '@sec-test.local';
 INSERT INTO public.profiles (id, full_name, email)
 SELECT id, key, email FROM auth.users WHERE email LIKE '%@sec-test.local';
 
-UPDATE sec_bootstrap_ids SET id = p.id
-FROM public.profiles p
-JOIN auth.users au ON au.id = p.id
-WHERE sec_bootstrap_ids.key || '_user' = ''
-   OR (au.email = replace(sec_bootstrap_ids.key, '_user', '') || '@sec-test.local'
-       AND sec_bootstrap_ids.key LIKE '%\_user' ESCAPE '\');
-
 -- 2. Écoles, années, classes, matières --------------------------------------
 INSERT INTO public.schools (id, name, commercial_name, code)
 SELECT gen_random_uuid(), 'Synthetic School A', 'École Test A', 'SYNA'
