@@ -121,7 +121,13 @@ $$;
 
 SET LOCAL ROLE authenticated;
 
-DO $$
+SELECT set_config(
+  'request.jwt.claims',
+  '{"sub":"11111111-1111-4111-8111-111111111111","role":"authenticated"}',
+  true
+);
+
+DO $
 BEGIN
   IF auth.uid() IS DISTINCT FROM
     '11111111-1111-4111-8111-111111111111'::uuid
