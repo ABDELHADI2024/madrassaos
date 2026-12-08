@@ -97,8 +97,8 @@ jobs:
           echo '===== PostgreSQL version ====='
           psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'SHOW server_version'
 
-          # LOT A: baseline historique minimale, non versionnée comme migration.
-          psql "$DSN" -X -v ON_ERROR_STOP=1 -f supabase/baseline/00_missing_tables_stub.sql
+          # LOT A: baseline complet historisé (schéma uniquement, aucun seed).
+          psql "$DSN" -X -v ON_ERROR_STOP=1 -f supabase/live-baseline/restore-dev-v2.sql
 
           # Replay migrations in deterministic order
           MIGRATION_COUNT=0
