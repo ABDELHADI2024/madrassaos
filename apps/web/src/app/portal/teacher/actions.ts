@@ -408,11 +408,21 @@ export async function publishEvaluation(formData: FormData) {
     redirectTeacher('/portal/teacher/grades', { school: school_id, evaluation: evaluation_id, error: 'Déjà verrouillée' });
   }
 
-  const { error } = await ctx.db
+  const { data: updated, error } = await ctx.db
     .from('evaluations')
     .update({ status: 'published' })
     .eq('id', evaluation_id)
-    .eq('school_id', ctx.school.id);
+    .eq('school_id', ctx.school.id)
+    .select('id')
+    .maybeSingle();
+
+  if (!error && !updated) {
+    redirectTeacher('/portal/teacher/grades', {
+      school: school_id,
+      evaluation: evaluation_id,
+      error: 'Publication refusée ou évaluation introuvable',
+    });
+  }
 
   revalidatePath('/portal/teacher/grades');
   revalidatePath('/portal/student');
@@ -442,7 +452,6 @@ export async function sendMessage(formData: FormData) {
     });
   }
 
-  // Verify recipient belongs to the same school (active membership or guardian/student of assigned class)
   const { data: memberMatch } = await ctx.db
     .from('memberships')
     .select('id')
