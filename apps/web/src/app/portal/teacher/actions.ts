@@ -49,7 +49,11 @@ export async function createHomework(formData: FormData) {
   }
 
   const rawDue = field(formData, 'due_at');
-  const dueIso = rawDue.includes('T') ? new Date(rawDue).toISOString() : new Date(`${rawDue}T23:59:00Z`).toISOString();
+  const dueDate = new Date(rawDue.includes('T') ? rawDue : `${rawDue}T23:59:00Z`);
+  if (!Number.isFinite(dueDate.getTime())) {
+    redirectTeacher('/portal/teacher/homework', { school: school_id, year: academic_year_id, error: 'Date limite invalide' });
+  }
+  const dueIso = dueDate.toISOString();
 
   const parsed = homeworkSchema.safeParse({
     class_id: field(formData, 'class_id'),
