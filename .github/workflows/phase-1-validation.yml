@@ -81,57 +81,97 @@ jobs:
       - uses: supabase/setup-cli@v1
         with:
           version: 2.39.2
-      - name: Start isolated PostgreSQL and replay actual migrations
-        env:
-          FACTORY_DIR: ${{ runner.temp }}/sms-ph1-factory
+      - name: Initialize isolated workspace
         run: |
           set -euo pipefail
-          rm -rf "$FACTORY_DIR"
+          FACTORY_DIR="$RUNNER_TEMP/sms-ph1-factory"
+          echo "FACTORY_DIR=$FACTORY_DIR" >> "$GITHUB_ENV"
           mkdir -p "$FACTORY_DIR"
+          cd "$FACTORY_DIR"
+          supabase init
+          test -s supabase/config.toml
 
-          # Start isolated PostgreSQL 15 via Docker.
-          docker run --name sms-ph1-db -d \
-            -p 54322:5432 \
-            -e POSTGRES_PASSWORD=postgres \
-            -e POSTGRES_DB=postgres \
-            postgres:15 > /dev/null
+          # Configure PostgreSQL 17 explicitly
+          python3 - <<'PY'
+          import re
+          import tomllib
+          from pathlib import Path
 
-          # Wait for PostgreSQL to accept connections
-          for i in $(seq 1 30); do
-            if docker exec sms-ph1-db pg_isready -U postgres -d postgres > /dev/null 2>&1; then
-              break
-            fi
-            sleep 2
-          done
+          p = Path("supabase/config.toml")
+          content = p.read_text()
 
+          content, count = re.subn(
+              r"(?m)^major_version\s*=\s*\d+\s*$",
+              "major_version = 17",
+              content,
+          )
+
+          assert count == 1, "Cannot configure PostgreSQL 17"
+
+          p.write_text(content)
+          config = tomllib.loads(content)
+
+          assert config["db"]["major_version"] == 17
+          assert config["db"]["port"] == 54322
+
+          print("PostgreSQL 17 configuration verified")
+          PY
+
+          # Verify no historical migrations are present
+          test -z "$(find supabase/migrations -type f -name '*.sql' 2>/dev/null || :)"
+
+      - name: Start isolated Supabase stack
+        run: |
+          set -euo pipefail
+          cd "$FACTORY_DIR"
+          supabase start
+
+      - name: Verify PostgreSQL connectivity
+        run: |
+          set -euo pipefail
+          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -X -v ON_ERROR_STOP=1 \
+            -c 'SHOW server_version'
+
+      - name: Execute strict SQL preflight
+        run: |
+          set -euo pipefail
+
+          SQL_FILE="$GITHUB_WORKSPACE/supabase/tests/factory_preflight.sql"
+
+          test -s "$SQL_FILE"
+
+          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -X -v ON_ERROR_STOP=1 \
+            -f "$SQL_FILE" \
+            2>&1 | tee preflight-results.txt
+          grep -Fxq FACTORY_PREFLIGHT_PASS preflight-results.txt
+
+      - name: Restore unmodified catalog snapshot (isolated diagnostic)
+        run: |
+          set -euo pipefail
           DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
-
-          echo '===== PostgreSQL version ====='
-          psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'SHOW server_version'
-
-          # Minimal auth schema for FK references in migrations.
-          psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'CREATE SCHEMA IF NOT EXISTS auth'
-          psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'CREATE TABLE IF NOT EXISTS auth.users (id uuid PRIMARY KEY)'
-
-          # LOT A: baseline complet historisé (schéma uniquement, aucun seed).
-          # restore-dev-v2.sql requires pgvector (CREATE EXTENSION vector,
-          # vector(2048) column). Plain postgres:15 does not include pgvector,
-          # so we pre-process: drop the extension line, replace vector(2048)
-          # with text, and drop the search_articles function that depends on it.
-          
-              -e '/^CREATE OR REPLACE FUNCTION public.search_articles\;/d' \
-              supabase/live-baseline/restore-dev-v2.sql > "$FACTORY_DIR/baseline.sql"
-          psql "$DSN" -X -v ON_ERROR_STOP=1 -f "$FACTORY_DIR/baseline.sql"
-          psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'DROP FUNCTION IF EXISTS public.record_payment(uuid,uuid,numeric,text,date,text,text,uuid) CASCADE'
-
-          # Replay migrations in deterministic order (alphabetical by filename)
-          MIGRATION_COUNT=0
-          for migration in supabase/migrations/*.sql; do
+          psql "$DSN" -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/live-baseline/restore-dev-v2.sql
+      - name: Replay verified post-checkpoint migrations
+        run: |
+          set -euo pipefail
+          DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+          PLAN=supabase/baseline/verified-post-checkpoint.txt
+          if [ ! -s "$PLAN" ]; then
+            echo '::error::No verified snapshot-to-migration reconciliation plan; historical replay is blocked.'
+            exit 1
+          fi
+          python3 - "$PLAN" <<'PY'
+          import sys, re
+          from pathlib import Path
+          entries = Path(sys.argv[1]).read_text().splitlines()
+          assert entries and entries == sorted(set(entries)), 'Invalid migration order or duplicate'
+          for entry in entries:
+              assert re.fullmatch(r'[0-9]{14}_[A-Za-z0-9_-]+\.sql', entry), entry
+              assert (Path('supabase/migrations') / entry).is_file(), entry
+          PY
+          while IFS= read -r migration || [ -n "$migration" ]; do
             echo "==> $migration"
-            psql "$DSN" -X -q -v ON_ERROR_STOP=1 -f "$migration"
-            MIGRATION_COUNT=$((MIGRATION_COUNT + 1))
-          done
-          echo "Migrations executed: $MIGRATION_COUNT"
+            psql "$DSN" -X -v ON_ERROR_STOP=1 -f "supabase/migrations/$migration"
+          done < "$PLAN"
       - name: Execute catalog, ACL and RBAC matrix tests
         run: |
           set -euo pipefail
@@ -173,12 +213,18 @@ jobs:
             echo "==> $file"
             cat /tmp/sec_ids.psql "$file" | psql "$DSN" "${COMMON[@]}" -f -
           done
-      - name: Dump database logs on failure
+      - name: Collect failure diagnostics
         if: failure()
         run: |
-          docker logs sms-ph1-db 2>&1 | tail -n 200 || true
-      - name: Cleanup local database
+          docker ps -a
+          for container in $(docker ps -aq --filter name=supabase); do
+            docker logs --tail 100 "$container" 2>&1 || true
+          done
+
+      - name: Cleanup isolated environment
         if: always()
         run: |
-          docker stop sms-ph1-db 2>/dev/null || true
-          docker rm sms-ph1-db 2>/dev/null || true
+          if [ -n "${FACTORY_DIR:-}" ] && [ -f "$FACTORY_DIR/supabase/config.toml" ]; then
+            cd "$FACTORY_DIR"
+            supabase stop
+          fi
