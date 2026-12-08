@@ -81,16 +81,31 @@ jobs:
       - uses: supabase/setup-cli@v1
         with:
           version: 2.39.2
-      - name: Start isolated local Supabase and replay actual migrations
+      - name: Start isolated PostgreSQL and replay actual migrations
         env:
           FACTORY_DIR: ${{ runner.temp }}/sms-ph1-factory
         run: |
           set -euo pipefail
           rm -rf "$FACTORY_DIR"
-          mkdir -p "$FACTORY_DIR/supabase/migrations"
-          cp supabase/config.toml "$FACTORY_DIR/supabase/config.toml"
-          supabase --version
-          supabase start --workdir "$FACTORY_DIR"
+          mkdir -p "$FACTORY_DIR"
+
+          # Start isolated PostgreSQL 15 with pgvector via Docker.
+          # pgvector is required by restore-dev-v2.sql (CREATE EXTENSION vector,
+          # vector(2048) column in legal_articles).
+          docker run --name sms-ph1-db -d \
+            -p 54322:5432 \
+            -e POSTGRES_PASSWORD=postgres \
+            -e POSTGRES_DB=postgres \
+            pgvector/pgvector:pg15 > /dev/null
+
+          # Wait for PostgreSQL to accept connections
+          for i in $(seq 1 30); do
+            if docker exec sms-ph1-db pg_isready -U postgres -d postgres > /dev/null 2>&1; then
+              break
+            fi
+            sleep 2
+          done
+
           DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
 
           echo '===== PostgreSQL version ====='
@@ -152,9 +167,9 @@ jobs:
       - name: Dump database logs on failure
         if: failure()
         run: |
-          docker logs supabase-db 2>&1 | tail -n 200 || true
+          docker logs sms-ph1-db 2>&1 | tail -n 200 || true
       - name: Cleanup local database
         if: always()
-        env:
-          FACTORY_DIR: ${{ runner.temp }}/sms-ph1-factory
-        run: supabase stop --workdir "$FACTORY_DIR" --no-backup
+        run: |
+          docker stop sms-ph1-db 2>/dev/null || true
+          docker rm sms-ph1-db 2>/dev/null || true
