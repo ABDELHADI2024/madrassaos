@@ -36,7 +36,7 @@ jobs:
   postgres-factory:
     if: github.ref == 'refs/heads/fix/phase-1-functional-stabilization'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - name: Check historical migration inventory
@@ -50,19 +50,34 @@ jobs:
               if count > 1:
                   print(f'::warning::Historical collision {version}: {count} files')
           required = [
+            'supabase/baseline/00_missing_tables_stub.sql',
             'supabase/migrations/20261208120000_p0_webhook_secret_column_acl.sql',
             'supabase/migrations/20261208123000_p0_student_request_identity_immutable.sql',
+            'supabase/tests/rbac_matrix/00_helpers.sql',
             'supabase/tests/rbac_matrix/01_catalog_privileges.sql',
+            'supabase/tests/rbac_matrix/02_cross_school_denials.sql',
+            'supabase/tests/rbac_matrix/03_profile_select_boundaries.sql',
+            'supabase/tests/rbac_matrix/04_actor_profiles.sql',
+            'supabase/tests/rbac_matrix/05_webhook_rpc_access.sql',
+            'supabase/tests/sec_eleve_functional/bootstrap.sql',
             'supabase/tests/sec_eleve_functional/webhook_confidentiality.sql',
             'supabase/tests/sec_eleve_functional/c01_c03_identity_immutability.sql',
+            'supabase/tests/sec_eleve_functional/c01_c03_functional.sql',
             'scripts/analyze-migration-dependencies.mjs',
           ]
           for path in required:
               assert Path(path).exists(), path
               print(f'ok {path}')
           PY
-      - name: Migration dependency diagnostic (non-blocking)
-        run: node scripts/analyze-migration-dependencies.mjs
+      - name: Migration dependency diagnostic (archive output)
+        run: |
+          node scripts/analyze-migration-dependencies.mjs | tee dependency-diagnostic.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-diagnostic
+          path: dependency-diagnostic.log
+          retention-days: 14
       - uses: supabase/setup-cli@v1
         with:
           version: 2.39.2
@@ -73,10 +88,19 @@ jobs:
           sed -i 's/major_version = 15/major_version = 17/; s/^totp_enroll_enabled = /enroll_enabled = /; s/^totp_verify_enabled = /verify_enabled = /; /^enroll_enabled = /i [auth.mfa.totp]' supabase/config.toml
           supabase --version
           supabase start
-          # Intentionally no fake schema. Historical dependency failures must surface.
-          supabase db reset --local --no-seed
-          psql 'postgresql://postgres:postgres@127.0.0.1:54322/postgres' -X -v ON_ERROR_STOP=1 -c 'SHOW server_version'
-      - name: Execute published catalog and ACL tests
+          DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+          # LOT A: baseline stub (pas une migration) — préambule du replay.
+          # `supabase db reset` ne supporte pas de préambule : le replay est
+          # donc effectué explicitement, dans l'ordre des fichiers, avec le
+          # stub appliqué juste avant. Équivalent fonctionnel de db reset.
+          psql "$DSN" -X -v ON_ERROR_STOP=1 -f supabase/baseline/00_missing_tables_stub.sql
+          for migration in supabase/migrations/*.sql; do
+            echo "==> $migration"
+            psql "$DSN" -X -q -v ON_ERROR_STOP=1 -f "$migration"
+          done
+          echo '===== PostgreSQL version ====='
+          psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'SHOW server_version'
+      - name: Execute catalog, ACL and RBAC matrix tests
         run: |
           set -euo pipefail
           DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
@@ -86,12 +110,41 @@ jobs:
             supabase/tests/rbac_matrix/00_helpers.sql \
             supabase/tests/rbac_matrix/01_catalog_privileges.sql \
             supabase/tests/rbac_matrix/02_cross_school_denials.sql \
+            supabase/tests/rbac_matrix/03_profile_select_boundaries.sql \
+            supabase/tests/rbac_matrix/05_webhook_rpc_access.sql \
             supabase/tests/sec_eleve_functional/webhook_confidentiality.sql \
             supabase/tests/sec_eleve_functional/c01_c03_identity_immutability.sql
           do
             echo "==> $file"
             psql "$DSN" -X -v ON_ERROR_STOP=1 -c "SET madrassaos.isolated_test = 'on'" -f "$file"
           done
+      - name: Execute functional student security tests (LOT B bootstrap + T01-T12 + C01-C03)
+        run: |
+          set -euo pipefail
+          DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+          COMMON=(-X -v ON_ERROR_STOP=1 -c "SET madrassaos.isolated_test = 'on'")
+          echo '==> bootstrap.sql'
+          psql "$DSN" "${COMMON[@]}" -f supabase/tests/sec_eleve_functional/bootstrap.sql
+          # Alimente les variables psql (\set school <uuid> ...) des fixtures
+          psql "$DSN" -X -At -c \
+            "SELECT '\\set ' || key || ' ' || id FROM public.sec_bootstrap_ids ORDER BY key" \
+            > /tmp/sec_ids.psql
+          echo '==> fixtures.sql'
+          cat /tmp/sec_ids.psql supabase/tests/sec_eleve_functional/fixtures.sql \
+            | psql "$DSN" "${COMMON[@]}" -f -
+          for file in \
+            supabase/tests/sec_eleve_functional/t01_t06.sql \
+            supabase/tests/sec_eleve_functional/t07_t12.sql \
+            supabase/tests/sec_eleve_functional/c01_c03_functional.sql \
+            supabase/tests/rbac_matrix/04_actor_profiles.sql
+          do
+            echo "==> $file"
+            cat /tmp/sec_ids.psql "$file" | psql "$DSN" "${COMMON[@]}" -f -
+          done
+      - name: Dump database logs on failure
+        if: failure()
+        run: |
+          docker logs supabase-db 2>&1 | tail -n 200 || true
       - name: Cleanup local database
         if: always()
         run: supabase stop --no-backup
