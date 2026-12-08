@@ -127,7 +127,7 @@ SELECT set_config(
   true
 );
 
-DO $
+DO $$
 BEGIN
   IF auth.uid() IS DISTINCT FROM
     '11111111-1111-4111-8111-111111111111'::uuid
