@@ -49,12 +49,20 @@ jobs:
           for version, count in counts.items():
               if count > 1:
                   print(f'::warning::Historical collision {version}: {count} files')
-          sec = [p.name for p in files if 'sec_eleve_' in p.name]
-          print(f'sec_eleve migrations: {len(sec)} -> {sec}')
-          assert Path('supabase/migrations/20261208120000_p0_webhook_secret_column_acl.sql').exists()
-          assert Path('supabase/tests/rbac_matrix/01_catalog_privileges.sql').exists()
-          assert Path('supabase/tests/sec_eleve_functional/webhook_confidentiality.sql').exists()
+          required = [
+            'supabase/migrations/20261208120000_p0_webhook_secret_column_acl.sql',
+            'supabase/migrations/20261208123000_p0_student_request_identity_immutable.sql',
+            'supabase/tests/rbac_matrix/01_catalog_privileges.sql',
+            'supabase/tests/sec_eleve_functional/webhook_confidentiality.sql',
+            'supabase/tests/sec_eleve_functional/c01_c03_identity_immutability.sql',
+            'scripts/analyze-migration-dependencies.mjs',
+          ]
+          for path in required:
+              assert Path(path).exists(), path
+              print(f'ok {path}')
           PY
+      - name: Migration dependency diagnostic (non-blocking)
+        run: node scripts/analyze-migration-dependencies.mjs
       - uses: supabase/setup-cli@v1
         with:
           version: 2.39.2
@@ -78,7 +86,8 @@ jobs:
             supabase/tests/rbac_matrix/00_helpers.sql \
             supabase/tests/rbac_matrix/01_catalog_privileges.sql \
             supabase/tests/rbac_matrix/02_cross_school_denials.sql \
-            supabase/tests/sec_eleve_functional/webhook_confidentiality.sql
+            supabase/tests/sec_eleve_functional/webhook_confidentiality.sql \
+            supabase/tests/sec_eleve_functional/c01_c03_identity_immutability.sql
           do
             echo "==> $file"
             psql "$DSN" -X -v ON_ERROR_STOP=1 -c "SET madrassaos.isolated_test = 'on'" -f "$file"
