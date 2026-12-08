@@ -330,3 +330,33 @@ as $$
       and s.user_id = auth.uid()
   );
 $$;
+
+create or replace function public.get_user_school_id()
+returns uuid
+language sql
+stable
+security definer
+set search_path = public
+set row_security = off
+as $$
+  select up.school_id
+  from public.user_profiles as up
+  where up.user_id = auth.uid()
+  limit 1;
+$$;
+
+create or replace function public.debug_rls_context()
+returns json
+language sql
+stable
+security definer
+set search_path = public
+set row_security = off
+as $$
+  select json_build_object(
+    'auth_uid', auth.uid(),
+    'is_staff_or_admin', public.is_staff_or_admin(),
+    'is_super_admin', public.is_super_admin(),
+    'school_id', public.get_user_school_id()
+  );
+$$;
