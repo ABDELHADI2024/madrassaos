@@ -28,6 +28,7 @@ using (user_id = (select auth.uid()));
 drop policy if exists "Allow full access on schools" on public.schools;
 drop policy if exists "Allow public read on schools" on public.schools;
 drop policy if exists "Authenticated users can read schools" on public.schools;
+drop policy if exists "v1_schools_authorized_select" on public.schools;
 create policy "v1_schools_authorized_select" on public.schools
 for select to authenticated using (
   (select public.is_super_admin()) or exists (
@@ -38,6 +39,7 @@ for select to authenticated using (
   )
 );
 drop policy if exists "Allow full access on profiles" on public.profiles;
+drop policy if exists "v1_profiles_authorized_select" on public.profiles;
 create policy "v1_profiles_authorized_select" on public.profiles
 for select to authenticated using (
   id=(select auth.uid()) or (select public.is_super_admin())
