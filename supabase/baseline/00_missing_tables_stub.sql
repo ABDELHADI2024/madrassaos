@@ -45,12 +45,17 @@ create table if not exists public.profiles (
 create table if not exists public.classes (
   id uuid primary key default gen_random_uuid(),
   school_id uuid not null references public.schools(id),
+  name text,
+  level_name text,
   created_at timestamptz not null default now()
 );
 
 create table if not exists public.subjects (
   id uuid primary key default gen_random_uuid(),
   school_id uuid not null references public.schools(id),
+  name text,
+  code text,
+  name_fr text,
   created_at timestamptz not null default now()
 );
 
@@ -59,6 +64,12 @@ create table if not exists public.students (
   school_id uuid not null references public.schools(id),
   matricule text,
   user_id uuid references auth.users(id),
+  parent_user_id uuid references auth.users(id),
+  class_id uuid references public.classes(id),
+  first_name text,
+  last_name text,
+  student_number text,
+  is_active boolean default true,
   created_at timestamptz not null default now()
 );
 
