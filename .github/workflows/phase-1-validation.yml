@@ -89,7 +89,6 @@ jobs:
           rm -rf "$FACTORY_DIR"
           mkdir -p "$FACTORY_DIR/supabase/migrations"
           cp supabase/config.toml "$FACTORY_DIR/supabase/config.toml"
-          sed -i 's/major_version = 15/major_version = 17/; s/^totp_enroll_enabled = /enroll_enabled = /; s/^totp_verify_enabled = /verify_enabled = /; /^enroll_enabled = /i [auth.mfa.totp]' "$FACTORY_DIR/supabase/config.toml"
           supabase --version
           supabase start --workdir "$FACTORY_DIR"
           DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
@@ -101,7 +100,7 @@ jobs:
           psql "$DSN" -X -v ON_ERROR_STOP=1 -f supabase/live-baseline/restore-dev-v2.sql
           psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'DROP FUNCTION IF EXISTS public.record_payment(uuid,uuid,numeric,text,date,text,text,uuid) CASCADE'
 
-          # Replay migrations in deterministic order
+          # Replay migrations in deterministic order (alphabetical by filename)
           MIGRATION_COUNT=0
           for migration in supabase/migrations/*.sql; do
             echo "==> $migration"
