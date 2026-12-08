@@ -109,6 +109,10 @@ jobs:
           echo '===== PostgreSQL version ====='
           psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'SHOW server_version'
 
+          # Minimal auth schema for FK references in migrations.
+          psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'CREATE SCHEMA IF NOT EXISTS auth'
+          psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'CREATE TABLE IF NOT EXISTS auth.users (id uuid PRIMARY KEY)'
+
           # LOT A: baseline complet historisé (schéma uniquement, aucun seed).
           # restore-dev-v2.sql requires pgvector (CREATE EXTENSION vector,
           # vector(2048) column). Plain postgres:15 does not include pgvector,
