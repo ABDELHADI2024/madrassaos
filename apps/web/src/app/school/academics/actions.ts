@@ -18,7 +18,7 @@ function parseJson(value: string): unknown {
 const timetableSlotSchema = z.object({
   class_id: z.string().uuid(),
   subject_id: z.string().uuid(),
-  teacher_user_id: z.string().uuid(),
+  teacher_user_id: z.string().uuid().nullable().optional(),
   room_id: z.string().uuid().nullable().optional(),
   day_of_week: z.coerce.number().int().min(1).max(7),
   start_time: z.string().regex(/^\d{2}:\d{2}$/),
@@ -54,7 +54,7 @@ export async function createTimetableSlot(formData: FormData) {
   const parsed = timetableSlotSchema.safeParse({
     class_id: field(formData, 'class_id'),
     subject_id: field(formData, 'subject_id'),
-    teacher_user_id: field(formData, 'teacher_user_id'),
+    teacher_user_id: field(formData, 'teacher_user_id') || null,
     room_id: field(formData, 'room_id') || null,
     day_of_week: field(formData, 'day_of_week'),
     start_time: field(formData, 'start_time'),
@@ -65,9 +65,30 @@ export async function createTimetableSlot(formData: FormData) {
     redirect('/school/academics/timetable?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
   }
 
+  // Check for conflicts
+  const { data: conflicts, error: conflictError } = await db.rpc('check_timetable_conflicts', {
+    p_school_id: school_id,
+    p_academic_year_id: academic_year_id,
+    p_class_id: parsed.data.class_id,
+    p_teacher_user_id: parsed.data.teacher_user_id,
+    p_room_id: parsed.data.room_id,
+    p_day_of_week: parsed.data.day_of_week,
+    p_start_time: parsed.data.start_time,
+    p_end_time: parsed.data.end_time,
+  });
+
+  if (conflictError) {
+    redirect('/school/academics/timetable?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=Conflict+check+failed');
+  }
+
+  if (conflicts && conflicts.length > 0) {
+    const conflictMessages = conflicts.map((c: { conflict_type: string; conflict_detail: string }) => c.conflict_detail).join('; ');
+    redirect('/school/academics/timetable?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&conflict=' + encodeURIComponent(conflictMessages));
+  }
+
   const { error } = await db
     .from('timetable_slots')
-    .insert({ school_id, academic_year_id, ...parsed.data });
+    .insert({ school_id, academic_year_id, ...parsed.data, teacher_user_id: parsed.data.teacher_user_id || user.id });
 
   revalidatePath('/school/academics/timetable');
   redirect('/school/academics/timetable?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
@@ -78,14 +99,14 @@ export async function updateTimetableSlot(formData: FormData) {
   const academic_year_id = field(formData, 'academic_year_id');
 
   const ctx = await requireSchoolPermission(school_id, 'academics.manage');
-  const { db } = ctx;
+  const { db, user } = ctx;
 
   const id = field(formData, 'id');
 
   const parsed = timetableSlotSchema.safeParse({
     class_id: field(formData, 'class_id'),
     subject_id: field(formData, 'subject_id'),
-    teacher_user_id: field(formData, 'teacher_user_id'),
+    teacher_user_id: field(formData, 'teacher_user_id') || null,
     room_id: field(formData, 'room_id') || null,
     day_of_week: field(formData, 'day_of_week'),
     start_time: field(formData, 'start_time'),
@@ -96,9 +117,31 @@ export async function updateTimetableSlot(formData: FormData) {
     redirect('/school/academics/timetable?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
   }
 
+  // Check for conflicts (excluding current slot)
+  const { data: conflicts, error: conflictError } = await db.rpc('check_timetable_conflicts', {
+    p_school_id: school_id,
+    p_academic_year_id: academic_year_id,
+    p_class_id: parsed.data.class_id,
+    p_teacher_user_id: parsed.data.teacher_user_id,
+    p_room_id: parsed.data.room_id,
+    p_day_of_week: parsed.data.day_of_week,
+    p_start_time: parsed.data.start_time,
+    p_end_time: parsed.data.end_time,
+    p_exclude_slot_id: id,
+  });
+
+  if (conflictError) {
+    redirect('/school/academics/timetable?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=Conflict+check+failed');
+  }
+
+  if (conflicts && conflicts.length > 0) {
+    const conflictMessages = conflicts.map((c: { conflict_type: string; conflict_detail: string }) => c.conflict_detail).join('; ');
+    redirect('/school/academics/timetable?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&conflict=' + encodeURIComponent(conflictMessages));
+  }
+
   const { error } = await db
     .from('timetable_slots')
-    .update(parsed.data)
+    .update({ ...parsed.data, teacher_user_id: parsed.data.teacher_user_id || user.id })
     .eq('id', id)
     .eq('school_id', school_id);
 
@@ -135,48 +178,48 @@ export async function createEvaluation(formData: FormData) {
   const parsed = evaluationSchema.safeParse({
     class_id: field(formData, 'class_id'),
     subject_id: field(formData, 'subject_id'),
-    teacher_user_id: field(formData, 'teacher_user_id'),
+    teacher_user_id: user.id,
     term: field(formData, 'term'),
     title: field(formData, 'title'),
-    max_score: field(formData, 'max_score'),
-    weight: field(formData, 'weight'),
+    max_score: field(formData, 'max_score') || 20,
+    weight: field(formData, 'weight') || 1,
     is_formative: field(formData, 'is_formative') === 'on',
   });
 
   if (!parsed.success) {
-    redirect('/school/grades/evaluations?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
+    redirect('/school/academics/evaluations?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
   }
 
   const { error } = await db
     .from('evaluations')
     .insert({ school_id, academic_year_id, ...parsed.data, status: 'draft' });
 
-  revalidatePath('/school/grades/evaluations');
-  redirect('/school/grades/evaluations?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
+  revalidatePath('/school/academics/evaluations');
+  redirect('/school/academics/evaluations?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
 }
 
 export async function updateEvaluation(formData: FormData) {
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
 
-  await requireSchoolPermission(school_id, 'grades.write');
-  const db = await createSupabaseServerClient();
+  const ctx = await requireSchoolPermission(school_id, 'grades.write');
+  const { db, user } = ctx;
 
   const id = field(formData, 'id');
 
   const parsed = evaluationSchema.safeParse({
     class_id: field(formData, 'class_id'),
     subject_id: field(formData, 'subject_id'),
-    teacher_user_id: field(formData, 'teacher_user_id'),
+    teacher_user_id: user.id,
     term: field(formData, 'term'),
     title: field(formData, 'title'),
-    max_score: field(formData, 'max_score'),
-    weight: field(formData, 'weight'),
+    max_score: field(formData, 'max_score') || 20,
+    weight: field(formData, 'weight') || 1,
     is_formative: field(formData, 'is_formative') === 'on',
   });
 
   if (!parsed.success) {
-    redirect('/school/grades/evaluations?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
+    redirect('/school/academics/evaluations?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
   }
 
   const { error } = await db
@@ -185,8 +228,8 @@ export async function updateEvaluation(formData: FormData) {
     .eq('id', id)
     .eq('school_id', school_id);
 
-  revalidatePath('/school/grades/evaluations');
-  redirect('/school/grades/evaluations?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
+  revalidatePath('/school/academics/evaluations');
+  redirect('/school/academics/evaluations?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
 }
 
 export async function lockEvaluation(formData: FormData) {
@@ -204,8 +247,8 @@ export async function lockEvaluation(formData: FormData) {
     .eq('id', id)
     .eq('school_id', school_id);
 
-  revalidatePath('/school/grades/evaluations');
-  redirect('/school/grades/evaluations?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
+  revalidatePath('/school/academics/evaluations');
+  redirect('/school/academics/evaluations?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
 }
 
 export async function createGradeEntry(formData: FormData) {
@@ -418,4 +461,34 @@ export async function bulkCreateGradeEntries(formData: FormData) {
 
   revalidatePath('/school/grades/entries');
   redirect('/school/grades/entries?school=' + encodeURIComponent(school_id) + '&evaluation=' + encodeURIComponent(evaluation_id) + (error ? '&error=1' : '&saved=1'));
+}
+
+export async function checkTimetableConflicts(formData: FormData) {
+  const db = await createSupabaseServerClient();
+  const { data: { user } } = await db.auth.getUser();
+  if (!user) redirect('/auth/login');
+
+  const school_id = field(formData, 'school_id');
+  const academic_year_id = field(formData, 'academic_year_id');
+  const class_id = field(formData, 'class_id');
+  const teacher_user_id = field(formData, 'teacher_user_id') || null;
+  const room_id = field(formData, 'room_id') || null;
+  const day_of_week = Number(field(formData, 'day_of_week'));
+  const start_time = field(formData, 'start_time');
+  const end_time = field(formData, 'end_time');
+  const exclude_slot_id = field(formData, 'exclude_slot_id') || null;
+
+  const { data, error } = await db.rpc('check_timetable_conflicts', {
+    p_school_id: school_id,
+    p_academic_year_id: academic_year_id,
+    p_class_id: class_id,
+    p_teacher_user_id: teacher_user_id,
+    p_room_id: room_id,
+    p_day_of_week: day_of_week,
+    p_start_time: start_time,
+    p_end_time: end_time,
+    p_exclude_slot_id: exclude_slot_id,
+  });
+
+  return { data, error };
 }

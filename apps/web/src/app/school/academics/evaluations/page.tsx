@@ -34,15 +34,15 @@ export default async function EvaluationsPage({
         <form action={createEvaluation} className="grid gap-3 rounded-xl border border-[#DCE4ED] bg-white p-5 sm:grid-cols-5">
           <input type="hidden" name="school_id" value={school.id} />
           <input type="hidden" name="academic_year_id" value={activeYear.id} />
-          <input type="hidden" name="teacher_user_id" value={user.id} />
           <label className="block text-xs font-medium">Classe<select required name="class_id" className={input}>{(classes ?? []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
           <label className="block text-xs font-medium">Matière<select required name="subject_id" className={input}>{(subjects ?? []).map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</select></label>
           <label className="block text-xs font-medium">Trimestre<select name="term" className={input}><option value="1">T1</option><option value="2">T2</option><option value="3">T3</option></select></label>
           <label className="block text-xs font-medium">Titre<input required name="title" className={input} placeholder="Contrôle 1" /></label>
+          <label className="block text-xs font-medium">Barème max<input type="number" step="0.25" min="0.25" max="20" name="max_score" defaultValue={20} className={input} /></label>
           <label className="block text-xs font-medium">Coeff.<input type="number" step="0.5" name="weight" defaultValue={1} className={input} /></label>
           <div className="sm:col-span-5 flex items-center gap-4">
-            <label className="flex items-center gap-2 text-xs font-medium"><input type="checkbox" name="is_formative" value="true" /> Évaluation formative (exclue du bulletin)</label>
-            <button type="submit" className="rounded-lg bg-[#087F78] px-4 py-2 text-sm font-semibold text-white">Créer l&apos;évaluation</button>
+            <label className="flex items-center gap-2 text-xs font-medium"><input type="checkbox" name="is_formative" /> Évaluation formative (exclue du bulletin)</label>
+            <button type="submit" className="rounded-lg bg-[#087F78] px-4 py-2 text-sm font-semibold text-white">Créer l'évaluation</button>
           </div>
         </form>
       )}

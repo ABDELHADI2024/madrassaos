@@ -42,11 +42,11 @@ export async function submitAbsenceJustification(formData: FormData) {
     .from('attendance_justifications')
     .insert({
       school_id,
-      attendance_id,
+      attendance_record_id: attendance_id,
       submitted_by: user.id,
       reason,
       attachment_path,
-      review_status: 'pending',
+      status: 'pending',
     });
 
   revalidatePath('/portal/parent');

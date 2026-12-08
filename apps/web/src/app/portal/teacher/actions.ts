@@ -17,7 +17,7 @@ function parseJson(value: string): unknown {
 const attendanceEntriesSchema = z.array(z.object({
   student_id: z.string().min(1),
   status: z.string().min(1),
-  minutes_late: z.coerce.number().int().nonnegative().optional(),
+  late_minutes: z.coerce.number().int().nonnegative().optional(),
   note: z.string().optional(),
 }));
 
@@ -60,10 +60,12 @@ export async function createHomework(formData: FormData) {
     .from('homework_assignments')
     .insert({
       school_id,
-      academic_year_id,
+      class_id: parsed.data.class_id,
+      subject_id: parsed.data.subject_id,
       teacher_user_id: user.id,
-      ...parsed.data,
-      is_published: true,
+      title: parsed.data.title,
+      instructions: parsed.data.instructions,
+      due_at: parsed.data.due_at,
     });
 
   revalidatePath('/portal/teacher/homework');
@@ -76,18 +78,18 @@ export async function gradeHomework(formData: FormData) {
   if (!user) redirect('/auth/login');
 
   const school_id = field(formData, 'school_id');
-  const homework_id = field(formData, 'homework_id');
+  const assignment_id = field(formData, 'assignment_id');
   const student_id = field(formData, 'student_id');
   const teacher_feedback = field(formData, 'teacher_feedback');
+  const status = field(formData, 'status') || 'reviewed';
 
   const { error } = await db
     .from('homework_submissions')
     .update({
       teacher_feedback,
-      graded_by: user.id,
-      graded_at: new Date().toISOString(),
+      status,
     })
-    .eq('homework_id', homework_id)
+    .eq('assignment_id', assignment_id)
     .eq('student_id', student_id)
     .eq('school_id', school_id);
 
@@ -104,6 +106,7 @@ export async function recordAttendance(formData: FormData) {
   const academic_year_id = field(formData, 'academic_year_id');
   const class_id = field(formData, 'class_id');
   const attendance_date = field(formData, 'attendance_date');
+  const timetable_slot_id = field(formData, 'timetable_slot_id') || null;
 
   const entriesJson = field(formData, 'entries_json');
   const parsedEntries = attendanceEntriesSchema.safeParse(parseJson(entriesJson));
@@ -119,14 +122,15 @@ export async function recordAttendance(formData: FormData) {
     student_id: e.student_id,
     attendance_date,
     status: e.status,
-    minutes_late: e.minutes_late || 0,
+    late_minutes: e.late_minutes || 0,
     note: e.note || null,
+    timetable_slot_id,
     recorded_by: user.id,
   }));
 
   const { error } = await db
     .from('attendance_records')
-    .upsert(records, { onConflict: 'student_id,attendance_date' });
+    .upsert(records, { onConflict: 'student_id,attendance_date,timetable_slot_id' });
 
   revalidatePath('/portal/teacher/attendance');
   redirect('/portal/teacher/attendance?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&class=' + encodeURIComponent(class_id) + '&date=' + encodeURIComponent(attendance_date) + (error ? '&error=1' : '&saved=1'));
