@@ -204,6 +204,16 @@ create table if not exists public.rooms (
   created_at timestamptz default now()
 );
 
+create table if not exists public.attendance (
+  id uuid primary key default gen_random_uuid(),
+  school_id uuid not null references public.schools(id),
+  class_id uuid references public.classes(id),
+  student_id uuid references public.students(id),
+  attendance_date date,
+  status text,
+  created_at timestamptz default now()
+);
+
 -- Helpers historiques requis dès les premières migrations RLS.
 -- Provenance: supabase/live-baseline/05-functions.sql.
 create or replace function public.is_super_admin()
