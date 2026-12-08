@@ -35,7 +35,7 @@ export async function submitHomework(formData: FormData) {
     redirect(`/portal/student?school=${encodeURIComponent(school_id)}&error=Student+not+found`);
   }
 
-  const [{ data: enrollments }, { data: assignment }] = await Promise.all([
+  const [{ data: enrollments, error: enrollmentError }, { data: assignment, error: assignmentError }] = await Promise.all([
     db
       .from('enrollments')
       .select('class_id')
@@ -55,7 +55,7 @@ export async function submitHomework(formData: FormData) {
     activeClassIds.push(student.class_id);
   }
 
-  if (!assignment || !canStudentAccessHomework(assignment.class_id, assignment.is_published ?? true, activeClassIds)) {
+  if (enrollmentError || assignmentError || !assignment || !canStudentAccessHomework(assignment.class_id, assignment.is_published === true, activeClassIds)) {
     redirect(`/portal/student?school=${encodeURIComponent(school_id)}&error=Devoir+non+autoris%C3%A9`);
   }
 
