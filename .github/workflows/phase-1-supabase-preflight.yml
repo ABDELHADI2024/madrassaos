@@ -15,7 +15,6 @@ jobs:
     timeout-minutes: 30
 
     env:
-      FACTORY_DIR: ${{ runner.temp }}/sms-ph1-isolated
       DSN: postgresql://postgres:postgres@127.0.0.1:54322/postgres
 
     steps:
@@ -36,6 +35,8 @@ jobs:
       - name: Initialize isolated workspace
         run: |
           set -euo pipefail
+          FACTORY_DIR="$RUNNER_TEMP/sms-ph1-isolated"
+          echo "FACTORY_DIR=$FACTORY_DIR" >> "$GITHUB_ENV"
           mkdir -p "$FACTORY_DIR"
           cd "$FACTORY_DIR"
           supabase init
@@ -93,6 +94,7 @@ jobs:
           psql "$DSN" -X -v ON_ERROR_STOP=1 \
             -f "$SQL_FILE" \
             2>&1 | tee preflight-results.txt
+          grep -Fxq FACTORY_PREFLIGHT_PASS preflight-results.txt
 
       - name: Upload preflight evidence
         if: always()
@@ -113,7 +115,7 @@ jobs:
       - name: Cleanup isolated environment
         if: always()
         run: |
-          if [ -f "$FACTORY_DIR/supabase/config.toml" ]; then
+          if [ -n "${FACTORY_DIR:-}" ] && [ -f "$FACTORY_DIR/supabase/config.toml" ]; then
             cd "$FACTORY_DIR"
             supabase stop
           fi
