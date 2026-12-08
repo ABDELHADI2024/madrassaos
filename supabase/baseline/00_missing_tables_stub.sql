@@ -214,6 +214,28 @@ create table if not exists public.attendance (
   created_at timestamptz default now()
 );
 
+create table if not exists public.teachers (
+  id uuid primary key default gen_random_uuid(),
+  school_id uuid not null references public.schools(id),
+  user_id uuid references auth.users(id),
+  first_name text,
+  last_name text,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.timetable_slots (
+  id uuid primary key default gen_random_uuid(),
+  school_id uuid not null references public.schools(id),
+  class_id uuid references public.classes(id),
+  subject_id uuid references public.subjects(id),
+  teacher_id uuid references public.teachers(id),
+  teacher_user_id uuid references auth.users(id),
+  day_of_week integer,
+  start_time time,
+  end_time time,
+  created_at timestamptz default now()
+);
+
 -- Helpers historiques requis dès les premières migrations RLS.
 -- Provenance: supabase/live-baseline/05-functions.sql.
 create or replace function public.is_super_admin()
