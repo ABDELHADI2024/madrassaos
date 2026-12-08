@@ -121,7 +121,7 @@ export async function gradeHomework(formData: FormData) {
     redirectTeacher('/portal/teacher/homework', { school: school_id, error: 'Devoir hors affectation' });
   }
 
-  const { error } = await ctx.db
+  const { data: updated, error } = await ctx.db
     .from('homework_submissions')
     .update({
       teacher_feedback,
@@ -131,7 +131,13 @@ export async function gradeHomework(formData: FormData) {
     })
     .eq('assignment_id', assignment_id)
     .eq('student_id', student_id)
-    .eq('school_id', ctx.school.id);
+    .eq('school_id', ctx.school.id)
+    .select('id')
+    .maybeSingle();
+
+  if (!error && !updated) {
+    redirectTeacher('/portal/teacher/homework', { school: school_id, error: 'Soumission introuvable ou modification refusée' });
+  }
 
   revalidatePath('/portal/teacher/homework');
   revalidatePath('/portal/student');
