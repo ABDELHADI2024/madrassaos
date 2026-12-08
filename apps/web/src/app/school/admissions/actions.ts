@@ -157,7 +157,7 @@ export async function updateAdmissionStatus(formData: FormData) {
     .eq('id', id)
     .eq('school_id', school_id)
     .eq('target_academic_year_id', academic_year_id)
-    .neq('stage', 'converted')
+    .eq('stage', existing.stage)
     .select('id')
     .maybeSingle();
 
