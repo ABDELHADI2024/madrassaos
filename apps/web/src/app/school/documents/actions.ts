@@ -324,14 +324,26 @@ export async function createIntegrationWebhook(formData: FormData) {
     redirectDocs('/school/documents', school_id, { error: 'NOM_URL_SECRET_REQUIS' });
   }
 
+  // Minimal secret strength: never accept trivially short or blank-padded values.
+  if (secret.length < 16) {
+    redirectDocs('/school/documents', school_id, { error: 'SECRET_TROP_COURT' });
+  }
+
   try {
-    new URL(url);
+    const parsedUrl = new URL(url);
+    if (!['https:', 'http:'].includes(parsedUrl.protocol)) {
+      redirectDocs('/school/documents', school_id, { error: 'URL_INVALIDE' });
+    }
   } catch {
     redirectDocs('/school/documents', school_id, { error: 'URL_INVALIDE' });
   }
 
   const events = eventsRaw.split(',').map((e) => e.trim()).filter(Boolean);
+  if (events.length === 0) {
+    redirectDocs('/school/documents', school_id, { error: 'EVENEMENTS_REQUIS' });
+  }
 
+  // Insert only — never select secret back into application memory after write.
   const { error } = await db.from('integration_webhooks').insert({
     school_id,
     name,
