@@ -22,11 +22,23 @@
 
 create table if not exists public.schools (
   id uuid primary key default gen_random_uuid(),
+  name text,
+  slug text,
+  logo_url text,
+  primary_color text,
+  secondary_color text,
+  is_active boolean default true,
   created_at timestamptz not null default now()
 );
 
 create table if not exists public.profiles (
   id uuid primary key, -- aligné sur auth.users.id par les migrations ultérieures
+  school_id uuid references public.schools(id),
+  role text,
+  first_name text,
+  last_name text,
+  email text,
+  is_active boolean default true,
   created_at timestamptz not null default now()
 );
 
@@ -99,4 +111,83 @@ create table if not exists public.user_modules (
   module_id text not null,
   created_at timestamptz not null default now(),
   unique (user_id, school_id, module_id)
+);
+
+-- Objets historiques référencés avant leurs migrations d'évolution.
+-- Définitions minimales croisées avec les migrations source et supabase/live-baseline.
+create table if not exists public.user_profiles (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  full_name text,
+  role text not null default 'school_admin',
+  school_id uuid references public.schools(id),
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.fee_types (
+  id uuid primary key default gen_random_uuid(),
+  school_id uuid not null references public.schools(id),
+  name text,
+  amount numeric default 0,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.invoices (
+  id uuid primary key default gen_random_uuid(),
+  school_id uuid not null references public.schools(id),
+  student_id uuid references public.students(id),
+  fee_type_id uuid references public.fee_types(id),
+  title text,
+  amount_due numeric default 0,
+  amount_paid numeric default 0,
+  due_date date,
+  status text,
+  note text,
+  reference text,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.payments (
+  id uuid primary key default gen_random_uuid(),
+  school_id uuid not null references public.schools(id),
+  invoice_id uuid references public.invoices(id),
+  amount_paid numeric default 0,
+  payment_method text,
+  payment_date date default current_date,
+  reference text,
+  note text,
+  recorded_by uuid,
+  idempotency_key uuid,
+  created_at timestamptz default now()
+);
+
+create table if not exists public.evaluations (
+  id uuid primary key default gen_random_uuid(),
+  school_id uuid not null references public.schools(id),
+  class_id uuid references public.classes(id),
+  subject_id uuid references public.subjects(id),
+  title text,
+  max_score numeric,
+  status text,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.grades (
+  id uuid primary key default gen_random_uuid(),
+  school_id uuid not null references public.schools(id),
+  student_id uuid references public.students(id),
+  evaluation_id uuid references public.evaluations(id),
+  score numeric,
+  comment text,
+  special_status text,
+  submitted_by uuid,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.rooms (
+  id uuid primary key default gen_random_uuid(),
+  school_id uuid not null references public.schools(id),
+  name text,
+  capacity integer,
+  created_at timestamptz default now()
 );

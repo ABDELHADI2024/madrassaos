@@ -82,40 +82,32 @@ jobs:
         with:
           version: 2.39.2
       - name: Start isolated local Supabase and replay actual migrations
+        env:
+          FACTORY_DIR: ${{ runner.temp }}/sms-ph1-factory
         run: |
           set -euo pipefail
-          # Runner-only configuration; never change remote project settings.
-          sed -i 's/major_version = 15/major_version = 17/; s/^totp_enroll_enabled = /enroll_enabled = /; s/^totp_verify_enabled = /verify_enabled = /; /^enroll_enabled = /i [auth.mfa.totp]' supabase/config.toml
+          rm -rf "$FACTORY_DIR"
+          mkdir -p "$FACTORY_DIR/supabase/migrations"
+          cp supabase/config.toml "$FACTORY_DIR/supabase/config.toml"
+          sed -i 's/major_version = 15/major_version = 17/; s/^totp_enroll_enabled = /enroll_enabled = /; s/^totp_verify_enabled = /verify_enabled = /; /^enroll_enabled = /i [auth.mfa.totp]' "$FACTORY_DIR/supabase/config.toml"
           supabase --version
-          
+          supabase start --workdir "$FACTORY_DIR"
           DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
-          
-          # Start postgres container manually (bypass supabase start to avoid auto-migration)
-          docker network create supabase_network 2>/dev/null || true
-          docker run -d --name supabase-db --network supabase_network -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres -p 54322:5432 -v supabase_db_data:/var/lib/postgresql/data postgres:17-alpine
-          
-          # Wait for postgres to be fully ready
-          for i in {1..60}; do
-            if docker exec supabase-db pg_isready -U postgres >/dev/null 2>&1; then
-              # Additional check: ensure we can actually connect and query
-              if docker exec supabase-db psql -U postgres -c "SELECT 1" >/dev/null 2>&1; then
-                break
-              fi
-            fi
-            sleep 1
-          done
-          
-          # LOT A: baseline stub (pas une migration) — préambule du replay.
+
+          echo '===== PostgreSQL version ====='
+          psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'SHOW server_version'
+
+          # LOT A: baseline historique minimale, non versionnée comme migration.
           psql "$DSN" -X -v ON_ERROR_STOP=1 -f supabase/baseline/00_missing_tables_stub.sql
-          
+
           # Replay migrations in deterministic order
+          MIGRATION_COUNT=0
           for migration in supabase/migrations/*.sql; do
             echo "==> $migration"
             psql "$DSN" -X -q -v ON_ERROR_STOP=1 -f "$migration"
+            MIGRATION_COUNT=$((MIGRATION_COUNT + 1))
           done
-          
-          echo '===== PostgreSQL version ====='
-          psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'SHOW server_version'
+          echo "Migrations executed: $MIGRATION_COUNT"
       - name: Execute catalog, ACL and RBAC matrix tests
         run: |
           set -euo pipefail
@@ -163,4 +155,6 @@ jobs:
           docker logs supabase-db 2>&1 | tail -n 200 || true
       - name: Cleanup local database
         if: always()
-        run: supabase stop --no-backup
+        env:
+          FACTORY_DIR: ${{ runner.temp }}/sms-ph1-factory
+        run: supabase stop --workdir "$FACTORY_DIR" --no-backup
