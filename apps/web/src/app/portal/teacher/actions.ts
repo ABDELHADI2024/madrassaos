@@ -54,6 +54,9 @@ export async function createHomework(formData: FormData) {
     redirectTeacher('/portal/teacher/homework', { school: school_id, year: academic_year_id, error: 'Date limite invalide' });
   }
   const dueIso = dueDate.toISOString();
+  if (dueDate.getTime() <= Date.now()) {
+    redirectTeacher('/portal/teacher/homework', { school: school_id, year: academic_year_id, error: 'Date limite dans le passé' });
+  }
 
   const parsed = homeworkSchema.safeParse({
     class_id: field(formData, 'class_id'),
