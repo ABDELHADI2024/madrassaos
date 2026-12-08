@@ -9,7 +9,7 @@ vi.mock('next/navigation', () => ({
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
 
 import { requireSchoolPermission } from '@/lib/rbac';
-import { deleteFacility, updateFacility } from './actions';
+import { createFacility, deleteFacility, updateFacility } from './actions';
 
 describe('facilities CRUD boundaries', () => {
   it('rejects update without a valid facility id before database write', async () => {
@@ -67,5 +67,17 @@ describe('facilities CRUD boundaries', () => {
     form.set('school_id', '11111111-1111-1111-1111-111111111111');
     form.set('facility_id', '22222222-2222-2222-2222-222222222222');
     await expect(deleteFacility(form)).rejects.toThrow('SALLE_INTROUVABLE_OU_ACCES_REFUSE');
+  });
+});
+
+describe('facilities creation boundaries (LOT G)', () => {
+  it('rejects createFacility when school_id does not match the caller context', async () => {
+    const from = vi.fn();
+    vi.mocked(requireSchoolPermission).mockRejectedValue(new Error('FORBIDDEN_SCHOOL'));
+    const form = new FormData();
+    form.set('school_id', '99999999-9999-9999-9999-999999999999');
+    form.set('name', 'Salle forgée');
+    await expect(createFacility(form)).rejects.toThrow('FORBIDDEN_SCHOOL');
+    expect(from).not.toHaveBeenCalled();
   });
 });
