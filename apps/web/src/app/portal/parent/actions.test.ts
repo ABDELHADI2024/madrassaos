@@ -1,0 +1,41 @@
+import { describe, expect, it, vi } from 'vitest';
+vi.mock('@/lib/supabase/server', () => ({ createSupabaseServerClient: vi.fn() }));
+vi.mock('next/navigation', () => ({ redirect: (url: string) => { throw new Error(url); } }));
+vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
+import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { submitAuthorizationRequest } from './actions';
+
+describe('parent authorization boundaries', () => {
+  function setup(student: boolean) {
+    const insert = vi.fn();
+    const chain = (data: unknown) => {
+      const q = { select: vi.fn(), eq: vi.fn(), in: vi.fn(), limit: vi.fn(), maybeSingle: vi.fn().mockResolvedValue({ data, error: null }) };
+      q.select.mockReturnValue(q); q.eq.mockReturnValue(q); q.in.mockReturnValue(q); q.limit.mockReturnValue(q);
+      return q;
+    };
+    const guardians = { select: vi.fn(), eq: vi.fn() };
+    guardians.select.mockReturnValue(guardians);
+    guardians.eq.mockReturnValueOnce(guardians).mockResolvedValueOnce({ data: [{ id: 'guardian' }] });
+    const from = vi.fn((table: string) => {
+      if (table === 'guardians') return guardians;
+      if (table === 'students') return chain(student ? { id: 'child' } : null);
+      if (table === 'student_guardians') return chain({ id: 'link' });
+      return { insert };
+    });
+    vi.mocked(createSupabaseServerClient).mockResolvedValue({ auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: 'parent' } } }) }, from } as unknown as Awaited<ReturnType<typeof createSupabaseServerClient>>);
+    const form = new FormData();
+    for (const [k,v] of Object.entries({ school_id: 'school', student_id: 'child', title: 'Sortie', details: 'Demande synthétique', valid_from: '2026-12-10', valid_until: '2026-12-09' })) form.set(k,v);
+    return { form, insert, from };
+  }
+  it('rejects a child outside the requested school', async () => {
+    const { form, insert, from } = setup(false);
+    await expect(submitAuthorizationRequest(form)).rejects.toThrow('Acc%C3%A8s+refus%C3%A9');
+    expect(from).not.toHaveBeenCalledWith('student_guardians');
+    expect(insert).not.toHaveBeenCalled();
+  });
+  it('rejects reversed authorization dates', async () => {
+    const { form, insert } = setup(true);
+    await expect(submitAuthorizationRequest(form)).rejects.toThrow('La+date+de+fin');
+    expect(insert).not.toHaveBeenCalled();
+  });
+});
