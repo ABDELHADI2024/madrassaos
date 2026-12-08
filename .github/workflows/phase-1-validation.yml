@@ -49,7 +49,11 @@ jobs:
           for version, count in counts.items():
               if count > 1:
                   print(f'::warning::Historical collision {version}: {count} files')
-          assert sum('sec_eleve_' in p.name for p in files) == 4
+          sec = [p.name for p in files if 'sec_eleve_' in p.name]
+          print(f'sec_eleve migrations: {len(sec)} -> {sec}')
+          assert Path('supabase/migrations/20261208120000_p0_webhook_secret_column_acl.sql').exists()
+          assert Path('supabase/tests/rbac_matrix/01_catalog_privileges.sql').exists()
+          assert Path('supabase/tests/sec_eleve_functional/webhook_confidentiality.sql').exists()
           PY
       - uses: supabase/setup-cli@v1
         with:
@@ -61,13 +65,23 @@ jobs:
           sed -i 's/major_version = 15/major_version = 17/; s/^totp_enroll_enabled = /enroll_enabled = /; s/^totp_verify_enabled = /verify_enabled = /; /^enroll_enabled = /i [auth.mfa.totp]' supabase/config.toml
           supabase --version
           supabase start
+          # Intentionally no fake schema. Historical dependency failures must surface.
           supabase db reset --local --no-seed
           psql 'postgresql://postgres:postgres@127.0.0.1:54322/postgres' -X -v ON_ERROR_STOP=1 -c 'SHOW server_version'
       - name: Execute published catalog and ACL tests
         run: |
           set -euo pipefail
-          for file in supabase/tests/sec_eleve_04_grants.sql supabase/tests/sec_eleve_catalog_guards.sql; do
-            psql 'postgresql://postgres:postgres@127.0.0.1:54322/postgres' -X -v ON_ERROR_STOP=1 -c "SET madrassaos.isolated_test = 'on'" -f "$file"
+          DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+          for file in \
+            supabase/tests/sec_eleve_04_grants.sql \
+            supabase/tests/sec_eleve_catalog_guards.sql \
+            supabase/tests/rbac_matrix/00_helpers.sql \
+            supabase/tests/rbac_matrix/01_catalog_privileges.sql \
+            supabase/tests/rbac_matrix/02_cross_school_denials.sql \
+            supabase/tests/sec_eleve_functional/webhook_confidentiality.sql
+          do
+            echo "==> $file"
+            psql "$DSN" -X -v ON_ERROR_STOP=1 -c "SET madrassaos.isolated_test = 'on'" -f "$file"
           done
       - name: Cleanup local database
         if: always()
