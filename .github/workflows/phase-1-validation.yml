@@ -89,14 +89,12 @@ jobs:
           rm -rf "$FACTORY_DIR"
           mkdir -p "$FACTORY_DIR"
 
-          # Start isolated PostgreSQL 15 with pgvector via Docker.
-          # pgvector is required by restore-dev-v2.sql (CREATE EXTENSION vector,
-          # vector(2048) column in legal_articles).
+          # Start isolated PostgreSQL 15 via Docker.
           docker run --name sms-ph1-db -d \
             -p 54322:5432 \
             -e POSTGRES_PASSWORD=postgres \
             -e POSTGRES_DB=postgres \
-            pgvector/pgvector:pg15 > /dev/null
+            postgres:15 > /dev/null
 
           # Wait for PostgreSQL to accept connections
           for i in $(seq 1 30); do
@@ -112,7 +110,15 @@ jobs:
           psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'SHOW server_version'
 
           # LOT A: baseline complet historisé (schéma uniquement, aucun seed).
-          psql "$DSN" -X -v ON_ERROR_STOP=1 -f supabase/live-baseline/restore-dev-v2.sql
+          # restore-dev-v2.sql requires pgvector (CREATE EXTENSION vector,
+          # vector(2048) column). Plain postgres:15 does not include pgvector,
+          # so we pre-process: drop the extension line, replace vector(2048)
+          # with text, and drop the search_articles function that depends on it.
+          sed -e '/CREATE EXTENSION IF NOT EXISTS vector/d' \
+              -e 's/vector(2048)/text/g' \
+              -e '/^CREATE OR REPLACE FUNCTION public.search_articles/,/^\\$function\;/d' \
+              supabase/live-baseline/restore-dev-v2.sql > "$FACTORY_DIR/baseline.sql"
+          psql "$DSN" -X -v ON_ERROR_STOP=1 -f "$FACTORY_DIR/baseline.sql"
           psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'DROP FUNCTION IF EXISTS public.record_payment(uuid,uuid,numeric,text,date,text,text,uuid) CASCADE'
 
           # Replay migrations in deterministic order (alphabetical by filename)
