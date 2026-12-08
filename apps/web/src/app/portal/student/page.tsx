@@ -64,12 +64,14 @@ export default async function StudentPortalPage({
       ctx.db
         .from('grade_entries')
         .select('id, score, special_status, comment, evaluations!inner(title, max_score, term, status, subjects(name))')
+        .eq('school_id', student.school_id)
         .eq('student_id', student.id)
         .in('evaluations.status', ['published', 'locked'])
         .limit(30),
       ctx.db
         .from('attendance_records')
         .select('id, attendance_date, status, late_minutes')
+        .eq('school_id', student.school_id)
         .eq('student_id', student.id)
         .order('attendance_date', { ascending: false })
         .limit(15),
