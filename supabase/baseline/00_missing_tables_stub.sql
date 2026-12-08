@@ -191,3 +191,36 @@ create table if not exists public.rooms (
   capacity integer,
   created_at timestamptz default now()
 );
+
+-- Helpers historiques requis dès les premières migrations RLS.
+-- Provenance: supabase/live-baseline/05-functions.sql.
+create or replace function public.is_super_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+set row_security = off
+as $$
+  select exists (
+    select 1
+    from public.user_profiles as up
+    where up.user_id = auth.uid()
+      and up.role = 'super_admin'
+  );
+$$;
+
+create or replace function public.is_school_member(target_school_id uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select exists (
+    select 1
+    from public.user_profiles up
+    where up.user_id = auth.uid()
+      and up.school_id = target_school_id
+  );
+$$;
