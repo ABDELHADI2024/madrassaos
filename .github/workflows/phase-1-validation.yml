@@ -57,8 +57,12 @@ jobs:
       - name: Start isolated local Supabase and replay actual migrations
         run: |
           set -euo pipefail
+          # Runner-only configuration; never change remote project settings.
+          sed -i 's/major_version = 15/major_version = 17/; s/^totp_enroll_enabled = /enroll_enabled = /; s/^totp_verify_enabled = /verify_enabled = /; /^enroll_enabled = /i [auth.mfa.totp]' supabase/config.toml
+          supabase --version
           supabase start
           supabase db reset --local --no-seed
+          psql 'postgresql://postgres:postgres@127.0.0.1:54322/postgres' -X -v ON_ERROR_STOP=1 -c 'SHOW server_version'
       - name: Execute published catalog and ACL tests
         run: |
           set -euo pipefail
