@@ -32,3 +32,39 @@ jobs:
       - name: Next.js build
         if: success() || failure()
         run: pnpm build:web
+
+  postgres-factory:
+    if: github.ref == 'refs/heads/fix/phase-1-functional-stabilization'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check historical migration inventory
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from collections import Counter
+          files = sorted(Path('supabase/migrations').glob('*.sql'))
+          counts = Counter(p.name.split('_',1)[0] for p in files)
+          for version, count in counts.items():
+              if count > 1:
+                  print(f'::warning::Historical collision {version}: {count} files')
+          assert sum('sec_eleve_' in p.name for p in files) == 4
+          PY
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.39.2
+      - name: Start isolated local Supabase and replay actual migrations
+        run: |
+          set -euo pipefail
+          supabase start
+          supabase db reset --local --no-seed
+      - name: Execute published catalog and ACL tests
+        run: |
+          set -euo pipefail
+          for file in supabase/tests/sec_eleve_04_grants.sql supabase/tests/sec_eleve_catalog_guards.sql; do
+            psql 'postgresql://postgres:postgres@127.0.0.1:54322/postgres' -X -v ON_ERROR_STOP=1 -c "SET madrassaos.isolated_test = 'on'" -f "$file"
+          done
+      - name: Cleanup local database
+        if: always()
+        run: supabase stop --no-backup
