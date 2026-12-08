@@ -58,6 +58,7 @@ create table if not exists public.students (
   id uuid primary key default gen_random_uuid(),
   school_id uuid not null references public.schools(id),
   matricule text,
+  user_id uuid references auth.users(id),
   created_at timestamptz not null default now()
 );
 
