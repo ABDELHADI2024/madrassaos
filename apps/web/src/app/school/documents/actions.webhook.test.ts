@@ -61,7 +61,9 @@ describe('createIntegrationWebhook boundaries', () => {
     await expect(createIntegrationWebhook(form)).rejects.toThrow('saved=1');
     expect(from).toHaveBeenCalledWith('integration_webhooks');
     expect(insert).toHaveBeenCalledTimes(1);
-    const payload = insert.mock.calls[0][0] as { secret: string };
+    const inserted = insert.mock.calls[0]?.[0];
+    expect(inserted).toBeDefined();
+    const payload = inserted as { secret: string };
     expect(payload.secret).toBe('sixteen-chars-ok');
   });
 });

@@ -102,8 +102,10 @@ describe('parent portal — LOT E additions', () => {
     };
     const guardians: any = {};
     guardians.select = vi.fn().mockReturnValue(guardians);
-    guardians.eq = vi.fn().mockReturnValue(guardians);
-    guardians.eq.mockResolvedValueOnce({ data: opts.guardiansNull ? null : [{ id: 'guardian' }], error: null });
+    guardians.eq = vi.fn();
+    guardians.eq
+      .mockReturnValueOnce(guardians)
+      .mockResolvedValueOnce({ data: opts.guardiansNull ? null : [{ id: 'guardian' }], error: null });
     const from = vi.fn((table: string) => {
       if (table === 'guardians') return guardians;
       if (table === 'students') return chain(opts.studentLinked ? { id: 'child' } : null);
@@ -139,7 +141,7 @@ describe('parent portal — LOT E additions', () => {
     form.set('details', 'Rendez-vous médical le même jour');
     form.set('valid_from', '2026-12-10');
     form.set('valid_until', '2026-12-10');
-    await submitAuthorizationRequest(form);
+    await expect(submitAuthorizationRequest(form)).rejects.toThrow('saved=1');
     expect(insert).toHaveBeenCalled();
   });
 
