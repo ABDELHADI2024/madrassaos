@@ -25,3 +25,12 @@ SELECT pg_temp.expect_one('T12 director review', $$UPDATE public.student_request
 SELECT pg_temp.actor('student_user');
 SELECT pg_temp.expect_denied('T12 self review', $$UPDATE public.student_requests SET status='approved' WHERE id=pg_temp.f('request')$$,true);
 RESET ROLE;
+
+-- Candidate regression: staff may review but must not reassign request identity.
+-- A failure here is evidence for a future immutable-identity migration.
+SET LOCAL ROLE authenticated;
+SELECT pg_temp.actor('director');
+SELECT pg_temp.expect_denied('C01 student identity', $$UPDATE public.student_requests SET student_id=pg_temp.f('withdrawn') WHERE id=pg_temp.f('request')$$);
+SELECT pg_temp.expect_denied('C02 school identity', $$UPDATE public.student_requests SET school_id=pg_temp.f('other_school') WHERE id=pg_temp.f('request')$$);
+SELECT pg_temp.expect_denied('C03 year identity', $$UPDATE public.student_requests SET academic_year_id=NULL WHERE id=pg_temp.f('request')$$);
+RESET ROLE;
