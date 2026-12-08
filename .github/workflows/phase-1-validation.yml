@@ -93,22 +93,9 @@ jobs:
           
           DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
           
-          # Start postgres container manually (supabase uses docker compose internally)
-          # The supabase start --exclude postgres starts all services except postgres
-          # We'll start postgres ourselves after applying baseline
-          
-          # First, ensure the supabase network exists
+          # Start postgres container manually
           docker network create supabase_network 2>/dev/null || true
-          
-          # Start postgres container with the same settings as supabase
-          docker run -d \
-            --name supabase-db \
-            --network supabase_network \
-            -e POSTGRES_PASSWORD=postgres \
-            -e POSTGRES_DB=postgres \
-            -p 54322:5432 \
-            -v supabase_db_data:/var/lib/postgresql/data \
-            postgres:17-alpine
+          docker run -d --name supabase-db --network supabase_network -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=postgres -p 54322:5432 -v supabase_db_data:/var/lib/postgresql/data postgres:17-alpine
           
           # Wait for postgres to be ready
           for i in {1..30}; do
