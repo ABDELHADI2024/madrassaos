@@ -43,8 +43,10 @@ begin
  end loop;
 end $$;
 grant select on public.platform_plans,public.platform_subscriptions to authenticated;
+drop policy if exists v1_plans_authenticated_read on public.platform_plans;
 create policy v1_plans_authenticated_read on public.platform_plans
  for select to authenticated using (true);
+drop policy if exists v1_subscription_school_read on public.platform_subscriptions;
 create policy v1_subscription_school_read on public.platform_subscriptions
  for select to authenticated using (exists(
   select 1 from public.school_memberships m where m.school_id=platform_subscriptions.school_id
