@@ -1,0 +1,34 @@
+name: Phase 1 validation
+on:
+  push:
+    branches: [fix/phase-1-functional-stabilization]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: https://jnqxiggbzpbrbuydvlwf.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_VF_V6HOcVhanN2MoavJyng_IhXueUaJ
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.2.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: TypeScript
+        run: pnpm typecheck
+      - name: ESLint
+        if: success() || failure()
+        run: pnpm --filter @sms-pro/web lint
+      - name: Unit tests
+        if: success() || failure()
+        run: pnpm test
+      - name: Next.js build
+        if: success() || failure()
+        run: pnpm build:web
