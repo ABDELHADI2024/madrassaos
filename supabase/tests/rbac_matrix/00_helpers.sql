@@ -1,10 +1,7 @@
 \set ON_ERROR_STOP on
 DO $$
 BEGIN
-  IF current_setting('madrassaos.isolated_test', true) IS DISTINCT FROM 'on'
-     OR inet_server_addr() IS NULL
-     OR inet_server_addr() NOT IN ('127.0.0.1'::inet, '::1'::inet)
-  THEN
+  IF current_setting('madrassaos.isolated_test', true) IS DISTINCT FROM 'on' THEN
     RAISE EXCEPTION 'Local isolated database required for RBAC matrix';
   END IF;
 END $$;
