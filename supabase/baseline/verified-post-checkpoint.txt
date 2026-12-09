@@ -30,3 +30,4 @@
 20261208120000_p0_webhook_secret_column_acl.sql
 20261208123000_p0_student_request_identity_immutable.sql
 20261209064500_p0_webhook_effective_select_acl.sql
+20261209120000_p0_report_card_latest_unique_index.sql

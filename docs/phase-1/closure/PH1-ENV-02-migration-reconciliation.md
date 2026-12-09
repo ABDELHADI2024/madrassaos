@@ -37,6 +37,7 @@ Statut MACV : **PARTIEL — classification statique publiée, validation dynamiq
 | 20261208120000_p0_webhook_secret_column_acl.sql | 1709 | REPLAY_REQUIRED | Post-checkpoint (LOT D). |
 | 20261208123000_p0_student_request_identity_immutable.sql | 1417 | REPLAY_REQUIRED | Post-checkpoint (LOT B). |
 | 20261209064500_p0_webhook_effective_select_acl.sql | 1157 | REPLAY_REQUIRED | Post-checkpoint ; doit neutraliser les SELECT hérités au niveau table. |
+| 20261209120000_p0_report_card_latest_unique_index.sql | 300 | REPLAY_REQUIRED | Post-checkpoint (correctif bulletins) ; index unique partiel anti-concurrence sur is_latest. IF NOT EXISTS, replay-safe. |
 
 Contrôles du plan : 22 fichiers, tous existants dans `supabase/migrations/`, aucun vide
 (tailles vérifiées via l'API GitHub sur la branche), aucun doublon, tri lexicographique strict
