@@ -35,3 +35,4 @@
 20261209120000_p0_report_card_latest_unique_index.sql
 20261209140000_p0_report_card_rls_hardening.sql
 20261209150000_p0_report_card_publish_rpc.sql
+20261209160000_p0_sec_a_revoke_client_truncate.sql
