@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: b61a4d7f66d2aa485118bdb9162af98b52fb5694)successfully downloaded text file (SHA: 3e3e5af4bacae4b1986a47e656a3881157c46657)'use server';
+successfully downloaded text file (SHA: 17a4acdb4bcf789ba9d82616446fe20d8b873ec5)successfully downloaded text file (SHA: b61a4d7f66d2aa485118bdb9162af98b52fb5694)successfully downloaded text file (SHA: 3e3e5af4bacae4b1986a47e656a3881157c46657)'use server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
@@ -95,6 +95,7 @@ async function runReportCardGeneration(
   const { data: coefficients } = await db
     .from('class_subject_coefficients')
     .select('subject_id, coefficient')
+    .eq('school_id', school_id)
     .eq('class_id', class_id);
 
   const coeffMap = new Map(coefficients?.map(c => [c.subject_id, c.coefficient]) || []);
@@ -122,6 +123,7 @@ async function runReportCardGeneration(
   const { data: classStudents } = await db
     .from('enrollments')
     .select('student_id')
+    .eq('school_id', school_id)
     .eq('class_id', class_id)
     .eq('status', 'enrolled');
 
@@ -253,12 +255,17 @@ export async function generateReportCard(formData: FormData) {
 export async function publishReportCard(formData: FormData) {
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
-  const id = field(formData, 'id');
+  // The publish form sends snapshot_id; accept both to avoid silent no-op publication (PED-R9)
+  const id = field(formData, 'id') || field(formData, 'snapshot_id');
 
   await requireSchoolPermission(school_id, 'grades.validate');
   const db = await createSupabaseServerClient();
   const { data: { user } } = await db.auth.getUser();
   if (!user) redirect('/auth/login');
+
+  if (!id) {
+    redirect('/school/grades/bulletins?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=SNAPSHOT_ID_REQUIRED');
+  }
 
   const { error } = await db
     .from('report_card_snapshots')
