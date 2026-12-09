@@ -266,12 +266,13 @@ function MobileApp() {
       canViewFinance
         ? fetchSchoolInvoices(session.user.id, activeSchool.id, activeRole === 'parent' ? activeStudent?.id : null)
         : Promise.resolve({ data: [], fromCache: false, error: null }),
-      fetchNotificationPrefs(session.user.id, activeSchool.id),
+      fetchNotificationPrefs(session.user.id, activeSchool.id).catch(() => null),
     ]);
 
     setMessages(msgRes.data);
     setInvoices(invRes.data);
-    setNotifPrefs(prefsRes);
+    setNotifPrefs(prefsRes ?? DEFAULT_PREFS);
+    if (!prefsRes) setPrefsFeedback('Préférences indisponibles. Rechargez avant de modifier.');
 
     let anyFromCache = msgRes.fromCache || invRes.fromCache;
     let firstError = msgRes.error ?? invRes.error;
@@ -416,7 +417,11 @@ function MobileApp() {
   const handleSavePrefs = async () => {
     if (!session || !activeSchool) return;
     setPrefsFeedback(null);
-    const { error } = await saveNotificationPrefs(session.user.id, activeSchool.id, notifPrefs);
+    const start=notifPrefs.quiet_hours_start?.trim()||null;
+    const end=notifPrefs.quiet_hours_end?.trim()||null;
+    const valid=(v:string)=>/^([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$/.test(v);
+    if ((start===null)!==(end===null)||(start&&!valid(start))||(end&&!valid(end))) {setPrefsFeedback('Heures calmes : saisir deux heures HH:mm ou laisser les deux vides.');return;}
+    const { error } = await saveNotificationPrefs(session.user.id, activeSchool.id, {...notifPrefs,quiet_hours_start:start,quiet_hours_end:end});
     setPrefsFeedback(error ?? ml.context.prefsSaved);
   };
 
@@ -1200,7 +1205,7 @@ function MobileApp() {
                       ['homework_enabled', ml.context.notifHomework],
                       ['finance_enabled', ml.context.notifFinance],
                       ['messages_enabled', ml.context.notifMessages],
-                    ] as Array<[keyof MobileNotificationPrefs, string]>
+                    ] as Array<[Exclude<keyof MobileNotificationPrefs, 'quiet_hours_start' | 'quiet_hours_end'>, string]>
                   ).map(([key, label]) => (
                     <View key={key} style={[styles.switchRow, { flexDirection: rowDir }]}>
                       <Text style={[styles.itemTitle, textAlignStyle]}>{label}</Text>
@@ -1214,6 +1219,9 @@ function MobileApp() {
                     </View>
                   ))}
 
+                  <Text style={styles.itemTitle}>Heures calmes (Maroc, HH:mm)</Text>
+                  <TextInput style={styles.input} placeholder="22:00" value={notifPrefs.quiet_hours_start?.slice(0,5) ?? ''} onChangeText={v=>setNotifPrefs(p=>({...p,quiet_hours_start:v}))}/>
+                  <TextInput style={styles.input} placeholder="07:00" value={notifPrefs.quiet_hours_end?.slice(0,5) ?? ''} onChangeText={v=>setNotifPrefs(p=>({...p,quiet_hours_end:v}))}/>
                   {prefsFeedback ? (
                     <Text style={[styles.infoText, textAlignStyle]}>{prefsFeedback}</Text>
                   ) : null}
