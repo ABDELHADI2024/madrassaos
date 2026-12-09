@@ -1,4 +1,4 @@
-'use server';
+successfully downloaded text file (SHA: 3e3e5af4bacae4b1986a47e656a3881157c46657)'use server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
@@ -15,29 +15,33 @@ const reportCardSchema = z.object({
   academic_year_id: z.string().uuid(),
 });
 
-export async function generateReportCard(formData: FormData) {
-  const school_id = field(formData, 'school_id');
-  const academic_year_id = field(formData, 'academic_year_id');
+type ReportCardArgs = {
+  school_id: string;
+  academic_year_id: string;
+  student_id: string;
+  class_id: string;
+  term: number;
+};
 
-  await requireSchoolPermission(school_id, 'grades.read');
-  const db = await createSupabaseServerClient();
-  const { data: { user } } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
+type ReportCardResult = { ok: boolean; error?: string };
 
-  const parsed = reportCardSchema.safeParse({
-    student_id: field(formData, 'student_id'),
-    class_id: field(formData, 'class_id'),
-    term: field(formData, 'term'),
-    academic_year_id,
-  });
+type DbClient = Awaited<ReturnType<typeof createSupabaseServerClient>>;
 
-  if (!parsed.success) {
-    redirect('/school/grades/bulletins?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
-  }
+type AuthUser = { id: string };
 
-  const { student_id, class_id, term } = parsed.data;
+/**
+ * Core report-card generation, shared by single and bulk flows.
+ * Returns a result object instead of redirecting so bulk generation can
+ * continue per student and report real success/failure counts.
+ */
+async function runReportCardGeneration(
+  db: DbClient,
+  user: AuthUser,
+  args: ReportCardArgs
+): Promise<ReportCardResult> {
+  const { school_id, academic_year_id, student_id, class_id, term } = args;
 
-  // Get all evaluations for this class/term
+  // Get all locked summative evaluations for this class/term
   const { data: evaluations, error: evalError } = await db
     .from('evaluations')
     .select('*')
@@ -49,20 +53,23 @@ export async function generateReportCard(formData: FormData) {
     .eq('is_formative', false);
 
   if (evalError) {
-    redirect('/school/grades/bulletins?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=Failed+to+fetch+evaluations');
+    return { ok: false, error: 'Failed to fetch evaluations' };
   }
 
-  // Get grade entries for this student
-  const { data: gradeEntries, error: gradeError } = await db
+  const evaluationIds = evaluations?.map(e => e.id) || [];
+
+  // Single fetch for all grade entries of these evaluations (avoids N+1 queries)
+  const { data: allEntries, error: gradeError } = await db
     .from('grade_entries')
     .select('*')
     .eq('school_id', school_id)
-    .eq('student_id', student_id)
-    .in('evaluation_id', evaluations?.map(e => e.id) || []);
+    .in('evaluation_id', evaluationIds);
 
   if (gradeError) {
-    redirect('/school/grades/bulletins?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=Failed+to+fetch+grades');
+    return { ok: false, error: 'Failed to fetch grades' };
   }
+
+  const entriesFor = (sid: string) => (allEntries ?? []).filter(ge => ge.student_id === sid);
 
   // Get subject coefficients
   const { data: coefficients } = await db
@@ -72,11 +79,12 @@ export async function generateReportCard(formData: FormData) {
 
   const coeffMap = new Map(coefficients?.map(c => [c.subject_id, c.coefficient]) || []);
 
-  // Compute subject averages
+  // Compute subject averages for the target student
+  const gradeEntries = entriesFor(student_id);
   const subjectAverages: { subjectId: string; average: number | null; coefficient: number }[] = [];
-  
+
   for (const evalItem of evaluations || []) {
-    const subjectEntries = gradeEntries?.filter(ge => ge.evaluation_id === evalItem.id) || [];
+    const subjectEntries = gradeEntries.filter(ge => ge.evaluation_id === evalItem.id);
     const avg = computeSubjectAverage(subjectEntries, [evalItem], student_id);
     if (avg !== null) {
       subjectAverages.push({
@@ -99,21 +107,15 @@ export async function generateReportCard(formData: FormData) {
 
   const studentIds = classStudents?.map(e => e.student_id) || [];
 
-  // Compute all student averages for ranking
+  // Compute all student averages for ranking (reuses the same fetched entries)
   const allAverages: { studentId: string; average: number | null }[] = [];
-  
-  for (const sid of studentIds) {
-    const { data: entries } = await db
-      .from('grade_entries')
-      .select('*')
-      .eq('school_id', school_id)
-      .eq('student_id', sid)
-      .in('evaluation_id', evaluations?.map(e => e.id) || []);
 
+  for (const sid of studentIds) {
+    const entries = entriesFor(sid);
     const subjAvgs: { subjectId: string; average: number | null; coefficient: number }[] = [];
-    
+
     for (const evalItem of evaluations || []) {
-      const subjectEntries = entries?.filter(ge => ge.evaluation_id === evalItem.id) || [];
+      const subjectEntries = entries.filter(ge => ge.evaluation_id === evalItem.id);
       const avg = computeSubjectAverage(subjectEntries, [evalItem], sid);
       if (avg !== null) {
         subjAvgs.push({
@@ -123,7 +125,7 @@ export async function generateReportCard(formData: FormData) {
         });
       }
     }
-    
+
     const genAvg = computeGeneralAverage(subjAvgs);
     allAverages.push({ studentId: sid, average: genAvg });
   }
@@ -195,8 +197,37 @@ export async function generateReportCard(formData: FormData) {
       payload,
     });
 
+  if (error) {
+    return { ok: false, error: error.message };
+  }
+
+  return { ok: true };
+}
+
+export async function generateReportCard(formData: FormData) {
+  const school_id = field(formData, 'school_id');
+  const academic_year_id = field(formData, 'academic_year_id');
+
+  await requireSchoolPermission(school_id, 'grades.read');
+  const db = await createSupabaseServerClient();
+  const { data: { user } } = await db.auth.getUser();
+  if (!user) redirect('/auth/login');
+
+  const parsed = reportCardSchema.safeParse({
+    student_id: field(formData, 'student_id'),
+    class_id: field(formData, 'class_id'),
+    term: field(formData, 'term'),
+    academic_year_id,
+  });
+
+  if (!parsed.success) {
+    redirect('/school/grades/bulletins?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
+  }
+
+  const result = await runReportCardGeneration(db, user, parsed.data);
+
   revalidatePath('/school/grades/bulletins');
-  redirect('/school/grades/bulletins?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
+  redirect('/school/grades/bulletins?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (result.ok ? '&saved=1' : '&error=' + encodeURIComponent(result.error ?? 'generation_failed')));
 }
 
 export async function publishReportCard(formData: FormData) {
@@ -220,14 +251,25 @@ export async function publishReportCard(formData: FormData) {
 }
 
 export async function bulkGenerateReportCards(formData: FormData) {
+  const school_id = field(formData, 'school_id');
+  const academic_year_id = field(formData, 'academic_year_id');
+
+  // Same permission as single generation: bulk must not be a privilege bypass
+  await requireSchoolPermission(school_id, 'grades.read');
   const db = await createSupabaseServerClient();
   const { data: { user } } = await db.auth.getUser();
   if (!user) redirect('/auth/login');
 
-  const school_id = field(formData, 'school_id');
-  const academic_year_id = field(formData, 'academic_year_id');
   const class_id = field(formData, 'class_id');
-  const term = Number(field(formData, 'term'));
+  const parsed = reportCardSchema
+    .omit({ student_id: true })
+    .safeParse({ class_id, term: field(formData, 'term'), academic_year_id, student_id: crypto.randomUUID() });
+
+  if (!class_id || !parsed.success) {
+    redirect('/school/grades/bulletins?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=' + encodeURIComponent('Paramètres de génération invalides'));
+  }
+
+  const term = parsed.data.term;
 
   // Get all enrolled students in class
   const { data: enrollments } = await db
@@ -242,22 +284,26 @@ export async function bulkGenerateReportCards(formData: FormData) {
 
   let success = 0;
   let failed = 0;
+  const failures: string[] = [];
 
   for (const enr of enrollments) {
     try {
-      // Reuse single student logic
-      const formData = new FormData();
-      formData.append('school_id', school_id);
-      formData.append('academic_year_id', academic_year_id);
-      formData.append('student_id', enr.student_id);
-      formData.append('class_id', class_id);
-      formData.append('term', String(term));
-      
-      // Call internal function logic directly
-      // ... (simplified for now)
-      success++;
+      const result = await runReportCardGeneration(db, user, {
+        school_id,
+        academic_year_id,
+        student_id: enr.student_id,
+        class_id,
+        term,
+      });
+      if (result.ok) {
+        success++;
+      } else {
+        failed++;
+        failures.push(result.error ?? 'unknown');
+      }
     } catch {
       failed++;
+      failures.push('exception');
     }
   }
 
