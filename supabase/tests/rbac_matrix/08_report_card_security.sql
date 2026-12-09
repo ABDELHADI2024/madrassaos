@@ -67,8 +67,7 @@ BEGIN
   END IF;
 END $$;
 
--- 5. The RPC must refuse NULL actor / identity mismatch: structural check that
---    the function body performs the comparison (anti-spoofing control).
+-- 5. Generation RPC body must enforce identity, permission and advisory lock.
 DO $$
 DECLARE body text;
 BEGIN
@@ -81,5 +80,29 @@ BEGIN
      OR body NOT ILIKE '%pg_advisory_xact_lock%'
      OR body NOT ILIKE '%PERMISSION_DENIED%' THEN
     RAISE EXCEPTION 'EC-016: report-card RPC is missing identity/permission/lock controls';
+  END IF;
+END $$;
+
+-- 6. Publish RPC must exist, deny anon, require grades.validate in body.
+DO $$
+DECLARE body text;
+BEGIN
+  IF to_regprocedure('public.sms_publish_report_card_snapshot(uuid,uuid,uuid)') IS NULL THEN
+    RAISE EXCEPTION 'EC-016: publish report-card RPC missing';
+  END IF;
+  IF has_function_privilege('anon', 'public.sms_publish_report_card_snapshot(uuid,uuid,uuid)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'EC-016: anon can execute publish report-card RPC';
+  END IF;
+  IF NOT has_function_privilege('authenticated', 'public.sms_publish_report_card_snapshot(uuid,uuid,uuid)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'EC-016: authenticated lacks EXECUTE on publish RPC';
+  END IF;
+  SELECT pg_get_functiondef(p.oid) INTO body
+    FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+   WHERE n.nspname = 'public'
+     AND p.proname = 'sms_publish_report_card_snapshot';
+  IF body NOT ILIKE '%grades.validate%'
+     OR body NOT ILIKE '%ACTOR_IDENTITY_MISMATCH%'
+     OR body NOT ILIKE '%SNAPSHOT_NOT_FOUND_OR_DENIED%' THEN
+    RAISE EXCEPTION 'EC-016: publish RPC missing validate/identity/zero-row controls';
   END IF;
 END $$;

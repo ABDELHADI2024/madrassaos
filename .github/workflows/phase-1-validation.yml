@@ -53,12 +53,14 @@ jobs:
             'supabase/baseline/00_missing_tables_stub.sql',
             'supabase/migrations/20261208120000_p0_webhook_secret_column_acl.sql',
             'supabase/migrations/20261208123000_p0_student_request_identity_immutable.sql',
+            'supabase/migrations/20261209150000_p0_report_card_publish_rpc.sql',
             'supabase/tests/rbac_matrix/00_helpers.sql',
             'supabase/tests/rbac_matrix/01_catalog_privileges.sql',
             'supabase/tests/rbac_matrix/02_cross_school_denials.sql',
             'supabase/tests/rbac_matrix/03_profile_select_boundaries.sql',
             'supabase/tests/rbac_matrix/04_actor_profiles.sql',
             'supabase/tests/rbac_matrix/05_webhook_rpc_access.sql',
+            'supabase/tests/rbac_matrix/08_report_card_security.sql',
             'supabase/tests/sec_eleve_functional/bootstrap.sql',
             'supabase/tests/sec_eleve_functional/webhook_confidentiality.sql',
             'supabase/tests/sec_eleve_functional/c01_c03_identity_immutability.sql',
@@ -91,7 +93,6 @@ jobs:
           supabase init
           test -s supabase/config.toml
 
-          # Configure PostgreSQL 17 explicitly
           python3 - <<'PY'
           import re
           import tomllib
@@ -117,7 +118,6 @@ jobs:
           print("PostgreSQL 17 configuration verified")
           PY
 
-          # Verify no historical migrations are present
           test -z "$(find supabase/migrations -type f -name '*.sql' 2>/dev/null || :)"
 
       - name: Start isolated Supabase stack
@@ -135,11 +135,8 @@ jobs:
       - name: Execute strict SQL preflight
         run: |
           set -euo pipefail
-
           SQL_FILE="$GITHUB_WORKSPACE/supabase/tests/factory_preflight.sql"
-
           test -s "$SQL_FILE"
-
           psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -X -v ON_ERROR_STOP=1 \
             -f "$SQL_FILE" \
             2>&1 | tee preflight-results.txt
@@ -149,28 +146,29 @@ jobs:
         run: |
           set -euo pipefail
           DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
-          psql "$DSN" -X -v ON_ERROR_STOP=1 --single-transaction -f supabase/live-baseline/restore-dev-v2.sql
+          psql "$DSN" -X -v ON_ERROR_STOP=1 --single-transaction -f "$GITHUB_WORKSPACE/supabase/live-baseline/restore-dev-v2.sql"
       - name: Replay verified post-checkpoint migrations
         run: |
           set -euo pipefail
           DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
-          PLAN=supabase/baseline/verified-post-checkpoint.txt
+          PLAN="$GITHUB_WORKSPACE/supabase/baseline/verified-post-checkpoint.txt"
           if [ ! -s "$PLAN" ]; then
             echo '::error::No verified snapshot-to-migration reconciliation plan; historical replay is blocked.'
             exit 1
           fi
-          python3 - "$PLAN" <<'PY'
+          python3 - "$PLAN" "$GITHUB_WORKSPACE" <<'PY'
           import sys, re
           from pathlib import Path
-          entries = Path(sys.argv[1]).read_text().splitlines()
+          plan, root = Path(sys.argv[1]), Path(sys.argv[2])
+          entries = plan.read_text().splitlines()
           assert entries and entries == sorted(set(entries)), 'Invalid migration order or duplicate'
           for entry in entries:
               assert re.fullmatch(r'[0-9]{14}_[A-Za-z0-9_-]+\.sql', entry), entry
-              assert (Path('supabase/migrations') / entry).is_file(), entry
+              assert (root / 'supabase/migrations' / entry).is_file(), entry
           PY
           while IFS= read -r migration || [ -n "$migration" ]; do
             echo "==> $migration"
-            psql "$DSN" -X -v ON_ERROR_STOP=1 -f "supabase/migrations/$migration"
+            psql "$DSN" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/$migration"
           done < "$PLAN"
       - name: Execute catalog, ACL and RBAC matrix tests
         run: |
@@ -184,25 +182,26 @@ jobs:
             supabase/tests/rbac_matrix/02_cross_school_denials.sql \
             supabase/tests/rbac_matrix/03_profile_select_boundaries.sql \
             supabase/tests/rbac_matrix/05_webhook_rpc_access.sql \
+            supabase/tests/rbac_matrix/08_report_card_security.sql \
             supabase/tests/sec_eleve_functional/webhook_confidentiality.sql \
             supabase/tests/sec_eleve_functional/c01_c03_identity_immutability.sql
           do
             echo "==> $file"
-            psql "$DSN" -X -v ON_ERROR_STOP=1 -c "SET madrassaos.isolated_test = 'on'" -f "$file"
+            psql "$DSN" -X -v ON_ERROR_STOP=1 -c "SET madrassaos.isolated_test = 'on'" -f "$GITHUB_WORKSPACE/$file"
           done
       - name: Execute functional student security tests (LOT B bootstrap + T01-T12 + C01-C03)
         run: |
           set -euo pipefail
           DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+          WS="$GITHUB_WORKSPACE"
           COMMON=(-X -v ON_ERROR_STOP=1 -c "SET madrassaos.isolated_test = 'on'")
           echo '==> bootstrap.sql'
-          psql "$DSN" "${COMMON[@]}" -f supabase/tests/sec_eleve_functional/bootstrap.sql
-          # Alimente les variables psql (\set school <uuid> ...) des fixtures
+          psql "$DSN" "${COMMON[@]}" -f "$WS/supabase/tests/sec_eleve_functional/bootstrap.sql"
           psql "$DSN" -X -At -c \
             "SELECT '\\set ' || key || ' ' || id FROM public.sec_bootstrap_ids ORDER BY key" \
             > /tmp/sec_ids.psql
           echo '==> fixtures.sql'
-          cat /tmp/sec_ids.psql supabase/tests/sec_eleve_functional/fixtures.sql \
+          cat /tmp/sec_ids.psql "$WS/supabase/tests/sec_eleve_functional/fixtures.sql" \
             | psql "$DSN" "${COMMON[@]}" -f -
           for file in \
             supabase/tests/sec_eleve_functional/t01_t06.sql \
@@ -211,7 +210,7 @@ jobs:
             supabase/tests/rbac_matrix/04_actor_profiles.sql
           do
             echo "==> $file"
-            cat /tmp/sec_ids.psql "$file" | psql "$DSN" "${COMMON[@]}" -f -
+            cat /tmp/sec_ids.psql "$WS/$file" | psql "$DSN" "${COMMON[@]}" -f -
           done
       - name: Collect failure diagnostics
         if: failure()
