@@ -1,3 +1,4 @@
+20261129180000_v4_01_security_core.sql
 20261203000000_p1_cash_reconciliation.sql
 20261203013000_notif_owner_policy_fix.sql
 20261203040000_harden_remaining_secdef_functions.sql
