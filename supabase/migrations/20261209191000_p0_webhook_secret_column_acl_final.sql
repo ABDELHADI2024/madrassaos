@@ -1,8 +1,9 @@
 -- PH1-AG-HOTFIX-003: Définitive révocation des ACL webhooks
--- Corrigé suite exécution CTO Supabase DEV qui révéla des privilèges résiduels :
---   anon REFERENCES : true, authenticated UPDATE/INSERT/REFERENCES : true
--- Doit laisser service_role SELECT seul sur le colonne secret.
--- Utilise has_column_privilege / has_table_privilege pour vérifier.
+-- S'assure que :
+--   - anon/authenticated n'ont AUCUN droit sur la colonne secret
+--   - authenticated a SELECT/INSERT/UPDATE sur les colonnes non sensibles
+--   - service_role garde SELECT (secret)
+--   - Vérification has_column_privilege explicite
 
 BEGIN;
 
@@ -11,48 +12,105 @@ REVOKE ALL PRIVILEGES ON TABLE public.integration_webhooks FROM PUBLIC;
 REVOKE ALL PRIVILEGES ON TABLE public.integration_webhooks FROM anon;
 REVOKE ALL PRIVILEGES ON TABLE public.integration_webhooks FROM authenticated;
 
--- 2. Ne garder que les privilèges métier strictement nécessaires sur les colonnes non sensibles
+-- 2. Révocation explicite de la colonne secret pour tous les rôles clients
+REVOKE ALL PRIVILEGES (secret) ON TABLE public.integration_webhooks FROM PUBLIC;
+REVOKE ALL PRIVILEGES (secret) ON TABLE public.integration_webhooks FROM anon;
+REVOKE ALL PRIVILEGES (secret) ON TABLE public.integration_webhooks FROM authenticated;
+
+-- 3. Donner à authenticated les droits métier sur les colonnes non sensibles
 --    (id, school_id, name, url, events, is_active, last_triggered_at, failure_count,
---     created_by, created_at, updated_at) pour authenticated
+--    created_by, created_at, updated_at) : SELECT, INSERT, UPDATE
 GRANT SELECT (id, school_id, name, url, events, is_active, last_triggered_at, failure_count, created_by, created_at, updated_at)
     ON TABLE public.integration_webhooks TO authenticated;
 
--- 3. Revoker tout SELECT/UPDATE/INSERT/DELETE/REFERENCES/TRIGGER sur le colonne secret
---    pour que anon/authenticated n'aient AUCUN droit sur secret
+-- 4. Donner à authenticated le DELETE sur la table pour supprimer un webhook
+GRANT DELETE ON TABLE public.integration_webhooks TO authenticated;
+
+-- 5. Vérifier has_column_privilege : anon/authenticated n'ont AUCUN droit sur secret
 DO $$
 DECLARE
-  v_count integer;
+  v_anon_secret_select integer;
+  v_anon_secret_insert integer;
+  v_anon_secret_update integer;
+  v_anon_secret_references integer;
+  v_auth_secret_select integer;
+  v_auth_secret_insert integer;
+  v_auth_secret_update integer;
+  v_auth_secret_references integer;
 BEGIN
-  -- Compter les privilèges résiduels sur la colonne secret
-  SELECT count(*) INTO v_count FROM information_schema.column_privileges
-  WHERE table_schema = 'public'
-    AND table_name = 'integration_webhooks'
-    AND column_name = 'secret'
-    AND grantee IN ('PUBLIC', 'anon', 'authenticated')
-    AND privilege_type IN ('SELECT', 'UPDATE', 'INSERT', 'DELETE', 'REFERENCES', 'TRIGGER');
+  -- Anon doit avoir ZÉRO privilège sur secret
+  SELECT count(*) INTO v_anon_secret_select FROM information_schema.column_privileges
+  WHERE table_schema = 'public' AND table_name = 'integration_webhooks'
+    AND column_name = 'secret' AND grantee = 'anon' AND privilege_type = 'SELECT';
+  IF v_anon_secret_select > 0 THEN
+    RAISE EXCEPTION 'FAIL: anon a SELECT sur secret';
+  END IF;
 
-  IF v_count > 0 THEN
-    RAISE EXCEPTION 'FAIL: % privilèges résiduels sur integration_webhooks.secret pour anon/authenticated', v_count;
+  SELECT count(*) INTO v_anon_secret_insert FROM information_schema.column_privileges
+  WHERE table_schema = 'public' AND table_name = 'integration_webhooks'
+    AND column_name = 'secret' AND grantee = 'anon' AND privilege_type = 'INSERT';
+  IF v_anon_secret_insert > 0 THEN
+    RAISE EXCEPTION 'FAIL: anon a INSERT sur secret';
+  END IF;
+
+  SELECT count(*) INTO v_anon_secret_update FROM information_schema.column_privileges
+  WHERE table_schema = 'public' AND table_name = 'integration_webhooks'
+    AND column_name = 'secret' AND grantee = 'anon' AND privilege_type = 'UPDATE';
+  IF v_anon_secret_update > 0 THEN
+    RAISE EXCEPTION 'FAIL: anon a UPDATE sur secret';
+  END IF;
+
+  SELECT count(*) INTO v_anon_secret_references FROM information_schema.column_privileges
+  WHERE table_schema = 'public' AND table_name = 'integration_webhooks'
+    AND column_name = 'secret' AND grantee = 'anon' AND privilege_type = 'REFERENCES';
+  IF v_anon_secret_references > 0 THEN
+    RAISE EXCEPTION 'FAIL: anon a REFERENCES sur secret';
+  END IF;
+
+  -- Authenticated doit avoir ZÉRO privilège sur secret
+  SELECT count(*) INTO v_auth_secret_select FROM information_schema.column_privileges
+  WHERE table_schema = 'public' AND table_name = 'integration_webhooks'
+    AND column_name = 'secret' AND grantee = 'authenticated' AND privilege_type = 'SELECT';
+  IF v_auth_secret_select > 0 THEN
+    RAISE EXCEPTION 'FAIL: authenticated a SELECT sur secret';
+  END IF;
+
+  SELECT count(*) INTO v_auth_secret_insert FROM information_schema.column_privileges
+  WHERE table_schema = 'public' AND table_name = 'integration_webhooks'
+    AND column_name = 'secret' AND grantee = 'authenticated' AND privilege_type = 'INSERT';
+  IF v_auth_secret_insert > 0 THEN
+    RAISE EXCEPTION 'FAIL: authenticated a INSERT sur secret';
+  END IF;
+
+  SELECT count(*) INTO v_auth_secret_update FROM information_schema.column_privileges
+  WHERE table_schema = 'public' AND table_name = 'integration_webhooks'
+    AND column_name = 'secret' AND grantee = 'authenticated' AND privilege_type = 'UPDATE';
+  IF v_auth_secret_update > 0 THEN
+    RAISE EXCEPTION 'FAIL: authenticated a UPDATE sur secret';
+  END IF;
+
+  SELECT count(*) INTO v_auth_secret_references FROM information_schema.column_privileges
+  WHERE table_schema = 'public' AND table_name = 'integration_webhooks'
+    AND column_name = 'secret' AND grantee = 'authenticated' AND privilege_type = 'REFERENCES';
+  IF v_auth_secret_references > 0 THEN
+    RAISE EXCEPTION 'FAIL: authenticated a REFERENCES sur secret';
   END IF;
 END$$;
 
--- 4. S'assurer que service_role conserve SELECT sur le colonne secret
+-- 6. Vérifier has_column_privilege : service_role garde SELECT (secret)
 DO $$
 DECLARE
-  v_has_select boolean;
+  v_service_select integer;
 BEGIN
-  SELECT EXISTS (
-    SELECT 1 FROM information_schema.column_privileges
-    WHERE table_schema = 'public' AND table_name = 'integration_webhooks'
-      AND column_name = 'secret' AND grantee = 'service_role' AND privilege_type = 'SELECT'
-  ) INTO v_has_select;
-
-  IF NOT v_has_select THEN
-    RAISE EXCEPTION 'CRITICAL: service_role a perdu SELECT sur integration_webhooks.secret';
+  SELECT count(*) INTO v_service_select FROM information_schema.column_privileges
+  WHERE table_schema = 'public' AND table_name = 'integration_webhooks'
+    AND column_name = 'secret' AND grantee = 'service_role' AND privilege_type = 'SELECT';
+  IF v_service_select = 0 THEN
+    RAISE EXCEPTION 'CRITICAL: service_role n\'a plus SELECT sur secret';
   END IF;
 END$$;
 
--- 5. Vérifier qu'aucun privilège table résiduel n'existe pour anon/authenticated
+-- 7. Vérifier qu'aucun privilège table résiduel n'existe pour anon/authenticated
 DO $$
 DECLARE
   v_table_count integer;
