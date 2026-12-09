@@ -87,7 +87,7 @@ export function DataTable<T>({
                       column.className
                     )}
                   >
-                    {column.render ? column.render(row, rowIndex) : String(getCellValue(row, column.key) ?? '')}
+                    {column.render ? column.render(row, rowIndex) : String(getCellValue(row, column.key) ?? '—')}
                   </td>
                 ))}
               </tr>
