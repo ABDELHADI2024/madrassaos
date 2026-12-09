@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: 17a4acdb4bcf789ba9d82616446fe20d8b873ec5)successfully downloaded text file (SHA: b61a4d7f66d2aa485118bdb9162af98b52fb5694)successfully downloaded text file (SHA: 3e3e5af4bacae4b1986a47e656a3881157c46657)'use server';
+'use server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
