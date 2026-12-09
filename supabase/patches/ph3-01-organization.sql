@@ -26,7 +26,7 @@ begin
    ) then raise exception 'ORG_CYCLE'; end if;
  else
    if not exists(select 1 from public.hr_employees e where e.id=new.employee_id and e.school_id=new.school_id) then raise exception 'ORG_EMPLOYEE_SCOPE'; end if;
-   if not exists(select 1 from public.school_org_positions p where p.id=new.position_id and p.school_id=new.school_id and p.active) then raise exception 'ORG_POSITION_INACTIVE'; end if;
+   if tg_op = 'INSERT' and not exists(select 1 from public.school_org_positions p where p.id=new.position_id and p.school_id=new.school_id and p.active) then raise exception 'ORG_POSITION_INACTIVE'; end if;
    if exists(select 1 from public.school_org_assignments a where a.school_id=new.school_id and a.position_id=new.position_id and a.employee_id=new.employee_id and a.id<>new.id and daterange(a.starts_on,a.ends_on,'[]') && daterange(new.starts_on,new.ends_on,'[]')) then raise exception 'ORG_ASSIGNMENT_OVERLAP'; end if;
  end if;
  return new;
