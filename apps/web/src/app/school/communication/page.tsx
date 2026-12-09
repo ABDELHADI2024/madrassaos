@@ -1,3 +1,4 @@
+import { saveCalendarEvent } from './ph3-actions';
 import { requireSchoolContext } from '@/lib/school-context';
 import { getEffectivePermissionsForUser, hasEffectivePermission } from '@/lib/rbac';
 import Link from 'next/link';
@@ -45,6 +46,7 @@ export default async function CommunicationPage({
     ctx.db.from('classes').select('id, name').eq('school_id', schoolId).order('name'),
   ]);
 
+  const calendar=await ctx.db.from('school_calendar_events').select('id,title,event_date,description,cancelled').eq('school_id',schoolId).order('event_date');
   const classMap = new Map((classes ?? []).map((c) => [c.id, c.name]));
   const input = 'w-full rounded-lg border border-[#DCE4ED] px-3 py-2 text-sm';
 
@@ -197,6 +199,9 @@ export default async function CommunicationPage({
           {(tasks ?? []).length === 0 && <p className="text-sm text-slate-400">Aucune tâche.</p>}
         </section>
       </div>
+      <section className="rounded-xl border bg-white p-5 space-y-3"><h2 className="font-semibold">Calendrier interne de l’établissement</h2>{calendar.error&&<p role="alert">Calendrier indisponible.</p>}
+{canSend&&<form action={saveCalendarEvent} className="grid gap-2 sm:grid-cols-2"><input type="hidden" name="school_id" value={schoolId}/><label>Titre<input name="title" required maxLength={160} className={input}/></label><label>Date<input name="date" type="date" required className={input}/></label><label>Description<textarea name="description" maxLength={2000} className={input}/></label><button className="rounded bg-[#087F78] text-white p-2">Créer l’événement</button></form>}
+{(calendar.data??[]).map(e=><div key={e.id} className="rounded border p-3"><p>{e.event_date} · {e.title} {e.cancelled?'— Annulé':''}</p><p>{e.description}</p>{canSend&&!e.cancelled&&<form action={saveCalendarEvent}><input type="hidden" name="school_id" value={schoolId}/><input type="hidden" name="id" value={e.id}/><button className="underline">Annuler</button></form>}</div>)}</section>
     </div>
   );
 }
