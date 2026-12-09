@@ -29,3 +29,14 @@ Dashboard : code publié, pas de nouvelle migration nécessaire.
 - Compléter les écarts du catalogue et PH3-09/10, recette navigateur quatre espaces.
 - Ne pas fusionner main ni déployer production avant validation PH1 + PH3 et autorisation.
 Aucune certification à 100 %. Aucun changement graphique demandé.
+
+## Contre-audit PH3-09 et PH3-10
+DEV : cinq fonctions ph3_* SECURITY INVOKER, aucune exécution anon; trois RPC authentifiées, deux triggers non exécutables directement. Six nouvelles tables RLS actives, aucun privilège table anon, DELETE/TRUNCATE authentifié ou UPDATE school_id constaté. FAIL : exams et exam_sessions ont des privilèges anon et destructifs authentifiés, school_id modifiable; politiques ALL incluent teacher. massar_import_batches : privilèges destructifs authentifiés et school_id modifiable, politique ALL manager/staff, garde module permissive. Risque de contournement RPC, non testé HTTP. Correctifs ACL et invariants SQL à réconcilier avec PH1 avant déploiement.
+
+### Quatre espaces (inspection statique)
+- Plateforme : auth.getUser et is_platform_admin avant requêtes; erreurs des requêtes et pagination globale à traiter.
+- Groupe : contexte authentifié, RPC consolidation; fallback de lignes à zéro supprimé, alerte ajoutée. Les totaux vides doivent encore être masqués en cas d'erreur; contrôle groupe et refus explicite d'identifiant non autorisé à tester.
+- Établissement : /school conserve school/year vers dashboard; vérification des permissions et colonnes du dashboard encore requise.
+- Famille/élève : identité et contexte présents; parent paiements/justificatifs filtrés seulement par école, risque de mélange entre enfants; année et fallback classe historique à corriger avec PH1. Élève : année active et classe historique à réconcilier avec PH1. Aucun test navigateur ou JWT exécuté.
+
+PH3-09 : audit catalogue exécuté, FAIL sur trois tables, non clôturé. PH3-10 : inspection statique et correction partielle, non clôturé. PH3-11 : rapport actualisé, NO GO fusion. Aucune écriture DEV dans cette intervention.
