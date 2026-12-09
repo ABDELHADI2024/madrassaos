@@ -43,7 +43,7 @@ export default async function PlatformPage({
 }) {
   const q = await searchParams;
   const tabs = [{id:'schools',label:'Établissements'},{id:'offers',label:'Offres & Quotas'},{id:'billing',label:'Abonnements & Factures'},{id:'prospects',label:'Prospects'}] as const;
-  const activeTab = tabs.find(t => t.id === q.tab)?.id ?? (q.prospect || q.stage ? 'prospects' : 'schools');
+  const activeTab = tabs.find(t => t.id === q.tab)?.id ?? (q.prospect || q.stage || q.saved?.startsWith('prospect') ? 'prospects' : q.saved?.startsWith('agreement') ? 'offers' : q.saved === 'subscription' || q.saved === 'payment' ? 'billing' : 'schools');
   const db = await createSupabaseServerClient();
   const { data: { user } } = await db.auth.getUser();
   if (!user) redirect('/auth/login');
@@ -136,7 +136,7 @@ export default async function PlatformPage({
         </div>
         <div className="rounded-xl border border-[#DCE4ED] bg-white p-5">
           <p className="text-xs font-medium text-slate-500">Encaissements SaaS</p>
-          <p className="mt-1 text-2xl font-bold text-[#10243A]">{formatMoneyCents(totalSaasPaidCents)}</p>
+          <p className="mt-1 text-2xl font-bold text-[#10243A]"><bdi dir="auto">{formatMoneyCents(totalSaasPaidCents)}</bdi></p>
         </div>
         <div className="rounded-xl border border-[#DCE4ED] bg-white p-5">
           <p className="text-xs font-medium text-slate-500">Tickets support ouverts</p>
@@ -208,7 +208,7 @@ export default async function PlatformPage({
                         <option value="">Indépendant (sans groupe)</option>
                         {(schoolGroups ?? []).map((g) => (
                           <option key={g.id} value={g.id}>
-                            <bdi dir="auto">{g.code ?? '—'}</bdi> · {g.name}
+                            {g.code ?? '—'} · {g.name}
                           </option>
                         ))}
                       </select>
@@ -428,7 +428,7 @@ export default async function PlatformPage({
                 <div>
                   <span className="font-semibold text-[#10243A]">{a.reference ?? a.id}</span>
                   {' · '}
-                  <span>{formatMoneyCents(a.agreed_amount_cents)}</span>
+                  <span><bdi dir="auto">{formatMoneyCents(a.agreed_amount_cents, a.currency_code ?? 'MAD')}</bdi></span>
                   {' · '}
                   <span className="font-semibold uppercase text-[#087F78]">{a.status}</span>
                 </div>
@@ -471,7 +471,7 @@ export default async function PlatformPage({
               <select name="agreement_id" className={input}>
                 <option value="">Tarif standard de l&apos;offre</option>
                 {validatedAgreements.map((a) => (
-                  <option key={a.id} value={a.id}>{a.reference ?? a.id} · {formatMoneyCents(a.agreed_amount_cents)}</option>
+                  <option key={a.id} value={a.id}>{a.reference ?? a.id} · {formatMoneyCents(a.agreed_amount_cents, a.currency_code ?? 'MAD')}</option>
                 ))}
               </select>
             </label>
@@ -502,8 +502,8 @@ export default async function PlatformPage({
                   <tr key={inv.id}>
                     <td className="py-2 font-medium"><bdi dir="auto">{inv.invoice_number ?? '—'}</bdi></td>
                     <td>{schoolNameMap.get(inv.school_id) ?? '—'}</td>
-                    <td>{formatMoneyCents(inv.amount_cents)}</td>
-                    <td>{formatMoneyCents(inv.paid_cents)} ({inv.status})</td>
+                    <td><bdi dir="auto">{formatMoneyCents(inv.amount_cents)}</bdi></td>
+                    <td><bdi dir="auto">{formatMoneyCents(inv.paid_cents)}</bdi> ({inv.status})</td>
                     <td>
                       {inv.status !== 'paid' && inv.status !== 'cancelled' && inv.amount_cents > inv.paid_cents && (
                         <form action={recordSaasPayment} className="flex flex-wrap items-center gap-1">
