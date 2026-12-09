@@ -19,7 +19,7 @@ export async function saveAssignment(f: FormData) {
  const schoolId=uuid.parse(field(f,'school_id'));
  const {db,school}=await requireSchoolPermission(schoolId,'hr.manage');
  if(school.id!==schoolId) throw new Error('SCHOOL_MISMATCH');
- const date=z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+ const date=z.string().regex(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/);
  const id=field(f,'id');
  const ends_on=date.nullable().parse(field(f,'ends_on')||null);
  const result=id?await db.from('school_org_assignments').update({ends_on:date.parse(ends_on)}).eq('school_id',schoolId).eq('id',uuid.parse(id)).select('id').single():await db.from('school_org_assignments').insert({school_id:schoolId,position_id:uuid.parse(field(f,'position_id')),employee_id:uuid.parse(field(f,'employee_id')),starts_on:date.parse(field(f,'starts_on')),ends_on}).select('id').single();
