@@ -169,7 +169,7 @@ async function runReportCardGeneration(
       subjectAverages.push({
         subjectId: evalItem.subjectId,
         average: avg,
-        coefficient: coeffMap.get(evalItem.subject_id) || 1,
+        coefficient: coeffMap.get(evalItem.subjectId) || 1,
       });
     }
   }
@@ -199,9 +199,9 @@ async function runReportCardGeneration(
       const avg = computeSubjectAverage(subjectEntries, [evalItem], sid);
       if (avg !== null) {
         subjAvgs.push({
-          subjectId: evalItem.subject_id,
+          subjectId: evalItem.subjectId,
           average: avg,
-          coefficient: coeffMap.get(evalItem.subject_id) || 1,
+          coefficient: coeffMap.get(evalItem.subjectId) || 1,
         });
       }
     }
