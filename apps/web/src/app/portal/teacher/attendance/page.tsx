@@ -98,12 +98,12 @@ export default async function TeacherAttendancePage({
             <p className="text-sm text-slate-500">Aucun élève inscrit dans cette classe pour l’année sélectionnée.</p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm">
+              <table className="w-full text-start text-sm">
                 <thead className="border-b text-xs uppercase text-slate-500">
                   <tr>
-                    <th className="py-2 pr-3">Élève</th>
-                    <th className="py-2 pr-3">Statut</th>
-                    <th className="py-2 pr-3">Retard (min)</th>
+                    <th className="py-2 pe-3">Élève</th>
+                    <th className="py-2 pe-3">Statut</th>
+                    <th className="py-2 pe-3">Retard (min)</th>
                     <th className="py-2">Remarque</th>
                   </tr>
                 </thead>
@@ -112,10 +112,10 @@ export default async function TeacherAttendancePage({
                     const prev = attendanceMap.get(st.id);
                     return (
                       <tr key={st.id}>
-                        <td className="py-2.5 pr-3 font-medium">
+                        <td className="py-2.5 pe-3 font-medium">
                           {st.last_name} {st.first_name}
                         </td>
-                        <td className="py-2.5 pr-3">
+                        <td className="py-2.5 pe-3">
                           <select
                             name={`status_${st.id}`}
                             defaultValue={prev?.status ?? 'present'}
@@ -127,7 +127,7 @@ export default async function TeacherAttendancePage({
                             <option value="excused">Excusé</option>
                           </select>
                         </td>
-                        <td className="py-2.5 pr-3">
+                        <td className="py-2.5 pe-3">
                           <input
                             type="number"
                             min={0}
