@@ -249,7 +249,15 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE tablename = 'learning_objectives' AND policyname = 'School members can read learning_objectives') THEN
     CREATE POLICY "School members can read learning_objectives" ON public.learning_objectives
       FOR SELECT TO authenticated
-      USING (public.is_platform_admin() OR public.is_strict_school_owner(school_id) OR public.has_school_membership(school_id));
+      USING (
+        EXISTS (
+          SELECT 1 FROM public.programmes p
+           WHERE p.id = learning_objectives.programme_id
+             AND (public.is_platform_admin()
+                  OR public.is_strict_school_owner(p.school_id)
+                  OR public.has_school_membership(p.school_id))
+        )
+      );
   END IF;
 END $$;
 
@@ -258,8 +266,24 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE tablename = 'learning_objectives' AND policyname = 'School staff can manage learning_objectives') THEN
     CREATE POLICY "School staff can manage learning_objectives" ON public.learning_objectives
       FOR ALL TO authenticated
-      USING (public.is_platform_admin() OR public.is_strict_school_owner(school_id) OR public.has_school_role(school_id, ARRAY['director', 'pedagogic_director', 'school_admin', 'teacher']))
-      WITH CHECK (public.is_platform_admin() OR public.is_strict_school_owner(school_id) OR public.has_school_role(school_id, ARRAY['director', 'pedagogic_director', 'school_admin', 'teacher']));
+      USING (
+        EXISTS (
+          SELECT 1 FROM public.programmes p
+           WHERE p.id = learning_objectives.programme_id
+             AND (public.is_platform_admin()
+                  OR public.is_strict_school_owner(p.school_id)
+                  OR public.has_school_role(p.school_id, ARRAY['director', 'pedagogic_director', 'school_admin', 'teacher']))
+        )
+      )
+      WITH CHECK (
+        EXISTS (
+          SELECT 1 FROM public.programmes p
+           WHERE p.id = learning_objectives.programme_id
+             AND (public.is_platform_admin()
+                  OR public.is_strict_school_owner(p.school_id)
+                  OR public.has_school_role(p.school_id, ARRAY['director', 'pedagogic_director', 'school_admin', 'teacher']))
+        )
+      );
   END IF;
 END $$;
 
