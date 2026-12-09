@@ -21,3 +21,12 @@ export async function createExam(f:FormData){
  revalidatePath('/school/academics/exams');
  redirect('/school/academics/exams?school='+schoolId+(error?'&error=EXAM':'&saved=1'));
 }
+
+export async function generateExamSeating(f:FormData){
+ const schoolId=uuid.parse(field(f,'school_id'));
+ const {db,school}=await requireSchoolPermission(schoolId,'academics.manage');
+ if(school.id!==schoolId)throw new Error('SCHOOL_MISMATCH');
+ const {error}=await db.rpc('ph3_generate_exam_seating',{p_school:schoolId,p_exam:uuid.parse(field(f,'exam_id'))});
+ revalidatePath('/school/academics/exams');
+ redirect('/school/academics/exams?school='+schoolId+(error?'&error=SEATING':'&saved=1'));
+}
