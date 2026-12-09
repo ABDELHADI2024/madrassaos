@@ -44,11 +44,9 @@ describe('LOT-10 Teacher & Student Portals Domain', () => {
     expect(canStudentAccessHomework('cls-2', true, ['cls-1'])).toBe(false);
   });
 
-  it('treats null/undefined publication as denied when coerced by callers to false', () => {
-    // App layer must pass is_published === true only; domain receives boolean.
-    expect(canStudentAccessHomework('cls-1', Boolean(null), ['cls-1'])).toBe(false);
-    expect(canStudentAccessHomework('cls-1', Boolean(undefined), ['cls-1'])).toBe(false);
-    expect(canStudentAccessHomework('cls-1', null as unknown as boolean, ['cls-1'])).toBe(false);
+  it('denies null or undefined publication', () => {
+    expect(canStudentAccessHomework('cls-1', null, ['cls-1'])).toBe(false);
+    expect(canStudentAccessHomework('cls-1', undefined, ['cls-1'])).toBe(false);
   });
 
   it('only surfaces published or locked grades to students', () => {
@@ -69,16 +67,10 @@ describe('LOT-10 Teacher & Student Portals Domain', () => {
 
   it('validates grade entry bounds', () => {
     expect(
-      validatePortalGradeEntries(
-        [{ student_id: 's1', score: 21, special_status: 'numeric' }],
-        20
-      ).valid
+      validatePortalGradeEntries([{ student_id: 's1', score: 21, special_status: 'numeric' }], 20).valid
     ).toBe(false);
     expect(
-      validatePortalGradeEntries(
-        [{ student_id: 's1', score: 15, special_status: 'numeric' }],
-        20
-      ).valid
+      validatePortalGradeEntries([{ student_id: 's1', score: 15, special_status: 'numeric' }], 20).valid
     ).toBe(true);
   });
 });
