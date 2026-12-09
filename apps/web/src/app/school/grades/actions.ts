@@ -1,4 +1,4 @@
-successfully downloaded text file (SHA: 3e3e5af4bacae4b1986a47e656a3881157c46657)'use server';
+successfully downloaded text file (SHA: b61a4d7f66d2aa485118bdb9162af98b52fb5694)successfully downloaded text file (SHA: 3e3e5af4bacae4b1986a47e656a3881157c46657)'use server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
@@ -40,6 +40,26 @@ async function runReportCardGeneration(
   args: ReportCardArgs
 ): Promise<ReportCardResult> {
   const { school_id, academic_year_id, student_id, class_id, term } = args;
+
+  // Coherence guard: the student must be actively enrolled in this class,
+  // so a bulletin can never be generated for a student of another class.
+  // School isolation is enforced by RLS on enrollments + requireSchoolPermission.
+  const { data: enrollment, error: enrollmentError } = await db
+    .from('enrollments')
+    .select('student_id')
+    .eq('school_id', school_id)
+    .eq('class_id', class_id)
+    .eq('student_id', student_id)
+    .eq('status', 'enrolled')
+    .maybeSingle();
+
+  if (enrollmentError) {
+    return { ok: false, error: 'Failed to verify enrollment' };
+  }
+
+  if (!enrollment) {
+    return { ok: false, error: 'STUDENT_NOT_ENROLLED_IN_CLASS' };
+  }
 
   // Get all locked summative evaluations for this class/term
   const { data: evaluations, error: evalError } = await db
