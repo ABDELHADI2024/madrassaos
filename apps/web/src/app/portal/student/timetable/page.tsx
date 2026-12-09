@@ -76,7 +76,7 @@ export default async function StudentTimetablePage({
             <div key={s.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DCE4ED] bg-white p-4 text-sm">
               <div>
                 <span className="font-semibold text-[#10243A]">{dayNames[(s.day_of_week ?? 1) - 1] ?? `Jour ${s.day_of_week}`}</span>
-                <span className="ml-2 text-slate-600">{s.start_time} → {s.end_time}</span>
+                <span className="ms-2 text-slate-600">{s.start_time} → {s.end_time}</span>
               </div>
               <div className="text-xs text-slate-600">
                 <span className="font-semibold text-slate-800">{(subj as { name?: string } | null)?.name ?? 'Matière'}</span>
