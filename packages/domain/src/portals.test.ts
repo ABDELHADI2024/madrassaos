@@ -57,12 +57,12 @@ describe('LOT-10 Teacher & Student Portals Domain', () => {
   });
 
   it('normalizes late minutes only for late status', () => {
-    const rows = normalizePortalAttendanceEntries([
+    const [first, second] = normalizePortalAttendanceEntries([
       { student_id: 's1', status: 'present', late_minutes: 12 },
       { student_id: 's2', status: 'late', late_minutes: 7.9 },
     ]);
-    expect(rows[0].late_minutes).toBe(0);
-    expect(rows[1].late_minutes).toBe(7);
+    expect(first?.late_minutes).toBe(0);
+    expect(second?.late_minutes).toBe(7);
   });
 
   it('validates grade entry bounds', () => {

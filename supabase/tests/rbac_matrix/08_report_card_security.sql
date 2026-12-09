@@ -37,19 +37,21 @@ BEGIN
   END IF;
 END $$;
 
--- 3. Column-level updates: only the visa/publication columns may be updated
---    by clients; payload, averages and versions are immutable.
+-- 3. Column-level updates: no direct client UPDATE at all. Visa stamping and
+--    publication go exclusively through sms_publish_report_card_snapshot;
+--    payload, averages, versions and visa columns are immutable from clients.
 DO $$
+DECLARE offenders text;
 BEGIN
-  IF NOT has_column_privilege('authenticated', 'public.report_card_snapshots', 'visa_signed_by', 'UPDATE')
-     OR NOT has_column_privilege('authenticated', 'public.report_card_snapshots', 'visa_signed_at', 'UPDATE')
-     OR NOT has_column_privilege('authenticated', 'public.report_card_snapshots', 'is_published_to_family', 'UPDATE') THEN
-    RAISE EXCEPTION 'EC-016: authenticated cannot stamp visa/publication columns';
-  END IF;
-  IF has_column_privilege('authenticated', 'public.report_card_snapshots', 'payload', 'UPDATE')
-     OR has_column_privilege('authenticated', 'public.report_card_snapshots', 'general_average', 'UPDATE')
-     OR has_column_privilege('authenticated', 'public.report_card_snapshots', 'version', 'UPDATE') THEN
-    RAISE EXCEPTION 'EC-016: client can mutate protected snapshot columns';
+  SELECT string_agg(r.role_name || ':' || c.col, ', ') INTO offenders
+    FROM (VALUES ('anon'),('authenticated')) AS r(role_name),
+         LATERAL (
+           SELECT column_name AS col FROM information_schema.columns
+            WHERE table_schema = 'public' AND table_name = 'report_card_snapshots'
+         ) AS c
+    WHERE has_column_privilege(r.role_name, 'public.report_card_snapshots', c.col, 'UPDATE');
+  IF offenders IS NOT NULL THEN
+    RAISE EXCEPTION 'EC-016: direct column UPDATE privileges remain on report_card_snapshots: %', offenders;
   END IF;
 END $$;
 

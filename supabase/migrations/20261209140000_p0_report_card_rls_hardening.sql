@@ -8,10 +8,13 @@
 REVOKE INSERT, UPDATE, DELETE ON TABLE public.report_card_snapshots FROM authenticated;
 REVOKE INSERT, UPDATE, DELETE ON TABLE public.report_card_snapshots FROM anon, PUBLIC;
 
--- 2. Management may only touch the visa/publication columns; the payload,
---    versions and averages are immutable from the client.
-GRANT UPDATE (visa_signed_by, visa_signed_at, is_published_to_family)
-  ON TABLE public.report_card_snapshots TO authenticated;
+-- 2. No direct client column UPDATE: visa stamping and publication to family
+--    go exclusively through the secured RPC sms_publish_report_card_snapshot
+--    (identity check + grades.validate), see
+--    20261209150000_p0_report_card_publish_rpc.sql. The payload, versions and
+--    averages are immutable from the client either way.
+REVOKE UPDATE ON TABLE public.report_card_snapshots FROM authenticated;
+REVOKE UPDATE ON TABLE public.report_card_snapshots FROM anon, PUBLIC;
 
 -- 3. Explicit deny for client deletes (the permissive ALL policy would
 --    otherwise still allow them via RLS if privileges were re-granted).

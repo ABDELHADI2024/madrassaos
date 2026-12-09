@@ -1,6 +1,7 @@
 -- EC-016: publication must require grades.validate at the database layer.
--- Client column UPDATE remains available for management roles; this RPC is the
--- preferred path used by the application and refuses actor spoofing.
+-- Direct client column UPDATE is fully revoked (20261209140000); this secured
+-- RPC is the only path for visa stamping and family publication, refusing
+-- actor spoofing and enforcing school isolation via school_id.
 
 CREATE OR REPLACE FUNCTION public.sms_publish_report_card_snapshot(
   p_school_id uuid,

@@ -16,10 +16,4 @@ BEGIN
   END IF;
 END $$;
 
-COMMENT ON SCHEMA public IS
-  COALESCE(
-    (SELECT obj_description('public'::regnamespace)),
-    'MadrassaOS public schema'
-  );
-
 COMMIT;
