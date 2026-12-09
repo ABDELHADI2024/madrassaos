@@ -616,12 +616,13 @@ export async function fetchNotificationPrefs(
 ): Promise<MobileNotificationPrefs> {
   const { data, error } = await supabaseMobile
     .from('mobile_notification_preferences')
-    .select('grades_enabled, attendance_enabled, homework_enabled, finance_enabled, messages_enabled')
+    .select('grades_enabled, attendance_enabled, homework_enabled, finance_enabled, messages_enabled, quiet_hours_start, quiet_hours_end')
     .eq('user_id', userId)
     .eq('school_id', schoolId)
     .maybeSingle();
 
-  if (error || !data) {
+  if (error) throw new Error(error.message);
+  if (!data) {
     return DEFAULT_PREFS;
   }
   return data as MobileNotificationPrefs;
@@ -653,4 +654,10 @@ export async function revokeUserDeviceTokens(userId: string): Promise<{ error: s
     .eq('user_id', userId)
     .eq('is_active', true);
   return { error: error ? error.message : null };
+}
+
+export async function registerExpoToken(userId:string,schoolId:string,token:string,platform:'ios'|'android') {
+ if(!/^(ExpoPushToken|ExponentPushToken)\[[A-Za-z0-9_-]+\]$/.test(token)) return {error:'Token Expo invalide'};
+ const {error}=await supabaseMobile.from('mobile_push_tokens').upsert({user_id:userId,school_id:schoolId,expo_push_token:token,platform,is_active:true,revoked_at:null,last_seen_at:new Date().toISOString()},{onConflict:'user_id,expo_push_token'});
+ return {error:error?.message??null};
 }
