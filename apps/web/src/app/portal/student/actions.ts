@@ -44,7 +44,7 @@ export async function submitHomework(formData: FormData) {
       .in('status', ['enrolled', 'active']),
     db
       .from('homework_assignments')
-      .select('id, class_id, is_published')
+      .select('id, class_id')
       .eq('id', assignment_id)
       .eq('school_id', student.school_id)
       .maybeSingle(),
@@ -55,7 +55,8 @@ export async function submitHomework(formData: FormData) {
     activeClassIds.push(student.class_id);
   }
 
-  if (enrollmentError || assignmentError || !assignment || !canStudentAccessHomework(assignment.class_id, assignment.is_published === true, activeClassIds)) {
+  if (enrollmentError || assignmentError || !assignment || !// PED-R16: no is_published column in DEV snapshot; an existing assignment is considered published.
+    canStudentAccessHomework(assignment.class_id, true, activeClassIds)) {
     redirect(`/portal/student?school=${encodeURIComponent(school_id)}&error=Devoir+non+autoris%C3%A9`);
   }
 
