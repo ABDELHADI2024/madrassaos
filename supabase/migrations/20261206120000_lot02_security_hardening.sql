@@ -27,7 +27,7 @@ BEGIN
   END IF;
 
   EXECUTE v_statements;
-END $;
+END $$;
 
 CREATE OR REPLACE FUNCTION public.v4_teacher_can(p_school uuid, p_class uuid, p_subject uuid DEFAULT NULL)
 RETURNS boolean

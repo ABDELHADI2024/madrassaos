@@ -189,6 +189,7 @@ jobs:
             supabase/tests/rbac_matrix/08_report_card_security.sql \
             supabase/tests/rbac_matrix/09_storage_security.sql \
             supabase/tests/rbac_matrix/10_hr_read_scope.sql \
+            supabase/tests/rbac_matrix/11_schema_coherence.sql \
             supabase/tests/sec_eleve_functional/webhook_confidentiality.sql \
             supabase/tests/sec_eleve_functional/c01_c03_identity_immutability.sql
           do
