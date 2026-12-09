@@ -92,13 +92,13 @@ $function$;
 
 -- 6. Harden invoice overloads present at this checkpoint without guessing signatures.
 -- Later invoice-creation migrations must independently enforce their ACLs.
-DO $
+DO $migration$
 DECLARE f record;
 BEGIN
   FOR f IN SELECT p.oid::regprocedure AS sig FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='sms_create_school_invoice' LOOP
     EXECUTE format('REVOKE EXECUTE ON FUNCTION %s FROM anon, PUBLIC', f.sig);
   END LOOP;
-END $;
+END $migration$;
 
 -- 7. P0 RLS Fix: v4_teacher_can - Ensure proper search_path and permissions
 -- The function already has SET search_path = '' from migration 20261203040000
