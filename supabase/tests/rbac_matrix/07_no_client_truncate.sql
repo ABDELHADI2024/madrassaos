@@ -42,4 +42,8 @@ BEGIN
 END
 $$;
 
-RAISE NOTICE 'SEC-A: TRUNCATE access revoked from client roles - PASS';
+DO $$
+BEGIN
+  RAISE NOTICE 'SEC-A: TRUNCATE access revoked from client roles - PASS';
+END
+$$;

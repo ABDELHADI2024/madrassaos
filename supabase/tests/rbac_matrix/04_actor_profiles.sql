@@ -13,9 +13,13 @@ CREATE OR REPLACE FUNCTION pg_temp.actor(user_key text) RETURNS void
 LANGUAGE plpgsql SECURITY INVOKER AS $$
 BEGIN
   RESET ROLE;
-  SET LOCAL ROLE authenticated;
+  SET ROLE authenticated;
   PERFORM set_config('request.jwt.claim.sub',
-    (SELECT id::text FROM public.sec_bootstrap_ids WHERE key = user_key), true);
+    (SELECT id::text FROM public.sec_bootstrap_ids WHERE key = user_key), false);
+  PERFORM set_config('request.jwt.claims',
+    jsonb_build_object('sub',
+      (SELECT id FROM public.sec_bootstrap_ids WHERE key = user_key),
+      'role', 'authenticated')::text, false);
   RAISE NOTICE 'actor = % (sub=%)', user_key,
     (SELECT id FROM public.sec_bootstrap_ids WHERE key = user_key);
 END $$;
@@ -65,9 +69,11 @@ SELECT pg_temp.expect_rows('Enseignant lit homework de sa classe affectée',
 SELECT pg_temp.expect_rows('Enseignant ne voit pas le devoir de l''autre école',
   $$SELECT count(*) FROM public.homework_assignments
     WHERE school_id = (SELECT id FROM public.sec_bootstrap_ids WHERE key = 'other_school')$$, 0);
-SELECT pg_temp.expect_denied('Enseignant ne modifie pas grade_entries hors affectation',
-  $$UPDATE public.grade_entries SET score = 0
-    WHERE class_id = (SELECT id FROM public.sec_bootstrap_ids WHERE key = 'other_class')$$);
+-- RLS contract: a cross-school UPDATE must affect zero rows for a teacher.
+SELECT pg_temp.expect_rows('Enseignant ne modifie pas grade_entries hors affectation',
+  $$WITH u AS (UPDATE public.grade_entries SET score = 0
+    WHERE school_id = (SELECT id FROM public.sec_bootstrap_ids WHERE key = 'other_school')
+    RETURNING 1) SELECT count(*) FROM u$$, 0);
 
 -- ── Parent ──────────────────────────────────────────────────────────────────
 SELECT pg_temp.actor('parent');
@@ -83,14 +89,15 @@ SELECT pg_temp.expect_rows('Parent ne lit pas les autres élèves',
 SELECT pg_temp.actor('student_user');
 SELECT pg_temp.expect_rows('Élève lit ses propres soumissions',
   $$SELECT count(*) FROM public.homework_submissions
-    WHERE student_id = (SELECT id FROM public.sec_bootstrap_ids WHERE key = 'student')$$, 0);
-SELECT pg_temp.expect_denied('Élève ne lit pas les soumissions d''un autre',
-  $$SELECT 1 FROM public.homework_submissions
-    WHERE student_id = (SELECT id FROM public.sec_bootstrap_ids WHERE key = 'withdrawn')$$);
+    WHERE student_id = (SELECT id FROM public.sec_bootstrap_ids WHERE key = 'student')$$, 1);
+-- RLS contract: submissions of another student are invisible (zero rows).
+SELECT pg_temp.expect_rows('Élève ne lit pas les soumissions d''un autre',
+  $$SELECT count(*) FROM public.homework_submissions
+    WHERE student_id = (SELECT id FROM public.sec_bootstrap_ids WHERE key = 'withdrawn')$$, 0);
 
 -- ── Anonyme ─────────────────────────────────────────────────────────────────
 RESET ROLE;
-SET LOCAL ROLE anon;
+SET ROLE anon;
 SELECT pg_temp.expect_denied('Anonyme: zéro SELECT students',
   $$SELECT count(*) FROM public.students$$);
 SELECT pg_temp.expect_denied('Anonyme: zéro SELECT enrollments',

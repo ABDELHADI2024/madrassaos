@@ -33,15 +33,14 @@ CREATE TABLE IF NOT EXISTS sec_bootstrap_ids (key text PRIMARY KEY, id uuid NOT 
 DELETE FROM sec_bootstrap_ids;
 
 INSERT INTO auth.users (id, email, encrypted_password, email_confirmed_at, created_at, updated_at)
-SELECT u.id, u.key || '@sec-test.local', 'x', now(), now(), now()
+SELECT gen_random_uuid(), u.key || '@sec-test.local', 'x', now(), now(), now()
 FROM (VALUES
   ('student_user'), ('withdrawn_user'), ('teacher'), ('other_teacher'),
   ('unassigned'), ('director'), ('finance'), ('parent')
-) AS u(key)
-CROSS JOIN LATERAL (SELECT gen_random_uuid() AS id) v;
+) AS u(key);
 
 INSERT INTO sec_bootstrap_ids (key, id)
-SELECT u.key || '_user', u.id FROM (
+SELECT u.key || '_user', au.id FROM (
   SELECT 'student_user' AS key UNION ALL SELECT 'withdrawn_user'
   UNION ALL SELECT 'teacher' UNION ALL SELECT 'other_teacher'
   UNION ALL SELECT 'unassigned' UNION ALL SELECT 'director'
@@ -49,14 +48,46 @@ SELECT u.key || '_user', u.id FROM (
 ) u
 JOIN auth.users au ON au.email = u.key || '@sec-test.local';
 
-INSERT INTO public.profiles (id, full_name, email)
-SELECT id, key, email FROM auth.users WHERE email LIKE '%@sec-test.local';
+-- Plain actor keys (teacher/other_teacher) are referenced by class_subjects
+-- and memberships below.
+INSERT INTO sec_bootstrap_ids (key, id)
+SELECT u.key, au.id FROM (
+  SELECT 'teacher' AS key UNION ALL SELECT 'other_teacher'
+  UNION ALL SELECT 'director' UNION ALL SELECT 'finance' UNION ALL SELECT 'parent'
+  UNION ALL SELECT 'student_user'
+  UNION ALL SELECT 'withdrawn_user'
+  UNION ALL SELECT 'unassigned'
+) u
+JOIN auth.users au ON au.email = u.key || '@sec-test.local'
+ON CONFLICT (key) DO NOTHING;
+
+INSERT INTO public.profiles (id, first_name, last_name, full_name, email)
+SELECT id, split_part(email, '@', 1), split_part(email, '@', 1), split_part(email, '@', 1), email FROM auth.users WHERE email LIKE '%@sec-test.local';
 
 -- 2. Écoles, années, classes, matières --------------------------------------
-INSERT INTO public.schools (id, name, commercial_name, code)
-SELECT gen_random_uuid(), 'Synthetic School A', 'École Test A', 'SYNA'
+-- Schools must be born inactive (cto04 activation guard), then activated as
+-- trial through the guarded path: trial plan + subscription + zero invoice.
+INSERT INTO public.schools (id, name, commercial_name, code, slug, status, is_active)
+SELECT gen_random_uuid(), 'Synthetic School A', 'École Test A', 'SYNA', lower('SYNA'), 'draft'::school_status, FALSE
 UNION ALL
-SELECT gen_random_uuid(), 'Synthetic School B', 'École Test B', 'SYNB';
+SELECT gen_random_uuid(), 'Synthetic School B', 'École Test B', 'SYNB', lower('SYNB'), 'draft'::school_status, FALSE;
+
+INSERT INTO public.saas_plans (id, code, name, price_cents, is_trial_plan)
+VALUES ('00000000-0000-4000-8000-00000000a001', 'SEC_TEST_TRIAL', 'Trial test', 0, TRUE)
+ON CONFLICT (code) DO NOTHING;
+
+INSERT INTO public.saas_subscriptions (school_id, plan_id, status, starts_on, ends_on)
+SELECT s.id, (SELECT id FROM public.saas_plans WHERE code = 'SEC_TEST_TRIAL'),
+       'trial', CURRENT_DATE - 1, CURRENT_DATE + 365
+FROM public.schools s WHERE s.code IN ('SYNA', 'SYNB');
+
+INSERT INTO public.saas_invoices (school_id, subscription_id, invoice_number, period_start, period_end, amount_cents, paid_cents, status)
+SELECT s.id, sub.id, 'SEC-TEST-' || s.code, CURRENT_DATE - 1, CURRENT_DATE + 365, 0, 0, 'paid'
+FROM public.schools s
+JOIN public.saas_subscriptions sub ON sub.school_id = s.id
+WHERE s.code IN ('SYNA', 'SYNB');
+
+UPDATE public.schools SET status = 'trial' WHERE code IN ('SYNA', 'SYNB');
 
 INSERT INTO sec_bootstrap_ids (key, id)
 SELECT 'school', id FROM public.schools WHERE code = 'SYNA';
@@ -94,7 +125,7 @@ INSERT INTO sec_bootstrap_ids (key, id)
 SELECT 'other_school_class', c.id FROM public.classes c
 JOIN sec_bootstrap_ids s ON s.key = 'other_school' AND c.school_id = s.id;
 
-INSERT INTO public.subjects (id, school_id, code, name_fr)
+INSERT INTO public.subjects (id, school_id, code, name)
 SELECT gen_random_uuid(), (SELECT id FROM sec_bootstrap_ids WHERE key = 'school'), 'MATH', 'Mathématiques'
 UNION ALL
 SELECT gen_random_uuid(), (SELECT id FROM sec_bootstrap_ids WHERE key = 'other_school'), 'MATH', 'Mathématiques';
@@ -106,14 +137,29 @@ INSERT INTO sec_bootstrap_ids (key, id)
 SELECT 'other_subject', su.id FROM public.subjects su
 JOIN sec_bootstrap_ids s ON s.key = 'other_school' AND su.school_id = s.id;
 
-INSERT INTO public.class_subjects (class_id, subject_id, teacher_id)
+-- Teacher records (class_subjects.teacher_id references teachers.id, so the
+-- row id must equal the actor user id used by class_subjects below).
+INSERT INTO public.teachers (id, school_id, user_id, first_name, last_name)
+SELECT (SELECT id FROM sec_bootstrap_ids WHERE key = 'teacher'),
+       (SELECT id FROM sec_bootstrap_ids WHERE key = 'school'),
+       (SELECT id FROM sec_bootstrap_ids WHERE key = 'teacher'),
+       'Synthetic', 'TeacherA'
+UNION ALL
+SELECT (SELECT id FROM sec_bootstrap_ids WHERE key = 'other_teacher'),
+       (SELECT id FROM sec_bootstrap_ids WHERE key = 'other_school'),
+       (SELECT id FROM sec_bootstrap_ids WHERE key = 'other_teacher'),
+       'Synthetic', 'TeacherB';
+
+INSERT INTO public.class_subjects (class_id, subject_id, teacher_id, school_id)
 SELECT (SELECT id FROM sec_bootstrap_ids WHERE key = 'class'),
        (SELECT id FROM sec_bootstrap_ids WHERE key = 'subject'),
-       (SELECT id FROM sec_bootstrap_ids WHERE key = 'teacher')
+       (SELECT id FROM sec_bootstrap_ids WHERE key = 'teacher'),
+       (SELECT id FROM sec_bootstrap_ids WHERE key = 'school')
 UNION ALL
 SELECT (SELECT id FROM sec_bootstrap_ids WHERE key = 'other_school_class'),
        (SELECT id FROM sec_bootstrap_ids WHERE key = 'other_subject'),
-       (SELECT id FROM sec_bootstrap_ids WHERE key = 'other_teacher');
+       (SELECT id FROM sec_bootstrap_ids WHERE key = 'other_teacher'),
+       (SELECT id FROM sec_bootstrap_ids WHERE key = 'other_school');
 
 -- 3. Élèves + inscriptions ----------------------------------------------------
 INSERT INTO public.students (id, school_id, user_id, first_name, last_name, matricule, status)
@@ -173,12 +219,13 @@ FROM public.schools s
 CROSS JOIN (VALUES
   ('director', 'Directeur'), ('finance', 'Comptable'),
   ('teacher', 'Enseignant'), ('parent', 'Parent'), ('student', 'Élève')
-) AS r(code, label);
+) AS r(code, label)
+ON CONFLICT (school_id, code) DO NOTHING;
 
 INSERT INTO public.memberships (school_id, user_id, role_id, status, assigned_class_ids, assigned_subject_ids)
-SELECT b.id, a.id, sr.id, 'active',
-       CASE WHEN b.key = 'teacher' THEN ARRAY[(SELECT id FROM sec_bootstrap_ids WHERE key = 'class')] ELSE ARRAY[]::uuid[] END,
-       CASE WHEN b.key = 'teacher' THEN ARRAY[(SELECT id FROM sec_bootstrap_ids WHERE key = 'subject')] ELSE ARRAY[]::uuid[] END
+SELECT b.id, sb.id, sr.id, 'active',
+       CASE WHEN a.key = 'teacher' THEN ARRAY[(SELECT id FROM sec_bootstrap_ids WHERE key = 'class')] ELSE ARRAY[]::uuid[] END,
+       CASE WHEN a.key = 'teacher' THEN ARRAY[(SELECT id FROM sec_bootstrap_ids WHERE key = 'subject')] ELSE ARRAY[]::uuid[] END
 FROM (VALUES
   ('director', 'director'), ('finance', 'finance'), ('teacher', 'teacher'),
   ('parent', 'parent'), ('student_user', 'student')

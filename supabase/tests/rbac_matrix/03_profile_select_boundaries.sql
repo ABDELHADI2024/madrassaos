@@ -14,13 +14,13 @@ BEGIN
 END $$;
 
 RESET ROLE;
-SET LOCAL ROLE anon;
+SET ROLE anon;
 SELECT rbac_expect_no_privilege('anon', 'public.students'::regclass, 'SELECT');
 SELECT rbac_expect_no_privilege('anon', 'public.school_payments'::regclass, 'SELECT');
 SELECT rbac_expect_no_privilege('anon', 'public.student_requests'::regclass, 'SELECT');
 RESET ROLE;
 
-SET LOCAL ROLE authenticated;
+SET ROLE authenticated;
 SELECT rbac_expect_privilege('authenticated', 'public.students'::regclass, 'SELECT');
 SELECT rbac_expect_privilege('authenticated', 'public.student_requests'::regclass, 'SELECT');
 SELECT rbac_expect_no_privilege('authenticated', 'public.integration_webhooks'::regclass, 'SELECT');

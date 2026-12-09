@@ -213,12 +213,19 @@ jobs:
           for file in \
             supabase/tests/sec_eleve_functional/t01_t06.sql \
             supabase/tests/sec_eleve_functional/t07_t12.sql \
-            supabase/tests/sec_eleve_functional/c01_c03_functional.sql \
-            supabase/tests/rbac_matrix/04_actor_profiles.sql
+            supabase/tests/sec_eleve_functional/c01_c03_functional.sql
           do
             echo "==> $file"
-            cat /tmp/sec_ids.psql "$WS/$file" | psql "$DSN" "${COMMON[@]}" -f -
+            # The functional tests use the pg_temp helpers defined by
+            # fixtures.sql; each psql invocation is a distinct session, so the
+            # fixtures (temp table + helpers) must be loaded in the same
+            # session as every test file.
+            cat /tmp/sec_ids.psql "$WS/supabase/tests/sec_eleve_functional/fixtures.sql" "$WS/$file" | psql "$DSN" "${COMMON[@]}" -f -
           done
+          # 04_actor_profiles defines its own pg_temp helpers and only needs
+          # the id variables (the sec_bootstrap_ids SELECT grant persists).
+          echo '==> 04_actor_profiles.sql'
+          cat /tmp/sec_ids.psql "$WS/supabase/tests/rbac_matrix/04_actor_profiles.sql" | psql "$DSN" "${COMMON[@]}" -f -
       - name: Collect failure diagnostics
         if: failure()
         run: |
