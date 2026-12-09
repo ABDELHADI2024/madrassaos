@@ -40,3 +40,10 @@ DEV : cinq fonctions ph3_* SECURITY INVOKER, aucune exécution anon; trois RPC a
 - Famille/élève : identité et contexte présents; parent paiements/justificatifs filtrés seulement par école, risque de mélange entre enfants; année et fallback classe historique à corriger avec PH1. Élève : année active et classe historique à réconcilier avec PH1. Aucun test navigateur ou JWT exécuté.
 
 PH3-09 : audit catalogue exécuté, FAIL sur trois tables, non clôturé. PH3-10 : inspection statique et correction partielle, non clôturé. PH3-11 : rapport actualisé, NO GO fusion. Aucune écriture DEV dans cette intervention.
+
+## Compléments du 9 décembre — état actualisé (prévaut sur les états précédents)
+- PH3-09 : ACL exam_sessions/exams/massar_import_batches durcies sur DEV, migration 20261209165755, tests ACL PASS (f8819982). Contournements INSERT/UPDATE métier restent à traiter.
+- PH3-02 : génération transactionnelle de convocations draft et placement dans salle planifiée, migration 20261209170808, actions et UI publiées, test catalogue et rejet sans identité PASS (2257ebd9). Diffusion, multi-salles, anonymat, PV et tests métier restent ouverts.
+- PH3-04/06 : migration 20261209171000_ph3_budget_candidate_workflows.sql appliquée DEV (78c7042a), approbation distincte finance.approve, auto-approbation interdite, budget approuvé verrouillé, transitions RH received→interview→accepted/rejected imposées par trigger. Actions budget et interfaces publiées (bdad9f62,33b8400c,6188a11e). Test catalogue triggers/ACL PASS (6a22eab0), transitions réelles et permissions JWT NOT TESTED.
+- PH3-10 : parent paiements via school_invoices!inner et justificatifs via attendance_records!inner filtrés école + élève avant pagination (f20f29ed). Pas de colonne student_id directe sur ces deux tables. Recette frères/sœurs, RLS HTTP et autres écarts quatre espaces NOT TESTED.
+- PH3-11 : rapport actualisé. Toutes les missions restent partielles sauf livrables ponctuels explicitement validés. NO GO fusion : typecheck/build, tests métier SQL/JWT, recette navigateur, réconciliation PH1 et catalogue complet restent nécessaires. Aucun changement main, PH1, production ou palette.
