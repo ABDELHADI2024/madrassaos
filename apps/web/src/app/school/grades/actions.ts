@@ -61,6 +61,23 @@ async function runReportCardGeneration(
     return { ok: false, error: 'STUDENT_NOT_ENROLLED_IN_CLASS' };
   }
 
+  // Coherence guard: the academic year must belong to the same school,
+  // preventing cross-school year injection via forged form data.
+  const { data: academicYear, error: yearError } = await db
+    .from('academic_years')
+    .select('id')
+    .eq('id', academic_year_id)
+    .eq('school_id', school_id)
+    .maybeSingle();
+
+  if (yearError) {
+    return { ok: false, error: 'Failed to verify academic year' };
+  }
+
+  if (!academicYear) {
+    return { ok: false, error: 'ACADEMIC_YEAR_MISMATCH' };
+  }
+
   // Get all locked summative evaluations for this class/term
   const { data: evaluations, error: evalError } = await db
     .from('evaluations')
