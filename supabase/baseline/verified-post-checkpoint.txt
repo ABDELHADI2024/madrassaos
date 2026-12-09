@@ -37,3 +37,4 @@
 20261209150000_p0_report_card_publish_rpc.sql
 20261209160000_p0_sec_a_revoke_client_truncate.sql
 20261209170000_p0_convert_admission_explicit_defaults.sql
+20261209180000_p0_hr_read_scope_rls.sql

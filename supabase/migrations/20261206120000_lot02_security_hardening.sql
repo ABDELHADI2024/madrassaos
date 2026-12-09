@@ -3,7 +3,7 @@
 -- present in the database (DEV exposes a 7-parameter signature with label; the
 -- historical 6-parameter form may or may not coexist). Fail loudly when the
 -- function is absent: replay must not silently skip a security control.
-DO $
+DO $$
 DECLARE
   v_statements text;
   v_count integer;
