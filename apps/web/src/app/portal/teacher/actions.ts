@@ -83,11 +83,16 @@ export async function createHomework(formData: FormData) {
     });
   }
 
+  // PED-R16: DEV snapshot homework_assignments has no academic_year_id / is_published
+  // columns; insert only the columns that exist to avoid PGRST204 failures.
   const { error } = await ctx.db.from('homework_assignments').insert({
     school_id: ctx.school.id,
-    academic_year_id: ctx.activeYear?.id ?? (academic_year_id || null),
+    class_id: parsed.data.class_id,
+    subject_id: parsed.data.subject_id,
     teacher_user_id: ctx.user.id,
-    ...parsed.data,
+    title: parsed.data.title,
+    instructions: parsed.data.instructions,
+    due_at: parsed.data.due_at,
   });
 
   revalidatePath('/portal/teacher/homework');
@@ -126,11 +131,10 @@ export async function gradeHomework(formData: FormData) {
 
   const { data: updated, error } = await ctx.db
     .from('homework_submissions')
+    // PED-R16: no graded_by / graded_at columns in DEV snapshot; feedback + status only.
     .update({
       teacher_feedback,
       status: 'reviewed',
-      graded_by: ctx.user.id,
-      graded_at: new Date().toISOString(),
     })
     .eq('assignment_id', assignment_id)
     .eq('student_id', student_id)
@@ -233,7 +237,7 @@ export async function recordAttendance(formData: FormData) {
 
   const { error } = await ctx.db
     .from('attendance_records')
-    .upsert(records, { onConflict: 'student_id,attendance_date' });
+    .upsert(records, { onConflict: 'student_id,attendance_date,timetable_slot_id' });
 
   revalidatePath('/portal/teacher/attendance');
   revalidatePath('/portal/student');
