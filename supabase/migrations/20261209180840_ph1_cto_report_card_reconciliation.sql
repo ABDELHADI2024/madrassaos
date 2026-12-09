@@ -152,6 +152,12 @@ REVOKE UPDATE ON TABLE public.report_card_snapshots FROM anon, PUBLIC;
 -- 3. Explicit deny for client deletes (the permissive ALL policy would
 --    otherwise still allow them via RLS if privileges were re-granted).
 DROP POLICY IF EXISTS v3_report_cards_delete ON public.report_card_snapshots;
+
+-- 3b. Reconcile: drop the updated policy (replaces v3_report_cards_write from P0 hardening)
+--     before recreating it so factory replay does not fail with "already exists".
+DROP POLICY IF EXISTS v3_report_cards_update ON public.report_card_snapshots;
+
+-- 3c. Create the restrictive delete policy (replaces the former v3_report_cards_delete)
 CREATE POLICY v3_report_cards_delete
   ON public.report_card_snapshots
   AS RESTRICTIVE FOR DELETE
