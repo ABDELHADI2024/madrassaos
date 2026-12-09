@@ -250,7 +250,11 @@ export async function createEnrollment(formData: FormData) {
     );
   }
 
-  const { error } = await db.from('enrollments').insert({ school_id, ...parsed.data });
+  const { error } = await db.from('enrollments').insert({
+    school_id,
+    ...parsed.data,
+    enrolled_at: new Date().toISOString(),
+  });
 
   revalidatePath('/school/admissions/enrollments');
   redirect(
@@ -334,12 +338,14 @@ export async function bulkEnrollStudents(formData: FormData) {
     );
   }
 
+  const enrolledAt = new Date().toISOString();
   const enrollments = uniqueIds.map((student_id) => ({
     school_id,
     student_id,
     academic_year_id,
     class_id,
     status: 'enrolled' as const,
+    enrolled_at: enrolledAt,
   }));
 
   const { error } = await db.from('enrollments').insert(enrollments);

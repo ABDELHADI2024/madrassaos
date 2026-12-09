@@ -54,12 +54,14 @@ jobs:
             'supabase/migrations/20261208120000_p0_webhook_secret_column_acl.sql',
             'supabase/migrations/20261208123000_p0_student_request_identity_immutable.sql',
             'supabase/migrations/20261209150000_p0_report_card_publish_rpc.sql',
+            'supabase/migrations/20261209160000_p0_sec_a_revoke_client_truncate.sql',
             'supabase/tests/rbac_matrix/00_helpers.sql',
             'supabase/tests/rbac_matrix/01_catalog_privileges.sql',
             'supabase/tests/rbac_matrix/02_cross_school_denials.sql',
             'supabase/tests/rbac_matrix/03_profile_select_boundaries.sql',
             'supabase/tests/rbac_matrix/04_actor_profiles.sql',
             'supabase/tests/rbac_matrix/05_webhook_rpc_access.sql',
+            'supabase/tests/rbac_matrix/07_no_client_truncate.sql',
             'supabase/tests/rbac_matrix/08_report_card_security.sql',
             'supabase/tests/sec_eleve_functional/bootstrap.sql',
             'supabase/tests/sec_eleve_functional/webhook_confidentiality.sql',
@@ -182,6 +184,7 @@ jobs:
             supabase/tests/rbac_matrix/02_cross_school_denials.sql \
             supabase/tests/rbac_matrix/03_profile_select_boundaries.sql \
             supabase/tests/rbac_matrix/05_webhook_rpc_access.sql \
+            supabase/tests/rbac_matrix/07_no_client_truncate.sql \
             supabase/tests/rbac_matrix/08_report_card_security.sql \
             supabase/tests/sec_eleve_functional/webhook_confidentiality.sql \
             supabase/tests/sec_eleve_functional/c01_c03_identity_immutability.sql
