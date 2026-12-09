@@ -34,6 +34,44 @@ type AuthUser = { id: string };
  * Returns a result object instead of redirecting so bulk generation can
  * continue per student and report real success/failure counts.
  */
+// PED-R17: SQL rows are snake_case while @sms-pro/domain expects camelCase inputs.
+// Without this mapping every average/rank computation silently returns null.
+type DomainGradeEntry = {
+  id: string;
+  studentId: string;
+  evaluationId: string;
+  score: number | null;
+  specialStatus: string;
+};
+
+type DomainEvaluation = {
+  id: string;
+  subjectId: string | null;
+  isFormative: boolean;
+  weight: number;
+  maxScore: number;
+};
+
+function toDomainGradeEntry(row: Record<string, unknown>): DomainGradeEntry {
+  return {
+    id: String(row.id),
+    studentId: String(row.student_id),
+    evaluationId: String(row.evaluation_id),
+    score: row.score === null || row.score === undefined ? null : Number(row.score),
+    specialStatus: String(row.special_status ?? 'not_entered'),
+  };
+}
+
+function toDomainEvaluation(row: Record<string, unknown>): DomainEvaluation {
+  return {
+    id: String(row.id),
+    subjectId: row.subject_id === null || row.subject_id === undefined ? null : String(row.subject_id),
+    isFormative: Boolean(row.is_formative),
+    weight: Number(row.weight ?? 0),
+    maxScore: Number(row.max_score ?? 0),
+  };
+}
+
 async function runReportCardGeneration(
   db: DbClient,
   user: AuthUser,
@@ -106,7 +144,10 @@ async function runReportCardGeneration(
     return { ok: false, error: 'Failed to fetch grades' };
   }
 
-  const entriesFor = (sid: string) => (allEntries ?? []).filter(ge => ge.student_id === sid);
+  const domainEvaluations = (evaluations ?? []).map(toDomainEvaluation);
+  const domainEntries = (allEntries ?? []).map(toDomainGradeEntry);
+
+  const entriesFor = (sid: string) => domainEntries.filter(ge => ge.studentId === sid);
 
   // Get subject coefficients
   const { data: coefficients } = await db
@@ -121,12 +162,12 @@ async function runReportCardGeneration(
   const gradeEntries = entriesFor(student_id);
   const subjectAverages: { subjectId: string; average: number | null; coefficient: number }[] = [];
 
-  for (const evalItem of evaluations || []) {
-    const subjectEntries = gradeEntries.filter(ge => ge.evaluation_id === evalItem.id);
+  for (const evalItem of domainEvaluations) {
+    const subjectEntries = gradeEntries.filter(ge => ge.evaluationId === evalItem.id);
     const avg = computeSubjectAverage(subjectEntries, [evalItem], student_id);
     if (avg !== null) {
       subjectAverages.push({
-        subjectId: evalItem.subject_id,
+        subjectId: evalItem.subjectId,
         average: avg,
         coefficient: coeffMap.get(evalItem.subject_id) || 1,
       });
@@ -153,8 +194,8 @@ async function runReportCardGeneration(
     const entries = entriesFor(sid);
     const subjAvgs: { subjectId: string; average: number | null; coefficient: number }[] = [];
 
-    for (const evalItem of evaluations || []) {
-      const subjectEntries = entries.filter(ge => ge.evaluation_id === evalItem.id);
+    for (const evalItem of domainEvaluations) {
+      const subjectEntries = entries.filter(ge => ge.evaluationId === evalItem.id);
       const avg = computeSubjectAverage(subjectEntries, [evalItem], sid);
       if (avg !== null) {
         subjAvgs.push({
