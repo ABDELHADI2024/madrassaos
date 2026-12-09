@@ -116,6 +116,8 @@ export interface MobileNotificationPrefs {
   homework_enabled: boolean;
   finance_enabled: boolean;
   messages_enabled: boolean;
+  quiet_hours_start?: string | null;
+  quiet_hours_end?: string | null;
 }
 
 export interface DeepLinkTarget {
