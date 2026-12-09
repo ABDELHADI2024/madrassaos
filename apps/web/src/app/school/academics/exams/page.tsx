@@ -1,7 +1,7 @@
 import { requireSchoolPermission,hasEffectivePermission } from '@/lib/rbac';
 import { Card,CardHeader,CardTitle,CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { createExam,createExamSession } from './actions';
+import { createExam,createExamSession,generateExamSeating } from './actions';
 export const dynamic='force-dynamic';
 export default async function ExamsPage({searchParams}:{searchParams:Promise<{school?:string;saved?:string;error?:string}>}){
  const q=await searchParams;
@@ -30,8 +30,8 @@ export default async function ExamsPage({searchParams}:{searchParams:Promise<{sc
  <label>Classe<select name="class" required className={input}>{options(classes.data??[])}</select></label><label>Matière<select name="subject" required className={input}>{options(subjects.data??[])}</select></label><label>Salle<select name="room" required className={input}>{options(rooms.data??[])}</select></label>
  <label>Titre<input name="title" required className={input}/></label><label>Date<input type="date" name="date" required className={input}/></label><label>Début<input type="time" name="start" required className={input}/></label><label>Fin<input type="time" name="end" required className={input}/></label><Button type="submit">Planifier</Button></form></CardContent></Card>}
  <Card><CardHeader><CardTitle>Sessions</CardTitle></CardHeader><CardContent>{(sessions.data??[]).map(x=><p key={x.id}>{x.name} · {x.starts_on} — {x.ends_on} · {x.status}</p>)}</CardContent></Card>
- <Card><CardHeader><CardTitle>Calendrier</CardTitle></CardHeader><CardContent>{(exams.data??[]).map(x=><p key={x.id}>{x.title} · {x.exam_date} · {x.start_time} — {x.end_time} · {x.status}</p>)}</CardContent></Card>
+ <Card><CardHeader><CardTitle>Calendrier</CardTitle></CardHeader><CardContent>{(exams.data??[]).map(x=><div key={x.id} className="space-y-2 border-b py-2"><p>{x.title} · {x.exam_date} · {x.start_time} — {x.end_time} · {x.status}</p>{manage&&x.status==='planned'&&x.room_id&&!(seating.data??[]).some(s=>s.exam_id===x.id)&&<form action={generateExamSeating}><input type="hidden" name="school_id" value={school.id}/><input type="hidden" name="exam_id" value={x.id}/><Button type="submit">Générer les convocations et places</Button></form>}</div>)}</CardContent></Card>
  <Card><CardHeader><CardTitle>Convocations enregistrées</CardTitle></CardHeader><CardContent>{(summons.data??[]).map(x=><p key={x.id}>{x.student_id} · {x.exam_id} · {x.seat_number??'Non placée'} · {x.status}</p>)}</CardContent></Card>
  <Card><CardHeader><CardTitle>Placements enregistrés</CardTitle></CardHeader><CardContent>{(seating.data??[]).map(x=><p key={x.id}>{x.exam_id} · {x.room_id} · {x.assigned}/{x.capacity} · {x.status}</p>)}</CardContent></Card>
- <p>Génération des convocations, anonymat et procès-verbaux : non disponibles dans cette version.</p></div>;
+ <p>Les convocations générées sont des brouillons non envoyés. Anonymat, diffusion et procès-verbaux restent à compléter.</p></div>;
 }
