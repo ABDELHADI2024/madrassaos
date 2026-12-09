@@ -5,6 +5,7 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { requireSchoolPermission } from '@/lib/rbac';
 import { computeSubjectAverage, computeGeneralAverage, computeClassRankings, roundQuarterPoint, computeCanonicalContentHash } from '@sms-pro/domain';
+import type { Evaluation, GradeEntry } from '@sms-pro/types';
 
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 
@@ -36,39 +37,41 @@ type AuthUser = { id: string };
  */
 // PED-R17: SQL rows are snake_case while @sms-pro/domain expects camelCase inputs.
 // Without this mapping every average/rank computation silently returns null.
-type DomainGradeEntry = {
-  id: string;
-  studentId: string;
-  evaluationId: string;
-  score: number | null;
-  specialStatus: string;
-};
+// Mappers produce the real domain types and drop rows that cannot be represented.
+function isGradeSpecialStatus(v: string): v is GradeEntry['specialStatus'] {
+  return v === 'numeric' || v === 'absent' || v === 'exempt' || v === 'not_entered';
+}
 
-type DomainEvaluation = {
-  id: string;
-  subjectId: string | null;
-  isFormative: boolean;
-  weight: number;
-  maxScore: number;
-};
-
-function toDomainGradeEntry(row: Record<string, unknown>): DomainGradeEntry {
+function toDomainGradeEntry(row: Record<string, unknown>): GradeEntry | null {
+  const specialStatus = String(row.special_status ?? 'not_entered');
+  if (!isGradeSpecialStatus(specialStatus)) return null;
   return {
     id: String(row.id),
-    studentId: String(row.student_id),
     evaluationId: String(row.evaluation_id),
+    studentId: String(row.student_id),
     score: row.score === null || row.score === undefined ? null : Number(row.score),
-    specialStatus: String(row.special_status ?? 'not_entered'),
+    specialStatus,
+    comment: row.comment === null || row.comment === undefined ? null : String(row.comment),
   };
 }
 
-function toDomainEvaluation(row: Record<string, unknown>): DomainEvaluation {
+function toDomainEvaluation(row: Record<string, unknown>): Evaluation | null {
+  if (row.subject_id === null || row.subject_id === undefined) return null;
+  const parsedTerm = Number(String(row.term ?? '').replace(/[^0-9]/g, ''));
+  const status = String(row.status ?? 'locked');
   return {
     id: String(row.id),
-    subjectId: row.subject_id === null || row.subject_id === undefined ? null : String(row.subject_id),
-    isFormative: Boolean(row.is_formative),
-    weight: Number(row.weight ?? 0),
+    schoolId: String(row.school_id ?? ''),
+    academicYearId: String(row.academic_year_id ?? ''),
+    classId: String(row.class_id ?? ''),
+    subjectId: String(row.subject_id),
+    teacherUserId: String(row.teacher_user_id ?? ''),
+    term: parsedTerm === 1 || parsedTerm === 2 || parsedTerm === 3 ? parsedTerm : 1,
+    title: String(row.title ?? ''),
     maxScore: Number(row.max_score ?? 0),
+    weight: Number(row.weight ?? 0),
+    isFormative: Boolean(row.is_formative),
+    status: status === 'draft' || status === 'ready' || status === 'locked' ? status : 'locked',
   };
 }
 
@@ -88,6 +91,7 @@ async function runReportCardGeneration(
     .eq('school_id', school_id)
     .eq('class_id', class_id)
     .eq('student_id', student_id)
+    .eq('academic_year_id', academic_year_id)
     .eq('status', 'enrolled')
     .maybeSingle();
 
@@ -123,7 +127,7 @@ async function runReportCardGeneration(
     .eq('school_id', school_id)
     .eq('academic_year_id', academic_year_id)
     .eq('class_id', class_id)
-    .eq('term', term)
+    .in('term', ['Trimestre ' + term, String(term)])
     .eq('status', 'locked')
     .eq('is_formative', false);
 
@@ -144,8 +148,8 @@ async function runReportCardGeneration(
     return { ok: false, error: 'Failed to fetch grades' };
   }
 
-  const domainEvaluations = (evaluations ?? []).map(toDomainEvaluation);
-  const domainEntries = (allEntries ?? []).map(toDomainGradeEntry);
+  const domainEvaluations = (evaluations ?? []).map(toDomainEvaluation).filter((e): e is Evaluation => e !== null);
+  const domainEntries = (allEntries ?? []).map(toDomainGradeEntry).filter((e): e is GradeEntry => e !== null);
 
   const entriesFor = (sid: string) => domainEntries.filter(ge => ge.studentId === sid);
 
@@ -233,52 +237,30 @@ async function runReportCardGeneration(
 
   const contentHash = computeCanonicalContentHash(payload);
 
-  // Check for existing snapshot
-  const { data: existing } = await db
-    .from('report_card_snapshots')
-    .select('id, version')
-    .eq('school_id', school_id)
-    .eq('academic_year_id', academic_year_id)
-    .eq('student_id', student_id)
-    .eq('term', term)
-    .eq('is_latest', true)
-    .order('version', { ascending: false })
-    .limit(1)
-    .single();
-
-  const nextVersion = (existing?.version || 0) + 1;
-
-  // Mark previous as not latest
-  if (existing) {
-    await db
-      .from('report_card_snapshots')
-      .update({ is_latest: false })
-      .eq('id', existing.id);
+  // Persist atomically (EC-016): versioning, visa stamping and uniqueness are
+  // handled by a single SQL function guarded by an advisory lock, so a failure
+  // can never remove or corrupt the previous valid snapshot, and two concurrent
+  // generations cannot produce duplicate versions.
+  if (generalAverage === null) {
+    return { ok: false, error: 'NO_NUMERIC_GRADES' };
   }
 
-  // Create new snapshot
-  const { error } = await db
-    .from('report_card_snapshots')
-    .insert({
-      school_id,
-      academic_year_id,
-      student_id,
-      class_id,
-      term,
-      version: nextVersion,
-      average_score: generalAverage,
-      rank,
-      total_students: totalStudents,
-      content_hash: contentHash,
-      visa_by_user_id: user.id,
-      visa_at: new Date().toISOString(),
-      published_at: new Date().toISOString(),
-      is_latest: true,
-      payload,
-    });
+  const { data: nextVersion, error } = await db.rpc('sms_generate_report_card_snapshot', {
+    p_school_id: school_id,
+    p_academic_year_id: academic_year_id,
+    p_student_id: student_id,
+    p_class_id: class_id,
+    p_term: 'Trimestre ' + term,
+    p_general_average: generalAverage,
+    p_class_rank: rank,
+    p_total_students: totalStudents,
+    p_payload: payload,
+    p_payload_hash: contentHash,
+    p_actor: user.id,
+  });
 
-  if (error) {
-    return { ok: false, error: error.message };
+  if (error || typeof nextVersion !== 'number') {
+    return { ok: false, error: error?.message ?? 'SNAPSHOT_PERSIST_FAILED' };
   }
 
   return { ok: true };
@@ -288,7 +270,7 @@ export async function generateReportCard(formData: FormData) {
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
 
-  await requireSchoolPermission(school_id, 'grades.read');
+  await requireSchoolPermission(school_id, 'grades.write');
   const db = await createSupabaseServerClient();
   const { data: { user } } = await db.auth.getUser();
   if (!user) redirect('/auth/login');
@@ -304,7 +286,13 @@ export async function generateReportCard(formData: FormData) {
     redirect('/school/grades/bulletins?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=' + encodeURIComponent(parsed.error.errors.map(e => e.message).join(', ')));
   }
 
-  const result = await runReportCardGeneration(db, user, parsed.data);
+  const result = await runReportCardGeneration(db, user, {
+    school_id,
+    academic_year_id,
+    student_id: parsed.data.student_id,
+    class_id: parsed.data.class_id,
+    term: parsed.data.term,
+  });
 
   revalidatePath('/school/grades/bulletins');
   redirect('/school/grades/bulletins?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (result.ok ? '&saved=1' : '&error=' + encodeURIComponent(result.error ?? 'generation_failed')));
@@ -327,7 +315,11 @@ export async function publishReportCard(formData: FormData) {
 
   const { error } = await db
     .from('report_card_snapshots')
-    .update({ published_at: new Date().toISOString() })
+    .update({
+      visa_signed_by: user.id,
+      visa_signed_at: new Date().toISOString(),
+      is_published_to_family: true,
+    })
     .eq('id', id)
     .eq('school_id', school_id);
 
@@ -340,15 +332,17 @@ export async function bulkGenerateReportCards(formData: FormData) {
   const academic_year_id = field(formData, 'academic_year_id');
 
   // Same permission as single generation: bulk must not be a privilege bypass
-  await requireSchoolPermission(school_id, 'grades.read');
+  await requireSchoolPermission(school_id, 'grades.write');
   const db = await createSupabaseServerClient();
   const { data: { user } } = await db.auth.getUser();
   if (!user) redirect('/auth/login');
 
   const class_id = field(formData, 'class_id');
-  const parsed = reportCardSchema
-    .omit({ student_id: true })
-    .safeParse({ class_id, term: field(formData, 'term'), academic_year_id, student_id: crypto.randomUUID() });
+  const bulkSchema = z.object({
+    class_id: z.string().uuid(),
+    term: z.coerce.number().int().min(1).max(3),
+  });
+  const parsed = bulkSchema.safeParse({ class_id, term: field(formData, 'term') });
 
   if (!class_id || !parsed.success) {
     redirect('/school/grades/bulletins?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + '&error=' + encodeURIComponent('Paramètres de génération invalides'));
