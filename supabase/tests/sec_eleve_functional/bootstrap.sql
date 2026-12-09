@@ -19,7 +19,10 @@
 DO $$
 BEGIN
   IF inet_server_addr() IS NULL
-     OR inet_server_addr() NOT IN ('127.0.0.1'::inet, '::1'::inet)
+     OR NOT (inet_server_addr() IN ('127.0.0.1'::inet, '::1'::inet)
+          OR inet_server_addr() <<= '172.16.0.0/12'::inet
+          OR inet_server_addr() <<= '10.0.0.0/8'::inet
+          OR inet_server_addr() <<= '192.168.0.0/16'::inet)
   THEN
     RAISE EXCEPTION 'Local isolated database required';
   END IF;
