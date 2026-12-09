@@ -1,4 +1,5 @@
 import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { manageSaasLifecycle } from './ph4-actions';
 import { redirect } from 'next/navigation';
 import { PLATFORM_SWITCHES } from '@sms-pro/types';
 import { formatMoneyCents } from '@sms-pro/ui';
@@ -58,7 +59,7 @@ export default async function PlatformPage({
     { data: schoolGroups },
   ] = await Promise.all([
     db.from('schools').select('id, name, commercial_name, code, city, status, is_active, group_id, enabled_modules, created_at').order('created_at', { ascending: false }),
-    db.from('saas_plans').select('id, code, name, price_cents, is_trial_plan, included_modules').order('price_cents'),
+    db.from('saas_plans').select('id, code, name, price_cents, is_trial_plan, included_modules, max_students, max_accounts').order('price_cents'),
     db.from('saas_subscriptions').select('id, school_id, plan_id, status, starts_on, ends_on').order('created_at', { ascending: false }),
     db.from('saas_invoices').select('id, school_id, invoice_number, amount_cents, paid_cents, status, period_start, period_end').order('created_at', { ascending: false }),
     db.from('saas_prospects').select('id, school_name, contact_name, contact_email, contact_phone, city, notes, stage, created_at').order('created_at', { ascending: false }),
@@ -120,6 +121,20 @@ export default async function PlatformPage({
         </p>
       )}
 
+      <section className="space-y-3 rounded-xl border border-[#DCE4ED] bg-white p-5">
+        <h2 className="text-lg font-semibold text-[#10243A]">Quotas et renouvellements SaaS (MAD)</h2>
+        {(plans ?? []).map(p=><p key={p.id}>{p.name} · Élèves : {p.max_students ?? 'Illimité'} · Comptes : {p.max_accounts ?? 'Illimité'}</p>)}
+        {(subscriptions ?? []).filter(s=>s.status!=='cancelled').map(s=><div key={s.id} className="space-y-2 border-b border-[#DCE4ED] pb-2">
+          <p>{schoolNameMap.get(s.school_id)} · {s.status} · {s.ends_on}</p>
+          <form action={manageSaasLifecycle}>
+            <input type="hidden" name="subscription_id" value={s.id}/>
+            <input type="hidden" name="operation" value="renew"/>
+            <select name="agreement_id" required className={input}><option value="">Accord de renouvellement MAD</option>{validatedAgreements.filter(a=>a.school_id===s.school_id&&a.plan_id===s.plan_id&&a.currency_code==='MAD').map(a=><option key={a.id} value={a.id}>{a.reference ?? a.id} · {a.starts_on}</option>)}</select>
+            <button className="rounded bg-[#087F78] px-3 py-1 text-white">Renouveler</button>
+          </form>
+          <form action={manageSaasLifecycle}><input type="hidden" name="subscription_id" value={s.id}/><input type="hidden" name="operation" value="suspend"/><button className="rounded bg-[#10243A] px-3 py-1 text-white">Suspendre pour impayé</button></form>
+        </div>)}
+      </section>
       {/* KPIs */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-xl border border-[#DCE4ED] bg-white p-5">
