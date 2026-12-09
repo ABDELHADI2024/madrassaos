@@ -161,6 +161,7 @@ CREATE POLICY v3_report_cards_delete
 -- 4. Row scope for updates stays management-only (replaces the FOR ALL
 --    policy's write side; SELECT keeps the existing v3_report_cards_read).
 DROP POLICY IF EXISTS v3_report_cards_write ON public.report_card_snapshots;
+DROP POLICY IF EXISTS v3_report_cards_update ON public.report_card_snapshots;
 CREATE POLICY v3_report_cards_update
   ON public.report_card_snapshots
   AS PERMISSIVE FOR UPDATE
