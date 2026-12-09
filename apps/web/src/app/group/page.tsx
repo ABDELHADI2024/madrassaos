@@ -55,8 +55,8 @@ export default async function GroupPage({
       aggregates = kpiRows.map((r) => ({
         schoolId: String(r.school_id),
         schoolCode: r.school_code ? String(r.school_code) : null,
-        schoolName: String(r.school_name),
-        schoolStatus: String(r.school_status),
+        schoolName: String(r.school_name ?? '—'),
+        schoolStatus: String(r.school_status ?? '—'),
         studentCount: Number(r.student_count ?? 0),
         activeEnrollmentCount: Number(r.active_enrollment_count ?? 0),
         attendancePresentCount: Number(r.attendance_present_count ?? 0),
@@ -168,7 +168,7 @@ export default async function GroupPage({
               <p className="mt-1 text-2xl font-bold text-[#10243A]">
                 {formatMoneyCents(totals.totalPaidCents)}
                 {totals.collectionRatePercent !== null && (
-                  <span className="ml-1 text-xs font-normal text-slate-500">({totals.collectionRatePercent}%)</span>
+                  <span className="ms-1 text-xs font-normal text-slate-500">({totals.collectionRatePercent}%)</span>
                 )}
               </p>
             </div>
