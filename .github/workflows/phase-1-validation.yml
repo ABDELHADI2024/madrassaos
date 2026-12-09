@@ -55,6 +55,7 @@ jobs:
             'supabase/migrations/20261208123000_p0_student_request_identity_immutable.sql',
             'supabase/migrations/20261209150000_p0_report_card_publish_rpc.sql',
             'supabase/migrations/20261209160000_p0_sec_a_revoke_client_truncate.sql',
+            'supabase/migrations/20261209170000_p0_convert_admission_explicit_defaults.sql',
             'supabase/tests/rbac_matrix/00_helpers.sql',
             'supabase/tests/rbac_matrix/01_catalog_privileges.sql',
             'supabase/tests/rbac_matrix/02_cross_school_denials.sql',
