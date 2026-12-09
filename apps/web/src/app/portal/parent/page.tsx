@@ -223,7 +223,7 @@ export default async function ParentPortalPage({
               <div key={g.id} className="flex justify-between border-b border-slate-100 py-2 text-sm">
                 <div>
                   <span className="font-medium">{ev?.title ?? 'Évaluation'}</span>
-                  {subjName && <span className="ml-2 text-xs text-slate-500">({subjName})</span>}
+                  {subjName && <span className="ms-2 text-xs text-slate-500">({subjName})</span>}
                 </div>
                 <span className="font-semibold text-[#087F78]">
                   {g.special_status === 'numeric' ? `${g.score}/${ev?.max_score ?? 20}` : g.special_status}
@@ -337,7 +337,7 @@ export default async function ParentPortalPage({
                   <p className="font-medium">{inv.invoice_number} {inv.label ? `· ${inv.label}` : ''}</p>
                   <p className="text-xs text-slate-500">Échéance {inv.due_date} · {inv.status}</p>
                 </div>
-                <div className="text-right">
+                <div className="text-end">
                   <p className="font-semibold">{formatMoneyCents(net)}</p>
                   <p className="text-xs text-emerald-700">Payé {formatMoneyCents(inv.paid_cents ?? 0)}</p>
                 </div>
