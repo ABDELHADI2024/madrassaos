@@ -216,8 +216,8 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
   return (
     <div className="premium-workspace flex min-h-screen bg-slate-50">
       {/* Desktop Sidebar */}
-      <aside className="hidden w-72 shrink-0 lg:block">
-        <div className="sticky top-0 h-screen">
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:start-0 lg:z-40 lg:block lg:w-72">
+        <div className="h-dvh">
           {sidebarContent}
         </div>
       </aside>
@@ -240,12 +240,13 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
       )}
 
       {/* Main Content */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col lg:ms-72">
         <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white/95 px-2.5 sm:px-4 lg:px-6 backdrop-blur">
           <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
             <button
               ref={menuButton}
               aria-expanded={mobileOpen}
+              type="button"
               aria-label="Open menu"
               onClick={() => setMobileOpen(true)}
               className="shrink-0 rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 lg:hidden"
@@ -261,6 +262,8 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
               {(['fr', 'ar', 'en'] as Locale[]).map((l) => (
                 <button
                   key={l}
+                  type="button"
+                  aria-pressed={locale === l}
                   onClick={() => setLocale(l)}
                   className={cn(
                     'rounded px-1 sm:px-1.5 py-0.5 text-[11px] sm:text-xs font-semibold uppercase transition-colors',
