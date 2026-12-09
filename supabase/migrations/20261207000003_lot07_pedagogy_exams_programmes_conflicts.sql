@@ -427,12 +427,12 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON public.programmes TO authenticated, serv
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.learning_objectives TO authenticated, service_role;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.student_objective_progress TO authenticated, service_role;
 
-COMMENT ON TABLE public.exam_sessions IS 'Sessions d\'examen (trimestrielles, finales, blanc, standardisées)';
+COMMENT ON TABLE public.exam_sessions IS 'Sessions d''examen (trimestrielles, finales, blanc, standardisées)';
 COMMENT ON TABLE public.exams IS 'Épreuves individuelles liées à une session, classe, matière, créneau';
 COMMENT ON TABLE public.exam_summons IS 'Convocations élèves aux examens';
-COMMENT ON TABLE public.exam_seating IS 'Placement / assises des élèves en salle d\'examen';
+COMMENT ON TABLE public.exam_seating IS 'Placement / assises des élèves en salle d''examen';
 COMMENT ON TABLE public.programmes IS 'Programmes pédagogiques par classe, matière, trimestre';
-COMMENT ON TABLE public.learning_objectives IS 'Objectifs d\'apprentissage (taxonomie de Bloom) liés aux programmes';
+COMMENT ON TABLE public.learning_objectives IS 'Objectifs d''apprentissage (taxonomie de Bloom) liés aux programmes';
 COMMENT ON TABLE public.student_objective_progress IS 'Progression des objectifs par élève';
 COMMENT ON FUNCTION public.detect_timetable_conflicts IS 'Détecte les conflits enseignant/classe/salle sur un créneau horaire';
 COMMENT ON TRIGGER tg_prevent_timetable_conflicts ON public.timetable_slots IS 'Empêche la création/modification de créneaux en conflit';
