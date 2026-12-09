@@ -13,7 +13,7 @@ BEGIN
   END IF;
 END $$;
 
-SET LOCAL ROLE authenticated;
+SET ROLE authenticated;
 SELECT pg_temp.actor('director');
 
 SELECT pg_temp.expect_denied(

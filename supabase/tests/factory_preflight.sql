@@ -119,7 +119,7 @@ BEGIN
 END
 $$;
 
-SET LOCAL ROLE authenticated;
+SET ROLE authenticated;
 
 SELECT set_config(
   'request.jwt.claims',

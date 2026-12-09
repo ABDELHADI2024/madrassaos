@@ -1,5 +1,5 @@
 \set ON_ERROR_STOP on
-SET LOCAL ROLE authenticated;
+SET ROLE authenticated;
 SELECT pg_temp.actor('student_user');
 SELECT pg_temp.expect_one('T01', $$INSERT INTO public.homework_submissions(id,school_id,assignment_id,student_id,content) VALUES(pg_temp.f('submission'),pg_temp.f('school'),pg_temp.f('published'),pg_temp.f('student'),'Synthetic answer')$$);
 SELECT pg_temp.expect_denied('T02', $$INSERT INTO public.homework_submissions(school_id,assignment_id,student_id,content) VALUES(pg_temp.f('school'),pg_temp.f('unpublished'),pg_temp.f('student'),'Denied')$$);

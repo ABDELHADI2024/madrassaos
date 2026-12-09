@@ -16,6 +16,7 @@
 20261201180013_cto04_delegation_lifecycle.sql
 20261201180014_cto04_platform_admins_write_lock.sql
 20261202170000_sms_finance_atomic_security.sql
+20261202214806_sms_storage_hardening_tour11.sql
 20261202221607_sms_bug011_invoice_label_tour15.sql
 20261203000000_p1_cash_reconciliation.sql
 20261203013000_notif_owner_policy_fix.sql
@@ -47,3 +48,4 @@
 20261209180000_p0_hr_read_scope_rls.sql
 20261209180825_ph1_cto_effective_acl.sql
 20261209180840_ph1_cto_report_card_reconciliation.sql
+20261209190000_p0_student_requests_client_grants.sql
