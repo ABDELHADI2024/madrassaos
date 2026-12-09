@@ -5,6 +5,7 @@ import { requireSchoolModule } from '@/lib/module-guard';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
+import { createClient } from '@supabase/supabase-js';
 import {
   buildDocumentStoragePath,
   sanitizeFileName,
@@ -310,10 +311,20 @@ export async function createMassarImportFile(formData: FormData) {
   redirectDocs('/school/massar', school_id, error ? { error: error.message } : { saved: '1' });
 }
 
+async function requireWebhookMutation(formData: FormData) {
+  const schoolId = z.string().uuid().parse(field(formData, 'school_id'));
+  const { school, user } = await requireSchoolPermission(schoolId, 'documents.manage', 'mutation');
+  if (school.id !== schoolId) throw new Error('SCHOOL_SCOPE_MISMATCH');
+  await requireSchoolModule('M13', school.id);
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) throw new Error('WEBHOOK_SERVER_CONFIGURATION_REQUIRED');
+  const db = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  return { db, school_id: school.id, user };
+}
+
 export async function createIntegrationWebhook(formData: FormData) {
-  const school_id = field(formData, 'school_id');
-  const { db, school, user } = await requireSchoolPermission(school_id, 'documents.manage', 'mutation');
-  await requireSchoolModule('M13', school_id);
+  const { db, school_id, user } = await requireWebhookMutation(formData);
 
   const name = field(formData, 'name');
   const url = field(formData, 'url');
@@ -355,5 +366,25 @@ export async function createIntegrationWebhook(formData: FormData) {
   });
 
   revalidatePath('/school/documents');
-  redirectDocs('/school/documents', school_id, error ? { error: error.message } : { saved: '1' });
+  redirectDocs('/school/documents', school_id, error ? { error: 'WEBHOOK_CREATE_FAILED' } : { saved: '1' });
+}
+
+export async function deleteIntegrationWebhook(formData: FormData) {
+  const { db, school_id } = await requireWebhookMutation(formData);
+  const id = z.string().uuid().parse(field(formData, 'webhook_id'));
+  const { data, error } = await db.from('integration_webhooks').delete()
+    .eq('school_id', school_id).eq('id', id).select('id').maybeSingle();
+  revalidatePath('/school/documents');
+  redirectDocs('/school/documents', school_id, error || !data ? { error: 'WEBHOOK_DELETE_FAILED' } : { saved: '1' });
+}
+
+export async function rotateIntegrationWebhookSecret(formData: FormData) {
+  const { db, school_id } = await requireWebhookMutation(formData);
+  const id = z.string().uuid().parse(field(formData, 'webhook_id'));
+  const secret = field(formData, 'secret');
+  if (secret.length < 16) redirectDocs('/school/documents', school_id, { error: 'SECRET_TROP_COURT' });
+  const { data, error } = await db.from('integration_webhooks').update({ secret })
+    .eq('school_id', school_id).eq('id', id).select('id').maybeSingle();
+  revalidatePath('/school/documents');
+  redirectDocs('/school/documents', school_id, error || !data ? { error: 'WEBHOOK_ROTATE_FAILED' } : { saved: '1' });
 }
