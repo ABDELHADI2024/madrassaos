@@ -22,7 +22,7 @@ BEGIN
   IF p_actor IS NULL OR p_actor IS DISTINCT FROM v_uid THEN
     RAISE EXCEPTION 'ACTOR_IDENTITY_MISMATCH' USING ERRCODE = '42501';
   END IF;
-  IF NOT public.has_school_permission(p_school_id, 'grades.validate')
+  IF NOT public.has_permission(p_school_id, 'grades.validate')
      AND NOT public.is_platform_admin() THEN
     RAISE EXCEPTION 'PERMISSION_DENIED:grades.validate' USING ERRCODE = '42501';
   END IF;
