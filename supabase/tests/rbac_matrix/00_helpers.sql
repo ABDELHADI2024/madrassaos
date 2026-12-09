@@ -6,26 +6,30 @@ BEGIN
   END IF;
 END $$;
 
-CREATE OR REPLACE FUNCTION pg_temp.rbac_expect_no_privilege(
+CREATE OR REPLACE FUNCTION public.rbac_expect_no_privilege(
   role_name text,
   rel regclass,
   priv text
-) RETURNS void LANGUAGE plpgsql SECURITY INVOKER AS $$
+) RETURNS void LANGUAGE plpgsql SECURITY INVOKER AS
+$$
 BEGIN
   IF has_table_privilege(role_name, rel, priv) THEN
     RAISE EXCEPTION 'Unexpected privilege % on % for %', priv, rel, role_name;
   END IF;
   RAISE NOTICE 'PASS no % on % for %', priv, rel, role_name;
-END $$;
+END
+$$;
 
-CREATE OR REPLACE FUNCTION pg_temp.rbac_expect_privilege(
+CREATE OR REPLACE FUNCTION public.rbac_expect_privilege(
   role_name text,
   rel regclass,
   priv text
-) RETURNS void LANGUAGE plpgsql SECURITY INVOKER AS $$
+) RETURNS void LANGUAGE plpgsql SECURITY INVOKER AS
+$$
 BEGIN
   IF NOT has_table_privilege(role_name, rel, priv) THEN
     RAISE EXCEPTION 'Missing privilege % on % for %', priv, rel, role_name;
   END IF;
   RAISE NOTICE 'PASS has % on % for %', priv, rel, role_name;
-END $$;
+END
+$$;

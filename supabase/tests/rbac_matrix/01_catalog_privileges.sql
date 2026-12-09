@@ -16,13 +16,13 @@ BEGIN
     END IF;
 
     -- Anonymous must never hold DML on school business tables.
-    PERFORM pg_temp.rbac_expect_no_privilege('anon', ('public.' || t)::regclass, 'INSERT');
-    PERFORM pg_temp.rbac_expect_no_privilege('anon', ('public.' || t)::regclass, 'UPDATE');
-    PERFORM pg_temp.rbac_expect_no_privilege('anon', ('public.' || t)::regclass, 'DELETE');
+    PERFORM rbac_expect_no_privilege('anon', ('public.' || t)::regclass, 'INSERT');
+    PERFORM rbac_expect_no_privilege('anon', ('public.' || t)::regclass, 'UPDATE');
+    PERFORM rbac_expect_no_privilege('anon', ('public.' || t)::regclass, 'DELETE');
 
     -- Truncate is never acceptable for client roles.
-    PERFORM pg_temp.rbac_expect_no_privilege('authenticated', ('public.' || t)::regclass, 'TRUNCATE');
-    PERFORM pg_temp.rbac_expect_no_privilege('anon', ('public.' || t)::regclass, 'TRUNCATE');
+    PERFORM rbac_expect_no_privilege('authenticated', ('public.' || t)::regclass, 'TRUNCATE');
+    PERFORM rbac_expect_no_privilege('anon', ('public.' || t)::regclass, 'TRUNCATE');
   END LOOP;
 
   -- Webhook secret column contract (aligned with LOT D).
