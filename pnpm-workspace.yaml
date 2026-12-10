@@ -9,3 +9,12 @@ onlyBuiltDependencies:
   - esbuild
   - sharp
   - unrs-resolver
+
+# pnpm 11 : les réglages ne sont plus lus depuis package.json ("pnpm") ni .npmrc.
+# Empêche le hoisting global dans node_modules/.pnpm/node_modules d'une seule version de
+# @types/react (celle d'Expo / React 18) que les types de Next (styled-jsx) iraient
+# charger à côté de @types/react 19 dans le programme TypeScript Web.
+hoistPattern:
+  - "*"
+  - "!@types/react"
+  - "!@types/react-dom"
