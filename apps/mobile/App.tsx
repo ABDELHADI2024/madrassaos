@@ -15,7 +15,7 @@ import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import type { Session } from '@supabase/supabase-js';
 import type { Locale } from '@sms-pro/types';
 import { getDictionary, getDirection } from '@sms-pro/i18n';
-import { isSupabaseConfigured, supabaseMobile } from './src/lib/supabase';
+import { isSupabaseConfigured, supabaseConfigError, supabaseMobile } from './src/lib/supabase';
 import { mobileCache } from './src/lib/cache';
 import { isDeepLinkAllowedForRole, parseMobileDeepLink } from './src/lib/deepLinks';
 import { formatMad, getMobileLabels, getRoleLabel } from './src/lib/i18n-mobile';
@@ -43,6 +43,7 @@ import {
   submitAttendanceJustification,
   type StudentPedagogyBundle,
 } from './src/services/mobileData';
+import { AppErrorBoundary } from './src/components/AppErrorBoundary';
 import {
   EmptyState,
   ContextualEmptyState,
@@ -84,9 +85,11 @@ const DEFAULT_PREFS: MobileNotificationPrefs = {
 
 export default function App() {
   return (
-    <SafeAreaProvider>
-      <MobileApp />
-    </SafeAreaProvider>
+    <AppErrorBoundary>
+      <SafeAreaProvider>
+        <MobileApp />
+      </SafeAreaProvider>
+    </AppErrorBoundary>
   );
 }
 
@@ -107,7 +110,9 @@ function MobileApp() {
 
   // Auth state
   const [session, setSession] = useState<Session | null>(null);
-  const [authBooting, setAuthBooting] = useState(true);
+  const [authBooting, setAuthBooting] = useState(isSupabaseConfigured);
+  const [authBootError, setAuthBootError] = useState<string | null>(null);
+  const [bootAttempt, setBootAttempt] = useState(0);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
@@ -185,16 +190,43 @@ function MobileApp() {
         .join(' · ') || null
     : null;
 
-  // 1. Bootstrap auth session
+  // 1. Bootstrap auth session (jamais d'attente infinie : erreur explicite + « Réessayer »)
   useEffect(() => {
-    let mounted = true;
-    supabaseMobile.auth.getSession().then(({ data }) => {
-      if (!mounted) return;
-      const nextSession = data.session ?? null;
-      mobileCache.setActiveUser(nextSession?.user.id ?? null);
-      setSession(nextSession);
+    if (!isSupabaseConfigured) {
+      // Configuration invalide : aucun appel Supabase, l'erreur est affichée à l'écran.
       setAuthBooting(false);
+      return;
+    }
+    let mounted = true;
+    if (__DEV__) console.log('[AUTH] Session loading started');
+    setAuthBooting(true);
+    setAuthBootError(null);
+
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timeout = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error('Délai dépassé lors de la lecture de la session (réseau indisponible ?).')), 12000);
     });
+    Promise.race([supabaseMobile.auth.getSession(), timeout])
+      .then(({ data, error }) => {
+        if (!mounted) return;
+        if (error) throw error;
+        const nextSession = data.session ?? null;
+        if (__DEV__) console.log('[AUTH] Session resolved:', nextSession ? 'active' : 'none');
+        mobileCache.setActiveUser(nextSession?.user.id ?? null);
+        setSession(nextSession);
+        setAuthBooting(false);
+      })
+      .catch((err: unknown) => {
+        if (!mounted) return;
+        const message = err instanceof Error ? err.message : 'Erreur inconnue lors de la lecture de la session.';
+        console.error('[AUTH] Session bootstrap failed:', message);
+        setAuthBootError(message);
+        setAuthBooting(false);
+      })
+      .finally(() => {
+        if (timer) clearTimeout(timer);
+      });
+
     const { data: sub } = supabaseMobile.auth.onAuthStateChange((_evt, s) => {
       mobileCache.setActiveUser(s?.user.id ?? null);
       setSession(s);
@@ -218,14 +250,22 @@ function MobileApp() {
       mounted = false;
       sub.subscription.unsubscribe();
     };
-  }, []);
+  }, [bootAttempt]);
 
   // 2. Load user context (schools, roles, children)
   const loadContext = useCallback(async () => {
     if (!session) return;
     setContextLoading(true);
     setContextError(null);
-    const res = await fetchUserContext(session.user.id);
+    let res: Awaited<ReturnType<typeof fetchUserContext>>;
+    try {
+      res = await fetchUserContext(session.user.id);
+    } catch (err) {
+      // fetchUserContext capture déjà ses erreurs ; garde-fou contre un état « chargement » bloqué.
+      setContextError(err instanceof Error ? err.message : 'Erreur de chargement du contexte.');
+      setContextLoading(false);
+      return;
+    }
     setContextLoading(false);
     setContext(res.data);
     setIsOfflineCache(res.fromCache);
@@ -486,6 +526,9 @@ function MobileApp() {
               {ml.states.notConfiguredTitle}
             </Text>
             <Text style={[styles.cardDesc, textAlignStyle]}>{ml.states.notConfiguredDesc}</Text>
+            {supabaseConfigError ? (
+              <Text selectable style={[styles.errorText, textAlignStyle]}>{supabaseConfigError}</Text>
+            ) : null}
           </View>
         ) : null}
 
@@ -494,6 +537,12 @@ function MobileApp() {
 
         {authBooting ? (
           <LoadingState label={ml.states.loading} />
+        ) : !isSupabaseConfigured ? null : authBootError && !session ? (
+          <ErrorState
+            message={authBootError}
+            retryLabel={ml.states.retry}
+            onRetry={() => setBootAttempt((n) => n + 1)}
+          />
         ) : !session ? (
           <View style={styles.card}>
             <Text style={[styles.cardTitle, textAlignStyle]}>{t.auth.loginTitle}</Text>

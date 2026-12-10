@@ -1,5 +1,6 @@
 import * as SecureStore from 'expo-secure-store';
-import { createClient } from '@supabase/supabase-js';
+import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { validateSupabaseConfig } from './supabaseConfig';
 
 const SecureStoreAdapter = {
   getItem: async (key: string): Promise<string | null> => {
@@ -25,27 +26,39 @@ const SecureStoreAdapter = {
   },
 };
 
-const rawUrl = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
-const rawAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY ?? '';
+// Accès littéraux obligatoires : Expo n'inline les EXPO_PUBLIC_* qu'à cette condition.
+const config = validateSupabaseConfig(
+  process.env.EXPO_PUBLIC_SUPABASE_URL,
+  process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY
+);
 
-export const isSupabaseConfigured: boolean =
-  rawUrl.length > 0 &&
-  !rawUrl.includes('placeholder') &&
-  rawAnonKey.length > 0 &&
-  !rawAnonKey.includes('placeholder');
-
-const supabaseUrl = isSupabaseConfigured ? rawUrl : 'https://placeholder.supabase.co';
-const supabaseAnonKey = isSupabaseConfigured ? rawAnonKey : 'placeholder-anon-key';
+export const isSupabaseConfigured: boolean = config.ok;
+/** Message explicite affiché par l'application quand la configuration est invalide, sinon null. */
+export const supabaseConfigError: string | null = config.ok ? null : config.error;
 
 /**
- * Supabase mobile client using exclusively the public anon key + user JWT.
- * Never uses service_role. Session is persisted in Expo SecureStore (Keychain / Keystore).
+ * Client Supabase mobile : clé publique anon + JWT utilisateur uniquement (jamais service_role).
+ * Session persistée dans Expo SecureStore (Keychain / Keystore).
+ * Si la configuration est invalide, AUCUN client n'est créé (plus de fallback placeholder) :
+ * l'application affiche l'erreur et toute utilisation accidentelle lève une erreur explicite.
  */
-export const supabaseMobile = createClient(supabaseUrl, supabaseAnonKey, {
-  auth: {
-    storage: SecureStoreAdapter,
-    autoRefreshToken: true,
-    persistSession: true,
-    detectSessionInUrl: false,
+const client: SupabaseClient | null = config.ok
+  ? createClient(config.url, config.anonKey, {
+      auth: {
+        storage: SecureStoreAdapter,
+        autoRefreshToken: true,
+        persistSession: true,
+        detectSessionInUrl: false,
+      },
+    })
+  : null;
+
+export const supabaseMobile: SupabaseClient = new Proxy({} as SupabaseClient, {
+  get(_target, prop) {
+    if (!client) {
+      throw new Error(supabaseConfigError ?? 'Supabase non configuré.');
+    }
+    const value = Reflect.get(client, prop, client) as unknown;
+    return typeof value === 'function' ? (value as (...a: unknown[]) => unknown).bind(client) : value;
   },
 });

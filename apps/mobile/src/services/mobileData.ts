@@ -1,5 +1,6 @@
 import { canStudentViewGrade } from '@sms-pro/domain';
 import { supabaseMobile } from '../lib/supabase';
+import { resolveMembershipRoles, type MembershipRow, type SchoolRoleRow } from '../lib/membershipRoles';
 import { mobileCache } from '../lib/cache';
 import type {
   MobileAttendanceItem,
@@ -21,12 +22,6 @@ export interface DataResult<T> {
   data: T;
   fromCache: boolean;
   error: string | null;
-}
-
-interface RawMembershipRow {
-  school_id: string;
-  role: string;
-  status: string;
 }
 
 interface RawGuardianStudentRow {
@@ -55,13 +50,6 @@ interface RawEnrollmentRow {
   classes: { id: string; name: string } | null;
 }
 
-function mapMembershipRole(role: string): MobileRole {
-  if (role === 'parent') return 'parent';
-  if (role === 'teacher') return 'teacher';
-  if (role === 'student') return 'student';
-  return 'staff';
-}
-
 function unwrapSingle<T>(value: T | T[] | null | undefined): T | null {
   if (!value) return null;
   return Array.isArray(value) ? (value[0] ?? null) : value;
@@ -78,7 +66,7 @@ export async function fetchUserContext(userId: string): Promise<DataResult<Mobil
           .order('name'),
         supabaseMobile
           .from('memberships')
-          .select('school_id, role, status')
+          .select('school_id, role_id, status')
           .eq('user_id', userId)
           .eq('status', 'active'),
         supabaseMobile
@@ -101,6 +89,10 @@ export async function fetchUserContext(userId: string): Promise<DataResult<Mobil
     if (schoolsRes.error) {
       throw new Error(schoolsRes.error.message);
     }
+    // Les erreurs de rattachement ne doivent jamais être ignorées (cf. recette : écran « sans rôle »).
+    if (membershipsRes.error) {
+      throw new Error(`Rattachement établissement : ${membershipsRes.error.message}`);
+    }
     if (platformAdminsRes.error) {
       throw new Error(platformAdminsRes.error.message);
     }
@@ -118,8 +110,22 @@ export async function fetchUserContext(userId: string): Promise<DataResult<Mobil
       rolesBySchool[schoolId] = list;
     };
 
-    for (const row of (membershipsRes.data ?? []) as RawMembershipRow[]) {
-      addRole(row.school_id, mapMembershipRole(row.role));
+    // Modèle canonique : memberships.role_id -> school_roles.code (requêtes séparées, sans jointure imbriquée).
+    const membershipRows = (membershipsRes.data ?? []) as MembershipRow[];
+    const roleIds = Array.from(new Set(membershipRows.map((m) => m.role_id)));
+    let roleRows: SchoolRoleRow[] = [];
+    if (roleIds.length > 0) {
+      const rolesRes = await supabaseMobile
+        .from('school_roles')
+        .select('id, school_id, code')
+        .in('id', roleIds);
+      if (rolesRes.error) {
+        throw new Error(`Rôles établissement : ${rolesRes.error.message}`);
+      }
+      roleRows = (rolesRes.data ?? []) as SchoolRoleRow[];
+    }
+    for (const r of resolveMembershipRoles(membershipRows, roleRows)) {
+      addRole(r.school_id, r.role);
     }
 
     const guardianIds = (guardiansRes.data ?? []).map((g: { id: string }) => g.id);

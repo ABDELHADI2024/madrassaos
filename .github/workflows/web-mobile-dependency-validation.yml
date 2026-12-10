@@ -1,0 +1,127 @@
+name: Web + Mobile dependency validation
+on:
+  pull_request:
+  push:
+    branches: [main, fix/web-mobile-runtime-stabilization]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: web-mobile-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Environnement Vercel / monorepo : pnpm 11.2.2 (packageManager), layout isolé.
+  web-and-monorepo:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: https://jnqxiggbzpbrbuydvlwf.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_VF_V6HOcVhanN2MoavJyng_IhXueUaJ
+      EXPO_PUBLIC_SUPABASE_URL: https://jnqxiggbzpbrbuydvlwf.supabase.co
+      EXPO_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_VF_V6HOcVhanN2MoavJyng_IhXueUaJ
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.2.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - name: Versions
+        run: node --version && pnpm --version
+      - name: Install (lockfile gelé)
+        run: pnpm install --frozen-lockfile
+      - name: Graphe React (preuves)
+        run: |
+          set -euo pipefail
+          mkdir -p diagnostics
+          {
+            for p in apps/web packages/ui apps/mobile; do
+              echo "== $p"
+              (cd $p && node -p "['react','@types/react'].map(m=>m+' '+require(require.resolve(m+'/package.json')).version).join('\n')")
+            done
+          } | tee diagnostics/react-resolution.txt
+          web=$(cd apps/web && node -p "require(require.resolve('@types/react/package.json')).version")
+          mob=$(cd apps/mobile && node -p "require(require.resolve('@types/react/package.json')).version")
+          webr=$(cd apps/web && node -p "require(require.resolve('react/package.json')).version")
+          mobr=$(cd apps/mobile && node -p "require(require.resolve('react/package.json')).version")
+          [[ "$web" == 19.* ]] || { echo "::error::apps/web doit résoudre @types/react 19 (obtenu $web)"; exit 1; }
+          [[ "$webr" == 19.* ]] || { echo "::error::apps/web doit résoudre react 19 (obtenu $webr)"; exit 1; }
+          [[ "$mob" == 18.* ]] || { echo "::error::apps/mobile doit résoudre @types/react 18 (obtenu $mob)"; exit 1; }
+          [[ "$mobr" == 18.* ]] || { echo "::error::apps/mobile doit résoudre react 18 (obtenu $mobr)"; exit 1; }
+          # Garde-fou de la cause racine : aucun @types/react hissé dans le virtual store partagé
+          if [ -e node_modules/.pnpm/node_modules/@types/react ]; then
+            echo "::error::@types/react hissé dans node_modules/.pnpm/node_modules (voir hoistPattern dans pnpm-workspace.yaml)"
+            exit 1
+          fi
+      - name: Typecheck UI
+        run: pnpm --filter @sms-pro/ui typecheck
+      - name: Typecheck Web
+        run: pnpm --filter @sms-pro/web typecheck
+      - name: Typecheck Mobile
+        run: pnpm --filter @sms-pro/mobile typecheck
+      - name: "Programme TypeScript Web - une seule copie de @types/react"
+        run: |
+          set -euo pipefail
+          cd apps/web
+          pnpm exec tsc --noEmit --listFiles | grep -oE '@types\+react@[0-9.]+' | sort -u | tee ../../diagnostics/web-types-react.txt
+          [ "$(wc -l < ../../diagnostics/web-types-react.txt)" -eq 1 ] || { echo "::error::plusieurs versions de @types/react dans le programme Web"; exit 1; }
+      - name: Tests unitaires (tous packages)
+        run: pnpm -r test
+      - name: Build Next.js (Web uniquement)
+        run: pnpm --filter @sms-pro/web build
+      - name: Export Android + contrôle du bundle
+        run: |
+          set -euo pipefail
+          cd apps/mobile
+          pnpm exec expo export --platform android --output-dir ../../diagnostics/android-export
+          if grep -rq "placeholder.supabase.co" ../../diagnostics/android-export; then
+            echo "::error::fallback placeholder.supabase.co présent dans le bundle"; exit 1
+          fi
+      - name: Expo Doctor
+        working-directory: apps/mobile
+        run: npx --yes expo-doctor
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagnostics-pnpm11
+          path: |
+            diagnostics/react-resolution.txt
+            diagnostics/web-types-react.txt
+
+  # Parité EAS : eas.json fige pnpm 10.6.5 (layout « hoisted » issu de .npmrc).
+  # Seul le mobile est construit par EAS : on valide donc le mobile dans CE layout.
+  mobile-eas-parity:
+    runs-on: ubuntu-latest
+    env:
+      EXPO_PUBLIC_SUPABASE_URL: https://jnqxiggbzpbrbuydvlwf.supabase.co
+      EXPO_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_VF_V6HOcVhanN2MoavJyng_IhXueUaJ
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: pnpm 10.6.5 (version EAS)
+        run: npm i -g pnpm@10.6.5 && pnpm --version
+      - name: Install (lockfile gelé)
+        run: pnpm install --frozen-lockfile
+      - name: React mobile (layout EAS)
+        run: |
+          cd apps/mobile
+          node -p "require(require.resolve('react/package.json')).version" | grep -E '^18\.'
+      - run: pnpm --filter @sms-pro/mobile typecheck
+      - run: pnpm --filter @sms-pro/mobile test
+      - name: Export Android
+        run: pnpm --filter @sms-pro/mobile exec expo export --platform android
+
+  verdict:
+    runs-on: ubuntu-latest
+    needs: [web-and-monorepo, mobile-eas-parity]
+    if: always()
+    steps:
+      - name: Verdict final
+        run: |
+          echo "web-and-monorepo : ${{ needs.web-and-monorepo.result }}"
+          echo "mobile-eas-parity: ${{ needs.mobile-eas-parity.result }}"
+          [ "${{ needs.web-and-monorepo.result }}" = "success" ] && [ "${{ needs.mobile-eas-parity.result }}" = "success" ]
