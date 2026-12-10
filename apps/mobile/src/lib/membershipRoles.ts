@@ -16,6 +16,7 @@ export function mapRoleCode(code: string): MobileRole {
   if (code === 'parent') return 'parent';
   if (code === 'teacher') return 'teacher';
   if (code === 'student') return 'student';
+  if (code === 'director') return 'staff';
   return 'staff';
 }
 

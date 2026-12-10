@@ -127,6 +127,7 @@ const LABELS: Record<Locale, MobileLabels> = {
         parent: 'Les données dépendent des élèves rattachés à ce compte parent.',
         teacher: 'Seules les classes et données affectées à ce compte enseignant sont affichées.',
         student: 'Les données dépendent du dossier et de l’inscription active de l’élève.',
+        director: 'Directeur',
         staff: 'Ce compte d’administration n’a pas de dossier Parent, Élève ou Enseignant associé.',
       },
     },
@@ -237,8 +238,9 @@ const LABELS: Record<Locale, MobileLabels> = {
       roleDescriptions: {
         parent: 'تعتمد البيانات على التلاميذ المرتبطين بحساب ولي الأمر.',
         teacher: 'تظهر فقط الأقسام والبيانات المسندة إلى حساب الأستاذ.',
-        student: 'تعتمد البيانات على ملف التلميذ وتسجيله الدراسي النشط.',
-        staff: 'لا يرتبط هذا الحساب الإداري بملف ولي أمر أو تلميذ أو أستاذ.',
+        student: 'تعتمد البيانات على ملف التلميذ وتسجيله الدراسي actif.',
+        director: 'Directeur - Vue synthetique',
+        staff: 'Ce compte d\'administration n\'a pas de fichier Père, Élève ou Enseignant.',
       },
     },
     tabs: {
@@ -349,6 +351,7 @@ const LABELS: Record<Locale, MobileLabels> = {
         parent: 'Data depends on the students linked to this parent account.',
         teacher: 'Only classes and data assigned to this teacher account are shown.',
         student: 'Data depends on the student record and active enrollment.',
+        director: 'Synthetic school view with student/teacher counts, daily attendance, and summary receipts.',
         staff: 'This administrative account has no linked Parent, Student, or Teacher profile.',
       },
     },
@@ -449,9 +452,9 @@ export function getMobileLabels(locale: Locale): MobileLabels {
 
 export function getRoleLabel(role: MobileRole, locale: Locale): string {
   const map: Record<Locale, Record<MobileRole, string>> = {
-    fr: { parent: 'Parent', teacher: 'Enseignant', student: 'Élève', staff: 'Administration' },
-    ar: { parent: 'ولي الأمر', teacher: 'الأستاذ', student: 'التلميذ', staff: 'الإدارة' },
-    en: { parent: 'Parent', teacher: 'Teacher', student: 'Student', staff: 'Staff' },
+    fr: { parent: 'Parent', teacher: 'Enseignant', student: 'Élève', staff: 'Administration', director: 'Directeur' },
+    ar: { parent: 'ولي الأمر', teacher: 'الأستاذ', student: 'التلميذ', staff: 'الإدارة', director: 'مدير' },
+    en: { parent: 'Parent', teacher: 'Teacher', student: 'Student', staff: 'Staff', director: 'Director' },
   };
   return map[locale]?.[role] ?? role;
 }

@@ -1,4 +1,4 @@
-export type MobileRole = 'parent' | 'teacher' | 'student' | 'staff';
+export type MobileRole = 'parent' | 'teacher' | 'student' | 'director' | 'staff';
 
 export type MobileTabKey = 'home' | 'pedagogy' | 'messages' | 'finance' | 'context';
 

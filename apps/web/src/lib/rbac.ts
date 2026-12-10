@@ -39,6 +39,9 @@ export async function getEffectivePermissionsForUser(
       .eq('status', 'active'),
   ]);
 
+  const rawRole = memberships?.[0]?.school_roles;
+  const profileRole = (typeof rawRole === 'object' && rawRole && 'code' in rawRole ? (rawRole as { code: string }) : { code: '' }).code || null;
+
   const roleIds = (memberships ?? []).map((m) => String(m.role_id));
   const roleCodes = (memberships ?? []).flatMap((m) => {
     const raw = m.school_roles as unknown as { code: string } | { code: string }[] | null;
@@ -66,6 +69,8 @@ export async function getEffectivePermissionsForUser(
       ends_at: string | null;
       granted_permissions: string[] | null;
     }>,
+    userRole: profileRole,
+    schoolId,
   });
 }
 

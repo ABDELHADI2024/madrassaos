@@ -52,6 +52,50 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
     return () => { document.body.style.overflow = previous; document.removeEventListener('keydown', onKey); menuButton.current?.focus(); };
   }, [mobileOpen]);
 
+  const roleBasedSections = {
+    student: [
+      'Portails',
+      'Paramètres',
+    ],
+    parent: [
+      'Portails',
+      'Paramètres',
+    ],
+    teacher: [
+      'Portails',
+      'Paramètres',
+    ],
+    director: [
+      'Général',
+      'Gouvernance',
+      'Pédagogie',
+      'Vie Scolaire',
+      'Finance Scolaire',
+      'Services & Logistique',
+      'Communication',
+      'Ressources Humaines',
+      'Massar & Documents',
+      'Portails',
+      'Paramètres',
+    ],
+    finance: [
+      'Général',
+      'Finance Scolaire',
+      'Paramètres',
+    ],
+    communication: [
+      'Général',
+      'Communication',
+      'Paramètres',
+    ],
+    hr: [
+      'Général',
+      'Ressources Humaines',
+      'Paramètres',
+    ],
+    unknown: [],
+  };
+
   const navSections = [
     {
       label: 'Général',
@@ -174,7 +218,19 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
 
       <div className="px-4 pt-4"><input aria-label="Rechercher dans le menu" value={navQuery} onChange={e => setNavQuery(e.target.value)} placeholder={locale === 'ar' ? 'بحث' : locale === 'en' ? 'Find a page' : 'Rechercher une page'} className="horizon-nav-search" /></div>
       <nav aria-label="Navigation" className="flex-1 space-y-4 overflow-y-auto px-3 py-4">
-        {navSections.map(section => ({...section, items: section.items.filter(item => (item.href !== "/platform" || session?.code === "platform") && item.href !== "/group" && (!item.href.startsWith("/portal/") || item.href === "/portal/" + session?.code) && item.label.toLocaleLowerCase(locale).includes(navQuery.toLocaleLowerCase(locale)))})).filter(section => section.items.length > 0).map((section) => (
+        {navSections.map(section => {
+          let filteredItems = section.items.filter(item => (item.href !== "/platform" || session?.code === "platform") && item.href !== "/group" && (!item.href.startsWith("/portal/") || item.href === "/portal/" + session?.code) && item.label.toLocaleLowerCase(locale).includes(navQuery.toLocaleLowerCase(locale)));
+
+          // Role-based section filtering
+          const role = session?.code as string;
+          const lowerRole = role.toLowerCase();
+          const visibleForRole = (roleBasedSections as Record<string, string[]>)[lowerRole as keyof typeof roleBasedSections];
+          if (visibleForRole && !visibleForRole.includes(section.label)) {
+            filteredItems = [];
+          }
+
+          return { ...section, items: filteredItems };
+        }).filter(section => section.items.length > 0).map((section) => (
           <div key={section.label}>
             <p className="px-3 text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
               {section.label}
