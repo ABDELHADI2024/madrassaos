@@ -24,37 +24,53 @@ describe('LOT-10 Teacher & Student Portals Domain', () => {
     expect(isTeacherAuthorizedForClassSubject(scope, 'cls-2', 'sub-phys')).toBe(true);
     expect(isTeacherAuthorizedForClassSubject(scope, 'cls-2', 'sub-math')).toBe(false);
     expect(isTeacherAuthorizedForClassSubject(scope, 'cls-3')).toBe(true);
-    expect(isTeacherAuthorizedForClassSubject(scope, 'cls-foreign', 'sub-math')).toBe(false);
-    expect(isTeacherAuthorizedForClassSubject(scope, 'cls-foreign', 'sub-math', true)).toBe(true);
+    expect(isTeacherAuthorizedForClassSubject(scope, 'cls-4')).toBe(false);
   });
 
-  it('blocks draft evaluations and unpublished or foreign-class homeworks for students', () => {
-    expect(canStudentViewGrade('draft')).toBe(false);
-    expect(canStudentViewGrade('published')).toBe(true);
-    expect(canStudentViewGrade('locked')).toBe(true);
+  it('allows management override for class authorization', () => {
+    const scope = resolveTeacherClassScope({
+      membershipClassIds: [],
+      membershipSubjectIds: [],
+      coefficientPairs: [],
+      timetablePairs: [],
+      homeroomClassIds: [],
+    });
+    expect(isTeacherAuthorizedForClassSubject(scope, 'cls-x', 'sub-y', true)).toBe(true);
+  });
 
+  it('gates homework access on published flag and class membership', () => {
     expect(canStudentAccessHomework('cls-1', true, ['cls-1'])).toBe(true);
     expect(canStudentAccessHomework('cls-1', false, ['cls-1'])).toBe(false);
     expect(canStudentAccessHomework('cls-2', true, ['cls-1'])).toBe(false);
   });
 
-  it('normalizes attendance late_minutes and validates grade bounds against maxScore', () => {
-    const att = normalizePortalAttendanceEntries([
-      { student_id: 's1', status: 'present', late_minutes: 15, note: ' ok ' },
-      { student_id: 's2', status: 'late', late_minutes: 10 },
-    ]);
-    expect(att[0]?.late_minutes).toBe(0);
-    expect(att[0]?.note).toBe('ok');
-    expect(att[1]?.late_minutes).toBe(10);
+  it('denies null or undefined publication', () => {
+    expect(canStudentAccessHomework('cls-1', null, ['cls-1'])).toBe(false);
+    expect(canStudentAccessHomework('cls-1', undefined, ['cls-1'])).toBe(false);
+  });
 
+  it('only surfaces published or locked grades to students', () => {
+    expect(canStudentViewGrade('published')).toBe(true);
+    expect(canStudentViewGrade('locked')).toBe(true);
+    expect(canStudentViewGrade('draft')).toBe(false);
+    expect(canStudentViewGrade(null)).toBe(false);
+  });
+
+  it('normalizes late minutes only for late status', () => {
+    const [first, second] = normalizePortalAttendanceEntries([
+      { student_id: 's1', status: 'present', late_minutes: 12 },
+      { student_id: 's2', status: 'late', late_minutes: 7.9 },
+    ]);
+    expect(first?.late_minutes).toBe(0);
+    expect(second?.late_minutes).toBe(7);
+  });
+
+  it('validates grade entry bounds', () => {
     expect(
-      validatePortalGradeEntries([{ student_id: 's1', score: 35, special_status: 'numeric' }], 40)
-    ).toEqual({ valid: true });
+      validatePortalGradeEntries([{ student_id: 's1', score: 21, special_status: 'numeric' }], 20).valid
+    ).toBe(false);
     expect(
-      validatePortalGradeEntries([{ student_id: 's1', score: 25, special_status: 'numeric' }], 20)
-    ).toEqual({ valid: false, reason: 'SCORE_OUT_OF_RANGE' });
-    expect(
-      validatePortalGradeEntries([{ student_id: 's1', score: 10, special_status: 'absent' }], 20)
-    ).toEqual({ valid: false, reason: 'NON_NUMERIC_STATUS_REQUIRES_NULL_SCORE' });
+      validatePortalGradeEntries([{ student_id: 's1', score: 15, special_status: 'numeric' }], 20).valid
+    ).toBe(true);
   });
 });

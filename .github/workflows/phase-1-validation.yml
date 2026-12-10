@@ -1,0 +1,243 @@
+name: Phase 1 validation
+on:
+  push:
+    branches: [fix/phase-1-functional-stabilization]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: https://jnqxiggbzpbrbuydvlwf.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_VF_V6HOcVhanN2MoavJyng_IhXueUaJ
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.2.2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: TypeScript
+        run: pnpm typecheck
+      - name: ESLint
+        if: success() || failure()
+        run: pnpm --filter @sms-pro/web lint
+      - name: Unit tests
+        if: success() || failure()
+        run: pnpm test
+      - name: Next.js build
+        if: success() || failure()
+        run: pnpm build:web
+
+  postgres-factory:
+    if: github.ref == 'refs/heads/fix/phase-1-functional-stabilization'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check historical migration inventory
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from collections import Counter
+          files = sorted(Path('supabase/migrations').glob('*.sql'))
+          counts = Counter(p.name.split('_',1)[0] for p in files)
+          for version, count in counts.items():
+              if count > 1:
+                  print(f'::warning::Historical collision {version}: {count} files')
+          required = [
+            'supabase/baseline/00_missing_tables_stub.sql',
+            'supabase/migrations/20261208120000_p0_webhook_secret_column_acl.sql',
+            'supabase/migrations/20261208123000_p0_student_request_identity_immutable.sql',
+            'supabase/migrations/20261209150000_p0_report_card_publish_rpc.sql',
+            'supabase/migrations/20261209160000_p0_sec_a_revoke_client_truncate.sql',
+            'supabase/migrations/20261209170000_p0_convert_admission_explicit_defaults.sql',
+            'supabase/tests/rbac_matrix/00_helpers.sql',
+            'supabase/tests/rbac_matrix/01_catalog_privileges.sql',
+            'supabase/tests/rbac_matrix/02_cross_school_denials.sql',
+            'supabase/tests/rbac_matrix/03_profile_select_boundaries.sql',
+            'supabase/tests/rbac_matrix/04_actor_profiles.sql',
+            'supabase/tests/rbac_matrix/05_webhook_rpc_access.sql',
+            'supabase/tests/rbac_matrix/07_no_client_truncate.sql',
+            'supabase/tests/rbac_matrix/08_report_card_security.sql',
+            'supabase/tests/sec_eleve_functional/bootstrap.sql',
+            'supabase/tests/sec_eleve_functional/webhook_confidentiality.sql',
+            'supabase/tests/sec_eleve_functional/c01_c03_identity_immutability.sql',
+            'supabase/tests/sec_eleve_functional/c01_c03_functional.sql',
+            'scripts/analyze-migration-dependencies.mjs',
+          ]
+          for path in required:
+              assert Path(path).exists(), path
+              print(f'ok {path}')
+          PY
+      - name: Migration dependency diagnostic (archive output)
+        run: |
+          node scripts/analyze-migration-dependencies.mjs | tee dependency-diagnostic.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-diagnostic
+          path: dependency-diagnostic.log
+          retention-days: 14
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.39.2
+      - name: Initialize isolated workspace
+        run: |
+          set -euo pipefail
+          FACTORY_DIR="$RUNNER_TEMP/sms-ph1-factory"
+          echo "FACTORY_DIR=$FACTORY_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$FACTORY_DIR"
+          cd "$FACTORY_DIR"
+          supabase init
+          test -s supabase/config.toml
+
+          python3 - <<'PY'
+          import re
+          import tomllib
+          from pathlib import Path
+
+          p = Path("supabase/config.toml")
+          content = p.read_text()
+
+          content, count = re.subn(
+              r"(?m)^major_version\s*=\s*\d+\s*$",
+              "major_version = 17",
+              content,
+          )
+
+          assert count == 1, "Cannot configure PostgreSQL 17"
+
+          p.write_text(content)
+          config = tomllib.loads(content)
+
+          assert config["db"]["major_version"] == 17
+          assert config["db"]["port"] == 54322
+
+          print("PostgreSQL 17 configuration verified")
+          PY
+
+          test -z "$(find supabase/migrations -type f -name '*.sql' 2>/dev/null || :)"
+
+      - name: Start isolated Supabase stack
+        run: |
+          set -euo pipefail
+          cd "$FACTORY_DIR"
+          supabase start
+
+      - name: Verify PostgreSQL connectivity
+        run: |
+          set -euo pipefail
+          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -X -v ON_ERROR_STOP=1 \
+            -c 'SHOW server_version'
+
+      - name: Execute strict SQL preflight
+        run: |
+          set -euo pipefail
+          SQL_FILE="$GITHUB_WORKSPACE/supabase/tests/factory_preflight.sql"
+          test -s "$SQL_FILE"
+          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -X -v ON_ERROR_STOP=1 \
+            -f "$SQL_FILE" \
+            2>&1 | tee preflight-results.txt
+          grep -Fxq FACTORY_PREFLIGHT_PASS preflight-results.txt
+
+      - name: Restore unmodified catalog snapshot (isolated diagnostic)
+        run: |
+          set -euo pipefail
+          DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+          psql "$DSN" -X -v ON_ERROR_STOP=1 --single-transaction -f "$GITHUB_WORKSPACE/supabase/live-baseline/restore-dev-v2.sql"
+      - name: Replay verified post-checkpoint migrations
+        run: |
+          set -euo pipefail
+          DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+          PLAN="$GITHUB_WORKSPACE/supabase/baseline/verified-post-checkpoint.txt"
+          if [ ! -s "$PLAN" ]; then
+            echo '::error::No verified snapshot-to-migration reconciliation plan; historical replay is blocked.'
+            exit 1
+          fi
+          python3 - "$PLAN" "$GITHUB_WORKSPACE" <<'PY'
+          import sys, re
+          from pathlib import Path
+          plan, root = Path(sys.argv[1]), Path(sys.argv[2])
+          entries = plan.read_text().splitlines()
+          assert entries and entries == sorted(set(entries)), 'Invalid migration order or duplicate'
+          for entry in entries:
+              assert re.fullmatch(r'[0-9]{14}_[A-Za-z0-9_-]+\.sql', entry), entry
+              assert (root / 'supabase/migrations' / entry).is_file(), entry
+          PY
+          while IFS= read -r migration || [ -n "$migration" ]; do
+            echo "==> $migration"
+            psql "$DSN" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/$migration"
+          done < "$PLAN"
+      - name: Execute catalog, ACL and RBAC matrix tests
+        run: |
+          set -euo pipefail
+          DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+          for file in \
+            supabase/tests/sec_eleve_04_grants.sql \
+            supabase/tests/sec_eleve_catalog_guards.sql \
+            supabase/tests/rbac_matrix/00_helpers.sql \
+            supabase/tests/rbac_matrix/01_catalog_privileges.sql \
+            supabase/tests/rbac_matrix/02_cross_school_denials.sql \
+            supabase/tests/rbac_matrix/03_profile_select_boundaries.sql \
+            supabase/tests/rbac_matrix/05_webhook_rpc_access.sql \
+            supabase/tests/rbac_matrix/07_no_client_truncate.sql \
+            supabase/tests/rbac_matrix/08_report_card_security.sql \
+            supabase/tests/rbac_matrix/09_storage_security.sql \
+            supabase/tests/rbac_matrix/10_hr_read_scope.sql \
+            supabase/tests/rbac_matrix/11_schema_coherence.sql \
+            supabase/tests/sec_eleve_functional/webhook_confidentiality.sql \
+            supabase/tests/sec_eleve_functional/c01_c03_identity_immutability.sql
+          do
+            echo "==> $file"
+            psql "$DSN" -X -v ON_ERROR_STOP=1 -c "SET madrassaos.isolated_test = 'on'" -f "$GITHUB_WORKSPACE/$file"
+          done
+      - name: Execute functional student security tests (LOT B bootstrap + T01-T12 + C01-C03)
+        run: |
+          set -euo pipefail
+          DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+          WS="$GITHUB_WORKSPACE"
+          COMMON=(-X -v ON_ERROR_STOP=1 -c "SET madrassaos.isolated_test = 'on'")
+          echo '==> bootstrap.sql'
+          psql "$DSN" "${COMMON[@]}" -f "$WS/supabase/tests/sec_eleve_functional/bootstrap.sql"
+          psql "$DSN" -X -At -c \
+            "SELECT '\\set ' || key || ' ' || id FROM public.sec_bootstrap_ids ORDER BY key" \
+            > /tmp/sec_ids.psql
+          echo '==> fixtures.sql'
+          cat /tmp/sec_ids.psql "$WS/supabase/tests/sec_eleve_functional/fixtures.sql" \
+            | psql "$DSN" "${COMMON[@]}" -f -
+          for file in \
+            supabase/tests/sec_eleve_functional/t01_t06.sql \
+            supabase/tests/sec_eleve_functional/t07_t12.sql \
+            supabase/tests/sec_eleve_functional/c01_c03_functional.sql
+          do
+            echo "==> $file"
+            # The functional tests use the pg_temp helpers defined by
+            # fixtures.sql; each psql invocation is a distinct session, so the
+            # fixtures (temp table + helpers) must be loaded in the same
+            # session as every test file.
+            cat /tmp/sec_ids.psql "$WS/supabase/tests/sec_eleve_functional/fixtures.sql" "$WS/$file" | psql "$DSN" "${COMMON[@]}" -f -
+          done
+          # 04_actor_profiles defines its own pg_temp helpers and only needs
+          # the id variables (the sec_bootstrap_ids SELECT grant persists).
+          echo '==> 04_actor_profiles.sql'
+          cat /tmp/sec_ids.psql "$WS/supabase/tests/rbac_matrix/04_actor_profiles.sql" | psql "$DSN" "${COMMON[@]}" -f -
+      - name: Collect failure diagnostics
+        if: failure()
+        run: |
+          docker ps -a
+          for container in $(docker ps -aq --filter name=supabase); do
+            docker logs --tail 100 "$container" 2>&1 || true
+          done
+
+      - name: Cleanup isolated environment
+        if: always()
+        run: |
+          if [ -n "${FACTORY_DIR:-}" ] && [ -f "$FACTORY_DIR/supabase/config.toml" ]; then
+            cd "$FACTORY_DIR"
+            supabase stop
+          fi

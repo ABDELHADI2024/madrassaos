@@ -1,6 +1,12 @@
 import { createClient } from '@supabase/supabase-js';
 
-const url = 'https://zgdjnaycsydohikejskk.supabase.co';
+const configuredUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const url = configuredUrl || 'https://jnqxiggbzpbrbuydvlwf.supabase.co';
+
+if (url !== 'https://jnqxiggbzpbrbuydvlwf.supabase.co') {
+  console.error('Refus: seul le projet Supabase DEV jnqxiggbzpbrbuydvlwf est autorisé');
+  process.exit(1);
+}
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
 if (!anonKey) {

@@ -31,6 +31,14 @@ async function verifyParentOfStudent(
   const guardianIds = (guardians ?? []).map((g) => g.id);
   if (guardianIds.length === 0) return false;
 
+  const { data: student, error: studentError } = await db
+    .from('students')
+    .select('id')
+    .eq('id', studentId)
+    .eq('school_id', schoolId)
+    .maybeSingle();
+  if (studentError || !student) return false;
+
   const { data: link } = await db
     .from('student_guardians')
     .select('id')
@@ -145,6 +153,10 @@ export async function submitAuthorizationRequest(formData: FormData) {
 
   if (!parsed.success) {
     redirectParent(student_id, { error: parsed.error.errors.map((e) => e.message).join(', ') });
+  }
+
+  if (parsed.data.valid_from && parsed.data.valid_until && parsed.data.valid_from > parsed.data.valid_until) {
+    redirectParent(student_id, { error: 'La date de fin précède la date de début' });
   }
 
   const { error } = await db.from('parent_authorizations').insert({

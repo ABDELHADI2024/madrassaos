@@ -13,17 +13,18 @@ export default async function StudentPortalPage({
   const q = await searchParams;
   const ctx = await requireSchoolContext(q.school, undefined, 'read');
 
-  const { data: student } = await ctx.db
+  const { data: student, error: studentError } = ctx.school ? await ctx.db
     .from('students')
     .select('id, school_id, first_name, last_name, student_number, class_id')
     .eq('user_id', ctx.user.id)
-    .maybeSingle();
+    .eq('school_id', ctx.school.id)
+    .maybeSingle() : { data: null, error: null };
 
   if (!student) {
     return (
       <div className="mx-auto max-w-4xl rounded-xl border border-[#DCE4ED] bg-white p-8">
         <h1 className="text-xl font-bold text-[#10243A]">Portail Élève (COM-SPO)</h1>
-        <p className="mt-2 text-sm text-slate-500">Aucun dossier élève lié à ce compte utilisateur.</p>
+        <p className="mt-2 text-sm text-slate-500">{studentError ? 'Dossier élève temporairement indisponible.' : 'Aucun dossier élève lié à ce compte utilisateur.'}</p>
       </div>
     );
   }
@@ -63,12 +64,14 @@ export default async function StudentPortalPage({
       ctx.db
         .from('grade_entries')
         .select('id, score, special_status, comment, evaluations!inner(title, max_score, term, status, subjects(name))')
+        .eq('school_id', student.school_id)
         .eq('student_id', student.id)
         .in('evaluations.status', ['published', 'locked'])
         .limit(30),
       ctx.db
         .from('attendance_records')
         .select('id, attendance_date, status, late_minutes')
+        .eq('school_id', student.school_id)
         .eq('student_id', student.id)
         .order('attendance_date', { ascending: false })
         .limit(15),

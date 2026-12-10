@@ -9,10 +9,10 @@ export const dynamic = 'force-dynamic';
 export default async function SchoolDashboardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ school?: string }>;
+  searchParams: Promise<{ school?: string; year?: string }>;
 }) {
   const q = await searchParams;
-  const { db, schools, school, activeYear, isPlatformAdmin, isOwner } = await requireSchoolContext(q.school, undefined, 'read');
+  const { db, schools, school, activeYear, isPlatformAdmin, isOwner } = await requireSchoolContext(q.school, q.year, 'read');
 
   if (!school) {
     return (

@@ -26,7 +26,7 @@ export async function submitHomework(formData: FormData) {
 
   const { data: student } = await db
     .from('students')
-    .select('id, school_id, class_id')
+    .select('id, school_id, class_id, status')
     .eq('user_id', user.id)
     .eq('school_id', school_id)
     .maybeSingle();
@@ -35,7 +35,12 @@ export async function submitHomework(formData: FormData) {
     redirect(`/portal/student?school=${encodeURIComponent(school_id)}&error=Student+not+found`);
   }
 
-  const [{ data: enrollments }, { data: assignment }] = await Promise.all([
+  // Withdraw / transfer students must not submit even if a legacy class_id remains.
+  if (student.status && ['withdrawn', 'archived', 'inactive'].includes(String(student.status))) {
+    redirect(`/portal/student?school=${encodeURIComponent(school_id)}&error=Compte+%C3%A9l%C3%A8ve+inactif`);
+  }
+
+  const [{ data: enrollments, error: enrollmentError }, { data: assignment, error: assignmentError }] = await Promise.all([
     db
       .from('enrollments')
       .select('class_id')
@@ -51,11 +56,22 @@ export async function submitHomework(formData: FormData) {
   ]);
 
   const activeClassIds = (enrollments ?? []).map((e) => e.class_id);
-  if (student.class_id && !activeClassIds.includes(student.class_id)) {
+  // Only trust current class_id when the student still has an active enrollment.
+  if (student.class_id && activeClassIds.length > 0 && !activeClassIds.includes(student.class_id)) {
     activeClassIds.push(student.class_id);
   }
 
-  if (!assignment || !canStudentAccessHomework(assignment.class_id, assignment.is_published ?? true, activeClassIds)) {
+  if (activeClassIds.length === 0) {
+    redirect(`/portal/student?school=${encodeURIComponent(school_id)}&error=%C3%89l%C3%A8ve+sans+inscription+active`);
+  }
+
+  // Strict publication gate: only is_published === true grants access.
+  if (
+    enrollmentError ||
+    assignmentError ||
+    !assignment ||
+    !canStudentAccessHomework(assignment.class_id, assignment.is_published === true, activeClassIds)
+  ) {
     redirect(`/portal/student?school=${encodeURIComponent(school_id)}&error=Devoir+non+autoris%C3%A9`);
   }
 
@@ -98,18 +114,26 @@ export async function createStudentRequest(formData: FormData) {
   });
 
   if (!parsed.success) {
-    redirect(`/portal/student?school=${encodeURIComponent(school_id)}&error=${encodeURIComponent(parsed.error.errors.map((e) => e.message).join(', '))}`);
+    redirect(
+      `/portal/student?school=${encodeURIComponent(school_id)}&error=${encodeURIComponent(
+        parsed.error.errors.map((e) => e.message).join(', ')
+      )}`
+    );
   }
 
   const { data: student } = await db
     .from('students')
-    .select('id, school_id')
+    .select('id, school_id, status')
     .eq('user_id', user.id)
     .eq('school_id', school_id)
     .maybeSingle();
 
   if (!student) {
     redirect(`/portal/student?school=${encodeURIComponent(school_id)}&error=Student+not+found`);
+  }
+
+  if (student.status && ['withdrawn', 'archived', 'inactive'].includes(String(student.status))) {
+    redirect(`/portal/student?school=${encodeURIComponent(school_id)}&error=Compte+%C3%A9l%C3%A8ve+inactif`);
   }
 
   const { error } = await db.from('student_requests').insert({

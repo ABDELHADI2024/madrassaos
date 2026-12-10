@@ -1,6 +1,33 @@
 -- LOT-02 SEC-REF-06 / SEC-REF-15
-REVOKE EXECUTE ON FUNCTION public.sms_create_school_invoice(uuid, uuid, uuid, integer, date, text) FROM anon, PUBLIC;
-GRANT EXECUTE ON FUNCTION public.sms_create_school_invoice(uuid, uuid, uuid, integer, date, text) TO authenticated;
+-- Reconcile ACLs on EVERY signature of sms_create_school_invoice actually
+-- present in the database (DEV exposes a 7-parameter signature with label; the
+-- historical 6-parameter form may or may not coexist). Fail loudly when the
+-- function is absent: replay must not silently skip a security control.
+DO $$
+DECLARE
+  v_statements text;
+  v_count integer;
+BEGIN
+  SELECT string_agg(
+    format(
+      'REVOKE EXECUTE ON FUNCTION public.sms_create_school_invoice(%s) FROM anon, PUBLIC; GRANT EXECUTE ON FUNCTION public.sms_create_school_invoice(%s) TO authenticated;',
+      pg_get_function_identity_arguments(p.oid),
+      pg_get_function_identity_arguments(p.oid)
+    ),
+    E'
+'
+  ), count(*)
+  INTO v_statements, v_count
+  FROM pg_proc p
+  JOIN pg_namespace n ON n.oid = p.pronamespace
+  WHERE n.nspname = 'public' AND p.proname = 'sms_create_school_invoice';
+
+  IF v_count = 0 OR v_statements IS NULL THEN
+    RAISE EXCEPTION 'sms_create_school_invoice not found in schema public: cannot reconcile EXECUTE privileges';
+  END IF;
+
+  EXECUTE v_statements;
+END $$;
 
 CREATE OR REPLACE FUNCTION public.v4_teacher_can(p_school uuid, p_class uuid, p_subject uuid DEFAULT NULL)
 RETURNS boolean

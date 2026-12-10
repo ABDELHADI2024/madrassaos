@@ -11,17 +11,18 @@ export default async function StudentTimetablePage({
   const q = await searchParams;
   const ctx = await requireSchoolContext(q.school, undefined, 'read');
 
-  const { data: student } = await ctx.db
+  const { data: student, error: studentError } = ctx.school ? await ctx.db
     .from('students')
     .select('id, school_id, first_name, last_name, class_id')
     .eq('user_id', ctx.user.id)
-    .maybeSingle();
+    .eq('school_id', ctx.school.id)
+    .maybeSingle() : { data: null, error: null };
 
   if (!student) {
     return (
       <div className="mx-auto max-w-4xl rounded-xl border border-[#DCE4ED] bg-white p-8">
         <h1 className="text-xl font-bold text-[#10243A]">Emploi du temps</h1>
-        <p className="mt-2 text-sm text-slate-500">Aucun dossier élève lié à ce compte.</p>
+        <p className="mt-2 text-sm text-slate-500">{studentError ? 'Dossier élève temporairement indisponible.' : 'Aucun dossier élève lié à ce compte.'}</p>
       </div>
     );
   }

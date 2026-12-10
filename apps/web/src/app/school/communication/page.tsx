@@ -90,6 +90,7 @@ export default async function CommunicationPage({
             <input type="hidden" name="return_path" value="/school/communication" />
             <input type="hidden" name="is_announcement" value="true" />
             <input type="hidden" name="idempotency_key" value={crypto.randomUUID()} />
+            <input type="hidden" name="recipient_user_id" />
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="block text-xs font-medium">
                 Audience

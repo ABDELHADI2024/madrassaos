@@ -49,7 +49,14 @@ export async function createHomework(formData: FormData) {
   }
 
   const rawDue = field(formData, 'due_at');
-  const dueIso = rawDue.includes('T') ? new Date(rawDue).toISOString() : new Date(`${rawDue}T23:59:00Z`).toISOString();
+  const dueDate = new Date(rawDue.includes('T') ? rawDue : `${rawDue}T23:59:00Z`);
+  if (!Number.isFinite(dueDate.getTime())) {
+    redirectTeacher('/portal/teacher/homework', { school: school_id, year: academic_year_id, error: 'Date limite invalide' });
+  }
+  const dueIso = dueDate.toISOString();
+  if (dueDate.getTime() <= Date.now()) {
+    redirectTeacher('/portal/teacher/homework', { school: school_id, year: academic_year_id, error: 'Date limite dans le passé' });
+  }
 
   const parsed = homeworkSchema.safeParse({
     class_id: field(formData, 'class_id'),
@@ -80,7 +87,12 @@ export async function createHomework(formData: FormData) {
     school_id: ctx.school.id,
     academic_year_id: ctx.activeYear?.id ?? (academic_year_id || null),
     teacher_user_id: ctx.user.id,
-    ...parsed.data,
+    class_id: parsed.data.class_id,
+    subject_id: parsed.data.subject_id,
+    title: parsed.data.title,
+    instructions: parsed.data.instructions,
+    due_at: parsed.data.due_at,
+    is_published: parsed.data.is_published,
   });
 
   revalidatePath('/portal/teacher/homework');
@@ -117,7 +129,7 @@ export async function gradeHomework(formData: FormData) {
     redirectTeacher('/portal/teacher/homework', { school: school_id, error: 'Devoir hors affectation' });
   }
 
-  const { error } = await ctx.db
+  const { data: updated, error } = await ctx.db
     .from('homework_submissions')
     .update({
       teacher_feedback,
@@ -127,7 +139,13 @@ export async function gradeHomework(formData: FormData) {
     })
     .eq('assignment_id', assignment_id)
     .eq('student_id', student_id)
-    .eq('school_id', ctx.school.id);
+    .eq('school_id', ctx.school.id)
+    .select('id')
+    .maybeSingle();
+
+  if (!error && !updated) {
+    redirectTeacher('/portal/teacher/homework', { school: school_id, error: 'Soumission introuvable ou modification refusée' });
+  }
 
   revalidatePath('/portal/teacher/homework');
   revalidatePath('/portal/student');
@@ -220,7 +238,7 @@ export async function recordAttendance(formData: FormData) {
 
   const { error } = await ctx.db
     .from('attendance_records')
-    .upsert(records, { onConflict: 'student_id,attendance_date' });
+    .upsert(records, { onConflict: 'student_id,attendance_date,timetable_slot_id' });
 
   revalidatePath('/portal/teacher/attendance');
   revalidatePath('/portal/student');
@@ -398,11 +416,21 @@ export async function publishEvaluation(formData: FormData) {
     redirectTeacher('/portal/teacher/grades', { school: school_id, evaluation: evaluation_id, error: 'Déjà verrouillée' });
   }
 
-  const { error } = await ctx.db
+  const { data: updated, error } = await ctx.db
     .from('evaluations')
     .update({ status: 'published' })
     .eq('id', evaluation_id)
-    .eq('school_id', ctx.school.id);
+    .eq('school_id', ctx.school.id)
+    .select('id')
+    .maybeSingle();
+
+  if (!error && !updated) {
+    redirectTeacher('/portal/teacher/grades', {
+      school: school_id,
+      evaluation: evaluation_id,
+      error: 'Publication refusée ou évaluation introuvable',
+    });
+  }
 
   revalidatePath('/portal/teacher/grades');
   revalidatePath('/portal/student');
@@ -432,7 +460,6 @@ export async function sendMessage(formData: FormData) {
     });
   }
 
-  // Verify recipient belongs to the same school (active membership or guardian/student of assigned class)
   const { data: memberMatch } = await ctx.db
     .from('memberships')
     .select('id')

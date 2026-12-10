@@ -282,14 +282,92 @@ export async function createFacility(formData: FormData) {
   const school_id = field(formData, 'school_id');
   const { db, user } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
 
+  const name = field(formData, 'name');
+  if (name.length < 2) {
+    redirectLog('/school/logistics/facilities', school_id, { error: 'NOM_SALLE_REQUIS' });
+  }
+
+  const capacityRaw = field(formData, 'capacity');
+  const capacity = capacityRaw ? Number(capacityRaw) : null;
+  if (capacity !== null && (!Number.isFinite(capacity) || capacity < 1 || capacity > 2000)) {
+    redirectLog('/school/logistics/facilities', school_id, { error: 'CAPACITE_INVALIDE' });
+  }
+
   const { error } = await db.from('logistics_facilities').insert({
     school_id,
-    name: field(formData, 'name'),
+    name,
     type: field(formData, 'type') || 'salle',
-    capacity: field(formData, 'capacity') ? Number(field(formData, 'capacity')) : null,
+    capacity,
     location: field(formData, 'location') || null,
     created_by: user.id,
   });
+
+  revalidatePath('/school/logistics/facilities');
+  redirectLog('/school/logistics/facilities', school_id, error ? { error: error.message } : { saved: '1' });
+}
+
+export async function updateFacility(formData: FormData) {
+  const school_id = field(formData, 'school_id');
+  const facility_id = field(formData, 'facility_id');
+  const { db } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+
+  if (!z.string().uuid().safeParse(facility_id).success) {
+    redirectLog('/school/logistics/facilities', school_id, { error: 'SALLE_INTROUVABLE' });
+  }
+
+  const name = field(formData, 'name');
+  if (name.length < 2) {
+    redirectLog('/school/logistics/facilities', school_id, { error: 'NOM_SALLE_REQUIS' });
+  }
+
+  const capacityRaw = field(formData, 'capacity');
+  const capacity = capacityRaw ? Number(capacityRaw) : null;
+  if (capacity !== null && (!Number.isFinite(capacity) || capacity < 1 || capacity > 2000)) {
+    redirectLog('/school/logistics/facilities', school_id, { error: 'CAPACITE_INVALIDE' });
+  }
+
+  const { data: updated, error } = await db
+    .from('logistics_facilities')
+    .update({
+      name,
+      type: field(formData, 'type') || 'salle',
+      capacity,
+      location: field(formData, 'location') || null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', facility_id)
+    .eq('school_id', school_id)
+    .select('id')
+    .maybeSingle();
+
+  if (!error && !updated) {
+    redirectLog('/school/logistics/facilities', school_id, { error: 'SALLE_INTROUVABLE_OU_ACCES_REFUSE' });
+  }
+
+  revalidatePath('/school/logistics/facilities');
+  redirectLog('/school/logistics/facilities', school_id, error ? { error: error.message } : { saved: '1' });
+}
+
+export async function deleteFacility(formData: FormData) {
+  const school_id = field(formData, 'school_id');
+  const facility_id = field(formData, 'facility_id');
+  const { db } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+
+  if (!z.string().uuid().safeParse(facility_id).success) {
+    redirectLog('/school/logistics/facilities', school_id, { error: 'SALLE_INTROUVABLE' });
+  }
+
+  const { data: deleted, error } = await db
+    .from('logistics_facilities')
+    .delete()
+    .eq('id', facility_id)
+    .eq('school_id', school_id)
+    .select('id')
+    .maybeSingle();
+
+  if (!error && !deleted) {
+    redirectLog('/school/logistics/facilities', school_id, { error: 'SALLE_INTROUVABLE_OU_ACCES_REFUSE' });
+  }
 
   revalidatePath('/school/logistics/facilities');
   redirectLog('/school/logistics/facilities', school_id, error ? { error: error.message } : { saved: '1' });

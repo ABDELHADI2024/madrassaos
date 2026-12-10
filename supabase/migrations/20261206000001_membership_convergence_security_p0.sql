@@ -5,11 +5,7 @@
 -- LOT-02-C: Membership System Convergence
 -- ============================================================================
 
--- 1. Add unique constraint on memberships (school_id, user_id) for canonical system
--- This complements existing (school_id, user_id, role_id) unique key
--- allowing one primary membership per user per school
-ALTER TABLE public.memberships
-  ADD CONSTRAINT memberships_school_user_primary UNIQUE (school_id, user_id);
+-- 1. Preserve existing UNIQUE (school_id, user_id, role_id): multi-role memberships are supported.
 
 -- 2. Add foreign key from memberships to school_memberships for migration tracking
 -- (optional, for audit trail during transition)
@@ -18,7 +14,7 @@ ALTER TABLE public.memberships
 
 -- 3. Create view to bridge legacy and canonical systems for gradual migration
 -- This view provides unified access to membership data
-CREATE OR REPLACE VIEW public.v_unified_memberships AS
+CREATE OR REPLACE VIEW public.v_unified_memberships WITH (security_invoker = true) AS
 SELECT
   m.id,
   m.school_id,
@@ -29,7 +25,7 @@ SELECT
   sr.origin,
   sr.route,
   sr.is_sensitive,
-  m.status,
+  m.status::text AS status,
   m.assigned_class_ids,
   m.assigned_subject_ids,
   m.created_at,
@@ -76,36 +72,33 @@ RETURNS TABLE (
   updated_at timestamptz
 )
 LANGUAGE sql
-STABLE SECURITY DEFINER
+STABLE SECURITY INVOKER
 SET search_path = ''
 AS $function$
   SELECT m.id, m.school_id, m.user_id, m.role_id, sr.code, sr.label,
-         m.status, m.assigned_class_ids, m.assigned_subject_ids,
+         m.status::text, m.assigned_class_ids, m.assigned_subject_ids,
          m.created_at, m.updated_at
   FROM public.memberships m
   JOIN public.school_roles sr ON sr.id = m.role_id
  WHERE m.school_id = p_school_id AND m.user_id = p_user_id;
 $function$;
 
--- 5. Add CHECK constraint to ensure legacy roles map to valid school_roles codes
--- This will be enforced via trigger during migration
-ALTER TABLE public.school_memberships
-  ADD CONSTRAINT school_memberships_role_valid
-  CHECK (
-    role IN (
-      SELECT code FROM public.school_roles WHERE is_sensitive = FALSE
-    ) OR role IN ('owner','director','pedagogic_director','school_admin','secretary','finance','staff','admissions','teacher','parent','student')
-  );
+-- 5. Preserve the existing school_memberships_role_check. PostgreSQL CHECK cannot contain subqueries.
+-- Dynamic role validation requires a separate business review.
 
 -- ============================================================================
 -- LOT-02-D: Security P0 Lockdown
 -- ============================================================================
 
--- 6. SEC-REF-06: Revoke EXECUTE on sms_create_school_invoice (6-param overload) FROM anon
--- The 6-param overload is legacy and should not be callable by anon
-REVOKE EXECUTE ON FUNCTION public.sms_create_school_invoice(uuid, uuid, numeric, text, date, text) FROM anon, public;
--- Keep 7-param version for authenticated users
-GRANT EXECUTE ON FUNCTION public.sms_create_school_invoice(uuid, uuid, numeric, text, date, text, uuid) TO authenticated, service_role;
+-- 6. Harden invoice overloads present at this checkpoint without guessing signatures.
+-- Later invoice-creation migrations must independently enforce their ACLs.
+DO $migration$
+DECLARE f record;
+BEGIN
+  FOR f IN SELECT p.oid::regprocedure AS sig FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname='sms_create_school_invoice' LOOP
+    EXECUTE format('REVOKE EXECUTE ON FUNCTION %s FROM anon, PUBLIC', f.sig);
+  END LOOP;
+END $migration$;
 
 -- 7. P0 RLS Fix: v4_teacher_can - Ensure proper search_path and permissions
 -- The function already has SET search_path = '' from migration 20261203040000
@@ -161,19 +154,20 @@ BEGIN
     domain, school_id, actor_user_id, action_code, entity_type, entity_id, metadata
   ) VALUES (
     'school',
-    NEW.school_id,
+    CASE WHEN TG_OP = 'DELETE' THEN OLD.school_id ELSE NEW.school_id END,
     auth.uid(),
     CASE WHEN TG_OP = 'INSERT' THEN 'membership.created'
          WHEN TG_OP = 'UPDATE' THEN 'membership.updated'
          WHEN TG_OP = 'DELETE' THEN 'membership.deleted'
     END,
     'membership',
-    NEW.id::text,
+    CASE WHEN TG_OP = 'DELETE' THEN OLD.id ELSE NEW.id END::text,
     jsonb_build_object(
-      'old', CASE WHEN TG_OP = 'DELETE' THEN to_jsonb(OLD) ELSE to_jsonb(OLD) END,
-      'new', CASE WHEN TG_OP = 'INSERT' THEN to_jsonb(NEW) ELSE to_jsonb(NEW) END
+      'old', CASE WHEN TG_OP = 'INSERT' THEN NULL ELSE to_jsonb(OLD) END,
+      'new', CASE WHEN TG_OP = 'DELETE' THEN NULL ELSE to_jsonb(NEW) END
     )
   );
+  IF TG_OP = 'DELETE' THEN RETURN OLD; END IF;
   RETURN NEW;
 END;
 $$;
@@ -188,13 +182,14 @@ CREATE TRIGGER audit_school_memberships
   AFTER INSERT OR UPDATE OR DELETE ON public.school_memberships
   FOR EACH ROW EXECUTE FUNCTION public.audit_membership_change();
 
--- 14. Grant execute on new helpers
+-- 14. Restrict new helpers and view to intended roles
+REVOKE ALL ON FUNCTION public.get_canonical_membership(uuid, uuid) FROM PUBLIC, anon;
+REVOKE ALL ON FUNCTION public.audit_membership_change() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON public.v_unified_memberships FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.get_canonical_membership(uuid, uuid) TO authenticated, service_role;
 GRANT SELECT ON public.v_unified_memberships TO authenticated, service_role;
 
 -- 15. Comment on migration purpose
-COMMENT ON CONSTRAINT memberships_school_user_primary ON public.memberships IS
-  'LOT-02-C: Primary membership per user per school for canonical system';
 COMMENT ON VIEW public.v_unified_memberships IS
   'LOT-02-C: Bridge view for legacy school_memberships to canonical memberships migration';
 COMMENT ON FUNCTION public.get_canonical_membership(uuid, uuid) IS

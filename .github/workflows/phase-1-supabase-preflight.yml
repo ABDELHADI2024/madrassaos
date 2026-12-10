@@ -1,0 +1,121 @@
+name: Phase 1 Supabase Environment Preflight
+
+on:
+  push:
+    branches:
+      - fix/phase-1-functional-stabilization
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    env:
+      DSN: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.39.2
+
+      - name: Verify CLI
+        run: |
+          set -euo pipefail
+          supabase --version
+          supabase init --help
+          supabase start --help
+          supabase stop --help
+
+      - name: Initialize isolated workspace
+        run: |
+          set -euo pipefail
+          FACTORY_DIR="$RUNNER_TEMP/sms-ph1-isolated"
+          echo "FACTORY_DIR=$FACTORY_DIR" >> "$GITHUB_ENV"
+          mkdir -p "$FACTORY_DIR"
+          cd "$FACTORY_DIR"
+          supabase init
+          test -s supabase/config.toml
+
+          # Configure PostgreSQL 17 explicitly
+          python3 - <<'PY'
+          import re
+          import tomllib
+          from pathlib import Path
+
+          p = Path("supabase/config.toml")
+          content = p.read_text()
+
+          content, count = re.subn(
+              r"(?m)^major_version\s*=\s*\d+\s*$",
+              "major_version = 17",
+              content,
+          )
+
+          assert count == 1, "Cannot configure PostgreSQL 17"
+
+          p.write_text(content)
+          config = tomllib.loads(content)
+
+          assert config["db"]["major_version"] == 17
+          assert config["db"]["port"] == 54322
+
+          print("PostgreSQL 17 configuration verified")
+          PY
+
+          # Verify no historical migrations are present
+          test -z "$(find supabase/migrations -type f -name '*.sql' 2>/dev/null || :)"
+
+      - name: Start isolated Supabase stack
+        run: |
+          set -euo pipefail
+          cd "$FACTORY_DIR"
+          supabase start
+
+      - name: Verify PostgreSQL connectivity
+        run: |
+          set -euo pipefail
+          psql "$DSN" -X -v ON_ERROR_STOP=1 \
+            -c 'SHOW server_version'
+
+      - name: Execute strict SQL preflight
+        run: |
+          set -euo pipefail
+
+          SQL_FILE="$GITHUB_WORKSPACE/supabase/tests/factory_preflight.sql"
+
+          test -s "$SQL_FILE"
+
+          psql "$DSN" -X -v ON_ERROR_STOP=1 \
+            -f "$SQL_FILE" \
+            2>&1 | tee preflight-results.txt
+          grep -Fxq FACTORY_PREFLIGHT_PASS preflight-results.txt
+
+      - name: Upload preflight evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: supabase-preflight-evidence
+          path: preflight-results.txt
+          if-no-files-found: warn
+
+      - name: Collect failure diagnostics
+        if: failure()
+        run: |
+          docker ps -a
+          for container in $(docker ps -aq --filter name=supabase); do
+            docker logs --tail 100 "$container" 2>&1 || true
+          done
+
+      - name: Cleanup isolated environment
+        if: always()
+        run: |
+          if [ -n "${FACTORY_DIR:-}" ] && [ -f "$FACTORY_DIR/supabase/config.toml" ]; then
+            cd "$FACTORY_DIR"
+            supabase stop
+          fi

@@ -69,12 +69,13 @@ export function canStudentViewGrade(evaluationStatus: string | null | undefined)
   return evaluationStatus === 'published' || evaluationStatus === 'locked';
 }
 
+/** Strict publication gate: only boolean true grants access (null/undefined/false deny). */
 export function canStudentAccessHomework(
   assignmentClassId: string,
-  isPublished: boolean,
+  isPublished: boolean | null | undefined,
   studentActiveClassIds: readonly string[]
 ): boolean {
-  return isPublished && studentActiveClassIds.includes(assignmentClassId);
+  return isPublished === true && studentActiveClassIds.includes(assignmentClassId);
 }
 
 export interface PortalAttendanceEntryInput {

@@ -1,3 +1,4 @@
+import { createIntegrationWebhook, deleteIntegrationWebhook, rotateIntegrationWebhookSecret } from './actions';
 import { requireSchoolContext } from '@/lib/school-context';
 import { getEffectivePermissionsForUser, hasEffectivePermission, requireSchoolPermission } from '@/lib/rbac';
 import { requireSchoolModule } from '@/lib/module-guard';
@@ -88,6 +89,12 @@ export default async function DocumentsPage({
 
   const { data: docs } = await docQuery;
 
+  const webhookResult = canManageDocs
+    ? await db.from('integration_webhooks')
+        .select('id, name, url, events, is_active, failure_count')
+        .eq('school_id', school.id)
+        .order('name')
+    : null;
   const signedUrls = new Map<string, string>();
   await Promise.all(
     (docs ?? [])
@@ -113,7 +120,7 @@ export default async function DocumentsPage({
       </header>
       {q.saved && (
         <p role="status" className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">
-          Document archivé.
+          Opération enregistrée.
         </p>
       )}
       {q.error && (
@@ -148,6 +155,48 @@ export default async function DocumentsPage({
             </button>
           </div>
         </form>
+      )}
+
+      {canManageDocs && (
+        <section aria-labelledby="webhooks-heading" className="space-y-3 rounded-xl border border-[#DCE4ED] bg-white p-5">
+          <h2 id="webhooks-heading" className="text-lg font-bold text-[#10243A]">Webhooks</h2>
+          <form action={createIntegrationWebhook} className="grid gap-3 sm:grid-cols-2">
+            <input type="hidden" name="school_id" value={school.id} />
+            <label>Nom<input required name="name" className={input} /></label>
+            <label>URL<input required type="url" name="url" className={input} /></label>
+            <label>Événements<input required name="events" defaultValue="document.uploaded" className={input} /></label>
+            <label>Secret<input required type="password" name="secret" minLength={16} autoComplete="new-password" className={input} /></label>
+            <button type="submit" className="rounded-lg bg-[#087F78] px-4 py-2 text-sm font-semibold text-white">Créer le webhook</button>
+          </form>
+          {webhookResult?.error ? (
+            <p role="alert" className="text-sm text-red-800">Impossible de charger les webhooks.</p>
+          ) : (
+            <>
+              {(webhookResult?.data ?? []).map((hook) => (
+                <div key={hook.id} className="space-y-2 rounded-lg border border-[#DCE4ED] p-3">
+                  <p className="font-semibold text-[#10243A]">{hook.name}</p>
+                  <p className="break-all text-sm text-slate-500">{hook.url}</p>
+                  <p className="text-sm text-slate-500">{(hook.events ?? []).join(', ')} · {hook.is_active ? 'Actif' : 'Inactif'} · Échecs : {hook.failure_count}</p>
+                  <form action={rotateIntegrationWebhookSecret} className="flex flex-wrap items-end gap-2">
+                    <input type="hidden" name="school_id" value={school.id} />
+                    <input type="hidden" name="webhook_id" value={hook.id} />
+                    <label>Nouveau secret<input required type="password" name="secret" minLength={16} autoComplete="new-password" className={input} /></label>
+                    <button type="submit" className="rounded-lg bg-[#087F78] px-3 py-2 text-sm text-white">Changer le secret</button>
+                  </form>
+                  <details>
+                    <summary className="cursor-pointer text-sm text-[#10243A]">Supprimer le webhook</summary>
+                    <form action={deleteIntegrationWebhook} className="mt-2">
+                      <input type="hidden" name="school_id" value={school.id} />
+                      <input type="hidden" name="webhook_id" value={hook.id} />
+                      <button type="submit" className="rounded-lg border border-[#DCE4ED] px-3 py-2 text-sm text-[#10243A]">Confirmer la suppression</button>
+                    </form>
+                  </details>
+                </div>
+              ))}
+              {(webhookResult?.data ?? []).length === 0 && <p className="text-sm text-slate-500">Aucun webhook.</p>}
+            </>
+          )}
+        </section>
       )}
 
       <form method="get" className="flex flex-wrap items-end gap-2 rounded-xl border border-[#DCE4ED] bg-white p-4">
