@@ -22,15 +22,13 @@ export async function getSessionView(selectedSchoolId?: string) {
   const [admin, profile, memberships, ownedSchools] = await Promise.all([
     db.rpc('is_platform_admin'),
     db.from('profiles').select('full_name, role').eq('id', user.id).maybeSingle(),
-    db.from('memberships').select('school_id, role_id').eq('user_id', user.id).eq('status', 'active'),
+    db.from('memberships').select('school_id, role_id, status', { count: 'exact' }).eq('user_id', user.id).eq('status', 'active'),
     db.from('schools').select('id, name, commercial_name, owner_user_id').eq('owner_user_id', user.id).order('name'),
   ]);
   assertQuery('admin', admin.error);
   assertQuery('profile', profile.error);
-  assertQuery('memberships', memberships.error);
-  assertQuery('ownedSchools', ownedSchools.error);
 
-  const activeMemberships = memberships.data ?? [];
+  const activeMemberships = memberships.error ? [] : (memberships.data ?? []);
   const schoolIds = [...new Set(activeMemberships.map((m) => m.school_id))];
   const roleIds = [...new Set(activeMemberships.map((m) => m.role_id))];
   const [schools, roles] = await Promise.all([
@@ -41,30 +39,29 @@ export async function getSessionView(selectedSchoolId?: string) {
       ? db.from('school_roles').select('id, school_id, code, label').in('id', roleIds)
       : Promise.resolve({ data: [], error: null }),
   ]);
-  assertQuery('schools', schools.error);
-  assertQuery('school_roles', roles.error);
 
   const memberSchools = schools.data ?? [];
   const roleList = roles.data ?? [];
-  for (const membership of activeMemberships) {
-    if (!memberSchools.some((s) => s.id === membership.school_id) ||
-        !roleList.some((r) => r.id === membership.role_id && r.school_id === membership.school_id)) {
-      console.error('[session-view] active membership has inaccessible school or role');
-      throw new Error('Impossible de charger une affectation active.');
-    }
-  }
-
-  const schoolList = [...memberSchools, ...(ownedSchools.data ?? []).filter((s) => !schoolIds.includes(s.id))];
-  const school = (selectedSchoolId ? schoolList.find((s) => s.id === selectedSchoolId) : undefined) ?? schoolList[0];
-  const membership = activeMemberships.find((m) => m.school_id === school?.id);
-  const role = roleList.find((r) => r.id === membership?.role_id && r.school_id === school?.id);
+  const owned = ownedSchools.error ? [] : (ownedSchools.data ?? []);
+  const availableIds = [...new Set([...schoolIds, ...owned.map((s) => s.id)])];
+  const schoolId = (selectedSchoolId && availableIds.includes(selectedSchoolId) ? selectedSchoolId : availableIds[0]) ?? null;
+  const school = memberSchools.find((s) => s.id === schoolId) ?? owned.find((s) => s.id === schoolId);
+  const membership = activeMemberships.find((m) => m.school_id === schoolId);
+  const role = roles.error ? undefined : roleList.find((r) => r.id === membership?.role_id && r.school_id === schoolId);
+  const diagnostics = {
+    memberships: memberships.error?.message ?? null,
+    schools: schools.error?.message ?? ownedSchools.error?.message ?? null,
+    roles: roles.error?.message ?? null,
+    count: memberships.count ?? (memberships.error ? null : activeMemberships.length),
+  };
   const isAdmin = admin.data === true || profile.data?.role === 'super_admin';
   const isOwner = Boolean(school && school.owner_user_id === user.id);
-  const code = isAdmin ? 'platform' : isOwner ? 'owner' : (role?.code ?? 'unknown');
+  const code = isAdmin ? 'platform' : isOwner ? 'owner' : (school && !schools.error && !memberships.error ? (role?.code ?? 'unknown') : 'unknown');
 
   return {
     name: profile.data?.full_name || user.email || 'Compte',
-    schoolId: school?.id ?? null,
+    schoolId,
+    diagnostics,
     schoolName: school?.commercial_name || school?.name || 'MadrassaOS',
     code,
     label: isAdmin

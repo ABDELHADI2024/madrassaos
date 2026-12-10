@@ -43,6 +43,15 @@ export default async function ContinuePage() {
               Votre compte ne dispose actuellement d’aucune adhésion active à un établissement. Si vous attendez une
               invitation ou si votre accès a été suspendu, contactez la direction de votre établissement.
             </p>
+            <details className="rounded-lg border p-3">
+              <summary className="cursor-pointer font-medium">Diagnostic technique</summary>
+              <dl className="mt-2 space-y-1 break-words">
+                <dt>memberships.error</dt><dd>{session.diagnostics.memberships ?? 'Aucune erreur'}</dd>
+                <dt>schools.error</dt><dd>{session.diagnostics.schools ?? 'Aucune erreur'}</dd>
+                <dt>roles.error</dt><dd>{session.diagnostics.roles ?? 'Aucune erreur'}</dd>
+                <dt>count</dt><dd>{session.diagnostics.count ?? 'Indisponible'}</dd>
+              </dl>
+            </details>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <form action="/auth/logout" method="post">
                 <button
