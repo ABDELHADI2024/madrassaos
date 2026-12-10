@@ -166,7 +166,7 @@ export default async function StudentPortalPage({
                 <div key={g.id} className="flex justify-between border-b border-slate-100 py-1.5 text-sm">
                   <div>
                     <span className="font-medium">{ev?.title ?? 'Évaluation'}</span>
-                    {subjName && <span className="ml-2 text-xs text-slate-500">({subjName})</span>}
+                    {subjName && <span className="ms-2 text-xs text-slate-500">({subjName})</span>}
                     {g.comment && <p className="text-xs text-slate-500">{g.comment}</p>}
                   </div>
                   <span className="font-semibold text-[#087F78]">

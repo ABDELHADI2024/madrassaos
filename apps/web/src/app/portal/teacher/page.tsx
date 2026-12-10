@@ -141,7 +141,7 @@ export default async function TeacherPortalPage({
               <div key={slot.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
                 <div>
                   <span className="font-semibold text-slate-900">{DAY_NAMES[(slot.day_of_week ?? 1) - 1] ?? `Jour ${slot.day_of_week}`}</span>
-                  <span className="ml-2 text-slate-600">{slot.start_time} → {slot.end_time}</span>
+                  <span className="ms-2 text-slate-600">{slot.start_time} → {slot.end_time}</span>
                 </div>
                 <div className="text-xs text-slate-600">
                   <span className="font-medium text-slate-800">{classMap.get(slot.class_id) ?? 'Classe'}</span>

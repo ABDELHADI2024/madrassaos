@@ -58,16 +58,16 @@ export function GroupAggregatesTable({
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full text-left text-xs">
+        <table className="w-full text-start text-xs">
           <thead>
             <tr className="border-b border-[#DCE4ED] text-slate-500">
-              <th className="py-2 pr-3">Établissement</th>
-              <th className="py-2 pr-3">Statut</th>
-              <th className="py-2 pr-3">Élèves</th>
-              <th className="py-2 pr-3">Inscriptions actives</th>
-              <th className="py-2 pr-3">Assiduité</th>
-              <th className="py-2 pr-3">Facturé (scolaire)</th>
-              <th className="py-2 pr-3">Encaissé (scolaire)</th>
+              <th className="py-2 pe-3">Établissement</th>
+              <th className="py-2 pe-3">Statut</th>
+              <th className="py-2 pe-3">Élèves</th>
+              <th className="py-2 pe-3">Inscriptions actives</th>
+              <th className="py-2 pe-3">Assiduité</th>
+              <th className="py-2 pe-3">Facturé (scolaire)</th>
+              <th className="py-2 pe-3">Encaissé (scolaire)</th>
               <th className="py-2">Accès</th>
             </tr>
           </thead>
@@ -79,18 +79,18 @@ export function GroupAggregatesTable({
                   : '—';
               return (
                 <tr key={r.schoolId} className="border-b border-slate-100">
-                  <td className="py-2.5 pr-3 font-medium text-[#10243A]">
+                  <td className="py-2.5 pe-3 font-medium text-[#10243A]">
                     {r.schoolName}{' '}
                     {r.schoolCode && <span className="font-mono text-slate-400">({r.schoolCode})</span>}
                   </td>
-                  <td className="py-2.5 pr-3">
+                  <td className="py-2.5 pe-3">
                     <Badge variant={r.schoolStatus === 'active' ? 'success' : 'secondary'}>{r.schoolStatus}</Badge>
                   </td>
-                  <td className="py-2.5 pr-3 font-semibold">{r.studentCount}</td>
-                  <td className="py-2.5 pr-3">{r.activeEnrollmentCount}</td>
-                  <td className="py-2.5 pr-3">{rate}</td>
-                  <td className="py-2.5 pr-3">{formatMoneyCents(r.schoolInvoicedCents)}</td>
-                  <td className="py-2.5 pr-3">{formatMoneyCents(r.schoolPaidCents)}</td>
+                  <td className="py-2.5 pe-3 font-semibold">{r.studentCount}</td>
+                  <td className="py-2.5 pe-3">{r.activeEnrollmentCount}</td>
+                  <td className="py-2.5 pe-3">{rate}</td>
+                  <td className="py-2.5 pe-3">{formatMoneyCents(r.schoolInvoicedCents)}</td>
+                  <td className="py-2.5 pe-3">{formatMoneyCents(r.schoolPaidCents)}</td>
                   <td className="py-2.5">
                     <Link
                       href={`/school/dashboard?school=${encodeURIComponent(r.schoolId)}`}

@@ -38,7 +38,7 @@ export function PremiumTable<T>({
   onRowClick,
 }: PremiumTableProps<T>) {
   return (
-    <div className={cn('overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm', className)} role="grid">
+    <div className={cn('max-w-full overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm', className)} role="grid">
       <table className="w-full border-collapse">
         <thead className="bg-slate-50 border-b border-slate-200">
           <tr>
@@ -47,7 +47,7 @@ export function PremiumTable<T>({
                 key={column.key}
                 scope="col"
                 className={cn(
-                  'px-4 py-3.5 text-left text-[11px] font-semibold uppercase tracking-wider text-slate-500',
+                  'px-4 py-3.5 text-start text-[11px] font-semibold uppercase tracking-wider text-slate-500',
                   column.headerClassName
                 )}
               >
@@ -90,7 +90,7 @@ export function PremiumTable<T>({
                   >
                     {column.render
                       ? column.render(row, rowIndex)
-                      : String((row as unknown as Record<string, unknown>)[column.key] ?? '')}
+                      : String((row as unknown as Record<string, unknown>)[column.key] ?? '—')}
                   </td>
                 ))}
               </tr>

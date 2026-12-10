@@ -149,12 +149,12 @@ export default async function TeacherGradesPage({
               <p className="text-sm text-slate-500">Aucun élève inscrit dans cette classe.</p>
             ) : (
               <div className="overflow-x-auto">
-                <table className="w-full text-left text-sm">
+                <table className="w-full text-start text-sm">
                   <thead className="border-b text-xs uppercase text-slate-500">
                     <tr>
-                      <th className="py-2 pr-3">Élève</th>
-                      <th className="py-2 pr-3">Statut</th>
-                      <th className="py-2 pr-3">Note /{selectedEval.max_score}</th>
+                      <th className="py-2 pe-3">Élève</th>
+                      <th className="py-2 pe-3">Statut</th>
+                      <th className="py-2 pe-3">Note /{selectedEval.max_score}</th>
                       <th className="py-2">Appréciation</th>
                     </tr>
                   </thead>
@@ -163,8 +163,8 @@ export default async function TeacherGradesPage({
                       const prev = entryMap.get(st.id);
                       return (
                         <tr key={st.id}>
-                          <td className="py-2 pr-3 font-medium">{st.last_name} {st.first_name}</td>
-                          <td className="py-2 pr-3">
+                          <td className="py-2 pe-3 font-medium">{st.last_name} {st.first_name}</td>
+                          <td className="py-2 pe-3">
                             <select
                               name={`special_${st.id}`}
                               defaultValue={prev?.special_status ?? 'numeric'}
@@ -177,7 +177,7 @@ export default async function TeacherGradesPage({
                               <option value="not_entered">Non saisi</option>
                             </select>
                           </td>
-                          <td className="py-2 pr-3">
+                          <td className="py-2 pe-3">
                             <input
                               type="number"
                               step="0.25"

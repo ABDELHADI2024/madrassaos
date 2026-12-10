@@ -34,7 +34,7 @@ export function DataTable<T>({
   compact = false,
 }: DataTableProps<T>) {
   return (
-    <div className={cn('overflow-x-auto rounded-xl border border-slate-200 bg-white', className)}>
+    <div className={cn('max-w-full overflow-x-auto rounded-xl border border-slate-200 bg-white', className)}>
       <table className="w-full border-collapse" role="grid">
         <thead className="bg-slate-50 border-b border-slate-200">
           <tr>
@@ -43,7 +43,7 @@ export function DataTable<T>({
                 key={column.key}
                 scope="col"
                 className={cn(
-                  'px-4 py-3 text-left text-xs font-semibold text-slate-600 uppercase tracking-wider',
+                  'px-4 py-3 text-start text-xs font-semibold text-slate-600 uppercase tracking-wider',
                   column.headerClassName
                 )}
               >
@@ -81,7 +81,7 @@ export function DataTable<T>({
                       column.className
                     )}
                   >
-                    {column.render ? column.render(row, rowIndex) : String((row as any)[column.key] ?? '')}
+                    {column.render ? column.render(row, rowIndex) : String((row as any)[column.key] ?? '—')}
                   </td>
                 ))}
               </tr>
