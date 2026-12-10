@@ -1,3 +1,4 @@
+import { saveBudget, approveBudget } from './ph3-actions';
 import { requireSchoolContext } from '@/lib/school-context';
 import { getEffectivePermissionsForUser, hasEffectivePermission } from '@/lib/rbac';
 import { formatMoneyCents } from '@sms-pro/ui';
@@ -8,7 +9,7 @@ export const dynamic = 'force-dynamic';
 export default async function BudgetsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ school?: string; year?: string }>;
+  searchParams: Promise<{ school?: string; year?: string; saved?: string; error?: string }>;
 }) {
   const q = await searchParams;
   const ctx = await requireSchoolContext(q.school, q.year, 'read');
@@ -31,8 +32,11 @@ export default async function BudgetsPage({
   const { data: expenses } = await ctx.db
     .from('school_expenses')
     .select('category, amount_cents, status')
-    .eq('school_id', schoolId);
+    .eq('school_id', schoolId).eq('academic_year_id', selectedYear?.id ?? '00000000-0000-0000-0000-000000000000');
 
+  const budgets=await ctx.db.from('school_budget_lines').select('id,category,planned_cents,status,created_by').eq('school_id',schoolId).eq('academic_year_id',selectedYear?.id??'00000000-0000-0000-0000-000000000000');
+  const canApprove=hasEffectivePermission(effective,'finance.approve');
+  const canWrite=hasEffectivePermission(effective,'finance.write');
   const byCategory = new Map<string, { pending: number; approved: number; paid: number }>();
   for (const e of expenses ?? []) {
     const entry = byCategory.get(e.category) ?? { pending: 0, approved: 0, paid: 0 };
@@ -89,6 +93,12 @@ export default async function BudgetsPage({
           </table>
         </div>
       </section>
+      <section className="rounded-xl border bg-white p-5 space-y-3"><h2 className="font-semibold">Budget prévisionnel annuel</h2>
+{q.saved&&<p role="status">Budget enregistré.</p>}{q.error&&<p role="alert">Enregistrement refusé.</p>}
+{budgets.error&&<p role="alert">Budget indisponible.</p>}
+{!selectedYear&&<p>Sélectionnez une année scolaire.</p>}
+{canWrite&&selectedYear&&<form action={saveBudget} className="grid gap-2 sm:grid-cols-3"><input type="hidden" name="school_id" value={schoolId}/><input type="hidden" name="year" value={selectedYear.id}/><label>Catégorie<input name="category" required maxLength={100} className="w-full rounded border p-2"/></label><label>Budget MAD<input name="amount" type="number" min="0" max="9999999.99" step="0.01" required className="w-full rounded border p-2"/></label><button className="rounded bg-teal-700 text-white p-2">Enregistrer</button></form>}
+{(budgets.data??[]).map(b=><div key={b.id}><p>{b.category} · {b.status} · Prévu : {formatMoneyCents(b.planned_cents)} · Décaissé : {formatMoneyCents(byCategory.get(b.category)?.paid??0)} · Solde : {formatMoneyCents(b.planned_cents-(byCategory.get(b.category)?.paid??0))}</p>{canApprove&&selectedYear&&b.status==='draft'&&b.created_by!==ctx.user.id&&<form action={approveBudget}><input type="hidden" name="school_id" value={schoolId}/><input type="hidden" name="year" value={selectedYear.id}/><input type="hidden" name="id" value={b.id}/><button className="underline">Approuver</button></form>}</div>)}</section>
     </main>
   );
 }

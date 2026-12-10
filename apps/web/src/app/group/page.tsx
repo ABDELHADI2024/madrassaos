@@ -29,6 +29,7 @@ export default async function GroupPage({
   const groupList = groups ?? [];
   const activeGroup = (q.group ? groupList.find((g) => g.id === q.group) : undefined) ?? groupList[0] ?? null;
 
+  let aggregateError = false;
   let aggregates: GroupSchoolAggregate[] = [];
   let links: Array<{ id: string; group_id: string; school_id: string; status: string }> = [];
   let members: Array<{ id: string; user_id: string; role_code: string; status: string }> = [];
@@ -65,24 +66,8 @@ export default async function GroupPage({
         schoolPaidCents: Number(r.school_paid_cents ?? 0),
       }));
     } else {
-      // Fallback if SQL migration hasn't been applied yet
-      const { data: groupSchools } = await db
-        .from('schools')
-        .select('id, code, name, commercial_name, status')
-        .eq('group_id', activeGroup.id)
-        .order('name');
-      aggregates = (groupSchools ?? []).map((s) => ({
-        schoolId: s.id,
-        schoolCode: s.code,
-        schoolName: s.commercial_name ?? s.name,
-        schoolStatus: s.status,
-        studentCount: 0,
-        activeEnrollmentCount: 0,
-        attendancePresentCount: 0,
-        attendanceTotalCount: 0,
-        schoolInvoicedCents: 0,
-        schoolPaidCents: 0,
-      }));
+      aggregateError = true;
+      aggregates = [];
     }
   }
 
@@ -94,11 +79,12 @@ export default async function GroupPage({
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
+      {aggregateError && <p role="alert">Consolidation indisponible : les indicateurs ne sont pas certifiés.</p>}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">Gouvernance de Groupe Scolaire</h1>
           <p className="text-sm text-slate-500">
-            Consolidation réelle multi-établissements sans fuite de données personnelles.
+            Consolidation multi-établissements selon les droits disponibles.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

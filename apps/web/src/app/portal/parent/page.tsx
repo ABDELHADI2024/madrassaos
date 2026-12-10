@@ -93,7 +93,9 @@ export default async function ParentPortalPage({
       .limit(15),
     ctx.db
       .from('attendance_justifications')
-      .select('id, attendance_record_id, reason, attachment_path, status, created_at')
+      .select('id, attendance_record_id, reason, attachment_path, status, created_at, attendance_records!inner(student_id,school_id)')
+      .eq('attendance_records.student_id', child.id)
+      .eq('attendance_records.school_id', child.school_id)
       .eq('school_id', child.school_id)
       .order('created_at', { ascending: false })
       .limit(15),
@@ -106,7 +108,9 @@ export default async function ParentPortalPage({
       .limit(20),
     ctx.db
       .from('school_payments')
-      .select('id, invoice_id, amount_cents, method, reference, status, paid_at')
+      .select('id, invoice_id, amount_cents, method, reference, status, paid_at, school_invoices!inner(student_id,school_id)')
+      .eq('school_invoices.student_id', child.id)
+      .eq('school_invoices.school_id', child.school_id)
       .eq('school_id', child.school_id)
       .eq('status', 'recorded')
       .order('paid_at', { ascending: false })
@@ -133,8 +137,7 @@ export default async function ParentPortalPage({
   });
 
   const financeSummary = computeParentFinanceSummary(invoices ?? []);
-  const invoiceIds = new Set((invoices ?? []).map((i) => i.id));
-  const childPayments = (payments ?? []).filter((p) => invoiceIds.has(p.invoice_id));
+  const childPayments = payments ?? [];
   const justifiableAttendance = (attendance ?? []).filter((a) => a.status === 'absent' || a.status === 'late');
 
   const signedUrls = new Map<string, string>();
