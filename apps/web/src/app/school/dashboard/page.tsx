@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { getEffectivePermissionsForUser, hasEffectivePermission } from '@/lib/rbac';
 import { Users, ClipboardList, CalendarCheck, Wallet } from 'lucide-react';
 import { requireSchoolContext } from '@/lib/school-context';
 import { formatMoneyCents } from '@sms-pro/ui';
@@ -12,7 +13,7 @@ export default async function SchoolDashboardPage({
   searchParams: Promise<{ school?: string; year?: string }>;
 }) {
   const q = await searchParams;
-  const { db, schools, school, activeYear, isPlatformAdmin, isOwner } = await requireSchoolContext(q.school, q.year, 'read');
+  const { db, user, schools, school, activeYear, isPlatformAdmin, isOwner } = await requireSchoolContext(q.school, q.year, 'read');
 
   if (!school) {
     return (
@@ -23,30 +24,33 @@ export default async function SchoolDashboardPage({
     );
   }
 
-  const [
-    { count: studentsCount, error: studentsError },
-    { count: classesCount, error: classesError },
-    { count: evalsCount, error: evalsError },
-    { count: pendingJustifCount, error: justifError },
-    { data: invoices, error: invoicesError },
-    { data: auditLogs, error: auditError },
-  ] = await Promise.all([
-    db.from('students').select('*', { count: 'exact', head: true }).eq('school_id', school.id),
-    db.from('classes').select('*', { count: 'exact', head: true }).eq('school_id', school.id),
-    db.from('evaluations').select('*', { count: 'exact', head: true }).eq('school_id', school.id),
-    db.from('attendance_justifications').select('*', { count: 'exact', head: true }).eq('school_id', school.id).eq('status', 'pending'),
-    db.from('school_invoices').select('total_cents, paid_cents').eq('school_id', school.id),
-    db.from('audit_logs').select('id, action_code, entity_type, created_at').eq('school_id', school.id).order('created_at', { ascending: false }).limit(5),
+  const effective=await getEffectivePermissionsForUser(db,school.id,user.id,isPlatformAdmin,isOwner);
+  const allowed=(p:string)=>hasEffectivePermission(effective,p);
+  const year=activeYear?.id;
+  const unavailable={count:null,error:true};
+  const [students,classes,evals,justif,audit]=await Promise.all([
+    year&&allowed('students.read')?db.from('enrollments').select('id',{count:'exact',head:true}).eq('school_id',school.id).eq('academic_year_id',year).eq('status','enrolled'):unavailable,
+    year&&allowed('academics.read')?db.from('classes').select('id',{count:'exact',head:true}).eq('school_id',school.id).eq('academic_year_id',year):unavailable,
+    year&&allowed('academics.read')?db.from('evaluations').select('id',{count:'exact',head:true}).eq('school_id',school.id).eq('academic_year_id',year):unavailable,
+    allowed('attendance.read')?db.from('attendance_justifications').select('id',{count:'exact',head:true}).eq('school_id',school.id).eq('status','pending'):unavailable,
+    allowed('governance.read')?db.from('audit_logs').select('id,action_code,entity_type,created_at').eq('school_id',school.id).order('created_at',{ascending:false}).limit(5):{data:null,error:true},
   ]);
-
-  const totalCollectedCents = (invoices ?? []).reduce((acc, i) => acc + (i.paid_cents ?? 0), 0);
-  const totalInvoicedCents = (invoices ?? []).reduce((acc, i) => acc + (i.total_cents ?? 0), 0);
-
-  const kpis = [
-    { icon: Users, label: 'Élèves inscrits', value: studentsError ? '—' : String(studentsCount ?? 0), badge: classesError ? 'Classes indisponibles' : `${classesCount ?? 0} classes` },
-    { icon: ClipboardList, label: 'Évaluations', value: evalsError ? '—' : String(evalsCount ?? 0), badge: 'Barème C05' },
-    { icon: CalendarCheck, label: 'Justificatifs en attente', value: justifError ? '—' : String(pendingJustifCount ?? 0), badge: 'Vie scolaire' },
-    { icon: Wallet, label: 'Recouvrement scolaire', value: invoicesError ? '—' : formatMoneyCents(totalCollectedCents), badge: invoicesError ? 'Indisponible' : `sur ${formatMoneyCents(totalInvoicedCents)}` },
+  let totalCollectedCents=0,totalInvoicedCents=0,financeError=!year||!allowed('finance.read');
+  if(year&&!financeError){
+    for(let offset=0;;offset+=200){
+      const r=await db.from('school_invoices').select('total_cents,paid_cents').eq('school_id',school.id).eq('academic_year_id',year).order('id').range(offset,offset+199);
+      if(r.error){financeError=true;break;}
+      for(const i of r.data??[]){totalCollectedCents+=i.paid_cents??0;totalInvoicedCents+=i.total_cents??0;}
+      if((r.data??[]).length<200)break;
+    }
+  }
+  const {data:auditLogs,error:auditError}=audit;
+  const count=(r:{count:number|null;error:unknown})=>r.error?'—':String(r.count??0);
+  const kpis=[
+    {icon:Users,label:'Élèves inscrits',value:count(students),badge:classes.error?'Classes indisponibles':count(classes)+' classes'},
+    {icon:ClipboardList,label:'Évaluations',value:count(evals),badge:'Année sélectionnée'},
+    {icon:CalendarCheck,label:'Justificatifs en attente',value:count(justif),badge:'Toutes années'},
+    {icon:Wallet,label:'Recouvrement scolaire',value:financeError?'—':formatMoneyCents(totalCollectedCents),badge:financeError?'Indisponible':'sur '+formatMoneyCents(totalInvoicedCents)},
   ];
 
   return (

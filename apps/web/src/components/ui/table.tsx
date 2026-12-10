@@ -40,7 +40,7 @@ export function DataTable<T>({
   compact = false,
 }: DataTableProps<T>) {
   return (
-    <div className={cn('horizon-table overflow-x-auto rounded-2xl border border-slate-200 bg-white', className)}>
+    <div className={cn('horizon-table max-w-full overflow-x-auto rounded-2xl border border-slate-200 bg-white', className)}>
       <table className="w-full border-collapse">
         <thead className="bg-slate-50 border-b border-slate-200">
           <tr>
@@ -87,7 +87,7 @@ export function DataTable<T>({
                       column.className
                     )}
                   >
-                    {column.render ? column.render(row, rowIndex) : String(getCellValue(row, column.key) ?? '')}
+                    {column.render ? column.render(row, rowIndex) : String(getCellValue(row, column.key) ?? '—')}
                   </td>
                 ))}
               </tr>
@@ -150,6 +150,7 @@ export function Pagination({
       </div>
       <div className="flex items-center gap-1">
         <button
+          type="button"
           onClick={() => onPageChange(1)}
           disabled={currentPage === 1}
           className={cn(
@@ -161,6 +162,7 @@ export function Pagination({
           ««
         </button>
         <button
+          type="button"
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage === 1}
           className={cn(
@@ -175,6 +177,7 @@ export function Pagination({
             <span key={`ellipsis-${i}`} className="px-2 text-slate-400">…</span>
           ) : (
             <button
+          type="button"
               key={page}
               onClick={() => onPageChange(page as number)}
               className={cn(
@@ -190,6 +193,7 @@ export function Pagination({
           )
         )}
         <button
+          type="button"
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage === totalPages}
           className={cn(
@@ -200,6 +204,7 @@ export function Pagination({
           »
         </button>
         <button
+          type="button"
           onClick={() => onPageChange(totalPages)}
           disabled={currentPage === totalPages}
           className={cn(
@@ -220,5 +225,5 @@ export function Table({ className, ...props }: TableProps) { return <table class
 export function TableHeader({ className, ...props }: React.HTMLAttributes<HTMLTableSectionElement>) { return <thead className={cn('border-b bg-slate-50', className)} {...props} />; }
 export function TableBody({ className, ...props }: React.HTMLAttributes<HTMLTableSectionElement>) { return <tbody className={cn('divide-y', className)} {...props} />; }
 export function TableRow({ className, ...props }: React.HTMLAttributes<HTMLTableRowElement>) { return <tr className={cn('border-b transition-colors hover:bg-slate-50', className)} {...props} />; }
-export function TableHead({ className, ...props }: React.ThHTMLAttributes<HTMLTableCellElement>) { return <th className={cn('h-12 px-4 text-left align-middle font-medium text-slate-500', className)} {...props} />; }
+export function TableHead({ className, ...props }: React.ThHTMLAttributes<HTMLTableCellElement>) { return <th className={cn('h-12 px-4 text-start align-middle font-medium text-slate-500', className)} {...props} />; }
 export function TableCell({ className, ...props }: React.TdHTMLAttributes<HTMLTableCellElement>) { return <td className={cn('p-4 align-middle', className)} {...props} />; }

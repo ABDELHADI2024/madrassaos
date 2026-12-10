@@ -1,3 +1,4 @@
+import { saveCandidate } from './ph3-actions';
 import { requireSchoolContext } from '@/lib/school-context';
 import { getEffectivePermissionsForUser, hasEffectivePermission } from '@/lib/rbac';
 import Link from 'next/link';
@@ -31,6 +32,7 @@ export default async function HrRecruitmentPage({
     .eq('school_id', schoolId)
     .order('created_at', { ascending: false });
 
+  const candidates=canManage?await ctx.db.from('hr_recruitment_candidates').select('id,offer_id,full_name,status').eq('school_id',schoolId).order('created_at',{ascending:false}):null;
   return (
     <main className="mx-auto max-w-5xl space-y-6 p-4 md:p-6">
       <header className="flex items-center justify-between">
@@ -67,6 +69,9 @@ export default async function HrRecruitmentPage({
           </div>
         ))}
       </section>
+      {canManage&&<section className="rounded-xl border bg-white p-5 space-y-3"><h2 className="font-semibold">Suivi des candidatures</h2>{candidates?.error&&<p role="alert">Candidatures indisponibles.</p>}
+<form action={saveCandidate} className="grid gap-2 sm:grid-cols-3"><input type="hidden" name="school_id" value={schoolId}/><label>Offre<select name="offer_id" required className="w-full rounded border p-2"><option value="">Choisir</option>{(offers??[]).map(o=><option key={o.id} value={o.id}>{o.position_title}</option>)}</select></label><label>Nom du candidat<input name="full_name" required maxLength={160} className="w-full rounded border p-2"/></label><button className="rounded bg-teal-700 text-white p-2">Enregistrer</button></form>
+{(candidates?.data??[]).map(c=><div key={c.id} className="rounded border p-3"><p>{c.full_name} · {(offers??[]).find(o=>o.id===c.offer_id)?.position_title??c.offer_id} · {c.status}</p>{(c.status==='received'||c.status==='interview')&&<form action={saveCandidate}><input type="hidden" name="school_id" value={schoolId}/><input type="hidden" name="id" value={c.id}/><select name="status" defaultValue={c.status==='received'?'interview':'accepted'}>{c.status==='received'?<option value="interview">Entretien</option>:<><option value="accepted">Retenu</option><option value="rejected">Refusé</option></>}</select><button className="ml-2 underline">Mettre à jour</button></form>}</div>)}</section>}
     </main>
   );
 }

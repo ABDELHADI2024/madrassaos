@@ -1,3 +1,4 @@
+import { cookies } from 'next/headers';
 import type { Metadata } from 'next';
 import './globals.css';
 import { getSessionView } from '@/lib/session-view';
@@ -10,11 +11,13 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const savedLocale = (await cookies()).get('madrassa_locale')?.value;
+  const locale = savedLocale === 'ar' || savedLocale === 'en' ? savedLocale : 'fr';
   const session = await getSessionView();
   return (
-    <html lang="fr" dir="ltr">
+    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <body>
-        <AppProvider>
+        <AppProvider initialLocale={locale}>
           <AppShell session={session}>{children}</AppShell>
         </AppProvider>
       </body>

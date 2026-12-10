@@ -29,12 +29,15 @@ export function Modal({
   closeOnEscape = true,
   className,
 }: ModalProps) {
+  const titleId = React.useId();
+  const descriptionId = React.useId();
   const modalRef = React.useRef<HTMLDivElement>(null);
   const previousActiveElement = React.useRef<HTMLElement | null>(null);
 
   React.useEffect(() => {
     if (isOpen) {
       previousActiveElement.current = document.activeElement as HTMLElement;
+      const previousOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       modalRef.current?.focus();
 
@@ -63,7 +66,7 @@ export function Modal({
       document.addEventListener('keydown', handleKeyDown);
       return () => {
         document.removeEventListener('keydown', handleKeyDown);
-        document.body.style.overflow = '';
+        document.body.style.overflow = previousOverflow;
         previousActiveElement.current?.focus();
       };
     }
@@ -84,8 +87,8 @@ export function Modal({
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
-      aria-labelledby={title ? 'modal-title' : undefined}
-      aria-describedby={description ? 'modal-description' : undefined}
+      aria-labelledby={title ? titleId : undefined}
+      aria-describedby={description ? descriptionId : undefined}
     >
       <div
         className="fixed inset-0 bg-slate-950/60 transition-opacity"
@@ -96,21 +99,21 @@ export function Modal({
         ref={modalRef}
         tabIndex={-1}
         className={cn(
-          'relative w-full bg-white rounded-xl shadow-xl overflow-hidden transition-all',
+          'relative w-full bg-white rounded-xl shadow-xl max-h-[calc(100dvh-2rem)] overflow-y-auto transition-all',
           sizeClasses[size],
           className
         )}
       >
-        {(title || showCloseButton) && (
+        {(title || description || showCloseButton) && (
           <div className="flex items-start justify-between border-b border-slate-200 px-6 py-4">
             <div>
               {title && (
-                <h2 id="modal-title" className="text-lg font-semibold text-slate-900">
+                <h2 id={titleId} className="text-lg font-semibold text-slate-900">
                   {title}
                 </h2>
               )}
               {description && (
-                <p id="modal-description" className="mt-1 text-sm text-slate-500">
+                <p id={descriptionId} className="mt-1 text-sm text-slate-500">
                   {description}
                 </p>
               )}

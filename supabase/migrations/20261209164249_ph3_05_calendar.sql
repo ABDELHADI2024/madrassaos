@@ -1,0 +1,10 @@
+create table public.school_calendar_events(id uuid primary key default gen_random_uuid(),school_id uuid not null references public.schools(id),created_by uuid not null default auth.uid(),created_at timestamptz not null default now(),title text not null check(length(trim(title)) between 2 and 160), event_date date not null, description text not null default '' check(length(description)<=2000), cancelled boolean not null default false);
+create index on public.school_calendar_events(school_id);
+alter table public.school_calendar_events enable row level security;
+revoke all on public.school_calendar_events from public,anon,authenticated;
+grant select on public.school_calendar_events to authenticated;
+grant insert(school_id,title,event_date,description) on public.school_calendar_events to authenticated;
+grant update(cancelled) on public.school_calendar_events to authenticated;
+create policy ph3_read on public.school_calendar_events for select to authenticated using((auth.uid() is not null and public.v4_module_enabled(school_id,'M06') and (public.is_platform_admin() or public.has_permission(school_id,'communication.read'))) or (auth.uid() is not null and public.v4_module_enabled(school_id,'M06') and (public.is_platform_admin() or public.has_permission(school_id,'communication.send'))));
+create policy ph3_insert on public.school_calendar_events for insert to authenticated with check((auth.uid() is not null and public.v4_module_enabled(school_id,'M06') and (public.is_platform_admin() or public.has_permission(school_id,'communication.send'))) and created_by=auth.uid());
+create policy ph3_update on public.school_calendar_events for update to authenticated using((auth.uid() is not null and public.v4_module_enabled(school_id,'M06') and (public.is_platform_admin() or public.has_permission(school_id,'communication.send')))) with check((auth.uid() is not null and public.v4_module_enabled(school_id,'M06') and (public.is_platform_admin() or public.has_permission(school_id,'communication.send'))));
