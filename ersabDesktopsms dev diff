@@ -1,0 +1,16 @@
+[1mdiff --git a/.github/workflows/phase-1-validation.yml b/.github/workflows/phase-1-validation.yml[m
+[1mindex ab2525e..d452229 100644[m
+[1m--- a/.github/workflows/phase-1-validation.yml[m
+[1m+++ b/.github/workflows/phase-1-validation.yml[m
+[36m@@ -118,9 +118,8 @@[m [mjobs:[m
+           # vector(2048) column). Plain postgres:15 does not include pgvector,[m
+           # so we pre-process: drop the extension line, replace vector(2048)[m
+           # with text, and drop the search_articles function that depends on it.[m
+[31m-          sed -e '/CREATE EXTENSION IF NOT EXISTS vector/d' \[m
+[31m-              -e 's/vector(2048)/text/g' \[m
+[31m-              -e '/^CREATE OR REPLACE FUNCTION public.search_articles/,/^\\$function\;/d' \[m
+[32m+[m[41m          [m
+[32m+[m[32m              -e '/^CREATE OR REPLACE FUNCTION public.search_articles\;/d' \[m
+               supabase/live-baseline/restore-dev-v2.sql > "$FACTORY_DIR/baseline.sql"[m
+           psql "$DSN" -X -v ON_ERROR_STOP=1 -f "$FACTORY_DIR/baseline.sql"[m
+           psql "$DSN" -X -v ON_ERROR_STOP=1 -c 'DROP FUNCTION IF EXISTS public.record_payment(uuid,uuid,numeric,text,date,text,text,uuid) CASCADE'[m

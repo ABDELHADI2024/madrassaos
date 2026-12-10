@@ -1,0 +1,19 @@
+# PH1-ENV-01/02 Tracker — MadrassaOS Phase 1
+
+| Identifiant | Objectif | État initial | Fichiers concernés | Anomalies | Cause racine | Correction | Tests nécessaires | Tests exécutés | Commit | URL CI | Verdict | Travail restant |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| PH1-ENV-01 | Validation environnement Supabase | Non validé | .github/workflows/phase-1-supabase-preflight.yml, supabase/tests/factory_preflight.sql | ENV-001 à ENV-007 | --db-url inconnu, WORKSPACE non borné, factory_preflight.sql vide, supabase logs inexistant, masquage erreurs, signatures SQL incorrectes | Nouveau workflow sans --db-url, config PostgreSQL 17 via config.toml, factory_preflight.sql rempli, docker logs à la place de supabase logs | Workflow indépendant + assertions SQL | En cours | 9e89590 | Voir run GitHub Actions | PENDING | À attendre résultats CI |
+| PH1-ENV-02 | Reconstruction SQL reproductible | Non commencé | supabase/migrations/, supabase/baseline/, supabase/config.toml, .github/workflows/phase-1-validation.yml | 100+ migrations, baseline 47 migrations, migration classes dépendance, stub insuffisant | Migration 20260831132818_pedagogy_pillar_1_schema.sql dépend de table classes, baseline stub non fidèle, ancien workflow utilise --db-url et remplace vector(2048) par text | Stratégie B : baseline 47 migrations comme checkpoint, seules migrations vérifiées Afterwards ; réparer workflow principal pour enlever --db-url, vector→text, sed incomplet | Deux reconstructions indépendantes | Non commencé | -- | -- | NOT TESTED | Dépend de PH1-ENV-01 |
+| PH1-FIX-02 | Sécurité RLS RBAC RPC | Non commencé | Supabase DEV, scripts/test-supabase-authenticated-http.mjs, divers tests SQL | 129 tables, 1287 colonnes, 233 fonctions, 425 policies | Dépendances RLS, fonctions RPC sans SECURITY DEFINER/INVOKER, accès anon/authenticated non contrôlés | Analyser chaque table sensible, policies RLS, fonctions RPC avec validation utilisateur/établissement | Tests de sécurité multi-rôles, tests négatifs avec données témoins | Non commencé | -- | -- | NOT TESTED | Dépend de PH1-ENV-02 |
+| PH1-FIX-03 | Synchro Supabase DEV | Non commencé | DEV jnqxiggbzpbrbuydvlwf, migrations GitHub, baseline | Projet DEV vs GitHub divergé | Migrations appliquées différemment, définitions/RLS grants manquants | Réconciliation contrôlée, test en iso, sauvegarde vérifiée | Tests HTTP authentifiés, comparaisons catalogue/fonctions/policies | Non commencé | -- | -- | NOT TESTED | Dépend de PH1-ENV-02 |
+| PH1-FIX-04 | Stabilisation 18 chantiers | Non commencé | 18 chantiers LOT A-J, codes actions, portails | Liste originale non retrouvée entièrement | Chantiers non documentés, dépendances manquantes | Matrice de traçabilité, validation fonctionnelle, tests navigateur | Recette utilisateur multi-rôles | Non commencé | -- | -- | NOT TESTED | Dépend de PH1-FIX-02 |
+| PH1-FIX-05 | Validation finale livraison | Non commencé | CI GitHub Actions, Vercel, main 8a2573b | CI non verte sur commit cible | Tests ignorés, régressions, secrets dans Git | Vérifications techniques, intégration main, déploiement Vercel sur SHA | pnpm install, typecheck, lint, test, build:web | Non commencé | -- | -- | NOT TESTED | Suite naturelle |
+
+---
+
+**Legend :**
+- **État initial** : À quel point la mission était non validée au début
+- **Verdict** : Statut actuel (PASS/FAIL/BLOCKED/PENDING/NOT TESTED)
+- Les dépendances entre missions sont explicites : PH1-ENV-01 → PH1-ENV-02 → PH1-FIX-02 → PH1-FIX-03 → PH1-FIX-04 → PH1-FIX-05
+
+**Dernière mise à jour :** 2026-12-08 | **Agent :** Cline | **Branche** : fix/phase-1-functional-stabilization | **HEAD** : 9e895909c2b1a069e5c7756f200f3ac67737e2c2
