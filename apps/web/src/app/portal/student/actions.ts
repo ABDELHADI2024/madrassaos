@@ -1,5 +1,7 @@
 'use server';
 
+import { isFamilyPortalOpen } from '@/lib/family-opening';
+
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { canStudentAccessHomework } from '@sms-pro/domain';
 import { revalidatePath } from 'next/cache';
@@ -16,6 +18,9 @@ export async function submitHomework(formData: FormData) {
   if (!user) redirect('/auth/login');
 
   const school_id = field(formData, 'school_id');
+  if (!(await isFamilyPortalOpen(db, school_id))) {
+    redirect('/portal/student?error=' + encodeURIComponent('Accès familles fermé'));
+  }
   const assignment_id = field(formData, 'assignment_id');
   const content = field(formData, 'content');
   const attachment_path = field(formData, 'attachment_path') || null;
@@ -105,6 +110,9 @@ export async function createStudentRequest(formData: FormData) {
   if (!user) redirect('/auth/login');
 
   const school_id = field(formData, 'school_id');
+  if (!(await isFamilyPortalOpen(db, school_id))) {
+    redirect('/portal/student?error=' + encodeURIComponent('Accès familles fermé'));
+  }
   const academic_year_id = field(formData, 'academic_year_id') || null;
 
   const parsed = studentRequestSchema.safeParse({

@@ -1,3 +1,4 @@
+vi.mock('@/lib/family-opening', () => ({ isFamilyPortalOpen: async () => true }));
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('@/lib/school-context', () => ({ requireSchoolContext: vi.fn() }));
 vi.mock('./actions', () => ({ createStudentRequest: vi.fn(), submitHomework: vi.fn() }));

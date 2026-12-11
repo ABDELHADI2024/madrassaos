@@ -1,3 +1,4 @@
+import { isFamilyPortalOpen } from '@/lib/family-opening';
 import { requireSchoolContext } from '@/lib/school-context';
 import { canStudentViewGrade } from '@sms-pro/domain';
 import Link from 'next/link';
@@ -12,6 +13,10 @@ export default async function StudentPortalPage({
 }) {
   const q = await searchParams;
   const ctx = await requireSchoolContext(q.school, undefined, 'read');
+
+  if (ctx.school && !(await isFamilyPortalOpen(ctx.db, ctx.school.id))) {
+    return <p role="status">Les accès familles de cet établissement sont fermés.</p>;
+  }
 
   const { data: student, error: studentError } = ctx.school ? await ctx.db
     .from('students')
