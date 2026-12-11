@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { PLATFORM_SWITCHES } from '@sms-pro/types';
@@ -60,7 +61,7 @@ export default async function PlatformPage({
     { data: invitations },
     { data: schoolGroups },
   ] = await Promise.all([
-    db.from('schools').select('id, name, commercial_name, code, city, status, is_active, group_id, enabled_modules, created_at').order('created_at', { ascending: false }),
+    db.from('schools').select('id, name, commercial_name, code, city, status, is_active, group_id, enabled_modules, opening_review_required, created_at').order('created_at', { ascending: false }),
     db.from('saas_plans').select('id, code, name, price_cents, is_trial_plan, included_modules').order('price_cents'),
     db.from('saas_subscriptions').select('id, school_id, plan_id, status, starts_on, ends_on').order('created_at', { ascending: false }),
     db.from('saas_invoices').select('id, school_id, invoice_number, amount_cents, paid_cents, status, period_start, period_end').order('created_at', { ascending: false }),
@@ -346,7 +347,12 @@ export default async function PlatformPage({
                         Lier
                       </button>
                     </form>
-                    {s.status !== 'active' && (
+                    {s.opening_review_required && (
+                      <Link href={'/platform/opening?school=' + s.id} className="text-sm font-medium text-[#087F78]">
+                        Préparation & ouverture
+                      </Link>
+                    )}
+                    {s.status !== 'active' && (!s.opening_review_required || s.status === 'suspended') && (
                       <form action={activatePlatformSchool}>
                         <input type="hidden" name="school_id" value={s.id} />
                         <button type="submit" className="rounded bg-[#087F78] px-3 py-1.5 text-xs font-semibold text-white">

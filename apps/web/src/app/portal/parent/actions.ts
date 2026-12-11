@@ -1,5 +1,7 @@
 'use server';
 
+import { isFamilyPortalOpen } from '@/lib/family-opening';
+
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { validateJustificationAttachment } from '@sms-pro/domain';
 import { revalidatePath } from 'next/cache';
@@ -22,6 +24,7 @@ async function verifyParentOfStudent(
   schoolId: string,
   studentId: string
 ): Promise<boolean> {
+  if (!(await isFamilyPortalOpen(db, schoolId))) return false;
   const { data: guardians } = await db
     .from('guardians')
     .select('id')
@@ -124,95 +127,24 @@ const authSchema = z.object({
   authorization_type: z.enum(['exit', 'pickup', 'trip', 'medical', 'other']),
   title: z.string().min(2).max(150),
   details: z.string().min(3).max(2000),
-  valid_from: z.string().date().nullable().optional(),
-  valid_until: z.string().date().nullable().optional(),
-});
-
-export async function submitAuthorizationRequest(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
-  const school_id = field(formData, 'school_id');
-  const student_id = field(formData, 'student_id');
-
-  const allowed = await verifyParentOfStudent(db, user.id, school_id, student_id);
-  if (!allowed) {
-    redirectParent('', { error: 'Accès refusé : enfant non rattaché' });
-  }
-
-  const parsed = authSchema.safeParse({
-    authorization_type: field(formData, 'authorization_type') || 'exit',
-    title: field(formData, 'title'),
-    details: field(formData, 'details'),
-    valid_from: field(formData, 'valid_from') || null,
-    valid_until: field(formData, 'valid_until') || null,
-  });
-
-  if (!parsed.success) {
-    redirectParent(student_id, { error: parsed.error.errors.map((e) => e.message).join(', ') });
-  }
-
-  if (parsed.data.valid_from && parsed.data.valid_until && parsed.data.valid_from > parsed.data.valid_until) {
-    redirectParent(student_id, { error: 'La date de fin précède la date de début' });
-  }
-
-  const { error } = await db.from('parent_authorizations').insert({
-    school_id,
-    student_id,
-    guardian_user_id: user.id,
-    ...parsed.data,
-    status: 'pending',
-  });
-
-  revalidatePath('/portal/parent');
-  redirectParent(student_id, error ? { error: error.message } : { saved: '1' });
-}
-
-export async function sendParentMessage(formData: FormData) {
-  const db = await createSupabaseServerClient();
-  const {
-    data: { user },
-  } = await db.auth.getUser();
-  if (!user) redirect('/auth/login');
-
-  const school_id = field(formData, 'school_id');
-  const student_id = field(formData, 'student_id');
-  const subject = field(formData, 'subject');
-  const body = field(formData, 'body');
-
-  if (subject.length < 2 || body.length < 2) {
-    redirectParent(student_id, { error: 'Objet et message requis' });
-  }
-
-  const allowed = await verifyParentOfStudent(db, user.id, school_id, student_id);
-  if (!allowed) {
-    redirectParent('', { error: 'Accès refusé : enfant non rattaché' });
-  }
-
-  const { data: schoolRow } = await db
-    .from('schools')
-    .select('owner_user_id')
-    .eq('id', school_id)
-    .maybeSingle();
-
-  const recipientId = schoolRow?.owner_user_id ?? null;
-  if (!recipientId) {
-    redirectParent(student_id, { error: 'Aucun destinataire administratif configuré pour cet établissement' });
-  }
-
-  const { error } = await db.from('messages').insert({
-    school_id,
-    sender_user_id: user.id,
-    recipient_user_id: recipientId,
-    student_id,
-    subject,
-    body,
-    is_announcement: false,
-  });
-
-  revalidatePath('/portal/parent');
-  redirectParent(student_id, error ? { error: error.message } : { saved: '1' });
+  valid_from: z.string().date().nullable().optional…8366 tokens truncated…cts) ? s.subjects[0] : s.subjects;
+          const room = Array.isArray(s.rooms) ? s.rooms[0] : s.rooms;
+          const teacher = Array.isArray(s.profiles) ? s.profiles[0] : s.profiles;
+          return (
+            <div key={s.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#DCE4ED] bg-white p-4 text-sm">
+              <div>
+                <span className="font-semibold text-[#10243A]">{dayNames[(s.day_of_week ?? 1) - 1] ?? `Jour ${s.day_of_week}`}</span>
+                <span className="ms-2 text-slate-600">{s.start_time} → {s.end_time}</span>
+              </div>
+              <div className="text-xs text-slate-600">
+                <span className="font-semibold text-slate-800">{(subj as { name?: string } | null)?.name ?? 'Matière'}</span>
+                {(teacher as { full_name?: string } | null)?.full_name ? ` · ${(teacher as { full_name?: string }).full_name}` : ''}
+                {(room as { name?: string } | null)?.name ? ` · Salle ${(room as { name?: string }).name}` : ''}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
 }

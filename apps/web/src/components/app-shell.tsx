@@ -105,6 +105,9 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
         { href: '/group', label: 'Groupe scolaire', icon: Layers },
         { href: '/platform', label: 'Super Admin SaaS', icon: Shield },
         { href: '/school/dashboard', label: t.nav.dashboard, icon: LayoutDashboard },
+        ...(['owner', 'director'].includes(session?.code ?? '')
+          ? [{ href: '/school/opening', label: 'Préparation & ouverture', icon: ClipboardList }]
+          : []),
       ].sort((a, b) => a.label.localeCompare(b.label, 'fr')),
     },
     {
