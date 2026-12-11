@@ -117,6 +117,13 @@ export async function OpeningScreen({ school, error, platform = false }: {
           <div><dt>Demande</dt><dd>{request ? statuses[request.status] : 'Aucune'}</dd></div>
           <div><dt>Offre soumise</dt><dd>{snapshot?.plan_name ?? 'Aucune'}</dd></div>
         </dl>
+        {(error === 'OPENING_MFA_REQUIRED' || canSubmit || canOpen || (platform && reviewing)
+          || review?.can_confirm) && (
+          <Link className="inline-block text-sm text-[#087F78] underline"
+            href={{ pathname: '/auth/mfa', query: { school, space: platform ? 'platform' : 'school' } }}>
+            Configurer ou vérifier la double authentification
+          </Link>
+        )}
         {error && <p role="alert">{messages[error] ?? 'L’opération a été refusée. Vérifiez les conditions d’ouverture.'}</p>}
       </header>
 
