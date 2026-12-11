@@ -319,7 +319,8 @@ export default async function PlatformPage({
           {pagedSchools.items.map((s) => {
             const mods = new Set(s.enabled_modules ?? ['M01', 'M02']);
             const schoolInvitations = (invitations ?? []).filter((inv) => inv.school_id === s.id);
-            const canInvite = s.status === 'active' || s.status === 'trial';
+            const canInvite = s.status === 'active' || s.status === 'trial'
+              || (s.status === 'draft' && s.opening_review_required);
             return (
               <div key={s.id} className="rounded-lg border border-[#DCE4ED] bg-[#F4F7FB] p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
