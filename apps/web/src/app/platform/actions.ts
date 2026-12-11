@@ -66,7 +66,7 @@ async function recordCriticalAudit(
 }
 
 export async function createPlatformSchool(formData: FormData) {
-  const { db, user } = await requirePlatformAdmin();
+  const { db } = await requirePlatformAdmin();
 
   const parsed = createSchoolSchema.safeParse({
     name: field(formData, 'name'),
@@ -81,39 +81,16 @@ export async function createPlatformSchool(formData: FormData) {
   }
 
   const { name, code, city, email, phone } = parsed.data;
-  const { data: school, error } = await db
-    .from('schools')
-    .insert({
-      name,
-      official_name: name,
-      commercial_name: name,
-      slug: code,
-      code,
-      city: city || null,
-      email: email || null,
-      phone: phone || null,
-      status: 'draft',
-      is_active: false,
-      enabled_modules: ['M01', 'M02', 'M03', 'M04'],
-    })
-    .select('id')
-    .single();
+  const { data: schoolId, error } = await db.rpc('saas_create_school_draft', {
+    p_name: name,
+    p_code: code,
+    p_city: city || null,
+    p_email: email || null,
+    p_phone: phone || null,
+  });
 
-  if (error || !school) {
+  if (error || !schoolId) {
     redirect('/platform?error=' + encodeURIComponent(error?.message ?? 'Erreur création établissement'));
-  }
-
-  try {
-    await recordCriticalAudit(db, {
-      school_id: school.id,
-      actor_user_id: user.id,
-      action_code: 'SAAS_SCHOOL_CREATED',
-      entity_type: 'school',
-      entity_id: school.id,
-      metadata: { code, status: 'draft', result: 'success' },
-    });
-  } catch (err) {
-    redirect('/platform?error=' + encodeURIComponent(err instanceof Error ? err.message : 'Erreur audit'));
   }
 
   revalidatePath('/platform');
