@@ -6,7 +6,7 @@ export interface EffectivePermissionsResult {
 }
 
 export function hasEffectivePermission(effective: EffectivePermissionsResult, permission: string): boolean {
-  return effective.permissions.has(permission);
+  return (effective.isPrivileged && effective.permissions.has('*')) || effective.permissions.has(permission);
 }
 
 /**
