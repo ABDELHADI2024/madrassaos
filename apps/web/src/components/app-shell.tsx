@@ -222,9 +222,8 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
           let filteredItems = section.items.filter(item => (item.href !== "/platform" || session?.code === "platform") && item.href !== "/group" && (!item.href.startsWith("/portal/") || item.href === "/portal/" + session?.code) && item.label.toLocaleLowerCase(locale).includes(navQuery.toLocaleLowerCase(locale)));
 
           // Role-based section filtering
-          const role = session?.code as string;
-          const lowerRole = role.toLowerCase();
-          const visibleForRole = (roleBasedSections as Record<string, string[]>)[lowerRole as keyof typeof roleBasedSections];
+          const role = session?.code.toLowerCase();
+          const visibleForRole = role ? (roleBasedSections as Record<string, string[]>)[role] : undefined;
           if (visibleForRole && !visibleForRole.includes(section.label)) {
             filteredItems = [];
           }
