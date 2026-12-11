@@ -77,7 +77,7 @@ export async function createPlatformSchool(formData: FormData) {
   });
 
   if (!parsed.success) {
-    redirect('/platform?error=' + encodeURIComponent('Données établissement invalides'));
+    redirect('/platform/schools?error=' + encodeURIComponent('Données établissement invalides'));
   }
 
   const { name, code, city, email, phone } = parsed.data;
@@ -90,11 +90,12 @@ export async function createPlatformSchool(formData: FormData) {
   });
 
   if (error || !schoolId) {
-    redirect('/platform?error=' + encodeURIComponent(error?.message ?? 'Erreur création établissement'));
+    redirect('/platform/schools?error=' + encodeURIComponent(error?.message ?? 'Erreur création établissement'));
   }
 
   revalidatePath('/platform');
-  redirect('/platform?saved=school');
+  revalidatePath('/platform/schools');
+  redirect('/platform/schools?saved=school');
 }
 
 export async function togglePlatformSchoolStatus(formData: FormData) {
@@ -106,7 +107,7 @@ export async function togglePlatformSchoolStatus(formData: FormData) {
   const allowed = ['suspended', 'active', 'trial', 'archived'];
 
   if (!schoolId || !allowed.includes(nextStatus)) {
-    redirect('/platform?error=' + encodeURIComponent('Transition de statut invalide'));
+    redirect('/platform/schools?error=' + encodeURIComponent('Transition de statut invalide'));
   }
 
   const { error } = await db.rpc('saas_transition_school_status', {
@@ -116,12 +117,13 @@ export async function togglePlatformSchoolStatus(formData: FormData) {
   });
 
   if (error) {
-    redirect('/platform?error=' + encodeURIComponent(error.message));
+    redirect('/platform/schools?error=' + encodeURIComponent(error.message));
   }
 
   revalidatePath('/platform');
+  revalidatePath('/platform/schools');
   revalidatePath('/school/dashboard');
-  redirect('/platform?saved=status');
+  redirect('/platform/schools?saved=status');
 }
 
 export async function activatePlatformSchool(formData: FormData) {
@@ -129,7 +131,7 @@ export async function activatePlatformSchool(formData: FormData) {
 
   const schoolId = field(formData, 'school_id');
   const targetStatus = field(formData, 'next_status') === 'trial' ? 'trial' : 'active';
-  if (!schoolId) redirect('/platform?error=' + encodeURIComponent('Établissement invalide'));
+  if (!schoolId) redirect('/platform/schools?error=' + encodeURIComponent('Établissement invalide'));
 
   const { error } = await db.rpc('saas_transition_school_status', {
     p_school_id: schoolId,
@@ -138,23 +140,24 @@ export async function activatePlatformSchool(formData: FormData) {
   });
 
   if (error) {
-    redirect('/platform?error=' + encodeURIComponent(error.message));
+    redirect('/platform/schools?error=' + encodeURIComponent(error.message));
   }
 
   revalidatePath('/platform');
+  revalidatePath('/platform/schools');
   revalidatePath('/school/dashboard');
-  redirect('/platform?saved=activated');
+  redirect('/platform/schools?saved=activated');
 }
 
 export async function updateSchoolEnabledModules(formData: FormData) {
   const { db, user } = await requirePlatformAdmin();
   const schoolId = field(formData, 'school_id');
   if (!z.string().uuid().safeParse(schoolId).success) {
-    redirect('/platform?error=INVALID_SCHOOL_ID');
+    redirect('/platform/schools?error=INVALID_SCHOOL_ID');
   }
   const modules = normalizePlatformModules(formData.getAll('modules').map(String));
   const { error } = await db.rpc('saas_update_school_modules', { p_school_id: schoolId, p_modules: modules });
-  if (error) redirect('/platform?error=' + encodeURIComponent(error.message));
+  if (error) redirect('/platform/schools?error=' + encodeURIComponent(error.message));
 
   await recordCriticalAudit(db, {
     school_id: schoolId,
@@ -166,7 +169,8 @@ export async function updateSchoolEnabledModules(formData: FormData) {
   });
 
   revalidatePath('/platform');
-  redirect('/platform?saved=modules');
+  revalidatePath('/platform/schools');
+  redirect('/platform/schools?saved=modules');
 }
 
 export async function createSaasSubscription(formData: FormData) {
@@ -547,7 +551,7 @@ export async function prepareOwnerInvitation(formData: FormData) {
   const email = field(formData, 'email').toLowerCase();
 
   if (!schoolId || firstName.length < 2 || lastName.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    redirect('/platform?error=' + encodeURIComponent('Informations propriétaire invalides'));
+    redirect('/platform/schools?error=' + encodeURIComponent('Informations propriétaire invalides'));
   }
 
   const { error } = await db.rpc('saas_manage_owner_invitation', {
@@ -559,11 +563,12 @@ export async function prepareOwnerInvitation(formData: FormData) {
   });
 
   if (error) {
-    redirect('/platform?error=' + encodeURIComponent(error.message));
+    redirect('/platform/schools?error=' + encodeURIComponent(error.message));
   }
 
   revalidatePath('/platform');
-  redirect('/platform?saved=owner-invitation-prepared');
+  revalidatePath('/platform/schools');
+  redirect('/platform/schools?saved=owner-invitation-prepared');
 }
 
 export async function sendOwnerInvitation(formData: FormData) {
@@ -575,7 +580,7 @@ export async function sendOwnerInvitation(formData: FormData) {
 
   const parsedSchool = z.string().uuid().safeParse(schoolId);
   if (!parsedSchool.success) {
-    redirect('/platform?error=INVALID_SCHOOL_ID');
+    redirect('/platform/schools?error=INVALID_SCHOOL_ID');
   }
 
   const {
@@ -588,7 +593,7 @@ export async function sendOwnerInvitation(formData: FormData) {
   });
 
   if (reserveError || !(reservation as { send_key?: string } | null)?.send_key) {
-    redirect('/platform?error=INVITATION_SEND_BUSY');
+    redirect('/platform/schools?error=INVITATION_SEND_BUSY');
   }
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -598,7 +603,7 @@ export async function sendOwnerInvitation(formData: FormData) {
       p_send_key: (reservation as { send_key: string }).send_key,
       p_error: 'ENVOI_REAL_IMPOSSIBLE',
     });
-    redirect('/platform?error=ENVOI_REAL_IMPOSSIBLE');
+    redirect('/platform/schools?error=ENVOI_REAL_IMPOSSIBLE');
   }
 
   const adminClient = createClient(supabaseUrl, serviceRoleKey, {
@@ -621,7 +626,7 @@ export async function sendOwnerInvitation(formData: FormData) {
       p_send_key: (reservation as { send_key: string }).send_key,
       p_error: 'INVALID_SITE_URL',
     });
-    redirect('/platform?error=INVALID_SITE_URL');
+    redirect('/platform/schools?error=INVALID_SITE_URL');
   }
 
   const { error: inviteErr } = await adminClient.auth.admin.inviteUserByEmail(email, {
@@ -633,7 +638,7 @@ export async function sendOwnerInvitation(formData: FormData) {
       p_send_key: (reservation as { send_key: string }).send_key,
       p_error: 'INVITATION_EMAIL_FAILED',
     });
-    redirect('/platform?error=INVITATION_EMAIL_FAILED');
+    redirect('/platform/schools?error=INVITATION_EMAIL_FAILED');
   }
 
   const { error: completeError } = await db.rpc('saas_complete_invitation_send', {
@@ -642,11 +647,12 @@ export async function sendOwnerInvitation(formData: FormData) {
   });
 
   if (completeError) {
-    redirect('/platform?error=INVITATION_SEND_RECONCILIATION_REQUIRED');
+    redirect('/platform/schools?error=INVITATION_SEND_RECONCILIATION_REQUIRED');
   }
 
   revalidatePath('/platform');
-  redirect('/platform?saved=' + (isResend ? 'owner-invitation-resent' : 'owner-invitation-sent'));
+  revalidatePath('/platform/schools');
+  redirect('/platform/schools?saved=' + (isResend ? 'owner-invitation-resent' : 'owner-invitation-sent'));
 }
 
 export async function revokeOwnerInvitation(formData: FormData) {
@@ -661,11 +667,12 @@ export async function revokeOwnerInvitation(formData: FormData) {
   });
 
   if (error) {
-    redirect('/platform?error=' + encodeURIComponent(error.message));
+    redirect('/platform/schools?error=' + encodeURIComponent(error.message));
   }
 
   revalidatePath('/platform');
-  redirect('/platform?saved=owner-invitation-revoked');
+  revalidatePath('/platform/schools');
+  redirect('/platform/schools?saved=owner-invitation-revoked');
 }
 
 const createGroupSchema = z.object({
@@ -720,10 +727,10 @@ export async function assignSchoolToGroup(formData: FormData) {
   const groupId = rawGroupId === '' ? null : rawGroupId;
 
   if (!z.string().uuid().safeParse(schoolId).success) {
-    redirect('/platform?error=INVALID_SCHOOL_ID');
+    redirect('/platform/schools?error=INVALID_SCHOOL_ID');
   }
   if (groupId !== null && !z.string().uuid().safeParse(groupId).success) {
-    redirect('/platform?error=INVALID_GROUP_ID');
+    redirect('/platform/schools?error=INVALID_GROUP_ID');
   }
 
   const { error } = await db
@@ -732,7 +739,7 @@ export async function assignSchoolToGroup(formData: FormData) {
     .eq('id', schoolId);
 
   if (error) {
-    redirect('/platform?error=' + encodeURIComponent(error.message));
+    redirect('/platform/schools?error=' + encodeURIComponent(error.message));
   }
 
   await recordCriticalAudit(db, {
@@ -745,8 +752,9 @@ export async function assignSchoolToGroup(formData: FormData) {
   });
 
   revalidatePath('/platform');
+  revalidatePath('/platform/schools');
   revalidatePath('/group');
-  redirect('/platform?saved=school-group');
+  redirect('/platform/schools?saved=school-group');
 }
 
 export async function updateSupportTicketStatus(formData: FormData) {
