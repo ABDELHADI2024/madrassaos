@@ -835,3 +835,78 @@ export async function updateSupportTicketStatus(formData: FormData) {
   revalidatePath('/platform/schools');
   redirect(dest(formData) + '?saved=ticket');
 }
+
+// ── SMS-FONCTIONNEL-001 : déblocage démo (DEV, école ecole-demonstration) ──
+// Ouverture simplifiée + création directe de comptes avec mot de passe
+// initial. La RPC SQL refuse tout autre établissement (DEMO_SCHOOL_ONLY) ;
+// l'UI n'affiche ces formulaires que pour l'école démo. Le mot de passe
+// n'est jamais journalisé, redirigé ni stocké côté application.
+
+export async function approveDemoOpening(formData: FormData) {
+  const { db } = await requirePlatformAdmin();
+  const schoolId = field(formData, 'school_id');
+  const { error } = await db.rpc('saas_demo_approve_opening', { p_school_id: schoolId });
+  if (error) {
+    redirect(dest(formData) + '?error=' + encodeURIComponent(friendlyStatusError(error.message)));
+  }
+  revalidatePath('/platform/schools');
+  redirect(dest(formData) + '?saved=demo-opening-approved');
+}
+
+const DEMO_ROLE_CODES = [
+  'owner', 'director', 'pedagogic_director', 'finance', 'admissions',
+  'school_admin', 'secretary', 'staff', 'teacher', 'parent', 'student',
+] as const;
+
+export async function createPlatformDemoUser(formData: FormData) {
+  const { db } = await requirePlatformAdmin();
+  const schoolId = field(formData, 'school_id');
+  const firstName = field(formData, 'first_name');
+  const lastName = field(formData, 'last_name');
+  const email = field(formData, 'email').toLowerCase();
+  const phone = field(formData, 'phone') || null;
+  const roleCode = field(formData, 'role_code');
+  const password = String(formData.get('password') ?? '');
+
+  const fail = (msg: string): never => redirect(dest(formData) + '?error=' + encodeURIComponent(msg));
+  if (!z.string().uuid().safeParse(schoolId).success) fail('Établissement invalide');
+  if (firstName.length < 2 || lastName.length < 2) fail('Prénom et nom requis (2 caractères minimum)');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) fail('Adresse e-mail invalide');
+  if (!(DEMO_ROLE_CODES as readonly string[]).includes(roleCode)) fail('Rôle invalide');
+  if (password.length < 8) fail('Mot de passe initial : 8 caractères minimum');
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!supabaseUrl || !serviceRoleKey) fail('Création directe indisponible (service role non configuré)');
+
+  const adminClient = createClient(supabaseUrl as string, serviceRoleKey as string, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
+  const { data: created, error: createErr } = await adminClient.auth.admin.createUser({
+    email,
+    password,
+    email_confirm: true,
+    user_metadata: { first_name: firstName, last_name: lastName, school_id: schoolId, role: roleCode, demo: true },
+  });
+  if (createErr || !created?.user) {
+    fail(createErr?.message?.includes('already') ? 'Un compte existe déjà avec cet e-mail' : 'Échec création du compte Auth');
+  }
+
+  const newUserId = created.user!.id;
+  const { error: provErr } = await db.rpc('saas_provision_demo_user', {
+    p_school_id: schoolId,
+    p_user_id: newUserId,
+    p_role_code: roleCode,
+    p_first_name: firstName,
+    p_last_name: lastName,
+    p_email: email,
+    p_phone: phone,
+  });
+  if (provErr) {
+    await adminClient.auth.admin.deleteUser(newUserId).catch(() => undefined);
+    fail(friendlyStatusError(provErr.message));
+  }
+
+  revalidatePath('/platform/schools');
+  redirect(dest(formData) + '?saved=demo-user-created');
+}
