@@ -69,7 +69,6 @@ export function DataTable<T>({
                   onRowClick && 'cursor-pointer',
                   compact && 'py-2'
                 )}
-                onClick={() => onRowClick?.(row)}
               >
                 {columns.map((column) => (
                   <td
