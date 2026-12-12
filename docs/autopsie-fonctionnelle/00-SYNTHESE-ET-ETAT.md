@@ -31,7 +31,12 @@ Dernière mise à jour : 2026-12-12 (lot 1 : déblocage démo + création de com
 | parent | `/portal/parent` « Portail Parents & Familles (M14) » | 2 liens — **à autopsier** |
 | student | `/portal/student` « Portail Élève (COM-SPO) » | 2 liens — **à autopsier** |
 
-Reste à tester en login réel : owner, pedagogic_director, admissions, school_admin, secretary, staff.
+**Lot 2 (2026-12-12, navigateur réel Vercel)** : les 6 restants testés → **11/11 ✅**.
+Emails réels : `demo.pedagogic@` (pedagogic_director), `demo.admin@` (school_admin). Détail : `03-CONNEXIONS-ET-ROLES.md`.
+**Lot 3** : année créée via UI après correctifs FONC-006/007/008 ; chaîne minimale semée en DEV
+(classe→matières→affectations→EDT→élève→parent→inscription→assiduité→devoir→note→facture→paiement) — `07-PORTAILS-APRES-SEMENCE.md`.
+**Crawl 79 pages** : `06-MATRICE-PAGES.md` (+ captures `captures/`). Portails élève/parent ✅ après semence ;
+enseignant ❌ PORT-003 ; notes portails ❌ PORT-002.
 
 ## Objectif 2 — Autopsie fonctionnelle exhaustive
 En cours. Lots publiés dans ce dossier :
