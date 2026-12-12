@@ -137,7 +137,7 @@ export default async function AcademicsProgramsPage({
       {q.saved && <p role="status" className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Enregistrement effectué.</p>}
       {q.error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">Erreur : {q.error}</p>}
 
-      <Tabs value="subjects" onValueChange={() => {}} className="space-y-4">
+      <Tabs defaultValue="subjects" className="space-y-4">
         <TabsList className="grid w-full grid-cols-3">
           <TabsTrigger value="subjects"><BookOpen className="mr-2 h-4 w-4" /> Matières & Coefficients</TabsTrigger>
           <TabsTrigger value="progressions"><GraduationCap className="mr-2 h-4 w-4" /> Progressions pédagogiques</TabsTrigger>

@@ -131,7 +131,7 @@ export default async function MembershipsPage({
                 <form action={revokeMembership} className="inline">
                   <input type="hidden" name="school_id" value={school.id} />
                   <input type="hidden" name="id" value={m.id} />
-                  <button type="submit" className="rounded border border-red-500 px-4 py-2 text-red-600 hover:bg-red-50" onClick={e => { if (!confirm('Révoquer cette affectation ?')) e.preventDefault(); }}>Révoquer</button>
+                  <button type="submit" className="rounded border border-red-500 px-4 py-2 text-red-600 hover:bg-red-50">Révoquer</button>
                 </form>
               )}
             </div>
