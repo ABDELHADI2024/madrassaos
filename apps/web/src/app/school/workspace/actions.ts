@@ -65,9 +65,10 @@ export async function createRecord(formData: FormData) {
     if (!parsed.success) {
       error = new Error(parsed.error.errors.map(e => e.message).join(', '));
     } else {
+      const { code: _classCode, ...classData } = parsed.data;
       const { error: dbError } = await db
         .from('classes')
-        .insert({ school_id, ...parsed.data });
+        .insert({ school_id, ...classData });
       error = dbError;
     }
   } else if (kind === 'student') {
@@ -92,7 +93,7 @@ export async function createRecord(formData: FormData) {
       .insert({
         school_id,
         code: field(formData, 'code'),
-        name_fr: field(formData, 'name_fr'),
+        name: field(formData, 'name_fr'),
         name_ar: field(formData, 'name_ar') || null,
         name_en: field(formData, 'name_en') || null,
       });
@@ -143,7 +144,6 @@ export async function updateRecord(formData: FormData) {
     const { error: dbError } = await db
       .from('classes')
       .update({
-        code: field(formData, 'code'),
         name: field(formData, 'label'),
         level_name: field(formData, 'level'),
         capacity: Number(field(formData, 'capacity')) || 30,
@@ -170,7 +170,7 @@ export async function updateRecord(formData: FormData) {
       .from('subjects')
       .update({
         code: field(formData, 'code'),
-        name_fr: field(formData, 'name_fr'),
+        name: field(formData, 'name_fr'),
         name_ar: field(formData, 'name_ar') || null,
         name_en: field(formData, 'name_en') || null,
       })

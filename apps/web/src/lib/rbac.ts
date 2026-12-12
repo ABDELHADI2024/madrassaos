@@ -27,7 +27,7 @@ export async function getEffectivePermissionsForUser(
   const [{ data: memberships }, { data: delegations }] = await Promise.all([
     db
       .from('memberships')
-      .select('role_id, school_roles!inner(code)')
+      .select('role_id, school_roles!memberships_role_id_fkey!inner(code)')
       .eq('school_id', schoolId)
       .eq('user_id', userId)
       .eq('status', 'active'),

@@ -60,7 +60,7 @@ export default async function ParentPortalPage({
   ] = await Promise.all([
     ctx.db
       .from('grade_entries')
-      .select('id, score, special_status, comment, evaluations!inner(title, max_score, term, status, subjects(name))')
+      .select('id, score, special_status, comment, evaluations!inner(title, max_score, term, status, subjects!evaluations_subject_id_fkey(name))')
       .eq('student_id', child.id)
       .in('evaluations.status', ['published', 'locked'])
       .limit(25),

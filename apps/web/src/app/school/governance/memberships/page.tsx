@@ -46,7 +46,7 @@ export default async function MembershipsPage({
         created_at,
         updated_at,
         profiles!inner(full_name, email),
-        school_roles!inner(code, label)
+        school_roles!memberships_role_id_fkey!inner(code, label)
       `)
       .eq('school_id', school.id)
       .order('created_at', { ascending: false });
@@ -67,7 +67,7 @@ export default async function MembershipsPage({
 
     const { data: subjects } = await db
       .from('subjects')
-      .select('id,code,name_fr')
+      .select('id,code,name')
       .eq('school_id', school.id)
       .order('code');
 
@@ -123,7 +123,7 @@ export default async function MembershipsPage({
               <label className="block">Rôle<select name="role_id" className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent" defaultValue={m.role_id}>{roles?.map(r => <option key={r.id} value={r.id}>{r.label}</option>)}</select></label>
               <label className="block">Statut<select name="status" className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent" defaultValue={m.status}><option value="active">Actif</option><option value="suspended">Suspendu</option></select></label>
               <label className="block">Classes<select name="assigned_class_ids" className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent" multiple defaultValue={m.assigned_class_ids}>{classes?.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
-              <label className="block sm:col-span-2">Matières<select name="assigned_subject_ids" className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent" multiple defaultValue={m.assigned_subject_ids}>{subjects?.map(s => <option key={s.id} value={s.id}>{s.code} - {s.name_fr}</option>)}</select></label>
+              <label className="block sm:col-span-2">Matières<select name="assigned_subject_ids" className="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent" multiple defaultValue={m.assigned_subject_ids}>{subjects?.map(s => <option key={s.id} value={s.id}>{s.code} - {s.name}</option>)}</select></label>
             </div>
             <div className="flex gap-3">
               <button className="rounded bg-teal-700 px-4 py-2 text-white">Enregistrer</button>
@@ -140,7 +140,13 @@ export default async function MembershipsPage({
       </main>
     );
   } catch (error) {
-    // Fixed: Graceful error handling - redirect to dashboard instead of showing error boundary
-    return <div className="p-6">Redirection vers le tableau de bord...</div>;
+    const message = error instanceof Error ? error.message : 'Erreur inconnue';
+    return (
+      <div className="p-6">
+        <p role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-700">
+          Impossible de charger les membres et affectations. {message}
+        </p>
+      </div>
+    );
   }
 }

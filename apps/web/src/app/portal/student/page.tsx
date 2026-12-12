@@ -63,7 +63,7 @@ export default async function StudentPortalPage({
         .eq('student_id', student.id),
       ctx.db
         .from('grade_entries')
-        .select('id, score, special_status, comment, evaluations!inner(title, max_score, term, status, subjects(name))')
+        .select('id, score, special_status, comment, evaluations!inner(title, max_score, term, status, subjects!evaluations_subject_id_fkey(name))')
         .eq('school_id', student.school_id)
         .eq('student_id', student.id)
         .in('evaluations.status', ['published', 'locked'])
