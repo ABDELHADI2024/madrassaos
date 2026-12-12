@@ -72,5 +72,5 @@ export default async function ContinuePage() {
     );
   }
 
-  redirect('/school/dashboard');
+  redirect(session.landingRoute ?? '/school/dashboard');
 }

@@ -36,7 +36,7 @@ export async function getSessionView(selectedSchoolId?: string) {
       ? db.from('schools').select('id, name, commercial_name, owner_user_id').in('id', schoolIds).order('name')
       : Promise.resolve({ data: [], error: null }),
     roleIds.length
-      ? db.from('school_roles').select('id, school_id, code, label').in('id', roleIds)
+      ? db.from('school_roles').select('id, school_id, code, label, route').in('id', roleIds)
       : Promise.resolve({ data: [], error: null }),
   ]);
 
@@ -71,6 +71,10 @@ export async function getSessionView(selectedSchoolId?: string) {
         : (role?.label ?? 'Affectation à vérifier'),
     isPlatformAdmin: isAdmin,
     isOwner: isOwner || isAdmin,
+    landingRoute:
+      typeof role?.route === 'string' && role.route.startsWith('/') && !role.route.startsWith('//')
+        ? role.route
+        : null,
   };
 }
 
