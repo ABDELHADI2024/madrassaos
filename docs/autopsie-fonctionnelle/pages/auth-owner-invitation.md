@@ -48,3 +48,6 @@ Navigation via l'app-shell de l'espace Authentification ; les données provienne
 
 ## Résultat réel — clôture définitive (2026-12-12)
 ANOMALIE : navigation en ERR_CONNECTION_REFUSED (route en erreur serveur côté déploiement) — à corriger, non capturée.
+
+## Résultat réel — correction (2026-12-12, commit d1da585)
+Cause racine : redirection absolue vers http://localhost (ERR_CONNECTION_REFUSED en navigateur). Corrigé en redirection relative ; preuve curl : 307 vers le même domaine. Parcours vérifié en navigateur connecté : /auth/owner-invitation?school_id=... → /auth/accept-invitation avec l'identifiant pré-rempli, bouton « Activer mon accès propriétaire » présent ; capture produite (79/79). Soumission sans invitation en attente → RPC_ERROR affichée proprement. Le flux complet par e-mail (lien → définition du mot de passe → première connexion) n'est pas rejouable sans boîte de réception de recette.
