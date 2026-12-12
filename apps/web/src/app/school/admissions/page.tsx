@@ -242,37 +242,44 @@ export default async function AdmissionsPage({
                   </td>
                   <td className="px-4 py-3">
                     {activeYear && canManageAdmissions && a.stage !== 'converted' && (
-                      <form action={updateAdmissionStatus} className="flex flex-wrap gap-1">
-                        <input type="hidden" name="school_id" value={school.id} />
-                        <input type="hidden" name="academic_year_id" value={activeYear.id} />
-                        <input type="hidden" name="id" value={a.id} />
+                      <div className="flex flex-wrap gap-1">
                         {(a.stage === 'submitted' || a.stage === 'rejected' || a.stage === 'waitlist') && (
-                          <button name="status" value="reviewing" className="rounded border px-2 py-1 text-xs hover:bg-slate-50">
-                            {a.stage === 'rejected' ? 'Réouvrir' : 'Revue'}
-                          </button>
+                          <form action={updateAdmissionStatus}>
+                            <input type="hidden" name="school_id" value={school.id} />
+                            <input type="hidden" name="academic_year_id" value={activeYear.id} />
+                            <input type="hidden" name="id" value={a.id} />
+                            <input type="hidden" name="status" value="reviewing" />
+                            <button type="submit" className="rounded border px-2 py-1 text-xs hover:bg-slate-50">
+                              {a.stage === 'rejected' ? 'Réouvrir' : 'Revue'}
+                            </button>
+                          </form>
                         )}
                         {a.stage !== 'rejected' && (
                           <>
-                            <button name="status" value="waitlist" className="rounded border px-2 py-1 text-xs hover:bg-blue-50">
-                              Attente
-                            </button>
-                            <button
-                              name="status"
-                              value="admitted"
-                              className="rounded border border-green-600 px-2 py-1 text-xs text-green-700 hover:bg-green-50"
-                            >
-                              Admettre
-                            </button>
-                            <button
-                              name="status"
-                              value="rejected"
-                              className="rounded border border-red-600 px-2 py-1 text-xs text-red-700 hover:bg-red-50"
-                            >
-                              Refuser
-                            </button>
+                            <form action={updateAdmissionStatus}>
+                              <input type="hidden" name="school_id" value={school.id} />
+                              <input type="hidden" name="academic_year_id" value={activeYear.id} />
+                              <input type="hidden" name="id" value={a.id} />
+                              <input type="hidden" name="status" value="waitlist" />
+                              <button type="submit" className="rounded border px-2 py-1 text-xs hover:bg-blue-50">Attente</button>
+                            </form>
+                            <form action={updateAdmissionStatus}>
+                              <input type="hidden" name="school_id" value={school.id} />
+                              <input type="hidden" name="academic_year_id" value={activeYear.id} />
+                              <input type="hidden" name="id" value={a.id} />
+                              <input type="hidden" name="status" value="admitted" />
+                              <button type="submit" className="rounded border border-green-600 px-2 py-1 text-xs text-green-700 hover:bg-green-50">Admettre</button>
+                            </form>
+                            <form action={updateAdmissionStatus}>
+                              <input type="hidden" name="school_id" value={school.id} />
+                              <input type="hidden" name="academic_year_id" value={activeYear.id} />
+                              <input type="hidden" name="id" value={a.id} />
+                              <input type="hidden" name="status" value="rejected" />
+                              <button type="submit" className="rounded border border-red-600 px-2 py-1 text-xs text-red-700 hover:bg-red-50">Refuser</button>
+                            </form>
                           </>
                         )}
-                      </form>
+                      </div>
                     )}
                     {activeYear && canManageAdmissions && a.stage === 'accepted' && (
                       <form action={enrollAdmittedStudent} className="mt-2 flex flex-wrap gap-2">

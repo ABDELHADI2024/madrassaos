@@ -462,27 +462,22 @@ export default async function AttendancePage({
                           : 'Rejeté'}
                     </span>
                     {j.status === 'pending' && (
-                      <form action={reviewJustification} className="flex gap-1">
-                        <input type="hidden" name="school_id" value={school.id} />
-                        <input type="hidden" name="academic_year_id" value={selectedYear?.id || ''} />
-                        <input type="hidden" name="id" value={j.id} />
-                        <button
-                          type="submit"
-                          name="review_status"
-                          value="accepted"
-                          className="rounded border border-green-600 px-2 py-1 text-xs text-green-700 hover:bg-green-50"
-                        >
-                          Accepter
-                        </button>
-                        <button
-                          type="submit"
-                          name="review_status"
-                          value="rejected"
-                          className="rounded border border-red-600 px-2 py-1 text-xs text-red-700 hover:bg-red-50"
-                        >
-                          Rejeter
-                        </button>
-                      </form>
+                      <div className="flex gap-1">
+                        <form action={reviewJustification}>
+                          <input type="hidden" name="school_id" value={school.id} />
+                          <input type="hidden" name="academic_year_id" value={selectedYear?.id || ''} />
+                          <input type="hidden" name="id" value={j.id} />
+                          <input type="hidden" name="review_status" value="accepted" />
+                          <button type="submit" className="rounded border border-green-600 px-2 py-1 text-xs text-green-700 hover:bg-green-50">Accepter</button>
+                        </form>
+                        <form action={reviewJustification}>
+                          <input type="hidden" name="school_id" value={school.id} />
+                          <input type="hidden" name="academic_year_id" value={selectedYear?.id || ''} />
+                          <input type="hidden" name="id" value={j.id} />
+                          <input type="hidden" name="review_status" value="rejected" />
+                          <button type="submit" className="rounded border border-red-600 px-2 py-1 text-xs text-red-700 hover:bg-red-50">Rejeter</button>
+                        </form>
+                      </div>
                     )}
                   </div>
                 </div>

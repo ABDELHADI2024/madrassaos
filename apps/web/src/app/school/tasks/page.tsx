@@ -161,21 +161,28 @@ export default async function TasksPage({
                   {STATUS_LABELS[t.status] || t.status}
                 </span>
                 {t.status !== 'done' && t.status !== 'cancelled' && (
-                  <form action={updateTaskStatus} className="flex gap-1">
-                    <input type="hidden" name="school_id" value={school.id} />
-                    <input type="hidden" name="id" value={t.id} />
+                  <div className="flex gap-1">
                     {t.status === 'open' && (
-                      <button name="status" value="in_progress" className="rounded border px-2 py-1 text-xs hover:bg-slate-50">
-                        Démarrer
-                      </button>
+                      <form action={updateTaskStatus}>
+                        <input type="hidden" name="school_id" value={school.id} />
+                        <input type="hidden" name="id" value={t.id} />
+                        <input type="hidden" name="status" value="in_progress" />
+                        <button type="submit" className="rounded border px-2 py-1 text-xs hover:bg-slate-50">Démarrer</button>
+                      </form>
                     )}
-                    <button name="status" value="blocked" className="rounded border px-2 py-1 text-xs hover:bg-amber-50">
-                      Bloquer
-                    </button>
-                    <button name="status" value="done" className="rounded border border-green-600 px-2 py-1 text-xs text-green-700 hover:bg-green-50">
-                      Terminer
-                    </button>
-                  </form>
+                    <form action={updateTaskStatus}>
+                      <input type="hidden" name="school_id" value={school.id} />
+                      <input type="hidden" name="id" value={t.id} />
+                      <input type="hidden" name="status" value="blocked" />
+                      <button type="submit" className="rounded border px-2 py-1 text-xs hover:bg-amber-50">Bloquer</button>
+                    </form>
+                    <form action={updateTaskStatus}>
+                      <input type="hidden" name="school_id" value={school.id} />
+                      <input type="hidden" name="id" value={t.id} />
+                      <input type="hidden" name="status" value="done" />
+                      <button type="submit" className="rounded border border-green-600 px-2 py-1 text-xs text-green-700 hover:bg-green-50">Terminer</button>
+                    </form>
+                  </div>
                 )}
               </div>
             </div>

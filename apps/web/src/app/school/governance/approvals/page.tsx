@@ -58,12 +58,20 @@ export default async function ApprovalsPage({
               <p className="text-xs text-slate-500">Statut : {a.status} · Demandé le {new Date(a.requested_at).toLocaleString('fr-FR')}</p>
             </div>
             {a.status === 'pending' && a.requester_user_id !== user.id && (
-              <form action={decideApproval} className="flex gap-2">
-                <input type="hidden" name="school_id" value={school.id} />
-                <input type="hidden" name="id" value={a.id} />
-                <button name="decision" value="approve" className="rounded bg-[#087F78] px-3 py-1 text-xs font-semibold text-white">Approuver</button>
-                <button name="decision" value="reject" className="rounded border border-red-300 px-3 py-1 text-xs font-semibold text-red-700">Rejeter</button>
-              </form>
+              <div className="flex gap-2">
+                <form action={decideApproval}>
+                  <input type="hidden" name="school_id" value={school.id} />
+                  <input type="hidden" name="id" value={a.id} />
+                  <input type="hidden" name="decision" value="approve" />
+                  <button type="submit" className="rounded bg-[#087F78] px-3 py-1 text-xs font-semibold text-white">Approuver</button>
+                </form>
+                <form action={decideApproval}>
+                  <input type="hidden" name="school_id" value={school.id} />
+                  <input type="hidden" name="id" value={a.id} />
+                  <input type="hidden" name="decision" value="reject" />
+                  <button type="submit" className="rounded border border-red-300 px-3 py-1 text-xs font-semibold text-red-700">Rejeter</button>
+                </form>
+              </div>
             )}
           </div>
         ))}

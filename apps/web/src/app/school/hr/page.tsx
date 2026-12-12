@@ -146,12 +146,20 @@ export default async function HrPage({
                 <p className="text-xs text-slate-500">{l.starts_on} → {l.ends_on} · {l.reason}</p>
               </div>
               {l.status === 'pending' && canManage && (
-                <form action={approveLeave} className="flex gap-1">
-                  <input type="hidden" name="school_id" value={schoolId} />
-                  <input type="hidden" name="id" value={l.id} />
-                  <button name="status" value="approved" className="rounded bg-[#087F78] px-2 py-1 text-xs text-white">Approuver</button>
-                  <button name="status" value="rejected" className="rounded border border-red-300 px-2 py-1 text-xs text-red-700">Rejeter</button>
-                </form>
+                <div className="flex gap-1">
+                  <form action={approveLeave}>
+                    <input type="hidden" name="school_id" value={schoolId} />
+                    <input type="hidden" name="id" value={l.id} />
+                    <input type="hidden" name="status" value="approved" />
+                    <button type="submit" className="rounded bg-[#087F78] px-2 py-1 text-xs text-white">Approuver</button>
+                  </form>
+                  <form action={approveLeave}>
+                    <input type="hidden" name="school_id" value={schoolId} />
+                    <input type="hidden" name="id" value={l.id} />
+                    <input type="hidden" name="status" value="rejected" />
+                    <button type="submit" className="rounded border border-red-300 px-2 py-1 text-xs text-red-700">Rejeter</button>
+                  </form>
+                </div>
               )}
             </div>
           ))}
