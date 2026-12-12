@@ -10,3 +10,13 @@
 
 FONC-006 retestée navigateur après déploiement : `/school/academics/years` ✅ (titre + formulaire),
 `/school/governance/roles` ✅ (table rendue) — **PASS prouvé par exécution réelle** pour ces deux pages.
+
+## Passe continuation (même jour)
+| Réf | Correction | Commit | Preuve réelle |
+|---|---|---|---|
+| PORT-002/003 | Hints PostgREST `!memberships_role_id_fkey` / `!evaluations_subject_id_fkey` (rbac, portails, messageries, memberships) | `fd0102a` | Portail enseignant (1) ✅ ; notes 16,5/20 visibles élève+parent ✅ |
+| LAND-001 | `session-view` expose `landingRoute` (validée) ; `/auth/continue` l'honore | `3e2c9f5` | finance → `/school/finance` ✅ |
+| RSC-001 | Retrait handlers RSC-illégaux (memberships onClick, programs Tabs onValueChange, DataTable tr onClick) | `fe88d47`, `fff3f12` | memberships ✅, programs ✅ en navigateur |
+| GRP-002 | Migration KPI groupe (`total_cents`, statuts enrolled+active) appliquée DEV | `fff3f12` + SQL | `/group` : 1 école, 4 000 MAD (100 %) ✅ |
+| MOCK-001 | Audit → `audit_logs` + `approval_requests` réels ; bandeaux démo security/privacy | `cd0b3b9` | Audit réel (0 entrée, honnête) ✅ ; bandeaux visibles ✅ |
+| SCHEMA-001 | `classes.code` retiré insert/update ; `subjects.name_fr`→`name` | `fd0102a` | Typecheck ✅ ; memberships matières affichées ✅ |

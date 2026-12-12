@@ -37,6 +37,10 @@ Emails réels : `demo.pedagogic@` (pedagogic_director), `demo.admin@` (school_ad
 (classe→matières→affectations→EDT→élève→parent→inscription→assiduité→devoir→note→facture→paiement) — `07-PORTAILS-APRES-SEMENCE.md`.
 **Crawl 79 pages** : `06-MATRICE-PAGES.md` (+ captures `captures/`). Portails élève/parent ✅ après semence ;
 enseignant ❌ PORT-003 ; notes portails ❌ PORT-002.
+**Continuation (Priorité 1)** : PORT-002 ✅, PORT-003 ✅, LAND-001 ✅, SCHEMA-001 ✅, GRP-001/002 ✅
+(5 comptes groupe créés, KPI corrigés), memberships ✅, programs ✅, MOCK-001 partiel (audit réel).
+**Autopsie** : 79/79 fiches individuelles (`pages/`), rapports par rôle (`roles/` : 11 école + 5 groupe + plateforme + fantômes).
+**Parcours réels** : voir `08-PARCOURS-REELS.md` (devoir enseignant→élève prouvé via UI).
 
 ## Objectif 2 — Autopsie fonctionnelle exhaustive
 En cours. Lots publiés dans ce dossier :
