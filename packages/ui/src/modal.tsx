@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
 import { createPortal } from 'react-dom';
-import { cn } from '@sms-pro/ui';
+import { cn } from './utils';
 import { X } from 'lucide-react';
 
 export interface ModalProps {

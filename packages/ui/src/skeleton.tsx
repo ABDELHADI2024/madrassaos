@@ -1,6 +1,6 @@
 'use client';
 import * as React from 'react';
-import { cn } from '@sms-pro/ui';
+import { cn } from './utils';
 
 export function Skeleton({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (

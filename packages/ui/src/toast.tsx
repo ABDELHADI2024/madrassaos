@@ -1,7 +1,7 @@
 'use client';
 import * as React from 'react';
 import { createPortal } from 'react-dom';
-import { cn } from '@sms-pro/ui';
+import { cn } from './utils';
 import { CheckCircle, AlertCircle, AlertTriangle, Info, X } from 'lucide-react';
 
 export type ToastType = 'success' | 'error' | 'warning' | 'info';
