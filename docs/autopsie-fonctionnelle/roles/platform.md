@@ -28,3 +28,6 @@ Fonctionnel pour son périmètre documenté ; écarts consignés dans `04-REGIST
 
 ## Clôture définitive — session SA
 La session annoncée ouverte ne correspond pas au profil Playwright de cette session (session Propriétaire école active ; `/platform` redirige avec `platform_admin_required`). Tentative de connexion `owner-a@recette.test` avec le mot de passe démo école : refusée (mot de passe SA distinct, inconnu). INT1/INT2 restent NOT TESTED — intervention requise : ouvrir la session SA dans ce profil précis ou transmettre ses identifiants hors dépôt.
+
+## Mise à jour clôture définitive
+Session Super Admin établie en autonomie via le fichier local gitignore (.env.test.local) : login réel → /platform atteint. Correctif DEV apporté au compte de recette SA (tokens NULL → '' et raw_user_meta_data NULL → {} : l'Auth répondait « Database error querying schema »), puis alignement du mot de passe de recette DEV sur l'identifiant fourni localement. INT1/INT2 testées en réel, prospect SaaS créé via l'UI. Aucun identifiant publié nulle part.

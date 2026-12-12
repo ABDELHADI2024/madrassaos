@@ -54,3 +54,6 @@ Navigation via l'app-shell de l'espace Plateforme (INT2) ; les données provienn
 
 ## Résultat réel — clôture définitive (2026-12-12)
 NOT TESTED : idem plateforme.
+
+## Résultat réel — clôture définitive SA (2026-12-12)
+Connecté en Super Admin réel. Page chargée : 4 établissements, École Démonstration (statut Essai) rattachée au groupe GRP-DEMO visible dans l'UI, boutons « Approuver l'ouverture (démo) » et « Créer le compte (démo) » présents sur sa carte. Filtre/recherche exercé (navigation GET). Aucune action destructive exercée.

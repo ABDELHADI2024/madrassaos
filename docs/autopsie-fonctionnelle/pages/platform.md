@@ -63,3 +63,6 @@ Navigation via l'app-shell de l'espace Plateforme (INT2) ; les données provienn
 
 ## Résultat réel — clôture définitive (2026-12-12)
 NOT TESTED : session SA absente du profil Playwright de cette session (compte owner-a@recette.test, mot de passe distinct inconnu). Aucune action SaaS rejouée.
+
+## Résultat réel — clôture définitive SA (2026-12-12)
+Connecté en Super Admin réel (owner-a@recette.test, identifiants locaux non divulgués). Page chargée en navigateur, KPI réels affichés (établissements, abonnements essai, encaissements SaaS). Action SaaS rejouée via l'UI : création d'un prospect (« École Recette Finale », recette-finale@recette.local) → `?saved=prospect-created`, ligne relue en base (stage lead). Actions destructives (suspendre/archiver) volontairement non exercées sur les écoles de recette.

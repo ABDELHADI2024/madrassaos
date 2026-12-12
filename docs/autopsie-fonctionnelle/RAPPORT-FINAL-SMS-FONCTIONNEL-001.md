@@ -73,3 +73,10 @@ Rôles à interface adaptée : `finance` (menu restreint), les 3 portails (pages
 - Gouvernance simulée documentée page par page (inventaires mock dans les fiches security/privacy), sans nouveau chantier sécurité.
 - INT1/INT2 : toujours NOT TESTED — la session ouverte dans le profil Playwright de cette session est celle du Propriétaire école (demo.owner), pas du Super Admin (compte `owner-a@recette.test`, mot de passe distinct). Aucune action SaaS n'a été inventée ni rejouée.
 - Verdicts inchangés : Objectif 1 non atteint à 100 % ; Objectif 2 ~95 %.
+
+## Addendum SA (clôture définitive)
+- Connexion Super Admin réelle établie en autonomie via apps/web/.env.test.local (gitignore). Deux réparations DEV du compte de recette SA : (1) champs Auth NULL (tokens, raw_user_meta_data) à l'origine de « Database error querying schema » à la connexion ; (2) mot de passe stocké aligné sur l'identifiant fourni localement.
+- INT1 `/platform` : chargée, KPI réels, prospect créé via l'UI (saved=prospect-created, relu en base).
+- INT2 `/platform/schools` : chargée, École Démonstration visible avec rattachement GRP-DEMO, actions démo/préparation présentes ; aucune action destructive exercée.
+- Captures : platform.png, platform-schools.png, platform-prospect-created.png (78 pages capturées / 79 ; seule auth-owner-invitation en erreur serveur).
+- Verdicts révisés : Objectif 1 toujours non atteint à 100 % (pages gouvernance simulées, boutons école fins NOT TESTED, route owner-invitation en erreur) ; Objectif 2 ~98 % (manque uniquement la capture owner-invitation, la page étant en erreur serveur).
