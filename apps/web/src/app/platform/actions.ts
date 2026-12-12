@@ -45,6 +45,10 @@ async function requirePlatformAdmin() {
   return { db, user };
 }
 
+// INT2-001 : les memes actions servent INT1 et INT2 ; le formulaire INT2 passe
+// un champ cache next=/platform/schools (liste blanche stricte, defaut INT1).
+const dest = (f: FormData) => (field(f, 'next') === '/platform/schools' ? '/platform/schools' : '/platform');
+
 async function recordCriticalAudit(
   db: Awaited<ReturnType<typeof createSupabaseServerClient>>,
   payload: {
@@ -77,47 +81,40 @@ export async function createPlatformSchool(formData: FormData) {
   });
 
   if (!parsed.success) {
-    redirect('/platform?error=' + encodeURIComponent('Données établissement invalides'));
+    const d = { name: field(formData, 'name'), code: field(formData, 'code'), email: field(formData, 'email') };
+    const msg = d.name.trim().length < 2 ? 'Nom invalide (2 caractères minimum)'
+      : !/^[a-z0-9-]+$/i.test(d.code.trim()) || d.code.trim().length < 2 ? 'Code invalide (lettres minuscules, chiffres et tirets, 2 caractères minimum)'
+      : d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email) ? 'Adresse e-mail invalide'
+      : 'Données établissement invalides';
+    redirect(dest(formData) + '?error=' + encodeURIComponent(msg));
   }
 
   const { name, code, city, email, phone } = parsed.data;
-  const { data: school, error } = await db
-    .from('schools')
-    .insert({
-      name,
-      official_name: name,
-      commercial_name: name,
-      slug: code,
-      code,
-      city: city || null,
-      email: email || null,
-      phone: phone || null,
-      status: 'draft',
-      is_active: false,
-      enabled_modules: ['M01', 'M02', 'M03', 'M04'],
-    })
-    .select('id')
-    .single();
+  // INT2-011 : INSERT direct refuse (REVOKE 20261022151241) -> RPC SECURITY DEFINER.
+  const { data: newSchoolId, error } = await db.rpc('saas_create_school', {
+    p_name: name,
+    p_code: code,
+    p_city: city || null,
+    p_email: email || null,
+    p_phone: phone || null,
+  });
 
-  if (error || !school) {
-    redirect('/platform?error=' + encodeURIComponent(error?.message ?? 'Erreur création établissement'));
+  if (error || !newSchoolId) {
+    const msg = error?.message ?? '';
+    const friendly = msg.includes('SCHOOL_CODE_ALREADY_EXISTS')
+      ? 'Ce code établissement est déjà utilisé'
+      : msg.includes('SCHOOL_CODE_INVALID')
+        ? 'Code établissement invalide (lettres minuscules, chiffres et tirets)'
+        : 'Erreur création établissement';
+    redirect(dest(formData) + '?error=' + encodeURIComponent(friendly));
   }
+  const school = { id: newSchoolId as string };
 
-  try {
-    await recordCriticalAudit(db, {
-      school_id: school.id,
-      actor_user_id: user.id,
-      action_code: 'SAAS_SCHOOL_CREATED',
-      entity_type: 'school',
-      entity_id: school.id,
-      metadata: { code, status: 'draft', result: 'success' },
-    });
-  } catch (err) {
-    redirect('/platform?error=' + encodeURIComponent(err instanceof Error ? err.message : 'Erreur audit'));
-  }
-
+  // Audit SAAS_SCHOOL_CREATED : fait atomiquement par la RPC saas_create_school.
   revalidatePath('/platform');
-  redirect('/platform?saved=school');
+  revalidatePath('/platform/schools');
+  revalidatePath('/platform/schools');
+  redirect(dest(formData) + '?saved=school');
 }
 
 export async function togglePlatformSchoolStatus(formData: FormData) {
@@ -129,7 +126,7 @@ export async function togglePlatformSchoolStatus(formData: FormData) {
   const allowed = ['suspended', 'active', 'trial', 'archived'];
 
   if (!schoolId || !allowed.includes(nextStatus)) {
-    redirect('/platform?error=' + encodeURIComponent('Transition de statut invalide'));
+    redirect(dest(formData) + '?error=' + encodeURIComponent('Transition de statut invalide'));
   }
 
   const { error } = await db.rpc('saas_transition_school_status', {
@@ -139,12 +136,13 @@ export async function togglePlatformSchoolStatus(formData: FormData) {
   });
 
   if (error) {
-    redirect('/platform?error=' + encodeURIComponent(error.message));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(error.message));
   }
 
   revalidatePath('/platform');
+  revalidatePath('/platform/schools');
   revalidatePath('/school/dashboard');
-  redirect('/platform?saved=status');
+  redirect(dest(formData) + '?saved=status');
 }
 
 export async function activatePlatformSchool(formData: FormData) {
@@ -152,7 +150,7 @@ export async function activatePlatformSchool(formData: FormData) {
 
   const schoolId = field(formData, 'school_id');
   const targetStatus = field(formData, 'next_status') === 'trial' ? 'trial' : 'active';
-  if (!schoolId) redirect('/platform?error=' + encodeURIComponent('Établissement invalide'));
+  if (!schoolId) redirect(dest(formData) + '?error=' + encodeURIComponent('Établissement invalide'));
 
   const { error } = await db.rpc('saas_transition_school_status', {
     p_school_id: schoolId,
@@ -161,23 +159,24 @@ export async function activatePlatformSchool(formData: FormData) {
   });
 
   if (error) {
-    redirect('/platform?error=' + encodeURIComponent(error.message));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(error.message));
   }
 
   revalidatePath('/platform');
+  revalidatePath('/platform/schools');
   revalidatePath('/school/dashboard');
-  redirect('/platform?saved=activated');
+  redirect(dest(formData) + '?saved=activated');
 }
 
 export async function updateSchoolEnabledModules(formData: FormData) {
   const { db, user } = await requirePlatformAdmin();
   const schoolId = field(formData, 'school_id');
   if (!z.string().uuid().safeParse(schoolId).success) {
-    redirect('/platform?error=INVALID_SCHOOL_ID');
+    redirect(dest(formData) + '?error=INVALID_SCHOOL_ID');
   }
   const modules = normalizePlatformModules(formData.getAll('modules').map(String));
   const { error } = await db.rpc('saas_update_school_modules', { p_school_id: schoolId, p_modules: modules });
-  if (error) redirect('/platform?error=' + encodeURIComponent(error.message));
+  if (error) redirect(dest(formData) + '?error=' + encodeURIComponent(error.message));
 
   await recordCriticalAudit(db, {
     school_id: schoolId,
@@ -189,7 +188,8 @@ export async function updateSchoolEnabledModules(formData: FormData) {
   });
 
   revalidatePath('/platform');
-  redirect('/platform?saved=modules');
+  revalidatePath('/platform/schools');
+  redirect(dest(formData) + '?saved=modules');
 }
 
 export async function createSaasSubscription(formData: FormData) {
@@ -203,7 +203,7 @@ export async function createSaasSubscription(formData: FormData) {
   const currencyCode = (field(formData, 'currency_code') || 'MAD').toUpperCase();
 
   if (!schoolId || !planId || !startsOn || !endsOn || endsOn <= startsOn) {
-    redirect('/platform?error=' + encodeURIComponent('Paramètres abonnement invalides'));
+    redirect(dest(formData) + '?error=' + encodeURIComponent('Paramètres abonnement invalides'));
   }
 
   const { data: plan } = await db
@@ -211,7 +211,7 @@ export async function createSaasSubscription(formData: FormData) {
     .select('id, price_cents, is_trial_plan')
     .eq('id', planId)
     .single();
-  if (!plan) redirect('/platform?error=' + encodeURIComponent('Plan introuvable'));
+  if (!plan) redirect(dest(formData) + '?error=' + encodeURIComponent('Plan introuvable'));
 
   const trialCheck = validateSaasTrialZeroRule(
     plan.price_cents,
@@ -219,7 +219,7 @@ export async function createSaasSubscription(formData: FormData) {
     plan.is_trial_plan ? 0 : plan.price_cents
   );
   if (!trialCheck.valid) {
-    redirect('/platform?error=' + encodeURIComponent(trialCheck.reason ?? 'Règle essai invalide'));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(trialCheck.reason ?? 'Règle essai invalide'));
   }
 
   const { data, error } = await db.rpc('saas_create_subscription_with_invoice', {
@@ -232,11 +232,12 @@ export async function createSaasSubscription(formData: FormData) {
   });
 
   if (error || !data) {
-    redirect('/platform?error=' + encodeURIComponent(error?.message ?? 'Création abonnement/facture échouée'));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(error?.message ?? 'Création abonnement/facture échouée'));
   }
 
   revalidatePath('/platform');
-  redirect('/platform?saved=subscription');
+  revalidatePath('/platform/schools');
+  redirect(dest(formData) + '?saved=subscription');
 }
 
 export async function recordSaasPayment(formData: FormData) {
@@ -250,10 +251,10 @@ export async function recordSaasPayment(formData: FormData) {
   const idempotencyKey = field(formData, 'idempotency_key') || crypto.randomUUID();
 
   if (!saasInvoiceId || !Number.isSafeInteger(amountCents) || amountCents <= 0) {
-    redirect('/platform?error=' + encodeURIComponent('Montant ou facture SaaS invalide'));
+    redirect(dest(formData) + '?error=' + encodeURIComponent('Montant ou facture SaaS invalide'));
   }
   if (!/^[A-Z]{3}$/.test(currencyCode)) {
-    redirect('/platform?error=' + encodeURIComponent('Code devise invalide'));
+    redirect(dest(formData) + '?error=' + encodeURIComponent('Code devise invalide'));
   }
 
   const { error } = await db.rpc('saas_record_payment', {
@@ -266,11 +267,12 @@ export async function recordSaasPayment(formData: FormData) {
   });
 
   if (error) {
-    redirect('/platform?error=' + encodeURIComponent(error.message));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(error.message));
   }
 
   revalidatePath('/platform');
-  redirect('/platform?saved=payment');
+  revalidatePath('/platform/schools');
+  redirect(dest(formData) + '?saved=payment');
 }
 
 export async function createSaasProspect(formData: FormData) {
@@ -284,7 +286,7 @@ export async function createSaasProspect(formData: FormData) {
   const notes = field(formData, 'notes');
 
   if (schoolName.length < 2 || contactName.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
-    redirect('/platform?error=' + encodeURIComponent('Informations du prospect invalides'));
+    redirect(dest(formData) + '?error=' + encodeURIComponent('Informations du prospect invalides'));
   }
 
   const { data: prospect, error } = await db
@@ -302,7 +304,7 @@ export async function createSaasProspect(formData: FormData) {
     .single();
 
   if (error || !prospect) {
-    redirect('/platform?error=' + encodeURIComponent(error?.message ?? 'Erreur création prospect'));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(error?.message ?? 'Erreur création prospect'));
   }
 
   try {
@@ -315,11 +317,12 @@ export async function createSaasProspect(formData: FormData) {
       metadata: { school_name: schoolName, stage: 'lead', result: 'success' },
     });
   } catch (err) {
-    redirect('/platform?error=' + encodeURIComponent(err instanceof Error ? err.message : 'Erreur audit'));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(err instanceof Error ? err.message : 'Erreur audit'));
   }
 
   revalidatePath('/platform');
-  redirect('/platform?saved=prospect-created');
+  revalidatePath('/platform/schools');
+  redirect(dest(formData) + '?saved=prospect-created');
 }
 
 export async function updateSaasProspectDetails(formData: FormData) {
@@ -334,7 +337,7 @@ export async function updateSaasProspectDetails(formData: FormData) {
   const notes = field(formData, 'notes');
 
   if (!id || schoolName.length < 2 || contactName.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
-    redirect('/platform?error=' + encodeURIComponent('Modification prospect invalide'));
+    redirect(dest(formData) + '?error=' + encodeURIComponent('Modification prospect invalide'));
   }
 
   const { error } = await db
@@ -351,7 +354,7 @@ export async function updateSaasProspectDetails(formData: FormData) {
     .eq('id', id);
 
   if (error) {
-    redirect('/platform?error=' + encodeURIComponent(error.message));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(error.message));
   }
 
   try {
@@ -364,11 +367,12 @@ export async function updateSaasProspectDetails(formData: FormData) {
       metadata: { school_name: schoolName, city, result: 'success' },
     });
   } catch (err) {
-    redirect('/platform?error=' + encodeURIComponent(err instanceof Error ? err.message : 'Erreur audit'));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(err instanceof Error ? err.message : 'Erreur audit'));
   }
 
   revalidatePath('/platform');
-  redirect('/platform?saved=prospect-updated');
+  revalidatePath('/platform/schools');
+  redirect(dest(formData) + '?saved=prospect-updated');
 }
 
 export async function updateProspectStage(formData: FormData) {
@@ -378,7 +382,7 @@ export async function updateProspectStage(formData: FormData) {
   const stage = field(formData, 'stage');
   const note = field(formData, 'note') || null;
   const allowed = ['lead', 'qualified', 'proposal', 'won', 'lost'];
-  if (!id || !allowed.includes(stage)) redirect('/platform?error=' + encodeURIComponent('Statut prospect invalide'));
+  if (!id || !allowed.includes(stage)) redirect(dest(formData) + '?error=' + encodeURIComponent('Statut prospect invalide'));
 
   const { data: before } = await db.from('saas_prospects').select('stage').eq('id', id).single();
   const { error } = await db
@@ -387,7 +391,7 @@ export async function updateProspectStage(formData: FormData) {
     .eq('id', id);
 
   if (error) {
-    redirect('/platform?error=' + encodeURIComponent(error.message));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(error.message));
   }
 
   if (before) {
@@ -399,12 +403,13 @@ export async function updateProspectStage(formData: FormData) {
       actor_user_id: user.id,
     });
     if (eventErr) {
-      redirect('/platform?error=' + encodeURIComponent('Historique prospect impossible : ' + eventErr.message));
+      redirect(dest(formData) + '?error=' + encodeURIComponent('Historique prospect impossible : ' + eventErr.message));
     }
   }
 
   revalidatePath('/platform');
-  redirect('/platform?saved=prospect');
+  revalidatePath('/platform/schools');
+  redirect(dest(formData) + '?saved=prospect');
 }
 
 export async function createCommercialAgreement(formData: FormData) {
@@ -428,7 +433,7 @@ export async function createCommercialAgreement(formData: FormData) {
     .single();
 
   if (!plan) {
-    redirect('/platform?error=' + encodeURIComponent('Offre introuvable pour l’accord commercial'));
+    redirect(dest(formData) + '?error=' + encodeURIComponent('Offre introuvable pour l’accord commercial'));
   }
 
   const calc = calculateCommercialAgreement({
@@ -445,7 +450,7 @@ export async function createCommercialAgreement(formData: FormData) {
   });
 
   if (!calc.valid) {
-    redirect('/platform?error=' + encodeURIComponent(calc.reason ?? 'Calcul accord invalide'));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(calc.reason ?? 'Calcul accord invalide'));
   }
 
   const reference = `AGR-${new Date().getFullYear()}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
@@ -474,7 +479,7 @@ export async function createCommercialAgreement(formData: FormData) {
     .single();
 
   if (error || !agreement) {
-    redirect('/platform?error=' + encodeURIComponent(error?.message ?? 'Erreur création accord'));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(error?.message ?? 'Erreur création accord'));
   }
 
   try {
@@ -487,17 +492,18 @@ export async function createCommercialAgreement(formData: FormData) {
       metadata: { reference, agreed_amount_cents: calc.agreedAmountCents, currency_code: calc.currencyCode, result: 'success' },
     });
   } catch (err) {
-    redirect('/platform?error=' + encodeURIComponent(err instanceof Error ? err.message : 'Erreur audit'));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(err instanceof Error ? err.message : 'Erreur audit'));
   }
 
   revalidatePath('/platform');
-  redirect('/platform?saved=agreement-created');
+  revalidatePath('/platform/schools');
+  redirect(dest(formData) + '?saved=agreement-created');
 }
 
 export async function validateCommercialAgreement(formData: FormData) {
   const { db, user } = await requirePlatformAdmin();
   const agreementId = field(formData, 'agreement_id');
-  if (!agreementId) redirect('/platform?error=' + encodeURIComponent('Accord invalide'));
+  if (!agreementId) redirect(dest(formData) + '?error=' + encodeURIComponent('Accord invalide'));
 
   const { data: agreement, error } = await db
     .from('saas_commercial_agreements')
@@ -512,7 +518,7 @@ export async function validateCommercialAgreement(formData: FormData) {
     .single();
 
   if (error || !agreement) {
-    redirect('/platform?error=' + encodeURIComponent(error?.message ?? 'Validation accord impossible'));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(error?.message ?? 'Validation accord impossible'));
   }
 
   try {
@@ -525,11 +531,12 @@ export async function validateCommercialAgreement(formData: FormData) {
       metadata: { status: 'validated', result: 'success' },
     });
   } catch (err) {
-    redirect('/platform?error=' + encodeURIComponent(err instanceof Error ? err.message : 'Erreur audit'));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(err instanceof Error ? err.message : 'Erreur audit'));
   }
 
   revalidatePath('/platform');
-  redirect('/platform?saved=agreement-validated');
+  revalidatePath('/platform/schools');
+  redirect(dest(formData) + '?saved=agreement-validated');
 }
 
 export async function convertProspectToSchool(formData: FormData) {
@@ -542,7 +549,7 @@ export async function convertProspectToSchool(formData: FormData) {
   const agreementId = field(formData, 'agreement_id') || null;
 
   if (!prospectId || schoolName.length < 2 || !/^[a-z0-9-]+$/i.test(schoolCode)) {
-    redirect('/platform?error=' + encodeURIComponent('Paramètres conversion prospect invalides'));
+    redirect(dest(formData) + '?error=' + encodeURIComponent('Paramètres conversion prospect invalides'));
   }
 
   const { error } = await db.rpc('saas_convert_prospect_to_school', {
@@ -554,11 +561,12 @@ export async function convertProspectToSchool(formData: FormData) {
   });
 
   if (error) {
-    redirect('/platform?error=' + encodeURIComponent(error.message));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(error.message));
   }
 
   revalidatePath('/platform');
-  redirect('/platform?saved=prospect-converted');
+  revalidatePath('/platform/schools');
+  redirect(dest(formData) + '?saved=prospect-converted');
 }
 
 export async function prepareOwnerInvitation(formData: FormData) {
@@ -570,7 +578,7 @@ export async function prepareOwnerInvitation(formData: FormData) {
   const email = field(formData, 'email').toLowerCase();
 
   if (!schoolId || firstName.length < 2 || lastName.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    redirect('/platform?error=' + encodeURIComponent('Informations propriétaire invalides'));
+    redirect(dest(formData) + '?error=' + encodeURIComponent('Informations propriétaire invalides'));
   }
 
   const { error } = await db.rpc('saas_manage_owner_invitation', {
@@ -582,11 +590,12 @@ export async function prepareOwnerInvitation(formData: FormData) {
   });
 
   if (error) {
-    redirect('/platform?error=' + encodeURIComponent(error.message));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(error.message));
   }
 
   revalidatePath('/platform');
-  redirect('/platform?saved=owner-invitation-prepared');
+  revalidatePath('/platform/schools');
+  redirect(dest(formData) + '?saved=owner-invitation-prepared');
 }
 
 export async function sendOwnerInvitation(formData: FormData) {
@@ -598,7 +607,7 @@ export async function sendOwnerInvitation(formData: FormData) {
 
   const parsedSchool = z.string().uuid().safeParse(schoolId);
   if (!parsedSchool.success) {
-    redirect('/platform?error=INVALID_SCHOOL_ID');
+    redirect(dest(formData) + '?error=INVALID_SCHOOL_ID');
   }
 
   const {
@@ -611,7 +620,7 @@ export async function sendOwnerInvitation(formData: FormData) {
   });
 
   if (reserveError || !(reservation as { send_key?: string } | null)?.send_key) {
-    redirect('/platform?error=INVITATION_SEND_BUSY');
+    redirect(dest(formData) + '?error=INVITATION_SEND_BUSY');
   }
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -621,7 +630,7 @@ export async function sendOwnerInvitation(formData: FormData) {
       p_send_key: (reservation as { send_key: string }).send_key,
       p_error: 'ENVOI_REAL_IMPOSSIBLE',
     });
-    redirect('/platform?error=ENVOI_REAL_IMPOSSIBLE');
+    redirect(dest(formData) + '?error=ENVOI_REAL_IMPOSSIBLE');
   }
 
   const adminClient = createClient(supabaseUrl, serviceRoleKey, {
@@ -644,7 +653,7 @@ export async function sendOwnerInvitation(formData: FormData) {
       p_send_key: (reservation as { send_key: string }).send_key,
       p_error: 'INVALID_SITE_URL',
     });
-    redirect('/platform?error=INVALID_SITE_URL');
+    redirect(dest(formData) + '?error=INVALID_SITE_URL');
   }
 
   const { error: inviteErr } = await adminClient.auth.admin.inviteUserByEmail(email, {
@@ -656,7 +665,7 @@ export async function sendOwnerInvitation(formData: FormData) {
       p_send_key: (reservation as { send_key: string }).send_key,
       p_error: 'INVITATION_EMAIL_FAILED',
     });
-    redirect('/platform?error=INVITATION_EMAIL_FAILED');
+    redirect(dest(formData) + '?error=INVITATION_EMAIL_FAILED');
   }
 
   const { error: completeError } = await db.rpc('saas_complete_invitation_send', {
@@ -665,11 +674,12 @@ export async function sendOwnerInvitation(formData: FormData) {
   });
 
   if (completeError) {
-    redirect('/platform?error=INVITATION_SEND_RECONCILIATION_REQUIRED');
+    redirect(dest(formData) + '?error=INVITATION_SEND_RECONCILIATION_REQUIRED');
   }
 
   revalidatePath('/platform');
-  redirect('/platform?saved=' + (isResend ? 'owner-invitation-resent' : 'owner-invitation-sent'));
+  revalidatePath('/platform/schools');
+  redirect(dest(formData) + '?saved=' + (isResend ? 'owner-invitation-resent' : 'owner-invitation-sent'));
 }
 
 export async function revokeOwnerInvitation(formData: FormData) {
@@ -684,11 +694,12 @@ export async function revokeOwnerInvitation(formData: FormData) {
   });
 
   if (error) {
-    redirect('/platform?error=' + encodeURIComponent(error.message));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(error.message));
   }
 
   revalidatePath('/platform');
-  redirect('/platform?saved=owner-invitation-revoked');
+  revalidatePath('/platform/schools');
+  redirect(dest(formData) + '?saved=owner-invitation-revoked');
 }
 
 const createGroupSchema = z.object({
@@ -704,7 +715,7 @@ export async function createSchoolGroup(formData: FormData) {
   });
 
   if (!parsed.success) {
-    redirect('/platform?error=' + encodeURIComponent('Données groupe scolaire invalides'));
+    redirect(dest(formData) + '?error=' + encodeURIComponent('Données groupe scolaire invalides'));
   }
 
   const { data: group, error } = await db
@@ -719,7 +730,7 @@ export async function createSchoolGroup(formData: FormData) {
     .single();
 
   if (error || !group) {
-    redirect('/platform?error=' + encodeURIComponent(error?.message ?? 'Erreur création groupe'));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(error?.message ?? 'Erreur création groupe'));
   }
 
   await recordCriticalAudit(db, {
@@ -732,8 +743,9 @@ export async function createSchoolGroup(formData: FormData) {
   });
 
   revalidatePath('/platform');
+  revalidatePath('/platform/schools');
   revalidatePath('/group');
-  redirect('/platform?saved=group');
+  redirect(dest(formData) + '?saved=group');
 }
 
 export async function assignSchoolToGroup(formData: FormData) {
@@ -743,33 +755,27 @@ export async function assignSchoolToGroup(formData: FormData) {
   const groupId = rawGroupId === '' ? null : rawGroupId;
 
   if (!z.string().uuid().safeParse(schoolId).success) {
-    redirect('/platform?error=INVALID_SCHOOL_ID');
+    redirect(dest(formData) + '?error=INVALID_SCHOOL_ID');
   }
   if (groupId !== null && !z.string().uuid().safeParse(groupId).success) {
-    redirect('/platform?error=INVALID_GROUP_ID');
+    redirect(dest(formData) + '?error=INVALID_GROUP_ID');
   }
 
-  const { error } = await db
-    .from('schools')
-    .update({ group_id: groupId })
-    .eq('id', schoolId);
-
-  if (error) {
-    redirect('/platform?error=' + encodeURIComponent(error.message));
-  }
-
-  await recordCriticalAudit(db, {
-    school_id: schoolId,
-    actor_user_id: user.id,
-    action_code: 'SAAS_SCHOOL_GROUP_ASSIGNED',
-    entity_type: 'school',
-    entity_id: schoolId,
-    metadata: { group_id: groupId },
+  // INT2-011 (meme cause) : UPDATE direct refuse -> RPC SECURITY DEFINER.
+  const { error } = await db.rpc('saas_assign_school_group', {
+    p_school_id: schoolId,
+    p_group_id: groupId,
   });
 
+  if (error) {
+    redirect(dest(formData) + '?error=' + encodeURIComponent('Affectation au groupe impossible'));
+  }
+
+  // Audit SAAS_SCHOOL_GROUP_ASSIGNED : fait atomiquement par la RPC.
   revalidatePath('/platform');
+  revalidatePath('/platform/schools');
   revalidatePath('/group');
-  redirect('/platform?saved=school-group');
+  redirect(dest(formData) + '?saved=school-group');
 }
 
 export async function updateSupportTicketStatus(formData: FormData) {
@@ -780,7 +786,7 @@ export async function updateSupportTicketStatus(formData: FormData) {
     .safeParse(field(formData, 'status'));
 
   if (!z.string().uuid().safeParse(id).success || !status.success) {
-    redirect('/platform?error=INVALID_TICKET_UPDATE');
+    redirect(dest(formData) + '?error=INVALID_TICKET_UPDATE');
   }
 
   const { error } = await db
@@ -789,7 +795,7 @@ export async function updateSupportTicketStatus(formData: FormData) {
     .eq('id', id);
 
   if (error) {
-    redirect('/platform?error=' + encodeURIComponent(error.message));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(error.message));
   }
 
   await recordCriticalAudit(db, {
@@ -802,5 +808,6 @@ export async function updateSupportTicketStatus(formData: FormData) {
   });
 
   revalidatePath('/platform');
-  redirect('/platform?saved=ticket');
+  revalidatePath('/platform/schools');
+  redirect(dest(formData) + '?saved=ticket');
 }

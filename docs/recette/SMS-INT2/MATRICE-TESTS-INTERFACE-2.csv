@@ -1,0 +1,39 @@
+ID,Phase,Role,Page,Element,Action,Attendu,Obtenu,Statut,Priorite,Preuve
+A01-1,A,SuperAdmin,GitHub,HEAD main,GET commits/main,SHA reference 371707e,371707e94525570f89d2be7b9135eacd14a03221,PASS,P1,API GitHub + git rev-parse
+A01-2,A,SuperAdmin,GitHub Actions,Run 48947760647,GET run,CI success sur 371707e,completed/success,PASS,P2,API GitHub Actions
+A01-3,A,Anonyme,/platform/schools,Redirection,curl -I sans session,307 vers /auth/login,307 Location /auth/login (Vercel),PASS,P1,curl 2026-12-12 08:21 GMT
+A01-4,A,SuperAdmin,Vercel,Version deployee vs GitHub,comparer SHA,identite confirmee,HEAD distant=reference; SHA deploye non expose par l app,BLOCKED,P1,aucun header build/version
+A02-1,A,SuperAdmin,/auth/login,Formulaire connexion,ouvrir page,champs email/password visibles,formulaire + mention MFA AAL2 (fetch public),PASS,P1,screenshots/SMS-INT2-A02-BLOCKED-login.html
+A02-2,A,SuperAdmin,/auth/login,Connexion valide,saisir identifiants Super Admin,redirection + identite/role affiches,aucun identifiant/MFA fourni dans la session,BLOCKED,P0,-
+A02-3,A,SuperAdmin,/auth/login,Identifiants incorrects + persistance F5 + logout,tester cas limites,erreurs claires/session persistante/non persistante apres logout,non executable sans compte,BLOCKED,P1,-
+A03-1,A,SuperAdmin,app-shell,Menu Interface 1/2,verifier entrees,2 liens presents et fonctionnels,code: app-shell.tsx:106-107 present; clic non teste,BLOCKED,P1,code uniquement
+B01-1,B,SuperAdmin,/platform/schools,Inventaire elements,autopsie page.tsx,titre/formulaires/cartes/filtres/invitations listes,208 lignes inventoriees (voir AUDIT-UX),BLOCKED,P2,page.tsx completement lu
+B02-1,B,SuperAdmin,/platform/schools,Ergonomie + responsive,inspection visuelle,ecran lisible desktop/tablette/mobile,sans navigateur interactif ni capture,BLOCKED,P2,-
+C01-1,C,SuperAdmin,/platform/schools,Creation Ecole Demonstration,soumettre code ecole-demonstration,ecole creee en draft puis listee,non execute (connexion manquante),BLOCKED,P0,-
+C02-1,C,SuperAdmin,/platform/schools,Tests negatifs formulaire,vide/code invalide/email invalide/doublon,erreurs par champ aucune creation invalide,code: erreur generique unique + message DB brut (INT2-009),FAIL,P1,actions.ts:31-37,80,103
+C03-1,C,SuperAdmin,/platform/schools,Bouton Creer l etablissement,creation valide puis F5/relogin,persistance sans doublon,sur redirection /platform (Interface 1) confirmee en code,FAIL,P1,actions.ts:119-120 (re-test navigateur requis)
+D01-1,D,SuperAdmin,/platform/schools,Recherche nom/code/ville/accents,multiples requetes,resultats filtres,non executable; logique filterAndPaginateSchools non testee en UI,BLOCKED,P1,-
+D02-1,D,SuperAdmin,/platform/schools,Filtres statuts + pagination,combiner recherche+filtre,pagination navigable,filtre present; AUCUN controle de pagination rendu (INT2-008),FAIL,P1,page.tsx:46,72-88
+D03-1,D,SuperAdmin,/platform/schools,Modification etablissement,chercher edition nom/ville/email/logo,formulaire d edition,absent du JSX,NOT IMPLEMENTED,P1,page.tsx integral
+D04-1,D,SuperAdmin,/platform/schools,Groupe scolaire,Lier/Delier sur demo seule,persistance + retrait,select+Lier presents en code; non execute,BLOCKED,P2,page.tsx:103-121
+E01-1,E,SuperAdmin,/platform/schools,Modules M01-M14 activer/desactiver/enregistrer x14,basculer chaque module,persistance apres F5 + impact menu,redirection vers /platform a chaque save; non execute,BLOCKED,P0,actions.ts:172-193
+E01-2,E,SuperAdmin,/platform/schools,Modules obligatoires M01/M02,tenter desactivation,refus explique,normalizePlatformModules force M01/M02 cote serveur; UI ne l explique pas,BLOCKED,P1,platform-utils.ts:9-12
+F01-1,F,SuperAdmin,/platform/schools,Verifier & activer,activer ecole demo,conditions explicites puis statut active,non execute; redirige /platform?saved=activated,BLOCKED,P0,page.tsx:122-129 actions.ts:150-170
+F02-1,F,SuperAdmin,/platform/schools,Suspendre,suspendre apres activation,confirmation + acces refuses + donnees conservees,sans confirmation en code; non execute,FAIL,P1,page.tsx:130-138
+F03-1,F,SuperAdmin,/platform/schools,Verifier & reactiver,reactiver,retour actif sans perte,non execute,BLOCKED,P1,-
+G01-1,G,SuperAdmin,/platform/schools,Invitation proprietaire preparer/envoyer/renvoyer/revoquer + reception,reception mail reelle,acceptation + 1re connexion,non execute (aucun email de test fourni),BLOCKED,P0,page.tsx:158-200
+G02-1,G,SuperAdmin,/platform/schools,Creation directe avec mot de passe,creer proprietaire/directeur... avec password,utilisateur actif immediatement,inexistant: seule invitation email (INT2-002),NOT IMPLEMENTED,P1,actions.ts prepare/sendOwnerInvitation uniquement
+G03-1,G,SuperAdmin,Comptes demo x9 (owner..communication),creer depuis UI,comptes Auth affectes a l ecole,impossible sans G02 ni emails,BLOCKED,P0,-
+G04-1,G,SuperAdmin,/platform/schools,Permissions individuelles par utilisateur,attribuer/retirer/historique,ecran adegat,absent (INT2-004),NOT IMPLEMENTED,P1,page.tsx integral
+H01-1,H,Directeur,Dashboard ecole,connexion separee,acces metier H01,compte inexistant,BLOCKED,P1,-
+H02-1,H,Comptable,Finance,connexion separee,acces financier refuse hors perimetre,compte inexistant,BLOCKED,P1,-
+H03-1,H,Enseignant,Classes/notes,connexion separee,acces limite classes affectees,compte inexistant,BLOCKED,P1,-
+H04-1,H,Parent,Espace parent,connexion separee,lien enfant isole des autres enfants,compte + relation inexistants,BLOCKED,P1,-
+H05-1,H,Eleve,Espace eleve,connexion separee,acces limite a soi,compte inexistant,BLOCKED,P1,-
+H06-1,H,Autres roles,Inventaire roles reels,listage exhaustif,roles reels verifies,non execute,BLOCKED,P2,-
+I01-1,I,Tous roles,Scenario bout-en-bout 20 etapes,annee->bulletin->notification,resultats coherents cross-espaces,depend de C/G/H: bloquee,BLOCKED,P1,-
+J01-1,J,Non-SA (directeur..eleve/desactive/suspendu),/platform/schools,acces direct URL,refus serveur,garde code present (getUser+is_platform_admin); reel non teste,BLOCKED,P0,page.tsx:36-39
+J02-1,J,Demo users,Isolation etablissements,tentative cross-ecole non destructive,aucun acces croise,comptes inexistants,BLOCKED,P0,-
+J03-1,J,QA,Supabase DEV jnqxiggbzpbrbuydvlwf,lecture seule SQL/RLS,affectations/roles/audit coherents,aucun acces lecture fourni,BLOCKED,P1,-
+K01-1,K,SuperAdmin,Toutes pages visitees,Boutons exhaustifs (creer..deconnexion),effet/loading/confirmation/persistance/double-clic/clavier,pages authentifiees inaccessibles,BLOCKED,P1,-
+L01-1,L,SuperAdmin,Anomalies INT2-001..007,confirmer/requalifier,tableau de confirmation,5 confirmees 1 requalifiee (draft) 1 partielle + 3 nouvelles,FAIL,P1,voir REGISTRE-ANOMALIES
