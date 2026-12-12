@@ -12,6 +12,8 @@ import {
   sendOwnerInvitation,
   revokeOwnerInvitation,
   assignSchoolToGroup,
+  approveDemoOpening,
+  createPlatformDemoUser,
 } from '../actions';
 
 export const dynamic = 'force-dynamic';
@@ -156,6 +158,47 @@ export default async function PlatformPage({
                     Enregistrer modules M01–M14
                   </button>
                 </form>
+
+                {s.code === 'ecole-demonstration' && (
+                  <div className="space-y-2 rounded-lg border border-dashed border-[#087F78] bg-white p-3">
+                    <p className="text-xs font-semibold text-[#10243A]">Déblocage démonstration (DEV uniquement, SMS-FONCTIONNEL-001)</p>
+                    <form action={approveDemoOpening} className="flex flex-wrap items-center gap-2"><input type="hidden" name="next" value="/platform/schools" />
+                      <input type="hidden" name="school_id" value={s.id} />
+                      <button type="submit" className="rounded bg-[#087F78] px-3 py-1.5 text-xs font-semibold text-white">
+                        Approuver l&apos;ouverture (démo)
+                      </button>
+                      <span className="text-xs text-slate-500">Simplifié : limité à l&apos;École Démonstration, audité. L&apos;activation reste ensuite « Vérifier &amp; activer ».</span>
+                    </form>
+                    <form action={createPlatformDemoUser} className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4"><input type="hidden" name="next" value="/platform/schools" />
+                      <input type="hidden" name="school_id" value={s.id} />
+                      <label className="text-xs font-medium">Prénom<input required name="first_name" className={input} /></label>
+                      <label className="text-xs font-medium">Nom<input required name="last_name" className={input} /></label>
+                      <label className="text-xs font-medium">Email (recette)<input required type="email" name="email" className={input} placeholder="demo.owner@recette.local" /></label>
+                      <label className="text-xs font-medium">Téléphone<input name="phone" className={input} /></label>
+                      <label className="text-xs font-medium">Rôle
+                        <select required name="role_code" className={input} defaultValue="director">
+                          <option value="owner">Propriétaire / Fondateur</option>
+                          <option value="director">Directeur Général</option>
+                          <option value="pedagogic_director">Directeur Pédagogique</option>
+                          <option value="finance">Direction Financière / Économat</option>
+                          <option value="admissions">Admissions &amp; Inscriptions</option>
+                          <option value="school_admin">Administration</option>
+                          <option value="secretary">Secrétariat</option>
+                          <option value="staff">Personnel administratif</option>
+                          <option value="teacher">Enseignant</option>
+                          <option value="parent">Parent / Tuteur</option>
+                          <option value="student">Élève</option>
+                        </select>
+                      </label>
+                      <label className="text-xs font-medium">Mot de passe initial<input required type="password" name="password" autoComplete="new-password" minLength={8} className={input} /></label>
+                      <div className="flex items-end">
+                        <button type="submit" className="w-full rounded bg-[#10243A] px-3 py-2 text-xs font-semibold text-white">
+                          Créer le compte (démo, avec mot de passe)
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                )}
 
                 {canInvite && (
                   <div className="space-y-2">
