@@ -56,7 +56,19 @@ export async function getSessionView(selectedSchoolId?: string) {
   };
   const isAdmin = admin.data === true || profile.data?.role === 'super_admin';
   const isOwner = Boolean(school && school.owner_user_id === user.id);
-  const code = isAdmin ? 'platform' : isOwner ? 'owner' : (school && !schools.error && !memberships.error ? (role?.code ?? 'unknown') : 'unknown');
+  // Comptes groupe sans membership école : reconnus via group_memberships (SF003-L03)
+  const { data: groupMemberships } = !isAdmin && !isOwner && !role
+    ? await db.from('group_memberships').select('role_code, group_id').eq('user_id', user.id).eq('status', 'active').limit(1)
+    : { data: [] };
+  const groupRoleCode = groupMemberships?.[0]?.role_code ?? null;
+  const groupLabels: Record<string, string> = {
+    group_owner: 'Propriétaire du Groupe',
+    group_director: 'Directeur Groupe',
+    group_finance: 'Finance Groupe',
+    group_pedagogy: 'Pédagogie Groupe',
+    group_auditor: 'Auditeur Groupe',
+  };
+  const code = isAdmin ? 'platform' : isOwner ? 'owner' : (school && !schools.error && !memberships.error ? (role?.code ?? groupRoleCode ?? 'unknown') : (groupRoleCode ?? 'unknown'));
 
   return {
     name: profile.data?.full_name || user.email || 'Compte',
@@ -68,13 +80,15 @@ export async function getSessionView(selectedSchoolId?: string) {
       ? 'Super Admin SaaS'
       : code === 'owner'
         ? 'Propriétaire / Fondateur'
-        : (role?.label ?? 'Affectation à vérifier'),
+        : (groupLabels[code] ?? role?.label ?? 'Affectation à vérifier'),
     isPlatformAdmin: isAdmin,
     isOwner: isOwner || isAdmin,
     landingRoute:
       typeof role?.route === 'string' && role.route.startsWith('/') && !role.route.startsWith('//')
         ? role.route
-        : null,
+        : groupRoleCode
+          ? '/group'
+          : null,
   };
 }
 

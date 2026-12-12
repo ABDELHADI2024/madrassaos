@@ -10,10 +10,8 @@ type SchoolRoleRow = {
   label: string;
   origin: string;
   route: string;
-  is_system: boolean;
-  is_active: boolean;
+  is_sensitive: boolean;
   id: string;
-  revision: number;
 };
 
 export default async function RolesPage({
@@ -34,7 +32,7 @@ export default async function RolesPage({
 
     const { data: roles } = await db
       .from('school_roles')
-      .select('id,code,label,origin,route,is_system,is_active,revision,created_at')
+      .select('id,code,label,origin,route,is_sensitive,created_at')
       .eq('school_id', school.id)
       .order('code');
 
@@ -54,10 +52,8 @@ export default async function RolesPage({
       { key: 'label', header: 'Nom' },
       { key: 'origin', header: 'Origine' },
       { key: 'route', header: 'Route', render: (r: SchoolRoleRow) => <code className="px-2 py-0.5 rounded bg-slate-100 text-xs">{r.route}</code> },
-      { key: 'is_system', header: 'Système', render: (r: SchoolRoleRow) => r.is_system ? <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-800">Oui</span> : <span className="text-slate-400">Non</span> },
-      { key: 'is_active', header: 'Actif', render: (r: SchoolRoleRow) => r.is_active ? <span className="inline-flex items-center gap-1 rounded-full bg-green-100 px-2 py-0.5 text-xs text-green-800">Oui</span> : <span className="text-slate-400">Non</span> },
+      { key: 'is_sensitive', header: 'Sensible', render: (r: SchoolRoleRow) => r.is_sensitive ? <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-800">Oui</span> : <span className="text-slate-400">Non</span> },
       { key: 'permissions', header: 'Permissions', render: (r: SchoolRoleRow) => <span className="text-slate-500 text-sm">{permMap.get(r.id)?.join(', ') || '—'}</span> },
-      { key: 'revision', header: 'Rév', render: (r: SchoolRoleRow) => <span className="text-slate-500">{r.revision}</span> },
     ];
 
     const input = 'w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent';
@@ -91,7 +87,6 @@ export default async function RolesPage({
             <h3 className="font-semibold">Modifier: {role.label} ({role.code})</h3>
             <input type="hidden" name="school_id" value={school.id} />
             <input type="hidden" name="id" value={role.id} />
-            <input type="hidden" name="revision" value={role.revision} />
             <div className="grid gap-3 sm:grid-cols-2">
               <label className="block">Code<input required name="code" defaultValue={role.code} className={input} /></label>
               <label className="block">Nom<input required name="name" defaultValue={role.label} className={input} /></label>
@@ -101,8 +96,8 @@ export default async function RolesPage({
               <label className="block">Route<input required name="route" defaultValue={role.route} className={input} /></label>
             </div>
             <label className="block flex items-center gap-2">
-              <input type="checkbox" name="is_system" defaultChecked={role.is_system} />
-              <span className="text-sm">Rôle système</span>
+              <input type="checkbox" name="is_system" defaultChecked={role.is_sensitive} />
+              <span className="text-sm">Rôle sensible</span>
             </label>
             <label className="block">Permissions (JSON)<textarea name="permissions" className={input} rows={3} defaultValue={JSON.stringify(permMap.get(role.id) || [], null, 2)} /></label>
             <div className="flex gap-3">
@@ -111,7 +106,6 @@ export default async function RolesPage({
                 type="submit"
                 formAction={deleteRole}
                 className="rounded border border-red-500 px-4 py-2 text-red-600 hover:bg-red-50"
-                onClick={e => { if (!confirm('Supprimer ce rôle ?')) e.preventDefault(); }}
               >
                 Supprimer
               </button>
@@ -121,7 +115,13 @@ export default async function RolesPage({
       </main>
     );
   } catch (error) {
-    // Fixed: Graceful error handling
-    return <div className="p-6">Redirection vers le tableau de bord...</div>;
+    const message = error instanceof Error ? error.message : 'Erreur inconnue';
+    return (
+      <div className="p-6">
+        <p role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-700">
+          Impossible de charger les rôles et permissions. {message}
+        </p>
+      </div>
+    );
   }
 }
