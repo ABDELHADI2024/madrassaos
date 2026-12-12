@@ -134,6 +134,12 @@ function friendlyStatusError(message: string): string {
     return 'Approbation d\u2019ouverture requise : faire valider l\u2019ouverture par l\u2019établissement (propriétaire/directeur) avant activation';
   if (message.includes('VALIDATED_AGREEMENT_REQUIRED'))
     return 'Accord commercial validé requis : créer et valider un accord en Interface 1 avant de modifier les modules';
+  if (message.includes('SCHOOL_STATUS_PLAN_MISMATCH'))
+    return 'Statut incompatible avec l’offre (essai => statut Essai, offre payée => statut Actif)';
+  if (message.includes('SUBSCRIPTION_REQUIRED'))
+    return 'Abonnement requis : créer une offre (essai 0 MAD ou payée) en Interface 1 avant activation';
+  if (message.includes('PAYMENT_REQUIRED_BEFORE_ACTIVATION'))
+    return 'Paiement requis avant activation (ou offre essai 0 MAD)';
   if (message.includes('FORBIDDEN'))
     return 'Accès réservé au Super Admin';
   if (message.includes('MFA_REQUIRED') || message.includes('AAL2'))
@@ -176,11 +182,22 @@ export async function activatePlatformSchool(formData: FormData) {
   const targetStatus = field(formData, 'next_status') === 'trial' ? 'trial' : 'active';
   if (!schoolId) redirect(dest(formData) + '?error=' + encodeURIComponent('Établissement invalide'));
 
-  const { error } = await db.rpc('saas_transition_school_status', {
-    p_school_id: schoolId,
-    p_next_status: targetStatus,
-    p_reason: 'Activation contrôlée CTO',
-  });
+  // SMS-FONCTIONNEL-001 : le trigger tg_guard_school_activation exige la
+  // cohérence statut/plan (plan essai => statut 'trial', plan payé =>
+  // 'active'). Les formulaires INT1/INT2 ne portent pas next_status :
+  // tenter la cible demandée puis l'autre mode si SCHOOL_STATUS_PLAN_MISMATCH.
+  let error: { message: string } | null = null;
+  const statuses = targetStatus === 'trial' ? ['trial', 'active'] : ['active', 'trial'];
+  for (const st of statuses) {
+    const res = await db.rpc('saas_transition_school_status', {
+      p_school_id: schoolId,
+      p_next_status: st,
+      p_reason: 'Activation contrôlée CTO',
+    });
+    error = res.error;
+    if (!error) break;
+    if (!error.message.includes('SCHOOL_STATUS_PLAN_MISMATCH')) break;
+  }
 
   if (error) {
     redirect(dest(formData) + '?error=' + encodeURIComponent(friendlyStatusError(error.message)));
