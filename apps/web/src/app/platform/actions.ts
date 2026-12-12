@@ -105,7 +105,15 @@ export async function createPlatformSchool(formData: FormData) {
       ? 'Ce code établissement est déjà utilisé'
       : msg.includes('SCHOOL_CODE_INVALID')
         ? 'Code établissement invalide (lettres minuscules, chiffres et tirets)'
-        : 'Erreur création établissement';
+        : msg.includes('SCHOOL_NAME_INVALID')
+          ? 'Nom établissement invalide (2 caractères minimum)'
+          : msg.includes('SCHOOL_EMAIL_INVALID')
+            ? 'Adresse e-mail invalide'
+            : msg.includes('MFA_REQUIRED') || msg.includes('AAL2')
+              ? 'Vérification MFA (AAL2) requise pour cette opération'
+              : msg.includes('FORBIDDEN')
+                ? 'Accès réservé au Super Admin'
+                : 'Erreur création établissement';
     redirect(dest(formData) + '?error=' + encodeURIComponent(friendly));
   }
   const school = { id: newSchoolId as string };
