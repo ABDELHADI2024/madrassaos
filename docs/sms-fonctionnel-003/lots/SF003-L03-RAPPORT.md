@@ -18,7 +18,11 @@ Branche : `fix/sf003-l03-anomalies` · PR : #13 (ouverte, non fusionnée) · Com
 ## Tests exécutés (preuves)
 - `pnpm --filter @sms-pro/web typecheck` : **vert**.
 - `pnpm --filter @sms-pro/web test` : **88/88 verts** (19 fichiers).
-- Recette navigateur sur la Preview Vercel de la PR : **BLOCKED** — déploiement protégé par SSO Vercel (page de connexion Vercel), contournement refusé (protection à ne pas affaiblir). La recette navigateur des 4 corrections reste donc **NOT TESTED** tant que la PR n'est pas fusionnée sur le domaine public ou que le SSO Preview n'est pas ouvert aux comptes de recette.
+- Recette navigateur sur la Preview Vercel de la PR : **BLOCKED** — déploiement protégé par SSO Vercel (page de connexion Vercel), contournement refusé (protection à ne pas affaiblir).
+- **Recette navigateur locale (alternative autorisée Mission 02E)** : serveur `next dev` local (port 3100) sur cette branche, contre Supabase DEV :
+  - Directeur → `/school/governance/roles` : **11 rôles affichés** (owner/director/teacher/parent présents), aucun crash, `Aucun rôle` absent. Capture mise à jour.
+  - Group-auditor → connexion → `/group` directement (libellé « Auditeur Groupe »), plus d'écran « Aucune affectation ».
+  - Secrétaire → atterrissage `/school/admissions`, menu limité à Général/Vie Scolaire/Communication/Massar & Documents/Paramètres.
 
 ## Verdict du lot
-Code livré et testé unitairement ; **GO merge conditionné à la recette navigateur post-fusion** (rôle director → page Rôles affiche les 11 rôles ; group-auditor → atterrissage `/group` ; secretary → sections réduites). Aucune fusion effectuée sans autorisation explicite.
+Code livré, testé unitairement **et** en navigateur local contre DEV. Reste à confirmer après fusion sur le domaine public (même recette, 5 minutes). Aucune fusion effectuée sans autorisation explicite.
