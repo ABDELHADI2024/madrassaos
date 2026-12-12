@@ -1,5 +1,7 @@
 'use server';
 
+import { isFamilyPortalOpen } from '@/lib/family-opening';
+
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { validateJustificationAttachment } from '@sms-pro/domain';
 import { revalidatePath } from 'next/cache';
@@ -22,6 +24,7 @@ async function verifyParentOfStudent(
   schoolId: string,
   studentId: string
 ): Promise<boolean> {
+  if (!(await isFamilyPortalOpen(db, schoolId))) return false;
   const { data: guardians } = await db
     .from('guardians')
     .select('id')

@@ -1,0 +1,237 @@
+import Link from 'next/link';
+import { redirect } from 'next/navigation';
+import { PLATFORM_SWITCHES } from '@sms-pro/types';
+import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { filterAndPaginateSchools } from '@/lib/platform-utils';
+import {
+  createPlatformSchool,
+  togglePlatformSchoolStatus,
+  updateSchoolEnabledModules,
+  activatePlatformSchool,
+  prepareOwnerInvitation,
+  sendOwnerInvitation,
+  revokeOwnerInvitation,
+  assignSchoolToGroup,
+} from '../actions';
+
+export const dynamic = 'force-dynamic';
+
+export default async function PlatformSchoolsPage({ searchParams }: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const first = (value: string | string[] | undefined) => Array.isArray(value) ? value[0] : value;
+  const q = {
+    saved: first(params.saved),
+    error: first(params.error),
+    schoolQuery: first(params.schoolQuery),
+    schoolStatus: first(params.schoolStatus),
+    page: first(params.page),
+  };
+  const db = await createSupabaseServerClient();
+  const { data: { user } } = await db.auth.getUser();
+  if (!user) redirect('/auth/login');
+  const admin = await db.rpc('is_platform_admin');
+  if (admin.error || admin.data !== true) redirect('/school/dashboard');
+
+  const [schoolsResult, invitationsResult, groupsResult] = await Promise.all([
+    db.from('schools').select('id, name, commercial_name, code, city, status, is_active, group_id, enabled_modules, opening_review_required, created_at').order('created_at', { ascending: false }),
+    db.from('saas_owner_invitations').select('id, school_id, email, first_name, last_name, status').order('created_at', { ascending: false }),
+    db.from('school_groups').select('id, code, name').order('name'),
+  ]);
+  const { data: schools } = schoolsResult;
+  const { data: invitations } = invitationsResult;
+  const { data: schoolGroups } = groupsResult;
+  const pagedSchools = filterAndPaginateSchools(schools ?? [], {
+    query: q.schoolQuery,
+    status: q.schoolStatus,
+    page: Number(q.page) || 1,
+    pageSize: 10,
+  });
+  const input = 'w-full rounded-lg border border-[#DCE4ED] px-3 py-2 text-sm';
+
+  return (
+    <main className="mx-auto max-w-7xl space-y-6">
+      <header>
+        <Link href="/platform" className="text-sm text-[#087F78] underline">Retour à la console SaaS</Link>
+        <h1 className="mt-2 text-2xl font-bold text-[#10243A]">Écoles</h1>
+      </header>
+      {q.saved && <p role="status" className="rounded-lg bg-emerald-50 p-3 text-emerald-900">Opération enregistrée.</p>}
+      {q.error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-red-800">{q.error}</p>}
+      {(schoolsResult.error || invitationsResult.error || groupsResult.error) && (
+        <p role="alert">Certaines données des écoles sont indisponibles.</p>
+      )}
+      <form action={createPlatformSchool} className="space-y-3 rounded-xl border border-[#DCE4ED] bg-white p-5">
+          <h2 className="text-lg font-semibold text-[#10243A]">Nouvel Établissement (brouillon)</h2>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="block text-xs font-medium">Nom<input required name="name" className={input} placeholder="École Démonstration" /></label>
+            <label className="block text-xs font-medium">Code (slug)<input required name="code" className={input} placeholder="ecole-demonstration" /></label>
+            <label className="block text-xs font-medium">Ville<input name="city" className={input} placeholder="Casablanca" /></label>
+            <label className="block text-xs font-medium">Email<input type="email" name="email" className={input} placeholder="contact@horizon.ma" /></label>
+          </div>
+          <button type="submit" className="rounded-lg bg-[#087F78] px-4 py-2 text-sm font-semibold text-white hover:bg-[#10243A]">
+            Créer l&apos;établissement
+          </button>
+        </form>
+      {/* Schools & M01-M14 Switches */}
+      <section className="space-y-4 rounded-xl border border-[#DCE4ED] bg-white p-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 className="text-lg font-semibold text-[#10243A]">
+            Établissements &amp; Activations M01–M14 ({pagedSchools.total})
+          </h2>
+          <form className="flex flex-wrap gap-2" method="get">
+            <input
+              name="schoolQuery"
+              defaultValue={q.schoolQuery}
+              placeholder="Rechercher école, code, ville"
+              className="rounded border border-[#DCE4ED] px-2.5 py-1 text-xs"
+            />
+            <select name="schoolStatus" defaultValue={q.schoolStatus} className="rounded border border-[#DCE4ED] px-2 py-1 text-xs">
+              <option value="">Tous les statuts</option>
+              {['draft', 'trial', 'active', 'suspended', 'archived'].map((st) => (
+                <option key={st} value={st}>{st}</option>
+              ))}
+            </select>
+            <button type="submit" className="rounded bg-[#10243A] px-2.5 py-1 text-xs font-semibold text-white">
+              Filtrer
+            </button>
+          </form>
+        </div>
+        {pagedSchools.items.length === 0 && <p>Aucune école trouvée.</p>}
+        <div className="space-y-4">
+          {pagedSchools.items.map((s) => {
+            const mods = new Set(s.enabled_modules ?? ['M01', 'M02']);
+            const schoolInvitations = (invitations ?? []).filter((inv) => inv.school_id === s.id);
+            const canInvite = s.status === 'active' || s.status === 'trial'
+              || (s.status === 'draft' && s.opening_review_required);
+            return (
+              <div key={s.id} className="rounded-lg border border-[#DCE4ED] bg-[#F4F7FB] p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="font-semibold text-[#10243A]">{s.commercial_name ?? s.name} <span className="text-xs text-slate-500">({s.code})</span></p>
+                    <p className="text-xs text-slate-500">{s.city ?? '—'} · Statut : <span className="font-semibold">{s.status}</span></p>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <form action={assignSchoolToGroup} className="flex items-center gap-1">
+                      <input type="hidden" name="school_id" value={s.id} />
+                      <select
+                        name="group_id"
+                        defaultValue={s.group_id ?? ''}
+                        className="rounded border border-[#DCE4ED] bg-white px-2 py-1 text-xs"
+                        aria-label="Groupe scolaire"
+                      >
+                        <option value="">Indépendant (sans groupe)</option>
+                        {(schoolGroups ?? []).map((g) => (
+                          <option key={g.id} value={g.id}>
+                            {g.code} · {g.name}
+                          </option>
+                        ))}
+                      </select>
+                      <button type="submit" className="rounded border border-[#DCE4ED] bg-white px-2 py-1 text-xs font-medium text-[#10243A]">
+                        Lier
+                      </button>
+                    </form>
+                    {s.opening_review_required && (
+                      <Link href={'/platform/opening?school=' + s.id} className="text-sm font-medium text-[#087F78]">
+                        Préparation & ouverture
+                      </Link>
+                    )}
+                    {s.status !== 'active' && (!s.opening_review_required || s.status === 'suspended') && (
+                      <form action={activatePlatformSchool}>
+                        <input type="hidden" name="school_id" value={s.id} />
+                        <button type="submit" className="rounded bg-[#087F78] px-3 py-1.5 text-xs font-semibold text-white">
+                          {s.status === 'suspended' ? 'Vérifier & réactiver' : 'Vérifier & activer'}
+                        </button>
+                      </form>
+                    )}
+                    {s.status === 'active' && (
+                      <form action={togglePlatformSchoolStatus}>
+                        <input type="hidden" name="school_id" value={s.id} />
+                        <input type="hidden" name="next_status" value="suspended" />
+                        <button type="submit" className="rounded border border-[#DCE4ED] bg-white px-3 py-1.5 text-xs font-semibold text-[#10243A]">
+                          Suspendre
+                        </button>
+                      </form>
+                    )}
+                  </div>
+                </div>
+
+                <form action={updateSchoolEnabledModules} className="space-y-2">
+                  <input type="hidden" name="school_id" value={s.id} />
+                  <div className="grid gap-1.5 sm:grid-cols-3 lg:grid-cols-5">
+                    {PLATFORM_SWITCHES.map((sw) => (
+                      <label key={sw.code} className="flex items-center gap-1.5 rounded bg-white px-2 py-1 text-xs border border-[#DCE4ED]">
+                        <input type="checkbox" name="modules" value={sw.code} defaultChecked={mods.has(sw.code)} />
+                        <span className="font-semibold text-[#087F78]">{sw.code}</span>
+                        <span className="truncate text-slate-700">{sw.labelFr}</span>
+                      </label>
+                    ))}
+                  </div>
+                  <button type="submit" className="rounded bg-[#087F78] px-3 py-1.5 text-xs font-semibold text-white">
+                    Enregistrer modules M01–M14
+                  </button>
+                </form>
+
+                {canInvite && (
+                  <div className="space-y-2">
+                    <h3 className="font-semibold text-[#10243A]">Accès du propriétaire</h3>
+                    <form action={prepareOwnerInvitation} className="grid gap-2 rounded-lg border border-[#DCE4ED] bg-white p-3 sm:grid-cols-2 lg:grid-cols-4">
+                      <input type="hidden" name="school_id" value={s.id} />
+                      <label className="text-xs font-medium">Prénom<input required name="first_name" className={input} /></label>
+                      <label className="text-xs font-medium">Nom<input required name="last_name" className={input} /></label>
+                      <label className="text-xs font-medium">Adresse électronique<input required type="email" name="email" className={input} /></label>
+                      <div className="flex items-end">
+                        <button type="submit" className="w-full rounded bg-[#10243A] px-3 py-2 text-xs font-semibold text-white">
+                          Préparer l&apos;invitation propriétaire
+                        </button>
+                      </div>
+                    </form>
+                    {schoolInvitations.map((inv) => (
+                      <div key={inv.id} className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#DCE4ED] bg-white px-3 py-2 text-xs">
+                        <span>
+                          <strong>{inv.first_name} {inv.last_name}</strong> ({inv.email}) · Statut : <span className="font-semibold text-[#087F78]">{inv.status}</span>
+                        </span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {(inv.status === 'pending' || inv.status === 'sent' || inv.status === 'expired') && (
+                            <form action={sendOwnerInvitation}>
+                              <input type="hidden" name="school_id" value={s.id} />
+                              <input type="hidden" name="email" value={inv.email} />
+                              <input type="hidden" name="resend" value={inv.status === 'pending' ? 'false' : 'true'} />
+                              <button type="submit" className="rounded bg-[#087F78] px-2.5 py-1 text-white">
+                                {inv.status === 'pending' ? 'Envoyer' : 'Renvoyer'}
+                              </button>
+                            </form>
+                          )}
+                          {inv.status !== 'accepted' && inv.status !== 'revoked' && (
+                            <form action={revokeOwnerInvitation}>
+                              <input type="hidden" name="school_id" value={s.id} />
+                              <input type="hidden" name="email" value={inv.email} />
+                              <button type="submit" className="rounded border border-red-200 px-2.5 py-1 text-red-700">
+                                Révoquer
+                              </button>
+                            </form>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        {pagedSchools.totalPages > 1 && (
+          <nav aria-label="Pagination des écoles" className="flex flex-wrap gap-2">
+            {Array.from({ length: pagedSchools.totalPages }, (_, index) => index + 1).map(page => (
+              <Link key={page} aria-current={page === pagedSchools.page ? 'page' : undefined}
+                className="rounded border px-3 py-1"
+                href={{ pathname: '/platform/schools', query: { schoolQuery: q.schoolQuery, schoolStatus: q.schoolStatus, page } }}>
+                {page}
+              </Link>
+            ))}
+          </nav>
+        )}
+      </section>
+    </main>
+  );
+}

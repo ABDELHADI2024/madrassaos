@@ -1,3 +1,4 @@
+vi.mock('@/lib/family-opening', () => ({ isFamilyPortalOpen: async () => true }));
 import { describe, expect, it, vi } from 'vitest';
 vi.mock('@/lib/supabase/server', () => ({ createSupabaseServerClient: vi.fn() }));
 vi.mock('next/navigation', () => ({ redirect: (url: string) => { throw new Error(url); } }));
