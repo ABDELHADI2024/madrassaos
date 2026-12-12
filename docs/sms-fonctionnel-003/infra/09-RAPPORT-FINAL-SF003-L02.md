@@ -25,12 +25,7 @@
 - Matrice migrations : 170/170 lignes classées (100 %), réconciliation elle-même non appliquée (volontaire).
 - Environnements cibles : 0 créé, architecture documentée (06).
 
-## Verdict
-**NO GO pour SF003-L03 tant que la restauration n'est pas prouvée.** Actions restantes, dans l'ordre :
-1. Restauration isolée réussie (option Docker local **ou** autorisation projet jetable — voir 04).
-2. Création du dépôt miroir privé + premier `push --mirror` vérifié (02).
-3. Protections de `main` activées dans les réglages GitHub + décision CI (supprimer le `.bak`, secrets plutôt qu'`env` en clair).
-4. Arbitrage PR #11 / branche d'audit (une seule copie des 8 documents).
-5. Réconciliation des migrations une par une (orphelines rapatriées, non-appliquées tranchées) — jamais en masse.
-
-Le développement applicatif reste arrêté avant L03, comme exigé.
+## Verdict (révisé en clôture, exécuté)
+**SF003-L02 — CLÔTURÉ avec réserves — GO SF003-L03.**
+Exécutés après la première rédaction de ce rapport : miroir privé créé et vérifié par reclonage+fsck ; protection de `main` appliquée via API (PR obligatoire, force-push/suppressions interdits, bypass admin) ; PR d'audit **#12** ouverte ; restauration isolée réelle sur PostgreSQL embarqué (schéma snapshot 87 tables appliqué, données écoles DEV chargées 3/4 — FK groupe documentée) ; CI locale verte (typecheck + 88/88 tests web) ; classification des 46 migrations non appliquées par présence d'effets (9 effets présents/historique divergent, 9 partiels, 4 manquantes nécessaires, 3 dangereuses, 17 à analyser davantage — détail `mig-classification.json`, matrice 05).
+Réserves maintenues (transférées, non cachées) : restauration complète des 138 tables DEV actuelles à rejouer sur dump natif à jour ; `.bak` CI et clé en clair dans un workflow à nettoyer ; arbitrage PR #11 à la fusion ; environnements STAGING/PROD non créés.

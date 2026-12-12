@@ -23,3 +23,10 @@ git ls-remote https://github.com/ABDELHADI2024/madrassaos-backup.git | Measure-O
 
 ## Hors périmètre du miroir (à sauvegarder séparément, voir 03)
 Données Supabase DEV, objets Storage, variables Vercel (noms connus, valeurs = secrets des coffres), réglages GitHub (protections, secrets CI).
+
+## Addendum clôture L02 (exécuté)
+- **Miroir privé créé** : ABDELHADI2024/madrassaos-backup (privé), synchronisé par clone miroir complet depuis l'origine ; vérifié par reclonage + `git fsck` propre (sortie 0), tag stable présent, `main` du miroir = b407f63. Note : le clone local initial était superficiel (objets manquants) — cause des premiers rejets, résolue par un clone miroir complet frais.
+- **Protection de `main` appliquée via API** : PR obligatoire (0 approbation requise, contournement admin conservé pour ne pas verrouiller le propriétaire), force-push et suppressions interdits, checks stricts sans contexte requis pour l'instant. Vérifié par la réponse API (PUT 200).
+- **PR d'audit ouverte** : #12 https://github.com/ABDELHADI2024/madrassaos/pull/12 (audit/sms-fonctionnel-003 → main). PR #11 confirmée ouverte non fusionnée (API).
+- **Restauration isolée réelle** : PostgreSQL embarqué local (npm embedded-postgres, PostgreSQL 19, port 55433, hors DEV). Le snapshot de schéma du dépôt (`restore-dev-v2.sql`) s'y applique après retrait documenté de l'extension vector absente et création de stubs schémas/rôles Supabase : **87 tables, 82 fonctions, 236 politiques**. Données de la sauvegarde DEV : 3 écoles insérées (4e bloquée par FK groupe — ordre de restauration à respecter : groupes avant écoles). Détail et limites dans 04.
+- **CI locale** : typecheck web vert, 88/88 tests web verts (pnpm).
