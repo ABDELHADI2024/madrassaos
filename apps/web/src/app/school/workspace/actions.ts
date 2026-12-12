@@ -51,7 +51,7 @@ export async function createRecord(formData: FormData) {
     } else {
       const { error: dbError } = await db
         .from('academic_years')
-        .insert({ school_id, ...parsed.data, name: parsed.data.label, status: 'preparation' });
+        .insert({ school_id, ...parsed.data, name: parsed.data.label, status: 'draft' });
       error = dbError;
     }
   } else if (kind === 'class') {
