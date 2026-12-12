@@ -50,12 +50,14 @@ export async function getEffectivePermissionsForUser(
   });
 
   let rolePermissions: string[] = [];
+  let deniedPermissions: string[] = [];
   if (roleIds.length > 0) {
     const { data: rpRows } = await db
       .from('role_permissions')
-      .select('permission_code')
+      .select('permission_code, effect')
       .in('role_id', roleIds);
-    rolePermissions = (rpRows ?? []).map((r) => String(r.permission_code));
+    rolePermissions = (rpRows ?? []).filter((r) => (r as { effect?: string }).effect !== 'deny').map((r) => String(r.permission_code));
+    deniedPermissions = (rpRows ?? []).filter((r) => (r as { effect?: string }).effect === 'deny').map((r) => String(r.permission_code));
   }
 
   return computeEffectivePermissions({
@@ -71,6 +73,7 @@ export async function getEffectivePermissionsForUser(
     }>,
     userRole: profileRole,
     schoolId,
+    deniedPermissions,
   });
 }
 
