@@ -60,3 +60,6 @@ Navigation via l'app-shell de l'espace Plateforme (INT2) ; les données provienn
 
 ---
 *Source : `apps/web/src/app/platform/page.tsx` — fiche générée par extraction du code, vérifiée au crawl navigateur Lots 2-7.*
+
+## Résultat réel — clôture définitive (2026-12-12)
+NOT TESTED : session SA absente du profil Playwright de cette session (compte owner-a@recette.test, mot de passe distinct inconnu). Aucune action SaaS rejouée.

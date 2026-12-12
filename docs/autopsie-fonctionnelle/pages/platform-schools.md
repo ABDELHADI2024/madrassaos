@@ -51,3 +51,6 @@ Navigation via l'app-shell de l'espace Plateforme (INT2) ; les données provienn
 
 ---
 *Source : `apps/web/src/app/platform/schools/page.tsx` — fiche générée par extraction du code, vérifiée au crawl navigateur Lots 2-7.*
+
+## Résultat réel — clôture définitive (2026-12-12)
+NOT TESTED : idem plateforme.

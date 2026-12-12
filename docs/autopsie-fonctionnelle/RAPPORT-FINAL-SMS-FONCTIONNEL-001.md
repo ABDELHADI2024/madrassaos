@@ -9,7 +9,7 @@ Date : 2026-12-12 · Périmètre : Supabase DEV `jnqxiggbzpbrbuydvlwf`, applicat
 3. **Combien de rôles réels ?** 11 rôles école (`school_roles`) + 5 rôles groupe (`group_memberships.role_code`) + Super Admin plateforme (session synthétique `platform`, via `platform_admins`/profil) = **17 rôles réels**. 4 codes fantômes analysés (`communication`, `hr`, `platform` comme étiquette de menu, `unknown`), non supprimés.
 4. **Contenu de chaque espace** : voir fiches `pages/` (79) et matrice §06.
 5. **Ce que peut faire chaque rôle** : voir `roles/` (18 rapports) + tableau ci-dessous.
-6. **Combien de pages ?** **79** `page.tsx` (72 capturées individuellement dans `captures/pages/`, 7 non capturables : 2 plateforme sans session SA, 4 auth à session/invitation, 1 redirection).
+6. **Combien de pages ?** **79** `page.tsx` (**76 capturées individuellement** dans `captures/pages/`, 3 non capturées : 2 plateforme sans session SA dans ce profil Playwright, 1 auth en erreur serveur `owner-invitation`).
 7. **Pages fonctionnant intégralement** : au sens « chargement réel + parcours principal rejoué » : les 3 portails, dashboard, years/classes/subjects/timetable, admissions, students, attendance, grades, homework, finance (6), governance (roles/permissions/memberships/delegations/approvals/org/audit), communication, documents, massar, group/group-policies, teacher (5 sous-pages), student timetable — soit **~60 pages vérifiées en chargement réel**, dont **9 parcours métier complets rejoués via UI** (voir §12).
 8. **Pages incomplètes** : `governance/security` et `governance/privacy` (données de démonstration étiquetées, aucune table support), `governance` racine (état local C01), pages dont certains boutons n'ont pas été rejoués un à un (voir NOT TESTED dans la matrice), INT1/INT2 (session SA absente).
 9. **Fonctionnalités manquantes majeures** : MFA UI (AAL2 jamais exercé), espace Groupe dans l'app-shell (accès URL directe uniquement), rôles `communication`/`hr` en base, tables support security/privacy, bulletins PDF/téléchargement documenté, notifications temps réel, consultation/téléchargement GED non rejoué, création de comptes groupe via UI (faite par SQL DEV), `school_roles` seedés par école (page rôles affiche « Aucun rôle défini » pour l'école démo malgré des rôles existants en base — requête scopée à revoir).
@@ -66,3 +66,10 @@ Rôles à interface adaptée : `finance` (menu restreint), les 3 portails (pages
 - Boutons nommés multi-actions → champs cachés + formulaires unitaires : admissions, attendance (justificatifs), approvals, HR congés, tasks (`d98d0fa`) — cause : `error=invalid_status` prouvé en réel, parcours admission ensuite complet.
 - `school_roles.name` (inexistant) → `label` dans les listes de membres messagerie école + enseignant (`f6d6323`) — parcours message ensuite complet.
 - Captures individuelles 72 pages (`captures/pages/<slug>.png`), fiches complétées des résultats réels.
+
+## Addendum clôture définitive (2026-12-12)
+- Boutons école supplémentaires PROUVÉS via UI : création de matière (HIST en base), recherche élèves (q=Yasmine → 1 résultat filtré), appel enregistré (present 2026-12-14 en base).
+- Auth : set-password et accept-invitation atteintes/capturées ; `/auth/owner-invitation` en ERR_CONNECTION_REFUSED (anomalie nouvelle) ; `/school` redirection prouvée.
+- Gouvernance simulée documentée page par page (inventaires mock dans les fiches security/privacy), sans nouveau chantier sécurité.
+- INT1/INT2 : toujours NOT TESTED — la session ouverte dans le profil Playwright de cette session est celle du Propriétaire école (demo.owner), pas du Super Admin (compte `owner-a@recette.test`, mot de passe distinct). Aucune action SaaS n'a été inventée ni rejouée.
+- Verdicts inchangés : Objectif 1 non atteint à 100 % ; Objectif 2 ~95 %.

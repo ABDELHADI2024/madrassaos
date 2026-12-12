@@ -25,3 +25,6 @@ Console SaaS : écoles, abonnements, plans, prospects, invitations propriétaire
 
 ## Verdict
 Fonctionnel pour son périmètre documenté ; écarts consignés dans `04-REGISTRE-ANOMALIES.md`.
+
+## Clôture définitive — session SA
+La session annoncée ouverte ne correspond pas au profil Playwright de cette session (session Propriétaire école active ; `/platform` redirige avec `platform_admin_required`). Tentative de connexion `owner-a@recette.test` avec le mot de passe démo école : refusée (mot de passe SA distinct, inconnu). INT1/INT2 restent NOT TESTED — intervention requise : ouvrir la session SA dans ce profil précis ou transmettre ses identifiants hors dépôt.

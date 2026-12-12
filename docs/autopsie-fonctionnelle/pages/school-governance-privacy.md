@@ -45,3 +45,6 @@ Navigation via l'app-shell de l'espace École (app-shell) ; les données provien
 
 ---
 *Source : `apps/web/src/app/school/governance/privacy/page.tsx` — fiche générée par extraction du code, vérifiée au crawl navigateur Lots 2-7.*
+
+## Résultat réel — clôture définitive (2026-12-12)
+MOCK-001 documenté : classifications/consentements/rétention/suppressions/droits simulés, bandeau démo affiché en réel. Aucun raccordement.

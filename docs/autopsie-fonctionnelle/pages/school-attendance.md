@@ -52,3 +52,6 @@ Navigation via l'app-shell de l'espace École (app-shell) ; les données provien
 
 ## Résultat réel — recette finale (2026-12-12)
 Test navigateur réel documenté dans RAPPORT-FINAL-SMS-FONCTIONNEL-001.md (parcours métier MISSION 04) et 08-PARCOURS-REELS.md.
+
+## Résultat réel — clôture définitive (2026-12-12)
+Appel UI PROUVÉ : statut present enregistré pour 2026-12-14 (base) ; justificatif accepté via formulaire (champs cachés).

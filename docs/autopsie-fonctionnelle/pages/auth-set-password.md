@@ -45,3 +45,6 @@ Navigation via l'app-shell de l'espace Authentification ; les données provienne
 
 ---
 *Source : `apps/web/src/app/auth/set-password/page.tsx` — fiche générée par extraction du code, vérifiée au crawl navigateur Lots 2-7.*
+
+## Résultat réel — clôture définitive (2026-12-12)
+Page atteinte et capturée en session connectée (redirection garde) — flip mot de passe non rejoué (comptes de recette).

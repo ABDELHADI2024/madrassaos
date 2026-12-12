@@ -51,3 +51,6 @@ Navigation via l'app-shell de l'espace École (app-shell) ; les données provien
 
 ---
 *Source : `apps/web/src/app/school/students/page.tsx` — fiche générée par extraction du code, vérifiée au crawl navigateur Lots 2-7.*
+
+## Résultat réel — clôture définitive (2026-12-12)
+Recherche UI PROUVÉE : q=Yasmine → 1 élève, Benali filtrée.

@@ -45,3 +45,6 @@ Navigation via l'app-shell de l'espace École (app-shell) ; les données provien
 
 ---
 *Source : `apps/web/src/app/school/governance/security/page.tsx` — fiche générée par extraction du code, vérifiée au crawl navigateur Lots 2-7.*
+
+## Résultat réel — clôture définitive (2026-12-12)
+MOCK-001 documenté : 7 alertes, 7 politiques, 5 demandes, accès sensibles — tableau inventaire mock, bandeau démo affiché en réel. Aucun raccordement (pas de chantier sécurité lancé).
