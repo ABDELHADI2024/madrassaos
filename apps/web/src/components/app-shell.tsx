@@ -103,7 +103,8 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
         { href: '/school/catalog', label: t.nav.catalog, icon: BookOpen },
         { href: '/school/workspace', label: 'Espace de gestion', icon: Building2 },
         { href: '/group', label: 'Groupe scolaire', icon: Layers },
-        { href: '/platform', label: 'Super Admin SaaS', icon: Shield },
+        { href: '/platform', label: 'Interface 1 — Super Admin SaaS', icon: Shield },
+        { href: '/platform/schools', label: 'Interface 2', icon: Building2 },
         { href: '/school/dashboard', label: t.nav.dashboard, icon: LayoutDashboard },
       ].sort((a, b) => a.label.localeCompare(b.label, 'fr')),
     },
@@ -219,7 +220,7 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
       <div className="px-4 pt-4"><input aria-label="Rechercher dans le menu" value={navQuery} onChange={e => setNavQuery(e.target.value)} placeholder={locale === 'ar' ? 'بحث' : locale === 'en' ? 'Find a page' : 'Rechercher une page'} className="horizon-nav-search" /></div>
       <nav aria-label="Navigation" className="flex-1 space-y-4 overflow-y-auto px-3 py-4">
         {navSections.map(section => {
-          let filteredItems = section.items.filter(item => (item.href !== "/platform" || session?.code === "platform") && item.href !== "/group" && (!item.href.startsWith("/portal/") || item.href === "/portal/" + session?.code) && item.label.toLocaleLowerCase(locale).includes(navQuery.toLocaleLowerCase(locale)));
+          let filteredItems = section.items.filter(item => (session?.code === "platform" ? item.href.startsWith("/platform") : !item.href.startsWith("/platform")) && item.href !== "/group" && (!item.href.startsWith("/portal/") || item.href === "/portal/" + session?.code) && item.label.toLocaleLowerCase(locale).includes(navQuery.toLocaleLowerCase(locale)));
 
           // Role-based section filtering
           const role = session?.code.toLowerCase();
