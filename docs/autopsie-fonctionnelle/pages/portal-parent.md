@@ -55,3 +55,6 @@ Navigation via l'app-shell de l'espace Portail Parent ; les données proviennent
 
 ---
 *Source : `apps/web/src/app/portal/parent/page.tsx` — fiche générée par extraction du code, vérifiée au crawl navigateur Lots 2-7.*
+
+## Résultat réel — recette finale (2026-12-12)
+Test navigateur réel documenté dans RAPPORT-FINAL-SMS-FONCTIONNEL-001.md (parcours métier MISSION 04) et 08-PARCOURS-REELS.md.

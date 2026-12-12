@@ -54,3 +54,6 @@ Navigation via l'app-shell de l'espace École (app-shell) ; les données provien
 
 ---
 *Source : `apps/web/src/app/school/communication/messages/page.tsx` — fiche générée par extraction du code, vérifiée au crawl navigateur Lots 2-7.*
+
+## Résultat réel — recette finale (2026-12-12)
+Test navigateur réel documenté dans RAPPORT-FINAL-SMS-FONCTIONNEL-001.md (parcours métier MISSION 04) et 08-PARCOURS-REELS.md.
