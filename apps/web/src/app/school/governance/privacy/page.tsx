@@ -178,6 +178,9 @@ export default function GovernancePrivacyPage() {
       <div>
         <h1 className="text-2xl font-bold text-slate-900">Confidentialité — Classification, Consentements, Rétention, Suppression & Droits</h1>
         <p className="text-sm text-slate-500">Gouvernance données complète : nomenclature, bases légales, calendrier suppression, journal effacements, exercice droits</p>
+        <p role="alert" className="mt-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+          Données de démonstration : cette page n’est pas encore raccordée à Supabase (aucune table support en DEV). Les compteurs ci-dessous sont fictifs.
+        </p>
       </div>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-4">

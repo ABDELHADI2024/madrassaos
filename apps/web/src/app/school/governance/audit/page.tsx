@@ -1,194 +1,166 @@
-'use client';
-
-import * as React from 'react';
+import { requireSchoolContext } from '@/lib/school-context';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Download, Filter, Search, AlertTriangle, CheckCircle, Clock, User } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
-interface AuditEntry {
-  id: string;
-  date: string;
-  action: string;
-  entity: string;
-  entityId: string;
-  actor: string;
-  actorRole: string;
-  details: string;
-  status: 'success' | 'failed' | 'pending';
-  ip?: string;
-}
+export const dynamic = 'force-dynamic';
 
-interface ValidationEntry {
-  id: string;
-  date: string;
-  type: string;
-  requester: string;
-  approver: string;
-  status: 'approved' | 'rejected' | 'pending';
-  details: string;
-}
+// Raccordée aux données réelles (MOCK-001) : journal `audit_logs` et
+// circuits `approval_requests` de l'établissement courant. Aucune donnée
+// simulée n'est affichée ; les listes vides sont celles de la base.
+export default async function GovernanceAuditPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ school?: string; q?: string }>;
+}) {
+  const q = await searchParams;
+  const ctx = await requireSchoolContext(q.school, undefined, 'read');
+  if (!ctx.school) return <p className="p-6">Aucun établissement accessible.</p>;
 
-const mockAuditLogs: AuditEntry[] = [
-  { id: 'aud-1', date: '2026-11-29 14:32', action: 'CREATE', entity: 'Position', entityId: 'pos-5', actor: 'admin@school.ma', actorRole: 'Super Admin', details: 'Création poste Caissier', status: 'success' },
-  { id: 'aud-2', date: '2026-11-29 14:28', action: 'UPDATE', entity: 'Role', entityId: 'role-acc', actor: 'owner@school.ma', actorRole: 'Propriétaire', details: 'Renommage Comptable → Trésorier (rev 1→2)', status: 'success' },
-  { id: 'aud-3', date: '2026-11-29 14:15', action: 'DELETE', entity: 'Position', entityId: 'pos-old', actor: 'admin@school.ma', actorRole: 'Super Admin', details: 'Suppression poste obsolète', status: 'success' },
-  { id: 'aud-4', date: '2026-11-29 13:45', action: 'LOGIN', entity: 'User', entityId: 'usr-1', actor: 'teacher@school.ma', actorRole: 'Enseignant', details: 'Connexion portail enseignant', status: 'success' },
-  { id: 'aud-5', date: '2026-11-29 13:30', action: 'APPROVE', entity: 'Invoice', entityId: 'inv-2026-045', actor: 'owner@school.ma', actorRole: 'Propriétaire', details: 'Validation facture mensualités', status: 'success' },
-  { id: 'aud-6', date: '2026-11-29 12:00', action: 'EXPORT', entity: 'Grades', entityId: 'bul-2026-T1', actor: 'director@school.ma', actorRole: 'Direction', details: 'Export bulletins T1 PDF', status: 'success' },
-  { id: 'aud-7', date: '2026-11-29 11:30', action: 'LOGIN_FAILED', entity: 'User', entityId: 'unknown', actor: 'unknown', actorRole: '—', details: 'Tentative connexion échouée (3 essais)', status: 'failed' },
-  { id: 'aud-8', date: '2026-11-28 16:20', action: 'UPDATE', entity: 'Student', entityId: 'stu-123', actor: 'secretary@school.ma', actorRole: 'Secrétariat', details: 'Modification coordonnées responsable', status: 'success' },
-];
+  const needle = (q.q ?? '').trim().toLowerCase();
+  const [{ data: logs }, { data: approvals }] = await Promise.all([
+    ctx.db
+      .from('audit_logs')
+      .select('id, domain, action_code, entity_type, entity_id, metadata, actor_user_id, created_at')
+      .eq('school_id', ctx.school.id)
+      .order('created_at', { ascending: false })
+      .limit(100),
+    ctx.db
+      .from('approval_requests')
+      .select('id, action_type, target_table, status, requester_user_id, approver_user_id, requested_at, decided_at')
+      .eq('school_id', ctx.school.id)
+      .order('requested_at', { ascending: false })
+      .limit(100),
+  ]);
 
-const mockValidations: ValidationEntry[] = [
-  { id: 'val-1', date: '2026-11-29 14:30', type: 'Facture élève', requester: 'Comptable', approver: 'Propriétaire', status: 'approved', details: 'Facture INV-2026-045 - 45 000 MAD' },
-  { id: 'val-2', date: '2026-11-29 13:15', type: 'Note élève', requester: 'Enseignant', approver: 'Directeur Études', status: 'pending', details: 'Saisie notes 3ème A - Mathématiques' },
-  { id: 'val-3', date: '2026-11-29 11:00', type: 'Demande congé', requester: 'Enseignant', approver: 'Directeur Général', status: 'rejected', details: 'Congé maladie - certificat manquant' },
-  { id: 'val-4', date: '2026-11-28 17:00', type: 'Paiement fournisseur', requester: 'Comptable', approver: 'Propriétaire', status: 'approved', details: 'Fournisseur Papeterie - 12 500 MAD' },
-  { id: 'val-5', date: '2026-11-28 15:30', type: 'Inscription élève', requester: 'Secrétariat', approver: 'Directeur Admissions', status: 'approved', details: 'Nouvelle inscription 6ème - Famille Alami' },
-];
+  const actorIds = [
+    ...new Set([
+      ...(logs ?? []).map((l) => l.actor_user_id).filter(Boolean),
+      ...(approvals ?? []).flatMap((a) => [a.requester_user_id, a.approver_user_id]).filter(Boolean),
+    ]),
+  ] as string[];
+  const { data: actors } = actorIds.length
+    ? await ctx.db.from('profiles').select('id, full_name, email').in('id', actorIds)
+    : { data: [] };
+  const actorName = new Map((actors ?? []).map((a) => [a.id, a.full_name ?? a.email ?? a.id]));
 
-export default function GovernanceAuditPage() {
-  const [auditFilter, setAuditFilter] = React.useState('');
-  const [auditStatusFilter, setAuditStatusFilter] = React.useState('all');
-  const [validationFilter, setValidationFilter] = React.useState('');
-
-  const filteredAudits = mockAuditLogs.filter(a => {
-    const matchesSearch = a.action.toLowerCase().includes(auditFilter.toLowerCase()) ||
-      a.entity.toLowerCase().includes(auditFilter.toLowerCase()) ||
-      a.actor.toLowerCase().includes(auditFilter.toLowerCase());
-    const matchesStatus = auditStatusFilter === 'all' || a.status === auditStatusFilter;
-    return matchesSearch && matchesStatus;
-  });
-
-  const filteredValidations = mockValidations.filter(v => 
-    v.type.toLowerCase().includes(validationFilter.toLowerCase()) ||
-    v.requester.toLowerCase().includes(validationFilter.toLowerCase()) ||
-    v.approver.toLowerCase().includes(validationFilter.toLowerCase())
+  const filteredLogs = (logs ?? []).filter(
+    (l) =>
+      !needle ||
+      `${l.action_code} ${l.entity_type} ${l.entity_id ?? ''} ${actorName.get(l.actor_user_id ?? '') ?? ''}`
+        .toLowerCase()
+        .includes(needle),
   );
+  const filteredApprovals = (approvals ?? []).filter(
+    (a) =>
+      !needle ||
+      `${a.action_type} ${a.target_table} ${actorName.get(a.requester_user_id ?? '') ?? ''}`
+        .toLowerCase()
+        .includes(needle),
+  );
+
+  const fmt = (iso: string | null) =>
+    iso ? new Date(iso).toLocaleString('fr-FR') : '—';
 
   return (
     <div className="mx-auto max-w-6xl space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-900">Historique organisationnel & Validations</h1>
-        <p className="text-sm text-slate-500">Journal d'audit immuable et historique des validations (séparation des tâches)</p>
+        <p className="text-sm text-slate-500">
+          Journal d’audit et circuits de validation réels de {ctx.school.commercial_name ?? ctx.school.name}.
+        </p>
       </div>
 
-      <Tabs defaultValue="audit" className="space-y-4">
-        <TabsList>
-          <TabsTrigger value="audit"><User className="mr-2 h-4 w-4" /> Journal d'audit ({mockAuditLogs.length})</TabsTrigger>
-          <TabsTrigger value="validations"><CheckCircle className="mr-2 h-4 w-4" /> Validations ({mockValidations.length})</TabsTrigger>
-        </TabsList>
+      <form method="get" className="flex gap-2">
+        <input type="hidden" name="school" value={ctx.school.id} />
+        <input
+          name="q"
+          defaultValue={q.q ?? ''}
+          placeholder="Rechercher action, entité, acteur..."
+          className="w-full max-w-xs rounded-md border px-3 py-2 text-sm"
+        />
+        <button className="rounded bg-slate-800 px-3 py-2 text-sm text-white">Filtrer</button>
+      </form>
 
-        <TabsContent value="audit">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle>Journal des actions (RLS protégé)</CardTitle>
-              <div className="flex items-center gap-2">
-                <Button variant="outline" size="sm"><Download className="mr-2 h-4 w-4" /> Export CSV</Button>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="flex flex-wrap gap-2">
-                <Input placeholder="Rechercher action, entité, acteur..." value={auditFilter} onChange={e => setAuditFilter(e.target.value)} className="max-w-xs" />
-                <Select value={auditStatusFilter} onValueChange={setAuditStatusFilter}>
-                  <SelectTrigger className="w-40"><SelectValue /></SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="all">Tous statuts</SelectItem>
-                    <SelectItem value="success">Succès</SelectItem>
-                    <SelectItem value="failed">Échec</SelectItem>
-                    <SelectItem value="pending">En attente</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="overflow-x-auto">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Date</TableHead>
-                      <TableHead>Action</TableHead>
-                      <TableHead>Entité</TableHead>
-                      <TableHead>Acteur</TableHead>
-                      <TableHead>Rôle</TableHead>
-                      <TableHead>Détails</TableHead>
-                      <TableHead>Statut</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {filteredAudits.map(a => (
-                      <TableRow key={a.id}>
-                        <TableCell className="font-mono text-xs">{a.date}</TableCell>
-                        <TableCell>
-                          <Badge variant={a.action.includes('FAILED') || a.action.includes('DELETE') ? 'destructive' : 'default'}>{a.action}</Badge>
-                        </TableCell>
-                        <TableCell>{a.entity} #{a.entityId}</TableCell>
-                        <TableCell>{a.actor}</TableCell>
-                        <TableCell className="text-slate-500 text-sm">{a.actorRole}</TableCell>
-                        <TableCell className="max-w-xs truncate">{a.details}</TableCell>
-                        <TableCell>
-                          <Badge variant={a.status === 'success' ? 'success' : a.status === 'failed' ? 'destructive' : 'secondary'}>
-                            {a.status === 'success' && <CheckCircle className="mr-1 h-3 w-3" />}
-                            {a.status === 'failed' && <AlertTriangle className="mr-1 h-3 w-3" />}
-                            {a.status === 'pending' && <Clock className="mr-1 h-3 w-3" />}
-                            {a.status.charAt(0).toUpperCase() + a.status.slice(1)}
-                          </Badge>
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
+      <Card>
+        <CardHeader>
+          <CardTitle>Journal des actions (RLS protégé)</CardTitle>
+          <CardDescription>{filteredLogs.length} entrée(s) — table `audit_logs`</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Date</TableHead>
+                  <TableHead>Action</TableHead>
+                  <TableHead>Entité</TableHead>
+                  <TableHead>Acteur</TableHead>
+                  <TableHead>Détails</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {filteredLogs.length === 0 && (
+                  <TableRow><TableCell colSpan={5}>Aucune entrée d’audit pour cet établissement.</TableCell></TableRow>
+                )}
+                {filteredLogs.map((l) => (
+                  <TableRow key={l.id}>
+                    <TableCell className="font-mono text-xs">{fmt(l.created_at)}</TableCell>
+                    <TableCell><Badge>{l.action_code}</Badge></TableCell>
+                    <TableCell>{l.entity_type}{l.entity_id ? ` #${String(l.entity_id).slice(0, 8)}` : ''}</TableCell>
+                    <TableCell>{l.actor_user_id ? (actorName.get(l.actor_user_id) ?? '—') : '—'}</TableCell>
+                    <TableCell className="max-w-xs truncate">
+                      {l.metadata && typeof l.metadata === 'object' ? JSON.stringify(l.metadata) : '—'}
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </CardContent>
+      </Card>
 
-        <TabsContent value="validations">
-          <Card>
-            <CardHeader>
-              <CardTitle>Historique des validations (séparation des tâches)</CardTitle>
-              <CardDescription>Demandeur ≠ Approbateur ≠ Exécutant — traçabilité complète</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <Input placeholder="Filtrer par type, demandeur, approbateur..." value={validationFilter} onChange={e => setValidationFilter(e.target.value)} className="max-w-xs" />
-              <div className="overflow-x-auto">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Date</TableHead>
-                      <TableHead>Type</TableHead>
-                      <TableHead>Demandeur</TableHead>
-                      <TableHead>Approbateur</TableHead>
-                      <TableHead>Statut</TableHead>
-                      <TableHead>Détails</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {filteredValidations.map(v => (
-                      <TableRow key={v.id}>
-                        <TableCell className="font-mono text-xs">{v.date}</TableCell>
-                        <TableCell>{v.type}</TableCell>
-                        <TableCell>{v.requester}</TableCell>
-                        <TableCell>{v.approver}</TableCell>
-                        <TableCell>
-                          <Badge variant={v.status === 'approved' ? 'success' : v.status === 'rejected' ? 'destructive' : 'secondary'}>
-                            {v.status === 'pending' && <Clock className="mr-1 h-3 w-3" />}
-                            {v.status.charAt(0).toUpperCase() + v.status.slice(1)}
-                          </Badge>
-                        </TableCell>
-                        <TableCell className="max-w-xs truncate">{v.details}</TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
+      <Card>
+        <CardHeader>
+          <CardTitle>Historique des validations (séparation des tâches)</CardTitle>
+          <CardDescription>Demandeur ≠ Approbateur — table `approval_requests`</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="overflow-x-auto">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Demandée le</TableHead>
+                  <TableHead>Type</TableHead>
+                  <TableHead>Demandeur</TableHead>
+                  <TableHead>Approbateur</TableHead>
+                  <TableHead>Statut</TableHead>
+                  <TableHead>Décidée le</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {filteredApprovals.length === 0 && (
+                  <TableRow><TableCell colSpan={6}>Aucune demande de validation.</TableCell></TableRow>
+                )}
+                {filteredApprovals.map((a) => (
+                  <TableRow key={a.id}>
+                    <TableCell className="font-mono text-xs">{fmt(a.requested_at)}</TableCell>
+                    <TableCell>{a.action_type} ({a.target_table})</TableCell>
+                    <TableCell>{actorName.get(a.requester_user_id ?? '') ?? '—'}</TableCell>
+                    <TableCell>{a.approver_user_id ? (actorName.get(a.approver_user_id) ?? '—') : '—'}</TableCell>
+                    <TableCell>
+                      <Badge variant={a.status === 'approved' ? 'success' : a.status === 'rejected' ? 'destructive' : 'secondary'}>
+                        {a.status}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="font-mono text-xs">{fmt(a.decided_at)}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
+        </CardContent>
+      </Card>
     </div>
   );
 }
