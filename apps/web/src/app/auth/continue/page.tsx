@@ -11,6 +11,7 @@ export default async function ContinuePage() {
   if (!session) redirect('/auth/login');
   if (session.code === 'platform') redirect('/platform');
   if (['teacher', 'parent', 'student'].includes(session.code)) redirect('/portal/' + session.code);
+  if (session.code.startsWith('group_')) redirect('/group');
 
   if (session.code === 'unknown') {
     const db = await createSupabaseServerClient();

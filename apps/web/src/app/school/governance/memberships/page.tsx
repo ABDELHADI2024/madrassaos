@@ -56,8 +56,7 @@ export default async function MembershipsPage({
     const { data: roles } = await db
       .from('school_roles')
       .select('id,code,label')
-      .eq('school_id', school.id)
-      .eq('is_active', true);
+      .eq('school_id', school.id);
 
     const { data: classes } = await db
       .from('classes')
