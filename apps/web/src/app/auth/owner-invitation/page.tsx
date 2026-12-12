@@ -10,17 +10,15 @@ export default async function OwnerInvitationPage({
   const parsed = z.string().uuid().safeParse((params.school_id ?? '').trim());
   const error = (params.error ?? '').trim();
 
-  const target = new URL('/auth/accept-invitation', 'http://localhost');
+  const target = new URLSearchParams();
   if (parsed.success) {
-    target.searchParams.set('school_id', parsed.data);
+    target.set('school_id', parsed.data);
   }
 
   if (error !== '') {
-    target.searchParams.set(
-      'error',
-      error === 'expired' ? 'INVITATION_EXPIRED' : 'RPC_ERROR'
-    );
+    target.set('error', error === 'expired' ? 'INVITATION_EXPIRED' : 'RPC_ERROR');
   }
 
-  redirect(target.toString());
+  const qs = target.toString();
+  redirect(qs ? `/auth/accept-invitation?${qs}` : '/auth/accept-invitation');
 }
