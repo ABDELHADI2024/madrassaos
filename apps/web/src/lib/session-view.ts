@@ -70,7 +70,14 @@ export async function getSessionView(selectedSchoolId?: string) {
   };
   const code = isAdmin ? 'platform' : isOwner ? 'owner' : (school && !schools.error && !memberships.error ? (role?.code ?? groupRoleCode ?? 'unknown') : (groupRoleCode ?? 'unknown'));
 
+  // SF003-L05 : groupes de contenus configurés pour le rôle de l'utilisateur
+  const { data: featureGroupRows } = role && schoolId
+    ? await db.from('role_feature_groups').select('feature_group_code').eq('school_id', schoolId).eq('role_id', role.id)
+    : { data: [] as { feature_group_code: string }[] };
+  const featureGroups = (featureGroupRows ?? []).map((r) => r.feature_group_code);
+
   return {
+    featureGroups,
     name: profile.data?.full_name || user.email || 'Compte',
     schoolId,
     diagnostics,

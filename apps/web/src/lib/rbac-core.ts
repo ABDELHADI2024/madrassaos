@@ -27,6 +27,8 @@ export function computeEffectivePermissions(params: {
   now?: Date;
   userRole?: string | null;
   schoolId?: string;
+  /** SF003-L05 : refus explicites (role_permissions.effect='deny') — ils priment sur les autorisations du même rôle. */
+  deniedPermissions?: string[];
 }): EffectivePermissionsResult {
   // Fixed: If user is director, grant default module permissions
   const directorPermissions = new Set<string>();
@@ -76,6 +78,10 @@ export function computeEffectivePermissions(params: {
       }
       perms.add(trimmed);
     }
+  }
+
+  for (const denied of params.deniedPermissions ?? []) {
+    perms.delete(denied);
   }
 
   return {

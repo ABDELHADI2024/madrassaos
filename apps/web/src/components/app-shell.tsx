@@ -30,6 +30,7 @@ import {
   Bus,
   Shield,
   UserCog,
+  LayoutGrid,
 } from 'lucide-react';
 import { cn } from '@sms-pro/ui';
 import { useApp } from './app-provider';
@@ -168,6 +169,7 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
         { href: '/school/governance/memberships', label: 'Membres & Affectations', icon: Users },
         { href: '/school/governance/delegations', label: 'Délégations', icon: Shield },
         { href: '/school/governance/approvals', label: 'Circuits validation', icon: ClipboardList },
+        { href: '/school/governance/features', label: 'Catalogue & fonctionnalités', icon: LayoutGrid },
       ],
     },
     {
@@ -274,11 +276,32 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
         {navSections.map(section => {
           let filteredItems = section.items.filter(item => (session?.code === "platform" ? item.href.startsWith("/platform") : !item.href.startsWith("/platform")) && item.href !== "/group" && (!item.href.startsWith("/portal/") || item.href === "/portal/" + session?.code) && item.label.toLocaleLowerCase(locale).includes(navQuery.toLocaleLowerCase(locale)));
 
-          // Role-based section filtering
-          const role = session?.code.toLowerCase();
-          const visibleForRole = role ? (roleBasedSections as Record<string, string[]>)[role] : undefined;
-          if (visibleForRole && !visibleForRole.includes(section.label)) {
-            filteredItems = [];
+          // SF003-L05 : groupes de contenus configurés en base (prioritaires sur le filtrage par code de rôle)
+          const sectionGroupCode: Record<string, string> = {
+            'Général': 'general',
+            'Gouvernance': 'gouvernance',
+            'Pédagogie': 'pedagogie',
+            'Vie Scolaire': 'vie-scolaire',
+            'Finance Scolaire': 'finance',
+            'Services & Logistique': 'services',
+            'Communication': 'communication',
+            'Ressources Humaines': 'rh',
+            'Massar & Documents': 'documents',
+            'Portails': 'portails',
+            'Paramètres': 'parametres',
+          };
+          const configuredGroups = (session as { featureGroups?: string[] })?.featureGroups;
+          if (configuredGroups && configuredGroups.length > 0 && session?.code !== 'platform') {
+            if (!configuredGroups.includes(sectionGroupCode[section.label] ?? '')) {
+              filteredItems = [];
+            }
+          } else {
+            // Role-based section filtering (repli historique)
+            const role = session?.code.toLowerCase();
+            const visibleForRole = role ? (roleBasedSections as Record<string, string[]>)[role] : undefined;
+            if (visibleForRole && !visibleForRole.includes(section.label)) {
+              filteredItems = [];
+            }
           }
 
           return { ...section, items: filteredItems };
