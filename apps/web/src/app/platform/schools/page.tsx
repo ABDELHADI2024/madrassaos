@@ -1,27 +1,16 @@
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { PLATFORM_SWITCHES } from '@sms-pro/types';
-import { formatMoneyCents } from '@sms-pro/ui';
-import { computePlatformKpis, filterAndPaginateSchools } from '@/lib/platform-utils';
+import { filterAndPaginateSchools } from '@/lib/platform-utils';
 import {
   createPlatformSchool,
   togglePlatformSchoolStatus,
   updateSchoolEnabledModules,
-  createSaasSubscription,
-  recordSaasPayment,
-  updateProspectStage,
-  updateSaasProspectDetails,
-  createSaasProspect,
   activatePlatformSchool,
   prepareOwnerInvitation,
   sendOwnerInvitation,
   revokeOwnerInvitation,
-  createCommercialAgreement,
-  validateCommercialAgreement,
-  convertProspectToSchool,
-  createSchoolGroup,
   assignSchoolToGroup,
-  updateSupportTicketStatus,
 } from '../actions';
 
 export const dynamic = 'force-dynamic';
@@ -49,57 +38,13 @@ export default async function PlatformPage({
   const admin = await db.rpc('is_platform_admin');
   if (admin.error || admin.data !== true) redirect('/school/dashboard');
 
-  const [
-    { data: schools },
-    { data: plans },
-    { data: subscriptions },
-    { data: invoices },
-    { data: prospects },
-    { data: tickets },
-    { data: agreements },
-    { data: invitations },
-    { data: schoolGroups },
-  ] = await Promise.all([
+  const [{ data: schools }, { data: invitations }, { data: schoolGroups }] = await Promise.all([
     db.from('schools').select('id, name, commercial_name, code, city, status, is_active, group_id, enabled_modules, created_at').order('created_at', { ascending: false }),
-    db.from('saas_plans').select('id, code, name, price_cents, is_trial_plan, included_modules').order('price_cents'),
-    db.from('saas_subscriptions').select('id, school_id, plan_id, status, starts_on, ends_on').order('created_at', { ascending: false }),
-    db.from('saas_invoices').select('id, school_id, invoice_number, amount_cents, paid_cents, status, period_start, period_end').order('created_at', { ascending: false }),
-    db.from('saas_prospects').select('id, school_name, contact_name, contact_email, contact_phone, city, notes, stage, created_at').order('created_at', { ascending: false }),
-    db.from('saas_support_tickets').select('id, school_id, subject, priority, status, created_at').order('created_at', { ascending: false }),
-    db.from('saas_commercial_agreements').select('id, reference, prospect_id, school_id, plan_id, currency_code, agreed_amount_cents, status, starts_on, ends_on').order('created_at', { ascending: false }),
     db.from('saas_owner_invitations').select('id, school_id, email, first_name, last_name, status, resend_count, expires_at').order('created_at', { ascending: false }),
     db.from('school_groups').select('id, code, name, created_at').order('name'),
   ]);
-
-  const kpis = computePlatformKpis({
-    schools: schools ?? [],
-    subscriptions: subscriptions ?? [],
-    invoices: invoices ?? [],
-    tickets: tickets ?? [],
-  });
-  const activeSchools = kpis.activeSchools;
-  const trialSubs = kpis.trialSubs;
-  const totalSaasPaidCents = kpis.totalSaasPaidCents;
-  const openTickets = kpis.openTickets;
-  const pagedSchools = filterAndPaginateSchools(schools ?? [], {
-    query: q.schoolQuery,
-    status: q.schoolStatus,
-    page: Number(q.page) || 1,
-    pageSize: 10,
-  });
-  const schoolNameMap = new Map((schools ?? []).map((s) => [s.id, s.commercial_name ?? s.name]));
-  const prospectQuery = (q.prospect ?? '').trim().toLocaleLowerCase('fr');
-  const prospectStage = q.stage ?? '';
-  const filteredProspects = (prospects ?? []).filter((p) => {
-    const matchesText = !prospectQuery || [p.school_name, p.contact_name, p.contact_email, p.city]
-      .some((value) => (value ?? '').toLocaleLowerCase('fr').includes(prospectQuery));
-    const matchesStage = !prospectStage || p.stage === prospectStage;
-    return matchesText && matchesStage;
-  });
-
-  const validatedAgreements = (agreements ?? []).filter((a) => a.status === 'validated');
+  const pagedSchools = filterAndPaginateSchools(schools ?? [], { query: q.schoolQuery, status: q.schoolStatus, page: Number(q.page) || 1, pageSize: 10 });
   const input = 'w-full rounded-lg border border-[#DCE4ED] px-3 py-2 text-sm';
-
   return (
     <div className="mx-auto max-w-7xl space-y-6">
       <h1 className="text-2xl font-bold text-[#10243A]">Interface 2</h1>
