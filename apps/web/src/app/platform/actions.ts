@@ -125,6 +125,22 @@ export async function createPlatformSchool(formData: FormData) {
   redirect(dest(formData) + '?saved=school');
 }
 
+// INT2-013 : les RPC renvoient des codes techniques (OPENING_APPROVAL_REQUIRED,
+// VALIDATED_AGREEMENT_REQUIRED...) exposes tels quels en URL par les actions
+// statut/modules. Traduction FR stricte, message d'origine conserve en dernier
+// recours pour ne jamais masquer la cause racine.
+function friendlyStatusError(message: string): string {
+  if (message.includes('OPENING_APPROVAL_REQUIRED'))
+    return 'Approbation d\u2019ouverture requise : faire valider l\u2019ouverture par l\u2019établissement (propriétaire/directeur) avant activation';
+  if (message.includes('VALIDATED_AGREEMENT_REQUIRED'))
+    return 'Accord commercial validé requis : créer et valider un accord en Interface 1 avant de modifier les modules';
+  if (message.includes('FORBIDDEN'))
+    return 'Accès réservé au Super Admin';
+  if (message.includes('MFA_REQUIRED') || message.includes('AAL2'))
+    return 'Vérification MFA (AAL2) requise pour cette opération';
+  return message;
+}
+
 export async function togglePlatformSchoolStatus(formData: FormData) {
   const { db } = await requirePlatformAdmin();
 
@@ -144,7 +160,7 @@ export async function togglePlatformSchoolStatus(formData: FormData) {
   });
 
   if (error) {
-    redirect(dest(formData) + '?error=' + encodeURIComponent(error.message));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(friendlyStatusError(error.message)));
   }
 
   revalidatePath('/platform');
@@ -167,7 +183,7 @@ export async function activatePlatformSchool(formData: FormData) {
   });
 
   if (error) {
-    redirect(dest(formData) + '?error=' + encodeURIComponent(error.message));
+    redirect(dest(formData) + '?error=' + encodeURIComponent(friendlyStatusError(error.message)));
   }
 
   revalidatePath('/platform');
@@ -184,7 +200,7 @@ export async function updateSchoolEnabledModules(formData: FormData) {
   }
   const modules = normalizePlatformModules(formData.getAll('modules').map(String));
   const { error } = await db.rpc('saas_update_school_modules', { p_school_id: schoolId, p_modules: modules });
-  if (error) redirect(dest(formData) + '?error=' + encodeURIComponent(error.message));
+  if (error) redirect(dest(formData) + '?error=' + encodeURIComponent(friendlyStatusError(error.message)));
 
   await recordCriticalAudit(db, {
     school_id: schoolId,
