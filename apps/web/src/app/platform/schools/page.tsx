@@ -2,6 +2,7 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { PLATFORM_SWITCHES } from '@sms-pro/types';
 import { filterAndPaginateSchools } from '@/lib/platform-utils';
+import { ConfirmSubmitButton } from '@/components/confirm-submit-button';
 import {
   createPlatformSchool,
   togglePlatformSchoolStatus,
@@ -44,6 +45,7 @@ export default async function PlatformPage({
     db.from('school_groups').select('id, code, name, created_at').order('name'),
   ]);
   const pagedSchools = filterAndPaginateSchools(schools ?? [], { query: q.schoolQuery, status: q.schoolStatus, page: Number(q.page) || 1, pageSize: 10 });
+  const STATUS_LABELS = { draft: 'Brouillon', trial: 'Essai', active: 'Actif', suspended: 'Suspendu', archived: 'Archivé' } as const;
   const input = 'w-full rounded-lg border border-[#DCE4ED] px-3 py-2 text-sm';
   return (
     <div className="mx-auto max-w-7xl space-y-6">
@@ -51,7 +53,7 @@ export default async function PlatformPage({
       <p>Gestion des écoles et activation des modules</p>
       {q.saved && <p role="status">Opération enregistrée ({q.saved}).</p>}
       {q.error && <p role="alert">Erreur : {q.error}</p>}
-        <form action={createPlatformSchool} className="space-y-3 rounded-xl border border-[#DCE4ED] bg-white p-5">
+        <form action={createPlatformSchool} className="space-y-3 rounded-xl border border-[#DCE4ED] bg-white p-5"><input type="hidden" name="next" value="/platform/schools" />
           <h2 className="text-lg font-semibold text-[#10243A]">Nouvel Établissement (brouillon)</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             <label className="block text-xs font-medium">Nom<input required name="name" className={input} placeholder="École Horizon" /></label>
@@ -78,8 +80,8 @@ export default async function PlatformPage({
             />
             <select name="schoolStatus" defaultValue={q.schoolStatus} className="rounded border border-[#DCE4ED] px-2 py-1 text-xs">
               <option value="">Tous les statuts</option>
-              {['draft', 'trial', 'active', 'suspended', 'archived'].map((st) => (
-                <option key={st} value={st}>{st}</option>
+              {([['draft','Brouillon'],['trial','Essai'],['active','Actif'],['suspended','Suspendu'],['archived','Archivé']] as [string,string][]).map(([st, label]) => (
+                <option key={st} value={st}>{label}</option>
               ))}
             </select>
             <button type="submit" className="rounded bg-[#10243A] px-2.5 py-1 text-xs font-semibold text-white">
@@ -97,10 +99,10 @@ export default async function PlatformPage({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="font-semibold text-[#10243A]">{s.commercial_name ?? s.name} <span className="text-xs text-slate-500">({s.code})</span></p>
-                    <p className="text-xs text-slate-500">{s.city ?? '—'} · Statut : <span className="font-semibold">{s.status}</span></p>
+                    <p className="text-xs text-slate-500">{s.city ?? '—'} · Statut : <span className="font-semibold">{{draft:'Brouillon',trial:'Essai',active:'Actif',suspended:'Suspendu',archived:'Archivé'}[s.status as keyof typeof STATUS_LABELS] ?? s.status}</span></p>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    <form action={assignSchoolToGroup} className="flex items-center gap-1">
+                    <form action={assignSchoolToGroup} className="flex items-center gap-1"><input type="hidden" name="next" value="/platform/schools" />
                       <input type="hidden" name="school_id" value={s.id} />
                       <select
                         name="group_id"
@@ -120,7 +122,7 @@ export default async function PlatformPage({
                       </button>
                     </form>
                     {s.status !== 'active' && (
-                      <form action={activatePlatformSchool}>
+                      <form action={activatePlatformSchool}><input type="hidden" name="next" value="/platform/schools" />
                         <input type="hidden" name="school_id" value={s.id} />
                         <button type="submit" className="rounded bg-[#087F78] px-3 py-1.5 text-xs font-semibold text-white">
                           {s.status === 'suspended' ? 'Vérifier & réactiver' : 'Vérifier & activer'}
@@ -128,18 +130,18 @@ export default async function PlatformPage({
                       </form>
                     )}
                     {s.status === 'active' && (
-                      <form action={togglePlatformSchoolStatus}>
+                      <form action={togglePlatformSchoolStatus}><input type="hidden" name="next" value="/platform/schools" />
                         <input type="hidden" name="school_id" value={s.id} />
                         <input type="hidden" name="next_status" value="suspended" />
-                        <button type="submit" className="rounded border border-[#DCE4ED] bg-white px-3 py-1.5 text-xs font-semibold text-[#10243A]">
+                        <ConfirmSubmitButton message="Suspendre cet établissement ? Les utilisateurs ne pourront plus se connecter." className="rounded border border-[#DCE4ED] bg-white px-3 py-1.5 text-xs font-semibold text-[#10243A]">
                           Suspendre
-                        </button>
+                        </ConfirmSubmitButton>
                       </form>
                     )}
                   </div>
                 </div>
 
-                <form action={updateSchoolEnabledModules} className="space-y-2">
+                <form action={updateSchoolEnabledModules} className="space-y-2"><input type="hidden" name="next" value="/platform/schools" />
                   <input type="hidden" name="school_id" value={s.id} />
                   <div className="grid gap-1.5 sm:grid-cols-3 lg:grid-cols-5">
                     {PLATFORM_SWITCHES.map((sw) => (
@@ -157,7 +159,7 @@ export default async function PlatformPage({
 
                 {canInvite && (
                   <div className="space-y-2">
-                    <form action={prepareOwnerInvitation} className="grid gap-2 rounded-lg border border-[#DCE4ED] bg-white p-3 sm:grid-cols-2 lg:grid-cols-4">
+                    <form action={prepareOwnerInvitation} className="grid gap-2 rounded-lg border border-[#DCE4ED] bg-white p-3 sm:grid-cols-2 lg:grid-cols-4"><input type="hidden" name="next" value="/platform/schools" />
                       <input type="hidden" name="school_id" value={s.id} />
                       <label className="text-xs font-medium">Prénom<input required name="first_name" className={input} /></label>
                       <label className="text-xs font-medium">Nom<input required name="last_name" className={input} /></label>
@@ -175,7 +177,7 @@ export default async function PlatformPage({
                         </span>
                         <div className="flex flex-wrap gap-1.5">
                           {(inv.status === 'pending' || inv.status === 'sent' || inv.status === 'expired') && (
-                            <form action={sendOwnerInvitation}>
+                            <form action={sendOwnerInvitation}><input type="hidden" name="next" value="/platform/schools" />
                               <input type="hidden" name="school_id" value={s.id} />
                               <input type="hidden" name="email" value={inv.email} />
                               <input type="hidden" name="resend" value={inv.status === 'pending' ? 'false' : 'true'} />
@@ -185,12 +187,12 @@ export default async function PlatformPage({
                             </form>
                           )}
                           {inv.status !== 'accepted' && inv.status !== 'revoked' && (
-                            <form action={revokeOwnerInvitation}>
+                            <form action={revokeOwnerInvitation}><input type="hidden" name="next" value="/platform/schools" />
                               <input type="hidden" name="school_id" value={s.id} />
                               <input type="hidden" name="email" value={inv.email} />
-                              <button type="submit" className="rounded border border-red-200 px-2.5 py-1 text-red-700">
+                              <ConfirmSubmitButton message="Révoquer cette invitation propriétaire ?" className="rounded border border-red-200 px-2.5 py-1 text-red-700">
                                 Révoquer
-                              </button>
+                              </ConfirmSubmitButton>
                             </form>
                           )}
                         </div>
@@ -200,7 +202,21 @@ export default async function PlatformPage({
                 )}
               </div>
             );
-          })}
+                    })}
+          {pagedSchools.items.length === 0 && (
+            <p className="rounded-lg border border-[#DCE4ED] bg-white p-4 text-sm text-slate-500">Aucun établissement ne correspond à ces critères.</p>
+          )}
+          {pagedSchools.totalPages > 1 && (
+            <nav className="flex items-center gap-2 text-xs" aria-label="Pagination des établissements">
+              {pagedSchools.page > 1 && (
+                <a className="rounded border border-[#DCE4ED] bg-white px-2.5 py-1" href={`/platform/schools?schoolQuery=${encodeURIComponent(q.schoolQuery ?? '')}&schoolStatus=${encodeURIComponent(q.schoolStatus ?? '')}&page=${pagedSchools.page - 1}`}>Précédent</a>
+              )}
+              <span>Page {pagedSchools.page} / {pagedSchools.totalPages}</span>
+              {pagedSchools.page < pagedSchools.totalPages && (
+                <a className="rounded border border-[#DCE4ED] bg-white px-2.5 py-1" href={`/platform/schools?schoolQuery=${encodeURIComponent(q.schoolQuery ?? '')}&schoolStatus=${encodeURIComponent(q.schoolStatus ?? '')}&page=${pagedSchools.page + 1}`}>Suivant</a>
+              )}
+            </nav>
+          )}
         </div>
       </section>
     </div>
