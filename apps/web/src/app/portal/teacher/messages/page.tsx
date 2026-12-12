@@ -22,7 +22,7 @@ export default async function TeacherMessagesPage({
   const [{ data: members }, { data: messages }] = await Promise.all([
     ctx.db
       .from('memberships')
-      .select('user_id, profiles!inner(id, full_name, email), school_roles!memberships_role_id_fkey!inner(name)')
+      .select('user_id, profiles!inner(id, full_name, email), school_roles!memberships_role_id_fkey!inner(label)')
       .eq('school_id', schoolId)
       .eq('status', 'active')
       .neq('user_id', ctx.user.id)
@@ -62,7 +62,7 @@ export default async function TeacherMessagesPage({
               const r = Array.isArray(m.school_roles) ? m.school_roles[0] : m.school_roles;
               return (
                 <option key={m.user_id} value={m.user_id}>
-                  {p?.full_name || p?.email || m.user_id} ({r?.name ?? 'Membre'})
+                  {p?.full_name || p?.email || m.user_id} ({(r as { label?: string } | undefined)?.label ?? 'Membre'})
                 </option>
               );
             })}
