@@ -1,0 +1,674 @@
+{
+ "summary": {
+  "A_ANALYSER_DAVANTAGE": 17,
+  "EFFETS_PARTIELS": 9,
+  "MANQUANTE_ET_NECESSAIRE": 4,
+  "EFFETS_PRESENTS_HISTORIQUE_DIVERGENT": 9,
+  "DANGEREUSE": 3
+ },
+ "detail": {
+  "20261202220000": {
+   "files": [
+    "20261202220000_harden_legacy_secdef_search_path.sql"
+   ],
+   "cat": "A_ANALYSER_DAVANTAGE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261202221607": {
+   "files": [
+    "20261202221607_sms_bug011_invoice_label_tour15.sql"
+   ],
+   "cat": "EFFETS_PARTIELS",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [
+    "sms_create_school_invoice"
+   ],
+   "funcsPresent": [
+    "sms_create_school_invoice"
+   ],
+   "alters": 1
+  },
+  "20261202230000": {
+   "files": [
+    "20261202230000_lock_fee_types_direct_writes.sql"
+   ],
+   "cat": "A_ANALYSER_DAVANTAGE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261202231000": {
+   "files": [
+    "20261202231000_bug009_bug010_admissions_tasks.sql"
+   ],
+   "cat": "A_ANALYSER_DAVANTAGE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261202232000": {
+   "files": [
+    "20261202232000_bug013_parent_visibility.sql"
+   ],
+   "cat": "A_ANALYSER_DAVANTAGE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261202233000": {
+   "files": [
+    "20261202233000_bug010_bug013_fix_v2.sql"
+   ],
+   "cat": "EFFETS_PARTIELS",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [
+    "sms_guard_task_assignee_update"
+   ],
+   "funcsPresent": [
+    "sms_guard_task_assignee_update"
+   ],
+   "alters": 0
+  },
+  "20261202234000": {
+   "files": [
+    "20261202234000_bug010_assignee_select.sql"
+   ],
+   "cat": "A_ANALYSER_DAVANTAGE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261203000000": {
+   "files": [
+    "20261203000000_p1_cash_reconciliation.sql",
+    "20261203000000_sms_finance_reversal_cancel.sql"
+   ],
+   "cat": "EFFETS_PARTIELS",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [
+    "sms_prevent_payment_on_closed_register",
+    "sms_record_school_payment",
+    "sms_close_school_cash_register",
+    "sms_reverse_school_payment",
+    "sms_cancel_school_invoice"
+   ],
+   "funcsPresent": [
+    "sms_prevent_payment_on_closed_register",
+    "sms_record_school_payment",
+    "sms_close_school_cash_register",
+    "sms_reverse_school_payment",
+    "sms_cancel_school_invoice"
+   ],
+   "alters": 2
+  },
+  "20261203010000": {
+   "files": [
+    "20261203010000_invoice_status_add_overdue.sql"
+   ],
+   "cat": "EFFETS_PARTIELS",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [
+    "sms_mark_overdue_school_invoices"
+   ],
+   "funcsPresent": [
+    "sms_mark_overdue_school_invoices"
+   ],
+   "alters": 0
+  },
+  "20261203011000": {
+   "files": [
+    "20261203011000_sms_mark_overdue_school_invoices.sql"
+   ],
+   "cat": "A_ANALYSER_DAVANTAGE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261203012000": {
+   "files": [
+    "20261203012000_sms_mark_overdue_v2.sql"
+   ],
+   "cat": "A_ANALYSER_DAVANTAGE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261203013000": {
+   "files": [
+    "20261203013000_notif_boundary_owner_fix.sql",
+    "20261203013000_notif_owner_policy_fix.sql"
+   ],
+   "cat": "MANQUANTE_ET_NECESSAIRE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [
+    "v"
+   ],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261203014000": {
+   "files": [
+    "20261203014000_v4_roles_policy_wrapper.sql"
+   ],
+   "cat": "A_ANALYSER_DAVANTAGE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261203015000": {
+   "files": [
+    "20261203015000_notif_read_v4.sql"
+   ],
+   "cat": "A_ANALYSER_DAVANTAGE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261203040000": {
+   "files": [
+    "20261203040000_harden_remaining_secdef_functions.sql"
+   ],
+   "cat": "A_ANALYSER_DAVANTAGE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261206000001": {
+   "files": [
+    "20261206000001_membership_convergence_security_p0.sql"
+   ],
+   "cat": "MANQUANTE_ET_NECESSAIRE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [
+    "get_canonical_membership",
+    "audit_membership_change"
+   ],
+   "funcsPresent": [],
+   "alters": 1
+  },
+  "20261206120000": {
+   "files": [
+    "20261206120000_lot02_security_hardening.sql"
+   ],
+   "cat": "MANQUANTE_ET_NECESSAIRE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [
+    "v"
+   ],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261207000002": {
+   "files": [
+    "20261207000002_lot05_school_group_governance.sql"
+   ],
+   "cat": "EFFETS_PRESENTS_HISTORIQUE_DIVERGENT",
+   "tablesCreated": [
+    "group_memberships",
+    "group_school_links",
+    "group_policy_overrides"
+   ],
+   "tablesPresent": [
+    "group_memberships",
+    "group_school_links",
+    "group_policy_overrides"
+   ],
+   "funcsCreated": [
+    "has_group_access",
+    "is_group_owner",
+    "request_group_school_link",
+    "decide_group_school_link",
+    "get_group_consolidated_kpis"
+   ],
+   "funcsPresent": [
+    "has_group_access",
+    "is_group_owner",
+    "request_group_school_link",
+    "decide_group_school_link",
+    "get_group_consolidated_kpis"
+   ],
+   "alters": 3
+  },
+  "20261207000003": {
+   "files": [
+    "20261207000003_lot07_pedagogy_exams_programmes_conflicts.sql"
+   ],
+   "cat": "EFFETS_PRESENTS_HISTORIQUE_DIVERGENT",
+   "tablesCreated": [
+    "exam_sessions",
+    "exams",
+    "exam_summons",
+    "exam_seating",
+    "programmes",
+    "learning_objectives",
+    "student_objective_progress"
+   ],
+   "tablesPresent": [
+    "exam_sessions",
+    "exams",
+    "exam_summons",
+    "exam_seating",
+    "programmes",
+    "learning_objectives",
+    "student_objective_progress"
+   ],
+   "funcsCreated": [
+    "detect_timetable_conflicts",
+    "tg_prevent_timetable_conflicts"
+   ],
+   "funcsPresent": [
+    "detect_timetable_conflicts",
+    "tg_prevent_timetable_conflicts"
+   ],
+   "alters": 7
+  },
+  "20261207000008": {
+   "files": [
+    "20261207000008_lot08_finance_cash_reconciliation.sql"
+   ],
+   "cat": "EFFETS_PRESENTS_HISTORIQUE_DIVERGENT",
+   "tablesCreated": [
+    "school_credit_counters"
+   ],
+   "tablesPresent": [
+    "school_credit_counters"
+   ],
+   "funcsCreated": [
+    "sms_prevent_payment_on_closed_register",
+    "sms_create_school_invoice",
+    "sms_generate_schedule_invoices",
+    "sms_cancel_school_invoice",
+    "sms_create_school_credit_note",
+    "sms_mark_overdue_school_invoices",
+    "sms_record_school_payment",
+    "sms_reverse_school_payment",
+    "sms_close_school_cash_register",
+    "sms_create_school_expense",
+    "sms_approve_school_expense",
+    "sms_reject_school_expense",
+    "sms_pay_school_expense"
+   ],
+   "funcsPresent": [
+    "sms_prevent_payment_on_closed_register",
+    "sms_create_school_invoice",
+    "sms_generate_schedule_invoices",
+    "sms_cancel_school_invoice",
+    "sms_create_school_credit_note",
+    "sms_mark_overdue_school_invoices",
+    "sms_record_school_payment",
+    "sms_reverse_school_payment",
+    "sms_close_school_cash_register",
+    "sms_create_school_expense",
+    "sms_approve_school_expense",
+    "sms_reject_school_expense",
+    "sms_pay_school_expense"
+   ],
+   "alters": 4
+  },
+  "20261207000009": {
+   "files": [
+    "20261207000009_lot09_parent_portal.sql"
+   ],
+   "cat": "EFFETS_PRESENTS_HISTORIQUE_DIVERGENT",
+   "tablesCreated": [
+    "parent_authorizations"
+   ],
+   "tablesPresent": [
+    "parent_authorizations"
+   ],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 1
+  },
+  "20261207000010": {
+   "files": [
+    "20261207000010_lot10_teacher_student_portals.sql"
+   ],
+   "cat": "EFFETS_PRESENTS_HISTORIQUE_DIVERGENT",
+   "tablesCreated": [
+    "student_requests"
+   ],
+   "tablesPresent": [
+    "student_requests"
+   ],
+   "funcsCreated": [
+    "sms_guard_homework_submission_fields"
+   ],
+   "funcsPresent": [
+    "sms_guard_homework_submission_fields"
+   ],
+   "alters": 4
+  },
+  "20261207000011": {
+   "files": [
+    "20261207000011_lot11_communication_notifications.sql"
+   ],
+   "cat": "EFFETS_PRESENTS_HISTORIQUE_DIVERGENT",
+   "tablesCreated": [
+    "message_reports",
+    "notification_reads",
+    "notification_preferences"
+   ],
+   "tablesPresent": [
+    "message_reports",
+    "notification_reads",
+    "notification_preferences"
+   ],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 5
+  },
+  "20261207000012": {
+   "files": [
+    "20261207000012_lot12_hr_logistics_full.sql"
+   ],
+   "cat": "EFFETS_PRESENTS_HISTORIQUE_DIVERGENT",
+   "tablesCreated": [
+    "hr_contracts",
+    "hr_payroll",
+    "hr_qualifications",
+    "hr_recruitment",
+    "logistics_inventory",
+    "logistics_movements",
+    "logistics_maintenance",
+    "logistics_purchases",
+    "logistics_activities",
+    "logistics_facilities",
+    "logistics_infirmary"
+   ],
+   "tablesPresent": [
+    "hr_contracts",
+    "hr_payroll",
+    "hr_qualifications",
+    "hr_recruitment",
+    "logistics_inventory",
+    "logistics_movements",
+    "logistics_maintenance",
+    "logistics_purchases",
+    "logistics_activities",
+    "logistics_facilities",
+    "logistics_infirmary"
+   ],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 11
+  },
+  "20261207000013": {
+   "files": [
+    "20261207000013_lot12_hr_logistics_rls_and_rpc.sql",
+    "20261207000013_lot13_documents_massar_ged.sql"
+   ],
+   "cat": "EFFETS_PRESENTS_HISTORIQUE_DIVERGENT",
+   "tablesCreated": [
+    "ged_categories",
+    "ged_document_versions",
+    "ged_document_links",
+    "massar_import_files",
+    "integration_webhooks",
+    "integration_call_logs"
+   ],
+   "tablesPresent": [
+    "ged_categories",
+    "ged_document_versions",
+    "ged_document_links",
+    "massar_import_files",
+    "integration_webhooks",
+    "integration_call_logs"
+   ],
+   "funcsCreated": [
+    "sms_borrow_library_book",
+    "sms_return_library_book"
+   ],
+   "funcsPresent": [
+    "sms_borrow_library_book",
+    "sms_return_library_book"
+   ],
+   "alters": 8
+  },
+  "20261207000015": {
+   "files": [
+    "20261207000015_lot15_mobile_push_devices.sql"
+   ],
+   "cat": "EFFETS_PRESENTS_HISTORIQUE_DIVERGENT",
+   "tablesCreated": [
+    "mobile_push_tokens",
+    "mobile_notification_preferences"
+   ],
+   "tablesPresent": [
+    "mobile_push_tokens",
+    "mobile_notification_preferences"
+   ],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 2
+  },
+  "20261208090604": {
+   "files": [
+    "20261208090604_sec_eleve_04_student_requests_grants.sql"
+   ],
+   "cat": "DANGEREUSE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261208090803": {
+   "files": [
+    "20261208090803_sec_eleve_03_request_guards.sql"
+   ],
+   "cat": "A_ANALYSER_DAVANTAGE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261208091001": {
+   "files": [
+    "20261208091001_sec_eleve_01_submission_guards.sql"
+   ],
+   "cat": "A_ANALYSER_DAVANTAGE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261208091002": {
+   "files": [
+    "20261208091002_sec_eleve_02_submission_fields.sql"
+   ],
+   "cat": "EFFETS_PARTIELS",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [
+    "sms_guard_homework_submission_fields"
+   ],
+   "funcsPresent": [
+    "sms_guard_homework_submission_fields"
+   ],
+   "alters": 0
+  },
+  "20261208120000": {
+   "files": [
+    "20261208120000_p0_webhook_secret_column_acl.sql"
+   ],
+   "cat": "A_ANALYSER_DAVANTAGE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261208123000": {
+   "files": [
+    "20261208123000_p0_student_request_identity_immutable.sql"
+   ],
+   "cat": "MANQUANTE_ET_NECESSAIRE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [
+    "sms_guard_student_request_identity"
+   ],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261209064500": {
+   "files": [
+    "20261209064500_p0_webhook_effective_select_acl.sql"
+   ],
+   "cat": "A_ANALYSER_DAVANTAGE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261209120000": {
+   "files": [
+    "20261209120000_p0_report_card_latest_unique_index.sql"
+   ],
+   "cat": "EFFETS_PARTIELS",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [
+    "sms_generate_report_card_snapshot"
+   ],
+   "funcsPresent": [
+    "sms_generate_report_card_snapshot"
+   ],
+   "alters": 0
+  },
+  "20261209140000": {
+   "files": [
+    "20261209140000_p0_report_card_rls_hardening.sql"
+   ],
+   "cat": "A_ANALYSER_DAVANTAGE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261209150000": {
+   "files": [
+    "20261209150000_p0_report_card_publish_rpc.sql"
+   ],
+   "cat": "EFFETS_PARTIELS",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [
+    "sms_publish_report_card_snapshot"
+   ],
+   "funcsPresent": [
+    "sms_publish_report_card_snapshot"
+   ],
+   "alters": 0
+  },
+  "20261209160000": {
+   "files": [
+    "20261209160000_p0_sec_a_revoke_client_truncate.sql"
+   ],
+   "cat": "DANGEREUSE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261209170000": {
+   "files": [
+    "20261209170000_p0_convert_admission_explicit_defaults.sql"
+   ],
+   "cat": "EFFETS_PARTIELS",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [
+    "sms_convert_admission"
+   ],
+   "funcsPresent": [
+    "sms_convert_admission"
+   ],
+   "alters": 0
+  },
+  "20261209180000": {
+   "files": [
+    "20261209180000_p0_hr_read_scope_rls.sql"
+   ],
+   "cat": "A_ANALYSER_DAVANTAGE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261209190000": {
+   "files": [
+    "20261209190000_p0_student_requests_client_grants.sql",
+    "20261209190000_p0_webhook_secret_column_acl_final.sql"
+   ],
+   "cat": "DANGEREUSE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261212143000": {
+   "files": [
+    "20261212143000_fonctionnel001_table_privileges.sql"
+   ],
+   "cat": "A_ANALYSER_DAVANTAGE",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [],
+   "funcsPresent": [],
+   "alters": 0
+  },
+  "20261212144000": {
+   "files": [
+    "20261212144000_fonctionnel001_group_kpis_fix.sql"
+   ],
+   "cat": "EFFETS_PARTIELS",
+   "tablesCreated": [],
+   "tablesPresent": [],
+   "funcsCreated": [
+    "get_group_consolidated_kpis"
+   ],
+   "funcsPresent": [
+    "get_group_consolidated_kpis"
+   ],
+   "alters": 0
+  }
+ }
+}
