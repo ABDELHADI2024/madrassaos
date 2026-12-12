@@ -1,4 +1,3 @@
-'use client';
 import * as React from 'react';
 import { cn } from './utils';
 
@@ -112,19 +111,19 @@ export function Pagination({
   pageSize,
   onPageSizeChange,
 }: PaginationProps) {
-  const pages = React.useMemo(() => {
+  const pages: (number | 'ellipsis')[] = (() => {
     if (totalPages <= 7) {
       return Array.from({ length: totalPages }, (_, i) => i + 1);
     }
-    const pages: (number | 'ellipsis')[] = [1];
-    if (currentPage > 3) pages.push('ellipsis');
+    const result: (number | 'ellipsis')[] = [1];
+    if (currentPage > 3) result.push('ellipsis');
     for (let i = Math.max(2, currentPage - 1); i <= Math.min(totalPages - 1, currentPage + 1); i++) {
-      pages.push(i);
+      result.push(i);
     }
-    if (currentPage < totalPages - 2) pages.push('ellipsis');
-    pages.push(totalPages);
-    return pages;
-  }, [currentPage, totalPages]);
+    if (currentPage < totalPages - 2) result.push('ellipsis');
+    result.push(totalPages);
+    return result;
+  })();
 
   return (
     <nav className={cn('flex flex-wrap items-center justify-between gap-4 px-4 py-3 border-t border-slate-200', className)} aria-label="Pagination">
