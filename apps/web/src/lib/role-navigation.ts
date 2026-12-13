@@ -4,7 +4,7 @@ export const NAVIGATION_PERMISSIONS: Readonly<Record<string,string>> = {
  '/school/admissions':'admissions.read', '/school/students':'students.read',
  '/school/academics':'academics.read', '/school/attendance':'attendance.read',
  '/school/grades':'grades.read', '/school/homework':'homework.read', '/school/discipline':'discipline.read',
- '/school/finance':'finance.read', '/school/logistics':'logistics.read',
+ '/school/finance':'finance.read', '/school/logistics/library':'library.read', '/school/logistics/transport':'transport.read', '/school/logistics/canteen':'canteen.read', '/school/logistics/infirmary':'health.read', '/school/logistics':'logistics.read',
  '/school/communication':'communication.read', '/school/hr':'hr.read',
  '/school/documents':'documents.read', '/school/massar':'massar.read',
  '/school/year-transition':'academics.manage', '/school/settings/branding':'settings.read',

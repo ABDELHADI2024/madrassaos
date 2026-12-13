@@ -285,7 +285,7 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
       <nav aria-label="Navigation" className="flex-1 space-y-4 overflow-y-auto px-3 py-4">
         {navSections.map(section => {
           const disabledRoutes = (session as { disabledRoutes?: string[] })?.disabledRoutes ?? [];
-          let filteredItems = section.items.filter(item => (session?.code === "platform" ? item.href.startsWith("/platform") : !item.href.startsWith("/platform")) && item.href !== "/group" && (!item.href.startsWith("/portal/") || item.href === "/portal/" + session?.code) && !disabledRoutes.some((r) => item.href === r || item.href.startsWith(r + '/')) && item.label.toLocaleLowerCase(locale).includes(navQuery.toLocaleLowerCase(locale)));
+          let filteredItems = section.items.filter(item => (session?.code === "platform" ? item.href.startsWith("/platform") : !item.href.startsWith("/platform")) && (item.href !== "/group" || session?.code?.startsWith("group_")) && (!item.href.startsWith("/portal/") || item.href === "/portal/" + session?.code) && !disabledRoutes.some((r) => item.href === r || item.href.startsWith(r + '/')) && item.label.toLocaleLowerCase(locale).includes(navQuery.toLocaleLowerCase(locale)));
 
           if (session?.code !== 'platform') filteredItems = filteredItems.filter(item => navigationAllowed(item.href, session?.navigationPermissions ?? []));
 

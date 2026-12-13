@@ -19,7 +19,7 @@ export default async function LogisticsTransportPage({
   }
 
   const effective = await getEffectivePermissionsForUser(ctx.db, ctx.school.id, ctx.user.id, ctx.isPlatformAdmin, ctx.isOwner);
-  const canManage = hasEffectivePermission(effective, 'logistics.manage');
+  const canManage = (hasEffectivePermission(effective, 'transport.manage') || hasEffectivePermission(effective, 'logistics.manage'));
   const schoolId = ctx.school.id;
 
   const [{ data: routes }, { data: enrollments }, { data: students }] = await Promise.all([

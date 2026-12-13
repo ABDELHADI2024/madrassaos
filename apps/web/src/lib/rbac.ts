@@ -86,6 +86,27 @@ export async function getEffectivePermissionsForUser(
   });
 }
 
+/**
+ * SF003 (PR #23 chantier 2) : autorise si l'utilisateur détient AU MOINS une des permissions.
+ * Utilisé pour les domaines spécialisés (library/transport/canteen/health) afin de ne pas
+ * accorder le large `logistics.manage` aux profils spécialistes.
+ */
+export async function requireAnySchoolPermission(
+  selectedSchoolId: string | undefined,
+  requiredPermissions: string[],
+  mode: 'read' | 'mutation' = 'mutation',
+) {
+  const ctx = await requireSchoolContext(selectedSchoolId, undefined, mode);
+  if (!ctx.school) {
+    throw new Error('Explicit authorized school required');
+  }
+  const effective = await getEffectivePermissionsForUser(ctx.db, ctx.school.id, ctx.user.id, ctx.isPlatformAdmin, ctx.isOwner);
+  if (!requiredPermissions.some((p) => hasEffectivePermission(effective, p))) {
+    throw new Error(`PERMISSION_DENIED:${requiredPermissions.join('|')}`);
+  }
+  return { ...ctx, school: ctx.school, effectivePermissions: effective };
+}
+
 export async function requireSchoolPermission(
   selectedSchoolId: string | undefined,
   requiredPermission: string,

@@ -15,7 +15,7 @@ export default async function LogisticsInfirmaryPage({
   if (!ctx.school) return <main className="p-6">Aucun établissement accessible.</main>;
 
   const effective = await getEffectivePermissionsForUser(ctx.db, ctx.school.id, ctx.user.id, ctx.isPlatformAdmin, ctx.isOwner);
-  const canManage = hasEffectivePermission(effective, 'logistics.manage');
+  const canManage = (hasEffectivePermission(effective, 'health.manage') || hasEffectivePermission(effective, 'logistics.manage'));
   if (!canManage && !effective.isPrivileged) {
     return <main className="p-6 text-sm text-amber-800">Accès restreint aux données médicales scolaires.</main>;
   }

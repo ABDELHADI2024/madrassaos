@@ -89,12 +89,19 @@ export default async function GroupPage({
         </div>
         <div className="flex flex-wrap gap-2">
           {activeGroup && (
-            <Link
-              href={`/group/policies?group=${encodeURIComponent(activeGroup.id)}`}
-              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
-            >
-              Politiques communes &amp; Dérogations
-            </Link>
+            <>
+              <Link href="/group/admissions" className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50">Admissions</Link>
+              <Link href="/group/finance" className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50">Finance</Link>
+              <Link href="/group/pedagogy" className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50">Pédagogie</Link>
+              <Link href="/group/hr" className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50">Ressources humaines</Link>
+              <Link href="/group/communication" className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50">Communication</Link>
+              <Link
+                href={`/group/policies?group=${encodeURIComponent(activeGroup.id)}`}
+                className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-50"
+              >
+                Politiques communes &amp; Dérogations
+              </Link>
+            </>
           )}
         </div>
       </div>
