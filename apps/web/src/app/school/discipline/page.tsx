@@ -1,4 +1,5 @@
 import { requireSchoolPermission } from '@/lib/rbac';
+import { startCircuitInstance } from '@/lib/workflows';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
@@ -23,6 +24,10 @@ async function recordDiscipline(formData: FormData) {
     description,
     recorded_by: user.id,
   });
+
+  if (!error) {
+    await startCircuitInstance(db, school_id, 'discipline', `Discipline ${event_type} (${severity})`, user.id, { student_id, event_type, severity });
+  }
 
   revalidatePath('/school/discipline');
   redirect('/school/discipline?school=' + encodeURIComponent(school_id) + (error ? '&error=' + encodeURIComponent(error.message) : '&saved=1'));

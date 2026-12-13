@@ -1,6 +1,7 @@
 'use server';
 
 import { requireAnySchoolPermission, requireSchoolPermission } from '@/lib/rbac';
+import { startCircuitInstance } from '@/lib/workflows';
 import { computeStockAfterMovement, hasTransportCapacity } from '@sms-pro/domain';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
@@ -85,6 +86,10 @@ export async function createTransportEnrollment(formData: FormData) {
     .from('transport_enrollments')
     .upsert({ school_id, route_id, student_id, stop_name, active: true }, { onConflict: 'route_id,student_id' });
 
+  if (!error) {
+    await startCircuitInstance(db, school_id, 'transport', `Transport arrêt ${stop_name}`, null, { route_id, student_id, stop_name });
+  }
+
   revalidatePath('/school/logistics/transport');
   redirectLog('/school/logistics/transport', school_id, error ? { error: error.message } : { saved: '1' });
 }
@@ -127,6 +132,10 @@ export async function createCanteenReservation(formData: FormData) {
   const { error } = await db
     .from('canteen_reservations')
     .upsert({ school_id, student_id, service_date, status: 'reserved' }, { onConflict: 'student_id,service_date' });
+
+  if (!error) {
+    await startCircuitInstance(db, school_id, 'cantine', `Cantine ${service_date}`, null, { student_id, service_date });
+  }
 
   revalidatePath('/school/logistics/canteen');
   redirectLog('/school/logistics/canteen', school_id, error ? { error: error.message } : { saved: '1' });
@@ -190,6 +199,10 @@ export async function createLibraryLoan(formData: FormData) {
     p_borrower_profile_id: borrower_profile_id,
     p_due_date: due_date,
   });
+
+  if (!error) {
+    await startCircuitInstance(db, school_id, 'bibliotheque', `Emprunt livre ${book_id.slice(0, 8)}`, null, { book_id, borrower_profile_id, due_date });
+  }
 
   revalidatePath('/school/logistics/library');
   redirectLog('/school/logistics/library', school_id, error ? { error: error.message } : { saved: '1' });
@@ -386,6 +399,10 @@ export async function createInfirmaryVisit(formData: FormData) {
     nurse_id: user.id,
     status: (field(formData, 'status') || 'resolved') as 'resolved' | 'referred' | 'pending',
   });
+
+  if (!error) {
+    await startCircuitInstance(db, school_id, 'sante', `Visite infirmerie ${field(formData, 'visit_date') || new Date().toISOString().slice(0, 10)}`, user.id, { student_id: field(formData, 'student_id') || null, reason: field(formData, 'reason') });
+  }
 
   revalidatePath('/school/logistics/infirmary');
   redirectLog('/school/logistics/infirmary', school_id, error ? { error: error.message } : { saved: '1' });
