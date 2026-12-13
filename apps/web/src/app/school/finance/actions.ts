@@ -520,6 +520,10 @@ export async function createExpense(formData: FormData) {
     p_amount_cents: amount_cents,
   });
 
+  if (!error) {
+    await startCircuitInstance(db, school_id, 'depenses', `Dépense ${label}`, null, { category, amount_cents });
+  }
+
   revalidatePath('/school/finance/expenses');
   revalidatePath('/school/finance');
   redirectWithParams('/school/finance/expenses', school_id, academic_year_id, error ? { error: error.message } : { saved: '1' });

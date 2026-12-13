@@ -1,6 +1,7 @@
 'use server';
 
 import { requireSchoolPermission } from '@/lib/rbac';
+import { startCircuitInstance } from '@/lib/workflows';
 import { requireSchoolModule } from '@/lib/module-guard';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
@@ -89,6 +90,10 @@ export async function uploadDocument(formData: FormData) {
     size_bytes: validation.sizeBytes,
     uploaded_by: user.id,
   });
+
+  if (!error) {
+    await startCircuitInstance(db, school_id, 'documents', `Document ${parsed.data.file_name}`, user.id, { owner_entity_type: parsed.data.owner_entity_type, category });
+  }
 
   revalidatePath('/school/documents');
   redirectDocs('/school/documents', school_id, error ? { error: error.message } : { saved: '1' });

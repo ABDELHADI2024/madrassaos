@@ -1,5 +1,6 @@
 'use server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { startCircuitInstance } from '@/lib/workflows';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
@@ -68,6 +69,10 @@ export async function createTimetableSlot(formData: FormData) {
   const { error } = await db
     .from('timetable_slots')
     .insert({ school_id, academic_year_id, ...parsed.data });
+
+  if (!error) {
+    await startCircuitInstance(db, school_id, 'planning', `Créneau jour ${parsed.data.day_of_week} ${parsed.data.start_time}`, user.id, { class_id: parsed.data.class_id, subject_id: parsed.data.subject_id });
+  }
 
   revalidatePath('/school/academics/timetable');
   redirect('/school/academics/timetable?school=' + encodeURIComponent(school_id) + '&year=' + encodeURIComponent(academic_year_id) + (error ? '&error=1' : '&saved=1'));
