@@ -71,6 +71,8 @@ export async function getSessionView(selectedSchoolId?: string) {
   const groupLabels: Record<string, string> = {
     group_owner: 'Propriétaire du Groupe',
     group_director: 'Directeur Groupe',
+    group_administration: 'Administration Groupe',
+    group_secretary: 'Secrétariat Groupe',
     group_finance: 'Finance Groupe',
     group_pedagogy: 'Pédagogie Groupe',
     group_auditor: 'Auditeur Groupe',
