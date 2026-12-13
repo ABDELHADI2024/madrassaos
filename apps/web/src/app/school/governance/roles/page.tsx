@@ -111,6 +111,12 @@ export default async function RolesPage({
               <span className="text-sm">Rôle sensible</span>
             </label>
             <label className="block">Permissions (JSON)<textarea name="permissions" className={input} rows={3} defaultValue={JSON.stringify(permMap.get(role.id) || [], null, 2)} /></label>
+            <div className="rounded-lg bg-slate-50 p-3 text-xs text-slate-600">
+              <strong>Aperçu barre latérale actuelle :</strong>{' '}
+              {(groupsMap.get(role.id) ?? []).length
+                ? (groupsMap.get(role.id) ?? []).map((g) => ({ general: 'Général', gouvernance: 'Gouvernance', pedagogie: 'Pédagogie', 'vie-scolaire': 'Vie Scolaire', finance: 'Finance Scolaire', services: 'Services & Logistique', communication: 'Communication', rh: 'Ressources Humaines', documents: 'Massar & Documents', portails: 'Portails', parametres: 'Paramètres' } as Record<string, string>)[g] ?? g).join(' · ')
+                : 'Sections par défaut du rôle (aucun groupe configuré)'}
+            </div>
             <fieldset className="rounded-lg border p-3">
               <legend className="px-1 text-sm font-semibold">Groupes de contenus (SF003-L05)</legend>
               <div className="flex flex-wrap gap-3 text-sm">
