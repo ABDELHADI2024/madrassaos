@@ -9,6 +9,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { getTeacherPortalContext } from './lib';
+import { startCircuitInstance } from '@/lib/workflows';
 
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 
@@ -430,6 +431,11 @@ export async function publishEvaluation(formData: FormData) {
       evaluation: evaluation_id,
       error: 'Publication refusée ou évaluation introuvable',
     });
+  }
+
+  // Circuit Notes déclenché par la publication (SF003-L06).
+  if (!error && updated) {
+    await startCircuitInstance(ctx.db, ctx.school.id, 'notes', `Publication évaluation ${evaluation_id}`, ctx.user.id, { evaluation_id });
   }
 
   revalidatePath('/portal/teacher/grades');
