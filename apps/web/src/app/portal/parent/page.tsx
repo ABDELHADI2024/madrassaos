@@ -169,6 +169,12 @@ export default async function ParentPortalPage({
       {q.error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">Erreur : {q.error}</p>}
 
       {/* Sélecteur multi-enfants & multi-écoles (ordre alphabétique) */}
+      <nav aria-label="Services" className="flex flex-wrap gap-2 text-sm">
+        <Link href={`/portal/parent/bulletins?student=${child.id}`} className="rounded-lg border bg-white px-3 py-2 hover:bg-slate-50">Bulletins</Link>
+        <Link href={`/portal/parent/transport?student=${child.id}`} className="rounded-lg border bg-white px-3 py-2 hover:bg-slate-50">Transport scolaire</Link>
+        <Link href={`/portal/parent/cantine?student=${child.id}`} className="rounded-lg border bg-white px-3 py-2 hover:bg-slate-50">Cantine</Link>
+      </nav>
+
       <nav aria-label="Sélection enfant" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {ctx.children.map((c) => (
           <Link

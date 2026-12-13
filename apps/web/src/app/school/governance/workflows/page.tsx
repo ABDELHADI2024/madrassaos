@@ -16,11 +16,21 @@ export default async function GovernanceWorkflowsPage({
 
   const [{ data: definitions }, { data: steps }, { data: roles }, { data: instances }] = await Promise.all([
     ctx.db.from('workflow_definitions').select('id,code,label,version,trigger_type,is_active').eq('school_id', school.id).order('code'),
-    ctx.db.from('workflow_steps').select('id,definition_id,step_order,label,executor_role_id,validator_role_id,delay_hours,notify_channels').order('step_order'),
+    ctx.db.from('workflow_steps').select('id,definition_id,step_order,label,executor_role_id,validator_role_id,substitute_user_id,delay_hours,notify_channels').order('step_order'),
     ctx.db.from('school_roles').select('id,code,label').eq('school_id', school.id).order('code'),
     ctx.db.from('workflow_instances').select('id,definition_id,status,current_step_order,subject,created_at').eq('school_id', school.id).order('created_at', { ascending: false }).limit(20),
   ]);
   const defLabel = new Map((definitions ?? []).map((d) => [d.id, d.label]));
+  const { data: memberRows } = await ctx.db
+    .from('memberships')
+    .select('user_id, profiles!inner(full_name, email)')
+    .eq('school_id', school.id)
+    .eq('status', 'active')
+    .limit(200);
+  const memberOptions = (memberRows ?? []).map((m) => {
+    const p = (Array.isArray(m.profiles) ? m.profiles[0] : m.profiles) as { full_name: string | null; email: string | null } | null;
+    return { userId: m.user_id, label: p?.full_name ?? p?.email ?? m.user_id };
+  });
   const roleLabel = new Map((roles ?? []).map((r) => [r.id, `${r.label} (${r.code})`]));
   const stepsByDef = new Map<string, NonNullable<typeof steps>>();
   for (const s of steps ?? []) {
@@ -100,6 +110,15 @@ export default async function GovernanceWorkflowsPage({
                     <option value="">— aucun —</option>
                     {(roles ?? []).map((r) => <option key={r.id} value={r.id}>{r.label} ({r.code})</option>)}
                   </select>
+                </label>
+                <label className="block text-xs">Suppléant (personne)
+                  <select name="substitute_user_id" defaultValue={s.substitute_user_id ?? ''} className="mt-1 block rounded border px-2 py-1.5 text-sm">
+                    <option value="">— aucun —</option>
+                    {memberOptions.map((u) => <option key={u.userId} value={u.userId}>{u.label}</option>)}
+                  </select>
+                </label>
+                <label className="block text-xs">Délai (heures)
+                  <input type="number" min="0" name="delay_hours" defaultValue={s.delay_hours ?? ''} placeholder="0 = sans délai" className="mt-1 block w-28 rounded border px-2 py-1.5 text-sm" />
                 </label>
                 <button type="submit" className="rounded bg-teal-700 px-3 py-1.5 text-sm text-white">Enregistrer</button>
               </form>

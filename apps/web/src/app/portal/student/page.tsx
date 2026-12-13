@@ -102,12 +102,20 @@ export default async function StudentPortalPage({
             Matricule : {student.student_number ?? '—'} {activeClassName ? `· Classe ${activeClassName}` : ''}
           </p>
         </div>
-        <Link
-          href={`/portal/student/timetable?school=${student.school_id}`}
-          className="rounded-lg bg-[#087F78] px-4 py-2 text-sm font-medium text-white hover:opacity-90"
-        >
-          Mon emploi du temps →
-        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href={`/portal/student/timetable?school=${student.school_id}`}
+            className="rounded-lg bg-[#087F78] px-4 py-2 text-sm font-medium text-white hover:opacity-90"
+          >
+            Mon emploi du temps →
+          </Link>
+          <Link
+            href={`/portal/student/library?school=${student.school_id}`}
+            className="rounded-lg border bg-white px-4 py-2 text-sm font-medium hover:bg-slate-50"
+          >
+            Bibliothèque
+          </Link>
+        </div>
       </header>
 
       {q.saved && <p role="status" className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Opération enregistrée avec succès.</p>}
