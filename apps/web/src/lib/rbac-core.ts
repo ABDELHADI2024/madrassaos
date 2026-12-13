@@ -59,7 +59,7 @@ export function computeEffectivePermissions(params: {
   }
 
   const now = params.now ?? new Date();
-  const perms = new Set<string>(params.rolePermissions);
+  const perms = new Set<string>(params.rolePermissions.filter(p => p !== '*'));
   // Fixed: Add director permissions if applicable
   if (directorPermissions.size > 0) {
     for (const p of directorPermissions) {
@@ -69,8 +69,10 @@ export function computeEffectivePermissions(params: {
 
   for (const d of params.delegations) {
     if (d.status !== 'active') continue;
-    if (new Date(d.starts_at) > now) continue;
-    if (d.ends_at && new Date(d.ends_at) <= now) continue;
+    const starts = new Date(d.starts_at).getTime();
+    const ends = d.ends_at ? new Date(d.ends_at).getTime() : null;
+    if (!Number.isFinite(starts) || starts > now.getTime()) continue;
+    if (ends !== null && (!Number.isFinite(ends) || ends <= now.getTime())) continue;
     for (const gp of d.granted_permissions ?? []) {
       const trimmed = gp.trim();
       if (!trimmed || trimmed === '*' || trimmed.toLowerCase() === 'owner' || trimmed.toLowerCase() === 'super_admin') {

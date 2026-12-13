@@ -24,7 +24,7 @@ export async function getEffectivePermissionsForUser(
     });
   }
 
-  const [{ data: memberships }, { data: delegations }] = await Promise.all([
+  const [{ data: memberships, error: membershipError }, { data: delegations, error: delegationError }] = await Promise.all([
     db
       .from('memberships')
       .select('role_id, individual_permissions, denied_permissions, school_roles!memberships_role_id_fkey!inner(code)')
@@ -39,6 +39,7 @@ export async function getEffectivePermissionsForUser(
       .eq('status', 'active'),
   ]);
 
+  if (membershipError || delegationError) throw new Error('RBAC_LOOKUP_FAILED');
   const rawRole = memberships?.[0]?.school_roles;
   const profileRole = (typeof rawRole === 'object' && rawRole && 'code' in rawRole ? (rawRole as { code: string }) : { code: '' }).code || null;
 
@@ -52,10 +53,11 @@ export async function getEffectivePermissionsForUser(
   let rolePermissions: string[] = [];
   let deniedPermissions: string[] = [];
   if (roleIds.length > 0) {
-    const { data: rpRows } = await db
+    const { data: rpRows, error: permissionError } = await db
       .from('role_permissions')
       .select('permission_code, effect')
       .in('role_id', roleIds);
+    if (permissionError) throw new Error('RBAC_PERMISSION_LOOKUP_FAILED');
     rolePermissions = (rpRows ?? []).filter((r) => (r as { effect?: string }).effect !== 'deny').map((r) => String(r.permission_code));
     deniedPermissions = (rpRows ?? []).filter((r) => (r as { effect?: string }).effect === 'deny').map((r) => String(r.permission_code));
   }
