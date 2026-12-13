@@ -27,7 +27,7 @@ export async function getEffectivePermissionsForUser(
   const [{ data: memberships }, { data: delegations }] = await Promise.all([
     db
       .from('memberships')
-      .select('role_id, school_roles!memberships_role_id_fkey!inner(code)')
+      .select('role_id, individual_permissions, denied_permissions, school_roles!memberships_role_id_fkey!inner(code)')
       .eq('school_id', schoolId)
       .eq('user_id', userId)
       .eq('status', 'active'),
@@ -58,6 +58,13 @@ export async function getEffectivePermissionsForUser(
       .in('role_id', roleIds);
     rolePermissions = (rpRows ?? []).filter((r) => (r as { effect?: string }).effect !== 'deny').map((r) => String(r.permission_code));
     deniedPermissions = (rpRows ?? []).filter((r) => (r as { effect?: string }).effect === 'deny').map((r) => String(r.permission_code));
+  }
+
+  // SF003-L05 : autorisations individuelles (cumul multi-affectations inclus)
+  for (const m of memberships ?? []) {
+    const row = m as unknown as { individual_permissions?: string[] | null; denied_permissions?: string[] | null };
+    for (const p of row.individual_permissions ?? []) if (!rolePermissions.includes(p)) rolePermissions.push(p);
+    for (const p of row.denied_permissions ?? []) if (!deniedPermissions.includes(p)) deniedPermissions.push(p);
   }
 
   return computeEffectivePermissions({

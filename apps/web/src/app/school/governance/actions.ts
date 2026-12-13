@@ -259,6 +259,9 @@ export async function updateMembership(formData: FormData) {
   const subjectAssignments = z.array(z.string().uuid()).parse(formData.getAll('assigned_subject_ids'));
   const status = z.enum(['active', 'suspended', 'revoked']).catch('active').parse(field(formData, 'status'));
 
+  const parsePermList = (name: string) =>
+    field(formData, name).split(',').map((s) => s.trim()).filter((s) => /^[a-z][a-z0-9_.]*$/.test(s));
+
   const { error } = await db
     .from('memberships')
     .update({
@@ -266,6 +269,8 @@ export async function updateMembership(formData: FormData) {
       status,
       assigned_class_ids: classAssignments,
       assigned_subject_ids: subjectAssignments,
+      individual_permissions: parsePermList('individual_permissions'),
+      denied_permissions: parsePermList('denied_permissions'),
       updated_at: new Date().toISOString(),
     })
     .eq('id', id)

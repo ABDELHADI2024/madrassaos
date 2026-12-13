@@ -79,11 +79,12 @@ export async function getSessionView(selectedSchoolId?: string) {
   };
   const code = isAdmin ? 'platform' : isOwner ? 'owner' : (school && !schools.error && !memberships.error ? (role?.code ?? groupRoleCode ?? 'unknown') : (groupRoleCode ?? 'unknown'));
 
-  // SF003-L05 : groupes de contenus configurés pour le rôle de l'utilisateur
-  const { data: featureGroupRows } = role && schoolId
-    ? await db.from('role_feature_groups').select('feature_group_code').eq('school_id', schoolId).eq('role_id', role.id)
+  // SF003-L05 : groupes de contenus — union sur toutes les affectations actives de l'utilisateur dans l'école (cumul de rôles)
+  const userRoleIds = [...new Set(activeMemberships.filter((m) => m.school_id === schoolId).map((m) => m.role_id))];
+  const { data: featureGroupRows } = userRoleIds.length && schoolId
+    ? await db.from('role_feature_groups').select('feature_group_code').eq('school_id', schoolId).in('role_id', userRoleIds)
     : { data: [] as { feature_group_code: string }[] };
-  const featureGroups = (featureGroupRows ?? []).map((r) => r.feature_group_code);
+  const featureGroups = [...new Set((featureGroupRows ?? []).map((r) => r.feature_group_code))];
 
   // SF003-L04 : fonctionnalités désactivées par le propriétaire (masquage navigation ; enforcement serveur modules existant)
   const { data: disabledRows } = schoolId
