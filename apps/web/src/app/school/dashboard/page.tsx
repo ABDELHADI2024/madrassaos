@@ -45,6 +45,41 @@ export default async function SchoolDashboardPage({
     }
   }
   const {data:auditLogs,error:auditError}=audit;
+
+  const cnt = (r: { count: number | null; error: unknown }) => r.error ? '—' : String(r.count ?? 0);
+  // SF003 : indicateurs métier du rôle principal (contenu réel, filtré par permissions effectives)
+  const primaryRole = effective.roleCodes.find((c) => !['super_admin', 'owner'].includes(c)) ?? (effective.isPrivileged ? 'director' : 'staff');
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const roleQueries: Record<string, { label: string; value: string; href: string }[]> = {};
+  const rolePanel: { title: string; items: { label: string; value: string; href: string }[] } = { title: '', items: [] };
+  if (primaryRole === 'finance') {
+    const overdue = allowed('finance.read') && year ? await db.from('school_invoices').select('id', { count: 'exact', head: true }).eq('school_id', school.id).eq('academic_year_id', year).in('status', ['issued', 'partial', 'overdue']).lt('due_date', todayIso) : unavailable;
+    rolePanel.title = 'Espace Finance';
+    rolePanel.items = [
+      { label: 'Factures échues impayées', value: cnt(overdue), href: `/school/finance/invoices?school=${school.id}` },
+      { label: 'Recouvrement', value: financeError ? '—' : formatMoneyCents(totalCollectedCents), href: `/school/finance/payments?school=${school.id}` },
+    ];
+  } else if (primaryRole === 'pedagogic_director') {
+    const drafts = allowed('academics.read') && year ? await db.from('evaluations').select('id', { count: 'exact', head: true }).eq('school_id', school.id).eq('academic_year_id', year).eq('status', 'draft') : unavailable;
+    const absences = allowed('attendance.read') ? await db.from('attendance_records').select('id', { count: 'exact', head: true }).eq('school_id', school.id).eq('attendance_date', todayIso).eq('status', 'absent') : unavailable;
+    rolePanel.title = 'Espace Pédagogique';
+    rolePanel.items = [
+      { label: 'Évaluations en brouillon', value: cnt(drafts), href: `/school/academics/evaluations?school=${school.id}` },
+      { label: 'Absences du jour', value: cnt(absences), href: `/school/attendance?school=${school.id}` },
+    ];
+  } else if (primaryRole === 'secretary' || primaryRole === 'admissions') {
+    const pendingAdm = allowed('admissions.read') && year ? await db.from('admissions').select('id', { count: 'exact', head: true }).eq('school_id', school.id).eq('target_academic_year_id', year).eq('stage', 'submitted') : unavailable;
+    rolePanel.title = 'Espace Admissions & Secrétariat';
+    rolePanel.items = [
+      { label: 'Candidatures à examiner', value: cnt(pendingAdm), href: `/school/admissions?school=${school.id}` },
+      { label: 'Justificatifs en attente', value: cnt(justif), href: `/school/attendance?school=${school.id}` },
+    ];
+  } else if (primaryRole === 'hr') {
+    const pendingLeaves = allowed('hr.read') ? await db.from('hr_leaves').select('id', { count: 'exact', head: true }).eq('school_id', school.id).eq('status', 'pending') : unavailable;
+    rolePanel.title = 'Espace Ressources Humaines';
+    rolePanel.items = [{ label: 'Congés en attente', value: cnt(pendingLeaves), href: `/school/hr?school=${school.id}` }];
+  }
+  void roleQueries;
   const count=(r:{count:number|null;error:unknown})=>r.error?'—':String(r.count??0);
   const kpis=[
     {icon:Users,label:'Élèves inscrits',value:count(students),badge:classes.error?'Classes indisponibles':count(classes)+' classes'},
@@ -104,6 +139,19 @@ export default async function SchoolDashboardPage({
           />
         ))}
       </div>
+
+      {rolePanel.items.length > 0 && (
+        <section className="rounded-xl border border-[#DCE4ED] bg-white p-5 space-y-3" aria-label={rolePanel.title}>
+          <h2 className="text-base font-semibold text-[#10243A]">{rolePanel.title}</h2>
+          <div className="grid gap-2 sm:grid-cols-2 text-sm">
+            {rolePanel.items.map((item) => (
+              <Link key={item.label} href={item.href} className="flex items-center justify-between rounded-lg border border-[#DCE4ED] p-3 hover:bg-[#F4F7FB]">
+                <span>{item.label}</span><strong>{item.value}</strong>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className="grid gap-4 lg:grid-cols-2">
         <div className="rounded-xl border border-[#DCE4ED] bg-white p-5 space-y-3">
