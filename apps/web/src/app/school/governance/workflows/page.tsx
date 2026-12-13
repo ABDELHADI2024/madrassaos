@@ -1,5 +1,5 @@
 import { requireSchoolContext } from '@/lib/school-context';
-import { updateWorkflowStep } from './actions';
+import { updateWorkflowStep, startWorkflowInstance, advanceWorkflowInstance } from './actions';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,11 +14,13 @@ export default async function GovernanceWorkflowsPage({
   if (!ctx.school) return <p className="p-6">Aucun établissement accessible.</p>;
   const school = ctx.school;
 
-  const [{ data: definitions }, { data: steps }, { data: roles }] = await Promise.all([
+  const [{ data: definitions }, { data: steps }, { data: roles }, { data: instances }] = await Promise.all([
     ctx.db.from('workflow_definitions').select('id,code,label,version,trigger_type,is_active').eq('school_id', school.id).order('code'),
     ctx.db.from('workflow_steps').select('id,definition_id,step_order,label,executor_role_id,validator_role_id,delay_hours,notify_channels').order('step_order'),
     ctx.db.from('school_roles').select('id,code,label').eq('school_id', school.id).order('code'),
+    ctx.db.from('workflow_instances').select('id,definition_id,status,current_step_order,subject,created_at').eq('school_id', school.id).order('created_at', { ascending: false }).limit(20),
   ]);
+  const defLabel = new Map((definitions ?? []).map((d) => [d.id, d.label]));
   const roleLabel = new Map((roles ?? []).map((r) => [r.id, `${r.label} (${r.code})`]));
   const stepsByDef = new Map<string, NonNullable<typeof steps>>();
   for (const s of steps ?? []) {
@@ -40,9 +42,39 @@ export default async function GovernanceWorkflowsPage({
       {q.error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">Erreur : {q.error}</p>}
 
       {(definitions ?? []).length === 0 && <p className="text-sm text-slate-500">Aucun circuit configuré pour cet établissement.</p>}
+      <section className="rounded-xl border bg-white p-5">
+        <h2 className="font-semibold">Instances récentes</h2>
+        {(instances ?? []).length === 0 ? (
+          <p className="mt-2 text-sm text-slate-500">Aucune instance démarrée.</p>
+        ) : (
+          <ul className="mt-3 space-y-2 text-sm">
+            {(instances ?? []).map((i) => (
+              <li key={i.id} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border p-3">
+                <span><strong>{defLabel.get(i.definition_id) ?? 'Circuit'}</strong> — {i.subject ?? ''} <span className="text-xs text-slate-500">· {i.status} · étape {i.current_step_order} · {new Date(i.created_at).toLocaleString('fr-FR')}</span></span>
+                {i.status === 'running' && (
+                  <form action={advanceWorkflowInstance}>
+                    <input type="hidden" name="school_id" value={school.id} />
+                    <input type="hidden" name="instance_id" value={i.id} />
+                    <button type="submit" className="rounded bg-teal-700 px-3 py-1.5 text-xs text-white">Étape suivante / Terminer</button>
+                  </form>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
       {(definitions ?? []).map((d) => (
         <section key={d.id} className="rounded-xl border bg-white p-5">
-          <h2 className="font-semibold">{d.label} <span className="font-mono text-xs text-slate-500">{d.code} · v{d.version} · {d.trigger_type}</span></h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-semibold">{d.label} <span className="font-mono text-xs text-slate-500">{d.code} · v{d.version} · {d.trigger_type}</span></h2>
+            <form action={startWorkflowInstance} className="flex items-center gap-2">
+              <input type="hidden" name="school_id" value={school.id} />
+              <input type="hidden" name="definition_id" value={d.id} />
+              <input name="subject" placeholder="Objet de l'instance" className="rounded border px-2 py-1.5 text-sm" />
+              <button type="submit" className="rounded bg-slate-800 px-3 py-1.5 text-xs text-white">Démarrer</button>
+            </form>
+          </div>
           <div className="mt-3 space-y-3">
             {(stepsByDef.get(d.id) ?? []).map((s) => (
               <form key={s.id} action={updateWorkflowStep} className="flex flex-wrap items-end gap-3 rounded-lg border p-3 text-sm">
