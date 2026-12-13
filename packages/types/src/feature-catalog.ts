@@ -350,6 +350,25 @@ export const FEATURE_CATALOG: readonly FeatureDefinition[] = [
   { id: 'SF003-NEW-081', labelFr: 'ELV — Mon profil', moduleCode: 'ELV', platformModules: [], route: '/portal/student (cible)', status: 'planned', source: 'nouvelle-cible-sf003' },
 ] as const;
 
+/**
+ * Dépendances explicites entre fonctionnalités (SF003-L04 suite).
+ * Clé = fonctionnalité dépendante, valeur = fonctionnalités requises actives.
+ * Appliquées par l'action d'activation (refus de désactiver un prérequis,
+ * refus d'activer sans ses prérequis) — en plus des interrupteurs M01–M14.
+ */
+export const FEATURE_DEPENDENCIES: Readonly<Record<string, readonly string[]>> = {
+  'PED-GRD-04': ['PED-GRD-01', 'PED-GRD-02', 'PED-GRD-03'],
+  'PED-GRD-05': ['PED-GRD-04'],
+  'COM-PRT-01': ['PED-GRD-04'],
+  'COM-SPO-01': ['PED-GRD-04'],
+  'FIN-PAY-01': ['FIN-INV-01'],
+  'FIN-DUN-01': ['FIN-INV-01', 'FIN-PAY-01'],
+} as const;
+
+export function featureDependenciesOf(featureId: string): readonly string[] {
+  return FEATURE_DEPENDENCIES[featureId] ?? [];
+}
+
 export function isFeatureEnabled(feature: FeatureDefinition, enabledModules: readonly string[]): boolean {
   return feature.platformModules.every((m) => m === 'M01' || m === 'M02' || enabledModules.includes(m));
 }
