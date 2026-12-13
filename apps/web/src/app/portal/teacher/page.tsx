@@ -60,6 +60,12 @@ export default async function TeacherPortalPage({
           <Link href={`/portal/teacher/messages?${qs}`} className="rounded-lg border bg-white px-3 py-2 text-sm hover:bg-slate-50">
             Messagerie
           </Link>
+          <Link href={`/portal/teacher/resources?${qs}`} className="rounded-lg border bg-white px-3 py-2 text-sm hover:bg-slate-50">
+            Cours &amp; ressources
+          </Link>
+          <Link href={`/portal/teacher/agenda?${qs}`} className="rounded-lg border bg-white px-3 py-2 text-sm hover:bg-slate-50">
+            Agenda
+          </Link>
         </div>
       </header>
 

@@ -17,11 +17,15 @@ export async function updateWorkflowStep(formData: FormData) {
   }
   const { db } = await requireSchoolPermission(school_id, 'settings.write', 'mutation');
   const uuidOrNull = (v: string) => (z.string().uuid().safeParse(v).success ? v : null);
+  const delayRaw = field(formData, 'delay_hours');
+  const delay_hours = delayRaw === '' ? null : Math.max(0, Math.min(24 * 30, parseInt(delayRaw, 10) || 0));
   const { error } = await db
     .from('workflow_steps')
     .update({
       executor_role_id: uuidOrNull(executor_role_id),
       validator_role_id: uuidOrNull(validator_role_id),
+      substitute_user_id: uuidOrNull(field(formData, 'substitute_user_id')),
+      delay_hours,
     })
     .eq('id', step_id);
   revalidatePath('/school/governance/workflows');
