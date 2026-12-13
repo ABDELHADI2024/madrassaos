@@ -1,4 +1,5 @@
 'use server';
+import { startCircuitInstance } from '@/lib/workflows';
 
 import { requireSchoolPermission } from '@/lib/rbac';
 import { parseMadToCents } from '@sms-pro/domain';
@@ -261,6 +262,10 @@ export async function createInvoice(formData: FormData) {
     p_idempotency_key: parsed.data.idempotency_key,
   });
 
+  if (!error) {
+    await startCircuitInstance(db, school_id, 'facturation', `Facture ${parsed.data.label}`, null, { student_id: parsed.data.student_id, amount_cents: parsed.data.amount_cents });
+  }
+
   revalidatePath('/school/finance/invoices');
   revalidatePath('/school/finance');
   redirectWithParams('/school/finance/invoices', school_id, academic_year_id, error ? { error: error.message } : { saved: '1' });
@@ -397,6 +402,11 @@ export async function recordPayment(formData: FormData) {
     p_key: parsed.data.idempotency_key,
     p_cash_register_id: parsed.data.method === 'cash' ? parsed.data.cash_register_id : null,
   });
+
+  // Circuit Facturation : l'encaissement termine le parcours facture→paiement→reçu.
+  if (!error) {
+    await startCircuitInstance(db, school_id, 'facturation', `Paiement facture ${parsed.data.invoice_id.slice(0, 8)}`, null, { invoice_id: parsed.data.invoice_id, amount_cents: parsed.data.amount_cents }, { completed: true });
+  }
 
   revalidatePath('/school/finance/payments');
   revalidatePath('/school/finance/invoices');

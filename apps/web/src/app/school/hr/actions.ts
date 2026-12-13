@@ -1,4 +1,5 @@
 'use server';
+import { startCircuitInstance } from '@/lib/workflows';
 
 import { requireSchoolPermission } from '@/lib/rbac';
 import { computeNetSalaryCents, hasLeaveOverlap, parseMadToCents, validateLeaveDates } from '@sms-pro/domain';
@@ -91,6 +92,10 @@ export async function createLeave(formData: FormData) {
     reason,
     status: 'pending',
   });
+
+  if (!error) {
+    await startCircuitInstance(db, school_id, 'rh_conges', `Congé ${starts_on} → ${ends_on} : ${reason.slice(0, 60)}`, null, { employee_id, starts_on, ends_on });
+  }
 
   revalidatePath('/school/hr');
   redirectHr('/school/hr', school_id, error ? { error: error.message } : { saved: '1' });

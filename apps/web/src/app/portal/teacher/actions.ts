@@ -96,6 +96,10 @@ export async function createHomework(formData: FormData) {
     is_published: parsed.data.is_published,
   });
 
+  if (!error) {
+    await startCircuitInstance(ctx.db, ctx.school.id, 'devoir', parsed.data.title, ctx.user.id, { class_id: parsed.data.class_id, subject_id: parsed.data.subject_id });
+  }
+
   revalidatePath('/portal/teacher/homework');
   revalidatePath('/portal/student');
   redirectTeacher('/portal/teacher/homework', {
