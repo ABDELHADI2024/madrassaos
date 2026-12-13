@@ -1,5 +1,15 @@
 export type DashboardRole = 'director' | 'finance' | 'surveillance';
-export function dashboardRole(codes: readonly string[]): DashboardRole | null {
+export function availableDashboardRoles(codes: readonly string[]): DashboardRole[] {
+  const result: DashboardRole[] = [];
+  if (codes.some(c => ['director','owner','super_admin'].includes(c))) result.push('director');
+  if (codes.includes('finance')) result.push('finance');
+  if (codes.some(c => ['surveillant_general','surveillant'].includes(c))) result.push('surveillance');
+  return result;
+}
+export function dashboardRole(codes: readonly string[], requested?: string): DashboardRole | null {
+  const available = availableDashboardRoles(codes);
+  const selected = available.find(role => role === requested);
+  if (selected) return selected;
   if (codes.some(c => ['director','owner','super_admin'].includes(c))) return 'director';
   if (codes.includes('finance')) return 'finance';
   if (codes.some(c => ['surveillant_general','surveillant'].includes(c))) return 'surveillance';

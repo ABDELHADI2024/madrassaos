@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { RoleWorkspace } from '@/components/role-workspace';
-import { dashboardRole } from '@/lib/role-workspaces';
+import { dashboardRole, availableDashboardRoles, ROLE_WORKSPACES } from '@/lib/role-workspaces';
 import { FEATURE_CATALOG } from '@sms-pro/types';
 import { getEffectivePermissionsForUser, hasEffectivePermission } from '@/lib/rbac';
 import { Users, ClipboardList, CalendarCheck, Wallet } from 'lucide-react';
@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic';
 export default async function SchoolDashboardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ school?: string; year?: string }>;
+  searchParams: Promise<{ school?: string; year?: string; workspace?: string }>;
 }) {
   const q = await searchParams;
   const { db, user, schools, school, activeYear, isPlatformAdmin, isOwner } = await requireSchoolContext(q.school, q.year, 'read');
@@ -83,16 +83,18 @@ export default async function SchoolDashboardPage({
     rolePanel.items = [{ label: 'Congés en attente', value: cnt(pendingLeaves), href: `/school/hr?school=${school.id}` }];
   }
   void roleQueries;
-  const referenceRole=dashboardRole(effective.roleCodes);
+  const referenceRole=dashboardRole(effective.roleCodes,q.workspace);
+  const availableWorkspaces=availableDashboardRoles(effective.roleCodes);
   const {data: disabledFeatures,error: disabledError}=await db.from('school_feature_settings').select('feature_id').eq('school_id',school.id).eq('enabled',false);
   const disabledIds=new Set((disabledFeatures??[]).map(f=>f.feature_id));
   const disabledRoutes=FEATURE_CATALOG.filter(f=>disabledIds.has(f.id)&&f.route).map(f=>f.route as string);
   const absenceToday=referenceRole==='surveillance'&&allowed('attendance.read')&&year?await db.from('attendance_records').select('id',{count:'exact',head:true}).eq('school_id',school.id).eq('academic_year_id',year).eq('attendance_date',todayIso).eq('status','absent'):unavailable;
   const lateToday=referenceRole==='surveillance'&&allowed('attendance.read')&&year?await db.from('attendance_records').select('id',{count:'exact',head:true}).eq('school_id',school.id).eq('academic_year_id',year).eq('attendance_date',todayIso).eq('status','late'):unavailable;
+  const referenceOverdue=referenceRole==='finance'&&allowed('finance.read')&&year?await db.from('school_invoices').select('id',{count:'exact',head:true}).eq('school_id',school.id).eq('academic_year_id',year).in('status',['issued','partial','overdue']).lt('due_date',todayIso):unavailable;
   const referenceMetrics=referenceRole==='finance'?[
     {label:'Encaissements',value:financeError?'—':formatMoneyCents(totalCollectedCents),permission:'finance.read',href:'/school/finance/payments'},
     {label:'Reste à recouvrer',value:financeError?'—':formatMoneyCents(Math.max(0,totalInvoicedCents-totalCollectedCents)),permission:'finance.read',href:'/school/finance/invoices'},
-    {label:'Factures échues impayées',value:rolePanel.items[0]?.value??'—',permission:'finance.read',href:'/school/finance/invoices'},
+    {label:'Factures échues impayées',value:cnt(referenceOverdue),permission:'finance.read',href:'/school/finance/invoices'},
   ]:referenceRole==='surveillance'?[
     {label:'Absences du jour (enregistrements)',value:cnt(absenceToday),permission:'attendance.read',href:'/school/attendance'},
     {label:'Retards du jour (enregistrements)',value:cnt(lateToday),permission:'attendance.read',href:'/school/attendance'},
@@ -151,6 +153,7 @@ export default async function SchoolDashboardPage({
       </nav>
 
       {isOwner && !activeYear && <section className="rounded-2xl border border-teal-200 bg-white p-6 shadow-sm"><p className="text-xs font-semibold uppercase tracking-widest text-teal-700">Premiers pas</p><h2 className="mt-2 text-xl font-bold">Bienvenue dans votre établissement</h2><p className="mt-2 text-sm text-slate-600">Configurez votre année scolaire avant de créer les classes et les inscriptions.</p><div className="mt-5 grid gap-3 md:grid-cols-3">{[{title:'01 · Année scolaire',href:'/school/academics/years'},{title:'02 · Classes et groupes',href:'/school/academics/classes'},{title:'03 · Admissions',href:'/school/admissions'}].map(step=><Link key={step.href} href={`${step.href}?school=${school.id}`} className="rounded-xl border border-slate-200 p-4 font-semibold text-teal-800 hover:bg-teal-50">{step.title} →</Link>)}</div></section>}
+      {availableWorkspaces.length > 1 && <nav aria-label="Espaces métier disponibles" className="flex flex-wrap gap-2">{availableWorkspaces.map(role => <Link key={role} aria-current={referenceRole===role?'page':undefined} href={'?'+new URLSearchParams({school:school.id,...(year?{year}:{}),workspace:role}).toString()} className={referenceRole===role?'rounded-lg bg-[#087F78] px-3 py-2 text-white':'rounded-lg border bg-white px-3 py-2'}>{ROLE_WORKSPACES[role].title}</Link>)}</nav>}
       {referenceRole ? (disabledError ? <p role="alert">Configuration des fonctionnalités indisponible.</p> : <RoleWorkspace role={referenceRole} schoolId={school.id} yearId={year} permissions={[...effective.permissions].filter(p=>allowed(p))} disabledRoutes={disabledRoutes} metrics={referenceMetrics}/>) : <>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {kpis.map((k) => (
