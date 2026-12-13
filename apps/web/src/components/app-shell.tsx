@@ -36,6 +36,7 @@ import {
 import { cn } from '@sms-pro/ui';
 import { useApp } from './app-provider';
 import type { SessionView } from '@/lib/session-view';
+import { navigationAllowed } from '@/lib/role-navigation';
 import { logout } from '@/app/school/workspace/actions';
 import type { Locale } from '@sms-pro/types';
 
@@ -285,6 +286,8 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
         {navSections.map(section => {
           const disabledRoutes = (session as { disabledRoutes?: string[] })?.disabledRoutes ?? [];
           let filteredItems = section.items.filter(item => (session?.code === "platform" ? item.href.startsWith("/platform") : !item.href.startsWith("/platform")) && item.href !== "/group" && (!item.href.startsWith("/portal/") || item.href === "/portal/" + session?.code) && !disabledRoutes.some((r) => item.href === r || item.href.startsWith(r + '/')) && item.label.toLocaleLowerCase(locale).includes(navQuery.toLocaleLowerCase(locale)));
+
+          if (session?.code !== 'platform') filteredItems = filteredItems.filter(item => navigationAllowed(item.href, session?.navigationPermissions ?? []));
 
           // Specialized profiles without configured groups must not inherit unrelated service links.
           const specialistRoutes: Record<string, string> = {

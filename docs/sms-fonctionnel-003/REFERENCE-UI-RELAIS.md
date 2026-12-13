@@ -15,3 +15,6 @@ Plan des 16 pôles directeur explicite (santé et pilotage sans entrée approuv�
 
 ## Quatrième livraison
 Repli de navigation explicite pour les six profils surveillance et services, profils inconnus sans sections par défaut, liens spécialisés limités au service propre en absence de groupes configurés. Les groupes configurés restent prioritaires. Ajout du lien infirmerie existant. Ce filtrage est uniquement UX : aucune permission ou politique RLS n'est ajoutée. Vérifier les profils groupe et personnalisés sans groupes (état vide volontaire), puis compléter le filtrage par droits effectifs et la recette des accès directs avant fusion.
+
+## Cinquième livraison
+Navigation filtrée par droits effectifs issus du RBAC existant, avec correspondance la plus spécifique des routes. Tests unitaires ajoutés. Cette matrice est une première correspondance UX à confronter aux guards réels, notamment services et gouvernance. Les droits de domaine ne prouvent pas une isolation par service. Aucun changement SQL ni grant. Vérifier absence de cycle session-view/rbac/school-context et régression des menus avant fusion.
