@@ -16,6 +16,18 @@ async function requireAuthenticatedUser() {
   return { db, user };
 }
 
+/** Chantier 3 (PR #23) : mutations groupe réservées au propriétaire du groupe ou au Super Admin. */
+async function requireGroupManager(groupId: string) {
+  const { db, user } = await requireAuthenticatedUser();
+  const { data: isAdmin } = await db.rpc('is_platform_admin');
+  if (isAdmin === true) return { db, user };
+  const { data: group } = await db.from('school_groups').select('owner_user_id').eq('id', groupId).maybeSingle();
+  if (!group || group.owner_user_id !== user.id) {
+    redirect('/group?group=' + encodeURIComponent(groupId) + '&error=FORBIDDEN_GROUP_MANAGER');
+  }
+  return { db, user };
+}
+
 export async function requestSchoolAttachment(formData: FormData) {
   const { db } = await requireAuthenticatedUser();
   const groupId = field(formData, 'group_id');
@@ -58,11 +70,11 @@ export async function decideSchoolAttachment(formData: FormData) {
 }
 
 export async function upsertGroupMember(formData: FormData) {
-  const { db } = await requireAuthenticatedUser();
   const groupId = field(formData, 'group_id');
+  const { db } = await requireGroupManager(groupId);
   const userId = field(formData, 'user_id');
   const roleCode = z
-    .enum(['group_owner', 'group_director', 'group_finance', 'group_pedagogy', 'group_auditor'])
+    .enum(['group_owner', 'group_director', 'group_administration', 'group_secretary', 'group_finance', 'group_pedagogy', 'group_auditor'])
     .safeParse(field(formData, 'role_code'));
   const status = z.enum(['active', 'suspended', 'revoked']).catch('active').parse(field(formData, 'status'));
 
@@ -86,8 +98,8 @@ export async function upsertGroupMember(formData: FormData) {
 }
 
 export async function upsertSharedPolicy(formData: FormData) {
-  const { db } = await requireAuthenticatedUser();
   const groupId = field(formData, 'group_id');
+  const { db } = await requireGroupManager(groupId);
   const policyKey = field(formData, 'policy_key');
   const policyValue = field(formData, 'policy_value');
 
@@ -121,8 +133,8 @@ export async function upsertSharedPolicy(formData: FormData) {
 }
 
 export async function upsertPolicyOverride(formData: FormData) {
-  const { db, user } = await requireAuthenticatedUser();
   const groupId = field(formData, 'group_id');
+  const { db, user } = await requireGroupManager(groupId);
   const schoolId = field(formData, 'school_id');
   const policyKey = field(formData, 'policy_key');
   const status = z.enum(['inherited', 'overridden', 'exempted']).safeParse(field(formData, 'status'));

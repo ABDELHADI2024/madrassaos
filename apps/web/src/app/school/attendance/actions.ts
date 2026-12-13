@@ -4,7 +4,7 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
-import { requireSchoolPermission } from '@/lib/rbac';
+import { requireAnySchoolPermission, requireSchoolPermission } from '@/lib/rbac';
 
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 
@@ -114,7 +114,7 @@ export async function recordAttendance(formData: FormData) {
   const attendance_date = field(formData, 'attendance_date');
   const timetable_slot_id = field(formData, 'timetable_slot_id') || null;
 
-  const ctx = await requireSchoolPermission(school_id, 'attendance.manage');
+  const ctx = await requireAnySchoolPermission(school_id, ['attendance.record', 'attendance.manage']);
   const { db, user } = ctx;
 
   const entries = collectEntriesFromForm(formData, class_id, attendance_date, timetable_slot_id);
@@ -201,7 +201,7 @@ export async function reviewJustification(formData: FormData) {
   const id = field(formData, 'id');
   const review_status = field(formData, 'review_status') as 'accepted' | 'rejected';
 
-  await requireSchoolPermission(school_id, 'attendance.manage');
+  await requireAnySchoolPermission(school_id, ['attendance.review', 'attendance.manage']);
   const db = await createSupabaseServerClient();
 
   if (!['accepted', 'rejected'].includes(review_status)) {

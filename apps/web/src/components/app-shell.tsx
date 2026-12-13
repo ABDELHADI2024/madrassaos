@@ -36,6 +36,7 @@ import {
 import { cn } from '@sms-pro/ui';
 import { useApp } from './app-provider';
 import type { SessionView } from '@/lib/session-view';
+import { navigationAllowed } from '@/lib/role-navigation';
 import { logout } from '@/app/school/workspace/actions';
 import type { Locale } from '@sms-pro/types';
 
@@ -147,6 +148,12 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
       'Ressources Humaines',
       'Paramètres',
     ],
+    surveillant_general: ['Général','Vie Scolaire','Communication'],
+    surveillant: ['Général','Vie Scolaire','Communication'],
+    librarian: ['Général','Services & Logistique'],
+    transport_manager: ['Général','Services & Logistique'],
+    canteen_manager: ['Général','Services & Logistique'],
+    nurse: ['Général','Services & Logistique'],
     unknown: [],
   };
 
@@ -214,6 +221,7 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
         { href: '/school/logistics/transport', label: 'Transport', icon: Bus },
         { href: '/school/logistics/canteen', label: 'Cantine', icon: Utensils },
         { href: '/school/logistics/library', label: 'Bibliothèque', icon: Library },
+        { href: '/school/logistics/infirmary', label: 'Infirmerie', icon: ShieldCheck },
         { href: '/school/logistics/activities', label: 'Activités', icon: Calendar },
       ],
     },
@@ -277,7 +285,21 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
       <nav aria-label="Navigation" className="flex-1 space-y-4 overflow-y-auto px-3 py-4">
         {navSections.map(section => {
           const disabledRoutes = (session as { disabledRoutes?: string[] })?.disabledRoutes ?? [];
-          let filteredItems = section.items.filter(item => (session?.code === "platform" ? item.href.startsWith("/platform") : !item.href.startsWith("/platform")) && item.href !== "/group" && (!item.href.startsWith("/portal/") || item.href === "/portal/" + session?.code) && !disabledRoutes.some((r) => item.href === r || item.href.startsWith(r + '/')) && item.label.toLocaleLowerCase(locale).includes(navQuery.toLocaleLowerCase(locale)));
+          let filteredItems = section.items.filter(item => (session?.code === "platform" ? item.href.startsWith("/platform") : !item.href.startsWith("/platform")) && (item.href !== "/group" || session?.code?.startsWith("group_")) && (!item.href.startsWith("/portal/") || item.href === "/portal/" + session?.code) && !disabledRoutes.some((r) => item.href === r || item.href.startsWith(r + '/')) && item.label.toLocaleLowerCase(locale).includes(navQuery.toLocaleLowerCase(locale)));
+
+          if (session?.code !== 'platform') filteredItems = filteredItems.filter(item => navigationAllowed(item.href, session?.navigationPermissions ?? []));
+
+          // Specialized profiles without configured groups must not inherit unrelated service links.
+          const specialistRoutes: Record<string, string> = {
+            librarian: '/school/logistics/library',
+            transport_manager: '/school/logistics/transport',
+            canteen_manager: '/school/logistics/canteen',
+            nurse: '/school/logistics/infirmary',
+          };
+          const specialistRoute = specialistRoutes[session?.code ?? ''];
+          if (specialistRoute && !session?.featureGroups?.length) {
+            filteredItems = filteredItems.filter(item => item.href === specialistRoute || item.href === '/school/dashboard');
+          }
 
           // SF003-L05 : groupes de contenus configurés en base (prioritaires sur le filtrage par code de rôle)
           const sectionGroupCode: Record<string, string> = {
@@ -301,7 +323,7 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
           } else {
             // Role-based section filtering (repli historique)
             const role = session?.code.toLowerCase();
-            const visibleForRole = role ? (roleBasedSections as Record<string, string[]>)[role] : undefined;
+            const visibleForRole = role ? ((roleBasedSections as Record<string, string[]>)[role] ?? []) : [];
             if (visibleForRole && !visibleForRole.includes(section.label)) {
               filteredItems = [];
             }
@@ -309,10 +331,10 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
 
           return { ...section, items: filteredItems };
         }).filter(section => section.items.length > 0).map((section) => (
-          <div key={section.label}>
-            <p className="px-3 text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+          <details key={section.label + pathname} open={Boolean(navQuery) || section.items.some(item => pathname === item.href || pathname.startsWith(item.href + "/"))} className="group">
+            <summary className="cursor-pointer rounded-md px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slate-300 hover:bg-slate-800 focus-visible:outline focus-visible:outline-teal-400">
               {section.label}
-            </p>
+            </summary>
             {[...section.items].sort((a,b) => a.label.localeCompare(b.label, locale)).map((item) => {
               const Icon = item.icon;
               const active = pathname === item.href;
@@ -334,7 +356,7 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
                 </Link>
               );
             })}
-          </div>
+          </details>
         ))}
       </nav>
 

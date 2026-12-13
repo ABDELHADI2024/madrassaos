@@ -1,0 +1,3 @@
+import {describe,it,expect} from 'vitest';
+import {navigationAllowed} from './role-navigation';
+describe('navigation permissions',()=>{it('filters by most specific permission',()=>{expect(navigationAllowed('/school/governance/roles',['governance.read'])).toBe(false);expect(navigationAllowed('/school/governance/roles',['roles.read'])).toBe(true);});it('separates finance and discipline',()=>{expect(navigationAllowed('/school/finance/invoices',['finance.read'])).toBe(true);expect(navigationAllowed('/school/discipline',['attendance.read'])).toBe(false);});it('fails closed for unknown school pages',()=>{expect(navigationAllowed('/school/unknown',['*'])).toBe(false);});});

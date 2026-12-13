@@ -1,6 +1,6 @@
 'use server';
 
-import { requireSchoolPermission } from '@/lib/rbac';
+import { requireAnySchoolPermission, requireSchoolPermission } from '@/lib/rbac';
 import { computeStockAfterMovement, hasTransportCapacity } from '@sms-pro/domain';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
@@ -24,7 +24,7 @@ function redirectLog(path: string, schoolId: string, extra: { saved?: string; er
 
 export async function createTransportRoute(formData: FormData) {
   const school_id = field(formData, 'school_id');
-  const { db, school } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+  const { db, school } = await requireAnySchoolPermission(school_id, ['transport.manage', 'logistics.manage'], 'mutation');
   assertModuleEnabled(school.enabled_modules, 'M07');
 
   const schema = z.object({
@@ -56,7 +56,7 @@ export async function createTransportRoute(formData: FormData) {
 
 export async function createTransportEnrollment(formData: FormData) {
   const school_id = field(formData, 'school_id');
-  const { db, school } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+  const { db, school } = await requireAnySchoolPermission(school_id, ['transport.manage', 'logistics.manage'], 'mutation');
   assertModuleEnabled(school.enabled_modules, 'M07');
 
   const route_id = field(formData, 'route_id');
@@ -91,7 +91,7 @@ export async function createTransportEnrollment(formData: FormData) {
 
 export async function createCanteenMenu(formData: FormData) {
   const school_id = field(formData, 'school_id');
-  const { db, school } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+  const { db, school } = await requireAnySchoolPermission(school_id, ['canteen.manage', 'logistics.manage'], 'mutation');
   assertModuleEnabled(school.enabled_modules, 'M08');
 
   const menu_date = field(formData, 'menu_date');
@@ -114,7 +114,7 @@ export async function createCanteenMenu(formData: FormData) {
 
 export async function createCanteenReservation(formData: FormData) {
   const school_id = field(formData, 'school_id');
-  const { db, school } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+  const { db, school } = await requireAnySchoolPermission(school_id, ['canteen.manage', 'logistics.manage'], 'mutation');
   assertModuleEnabled(school.enabled_modules, 'M08');
 
   const student_id = field(formData, 'student_id');
@@ -136,7 +136,7 @@ export async function recordConsumption(formData: FormData) {
   const school_id = field(formData, 'school_id');
   const id = field(formData, 'id');
   const status = field(formData, 'status') === 'cancelled' ? 'cancelled' : 'consumed';
-  const { db, school } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+  const { db, school } = await requireAnySchoolPermission(school_id, ['canteen.manage', 'logistics.manage'], 'mutation');
   assertModuleEnabled(school.enabled_modules, 'M08');
 
   const { error } = await db
@@ -151,7 +151,7 @@ export async function recordConsumption(formData: FormData) {
 
 export async function createLibraryBook(formData: FormData) {
   const school_id = field(formData, 'school_id');
-  const { db, school } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+  const { db, school } = await requireAnySchoolPermission(school_id, ['library.manage', 'logistics.manage'], 'mutation');
   assertModuleEnabled(school.enabled_modules, 'M09');
 
   const isbn = field(formData, 'isbn') || null;
@@ -181,7 +181,7 @@ export async function createLibraryLoan(formData: FormData) {
   const book_id = field(formData, 'book_id');
   const borrower_profile_id = field(formData, 'borrower_profile_id');
   const due_date = field(formData, 'due_date');
-  const { db, school } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+  const { db, school } = await requireAnySchoolPermission(school_id, ['library.manage', 'logistics.manage'], 'mutation');
   assertModuleEnabled(school.enabled_modules, 'M09');
 
   const { error } = await db.rpc('sms_borrow_library_book', {
@@ -198,7 +198,7 @@ export async function createLibraryLoan(formData: FormData) {
 export async function returnLibraryBook(formData: FormData) {
   const school_id = field(formData, 'school_id');
   const loan_id = field(formData, 'loan_id');
-  const { db, school } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+  const { db, school } = await requireAnySchoolPermission(school_id, ['library.manage', 'logistics.manage'], 'mutation');
   assertModuleEnabled(school.enabled_modules, 'M09');
 
   const { error } = await db.rpc('sms_return_library_book', {
@@ -375,7 +375,7 @@ export async function deleteFacility(formData: FormData) {
 
 export async function createInfirmaryVisit(formData: FormData) {
   const school_id = field(formData, 'school_id');
-  const { db, user } = await requireSchoolPermission(school_id, 'logistics.manage', 'mutation');
+  const { db, school, user } = await requireAnySchoolPermission(school_id, ['health.manage', 'logistics.manage'], 'mutation');
 
   const { error } = await db.from('logistics_infirmary').insert({
     school_id,

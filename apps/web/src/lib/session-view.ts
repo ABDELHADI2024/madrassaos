@@ -1,5 +1,6 @@
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { FEATURE_CATALOG } from '@sms-pro/types';
+import { getEffectivePermissionsForUser } from './rbac';
 
 function assertQuery(operation: string, error: { code?: string; message: string } | null) {
   if (!error) return;
@@ -93,7 +94,9 @@ export async function getSessionView(selectedSchoolId?: string) {
   const disabledFeatureIds = (disabledRows ?? []).map((r) => r.feature_id);
   const disabledRoutes = FEATURE_CATALOG.filter((f) => disabledFeatureIds.includes(f.id) && f.route).map((f) => f.route as string);
 
+  const effective = schoolId ? await getEffectivePermissionsForUser(db, schoolId, user.id, isAdmin, isOwner) : null;
   return {
+    navigationPermissions: effective ? [...effective.permissions].filter(p=>p!=='*'||effective.isPrivileged) : [],
     featureGroups,
     disabledRoutes,
     name: profile.data?.full_name || user.email || 'Compte',
