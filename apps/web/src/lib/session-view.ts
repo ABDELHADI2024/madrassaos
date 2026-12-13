@@ -1,4 +1,5 @@
 import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { FEATURE_CATALOG } from '@sms-pro/types';
 
 function assertQuery(operation: string, error: { code?: string; message: string } | null) {
   if (!error) return;
@@ -14,7 +15,13 @@ export async function getSessionView(selectedSchoolId?: string) {
     error: authError,
   } = await db.auth.getUser();
   if (!user) {
-    if (authError && authError.name !== 'AuthSessionMissingError') assertQuery('auth', authError);
+    // SF003-L03 : un jeton de rafraîchissement déjà utilisé ou une session absente
+    // signifient simplement « non connecté » — jamais une erreur 500 de l'application.
+    const staleSession =
+      authError?.name === 'AuthSessionMissingError' ||
+      (authError as { code?: string } | null)?.code === 'refresh_token_already_used' ||
+      (authError as { code?: string } | null)?.code === 'session_not_found';
+    if (authError && !staleSession) assertQuery('auth', authError);
     return null;
   }
   assertQuery('auth', authError);
@@ -76,8 +83,16 @@ export async function getSessionView(selectedSchoolId?: string) {
     : { data: [] as { feature_group_code: string }[] };
   const featureGroups = (featureGroupRows ?? []).map((r) => r.feature_group_code);
 
+  // SF003-L04 : fonctionnalités désactivées par le propriétaire (masquage navigation ; enforcement serveur modules existant)
+  const { data: disabledRows } = schoolId
+    ? await db.from('school_feature_settings').select('feature_id').eq('school_id', schoolId).eq('enabled', false)
+    : { data: [] as { feature_id: string }[] };
+  const disabledFeatureIds = (disabledRows ?? []).map((r) => r.feature_id);
+  const disabledRoutes = FEATURE_CATALOG.filter((f) => disabledFeatureIds.includes(f.id) && f.route).map((f) => f.route as string);
+
   return {
     featureGroups,
+    disabledRoutes,
     name: profile.data?.full_name || user.email || 'Compte',
     schoolId,
     diagnostics,

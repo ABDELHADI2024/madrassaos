@@ -47,6 +47,17 @@ export default async function RolesPage({
       permMap.get(p.role_id)!.push(p.permission_code);
     });
 
+    const { data: featureGroupRows } = await db
+      .from('role_feature_groups')
+      .select('role_id,feature_group_code')
+      .eq('school_id', school.id);
+    const groupsMap = new Map<string, string[]>();
+    featureGroupRows?.forEach(g => {
+      if (!groupsMap.has(g.role_id)) groupsMap.set(g.role_id, []);
+      groupsMap.get(g.role_id)!.push(g.feature_group_code);
+    });
+    const ALL_GROUPS = ['general','gouvernance','pedagogie','vie-scolaire','finance','services','communication','rh','documents','portails','parametres','sante','transport','cantine','bibliotheque','massar'];
+
     const columns = [
       { key: 'code', header: 'Code', render: (r: SchoolRoleRow) => <code className="px-2 py-0.5 rounded bg-slate-100 text-sm">{r.code}</code> },
       { key: 'label', header: 'Nom' },
@@ -100,6 +111,17 @@ export default async function RolesPage({
               <span className="text-sm">Rôle sensible</span>
             </label>
             <label className="block">Permissions (JSON)<textarea name="permissions" className={input} rows={3} defaultValue={JSON.stringify(permMap.get(role.id) || [], null, 2)} /></label>
+            <fieldset className="rounded-lg border p-3">
+              <legend className="px-1 text-sm font-semibold">Groupes de contenus (SF003-L05)</legend>
+              <div className="flex flex-wrap gap-3 text-sm">
+                {ALL_GROUPS.map(g => (
+                  <label key={g} className="flex items-center gap-1">
+                    <input type="checkbox" name="feature_groups" value={g} defaultChecked={(groupsMap.get(role.id) ?? []).includes(g)} />
+                    {g}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
             <div className="flex gap-3">
               <button type="submit" className="rounded bg-teal-700 px-4 py-2 text-white">Enregistrer</button>
               <button

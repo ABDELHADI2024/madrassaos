@@ -31,6 +31,7 @@ import {
   Shield,
   UserCog,
   LayoutGrid,
+  Workflow,
 } from 'lucide-react';
 import { cn } from '@sms-pro/ui';
 import { useApp } from './app-provider';
@@ -170,6 +171,7 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
         { href: '/school/governance/delegations', label: 'Délégations', icon: Shield },
         { href: '/school/governance/approvals', label: 'Circuits validation', icon: ClipboardList },
         { href: '/school/governance/features', label: 'Catalogue & fonctionnalités', icon: LayoutGrid },
+        { href: '/school/governance/workflows', label: 'Circuits métier', icon: Workflow },
       ],
     },
     {
@@ -274,7 +276,8 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
       <div className="px-4 pt-4"><input aria-label="Rechercher dans le menu" value={navQuery} onChange={e => setNavQuery(e.target.value)} placeholder={locale === 'ar' ? 'بحث' : locale === 'en' ? 'Find a page' : 'Rechercher une page'} className="horizon-nav-search" /></div>
       <nav aria-label="Navigation" className="flex-1 space-y-4 overflow-y-auto px-3 py-4">
         {navSections.map(section => {
-          let filteredItems = section.items.filter(item => (session?.code === "platform" ? item.href.startsWith("/platform") : !item.href.startsWith("/platform")) && item.href !== "/group" && (!item.href.startsWith("/portal/") || item.href === "/portal/" + session?.code) && item.label.toLocaleLowerCase(locale).includes(navQuery.toLocaleLowerCase(locale)));
+          const disabledRoutes = (session as { disabledRoutes?: string[] })?.disabledRoutes ?? [];
+          let filteredItems = section.items.filter(item => (session?.code === "platform" ? item.href.startsWith("/platform") : !item.href.startsWith("/platform")) && item.href !== "/group" && (!item.href.startsWith("/portal/") || item.href === "/portal/" + session?.code) && !disabledRoutes.some((r) => item.href === r || item.href.startsWith(r + '/')) && item.label.toLocaleLowerCase(locale).includes(navQuery.toLocaleLowerCase(locale)));
 
           // SF003-L05 : groupes de contenus configurés en base (prioritaires sur le filtrage par code de rôle)
           const sectionGroupCode: Record<string, string> = {
