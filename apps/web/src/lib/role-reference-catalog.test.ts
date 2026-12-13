@@ -1,0 +1,3 @@
+import {describe,it,expect} from 'vitest';
+import {ROLE_REFERENCE_CATALOG,ROLES_WITHOUT_BASE_GRANTS} from './role-reference-catalog';
+describe('role reference inventory',()=>{it('covers the 19 school and 7 group profiles without duplicates',()=>{expect(ROLE_REFERENCE_CATALOG.filter(r=>r.scope==='school')).toHaveLength(19);expect(ROLE_REFERENCE_CATALOG.filter(r=>r.scope==='group')).toHaveLength(7);expect(new Set(ROLE_REFERENCE_CATALOG.map(r=>r.code)).size).toBe(26);});it('tracks all eight missing base grants',()=>{expect(ROLES_WITHOUT_BASE_GRANTS).toHaveLength(8);for(const code of ROLES_WITHOUT_BASE_GRANTS)expect(ROLE_REFERENCE_CATALOG.some(r=>r.code===code)).toBe(true);});});

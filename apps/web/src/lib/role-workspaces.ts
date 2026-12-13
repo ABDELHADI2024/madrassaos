@@ -2,7 +2,7 @@ export type DashboardRole = 'director' | 'finance' | 'surveillance';
 export function dashboardRole(codes: readonly string[]): DashboardRole | null {
   if (codes.some(c => ['director','owner','super_admin'].includes(c))) return 'director';
   if (codes.includes('finance')) return 'finance';
-  if (codes.some(c => ['surveillant_general','surveillant','supervisor','general_supervisor','surveillance','attendance_manager'].includes(c))) return 'surveillance';
+  if (codes.some(c => ['surveillant_general','surveillant'].includes(c))) return 'surveillance';
   return null;
 }
 export const ROLE_WORKSPACES = {
@@ -13,6 +13,15 @@ export const ROLE_WORKSPACES = {
     {label:'Vie scolaire',href:'/school/attendance',permission:'attendance.read'},
     {label:'Finance scolaire',href:'/school/finance',permission:'finance.read'},
     {label:'Gouvernance',href:'/school/governance',permission:'governance.read'},
+    {label:'Administration',href:'/school/workspace',permission:'students.read'},
+    {label:'Ressources humaines',href:'/school/hr',permission:'hr.read'},
+    {label:'Secrétariat et documents',href:'/school/documents',permission:'documents.read'},
+    {label:'Communication',href:'/school/communication',permission:'communication.read'},
+    {label:'Services et logistique',href:'/school/logistics',permission:'logistics.read'},
+    {label:'Massar',href:'/school/massar',permission:'massar.read'},
+    {label:'Évaluations',href:'/school/academics/evaluations',permission:'academics.read'},
+    {label:'Bulletins',href:'/school/grades',permission:'grades.read'},
+    {label:'Validations',href:'/school/governance/approvals',permission:'approvals.read'},
   ] },
   finance: { title:'Comptabilité', description:'Suivre les factures, les encaissements et les opérations de caisse.', links:[
     {label:'Factures',href:'/school/finance/invoices',permission:'finance.read'},
@@ -23,7 +32,7 @@ export const ROLE_WORKSPACES = {
   ] },
   surveillance: { title:'Surveillance et vie scolaire', description:'Suivre les absences, les retards et les justificatifs.', links:[
     {label:'Appel, absences et retards',href:'/school/attendance',permission:'attendance.read'},
-    {label:'Discipline',href:'/school/discipline',permission:'attendance.read'},
+    {label:'Discipline',href:'/school/discipline',permission:'discipline.read'},
     {label:'Messagerie',href:'/school/communication/messages',permission:'communication.read'},
   ] },
 } as const;
