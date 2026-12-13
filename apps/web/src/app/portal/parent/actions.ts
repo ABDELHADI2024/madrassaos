@@ -1,4 +1,5 @@
 'use server';
+import { startCircuitInstance } from '@/lib/workflows';
 
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { validateJustificationAttachment } from '@sms-pro/domain';
@@ -166,6 +167,10 @@ export async function submitAuthorizationRequest(formData: FormData) {
     ...parsed.data,
     status: 'pending',
   });
+
+  if (!error) {
+    await startCircuitInstance(db, school_id, 'autorisations_parentales', parsed.data.title, user.id, { student_id, authorization_type: parsed.data.authorization_type });
+  }
 
   revalidatePath('/portal/parent');
   redirectParent(student_id, error ? { error: error.message } : { saved: '1' });

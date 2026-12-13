@@ -1,4 +1,5 @@
 'use server';
+import { startCircuitInstance } from '@/lib/workflows';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
@@ -277,6 +278,10 @@ export async function generateReportCard(formData: FormData) {
     class_id: parsed.data.class_id,
     term: parsed.data.term,
   });
+
+  if (result.ok) {
+    await startCircuitInstance(db, school_id, 'bulletins', `Bulletin ${parsed.data.term} — élève ${parsed.data.student_id.slice(0, 8)}`, user.id, { student_id: parsed.data.student_id, term: parsed.data.term });
+  }
 
   revalidatePath('/school/grades/bulletins');
   redirect(
