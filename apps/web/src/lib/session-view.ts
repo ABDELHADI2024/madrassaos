@@ -21,11 +21,16 @@ export async function getSessionView(selectedSchoolId?: string) {
     const staleSession =
       authError?.name === 'AuthSessionMissingError' ||
       (authError as { code?: string } | null)?.code === 'refresh_token_already_used' ||
+      (authError as { code?: string } | null)?.code === 'refresh_token_not_found' ||
       (authError as { code?: string } | null)?.code === 'session_not_found';
     if (authError && !staleSession) assertQuery('auth', authError);
     return null;
   }
-  assertQuery('auth', authError);
+  if (authError) {
+    const stale = ['refresh_token_already_used', 'refresh_token_not_found', 'session_not_found'].includes((authError as { code?: string }).code ?? '');
+    if (stale) return null;
+    assertQuery('auth', authError);
+  }
 
   const [admin, profile, memberships, ownedSchools] = await Promise.all([
     db.rpc('is_platform_admin'),

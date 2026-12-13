@@ -148,6 +148,37 @@ export async function recordAttendance(formData: FormData) {
     onConflict: 'student_id,attendance_date,timetable_slot_id',
   });
 
+  // Circuit Absences (SF003-L06) : notification automatique au(x) parent(s) pour absent/retard.
+  // Clé d'idempotence par (élève, date, créneau) : un rejeu du même appel ne notifie pas deux fois.
+  if (!error) {
+    const alerted = entries.filter((e) => e.status === 'absent' || e.status === 'late');
+    if (alerted.length > 0) {
+      const studentIds = [...new Set(alerted.map((e) => e.student_id))];
+      const { data: links } = await db
+        .from('student_guardians')
+        .select('student_id, guardians!inner(user_id)')
+        .eq('school_id', school_id)
+        .in('student_id', studentIds);
+      const byStudent = new Map<string, string[]>();
+      for (const l of links ?? []) {
+        const g = (Array.isArray(l.guardians) ? l.guardians[0] : l.guardians) as { user_id: string } | null;
+        if (g?.user_id) byStudent.set(l.student_id, [...(byStudent.get(l.student_id) ?? []), g.user_id]);
+      }
+      const notifs = alerted.flatMap((e) =>
+        (byStudent.get(e.student_id) ?? []).map((parentId) => ({
+          school_id,
+          type: 'absence_late',
+          channel: 'in_app',
+          delivery_status: 'queued',
+          recipient_user_id: parentId,
+          message: `Absence/retard enregistré le ${e.attendance_date} : merci de déposer un justificatif si nécessaire.`,
+          idempotency_key: `absence-${e.student_id}-${e.attendance_date}-${e.timetable_slot_id ?? 'noslot'}-${parentId.slice(0, 8)}`,
+        })),
+      );
+      if (notifs.length > 0) await db.from('notifications_log').insert(notifs);
+    }
+  }
+
   revalidatePath('/school/attendance');
   const qs = new URLSearchParams({
     school: school_id,
@@ -214,6 +245,24 @@ export async function reviewJustification(formData: FormData) {
     p_school: school_id, p_year: academic_year_id, p_id: id, p_status: review_status,
   });
   if (error) redirect('/school/attendance?error=review_denied');
+
+  // Circuit Absences : notification du déposant après décision (acceptée ou rejetée).
+  const { data: justif } = await db
+    .from('attendance_justifications')
+    .select('submitted_by, reason')
+    .eq('id', id)
+    .maybeSingle();
+  if (justif?.submitted_by) {
+    await db.from('notifications_log').insert({
+      school_id,
+      type: 'info',
+      channel: 'in_app',
+      delivery_status: 'queued',
+      recipient_user_id: justif.submitted_by,
+      message: `Justificatif ${review_status === 'accepted' ? 'accepté' : 'rejeté'} : ${justif.reason ?? ''}`,
+      idempotency_key: `justif-review-${id}-${review_status}`,
+    });
+  }
 
   revalidatePath('/school/attendance');
   redirect(

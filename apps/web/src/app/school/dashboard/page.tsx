@@ -81,6 +81,33 @@ export default async function SchoolDashboardPage({
     const pendingLeaves = allowed('hr.read') ? await db.from('hr_leaves').select('id', { count: 'exact', head: true }).eq('school_id', school.id).eq('status', 'pending') : unavailable;
     rolePanel.title = 'Espace Ressources Humaines';
     rolePanel.items = [{ label: 'Congés en attente', value: cnt(pendingLeaves), href: `/school/hr?school=${school.id}` }];
+  } else if (primaryRole === 'surveillant' || primaryRole === 'surveillant_general') {
+    const absences = allowed('attendance.read') ? await db.from('attendance_records').select('id', { count: 'exact', head: true }).eq('school_id', school.id).eq('attendance_date', todayIso).in('status', ['absent', 'late']) : unavailable;
+    rolePanel.title = 'Espace Surveillance';
+    rolePanel.items = [
+      { label: 'Absences/retards du jour', value: cnt(absences), href: `/school/attendance?school=${school.id}` },
+      { label: 'Justificatifs en attente', value: cnt(justif), href: `/school/attendance?school=${school.id}` },
+    ];
+  } else if (primaryRole === 'librarian') {
+    const activeLoans = allowed('library.read') ? await db.from('library_loans').select('id', { count: 'exact', head: true }).eq('school_id', school.id).is('returned_at', null) : unavailable;
+    rolePanel.title = 'Espace Bibliothèque';
+    rolePanel.items = [{ label: 'Emprunts en cours', value: cnt(activeLoans), href: `/school/logistics/library?school=${school.id}` }];
+  } else if (primaryRole === 'transport_manager') {
+    const enrollments = allowed('transport.read') ? await db.from('transport_enrollments').select('id', { count: 'exact', head: true }).eq('school_id', school.id).eq('active', true) : unavailable;
+    rolePanel.title = 'Espace Transport';
+    rolePanel.items = [{ label: 'Élèves transportés (actifs)', value: cnt(enrollments), href: `/school/logistics/transport?school=${school.id}` }];
+  } else if (primaryRole === 'canteen_manager') {
+    const todayReservations = allowed('canteen.read') ? await db.from('canteen_reservations').select('id', { count: 'exact', head: true }).eq('school_id', school.id).eq('service_date', todayIso) : unavailable;
+    rolePanel.title = 'Espace Cantine';
+    rolePanel.items = [{ label: 'Réservations du jour', value: cnt(todayReservations), href: `/school/logistics/canteen?school=${school.id}` }];
+  } else if (primaryRole === 'nurse') {
+    const visitsToday = allowed('health.read') ? await db.from('logistics_infirmary').select('id', { count: 'exact', head: true }).eq('school_id', school.id).eq('visit_date', todayIso) : unavailable;
+    rolePanel.title = 'Espace Santé scolaire';
+    rolePanel.items = [{ label: 'Passages du jour', value: cnt(visitsToday), href: `/school/logistics/infirmary?school=${school.id}` }];
+  } else if (primaryRole === 'communication') {
+    const unread = allowed('communication.read') ? await db.from('messages').select('id', { count: 'exact', head: true }).eq('school_id', school.id).eq('recipient_user_id', user.id).is('read_at', null) : unavailable;
+    rolePanel.title = 'Espace Communication';
+    rolePanel.items = [{ label: 'Messages non lus', value: cnt(unread), href: `/school/communication/messages?school=${school.id}` }];
   }
   void roleQueries;
   const referenceRole=dashboardRole(effective.roleCodes,q.workspace);
