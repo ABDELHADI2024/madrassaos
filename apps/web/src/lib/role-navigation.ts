@@ -18,5 +18,5 @@ export function navigationAllowed(href:string, permissions:readonly string[]):bo
  const prefix=Object.keys(NAVIGATION_PERMISSIONS).filter(p=>href===p||href.startsWith(p+'/')).sort((a,b)=>b.length-a.length)[0];
  if (!prefix) return false;
  const required=NAVIGATION_PERMISSIONS[prefix];
- return required==='' || permissions.includes('*') || permissions.includes(required);
+ return required !== undefined && (required === '' || permissions.includes('*') || permissions.includes(required));
 }
