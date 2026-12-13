@@ -147,6 +147,12 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
       'Ressources Humaines',
       'Paramètres',
     ],
+    surveillant_general: ['Général','Vie Scolaire','Communication'],
+    surveillant: ['Général','Vie Scolaire','Communication'],
+    librarian: ['Général','Services & Logistique'],
+    transport_manager: ['Général','Services & Logistique'],
+    canteen_manager: ['Général','Services & Logistique'],
+    nurse: ['Général','Services & Logistique'],
     unknown: [],
   };
 
@@ -214,6 +220,7 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
         { href: '/school/logistics/transport', label: 'Transport', icon: Bus },
         { href: '/school/logistics/canteen', label: 'Cantine', icon: Utensils },
         { href: '/school/logistics/library', label: 'Bibliothèque', icon: Library },
+        { href: '/school/logistics/infirmary', label: 'Infirmerie', icon: ShieldCheck },
         { href: '/school/logistics/activities', label: 'Activités', icon: Calendar },
       ],
     },
@@ -279,6 +286,18 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
           const disabledRoutes = (session as { disabledRoutes?: string[] })?.disabledRoutes ?? [];
           let filteredItems = section.items.filter(item => (session?.code === "platform" ? item.href.startsWith("/platform") : !item.href.startsWith("/platform")) && item.href !== "/group" && (!item.href.startsWith("/portal/") || item.href === "/portal/" + session?.code) && !disabledRoutes.some((r) => item.href === r || item.href.startsWith(r + '/')) && item.label.toLocaleLowerCase(locale).includes(navQuery.toLocaleLowerCase(locale)));
 
+          // Specialized profiles without configured groups must not inherit unrelated service links.
+          const specialistRoutes: Record<string, string> = {
+            librarian: '/school/logistics/library',
+            transport_manager: '/school/logistics/transport',
+            canteen_manager: '/school/logistics/canteen',
+            nurse: '/school/logistics/infirmary',
+          };
+          const specialistRoute = specialistRoutes[session?.code ?? ''];
+          if (specialistRoute && !session?.featureGroups?.length) {
+            filteredItems = filteredItems.filter(item => item.href === specialistRoute || item.href === '/school/dashboard');
+          }
+
           // SF003-L05 : groupes de contenus configurés en base (prioritaires sur le filtrage par code de rôle)
           const sectionGroupCode: Record<string, string> = {
             'Général': 'general',
@@ -301,7 +320,7 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
           } else {
             // Role-based section filtering (repli historique)
             const role = session?.code.toLowerCase();
-            const visibleForRole = role ? (roleBasedSections as Record<string, string[]>)[role] : undefined;
+            const visibleForRole = role ? ((roleBasedSections as Record<string, string[]>)[role] ?? []) : [];
             if (visibleForRole && !visibleForRole.includes(section.label)) {
               filteredItems = [];
             }

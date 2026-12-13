@@ -12,3 +12,6 @@ Les 19 codes école sont désormais inventoriés dans role-reference-catalog.ts 
 
 ## Troisième livraison
 Plan des 16 pôles directeur explicite (santé et pilotage sans entrée approuvée, non présentés comme opérationnels). Accès au dashboard depuis les pages finance et présences, contexte école/année conservé. Indicateurs finance alignés sur le net facturé hors annulations et avoirs ; date métier Casablanca. Aucun grant ajouté : les huit profils exigent une matrice de droits et un audit RLS par domaine, notamment santé et services. La navigation historique reste à réconcilier avec les 16 pôles et les groupes configurés. Recette navigateur et contrôle des modules obligatoires avant fusion.
+
+## Quatrième livraison
+Repli de navigation explicite pour les six profils surveillance et services, profils inconnus sans sections par défaut, liens spécialisés limités au service propre en absence de groupes configurés. Les groupes configurés restent prioritaires. Ajout du lien infirmerie existant. Ce filtrage est uniquement UX : aucune permission ou politique RLS n'est ajoutée. Vérifier les profils groupe et personnalisés sans groupes (état vide volontaire), puis compléter le filtrage par droits effectifs et la recette des accès directs avant fusion.
