@@ -1,0 +1,32 @@
+export type DashboardRole = 'director' | 'finance' | 'surveillance';
+export function dashboardRole(codes: readonly string[]): DashboardRole | null {
+  if (codes.some(c => ['director','owner','super_admin'].includes(c))) return 'director';
+  if (codes.includes('finance')) return 'finance';
+  if (codes.some(c => ['surveillant_general','surveillant','supervisor','general_supervisor','surveillance','attendance_manager'].includes(c))) return 'surveillance';
+  return null;
+}
+export const ROLE_WORKSPACES = {
+  director: { title: 'Direction', description: 'Piloter les effectifs, la pédagogie et les décisions de votre établissement.', links: [
+    {label:'Admissions',href:'/school/admissions',permission:'admissions.read'},
+    {label:'Élèves et familles',href:'/school/students',permission:'students.read'},
+    {label:'Classes et matières',href:'/school/academics/classes',permission:'academics.read'},
+    {label:'Vie scolaire',href:'/school/attendance',permission:'attendance.read'},
+    {label:'Finance scolaire',href:'/school/finance',permission:'finance.read'},
+    {label:'Gouvernance',href:'/school/governance',permission:'governance.read'},
+  ] },
+  finance: { title:'Comptabilité', description:'Suivre les factures, les encaissements et les opérations de caisse.', links:[
+    {label:'Factures',href:'/school/finance/invoices',permission:'finance.read'},
+    {label:'Encaissements',href:'/school/finance/payments',permission:'finance.read'},
+    {label:'Caisse',href:'/school/finance/cash',permission:'finance.read'},
+    {label:'Dépenses et achats',href:'/school/finance/expenses',permission:'finance.read'},
+    {label:'Tarifs et frais',href:'/school/finance/fees',permission:'finance.read'},
+  ] },
+  surveillance: { title:'Surveillance et vie scolaire', description:'Suivre les absences, les retards et les justificatifs.', links:[
+    {label:'Appel, absences et retards',href:'/school/attendance',permission:'attendance.read'},
+    {label:'Discipline',href:'/school/discipline',permission:'attendance.read'},
+    {label:'Messagerie',href:'/school/communication/messages',permission:'communication.read'},
+  ] },
+} as const;
+export function workspaceLinks(role: DashboardRole, allowed: (permission:string)=>boolean, disabledRoutes: readonly string[]) {
+  return ROLE_WORKSPACES[role].links.filter(link => allowed(link.permission) && !disabledRoutes.some(route=>link.href===route || link.href.startsWith(route+'/')));
+}

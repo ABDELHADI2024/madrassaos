@@ -309,10 +309,10 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
 
           return { ...section, items: filteredItems };
         }).filter(section => section.items.length > 0).map((section) => (
-          <div key={section.label}>
-            <p className="px-3 text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+          <details key={section.label + pathname} open={Boolean(navQuery) || section.items.some(item => pathname === item.href || pathname.startsWith(item.href + "/"))} className="group">
+            <summary className="cursor-pointer rounded-md px-3 py-2 text-xs font-semibold uppercase tracking-wider text-slate-300 hover:bg-slate-800 focus-visible:outline focus-visible:outline-teal-400">
               {section.label}
-            </p>
+            </summary>
             {[...section.items].sort((a,b) => a.label.localeCompare(b.label, locale)).map((item) => {
               const Icon = item.icon;
               const active = pathname === item.href;
@@ -334,7 +334,7 @@ export function AppShell({ children, session }: { children: React.ReactNode; ses
                 </Link>
               );
             })}
-          </div>
+          </details>
         ))}
       </nav>
 
