@@ -1,5 +1,6 @@
 'use server';
 import { requireSchoolPermission } from '@/lib/rbac';
+import { startCircuitInstance } from '@/lib/workflows';
 import { canTransitionAdmissionStage, hasClassCapacity } from '@sms-pro/domain';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
@@ -204,6 +205,12 @@ export async function enrollAdmittedStudent(formData: FormData) {
     p_class: class_id,
     p_student: student_id || null,
   });
+
+  // Circuit Admission déclenché par l'inscription réussie (SF003-L06).
+  if (!error) {
+    const { data: adm } = await db.from('admissions').select('candidate_first_name, candidate_last_name').eq('id', admission_id).maybeSingle();
+    await startCircuitInstance(db, school_id, 'admission', `Admission ${adm?.candidate_first_name ?? ''} ${adm?.candidate_last_name ?? ''}`.trim(), null, { admission_id, class_id });
+  }
 
   revalidatePath('/school/admissions');
   revalidatePath('/school/students');

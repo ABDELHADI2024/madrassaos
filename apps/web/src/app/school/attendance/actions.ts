@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { requireAnySchoolPermission, requireSchoolPermission } from '@/lib/rbac';
+import { startCircuitInstance } from '@/lib/workflows';
 
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 
@@ -148,34 +149,25 @@ export async function recordAttendance(formData: FormData) {
     onConflict: 'student_id,attendance_date,timetable_slot_id',
   });
 
-  // Circuit Absences (SF003-L06) : notification automatique au(x) parent(s) pour absent/retard.
-  // Clé d'idempotence par (élève, date, créneau) : un rejeu du même appel ne notifie pas deux fois.
+  // Circuit Absences (SF003-L06) : la notification parent est assurée par le déclencheur
+  // base existant (sms_notify_attendance_late, prouvé en recette) — ne pas doubler ici
+  // (les surveillants ne lisent pas student_guardians en RLS). On crée l'instance de suivi.
   if (!error) {
     const alerted = entries.filter((e) => e.status === 'absent' || e.status === 'late');
     if (alerted.length > 0) {
-      const studentIds = [...new Set(alerted.map((e) => e.student_id))];
-      const { data: links } = await db
-        .from('student_guardians')
-        .select('student_id, guardians!inner(user_id)')
+      // Circuit Absences : une instance par appel (date+classe), sans doublon si l'appel est rejoué.
+      const circuitSubject = `Absences ${attendance_date} — classe ${class_id}`;
+      const { data: existing } = await db
+        .from('workflow_instances')
+        .select('id')
         .eq('school_id', school_id)
-        .in('student_id', studentIds);
-      const byStudent = new Map<string, string[]>();
-      for (const l of links ?? []) {
-        const g = (Array.isArray(l.guardians) ? l.guardians[0] : l.guardians) as { user_id: string } | null;
-        if (g?.user_id) byStudent.set(l.student_id, [...(byStudent.get(l.student_id) ?? []), g.user_id]);
+        .eq('subject', circuitSubject)
+        .eq('status', 'running')
+        .limit(1)
+        .maybeSingle();
+      if (!existing) {
+        await startCircuitInstance(db, school_id, 'absences', circuitSubject, user.id, { attendance_date, class_id });
       }
-      const notifs = alerted.flatMap((e) =>
-        (byStudent.get(e.student_id) ?? []).map((parentId) => ({
-          school_id,
-          type: 'absence_late',
-          channel: 'in_app',
-          delivery_status: 'queued',
-          recipient_user_id: parentId,
-          message: `Absence/retard enregistré le ${e.attendance_date} : merci de déposer un justificatif si nécessaire.`,
-          idempotency_key: `absence-${e.student_id}-${e.attendance_date}-${e.timetable_slot_id ?? 'noslot'}-${parentId.slice(0, 8)}`,
-        })),
-      );
-      if (notifs.length > 0) await db.from('notifications_log').insert(notifs);
     }
   }
 
