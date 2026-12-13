@@ -83,6 +83,7 @@ export default async function SchoolFinanceDashboardPage({
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Link href={`/school/dashboard?${qs}`} className="rounded-lg border bg-white px-3 py-2 text-sm hover:bg-slate-50">Tableau de bord métier</Link>
           <Link href={`/school/finance/fees?${qs}`} className="rounded-lg border bg-white px-3 py-2 text-sm hover:bg-slate-50">
             Tarifs & Bourses
           </Link>

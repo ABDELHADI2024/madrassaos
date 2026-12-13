@@ -41,9 +41,9 @@ export default async function SchoolDashboardPage({
   let totalCollectedCents=0,totalInvoicedCents=0,financeError=!year||!allowed('finance.read');
   if(year&&!financeError){
     for(let offset=0;;offset+=200){
-      const r=await db.from('school_invoices').select('total_cents,paid_cents').eq('school_id',school.id).eq('academic_year_id',year).order('id').range(offset,offset+199);
+      const r=await db.from('school_invoices').select('total_cents,paid_cents,credit_cents,status').eq('school_id',school.id).eq('academic_year_id',year).order('id').range(offset,offset+199);
       if(r.error){financeError=true;break;}
-      for(const i of r.data??[]){totalCollectedCents+=i.paid_cents??0;totalInvoicedCents+=i.total_cents??0;}
+      for(const i of r.data??[]){if(i.status==='cancelled')continue;totalCollectedCents+=i.paid_cents??0;totalInvoicedCents+=Math.max(0,(i.total_cents??0)-(i.credit_cents??0));}
       if((r.data??[]).length<200)break;
     }
   }
@@ -52,7 +52,7 @@ export default async function SchoolDashboardPage({
   const cnt = (r: { count: number | null; error: unknown }) => r.error ? '—' : String(r.count ?? 0);
   // SF003 : indicateurs métier du rôle principal (contenu réel, filtré par permissions effectives)
   const primaryRole = effective.roleCodes.find((c) => !['super_admin', 'owner'].includes(c)) ?? (effective.isPrivileged ? 'director' : 'staff');
-  const todayIso = new Date().toISOString().slice(0, 10);
+  const todayIso = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Africa/Casablanca', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   const roleQueries: Record<string, { label: string; value: string; href: string }[]> = {};
   const rolePanel: { title: string; items: { label: string; value: string; href: string }[] } = { title: '', items: [] };
   if (primaryRole === 'finance') {
@@ -91,7 +91,7 @@ export default async function SchoolDashboardPage({
   const lateToday=referenceRole==='surveillance'&&allowed('attendance.read')&&year?await db.from('attendance_records').select('id',{count:'exact',head:true}).eq('school_id',school.id).eq('academic_year_id',year).eq('attendance_date',todayIso).eq('status','late'):unavailable;
   const referenceMetrics=referenceRole==='finance'?[
     {label:'Encaissements',value:financeError?'—':formatMoneyCents(totalCollectedCents),permission:'finance.read',href:'/school/finance/payments'},
-    {label:'Reste à recouvrer',value:financeError?'—':formatMoneyCents(totalInvoicedCents-totalCollectedCents),permission:'finance.read',href:'/school/finance/invoices'},
+    {label:'Reste à recouvrer',value:financeError?'—':formatMoneyCents(Math.max(0,totalInvoicedCents-totalCollectedCents)),permission:'finance.read',href:'/school/finance/invoices'},
     {label:'Factures échues impayées',value:rolePanel.items[0]?.value??'—',permission:'finance.read',href:'/school/finance/invoices'},
   ]:referenceRole==='surveillance'?[
     {label:'Absences du jour (enregistrements)',value:cnt(absenceToday),permission:'attendance.read',href:'/school/attendance'},
@@ -151,7 +151,7 @@ export default async function SchoolDashboardPage({
       </nav>
 
       {isOwner && !activeYear && <section className="rounded-2xl border border-teal-200 bg-white p-6 shadow-sm"><p className="text-xs font-semibold uppercase tracking-widest text-teal-700">Premiers pas</p><h2 className="mt-2 text-xl font-bold">Bienvenue dans votre établissement</h2><p className="mt-2 text-sm text-slate-600">Configurez votre année scolaire avant de créer les classes et les inscriptions.</p><div className="mt-5 grid gap-3 md:grid-cols-3">{[{title:'01 · Année scolaire',href:'/school/academics/years'},{title:'02 · Classes et groupes',href:'/school/academics/classes'},{title:'03 · Admissions',href:'/school/admissions'}].map(step=><Link key={step.href} href={`${step.href}?school=${school.id}`} className="rounded-xl border border-slate-200 p-4 font-semibold text-teal-800 hover:bg-teal-50">{step.title} →</Link>)}</div></section>}
-      {referenceRole ? (disabledError ? <p role="alert">Configuration des fonctionnalités indisponible.</p> : <RoleWorkspace role={referenceRole} schoolId={school.id} yearId={year} permissions={[...effective.permissions]} disabledRoutes={disabledRoutes} metrics={referenceMetrics}/>) : <>
+      {referenceRole ? (disabledError ? <p role="alert">Configuration des fonctionnalités indisponible.</p> : <RoleWorkspace role={referenceRole} schoolId={school.id} yearId={year} permissions={[...effective.permissions].filter(p=>allowed(p))} disabledRoutes={disabledRoutes} metrics={referenceMetrics}/>) : <>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {kpis.map((k) => (
           <KpiCard

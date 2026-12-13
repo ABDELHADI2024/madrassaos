@@ -198,6 +198,7 @@ export default async function AttendancePage({
             Appel par créneau horaire · Justificatifs liés à l’enregistrement
           </p>
         </div>
+        <Link href={`/school/dashboard?school=${school.id}${selectedYear ? `&year=${selectedYear.id}` : ''}`} className="rounded-lg border bg-white px-3 py-2 text-sm hover:bg-slate-50">Tableau de bord métier</Link>
       </header>
 
       {q.error && (

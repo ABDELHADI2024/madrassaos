@@ -36,6 +36,10 @@ export const ROLE_WORKSPACES = {
     {label:'Messagerie',href:'/school/communication/messages',permission:'communication.read'},
   ] },
 } as const;
+export const DIRECTOR_DOMAIN_PLAN = [
+  ['Tableau de bord','/school/dashboard'],['Admissions','/school/admissions'],['Élèves et familles','/school/students'],['Administration','/school/workspace'],['Pédagogie','/school/academics'],['Vie scolaire','/school/attendance'],['Finance','/school/finance'],['RH','/school/hr'],['Secrétariat','/school/documents'],['Communication','/school/communication'],['Services et logistique','/school/logistics'],['Santé scolaire',null],['Massar','/school/massar'],['Documents et archives','/school/documents'],['Pilotage et rapports',null],['Paramètres et gouvernance','/school/governance'],
+] as const;
+// null = no approved dedicated entry point yet; never render as an active link.
 export function workspaceLinks(role: DashboardRole, allowed: (permission:string)=>boolean, disabledRoutes: readonly string[]) {
   return ROLE_WORKSPACES[role].links.filter(link => allowed(link.permission) && !disabledRoutes.some(route=>link.href===route || link.href.startsWith(route+'/')));
 }
