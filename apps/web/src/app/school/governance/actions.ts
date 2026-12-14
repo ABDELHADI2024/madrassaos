@@ -162,6 +162,16 @@ export async function updateRole(formData: FormData) {
     }
   }
 
+  // SF003-L05 : synchronisation des groupes de contenus du rôle (si le champ est présent dans le formulaire)
+  if (formData.has('feature_groups')) {
+    const known = ['general','gouvernance','pedagogie','vie-scolaire','finance','services','communication','rh','documents','portails','parametres','sante','transport','cantine','bibliotheque','massar'];
+    const selected = formData.getAll('feature_groups').map(String).filter((c) => known.includes(c));
+    await db.from('role_feature_groups').delete().eq('role_id', id).eq('school_id', school_id);
+    if (selected.length > 0) {
+      await db.from('role_feature_groups').insert(selected.map((code) => ({ school_id, role_id: id, feature_group_code: code })));
+    }
+  }
+
   await recordAudit(db, school_id, 'ROLE_UPDATE', 'school_role', id, { label: parsed.data.label });
   revalidatePath('/school/governance/roles');
   redirect('/school/governance/roles?school=' + encodeURIComponent(school_id) + '&saved=1');

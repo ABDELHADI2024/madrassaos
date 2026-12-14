@@ -1,0 +1,80 @@
+import { requireSchoolContext } from '@/lib/school-context';
+import { updateWorkflowStep } from './actions';
+
+export const dynamic = 'force-dynamic';
+
+/** SF003-L06 : circuits métier configurables (20 modèles par défaut, responsables choisis par l'école). */
+export default async function GovernanceWorkflowsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ school?: string; saved?: string; error?: string }>;
+}) {
+  const q = await searchParams;
+  const ctx = await requireSchoolContext(q.school, undefined, 'read');
+  if (!ctx.school) return <p className="p-6">Aucun établissement accessible.</p>;
+  const school = ctx.school;
+
+  const [{ data: definitions }, { data: steps }, { data: roles }] = await Promise.all([
+    ctx.db.from('workflow_definitions').select('id,code,label,version,trigger_type,is_active').eq('school_id', school.id).order('code'),
+    ctx.db.from('workflow_steps').select('id,definition_id,step_order,label,executor_role_id,validator_role_id,delay_hours,notify_channels').order('step_order'),
+    ctx.db.from('school_roles').select('id,code,label').eq('school_id', school.id).order('code'),
+  ]);
+  const roleLabel = new Map((roles ?? []).map((r) => [r.id, `${r.label} (${r.code})`]));
+  const stepsByDef = new Map<string, NonNullable<typeof steps>>();
+  for (const s of steps ?? []) {
+    if (!stepsByDef.has(s.definition_id)) stepsByDef.set(s.definition_id, []);
+    stepsByDef.get(s.definition_id)!.push(s);
+  }
+
+  return (
+    <main className="mx-auto max-w-7xl space-y-6">
+      <header>
+        <p className="text-sm font-semibold text-teal-700">MadrassaOS Horizon · Gouvernance</p>
+        <h1 className="mt-1 text-3xl font-bold">Circuits métier</h1>
+        <p className="mt-1 text-sm text-slate-500">
+          {school.commercial_name ?? school.name} — {(definitions ?? []).length} circuit(s) configuré(s).
+          Choisissez l&apos;exécutant et le validateur de chaque étape : aucun rôle métier n&apos;est imposé par le code.
+        </p>
+      </header>
+      {q.saved && <p role="status" className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Responsabilités enregistrées.</p>}
+      {q.error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">Erreur : {q.error}</p>}
+
+      {(definitions ?? []).length === 0 && <p className="text-sm text-slate-500">Aucun circuit configuré pour cet établissement.</p>}
+      {(definitions ?? []).map((d) => (
+        <section key={d.id} className="rounded-xl border bg-white p-5">
+          <h2 className="font-semibold">{d.label} <span className="font-mono text-xs text-slate-500">{d.code} · v{d.version} · {d.trigger_type}</span></h2>
+          <div className="mt-3 space-y-3">
+            {(stepsByDef.get(d.id) ?? []).map((s) => (
+              <form key={s.id} action={updateWorkflowStep} className="flex flex-wrap items-end gap-3 rounded-lg border p-3 text-sm">
+                <input type="hidden" name="school_id" value={school.id} />
+                <input type="hidden" name="step_id" value={s.id} />
+                <div>
+                  <p className="font-medium">Étape {s.step_order} — {s.label}</p>
+                  <p className="text-xs text-slate-500">
+                    Actuel : exécutant {s.executor_role_id ? roleLabel.get(s.executor_role_id) ?? '—' : '—'}
+                    {' · '}validateur {s.validator_role_id ? roleLabel.get(s.validator_role_id) ?? '—' : '—'}
+                    {s.delay_hours ? ` · délai ${s.delay_hours} h` : ''}
+                    {s.notify_channels?.length ? ` · notifications ${s.notify_channels.join(', ')}` : ''}
+                  </p>
+                </div>
+                <label className="block text-xs">Exécutant (rôle)
+                  <select name="executor_role_id" defaultValue={s.executor_role_id ?? ''} className="mt-1 block rounded border px-2 py-1.5 text-sm">
+                    <option value="">— personne/rôle libre —</option>
+                    {(roles ?? []).map((r) => <option key={r.id} value={r.id}>{r.label} ({r.code})</option>)}
+                  </select>
+                </label>
+                <label className="block text-xs">Validateur (rôle)
+                  <select name="validator_role_id" defaultValue={s.validator_role_id ?? ''} className="mt-1 block rounded border px-2 py-1.5 text-sm">
+                    <option value="">— aucun —</option>
+                    {(roles ?? []).map((r) => <option key={r.id} value={r.id}>{r.label} ({r.code})</option>)}
+                  </select>
+                </label>
+                <button type="submit" className="rounded bg-teal-700 px-3 py-1.5 text-sm text-white">Enregistrer</button>
+              </form>
+            ))}
+          </div>
+        </section>
+      ))}
+    </main>
+  );
+}
