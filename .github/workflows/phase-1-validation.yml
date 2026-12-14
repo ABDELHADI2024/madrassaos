@@ -1,7 +1,9 @@
 name: Phase 1 validation
 on:
   push:
-    branches: [fix/phase-1-functional-stabilization]
+    branches: [main, fix/phase-1-functional-stabilization, fix/mission-01-operational-stabilization]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
