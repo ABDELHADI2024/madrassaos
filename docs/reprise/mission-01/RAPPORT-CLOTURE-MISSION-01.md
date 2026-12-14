@@ -26,7 +26,22 @@ Aucun P0 prouvé. P1 restants : couverture CI distante non prouvée (push bloqu�
 
 ## Mise à jour 01-bis (fin)
 - GitHub : authentifié (`gh` 2.106.1, compte ABDELHADI2024, scopes repo+workflow), branche publiée (SHA local = distant = `5b2707b`), PR #28 ouverte non mergée, CI verte sur le SHA publié (runs ci-dessus).
-- Supabase CLI : installé via npx (v3.6.0) mais `login` échoue en non-TTY (`LoginMissingTokenError`) : le propriétaire doit lancer `npx supabase login` dans **son propre PowerShell interactif** (le CLI y ouvre le navigateur et stocke le token localement, sans jamais le partager). Réconciliation distante et recette authentifiée toujours BLOCKED tant que ce login local n'est pas fait.
+- Supabase CLI : `login` exécuté par le propriétaire dans son terminal (token local présent, jamais partagé). `projects list` confirme le DEV `jnqxiggbzpbrbuydvlwf` ACTIVE_HEALTHY (PostgreSQL 17, eu-west-1) parmi 3 projets — seul ce ref utilisé. Accès SQL lecture seule via API de gestion prouvé.
+
+### Réconciliation migrations (2026-12-14, lecture seule)
+- Registre distant `supabase_migrations.schema_migrations` : **138 versions**.
+- Dépôt local : **164 fichiers / 160 versions uniques** (4 doublons de version : 20261203000000, 20261203013000, 20261207000013, 20261209190000).
+- Communes : 118. **Locales absentes du registre : 42 versions uniques** (familles 20261202xx→20261212xx, dont la série P0 webhooks de décembre — objets présents en base : correctifs appliqués hors registre ou via baseline, à ne pas réappliquer aveuglément). **Distantes absentes du dépôt : 20 versions** (séries 2026120221xxxx, 2026120620xxxx, 2026121111xxxx, 20261212168000) : migrations distantes non versionnées dans Git = divergence réelle à résorber avant tout `db push` futur.
+- Aucune réparation de registre effectuée (interdite en cette mission).
+
+### Inventaire réel distant (public)
+143 tables · 0 vue · **RLS activée sur 143/143 tables (0 sans RLS)** · 475 politiques · 56 triggers · 358 index · 264 fonctions (118 SECURITY DEFINER, **0 sans `search_path`**) · 5 buckets Storage.
+- Webhooks : colonne `secret` de `integration_webhooks` **sans aucun grant anon/authenticated** (postgres/service_role uniquement) → PASS.
+- Anon détient un grant SELECT sur 39 tables sensibles (hr_payroll, mobile_push_tokens, massar_import_files…) mais les requêtes REST anonymes renvoient `[]` (RLS effective) ; `saas_plans` renvoie le catalogue public (voulu). **P1 durcissement** : migration préparée `20261214120000_p1_revoke_anon_sensitive_grants.sql`, **non appliquée**.
+- REST anon sur `profiles`/`schools` : 401 (42501) — aucun grant.
+
+### Comptes de recette (lecture seule)
+6 comptes `@alamal-demo.ma` confirmés, chacun avec 1 membership active : directeur (school_admin), proprietaire (school_admin, 1 école), comptable (staff), prof (teacher), parent (parent), eleve (student). 1 profil `super_admin`, 7 `group_memberships` actives. **Mots de passe inconnus** (non réinitialisés, interdit) → recette navigateur authentifiée et isolation par sessions réelles toujours **BLOCKED** ; `/auth/continue` non retesté en navigateur authentifié.
 
 ## Verdict
-**MISSION 01 VALIDÉE AVEC RÉSERVES** (01-bis) : GitHub authentifié ✓, branche publiée ✓, CI réelle verte sur SHA final ✓, lint/typecheck/tests/build ✓, `.env.local` DEV préparée ✓. Réserves restantes : réconciliation Supabase distante et recette navigateur authentifiée multi-rôles (login CLI local du propriétaire + comptes de recette par canal privé). Aucun P0 prouvé. PR #28 laissée ouverte pour validation du pilote — non mergée, aucun déploiement.
+**MISSION 01 VALIDÉE AVEC RÉSERVES** (01-bis) : GitHub authentifié ✓, branche publiée ✓, CI réelle verte sur SHA final ✓, lint/typecheck/tests/build ✓, `.env.local` DEV préparée ✓, **réconciliation Supabase effectuée** (138 distantes vs 164 locales/160 uniques, inventaire réel, webhook PASS, 0 table sans RLS). Réserves restantes : (1) recette navigateur authentifiée multi-rôles BLOCKED (mots de passe des 6 comptes de recette inconnus — canal privé requis) ; (2) 20 migrations distantes non versionnées dans Git + P1 grants anon à traiter par décision du pilote (migration préparée non appliquée). Aucun P0 prouvé. PR #28 laissée ouverte pour validation du pilote — non mergée, aucun déploiement.
