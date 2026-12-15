@@ -244,7 +244,7 @@ export async function revokeMandateFiche(formData: FormData) {
   redirect(ficheDest(schoolId, 'support', 'saved=mandate-revoked'));
 }
 
-/** M01-H : suspension / réactivation avec motif obligatoire pour suspendre/archiver. */
+/** M01-H : suspension / réactivation avec motif obligatoire pour chaque transition. */
 export async function toggleStatusFiche(formData: FormData) {
   const { db, user } = await requirePlatformAdmin();
   const schoolId = field(formData, 'school_id');
@@ -253,8 +253,8 @@ export async function toggleStatusFiche(formData: FormData) {
   if (!z.string().uuid().safeParse(schoolId).success || !['suspended', 'active', 'trial', 'archived'].includes(nextStatus)) {
     redirect(`/platform/schools?error=${encodeURIComponent('Transition de statut invalide')}`);
   }
-  if ((nextStatus === 'suspended' || nextStatus === 'archived') && reason.length < 3) {
-    redirect(ficheDest(schoolId, 'overview', `error=${encodeURIComponent('Motif requis pour suspendre ou archiver')}`));
+  if (reason.length < 3) {
+    redirect(ficheDest(schoolId, 'overview', `error=${encodeURIComponent('Motif requis pour tout changement de statut')}`));
   }
   const { error } = await db.rpc('saas_transition_school_status', {
     p_school_id: schoolId,
