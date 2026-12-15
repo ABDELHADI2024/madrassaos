@@ -123,7 +123,10 @@ export default async function SchoolFichePage({
       for (const a of (agentProfiles ?? []) as any[]) actorNames[a.id] = a.full_name || a.email || a.id;
     }
   }
-  const delegations = (delegationsData ?? []) as any[];
+  const delegations = ((delegationsData ?? []) as any[]).filter((d) =>
+    Array.isArray(d.granted_permissions) && d.granted_permissions.length > 0 &&
+    d.granted_permissions.every((p: unknown) => p === 'opening.read' || p === 'opening.submit'),
+  );
 
   const invitationState = (invitationsData ?? [])[0]?.status ?? (school.owner_user_id ? 'acceptée (propriétaire affecté)' : 'Aucune');
   const openingState = openingReqData ? (OPENING_LABELS[(openingReqData as any).status] || (openingReqData as any).status) : 'Non demandée';
