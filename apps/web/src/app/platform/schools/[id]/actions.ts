@@ -221,13 +221,16 @@ export async function revokeMandateFiche(formData: FormData) {
   }
   // Révocation via le client utilisateur : le trigger guard_delegation_lifecycle
   // exige auth.uid() (revoked_by) — un client service-role (uid NULL) serait rejeté.
-  const { error } = await db
+  const { data: revoked, error } = await db
     .from('delegations')
     .update({ status: 'revoked' })
     .eq('id', delegationId)
-    .eq('school_id', schoolId);
-  if (error) {
-    redirect(ficheDest(schoolId, 'support', `error=${encodeURIComponent(error.message.slice(0, 160))}`));
+    .eq('school_id', schoolId)
+    .in('status', ['pending', 'active'])
+    .select('id')
+    .maybeSingle();
+  if (error || !revoked) {
+    redirect(ficheDest(schoolId, 'support', `error=${encodeURIComponent(error?.message.slice(0, 160) ?? 'Mandat introuvable, non révocable ou accès refusé')}`));
   }
   await auditSafe(db, {
     school_id: schoolId,
