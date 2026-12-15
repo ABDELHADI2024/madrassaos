@@ -217,8 +217,8 @@ export default async function SchoolFichePage({
                   <option value="archived">Archivé</option>
                 </select>
               </label>
-              <label className="min-w-56 flex-1 text-xs font-medium">Motif (requis pour suspendre/archiver)
-                <input name="reason" className={input} placeholder="Motif de la décision" />
+              <label className="min-w-56 flex-1 text-xs font-medium">Motif obligatoire
+                <input name="reason" required minLength={3} className={input} placeholder="Motif de la décision" />
               </label>
               <ConfirmSubmitButton message="Confirmer ce changement de statut ? Les accès de l'établissement seront impactés (données conservées)." className="rounded bg-[#10243A] px-3 py-2 text-sm font-semibold text-white">
                 Appliquer
