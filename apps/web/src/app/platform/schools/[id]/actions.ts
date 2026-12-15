@@ -227,6 +227,8 @@ export async function revokeMandateFiche(formData: FormData) {
     .eq('id', delegationId)
     .eq('school_id', schoolId)
     .in('status', ['pending', 'active'])
+    .containedBy('granted_permissions', ['opening.read', 'opening.submit'])
+    .overlaps('granted_permissions', ['opening.read', 'opening.submit'])
     .select('id')
     .maybeSingle();
   if (error || !revoked) {
