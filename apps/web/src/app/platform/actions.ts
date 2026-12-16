@@ -944,3 +944,145 @@ export async function createPlatformDemoUser(formData: FormData) {
   revalidatePath('/platform/schools');
   redirect(dest(formData) + '?saved=demo-user-created');
 }
+
+// --- M01-BIS (MACV M01-005/007) : offres commerciales & transitions d'abonnement ---
+
+/** Création d'offre SaaS (catalogue). Aucune modification rétroactive des accords existants. */
+export async function createSaasPlan(formData: FormData) {
+  const { db, user } = await requirePlatformAdmin();
+  const code = field(formData, 'code').toUpperCase();
+  const name = field(formData, 'name');
+  const priceCents = Number(field(formData, 'price_cents') || '0');
+  const billingCycleMonths = Number(field(formData, 'billing_cycle_months') || '12');
+  const maxStudents = Number(field(formData, 'max_students') || '0');
+  const isTrialPlan = field(formData, 'is_trial_plan') === 'on';
+  const includedModules = normalizePlatformModules(formData.getAll('included_modules').map(String));
+
+  if (!/^[A-Z0-9-]{2,40}$/.test(code) || name.length < 2 || !Number.isInteger(priceCents) || priceCents < 0) {
+    redirect(dest(formData) + '?error=' + encodeURIComponent('Offre invalide (code, nom ou prix)'));
+  }
+  if (isTrialPlan && priceCents !== 0) {
+    redirect(dest(formData) + '?error=' + encodeURIComponent('Une offre essai doit être à 0 centime'));
+  }
+  if (!Number.isInteger(billingCycleMonths) || billingCycleMonths < 1 || billingCycleMonths > 60) {
+    redirect(dest(formData) + '?error=' + encodeURIComponent('Cycle de facturation invalide (1–60 mois)'));
+  }
+  const { data: plan, error } = await db
+    .from('saas_plans')
+    .insert({
+      code,
+      name,
+      price_cents: priceCents,
+      billing_cycle_months: billingCycleMonths,
+      max_students: Number.isInteger(maxStudents) && maxStudents > 0 ? maxStudents : null,
+      is_trial_plan: isTrialPlan,
+      included_modules: includedModules,
+      is_active: true,
+    })
+    .select('id')
+    .single();
+  if (error || !plan) {
+    const msg = error?.message ?? '';
+    redirect(dest(formData) + '?error=' + encodeURIComponent(
+      msg.includes('duplicate') || msg.includes('unique') ? 'Ce code d\u2019offre est déjà utilisé' : 'Création d\u2019offre impossible', ));
+  }
+  await recordCriticalAudit(db, {
+    school_id: null,
+    actor_user_id: user.id,
+    action_code: 'SAAS_PLAN_CREATED',
+    entity_type: 'saas_plan',
+    entity_id: plan.id,
+    metadata: { code, price_cents: priceCents, is_trial_plan: isTrialPlan, included_modules: includedModules },
+  });
+  revalidatePath('/platform');
+  redirect(dest(formData) + '?saved=plan-created');
+}
+
+/** Activation/désactivation commerciale d'une offre (n'affecte pas les accords existants). */
+export async function toggleSaasPlanActive(formData: FormData) {
+  const { db, user } = await requirePlatformAdmin();
+  const planId = field(formData, 'plan_id');
+  const nextActive = field(formData, 'is_active') === 'true';
+  if (!z.string().uuid().safeParse(planId).success) {
+    redirect(dest(formData) + '?error=' + encodeURIComponent('Offre invalide'));
+  }
+  const { error } = await db.from('saas_plans').update({ is_active: nextActive }).eq('id', planId);
+  if (error) redirect(dest(formData) + '?error=' + encodeURIComponent('Modification d\u2019offre impossible'));
+  await recordCriticalAudit(db, {
+    school_id: null,
+    actor_user_id: user.id,
+    action_code: nextActive ? 'SAAS_PLAN_ACTIVATED' : 'SAAS_PLAN_DEACTIVATED',
+    entity_type: 'saas_plan',
+    entity_id: planId,
+    metadata: { is_active: nextActive },
+  });
+  revalidatePath('/platform');
+  redirect(dest(formData) + '?saved=plan-updated');
+}
+
+/**
+ * Transitions d'abonnement (M01-007) : suspendre / réactiver / résilier.
+ * Aucune suspension automatique pour impayé (non validée). Réactivation
+ * refusée si l'abonnement est expiré (ends_on dépassée) ou résilié (terminal).
+ */
+export async function updateSaasSubscriptionStatus(formData: FormData) {
+  const { db, user } = await requirePlatformAdmin();
+  const subscriptionId = field(formData, 'subscription_id');
+  const intent = field(formData, 'intent'); // suspend | reactivate | cancel
+  if (!z.string().uuid().safeParse(subscriptionId).success || !['suspend', 'reactivate', 'cancel'].includes(intent)) {
+    redirect(dest(formData) + '?error=' + encodeURIComponent('Transition d\u2019abonnement invalide'));
+  }
+  const { data: sub } = await db
+    .from('saas_subscriptions')
+    .select('id, school_id, plan_id, status, ends_on')
+    .eq('id', subscriptionId)
+    .maybeSingle();
+  if (!sub) redirect(dest(formData) + '?error=' + encodeURIComponent('Abonnement introuvable'));
+
+  let nextStatus: string;
+  if (intent === 'cancel') {
+    if (sub!.status === 'cancelled') redirect(dest(formData) + '?error=' + encodeURIComponent('Abonnement déjà résilié'));
+    nextStatus = 'cancelled';
+  } else if (intent === 'suspend') {
+    if (!['active', 'trial'].includes(sub!.status)) {
+      redirect(dest(formData) + '?error=' + encodeURIComponent('Suspension impossible depuis le statut actuel'));
+    }
+    nextStatus = 'suspended';
+  } else {
+    if (sub!.status !== 'suspended') {
+      redirect(dest(formData) + '?error=' + encodeURIComponent('Réactivation impossible depuis le statut actuel'));
+    }
+    if (sub!.ends_on && new Date(sub!.ends_on).getTime() < Date.now()) {
+      redirect(dest(formData) + '?error=' + encodeURIComponent('Abonnement expiré : prolongez les dates avant réactivation'));
+    }
+    const { data: plan } = await db.from('saas_plans').select('is_trial_plan').eq('id', sub!.plan_id).maybeSingle();
+    nextStatus = (plan as any)?.is_trial_plan ? 'trial' : 'active';
+  }
+
+  // RPC SECURITY DEFINER : authenticated n'a aucun grant UPDATE direct sur
+  // saas_subscriptions (SELECT seul) — la transition passe par le moteur SQL.
+  const { error } = await db.rpc('saas_update_subscription_status', {
+    p_subscription_id: subscriptionId,
+    p_next_status: nextStatus,
+  });
+  if (error) {
+    const msg = error.message ?? '';
+    const friendly = msg.includes('SUBSCRIPTION_EXPIRED')
+      ? 'Abonnement expiré : prolongez les dates avant réactivation'
+      : msg.includes('SUBSCRIPTION_CANCELLED_TERMINAL')
+        ? 'Abonnement résilié : transition impossible'
+        : 'Transition d\u2019abonnement refusée par le serveur';
+    redirect(dest(formData) + '?error=' + encodeURIComponent(friendly));
+  }
+  await recordCriticalAudit(db, {
+    school_id: sub!.school_id,
+    actor_user_id: user.id,
+    action_code: 'SAAS_SUBSCRIPTION_UPDATED',
+    entity_type: 'saas_subscription',
+    entity_id: subscriptionId,
+    metadata: { from: sub!.status, to: nextStatus, intent },
+  });
+  revalidatePath('/platform');
+  revalidatePath('/platform/schools');
+  redirect(dest(formData) + '?saved=subscription-updated');
+}

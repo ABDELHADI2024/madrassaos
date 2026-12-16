@@ -7,10 +7,15 @@ import { needsMfaChallenge } from '@/lib/mfa-guard';
 export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
   if (path === '/' || path.startsWith('/auth/')) return NextResponse.next();
+  // Routes API : meme session rafraichie ici, mais reponses JSON (401/403),
+  // jamais de redirection HTML vers /auth/login (M01-008 : exports SaaS).
+  const isApi = path.startsWith('/api/');
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-  const login = () => NextResponse.redirect(new URL('/auth/login', request.url));
+  const login = () => (isApi
+    ? NextResponse.json({ error: 'UNAUTHENTICATED' }, { status: 401 })
+    : NextResponse.redirect(new URL('/auth/login', request.url)));
 
   if (!url || !key) return login();
 
@@ -37,6 +42,7 @@ export async function middleware(request: NextRequest) {
   // MFA AAL2 (SMS-ARCH-027 / ANOM-004): facteur vérifié en session AAL1 →
   // challenge TOTP ; rôle sensible sans facteur → enrôlement forcé via /auth/mfa.
   if (await needsMfaChallenge(supabase, user.id)) {
+    if (isApi) return NextResponse.json({ error: 'MFA_REQUIRED' }, { status: 403 });
     return NextResponse.redirect(new URL('/auth/mfa', request.url));
   }
 

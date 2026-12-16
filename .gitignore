@@ -69,3 +69,5 @@ temp/
 
 **/.auth/
 *.tsbuildinfo
+.vercel
+.env*

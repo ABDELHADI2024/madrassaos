@@ -10,6 +10,7 @@ export interface SchoolSummary {
   slug: string | null;
   owner_user_id: string | null;
   status: string | null;
+  opening_review_required?: boolean | null;
   enabled_modules: string[] | null;
   primary_color: string | null;
   secondary_color: string | null;
@@ -34,7 +35,7 @@ export async function requireSchoolContext(selectedSchoolId?: string, selectedYe
   const [{ data: schools }, { data: platformAdmin }, { data: profile }] = await Promise.all([
     db
       .from('schools')
-      .select('id, name, commercial_name, official_name, code, slug, owner_user_id, status, enabled_modules, primary_color, secondary_color')
+      .select('id, name, commercial_name, official_name, code, slug, owner_user_id, status, enabled_modules, primary_color, secondary_color, opening_review_required')
       .order('name'),
     db
       .from('platform_admins')
