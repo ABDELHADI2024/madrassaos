@@ -2,6 +2,7 @@ import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import { isModuleSubscribed } from '@sms-pro/domain';
 import { resolveModuleForPath } from '@/lib/module-guard';
+import { needsMfaChallenge } from '@/lib/mfa-guard';
 
 export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
@@ -32,6 +33,12 @@ export async function middleware(request: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return login();
+
+  // MFA AAL2 (SMS-ARCH-027 / ANOM-004): facteur vérifié en session AAL1 →
+  // challenge TOTP ; rôle sensible sans facteur → enrôlement forcé via /auth/mfa.
+  if (await needsMfaChallenge(supabase, user.id)) {
+    return NextResponse.redirect(new URL('/auth/mfa', request.url));
+  }
 
   if (path === '/platform' || path.startsWith('/platform/')) {
     const { data: isAdmin, error: adminErr } = await supabase.rpc('is_platform_admin');

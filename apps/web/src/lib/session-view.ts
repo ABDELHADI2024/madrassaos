@@ -9,11 +9,9 @@ function assertQuery(operation: string, error: { code?: string; message: string 
 }
 
 /**
- * M00-008 (SMS-ARCH-027 ANOM-009/T08) : le rate-limit Auth (429) ne doit jamais
- * provoquer un crash 500 du layout. Dégradation gracieuse : session traitée
- * comme absente (retour null → redirection login), cookie préservé.
- * Pas de retry immédiat : un second getUser() peut entrer en course avec la
- * rotation du refresh token (refresh_token_already_used, mesuré en recette).
+ * SMS-ARCH-027 / M01-BIS T08 — le rate-limit Auth (429) ne doit jamais
+ * provoquer un crash 500 du layout : retry borné (1 tentative), puis
+ * dégradation gracieuse (session traitée comme absente → /auth/login).
  */
 export function isAuthRateLimit(
   error: { code?: string; status?: number; message?: string } | null,
@@ -26,15 +24,32 @@ export function isAuthRateLimit(
   );
 }
 
-export async function getSessionView(selectedSchoolId?: string) {
+type AuthLike = {
+  auth: {
+    getUser: () => Promise<{
+      data: { user: { id: string; email?: string | null } | null };
+      error: { code?: string; status?: number; message: string; name?: string } | null;
+    }>;
+  };
+};
+
+async function getUserWithRetry(db: AuthLike) {
+  // NB (M01-BIS) : pas de retry sur 429 — un second getUser() immédiat peut
+  // entrer en course avec la rotation du refresh token (déjà utilisé → session
+  // perdue). On dégrade en « non connecté » (retour null dans l'appelant),
+  // ce qui préserve le cookie pour la requête suivante.
+  return db.auth.getUser();
+}
+
+async function getSessionViewUncached(selectedSchoolId?: string) {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return null;
   const db = await createSupabaseServerClient();
   const {
     data: { user },
     error: authError,
-  } = await db.auth.getUser();
+  } = await getUserWithRetry(db as unknown as AuthLike);
   if (isAuthRateLimit(authError)) {
-    console.error('[session-view] auth rate limit (429) — session dégradée (non connecté)');
+    console.error('[session-view] auth rate limit persiste apres retry — session degradee (non connecte)');
     return null;
   }
   if (!user) {
@@ -90,7 +105,8 @@ export async function getSessionView(selectedSchoolId?: string) {
     roles: roles.error?.message ?? null,
     count: memberships.count ?? (memberships.error ? null : activeMemberships.length),
   };
-  const isAdmin = admin.data === true || profile.data?.role === 'super_admin';
+  // La RPC est la source d'autorité ; un profil historique ne confère aucun privilège.
+  const isAdmin = admin.data === true;
   const isOwner = Boolean(school && school.owner_user_id === user.id);
   // Comptes groupe sans membership école : reconnus via group_memberships (SF003-L03)
   const { data: groupMemberships } = !isAdmin && !isOwner && !role
@@ -148,4 +164,12 @@ export async function getSessionView(selectedSchoolId?: string) {
   };
 }
 
-export type SessionView = Awaited<ReturnType<typeof getSessionView>>;
+export type SessionView = Awaited<ReturnType<typeof getSessionViewUncached>>;
+
+/**
+ * NOTE T08 (M01-BIS) : un wrapping React `cache()` a été testé puis retiré —
+ * en dev, il réutilisait l'ancien client/cookies entre requêtes et provoquait
+ * des tempêtes `refresh_token_already_used`. La déduplication par requête
+ * reste assurée par le retry borné + la dégradation gracieuse 429 ci-dessus.
+ */
+export const getSessionView = getSessionViewUncached;

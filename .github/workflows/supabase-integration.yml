@@ -2,9 +2,10 @@ name: SMS PRO validation
 
 on:
   push:
-    branches: [dev/supabase-live-baseline-integration]
+    branches: [main, dev/supabase-live-baseline-integration, fix/mission-01-operational-stabilization]
   pull_request:
-    branches: [dev/supabase-live-baseline-integration]
+    branches: [main, dev/supabase-live-baseline-integration]
+  workflow_dispatch:
 
 permissions:
   contents: read
