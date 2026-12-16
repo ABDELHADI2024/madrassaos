@@ -1,0 +1,25 @@
+# Fiche page 50/92 — `/school/documents`
+
+## 1. Identification
+- Route : `/school/documents` · Espace : Établissement · Sous-modules catalogue rattachés : DOC-DMS-01, DOC-DMS-02, DOC-DMS-03
+## 2. Objectif métier
+- DOC-DMS-01 Modèles et attestations : Validation métier E2E non prouvée
+- DOC-DMS-02 Génération PDF : Fonctionnalité partielle ou interface sans couverture complète
+- DOC-DMS-03 Archivage et versionnage : Validation métier E2E non prouvée
+## 3. Wireframe (reconstruit — aucun wireframe validé retrouvé pour cette route)
+`[Header][Filtres/Recherche][Tableau/Liste][Pagination][Actions]`
+## 4. Contenu attendu (catalogue)
+- DOC-DMS-01 : Modèles et attestations (statut catalogue V4 : INTERFACE UNIQUEMENT)
+- DOC-DMS-02 : Génération PDF (statut catalogue V4 : INTERFACE UNIQUEMENT)
+- DOC-DMS-03 : Archivage et versionnage (statut catalogue V4 : INTERFACE UNIQUEMENT)
+## 5. Actions attendues
+Voir matrice des sous-modules (06-) : actions typées par sous-module rattaché ; aucune action exercée en audit lecture seule.
+## 6. Formulaires
+Validations serveur via Server Actions/RPC (patterns vérifiés sur platform) ; détail par page : NOT TESTED en audit.
+## 7. États particuliers
+Chargement/vide/erreur/permission/module : mécanismes transverses (middleware, états vides des listes) ; recette par page : NOT TESTED.
+## 8. Connexion Supabase
+Tables catalogue : À préciser par sous-module · RLS : activée (143/143 tables publiques).
+## 9. Comparaison
+- Code : route présente (/school/documents) · UI : visible dans un menu observé · Test réel : NOT TESTED (hors landings prouvées 12-)
+- Verdict initial : PARTIAL

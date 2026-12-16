@@ -8,6 +8,24 @@ function assertQuery(operation: string, error: { code?: string; message: string 
   throw new Error(`Impossible de charger la session (${operation}).`);
 }
 
+/**
+ * M00-008 (SMS-ARCH-027 ANOM-009/T08) : le rate-limit Auth (429) ne doit jamais
+ * provoquer un crash 500 du layout. Dégradation gracieuse : session traitée
+ * comme absente (retour null → redirection login), cookie préservé.
+ * Pas de retry immédiat : un second getUser() peut entrer en course avec la
+ * rotation du refresh token (refresh_token_already_used, mesuré en recette).
+ */
+export function isAuthRateLimit(
+  error: { code?: string; status?: number; message?: string } | null,
+): boolean {
+  if (!error) return false;
+  return (
+    error.code === 'over_request_rate_limit' ||
+    error.status === 429 ||
+    /rate limit/i.test(error.message ?? '')
+  );
+}
+
 export async function getSessionView(selectedSchoolId?: string) {
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return null;
   const db = await createSupabaseServerClient();
@@ -15,6 +33,10 @@ export async function getSessionView(selectedSchoolId?: string) {
     data: { user },
     error: authError,
   } = await db.auth.getUser();
+  if (isAuthRateLimit(authError)) {
+    console.error('[session-view] auth rate limit (429) — session dégradée (non connecté)');
+    return null;
+  }
   if (!user) {
     // SF003-L03 : un jeton de rafraîchissement déjà utilisé ou une session absente
     // signifient simplement « non connecté » — jamais une erreur 500 de l'application.
@@ -29,6 +51,7 @@ export async function getSessionView(selectedSchoolId?: string) {
   if (authError) {
     const stale = ['refresh_token_already_used', 'refresh_token_not_found', 'session_not_found'].includes((authError as { code?: string }).code ?? '');
     if (stale) return null;
+    if (isAuthRateLimit(authError)) return null;
     assertQuery('auth', authError);
   }
 
