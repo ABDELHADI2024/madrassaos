@@ -60,6 +60,7 @@ export default async function PlatformPage({
     { data: agreements },
     { data: invitations },
     { data: schoolGroups },
+    { data: platformAdmins },
   ] = await Promise.all([
     db.from('schools').select('id, name, commercial_name, code, city, status, is_active, group_id, enabled_modules, created_at').order('created_at', { ascending: false }),
     db.from('saas_plans').select('id, code, name, price_cents, is_trial_plan, included_modules').order('price_cents'),
@@ -70,7 +71,12 @@ export default async function PlatformPage({
     db.from('saas_commercial_agreements').select('id, reference, prospect_id, school_id, plan_id, currency_code, agreed_amount_cents, status, starts_on, ends_on').order('created_at', { ascending: false }),
     db.from('saas_owner_invitations').select('id, school_id, email, first_name, last_name, status, resend_count, expires_at').order('created_at', { ascending: false }),
     db.from('school_groups').select('id, code, name, created_at').order('name'),
+    db.from('platform_admins').select('user_id, role_code, is_active, created_at').order('created_at'),
   ]);
+  const { data: adminProfiles } = (platformAdmins ?? []).length
+    ? await db.from('profiles').select('id, full_name, email').in('id', (platformAdmins ?? []).map((a) => a.user_id))
+    : { data: [] };
+  const adminNameMap = new Map(((adminProfiles ?? []) as any[]).map((p: any) => [p.id, p.full_name || p.email || p.id]));
 
   const kpis = computePlatformKpis({
     schools: schools ?? [],
@@ -154,6 +160,14 @@ export default async function PlatformPage({
             <label className="block text-xs font-medium">Code (slug)<input required name="code" className={input} placeholder="ecole-horizon" /></label>
             <label className="block text-xs font-medium">Ville<input name="city" className={input} placeholder="Casablanca" /></label>
             <label className="block text-xs font-medium">Email<input type="email" name="email" className={input} placeholder="contact@horizon.ma" /></label>
+            <label className="block text-xs font-medium sm:col-span-2">Adresse<input name="address" className={input} placeholder="12, rue des Fleurs" /></label>
+            <label className="block text-xs font-medium">Pays
+              <select name="country_code" className={input} defaultValue="MA">
+                <option value="MA">Maroc (MA)</option><option value="FR">France (FR)</option><option value="BE">Belgique (BE)</option><option value="CA">Canada (CA)</option><option value="DZ">Algérie (DZ)</option><option value="TN">Tunisie (TN)</option><option value="SN">Sénégal (SN)</option><option value="CI">Côte d’Ivoire (CI)</option>
+              </select>
+            </label>
+            <label className="block text-xs font-medium">Téléphone<input name="phone" className={input} placeholder="+212 6 00 00 00 00" /></label>
+            <label className="block text-xs font-medium sm:col-span-2">Nom commercial (si différent du nom officiel)<input name="commercial_name" className={input} placeholder="École Horizon" /></label>
           </div>
           <button type="submit" className="rounded-lg bg-[#087F78] px-4 py-2 text-sm font-semibold text-white hover:bg-[#10243A]">
             Créer l&apos;établissement
@@ -631,6 +645,45 @@ export default async function PlatformPage({
             {(tickets ?? []).length === 0 && (
               <p className="py-3 text-center text-slate-400">Aucun ticket support ouvert.</p>
             )}
+          </div>
+        </section>
+
+        {/* INT1-11 — Paramètres plateforme (lecture seule, données réelles) */}
+        <section className="rounded-xl border border-[#DCE4ED] bg-white p-5 space-y-4">
+          <h2 className="text-lg font-semibold text-[#10243A]">Paramètres plateforme</h2>
+          <div className="grid gap-4 lg:grid-cols-2">
+            <div className="space-y-2">
+              <h3 className="font-semibold text-[#10243A]">Administrateurs plateforme</h3>
+              {((platformAdmins ?? []) as any[]).map((a: any) => (
+                <p key={a.user_id} className="text-sm text-slate-600">
+                  <strong className="text-[#10243A]">{adminNameMap.get(a.user_id) ?? a.user_id}</strong>
+                  {' '}· {a.role_code} · {a.is_active ? 'actif' : 'inactif'}
+                  {a.created_at ? ` · depuis le ${new Date(a.created_at).toLocaleDateString('fr-FR')}` : ''}
+                </p>
+              ))}
+              {((platformAdmins ?? []) as any[]).length === 0 && <p className="text-sm text-slate-400">Aucun administrateur plateforme.</p>}
+              <p className="text-xs text-slate-500">Accès réservé (`is_platform_admin`) — aucune création d&apos;administrateur depuis cette interface (sécurité).</p>
+            </div>
+            <div className="space-y-2">
+              <h3 className="font-semibold text-[#10243A]">Offres commerciales (catalogue SaaS)</h3>
+              {((plans ?? []) as any[]).map((p: any) => (
+                <p key={p.id} className="text-sm text-slate-600">
+                  <strong className="text-[#10243A]">{p.code}</strong> · {p.name} · {formatMoneyCents(p.price_cents ?? 0)}
+                  {p.is_trial_plan ? ' · essai' : ''} · {Array.isArray(p.included_modules) ? p.included_modules.length : 0} modules inclus
+                </p>
+              ))}
+              {((plans ?? []) as any[]).length === 0 && <p className="text-sm text-slate-400">Aucune offre configurée.</p>}
+            </div>
+            <div className="space-y-2">
+              <h3 className="font-semibold text-[#10243A]">Langues &amp; notifications</h3>
+              <p className="text-sm text-slate-600">Interfaces disponibles : Français, Arabe (RTL), Anglais — sélecteur en en-tête.</p>
+              <p className="text-sm text-slate-600">Notifications : e-mail d&apos;invitation propriétaire uniquement pour le moment ; aucun autre canal configuré dans le référentiel validé.</p>
+            </div>
+            <div className="space-y-2">
+              <h3 className="font-semibold text-[#10243A]">Sécurité plateforme</h3>
+              <p className="text-sm text-slate-600">Authentification Supabase + RLS par établissement ; garde MFA AAL2 sur les rôles sensibles (challenge TOTP) ; protection des déploiements Vercel (SSO).</p>
+              <p className="text-xs text-slate-500">Lecture seule : les protections existantes ne sont jamais désactivées depuis cette interface.</p>
+            </div>
           </div>
         </section>
       </div>

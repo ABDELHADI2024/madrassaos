@@ -9,8 +9,9 @@ Attendu (référentiel) → Trouvé (code + Chromium) → Manquant → Développ
 - Verdict : **PARTIEL**.
 
 ## INT1-02 Prospects
-- Trouvé : formulaire + liste + Filtrer + actions (`createSaasProspect`, `updateSaasProspectDetails`, `updateProspectStage`, `convertProspectToSchool`) réelles ; création prouvée en recette antérieure (autopsie). Doublons : contrainte/contrôle serveur à confirmer par test dédié.
-- Verdict : **PARTIEL** (moteur présent ; doublons/historique interactions NON TESTÉS en M01).
+- Trouvé : formulaire + liste + Filtrer + actions (`createSaasProspect`, `updateSaasProspectDetails`, `updateProspectStage`, `convertProspectToSchool`) réelles ; création prouvée en recette antérieure (autopsie).
+- **M01-BIS runtime** : prospect « École Prospect M01BIS » créé via l'UI INT1 (2 soumissions effectives en base, `stage=lead`, ville Rabat — vérifié SQL) ; le rendu post-action a été perturbé par le rate-limit Auth. Doublons/historique d'interactions : NON TESTÉS.
+- Verdict : **PARTIEL** (création prouvée ; cycle de vie complet restant).
 
 ## INT1-03 Clients
 - Trouvé : pas d'entité « client » distincte — l'équivalent est école/groupe + accord + abonnement (relations par `school_id`). Pas de page clients dédiée.
@@ -37,8 +38,9 @@ Attendu (référentiel) → Trouvé (code + Chromium) → Manquant → Développ
 - Verdict : **PARTIEL**.
 
 ## INT1-11 Paramètres plateforme
-- Trouvé : aucun écran dédié inventorié ; paramètres = constantes code + variables d'environnement (aucun secret affiché).
-- Verdict : **ABSENT** (section à créer selon référentiel — ne pas inventer de paramètres non documentés ; seuls : administrateurs plateforme, notifications, langues, sécurité — à cadrer avec le fondateur).
+- Trouvé initialement : aucun écran dédié ; paramètres = constantes code + variables d'environnement.
+- **M01-BIS développé** : section « Paramètres plateforme » en bas d'INT1, lecture seule sur données réelles — administrateurs plateforme (`platform_admins` + profils), offres commerciales (`saas_plans` : code, prix, essai, modules inclus), langues FR/AR/EN, sécurité (garde MFA + RLS + SSO, jamais désactivable depuis l'UI), notifications (canal actuel documenté, aucun paramètre inventé). Compilation vérifiée ; visibilité runtime sur la page perturbée par le rate-limit Auth pendant les tests (section présente au DOM non confirmée par capture — voir 07-).
+- Verdict : **PARTIEL** (section créée ; recette visuelle à reconfirmer).
 
 ## Navigation M01-A (développé en M01)
 - Avant : aucun lien INT1↔INT2 (0 ancre détectée). Après : `PlatformNav` « Interface 1 — Console plateforme » / « Interface 2 — Établissements » avec état actif (`aria-current`), insérée sur INT1, INT2 et la fiche. **Testé Chromium local : navigation visible et fonctionnelle ✅.**

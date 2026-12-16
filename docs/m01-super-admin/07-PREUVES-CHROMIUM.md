@@ -20,3 +20,14 @@ Outil : Playwright (Chromium visible, contextes isolés par compte), serveur loc
 - Fiche : `PlatformNav` visible sur les 6 onglets ✅
 
 Captures conservées en local uniquement (données démo scolaires fictives) — non publiées sur GitHub.
+
+## M01-BIS (micro-sessions Chromium, serveur local DEV)
+- Création école M01BIS via formulaire INT2 complet → `saved=school` ; doublon rejeté (1 ligne en base) ; champs adresse/pays/téléphone/commercial persistés (SQL).
+- Accord commercial créé (`AGR-2026-D5DDD73A`) puis validé (`saved=agreement-validated`) ; abonnement + facture créés (`SAAS-2026-100011`) ; paiement intégral enregistré (`saved=payment`) — tous vérifiés en base avec audits.
+- Modules : sauvegarde M14 seul refusée sans accord/abonnement, acceptée ensuite avec dépendances `[M01,M02,M06,M14]` (SQL + audits `SAAS_MODULES_UPDATED`).
+- Suspension école de test : `saved=status`, statut/abonnement `suspended` en base ; réactivation refusée `OPENING_APPROVAL_REQUIRED` (active et trial).
+- Ouverture (Recette Ouverture) : complément refusé — message MFA explicite dans l'URL.
+- Mandat : proposition (`saved=mandate-proposed`) → approbation propriétaire (gouvernance) → `actor_can` discriminant → expiration → révocation (`saved=mandate-revoked`).
+- Prospect INT1 créé en base (`lead`, Rabat) malgré une chute de session au rendu (rate-limit).
+- Director → `/platform/schools` : redirection `platform_admin_required` ✅.
+Captures : `recette-027/m01bis/` (local uniquement).

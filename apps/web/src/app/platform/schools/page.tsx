@@ -64,6 +64,14 @@ export default async function PlatformPage({
             <label className="block text-xs font-medium">Code (slug)<input required name="code" className={input} placeholder="ecole-horizon" /></label>
             <label className="block text-xs font-medium">Ville<input name="city" className={input} placeholder="Casablanca" /></label>
             <label className="block text-xs font-medium">Email<input type="email" name="email" className={input} placeholder="contact@horizon.ma" /></label>
+            <label className="block text-xs font-medium sm:col-span-2">Adresse<input name="address" className={input} placeholder="12, rue des Fleurs" /></label>
+            <label className="block text-xs font-medium">Pays
+              <select name="country_code" className={input} defaultValue="MA">
+                <option value="MA">Maroc (MA)</option><option value="FR">France (FR)</option><option value="BE">Belgique (BE)</option><option value="CA">Canada (CA)</option><option value="DZ">Algérie (DZ)</option><option value="TN">Tunisie (TN)</option><option value="SN">Sénégal (SN)</option><option value="CI">Côte d’Ivoire (CI)</option>
+              </select>
+            </label>
+            <label className="block text-xs font-medium">Téléphone<input name="phone" className={input} placeholder="+212 6 00 00 00 00" /></label>
+            <label className="block text-xs font-medium sm:col-span-2">Nom commercial (si différent du nom officiel)<input name="commercial_name" className={input} placeholder="École Horizon" /></label>
           </div>
           <button type="submit" className="rounded-lg bg-[#087F78] px-4 py-2 text-sm font-semibold text-white hover:bg-[#10243A]">
             Créer l&apos;établissement

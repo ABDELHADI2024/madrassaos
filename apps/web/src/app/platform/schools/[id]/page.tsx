@@ -15,6 +15,8 @@ import {
   approveOpening,
   updateModulesFiche,
   toggleStatusFiche,
+  proposeMandate,
+  revokeMandateFiche,
 } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -68,6 +70,8 @@ export default async function SchoolFichePage({
     { data: invoicesData },
     { data: ticketsData },
     { data: auditData },
+    { data: delegationsData },
+    { data: membershipsData },
   ] = await Promise.all([
     school.group_id
       ? db.from('school_groups').select('id, code, name').eq('id', school.group_id).maybeSingle()
@@ -83,6 +87,8 @@ export default async function SchoolFichePage({
     db.from('saas_invoices').select('*').eq('school_id', id).order('created_at', { ascending: false }).limit(10),
     db.from('saas_support_tickets').select('*').eq('school_id', id).order('created_at', { ascending: false }).limit(10),
     db.from('audit_logs').select('*').eq('school_id', id).order('created_at', { ascending: false }).limit(10),
+    db.from('delegations').select('*').eq('school_id', id).order('created_at', { ascending: false }),
+    db.from('memberships').select('user_id, role_id').eq('school_id', id).eq('status', 'active'),
   ]);
 
   const invoices = (invoicesData ?? []) as any[];
@@ -104,6 +110,20 @@ export default async function SchoolFichePage({
     const { data: actors } = await db.from('profiles').select('id, full_name, email').in('id', actorIds);
     for (const a of (actors ?? []) as any[]) actorNames[a.id] = a.full_name || a.email || a.id;
   }
+
+  // M01-F : agents éligibles (directeurs membres actifs) pour les mandats
+  const membershipsList = (membershipsData ?? []) as any[];
+  const directorUserIds: string[] = [];
+  if (membershipsList.length) {
+    const { data: rolesData } = await db.from('school_roles').select('id, code').in('id', membershipsList.map((m) => m.role_id));
+    const directorRoleIds = new Set(((rolesData ?? []) as any[]).filter((r) => r.code === 'director').map((r) => r.id));
+    for (const m of membershipsList) if (directorRoleIds.has(m.role_id)) directorUserIds.push(m.user_id);
+    if (directorUserIds.length) {
+      const { data: agentProfiles } = await db.from('profiles').select('id, full_name, email').in('id', directorUserIds);
+      for (const a of (agentProfiles ?? []) as any[]) actorNames[a.id] = a.full_name || a.email || a.id;
+    }
+  }
+  const delegations = (delegationsData ?? []) as any[];
 
   const invitationState = (invitationsData ?? [])[0]?.status ?? (school.owner_user_id ? 'acceptée (propriétaire affecté)' : 'Aucune');
   const openingState = openingReqData ? (OPENING_LABELS[(openingReqData as any).status] || (openingReqData as any).status) : 'Non demandée';
@@ -421,6 +441,54 @@ export default async function SchoolFichePage({
         <section className="space-y-4">
           <div className={card}>
             <h2 className="text-lg font-semibold text-[#10243A]">Support &amp; historique</h2>
+            <h3 className="font-semibold text-[#10243A]">Mandats d&apos;assistance</h3>
+            <p className="text-xs text-slate-500">
+              Proposition Super Admin → accord explicite du propriétaire (Gouvernance → Délégations) → mandat actif borné
+              (périmètre + période). L&apos;agent doit être directeur membre de l&apos;école ; auto-mandat interdit.
+            </p>
+            {delegations.length === 0 && <p className="text-sm text-slate-500">Aucun mandat pour cet établissement.</p>}
+            {delegations.map((d: any) => (
+              <div key={d.id} className="flex flex-wrap items-center justify-between gap-2 rounded border border-[#DCE4ED] bg-[#F4F7FB] px-3 py-2 text-xs">
+                <span>
+                  Agent : <strong>{nameOf(d.delegate_user_id)}</strong> · Statut : <span className="font-semibold text-[#087F78]">{d.status}</span>
+                  {' '}· {(d.granted_permissions || []).join(', ')} · {d.starts_at ? new Date(d.starts_at).toLocaleDateString('fr-FR') : '—'} → {d.ends_at ? new Date(d.ends_at).toLocaleDateString('fr-FR') : '—'}
+                  {d.reason ? ` · ${d.reason}` : ''}
+                </span>
+                {(d.status === 'pending' || d.status === 'active') && (
+                  <form action={revokeMandateFiche}>
+                    <input type="hidden" name="school_id" value={id} />
+                    <input type="hidden" name="delegation_id" value={d.id} />
+                    <ConfirmSubmitButton message="Révoquer ce mandat d'assistance ?" className="rounded border border-red-200 px-2.5 py-1 text-red-700">Révoquer</ConfirmSubmitButton>
+                  </form>
+                )}
+              </div>
+            ))}
+            {school.owner_user_id ? (
+              <form action={proposeMandate} className="grid gap-2 rounded-lg border border-[#DCE4ED] bg-[#F4F7FB] p-3 sm:grid-cols-2 lg:grid-cols-4">
+                <input type="hidden" name="school_id" value={id} />
+                <label className="text-xs font-medium">Agent (directeur membre)
+                  <select required name="agent_user_id" className={input} defaultValue="">
+                    <option value="" disabled>Choisir un agent…</option>
+                    {directorUserIds.map((uid) => (
+                      <option key={uid} value={uid}>{nameOf(uid)}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="text-xs font-medium">Début<input required type="date" name="starts_at" className={input} /></label>
+                <label className="text-xs font-medium">Échéance<input required type="date" name="ends_at" className={input} /></label>
+                <label className="text-xs font-medium">Motif<input name="reason" className={input} placeholder="Assistance préparation rentrée" /></label>
+                <fieldset className="space-y-1 sm:col-span-2 lg:col-span-4">
+                  <legend className="text-xs font-medium">Actions autorisées</legend>
+                  <label className="mr-4 text-xs"><input type="checkbox" name="permissions" value="opening.read" defaultChecked className="mr-1" />opening.read (lecture préparation)</label>
+                  <label className="text-xs"><input type="checkbox" name="permissions" value="opening.submit" className="mr-1" />opening.submit (soumettre une demande)</label>
+                </fieldset>
+                <div className="flex items-end sm:col-span-2 lg:col-span-4">
+                  <button type="submit" className="rounded bg-[#10243A] px-3 py-2 text-xs font-semibold text-white">Proposer le mandat (accord propriétaire requis)</button>
+                </div>
+              </form>
+            ) : (
+              <p className="text-sm text-amber-800">Aucun propriétaire affecté : proposition de mandat impossible (le délégant doit être le propriétaire).</p>
+            )}
             <h3 className="font-semibold text-[#10243A]">Tickets</h3>
             {((ticketsData ?? []) as any[]).length === 0 && <p className="text-sm text-slate-500">Aucun ticket support.</p>}
             <ul className="space-y-1 text-sm">

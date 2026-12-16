@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { createClient } from '@supabase/supabase-js';
 import { normalizePlatformModules } from '@/lib/platform-utils';
 
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
@@ -129,6 +130,115 @@ export async function updateModulesFiche(formData: FormData) {
   revalidatePath(`/platform/schools/${schoolId}`);
   revalidatePath('/platform/schools');
   redirect(ficheDest(schoolId, 'modules', 'saved=modules'));
+}
+
+/**
+ * M01-F : proposition de mandat d'assistance par le Super Admin.
+ * Le délégant reste le PROPRIÉTAIRE de l'école : la proposition naît en statut
+ * 'pending' et ne devient active qu'après approbation du propriétaire dans
+ * /school/governance/delegations (approveDelegation). L'agent ne peut pas être
+ * l'utilisateur courant (auto-mandat interdit) et doit être directeur membre
+ * actif de l'école (condition school_opening_actor_can pour opening.*).
+ */
+export async function proposeMandate(formData: FormData) {
+  const { db, user } = await requirePlatformAdmin();
+  const schoolId = field(formData, 'school_id');
+  const agentUserId = field(formData, 'agent_user_id');
+  const reason = field(formData, 'reason');
+  const startsAt = field(formData, 'starts_at');
+  const endsAt = field(formData, 'ends_at');
+  const permissions = formData.getAll('permissions').map(String).filter((p) => ['opening.read', 'opening.submit'].includes(p));
+  const err = (msg: string) => redirect(ficheDest(schoolId, 'support', `error=${encodeURIComponent(msg)}`));
+  if (!z.string().uuid().safeParse(schoolId).success || !z.string().uuid().safeParse(agentUserId).success) err('Mandat invalide');
+  if (agentUserId === user.id) err('AUTO_MANDAT_INTERDIT : un Super Admin ne peut pas s\u2019accorder un mandat');
+  if (!permissions.length) err('Sélectionnez au moins une permission (opening.read / opening.submit)');
+  const starts = new Date(startsAt), ends = new Date(endsAt);
+  if (Number.isNaN(starts.getTime()) || Number.isNaN(ends.getTime()) || ends <= starts) err('Période du mandat invalide');
+
+  const { data: school } = await db.from('schools').select('owner_user_id').eq('id', schoolId).maybeSingle();
+  if (!school?.owner_user_id) err('Aucun propriétaire affecté : mandat impossible sans accord du propriétaire');
+
+  const { data: memberships } = await db
+    .from('memberships')
+    .select('role_id')
+    .eq('school_id', schoolId)
+    .eq('user_id', agentUserId)
+    .eq('status', 'active');
+  const roleIds = (memberships ?? []).map((m: any) => m.role_id);
+  let isDirector = false;
+  if (roleIds.length) {
+    const { data: roles } = await db.from('school_roles').select('code').in('id', roleIds);
+    isDirector = ((roles ?? []) as any[]).some((r) => r.code === 'director');
+  }
+  if (!isDirector) err('L\u2019agent doit être directeur membre actif de cet établissement');
+
+  // Insertion via client service-role (patron createPlatformDemoUser) :
+  // la RLS delegations lie l'insert au delegant proprietaire ; la garde
+  // platform_admin ci-dessus + les validations agent/periode restent en vigueur.
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  if (!serviceRoleKey || !supabaseUrl || serviceRoleKey === '[SENSITIVE]') {
+    err('Proposition indisponible (service role non configuré côté serveur)');
+  }
+  const adminClient = createClient(supabaseUrl as string, serviceRoleKey as string, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
+  const { data: inserted, error } = await adminClient
+    .from('delegations')
+    .insert({
+      school_id: schoolId,
+      delegator_user_id: school!.owner_user_id,
+      delegate_user_id: agentUserId,
+      granted_permissions: permissions,
+      starts_at: starts.toISOString(),
+      ends_at: ends.toISOString(),
+      status: 'pending',
+      reason: reason || null,
+    })
+    .select('id')
+    .single();
+  if (error || !inserted) err(`Proposition refusée : ${error?.message?.slice(0, 120) ?? 'erreur'}`);
+
+  await auditSafe(db, {
+    school_id: schoolId,
+    actor_user_id: user.id,
+    action_code: 'SAAS_MANDATE_PROPOSED',
+    entity_type: 'delegation',
+    entity_id: inserted!.id,
+    metadata: { agent_user_id: agentUserId, permissions, source: 'fiche-int2' },
+  });
+  revalidatePath(`/platform/schools/${schoolId}`);
+  redirect(ficheDest(schoolId, 'support', 'saved=mandate-proposed'));
+}
+
+/** M01-F : révocation d'un mandat depuis la fiche (garde trigger : terminal, revoked_by auto). */
+export async function revokeMandateFiche(formData: FormData) {
+  const { db, user } = await requirePlatformAdmin();
+  const schoolId = field(formData, 'school_id');
+  const delegationId = field(formData, 'delegation_id');
+  if (!z.string().uuid().safeParse(schoolId).success || !z.string().uuid().safeParse(delegationId).success) {
+    redirect(`/platform/schools?error=${encodeURIComponent('Mandat invalide')}`);
+  }
+  // Révocation via le client utilisateur : le trigger guard_delegation_lifecycle
+  // exige auth.uid() (revoked_by) — un client service-role (uid NULL) serait rejeté.
+  const { error } = await db
+    .from('delegations')
+    .update({ status: 'revoked' })
+    .eq('id', delegationId)
+    .eq('school_id', schoolId);
+  if (error) {
+    redirect(ficheDest(schoolId, 'support', `error=${encodeURIComponent(error.message.slice(0, 160))}`));
+  }
+  await auditSafe(db, {
+    school_id: schoolId,
+    actor_user_id: user.id,
+    action_code: 'SAAS_MANDATE_REVOKED',
+    entity_type: 'delegation',
+    entity_id: delegationId,
+    metadata: { source: 'fiche-int2' },
+  });
+  revalidatePath(`/platform/schools/${schoolId}`);
+  redirect(ficheDest(schoolId, 'support', 'saved=mandate-revoked'));
 }
 
 /** M01-H : suspension / réactivation avec motif obligatoire pour suspendre/archiver. */

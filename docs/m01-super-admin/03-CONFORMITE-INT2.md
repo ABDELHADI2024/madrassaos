@@ -6,8 +6,9 @@
 - Verdict : **CONFORME (liste) / PARTIEL (4 états sur la carte)**.
 
 ## INT2-02 Création d'établissement (brouillon)
-- Trouvé : formulaire Nom, Code (slug), Ville, Email → `createPlatformSchool` (schéma Zod, brouillon, n'ouvre pas aux familles). Champs adresse/pays/téléphone/nom commercial absents du formulaire (colonnes présentes en base).
-- Verdict : **PARTIEL** (champs référentiel à compléter au formulaire — lot de suivi).
+- Trouvé initialement : formulaire Nom, Code (slug), Ville, Email.
+- **M01-BIS T02 terminé** : champs ajoutés aux formulaires INT1 + INT2 (adresse, pays ISO 2 via select MA/FR/BE/CA/DZ/TN/SN/CI, téléphone, nom commercial) ; schéma Zod étendu ; RPC `saas_create_school` étendue par **migration `20261215170000`** (nouveaux paramètres DEFAULT NULL, validations, doublon `SCHOOL_CODE_ALREADY_EXISTS` conservé) et appliquée sur DEV (vérifiée en base). **Test runtime** : école « Recette M01BIS » créée via l'UI — adresse/pays MA/téléphone/nom commercial persistés en base (requête de contrôle), doublon du code refusé (1 seule ligne), audit `SAAS_SCHOOL_CREATED` présent, statut `draft`.
+- Verdict : **PASS** (création/modification via fiche ; consultation prouvée en base + fiche).
 
 ## INT2-03 Fiche établissement — **DÉVELOPPÉE en M01** (`/platform/schools/[id]`)
 Attendu → développé :
