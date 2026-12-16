@@ -105,7 +105,8 @@ async function getSessionViewUncached(selectedSchoolId?: string) {
     roles: roles.error?.message ?? null,
     count: memberships.count ?? (memberships.error ? null : activeMemberships.length),
   };
-  const isAdmin = admin.data === true || profile.data?.role === 'super_admin';
+  // La RPC est la source d'autorité ; un profil historique ne confère aucun privilège.
+  const isAdmin = admin.data === true;
   const isOwner = Boolean(school && school.owner_user_id === user.id);
   // Comptes groupe sans membership école : reconnus via group_memberships (SF003-L03)
   const { data: groupMemberships } = !isAdmin && !isOwner && !role
