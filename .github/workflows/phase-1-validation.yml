@@ -1,7 +1,9 @@
 name: Phase 1 validation
 on:
   push:
-    branches: [fix/phase-1-functional-stabilization]
+    branches: [main, fix/phase-1-functional-stabilization, fix/mission-01-operational-stabilization]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,7 +36,11 @@ jobs:
         run: pnpm build:web
 
   postgres-factory:
-    if: github.ref == 'refs/heads/fix/phase-1-functional-stabilization'
+    # SQL isolé : branche historique, dispatch manuel, ou PR vers main (même dépôt)
+    if: >-
+      github.ref == 'refs/heads/fix/phase-1-functional-stabilization' ||
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
