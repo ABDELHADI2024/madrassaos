@@ -6,6 +6,7 @@ import { getEffectivePermissionsForUser, hasEffectivePermission } from '@/lib/rb
 import { Users, ClipboardList, CalendarCheck, Wallet } from 'lucide-react';
 import { requireSchoolContext } from '@/lib/school-context';
 import { formatMoneyCents } from '@sms-pro/ui';
+import { submitOpening, confirmOpening, enableFamiliesOpening } from '@/app/school/opening-actions';
 import { KpiCard } from '@sms-pro/ui';
 
 export const dynamic = 'force-dynamic';
@@ -13,7 +14,7 @@ export const dynamic = 'force-dynamic';
 export default async function SchoolDashboardPage({
   searchParams,
 }: {
-  searchParams: Promise<{ school?: string; year?: string; workspace?: string }>;
+  searchParams: Promise<{ school?: string; year?: string; workspace?: string; saved?: string; error?: string }>;
 }) {
   const q = await searchParams;
   const { db, user, schools, school, activeYear, isPlatformAdmin, isOwner } = await requireSchoolContext(q.school, q.year, 'read');
@@ -31,13 +32,18 @@ export default async function SchoolDashboardPage({
   const allowed=(p:string)=>hasEffectivePermission(effective,p);
   const year=activeYear?.id;
   const unavailable={count:null,error:true};
-  const [students,classes,evals,justif,audit]=await Promise.all([
+  const [students,classes,evals,justif,audit,openingReqRes,openingVerRes]=await Promise.all([
     year&&allowed('students.read')?db.from('enrollments').select('id',{count:'exact',head:true}).eq('school_id',school.id).eq('academic_year_id',year).eq('status','enrolled'):unavailable,
     year&&allowed('academics.read')?db.from('classes').select('id',{count:'exact',head:true}).eq('school_id',school.id).eq('academic_year_id',year):unavailable,
     year&&allowed('academics.read')?db.from('evaluations').select('id',{count:'exact',head:true}).eq('school_id',school.id).eq('academic_year_id',year):unavailable,
     allowed('attendance.read')?db.from('attendance_justifications').select('id',{count:'exact',head:true}).eq('school_id',school.id).eq('status','pending'):unavailable,
     allowed('governance.read')?db.from('audit_logs').select('id,action_code,entity_type,created_at').eq('school_id',school.id).order('created_at',{ascending:false}).limit(5):{data:null,error:true},
+    db.from('school_opening_requests').select('*').eq('school_id',school.id).maybeSingle(),
+    db.from('school_opening_versions').select('*').eq('school_id',school.id).order('version',{ascending:false}).limit(1).maybeSingle(),
   ]);
+  const openingReq = openingReqRes.data as any;
+  const openingVersion = openingVerRes.data as any;
+  const canSubmitOpening = isOwner || effective.roleCodes.includes('director');
   let totalCollectedCents=0,totalInvoicedCents=0,financeError=!year||!allowed('finance.read');
   if(year&&!financeError){
     for(let offset=0;;offset+=200){
@@ -204,6 +210,56 @@ export default async function SchoolDashboardPage({
               </Link>
             ))}
           </div>
+        </section>
+      )}
+
+      {q.saved && <p role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm font-medium text-emerald-900">Opération enregistrée ({q.saved}).</p>}
+      {q.error && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-800">Erreur : {q.error}</p>}
+
+      {(school.opening_review_required || openingReq) && (
+        <section className="rounded-xl border border-[#DCE4ED] bg-white p-5 space-y-3" aria-label="Ouverture de l'établissement">
+          <h2 className="text-base font-semibold text-[#10243A]">Ouverture de l&apos;établissement</h2>
+          {!openingReq && (
+            <div className="space-y-2">
+              <p className="text-sm text-slate-600">Aucune demande soumise. Préparez l&apos;école (année, classes, tarifs) puis soumettez la demande — l&apos;examen Super Admin suit.</p>
+              {canSubmitOpening && school.status === 'draft' && (
+                <form action={submitOpening}>
+                  <input type="hidden" name="school_id" value={school.id} />
+                  <button type="submit" className="rounded bg-[#087F78] px-3 py-2 text-sm font-semibold text-white">Soumettre la demande d&apos;ouverture</button>
+                </form>
+              )}
+            </div>
+          )}
+          {openingReq && (
+            <div className="space-y-2 text-sm text-slate-600">
+              <p>Demande V{openingReq.version} · Statut : <strong>{openingReq.status}</strong> · Accès familles : <strong>{openingReq.families_open ? 'ouverts' : 'fermés'}</strong></p>
+              {openingReq.status === 'needs_more_info' && openingVersion?.complement && (
+                <p>Complément demandé ({openingVersion.complement.category}) : {openingVersion.complement.item} — {openingVersion.complement.correction}</p>
+              )}
+              {openingReq.status === 'needs_more_info' && canSubmitOpening && (
+                <form action={submitOpening}>
+                  <input type="hidden" name="school_id" value={school.id} />
+                  <button type="submit" className="rounded bg-[#087F78] px-3 py-2 text-sm font-semibold text-white">Soumettre une nouvelle version</button>
+                </form>
+              )}
+              {openingReq.status === 'under_review' && isOwner && !openingVersion?.confirmed_by && (
+                <form action={confirmOpening}>
+                  <input type="hidden" name="school_id" value={school.id} />
+                  <input type="hidden" name="version" value={openingReq.version} />
+                  <button type="submit" className="rounded bg-[#10243A] px-3 py-2 text-sm font-semibold text-white">Confirmer la demande</button>
+                </form>
+              )}
+              {openingReq.status === 'approved' && !openingReq.families_open && isOwner && (
+                <form action={enableFamiliesOpening}>
+                  <input type="hidden" name="school_id" value={school.id} />
+                  <button type="submit" className="rounded bg-[#087F78] px-3 py-2 text-sm font-semibold text-white">Ouvrir les accès familles</button>
+                </form>
+              )}
+              {openingReq.status === 'approved' && openingReq.families_open && (
+                <p className="text-emerald-800">Établissement ouvert — accès familles actifs.</p>
+              )}
+            </div>
+          )}
         </section>
       )}
 

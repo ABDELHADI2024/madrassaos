@@ -1,5 +1,6 @@
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { PlatformNav } from '@/components/platform-nav';
+import { ConfirmSubmitButton } from '@/components/confirm-submit-button';
 import { redirect } from 'next/navigation';
 import { PLATFORM_SWITCHES } from '@sms-pro/types';
 import { formatMoneyCents } from '@sms-pro/ui';
@@ -23,6 +24,9 @@ import {
   createSchoolGroup,
   assignSchoolToGroup,
   updateSupportTicketStatus,
+  createSaasPlan,
+  toggleSaasPlanActive,
+  updateSaasSubscriptionStatus,
 } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -61,9 +65,11 @@ export default async function PlatformPage({
     { data: invitations },
     { data: schoolGroups },
     { data: platformAdmins },
+    { data: openingRequests },
+    { data: saasAudit },
   ] = await Promise.all([
     db.from('schools').select('id, name, commercial_name, code, city, status, is_active, group_id, enabled_modules, created_at').order('created_at', { ascending: false }),
-    db.from('saas_plans').select('id, code, name, price_cents, is_trial_plan, included_modules').order('price_cents'),
+    db.from('saas_plans').select('id, code, name, price_cents, billing_cycle_months, max_students, is_trial_plan, included_modules, is_active').order('price_cents'),
     db.from('saas_subscriptions').select('id, school_id, plan_id, status, starts_on, ends_on').order('created_at', { ascending: false }),
     db.from('saas_invoices').select('id, school_id, invoice_number, amount_cents, paid_cents, status, period_start, period_end').order('created_at', { ascending: false }),
     db.from('saas_prospects').select('id, school_name, contact_name, contact_email, contact_phone, city, notes, stage, created_at').order('created_at', { ascending: false }),
@@ -72,6 +78,8 @@ export default async function PlatformPage({
     db.from('saas_owner_invitations').select('id, school_id, email, first_name, last_name, status, resend_count, expires_at').order('created_at', { ascending: false }),
     db.from('school_groups').select('id, code, name, created_at').order('name'),
     db.from('platform_admins').select('user_id, role_code, is_active, created_at').order('created_at'),
+    db.from('school_opening_requests').select('school_id, version, status, families_open'),
+    db.from('audit_logs').select('*').eq('domain', 'saas').order('created_at', { ascending: false }).limit(15),
   ]);
   const { data: adminProfiles } = (platformAdmins ?? []).length
     ? await db.from('profiles').select('id, full_name, email').in('id', (platformAdmins ?? []).map((a) => a.user_id))
@@ -149,6 +157,26 @@ export default async function PlatformPage({
           <p className="text-xs font-medium text-slate-500">Tickets support ouverts</p>
           <p className="mt-1 text-2xl font-bold text-[#10243A]">{openTickets}</p>
         </div>
+      </div>
+
+      {/* KPIs complémentaires (M01-002, données réelles + liens filtrés) */}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <a href="#prospects" className="rounded-xl border border-[#DCE4ED] bg-white p-5 hover:border-[#087F78]">
+          <p className="text-xs font-medium text-slate-500">Prospects</p>
+          <p className="mt-1 text-2xl font-bold text-[#10243A]">{prospects?.length ?? 0}</p>
+        </a>
+        <a href="/platform/schools?schoolStatus=draft" className="rounded-xl border border-[#DCE4ED] bg-white p-5 hover:border-[#087F78]">
+          <p className="text-xs font-medium text-slate-500">Établissements en préparation</p>
+          <p className="mt-1 text-2xl font-bold text-[#10243A]">{(schools ?? []).filter((s) => s.status === 'draft').length}</p>
+        </a>
+        <a href="/platform/schools?schoolStatus=suspended" className="rounded-xl border border-[#DCE4ED] bg-white p-5 hover:border-[#087F78]">
+          <p className="text-xs font-medium text-slate-500">Établissements suspendus</p>
+          <p className="mt-1 text-2xl font-bold text-red-700">{(schools ?? []).filter((s) => s.status === 'suspended').length}</p>
+        </a>
+        <a href="/platform/schools" className="rounded-xl border border-[#DCE4ED] bg-white p-5 hover:border-[#087F78]">
+          <p className="text-xs font-medium text-slate-500">Ouvertures en attente</p>
+          <p className="mt-1 text-2xl font-bold text-amber-700">{((openingRequests ?? []) as any[]).filter((r: any) => r.status === 'under_review').length}</p>
+        </a>
       </div>
 
       {/* Create School & Create Subscription */}
@@ -304,6 +332,64 @@ export default async function PlatformPage({
             ))}
           </div>
         )}
+      </section>
+
+      {/* Abonnements SaaS (M01-007) */}
+      <section className="space-y-3 rounded-xl border border-[#DCE4ED] bg-white p-5">
+        <h2 className="text-lg font-semibold text-[#10243A]">Abonnements SaaS ({subscriptions?.length ?? 0})</h2>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="border-b border-[#DCE4ED] uppercase text-slate-500">
+              <tr><th className="py-2">Établissement</th><th>Offre</th><th>Statut</th><th>Période</th><th>Actions</th></tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {(subscriptions ?? []).map((sub: any) => {
+                const plan = ((plans ?? []) as any[]).find((p: any) => p.id === sub.plan_id);
+                return (
+                  <tr key={sub.id}>
+                    <td className="py-2 font-medium">{schoolNameMap.get(sub.school_id) ?? sub.school_id}</td>
+                    <td>{plan ? `${plan.code} · ${formatMoneyCents(plan.price_cents ?? 0)}` : sub.plan_id}</td>
+                    <td>{sub.status}</td>
+                    <td>{sub.starts_on ?? '—'} → {sub.ends_on ?? '—'}</td>
+                    <td>
+                      <div className="flex flex-wrap gap-1">
+                        {(sub.status === 'active' || sub.status === 'trial') && (
+                          <form action={updateSaasSubscriptionStatus}>
+                            <input type="hidden" name="subscription_id" value={sub.id} />
+                            <input type="hidden" name="intent" value="suspend" />
+                            <input type="hidden" name="next" value="/platform" />
+                            <button type="submit" className="rounded border border-[#DCE4ED] px-2 py-1 font-semibold text-[#10243A]">Suspendre</button>
+                          </form>
+                        )}
+                        {sub.status === 'suspended' && (
+                          <form action={updateSaasSubscriptionStatus}>
+                            <input type="hidden" name="subscription_id" value={sub.id} />
+                            <input type="hidden" name="intent" value="reactivate" />
+                            <input type="hidden" name="next" value="/platform" />
+                            <button type="submit" className="rounded bg-[#087F78] px-2 py-1 font-semibold text-white">Réactiver</button>
+                          </form>
+                        )}
+                        {sub.status !== 'cancelled' && (
+                          <form action={updateSaasSubscriptionStatus}>
+                            <input type="hidden" name="subscription_id" value={sub.id} />
+                            <input type="hidden" name="intent" value="cancel" />
+                            <input type="hidden" name="next" value="/platform" />
+                            <ConfirmSubmitButton message="Résilier cet abonnement ? Les modules cesseront d'être activables pour l'établissement (données conservées)." className="rounded border border-red-200 px-2 py-1 font-semibold text-red-700">
+                              Résilier
+                            </ConfirmSubmitButton>
+                          </form>
+                        )}
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
+              {(subscriptions ?? []).length === 0 && (
+                <tr><td colSpan={5} className="py-4 text-center text-slate-400">Aucun abonnement SaaS.</td></tr>
+              )}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       {/* Schools & M01-M14 Switches */}
@@ -464,10 +550,53 @@ export default async function PlatformPage({
         </form>
       </section>
 
+      {/* Clients SaaS (M01-004) : un client = un établissement (ou groupe) souscrit ; aucune entité dupliquée */}
+      <section className="space-y-3 rounded-xl border border-[#DCE4ED] bg-white p-5">
+        <h2 className="text-lg font-semibold text-[#10243A]">Clients (établissements souscrits)</h2>
+        <p className="text-xs text-slate-500">Vue commerciale dérivée des écoles, abonnements, accords et factures existants — la fiche établissement reste la source de vérité.</p>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="border-b border-[#DCE4ED] uppercase text-slate-500">
+              <tr><th className="py-2">Client</th><th>Groupe</th><th>Offre / Abonnement</th><th>Facturé</th><th>Encaissé</th><th>Impayé</th><th></th></tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {(schools ?? []).map((s: any) => {
+                const sub = ((subscriptions ?? []) as any[]).find((x: any) => x.school_id === s.id);
+                const plan = sub ? ((plans ?? []) as any[]).find((p: any) => p.id === sub.plan_id) : null;
+                const schoolInvoices = ((invoices ?? []) as any[]).filter((i: any) => i.school_id === s.id);
+                const invoiced = schoolInvoices.reduce((sum: number, i: any) => sum + (i.amount_cents ?? 0), 0);
+                const paid = schoolInvoices.reduce((sum: number, i: any) => sum + (i.paid_cents ?? 0), 0);
+                const grp = ((schoolGroups ?? []) as any[]).find((g: any) => g.id === s.group_id);
+                return (
+                  <tr key={s.id}>
+                    <td className="py-2 font-medium">{s.commercial_name ?? s.name} <span className="text-slate-400">({s.code})</span></td>
+                    <td>{grp ? grp.name : 'Indépendant'}</td>
+                    <td>{sub ? `${plan?.code ?? sub.plan_id} · ${sub.status}` : 'Aucun'}</td>
+                    <td>{formatMoneyCents(invoiced)}</td>
+                    <td>{formatMoneyCents(paid)}</td>
+                    <td>{formatMoneyCents(Math.max(0, invoiced - paid))}</td>
+                    <td><a href={`/platform/schools/${s.id}`} className="font-semibold text-[#087F78] hover:underline">Fiche →</a></td>
+                  </tr>
+                );
+              })}
+              {(schools ?? []).length === 0 && (
+                <tr><td colSpan={7} className="py-4 text-center text-slate-400">Aucun client.</td></tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       {/* SaaS Invoices & Prospects */}
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="rounded-xl border border-[#DCE4ED] bg-white p-5 space-y-3">
-          <h2 className="text-lg font-semibold text-[#10243A]">Factures SaaS</h2>
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <h2 id="factures-saas" className="text-lg font-semibold text-[#10243A]">Factures SaaS</h2>
+            <a href="/api/platform/invoices/export" className="rounded bg-[#10243A] px-3 py-1.5 text-xs font-semibold text-white">Exporter CSV</a>
+          </div>
+          <p className="text-xs text-slate-500">
+            Impayés SaaS : {formatMoneyCents(((invoices ?? []) as any[]).filter((i: any) => i.status !== 'paid' && i.status !== 'cancelled').reduce((sum: number, i: any) => sum + Math.max(0, (i.amount_cents ?? 0) - (i.paid_cents ?? 0)), 0))}
+          </p>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead className="border-b border-[#DCE4ED] uppercase text-slate-500">
@@ -505,6 +634,7 @@ export default async function PlatformPage({
                           <button type="submit" className="rounded bg-[#087F78] px-2 py-1 text-[11px] text-white">Enregistrer</button>
                         </form>
                       )}
+                      <a href={`/api/platform/invoices/${inv.id}`} className="mt-1 inline-block font-semibold text-[#087F78] hover:underline">Télécharger</a>
                     </td>
                   </tr>
                 ))}
@@ -516,7 +646,7 @@ export default async function PlatformPage({
           </div>
         </section>
 
-        <section className="rounded-xl border border-[#DCE4ED] bg-white p-5 space-y-3">
+        <section id="prospects" className="rounded-xl border border-[#DCE4ED] bg-white p-5 space-y-3">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <h2 className="text-lg font-semibold text-[#10243A]">Prospects Commerciaux ({filteredProspects.length})</h2>
             <form className="flex flex-wrap gap-2" method="get">
@@ -667,12 +797,45 @@ export default async function PlatformPage({
             <div className="space-y-2">
               <h3 className="font-semibold text-[#10243A]">Offres commerciales (catalogue SaaS)</h3>
               {((plans ?? []) as any[]).map((p: any) => (
-                <p key={p.id} className="text-sm text-slate-600">
-                  <strong className="text-[#10243A]">{p.code}</strong> · {p.name} · {formatMoneyCents(p.price_cents ?? 0)}
-                  {p.is_trial_plan ? ' · essai' : ''} · {Array.isArray(p.included_modules) ? p.included_modules.length : 0} modules inclus
-                </p>
+                <div key={p.id} className="flex flex-wrap items-center justify-between gap-2 text-sm text-slate-600">
+                  <span>
+                    <strong className="text-[#10243A]">{p.code}</strong> · {p.name} · {formatMoneyCents(p.price_cents ?? 0)}
+                    {p.is_trial_plan ? ' · essai' : ''} · {Array.isArray(p.included_modules) ? p.included_modules.length : 0} modules inclus
+                    {' '}· {p.is_active === false ? <span className="font-semibold text-red-700">inactive</span> : <span className="font-semibold text-[#087F78]">active</span>}
+                  </span>
+                  <form action={toggleSaasPlanActive}>
+                    <input type="hidden" name="plan_id" value={p.id} />
+                    <input type="hidden" name="is_active" value={p.is_active === false ? 'true' : 'false'} />
+                    <input type="hidden" name="next" value="/platform" />
+                    <button type="submit" className="rounded border border-[#DCE4ED] px-2 py-1 text-xs font-semibold text-[#10243A]">
+                      {p.is_active === false ? 'Activer' : 'Désactiver'}
+                    </button>
+                  </form>
+                </div>
               ))}
               {((plans ?? []) as any[]).length === 0 && <p className="text-sm text-slate-400">Aucune offre configurée.</p>}
+              <form action={createSaasPlan} className="grid gap-2 rounded-lg border border-[#DCE4ED] bg-[#F4F7FB] p-3 sm:grid-cols-2">
+                <input type="hidden" name="next" value="/platform" />
+                <label className="text-xs font-medium">Code<input required name="code" className={input} placeholder="PRO-PLUS-AN" /></label>
+                <label className="text-xs font-medium">Nom<input required name="name" className={input} placeholder="Offre Pro +" /></label>
+                <label className="text-xs font-medium">Prix (centimes)<input required type="number" min="0" name="price_cents" className={input} defaultValue="0" /></label>
+                <label className="text-xs font-medium">Cycle (mois)<input required type="number" min="1" max="60" name="billing_cycle_months" className={input} defaultValue="12" /></label>
+                <label className="text-xs font-medium">Élèves max (0 = illimité)<input type="number" min="0" name="max_students" className={input} defaultValue="0" /></label>
+                <label className="flex items-end gap-2 pb-2 text-xs font-medium"><input type="checkbox" name="is_trial_plan" /> Offre essai (0 centime obligatoire)</label>
+                <fieldset className="space-y-1 sm:col-span-2">
+                  <legend className="text-xs font-medium">Modules inclus (dépendances ajoutées automatiquement)</legend>
+                  {PLATFORM_SWITCHES.map((sw) => (
+                    <label key={sw.code} className="mr-3 inline-flex items-center gap-1 text-xs">
+                      <input type="checkbox" name="included_modules" value={sw.code} defaultChecked={sw.code === 'M01' || sw.code === 'M02'} />
+                      {sw.code} {sw.labelFr}
+                    </label>
+                  ))}
+                </fieldset>
+                <div className="sm:col-span-2">
+                  <button type="submit" className="rounded bg-[#087F78] px-3 py-2 text-xs font-semibold text-white">Créer l&apos;offre</button>
+                </div>
+              </form>
+              <p className="text-xs text-slate-500">Créer/désactiver une offre n&apos;altère jamais les accords déjà validés (montants figés à la signature).</p>
             </div>
             <div className="space-y-2">
               <h3 className="font-semibold text-[#10243A]">Langues &amp; notifications</h3>
@@ -685,6 +848,23 @@ export default async function PlatformPage({
               <p className="text-xs text-slate-500">Lecture seule : les protections existantes ne sont jamais désactivées depuis cette interface.</p>
             </div>
           </div>
+        </section>
+
+        {/* Journal d'audit SaaS (M01-022) */}
+        <section className="rounded-xl border border-[#DCE4ED] bg-white p-5 space-y-3">
+          <h2 className="text-lg font-semibold text-[#10243A]">Journal d&apos;audit SaaS (récent)</h2>
+          {((saasAudit ?? []) as any[]).length === 0 && <p className="text-sm text-slate-400">Aucun événement d&apos;audit SaaS.</p>}
+          <ul className="space-y-1 text-xs text-slate-600">
+            {((saasAudit ?? []) as any[]).map((a: any, i: number) => (
+              <li key={a.id ?? i}>
+                <strong className="text-[#10243A]">{a.action_code}</strong> · {a.entity_type}
+                {a.school_id ? ` · ${schoolNameMap.get(a.school_id) ?? a.school_id}` : ''}
+                {' '}· {a.created_at ? new Date(a.created_at).toLocaleString('fr-FR') : '—'}
+                {' '}· acteur {adminNameMap.get(a.actor_user_id) ?? a.actor_user_id ?? 'plateforme'}
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs text-slate-500">Lecture seule — aucun secret n&apos;est journalisé (mots de passe, jetons et codes TOTP exclus des métadonnées).</p>
         </section>
       </div>
     </div>
