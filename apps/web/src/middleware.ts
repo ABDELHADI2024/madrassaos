@@ -2,6 +2,7 @@ import { createServerClient, type CookieOptions } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import { isModuleSubscribed } from '@sms-pro/domain';
 import { resolveModuleForPath } from '@/lib/module-guard';
+import { needsMfaChallenge } from '@/lib/mfa-guard';
 
 export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
@@ -33,11 +34,9 @@ export async function middleware(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return login();
 
-  // MFA AAL2 (SMS-ARCH-027 / ANOM-004): si l'utilisateur a un facteur vérifié
-  // (nextLevel === 'aal2') mais une session AAL1, exiger la vérification TOTP.
-  // Les comptes sans facteur vérifié ne sont pas bloqués (enrôlement = lot séparé).
-  const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-  if (assurance && assurance.currentLevel !== 'aal2' && assurance.nextLevel === 'aal2') {
+  // MFA AAL2 (SMS-ARCH-027 / ANOM-004): facteur vérifié en session AAL1 →
+  // challenge TOTP ; rôle sensible sans facteur → enrôlement forcé via /auth/mfa.
+  if (await needsMfaChallenge(supabase, user.id)) {
     return NextResponse.redirect(new URL('/auth/mfa', request.url));
   }
 

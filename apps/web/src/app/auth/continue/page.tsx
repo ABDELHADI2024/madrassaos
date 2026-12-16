@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ShieldAlert, LogOut } from 'lucide-react';
 import { getSessionView } from '@/lib/session-view';
+import { needsMfaChallenge } from '@/lib/mfa-guard';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -10,12 +11,13 @@ export default async function ContinuePage() {
   const session = await getSessionView();
   if (!session) redirect('/auth/login');
 
-  // MFA AAL2 (SMS-ARCH-027 / ANOM-004): session AAL1 avec facteur vérifié → challenge TOTP.
+  // MFA AAL2 (SMS-ARCH-027 / ANOM-004): session AAL1 avec facteur vérifié →
+  // challenge TOTP ; rôle sensible sans facteur → enrôlement forcé.
   // /auth/* est exempté du middleware, ce contrôle est donc indispensable ici.
   {
     const db = await createSupabaseServerClient();
-    const { data: assurance } = await db.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (assurance && assurance.currentLevel !== 'aal2' && assurance.nextLevel === 'aal2') {
+    const { data: { user } } = await db.auth.getUser();
+    if (user && (await needsMfaChallenge(db, user.id))) {
       redirect('/auth/mfa');
     }
   }
