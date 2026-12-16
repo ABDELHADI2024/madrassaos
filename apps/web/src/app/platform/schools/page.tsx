@@ -1,4 +1,5 @@
 import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { PlatformNav } from '@/components/platform-nav';
 import { redirect } from 'next/navigation';
 import { PLATFORM_SWITCHES } from '@sms-pro/types';
 import { filterAndPaginateSchools } from '@/lib/platform-utils';
@@ -53,6 +54,7 @@ export default async function PlatformPage({
     <div className="mx-auto max-w-7xl space-y-6">
       <h1 className="text-2xl font-bold text-[#10243A]">Interface 2</h1>
       <p>Gestion des écoles et activation des modules</p>
+      <PlatformNav active="int2" />
       {q.saved && <p role="status">Opération enregistrée ({q.saved}).</p>}
       {q.error && <p role="alert">Erreur : {q.error}</p>}
         <form action={createPlatformSchool} className="space-y-3 rounded-xl border border-[#DCE4ED] bg-white p-5"><input type="hidden" name="next" value="/platform/schools" />
@@ -102,6 +104,7 @@ export default async function PlatformPage({
                   <div>
                     <p className="font-semibold text-[#10243A]">{s.commercial_name ?? s.name} <span className="text-xs text-slate-500">({s.code})</span></p>
                     <p className="text-xs text-slate-500">{s.city ?? '—'} · Statut : <span className="font-semibold">{{draft:'Brouillon',trial:'Essai',active:'Actif',suspended:'Suspendu',archived:'Archivé'}[s.status as keyof typeof STATUS_LABELS] ?? s.status}</span></p>
+                    <p className="mt-1"><a href={`/platform/schools/${s.id}`} className="text-xs font-semibold text-[#087F78] hover:underline">Fiche établissement →</a></p>
                   </div>
                   <div className="flex flex-wrap gap-2">
                     <form action={assignSchoolToGroup} className="flex items-center gap-1"><input type="hidden" name="next" value="/platform/schools" />

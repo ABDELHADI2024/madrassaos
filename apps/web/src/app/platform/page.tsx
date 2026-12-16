@@ -1,4 +1,5 @@
 import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { PlatformNav } from '@/components/platform-nav';
 import { redirect } from 'next/navigation';
 import { PLATFORM_SWITCHES } from '@sms-pro/types';
 import { formatMoneyCents } from '@sms-pro/ui';
@@ -111,6 +112,7 @@ export default async function PlatformPage({
           </p>
         </div>
       </header>
+      <PlatformNav active="int1" />
 
       {q.saved && (
         <p role="status" className="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm font-medium text-emerald-900">
