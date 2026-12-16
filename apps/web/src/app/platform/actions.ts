@@ -34,6 +34,14 @@ const createSchoolSchema = z.object({
   city: z.string().max(80).optional(),
   email: z.string().email().optional().or(z.literal('')),
   phone: z.string().max(40).optional(),
+  // SMS-ARCH-027 / M01-BIS T02 : champs référentiel complétés
+  address: z.string().max(200).optional(),
+  country_code: z
+    .string()
+    .regex(/^[A-Za-z]{2}$/)
+    .optional()
+    .or(z.literal('')),
+  commercial_name: z.string().max(120).optional(),
 });
 
 async function requirePlatformAdmin() {
@@ -78,6 +86,9 @@ export async function createPlatformSchool(formData: FormData) {
     city: field(formData, 'city'),
     email: field(formData, 'email'),
     phone: field(formData, 'phone'),
+    address: field(formData, 'address'),
+    country_code: field(formData, 'country_code'),
+    commercial_name: field(formData, 'commercial_name'),
   });
 
   if (!parsed.success) {
@@ -89,14 +100,18 @@ export async function createPlatformSchool(formData: FormData) {
     redirect(dest(formData) + '?error=' + encodeURIComponent(msg));
   }
 
-  const { name, code, city, email, phone } = parsed.data;
+  const { name, code, city, email, phone, address, country_code, commercial_name } = parsed.data;
   // INT2-011 : INSERT direct refuse (REVOKE 20261022151241) -> RPC SECURITY DEFINER.
+  // Étendue M01-BIS T02 (adresse/pays/nom commercial), appliquée sur DEV.
   const { data: newSchoolId, error } = await db.rpc('saas_create_school', {
     p_name: name,
     p_code: code,
     p_city: city || null,
     p_email: email || null,
     p_phone: phone || null,
+    p_address: address || null,
+    p_country_code: country_code ? country_code.toUpperCase() : null,
+    p_commercial_name: commercial_name || null,
   });
 
   if (error || !newSchoolId) {
@@ -109,6 +124,8 @@ export async function createPlatformSchool(formData: FormData) {
           ? 'Nom établissement invalide (2 caractères minimum)'
           : msg.includes('SCHOOL_EMAIL_INVALID')
             ? 'Adresse e-mail invalide'
+            : msg.includes('SCHOOL_COUNTRY_INVALID')
+              ? 'Pays invalide (code ISO à 2 lettres)'
             : msg.includes('MFA_REQUIRED') || msg.includes('AAL2')
               ? 'Vérification MFA (AAL2) requise pour cette opération'
               : msg.includes('FORBIDDEN')
