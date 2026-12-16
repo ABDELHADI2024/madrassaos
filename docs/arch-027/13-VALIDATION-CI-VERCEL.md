@@ -14,5 +14,5 @@
 - `pnpm typecheck` (apps/web) ✅ 0 erreur (après correction `getAuthenticatorAssuranceLevel`)
 - `pnpm test` ✅ (web : 25 fichiers, 102 tests)
 - `pnpm build:web` ✅ (après retrait d'un commentaire eslint invalide ; route `/auth/mfa` compilée, vérifiée dans `.next/server/app/auth/mfa`)
-- Déploiement preview de la branche : à vérifier après push (voir 15-).
+- Déploiement preview de la branche `feat/arch-027-conformite` (commit `fe44ec2`) : **READY** — `madrassaos-j4igjhsql-legrandeal-5422.vercel.app`. Recette Chromium de la preview : **BLOCKED par SSO** (302 vers l'authentification Vercel sur les URLs vercel.app de preview ; le domaine production reste accessible). Le retest du flux MFA avec un utilisateur enrôlé reste donc à faire après merge ou via le domaine production.
 - Nettoyage post-validation : `node_modules`/`.next` supprimés localement (règle AGENTS.md), rapports poussés avant nettoyage.
