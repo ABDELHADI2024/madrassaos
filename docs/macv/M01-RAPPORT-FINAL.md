@@ -6,7 +6,7 @@
 **Protocole** : MACV V1.0 (`docs/macv/PROTOCOLE-MACV-V1.md`)  
 **Environnement** : Supabase DEV exclusivement (`jnqxiggbzpbrbuydvlwf`) — aucune touche à la production  
 **Registre** : `docs/macv/REGISTRE-PROGRESSION.csv` (296 lignes, +37 M01)  
-**PR dédiée** : ouverte sur la branche, **sans merge automatique**  
+**PR dédiée** : #34 ouverte sur la branche, **sans merge automatique**  
 **Date** : 2026-12-16
 
 ---
@@ -153,7 +153,7 @@ Les 40 critères sont répartis sur 6 tableaux correspondant aux 6 groupes de mi
 | `/platform` (Super Admin) | KPI, offres, clients, abonnements, audit affichés | `recette-027/m01/r2c-*.png` |
 | `/platform/schools` (INT2) | "Établissements", "École Recette Ouverture", "Prospect" | `recette-027/m01/r3-int2.png` |
 | `/platform/schools/e1f7f14a-...` (fiche) | "Recette Ouverture", "Modules" rendus | `recette-027/m01/r3-fiche.png` |
-| Dashboard propriétaire | Bloqué (rotation refresh token + MFA) | Documenté comme blocage connu |
+| Dashboard propriétaire (école d’ouverture) | Accès confirmé : h1 "Tableau de bord · École Recette Ouverture Lot 1", statut `trial`, propriétaire affecté, permissions governance, MFA validée (TOTP) | `recette-027/m01/final-owner-verify.png` (Chromium, micro-session) |
 
 > Captures conservées localement uniquement (`C:\Users\Admin\recette-027\m01\`), non publiées sur GitHub.
 
@@ -161,11 +161,10 @@ Les 40 critères sont répartis sur 6 tableaux correspondant aux 6 groupes de mi
 
 ## 6. Blocages connus (documentés, non contournés)
 
-| Blocage | Cause | Disposition |
-|---------|-------|-------------|
-| Rendu Chromium dashboard propriétaire | Rotation de refresh token + challenge MFA en navigateur (sessions longues fragiles) | Parcours prouvé par API ; à reprendre en micro-session dédiée |
-| PR #29 MFA (enrôlement TOTP Super Admin) non mergée | Preview SSO Vercel 302, aucun identifiant démo enrôlé connu | Non contournée ; enrôlement fait localement pour les comptes de recette M01 |
-| Parcours d’ouverture d’une école neuve sans propriétaire/roles semés | `saas_create_school` ne seed ni rôles ni owner | Écart documenté (école M01BIS convertie a `owner_user_id=null`) |
+| Écart résiduel | Cause | Disposition |
+|----------------|-------|-------------|
+| Initialisation des rôles d’une école neuve | `saas_create_school` ne seed ni rôles ni owner (écart préexistant, hors périmètre M01) | Documenté ; l’école de recette M01BIS convertie a `owner_user_id=null` — le parcours propriétaire a été prouvé sur l’école `e1f7f14a-...` (propriétaire déjà semé) |
+| PR #29 MFA (enrôlement TOTP Super Admin) — mergée (commit 3f6733e) | Garde AAL2 active en DEV ; comptes de recette M01 enrôlés TOTP localement (secrets hors dépôt) | MFA respectée, aucun contournement |
 
 Aucun contournement de protection (MFA/AAL2, gardes RPC, RLS) n’a été appliqué.
 
@@ -174,11 +173,9 @@ Aucun contournement de protection (MFA/AAL2, gardes RPC, RLS) n’a été appliq
 ## 7. Décision selon C01–C40
 
 - C01–C39 : **CONFORME** (39 critères prouvés par code + API + SQL + Chromium).
-- C40 : **IN PROGRESS** (PR dédiée en cours d’ouverture, sans merge automatique ; registre et rapport publiés).
+- C40 : **LIVRÉ** (PR dédiée #34 ouverte, sans merge automatique ; registre et rapport publiés, commit 20133f31 sur `feat/macv-m01-super-admin-completion`).
 
-**Verdict M01 : GO fonctionnel (DEV) sous réserve de l’ouverture de la PR dédiée et de la reprise du rendu Chromium propriétaire en micro-session dédiée.**
-
-M02 ne doit pas démarrer avant clôture explicite de M01 (révision de la PR sans merge).
+**Verdict M01 : READY FOR INTEGRATION (DEV).** Tous les critères C01–C39 sont prouvés. La PR #34 est ouverte, fusionnable, sans merge automatique. M02 ne doit pas démarrer avant clôture explicite de M01 (révision de la PR sans merge).
 
 ---
 
@@ -190,4 +187,4 @@ M02 ne doit pas démarrer avant clôture explicite de M01 (révision de la PR sa
 | Migration RPC transitions abonnements | `supabase/migrations/20261216130000_macv_m01_subscription_status_rpc.sql` | Commit (appliquée DEV) |
 | Registre MACV actualisé | `docs/macv/REGISTRE-PROGRESSION.csv` | Commit |
 | Rapport final | `docs/macv/M01-RAPPORT-FINAL.md` | Commit |
-| PR dédiée (sans merge) | GitHub `feat/macv-m01-super-admin-completion` | À ouvrir |
+| PR dédiée (sans merge) | GitHub #34 sur `feat/macv-m01-super-admin-completion` — ouverte, MERGEABLE, sans merge | Ouverte |
