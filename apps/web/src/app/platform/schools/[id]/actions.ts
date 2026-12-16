@@ -153,10 +153,11 @@ export async function proposeMandate(formData: FormData) {
   if (agentUserId === user.id) err('AUTO_MANDAT_INTERDIT : un Super Admin ne peut pas s\u2019accorder un mandat');
   if (!permissions.length) err('Sélectionnez au moins une permission (opening.read / opening.submit)');
   const starts = new Date(startsAt), ends = new Date(endsAt);
-  if (Number.isNaN(starts.getTime()) || Number.isNaN(ends.getTime()) || ends <= starts) err('Période du mandat invalide');
+  if (Number.isNaN(starts.getTime()) || Number.isNaN(ends.getTime()) || ends <= starts || ends.getTime() <= Date.now()) err('Période du mandat invalide');
 
   const { data: school } = await db.from('schools').select('owner_user_id').eq('id', schoolId).maybeSingle();
   if (!school?.owner_user_id) err('Aucun propriétaire affecté : mandat impossible sans accord du propriétaire');
+  if (agentUserId === school?.owner_user_id) err('AUTO_MANDAT_INTERDIT : le propriétaire ne peut pas être son propre délégataire');
 
   const { data: memberships } = await db
     .from('memberships')
