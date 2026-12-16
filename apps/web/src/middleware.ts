@@ -33,6 +33,14 @@ export async function middleware(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return login();
 
+  // MFA AAL2 (SMS-ARCH-027 / ANOM-004): si l'utilisateur a un facteur vérifié
+  // (nextLevel === 'aal2') mais une session AAL1, exiger la vérification TOTP.
+  // Les comptes sans facteur vérifié ne sont pas bloqués (enrôlement = lot séparé).
+  const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (assurance && assurance.currentLevel !== 'aal2' && assurance.nextLevel === 'aal2') {
+    return NextResponse.redirect(new URL('/auth/mfa', request.url));
+  }
+
   if (path === '/platform' || path.startsWith('/platform/')) {
     const { data: isAdmin, error: adminErr } = await supabase.rpc('is_platform_admin');
     if (adminErr || isAdmin !== true) {
