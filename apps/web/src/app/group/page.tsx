@@ -242,6 +242,8 @@ export default async function GroupPage({
                   <input required name="user_id" placeholder="UUID utilisateur" className="rounded border border-[#DCE4ED] px-2 py-1.5 text-xs" />
                   <select name="role_code" className="rounded border border-[#DCE4ED] px-2 py-1.5 text-xs">
                     <option value="group_director">Directeur Groupe</option>
+                    <option value="group_administration">Administration Groupe</option>
+                    <option value="group_secretary">Secrétariat Groupe</option>
                     <option value="group_finance">Finance Groupe</option>
                     <option value="group_pedagogy">Pédagogie Groupe</option>
                     <option value="group_auditor">Auditeur Groupe</option>

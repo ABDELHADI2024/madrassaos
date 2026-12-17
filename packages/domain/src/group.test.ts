@@ -3,7 +3,23 @@ import {
   buildSafeGroupExportCsv,
   canAccessGroup,
   computeGroupConsolidatedTotals,
+  GROUP_ROLE_CODES,
 } from './group';
+
+describe('Canonical group roles (MACV seven)', () => {
+  it('exposes exactly the seven canonical roles without duplicates', () => {
+    expect(GROUP_ROLE_CODES).toEqual([
+      'group_owner',
+      'group_director',
+      'group_administration',
+      'group_secretary',
+      'group_finance',
+      'group_pedagogy',
+      'group_auditor',
+    ]);
+    expect(new Set(GROUP_ROLE_CODES).size).toBe(7);
+  });
+});
 
 describe('Group governance domain helpers', () => {
   it('computes consolidated totals without double counting and guards zero denominators', () => {

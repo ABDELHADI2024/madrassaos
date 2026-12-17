@@ -1,9 +1,22 @@
 export type GroupRoleCode =
   | 'group_owner'
   | 'group_director'
+  | 'group_administration'
+  | 'group_secretary'
   | 'group_finance'
   | 'group_pedagogy'
   | 'group_auditor';
+
+/** Canonical MACV seven group roles (mirrors group_memberships CHECK constraint). */
+export const GROUP_ROLE_CODES: readonly GroupRoleCode[] = [
+  'group_owner',
+  'group_director',
+  'group_administration',
+  'group_secretary',
+  'group_finance',
+  'group_pedagogy',
+  'group_auditor',
+];
 
 export interface GroupSchoolAggregate {
   schoolId: string;
