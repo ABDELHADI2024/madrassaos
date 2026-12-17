@@ -16811,181 +16811,78 @@ Modale de confirmation avant exécution en lot.
 **A — Identité et mission**
 - Identifiant : BP-PAR-001
 - Nom exact : Tableau de bord parent
+- Titre de navigation : Tableau de bord
 - Route cible : `/portal/parent`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail parent
-- Pôle : PIL (Direction et pilotage)
-- Module : PIL-DAS-01
+- Route existante : `/portal/parent` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Parent
+- Pôle : PIL
+- Module : PIL-DAS
 - Sous-modules : PIL-DAS-01
-- Rôles autorisés : parent
-- Objectif : Consulter : Tableau de bord parent — Connexion → Dashboard. Périmètre limité aux données autorisées pour le(s) rôle(s) : parent.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Connexion → Dashboard.
-- Point de sortie : Connexion → Dashboard (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_dashboard` et entités liées définies en section 17 pour le sous-module PIL-DAS-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `parent.dashboard.read` `[CIBLE]`
+- Permissions d'action : `parent.dashboard.read` `[CIBLE]`
+- Objectif métier : Vue synthétique de l'enfant sélectionné (absences récentes, dernières notes publiées, factures dues, annonces).
+- Prérequis : Parent authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Parent → `Tableau de bord`.
+- Points de sortie : Retour `/portal/parent`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Parent (Enfant : Yassine ▼) > Tableau de bord                        │
+│ Tableau de bord parent                             [        Voir détails] │
+│ Indicateur, Valeur, Enfant                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail parent | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Tableau de bord parent                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Indicateur, valeur, évolution, période                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Tableau de bord      Profil │
+├────────────────────────────────┤
+│ Enfant : [Yassine ▼]           │
+│ [Voir détails]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Tableau de bord parent » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module PIL-DAS-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableaux KPI et listes du dashboard : Indicateur, valeur, évolution, période | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (sélecteur enfant actif + notifications + profil) + menu latéral.
+- C2 : En-tête `Tableau de bord parent` et action `Voir détails`.
+- C3 : Contenu principal (Indicateur, Valeur, Enfant).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | parent | `portal.parent.parent.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Accéder au détail | Voir | Carte KPI / ligne de tableau | Lien | parent | `portal.parent.parent.read` | Toujours | Donnée source existante | Navigation vers la page de détail du domaine | Page de détail liée | ID de l'enregistrement | Non | Détail affiché | — | « Donnée introuvable » | Aucune | Non | `audit_logs` (DASHBOARD_DRILLDOWN) | Message « Permissions insuffisantes » |
-| D3 | Actualiser | Rafraîchir | Haut droite | Bouton secondaire | parent | `portal.parent.parent.read` | Toujours | — | Rechargement des KPI et tableaux | Même page | Période courante | Non | Données actualisées | « Données actualisées » | « Échec de l'actualisation » | Aucune | Non | `audit_logs` (DASHBOARD_REFRESHED) | Message « Permissions insuffisantes » |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-PAR-001-D01 | Voir détails | Check | Haut droite | Primaire | `parent` | `parent.dashboard.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_001_ACTION` | BP-PAR-001-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres du tableau de bord (si présents)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-PAR-001-FORM-001 |
-| Titre | Filtres du tableau de bord (si présents) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module PIL-DAS-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | period | Période | Select | Filtres | Non | Non | Énuméré | — | — | période courante prédéfinie | — | Valeur supportée | — | « Période invalide » |
-| E2 | search | Recherche | Input texte | Filtres | Non | Non | Texte | 0 | 100 | — | — | Aucune restriction métier | Trim | — |
+**Formulaire `BP-PAR-001-FORM-001`** : champs propres à `Tableau de bord parent`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Indicateur, Valeur, Enfant`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableaux KPI et listes du dashboard**
+**G — Modales, panneaux et drawers**
+**Modale `BP-PAR-001-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_dashboard` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Indicateur, valeur, évolution, période |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module PIL-DAS-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Changement d enfant dans le sélecteur recharge les données de l enfant sélectionné. Reste sur `/portal/parent`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_dashboard` et entités liées de la section 17 pour PIL-DAS-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : parent — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.parent.parent.read` |
-| Permissions de création | `portal.parent.parent.create` (si action prévue) |
-| Permissions de modification | `portal.parent.parent.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.parent.parent.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.parent.parent.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (parent) | Accès à `/portal/parent` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-PAR-001-K01 | `parent` connecté | Ouvrir `/portal/parent` | Uniquement les données autorisées affichées |
+| BP-PAR-001-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
@@ -16994,186 +16891,78 @@ Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle 
 **A — Identité et mission**
 - Identifiant : BP-PAR-002
 - Nom exact : Mes enfants
+- Titre de navigation : Mes enfants
 - Route cible : `/portal/parent/children`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail parent
-- Pôle : PED (Pédagogie et vie scolaire)
-- Module : PED-STU-01
-- Sous-modules : PED-STU-01
-- Rôles autorisés : parent
-- Objectif : Consulter : Mes enfants — Dashboard → Mes enfants. Périmètre limité aux données autorisées pour le(s) rôle(s) : parent.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Mes enfants.
-- Point de sortie : Dashboard → Mes enfants (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_children` et entités liées définies en section 17 pour le sous-module PED-STU-01.
-- Statut de spécification : DÉTAILLÉ.
+- Route existante : `/portal/parent/children` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Parent
+- Pôle : COM
+- Module : COM-PRT
+- Sous-modules : COM-PRT-01
+- Rôles autorisés : `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `parent.children.read` `[CIBLE]`
+- Permissions d'action : `parent.children.read` `[CIBLE]`
+- Objectif métier : Consulter la liste des enfants rattachés au compte parent (multi-établissements le cas échéant) et basculer le contexte actif.
+- Prérequis : Parent authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Parent → `Mes enfants`.
+- Points de sortie : Retour `/portal/parent`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Parent (Enfant : Yassine ▼) > Mes enfants                            │
+│ Mes enfants                                        [        Sélectionner] │
+│ Enfant, École, Classe, Statut                                                │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail parent | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Mes enfants                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Mes enfants          Profil │
+├────────────────────────────────┤
+│ Enfant : [Yassine ▼]           │
+│ [Sélectionner]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Mes enfants » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module PED-STU-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (sélecteur enfant actif + notifications + profil) + menu latéral.
+- C2 : En-tête `Mes enfants` et action `Sélectionner`.
+- C3 : Contenu principal (Enfant, École, Classe, Statut).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | parent | `portal.parent.children.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | parent | `portal.parent.children.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | parent | `portal.parent.children.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-par-002.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-PAR-002-D01 | Sélectionner | Check | Haut droite | Primaire | `parent` | `parent.children.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent/children` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_002_ACTION` | BP-PAR-002-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-PAR-002-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module PED-STU-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module PED-STU-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-PAR-002-FORM-001`** : champs propres à `Mes enfants`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Enfant, École, Classe, Statut`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-PAR-002-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_children` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module PED-STU-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Changement d enfant dans le sélecteur recharge les données de l enfant sélectionné. Reste sur `/portal/parent/children`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_children` et entités liées de la section 17 pour PED-STU-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : parent — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.parent.children.read` |
-| Permissions de création | `portal.parent.children.create` (si action prévue) |
-| Permissions de modification | `portal.parent.children.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.parent.children.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.parent.children.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (parent) | Accès à `/portal/parent/children` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-PAR-002-K01 | `parent` connecté | Ouvrir `/portal/parent/children` | Uniquement les données autorisées affichées |
+| BP-PAR-002-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
@@ -17182,186 +16971,78 @@ Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle 
 **A — Identité et mission**
 - Identifiant : BP-PAR-019
 - Nom exact : Emploi du temps enfant
+- Titre de navigation : Emploi du temps
 - Route cible : `/portal/parent/timetable`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail parent
-- Pôle : PED (Pédagogie et vie scolaire)
-- Module : PED-TIM-01
+- Route existante : `/portal/parent/timetable` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Parent
+- Pôle : PED
+- Module : PED-TIM
 - Sous-modules : PED-TIM-01
-- Rôles autorisés : parent
-- Objectif : Consulter : Emploi du temps enfant — Mes enfants → Emploi du temps. Périmètre limité aux données autorisées pour le(s) rôle(s) : parent.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Mes enfants → Emploi du temps.
-- Point de sortie : Mes enfants → Emploi du temps (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_timetable` et entités liées définies en section 17 pour le sous-module PED-TIM-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `parent.timetable.read` `[CIBLE]`
+- Permissions d'action : `parent.timetable.read` `[CIBLE]`
+- Objectif métier : Consulter l'emploi du temps publié de l'enfant sélectionné.
+- Prérequis : Parent authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Parent → `Emploi du temps`.
+- Points de sortie : Retour `/portal/parent`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Parent (Enfant : Yassine ▼) > Emploi du temps                        │
+│ Emploi du temps enfant                             [        Exporter PDF] │
+│ Horaire, Lundi..Samedi                                                       │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail parent | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Emploi du temps enfant                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Emploi du temps      Profil │
+├────────────────────────────────┤
+│ Enfant : [Yassine ▼]           │
+│ [Exporter PDF]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Emploi du temps enfant » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module PED-TIM-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (sélecteur enfant actif + notifications + profil) + menu latéral.
+- C2 : En-tête `Emploi du temps enfant` et action `Exporter PDF`.
+- C3 : Contenu principal (Horaire, Lundi..Samedi).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | parent | `portal.parent.timetable.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | parent | `portal.parent.timetable.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | parent | `portal.parent.timetable.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-par-019.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-PAR-019-D01 | Exporter PDF | Check | Haut droite | Primaire | `parent` | `parent.timetable.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent/timetable` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_019_ACTION` | BP-PAR-019-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-PAR-019-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module PED-TIM-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module PED-TIM-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-PAR-019-FORM-001`** : champs propres à `Emploi du temps enfant`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Horaire, Lundi..Samedi`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-PAR-019-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_timetable` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module PED-TIM-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Changement d enfant dans le sélecteur recharge les données de l enfant sélectionné. Reste sur `/portal/parent/timetable`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_timetable` et entités liées de la section 17 pour PED-TIM-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : parent — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.parent.timetable.read` |
-| Permissions de création | `portal.parent.timetable.create` (si action prévue) |
-| Permissions de modification | `portal.parent.timetable.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.parent.timetable.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.parent.timetable.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (parent) | Accès à `/portal/parent/timetable` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-PAR-019-K01 | `parent` connecté | Ouvrir `/portal/parent/timetable` | Uniquement les données autorisées affichées |
+| BP-PAR-019-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
@@ -17370,374 +17051,158 @@ Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle 
 **A — Identité et mission**
 - Identifiant : BP-PAR-003
 - Nom exact : Cours et ressources
+- Titre de navigation : Cours
 - Route cible : `/portal/parent/resources`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail parent
-- Pôle : PED (Pédagogie et vie scolaire)
-- Module : PED-LMS-01
+- Route existante : `/portal/parent/resources` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Parent
+- Pôle : PED
+- Module : PED-LMS
 - Sous-modules : PED-LMS-01
-- Rôles autorisés : parent
-- Objectif : Consulter : Cours et ressources — Mes enfants → Cours. Périmètre limité aux données autorisées pour le(s) rôle(s) : parent.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Mes enfants → Cours.
-- Point de sortie : Mes enfants → Cours (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_resources` et entités liées définies en section 17 pour le sous-module PED-LMS-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `parent.resources.read` `[CIBLE]`
+- Permissions d'action : `parent.resources.read` `[CIBLE]`
+- Objectif métier : Consulter les supports de cours publiés pour la classe de l'enfant.
+- Prérequis : Parent authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Parent → `Cours`.
+- Points de sortie : Retour `/portal/parent`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Parent (Enfant : Yassine ▼) > Cours                                  │
+│ Cours et ressources                                [         Télécharger] │
+│ Matière, Titre, Date                                                         │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail parent | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Cours et ressources                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Cours                Profil │
+├────────────────────────────────┤
+│ Enfant : [Yassine ▼]           │
+│ [Télécharger]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Cours et ressources » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module PED-LMS-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (sélecteur enfant actif + notifications + profil) + menu latéral.
+- C2 : En-tête `Cours et ressources` et action `Télécharger`.
+- C3 : Contenu principal (Matière, Titre, Date).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | parent | `portal.parent.resources.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | parent | `portal.parent.resources.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | parent | `portal.parent.resources.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-par-003.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-PAR-003-D01 | Télécharger | Check | Haut droite | Primaire | `parent` | `parent.resources.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent/resources` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_003_ACTION` | BP-PAR-003-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-PAR-003-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module PED-LMS-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module PED-LMS-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-PAR-003-FORM-001`** : champs propres à `Cours et ressources`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Matière, Titre, Date`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-PAR-003-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_resources` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module PED-LMS-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Changement d enfant dans le sélecteur recharge les données de l enfant sélectionné. Reste sur `/portal/parent/resources`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_resources` et entités liées de la section 17 pour PED-LMS-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : parent — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.parent.resources.read` |
-| Permissions de création | `portal.parent.resources.create` (si action prévue) |
-| Permissions de modification | `portal.parent.resources.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.parent.resources.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.parent.resources.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (parent) | Accès à `/portal/parent/resources` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-PAR-003-K01 | `parent` connecté | Ouvrir `/portal/parent/resources` | Uniquement les données autorisées affichées |
+| BP-PAR-003-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-PAR-004 — Devoirs (détaillé)
+#### BP-PAR-004 — Devoirs de l'enfant (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-PAR-004
-- Nom exact : Devoirs
+- Nom exact : Devoirs de l'enfant
+- Titre de navigation : Devoirs
 - Route cible : `/portal/parent/homework`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail parent
-- Pôle : PED (Pédagogie et vie scolaire)
-- Module : PED-HOM-01
+- Route existante : `/portal/parent/homework` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Parent
+- Pôle : PED
+- Module : PED-HOM
 - Sous-modules : PED-HOM-01
-- Rôles autorisés : parent
-- Objectif : Consulter : Devoirs — Mes enfants → Devoirs. Périmètre limité aux données autorisées pour le(s) rôle(s) : parent.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Mes enfants → Devoirs.
-- Point de sortie : Mes enfants → Devoirs (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_homework` et entités liées définies en section 17 pour le sous-module PED-HOM-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `parent.homework.read` `[CIBLE]`
+- Permissions d'action : `parent.homework.read` `[CIBLE]`
+- Objectif métier : Suivre les devoirs à faire et les dates d'échéance de l'enfant sélectionné.
+- Prérequis : Parent authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Parent → `Devoirs`.
+- Points de sortie : Retour `/portal/parent`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Parent (Enfant : Yassine ▼) > Devoirs                                │
+│ Devoirs de l'enfant                                [         Voir détail] │
+│ Matière, Titre, Échéance, Statut                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail parent | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Devoirs                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Devoirs              Profil │
+├────────────────────────────────┤
+│ Enfant : [Yassine ▼]           │
+│ [Voir détail]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Devoirs » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module PED-HOM-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (sélecteur enfant actif + notifications + profil) + menu latéral.
+- C2 : En-tête `Devoirs de l'enfant` et action `Voir détail`.
+- C3 : Contenu principal (Matière, Titre, Échéance, Statut).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | parent | `portal.parent.homework.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | parent | `portal.parent.homework.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | parent | `portal.parent.homework.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-par-004.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-PAR-004-D01 | Voir détail | Check | Haut droite | Primaire | `parent` | `parent.homework.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent/homework` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_004_ACTION` | BP-PAR-004-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-PAR-004-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module PED-HOM-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module PED-HOM-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-PAR-004-FORM-001`** : champs propres à `Devoirs de l'enfant`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Matière, Titre, Échéance, Statut`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-PAR-004-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_homework` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module PED-HOM-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Changement d enfant dans le sélecteur recharge les données de l enfant sélectionné. Reste sur `/portal/parent/homework`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_homework` et entités liées de la section 17 pour PED-HOM-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : parent — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.parent.homework.read` |
-| Permissions de création | `portal.parent.homework.create` (si action prévue) |
-| Permissions de modification | `portal.parent.homework.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.parent.homework.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.parent.homework.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (parent) | Accès à `/portal/parent/homework` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-PAR-004-K01 | `parent` connecté | Ouvrir `/portal/parent/homework` | Uniquement les données autorisées affichées |
+| BP-PAR-004-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
@@ -17746,374 +17211,158 @@ Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle 
 **A — Identité et mission**
 - Identifiant : BP-PAR-005
 - Nom exact : Notes et résultats
+- Titre de navigation : Notes
 - Route cible : `/portal/parent/grades`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail parent
-- Pôle : PED (Pédagogie et vie scolaire)
-- Module : PED-GRD-01
+- Route existante : `/portal/parent/grades` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Parent
+- Pôle : PED
+- Module : PED-GRD
 - Sous-modules : PED-GRD-01
-- Rôles autorisés : parent
-- Objectif : Consulter : Notes et résultats — Mes enfants → Notes. Périmètre limité aux données autorisées pour le(s) rôle(s) : parent.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Mes enfants → Notes.
-- Point de sortie : Mes enfants → Notes (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_grades` et entités liées définies en section 17 pour le sous-module PED-GRD-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `parent.grades.read` `[CIBLE]`
+- Permissions d'action : `parent.grades.read` `[CIBLE]`
+- Objectif métier : Consulter uniquement les notes publiées de l'enfant sélectionné.
+- Prérequis : Parent authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Parent → `Notes`.
+- Points de sortie : Retour `/portal/parent`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Parent (Enfant : Yassine ▼) > Notes                                  │
+│ Notes et résultats                                 [     Filtrer période] │
+│ Matière, Évaluation, Note, Appréciation                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail parent | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Notes et résultats                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Notes                Profil │
+├────────────────────────────────┤
+│ Enfant : [Yassine ▼]           │
+│ [Filtrer période]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Notes et résultats » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module PED-GRD-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (sélecteur enfant actif + notifications + profil) + menu latéral.
+- C2 : En-tête `Notes et résultats` et action `Filtrer période`.
+- C3 : Contenu principal (Matière, Évaluation, Note, Appréciation).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | parent | `portal.parent.grades.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | parent | `portal.parent.grades.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | parent | `portal.parent.grades.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-par-005.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-PAR-005-D01 | Filtrer période | Check | Haut droite | Primaire | `parent` | `parent.grades.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent/grades` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_005_ACTION` | BP-PAR-005-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-PAR-005-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module PED-GRD-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module PED-GRD-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-PAR-005-FORM-001`** : champs propres à `Notes et résultats`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Matière, Évaluation, Note, Appréciation`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-PAR-005-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_grades` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module PED-GRD-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Changement d enfant dans le sélecteur recharge les données de l enfant sélectionné. Reste sur `/portal/parent/grades`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_grades` et entités liées de la section 17 pour PED-GRD-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : parent — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.parent.grades.read` |
-| Permissions de création | `portal.parent.grades.create` (si action prévue) |
-| Permissions de modification | `portal.parent.grades.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.parent.grades.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.parent.grades.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (parent) | Accès à `/portal/parent/grades` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-PAR-005-K01 | `parent` connecté | Ouvrir `/portal/parent/grades` | Uniquement les données autorisées affichées |
+| BP-PAR-005-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-PAR-006 — Bulletins (détaillé)
+#### BP-PAR-006 — Bulletins scolaires (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-PAR-006
-- Nom exact : Bulletins
+- Nom exact : Bulletins scolaires
+- Titre de navigation : Bulletins
 - Route cible : `/portal/parent/bulletins`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail parent
-- Pôle : PED (Pédagogie et vie scolaire)
-- Module : PED-GRD-05
-- Sous-modules : PED-GRD-05
-- Rôles autorisés : parent
-- Objectif : Consulter : Bulletins — Mes enfants → Bulletins. Périmètre limité aux données autorisées pour le(s) rôle(s) : parent.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Mes enfants → Bulletins.
-- Point de sortie : Mes enfants → Bulletins (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_bulletins` et entités liées définies en section 17 pour le sous-module PED-GRD-05.
-- Statut de spécification : DÉTAILLÉ.
+- Route existante : `/portal/parent/bulletins` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Parent
+- Pôle : PED
+- Module : PED-GRD
+- Sous-modules : PED-GRD-01
+- Rôles autorisés : `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `parent.bulletins.read` `[CIBLE]`
+- Permissions d'action : `parent.bulletins.read` `[CIBLE]`
+- Objectif métier : Télécharger les bulletins officiels publiés de l'enfant sélectionné.
+- Prérequis : Parent authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Parent → `Bulletins`.
+- Points de sortie : Retour `/portal/parent`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Parent (Enfant : Yassine ▼) > Bulletins                              │
+│ Bulletins scolaires                                [     Télécharger PDF] │
+│ Période, Moyenne, Rang, Statut                                               │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail parent | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Bulletins                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Bulletins            Profil │
+├────────────────────────────────┤
+│ Enfant : [Yassine ▼]           │
+│ [Télécharger PDF]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Bulletins » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module PED-GRD-05 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (sélecteur enfant actif + notifications + profil) + menu latéral.
+- C2 : En-tête `Bulletins scolaires` et action `Télécharger PDF`.
+- C3 : Contenu principal (Période, Moyenne, Rang, Statut).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | parent | `portal.parent.bulletins.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | parent | `portal.parent.bulletins.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | parent | `portal.parent.bulletins.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-par-006.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-PAR-006-D01 | Télécharger PDF | Check | Haut droite | Primaire | `parent` | `parent.bulletins.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent/bulletins` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_006_ACTION` | BP-PAR-006-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-PAR-006-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module PED-GRD-05 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module PED-GRD-05 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-PAR-006-FORM-001`** : champs propres à `Bulletins scolaires`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Période, Moyenne, Rang, Statut`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-PAR-006-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_bulletins` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module PED-GRD-05 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Changement d enfant dans le sélecteur recharge les données de l enfant sélectionné. Reste sur `/portal/parent/bulletins`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_bulletins` et entités liées de la section 17 pour PED-GRD-05 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : parent — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.parent.bulletins.read` |
-| Permissions de création | `portal.parent.bulletins.create` (si action prévue) |
-| Permissions de modification | `portal.parent.bulletins.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.parent.bulletins.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.parent.bulletins.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (parent) | Accès à `/portal/parent/bulletins` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-PAR-006-K01 | `parent` connecté | Ouvrir `/portal/parent/bulletins` | Uniquement les données autorisées affichées |
+| BP-PAR-006-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
@@ -18122,1690 +17371,718 @@ Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle 
 **A — Identité et mission**
 - Identifiant : BP-PAR-007
 - Nom exact : Absences et retards
+- Titre de navigation : Absences
 - Route cible : `/portal/parent/attendance`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail parent
-- Pôle : PED (Pédagogie et vie scolaire)
-- Module : PED-ATT-01
+- Route existante : `/portal/parent/attendance` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Parent
+- Pôle : PED
+- Module : PED-ATT
 - Sous-modules : PED-ATT-01
-- Rôles autorisés : parent
-- Objectif : Consulter : Absences et retards — Mes enfants → Absences. Périmètre limité aux données autorisées pour le(s) rôle(s) : parent.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Mes enfants → Absences.
-- Point de sortie : Mes enfants → Absences (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_attendance` et entités liées définies en section 17 pour le sous-module PED-ATT-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `parent.attendance.read` `[CIBLE]`
+- Permissions d'action : `parent.attendance.justify` `[CIBLE]`
+- Objectif métier : Consulter les absences/retards de l'enfant et soumettre un justificatif.
+- Prérequis : Parent authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Parent → `Absences`.
+- Points de sortie : Retour `/portal/parent`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Parent (Enfant : Yassine ▼) > Absences                               │
+│ Absences et retards                                [           Justifier] │
+│ Date, Type, Motif, Statut                                                    │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail parent | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Absences et retards                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Absences             Profil │
+├────────────────────────────────┤
+│ Enfant : [Yassine ▼]           │
+│ [Justifier]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Absences et retards » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module PED-ATT-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (sélecteur enfant actif + notifications + profil) + menu latéral.
+- C2 : En-tête `Absences et retards` et action `Justifier`.
+- C3 : Contenu principal (Date, Type, Motif, Statut).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | parent | `portal.parent.attendance.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | parent | `portal.parent.attendance.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | parent | `portal.parent.attendance.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-par-007.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-PAR-007-D01 | Justifier | Check | Haut droite | Primaire | `parent` | `parent.attendance.justify` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent/attendance` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_007_ACTION` | BP-PAR-007-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-PAR-007-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module PED-ATT-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module PED-ATT-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-PAR-007-FORM-001`** : champs propres à `Absences et retards`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Date, Type, Motif, Statut`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-PAR-007-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_attendance` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module PED-ATT-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Changement d enfant dans le sélecteur recharge les données de l enfant sélectionné. Reste sur `/portal/parent/attendance`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_attendance` et entités liées de la section 17 pour PED-ATT-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : parent — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.parent.attendance.read` |
-| Permissions de création | `portal.parent.attendance.create` (si action prévue) |
-| Permissions de modification | `portal.parent.attendance.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.parent.attendance.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.parent.attendance.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (parent) | Accès à `/portal/parent/attendance` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-PAR-007-K01 | `parent` connecté | Ouvrir `/portal/parent/attendance` | Uniquement les données autorisées affichées |
+| BP-PAR-007-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-PAR-008 — Discipline (détaillé)
+#### BP-PAR-008 — Discipline enfant (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-PAR-008
-- Nom exact : Discipline
+- Nom exact : Discipline enfant
+- Titre de navigation : Discipline
 - Route cible : `/portal/parent/discipline`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail parent
-- Pôle : PED (Pédagogie et vie scolaire)
-- Module : PED-DIS-01
+- Route existante : `/portal/parent/discipline` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Parent
+- Pôle : PED
+- Module : PED-DIS
 - Sous-modules : PED-DIS-01
-- Rôles autorisés : parent
-- Objectif : Consulter : Discipline — Mes enfants → Discipline. Périmètre limité aux données autorisées pour le(s) rôle(s) : parent.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Mes enfants → Discipline.
-- Point de sortie : Mes enfants → Discipline (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_discipline` et entités liées définies en section 17 pour le sous-module PED-DIS-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `parent.discipline.read` `[CIBLE]`
+- Permissions d'action : `parent.discipline.read` `[CIBLE]`
+- Objectif métier : Consulter les incidents ou valorisations publiés concernant l'enfant.
+- Prérequis : Parent authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Parent → `Discipline`.
+- Points de sortie : Retour `/portal/parent`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Parent (Enfant : Yassine ▼) > Discipline                             │
+│ Discipline enfant                                  [   Accuser réception] │
+│ Date, Type, Observation, Statut                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail parent | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Discipline                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Discipline           Profil │
+├────────────────────────────────┤
+│ Enfant : [Yassine ▼]           │
+│ [Accuser réception]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Discipline » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module PED-DIS-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (sélecteur enfant actif + notifications + profil) + menu latéral.
+- C2 : En-tête `Discipline enfant` et action `Accuser réception`.
+- C3 : Contenu principal (Date, Type, Observation, Statut).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | parent | `portal.parent.discipline.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | parent | `portal.parent.discipline.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | parent | `portal.parent.discipline.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-par-008.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-PAR-008-D01 | Accuser réception | Check | Haut droite | Primaire | `parent` | `parent.discipline.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent/discipline` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_008_ACTION` | BP-PAR-008-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-PAR-008-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module PED-DIS-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module PED-DIS-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-PAR-008-FORM-001`** : champs propres à `Discipline enfant`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Date, Type, Observation, Statut`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-PAR-008-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_discipline` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module PED-DIS-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Changement d enfant dans le sélecteur recharge les données de l enfant sélectionné. Reste sur `/portal/parent/discipline`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_discipline` et entités liées de la section 17 pour PED-DIS-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : parent — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.parent.discipline.read` |
-| Permissions de création | `portal.parent.discipline.create` (si action prévue) |
-| Permissions de modification | `portal.parent.discipline.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.parent.discipline.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.parent.discipline.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (parent) | Accès à `/portal/parent/discipline` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-PAR-008-K01 | `parent` connecté | Ouvrir `/portal/parent/discipline` | Uniquement les données autorisées affichées |
+| BP-PAR-008-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-PAR-009 — Finance (détaillé)
+#### BP-PAR-009 — Finance et factures famille (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-PAR-009
-- Nom exact : Finance
+- Nom exact : Finance et factures famille
+- Titre de navigation : Finance
 - Route cible : `/portal/parent/finance`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail parent
-- Pôle : FIN (Finance scolaire et comptabilité)
-- Module : FIN-INV-01
+- Route existante : `/portal/parent/finance` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Parent
+- Pôle : FIN
+- Module : FIN-INV
 - Sous-modules : FIN-INV-01
-- Rôles autorisés : parent
-- Objectif : Consulter : Finance — Mes enfants → Finance. Périmètre limité aux données autorisées pour le(s) rôle(s) : parent.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Mes enfants → Finance.
-- Point de sortie : Mes enfants → Finance (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_finance` et entités liées définies en section 17 pour le sous-module FIN-INV-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `parent.finance.read` `[CIBLE]`
+- Permissions d'action : `parent.finance.read` `[CIBLE]`
+- Objectif métier : Consulter les factures scolaires, paiements effectués et reçus en MAD de la famille.
+- Prérequis : Parent authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Parent → `Finance`.
+- Points de sortie : Retour `/portal/parent`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Parent (Enfant : Yassine ▼) > Finance                                │
+│ Finance et factures famille                        [    Télécharger reçu] │
+│ Facture, Montant, Payé, Reste dû, Statut                                     │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail parent | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Finance                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Finance              Profil │
+├────────────────────────────────┤
+│ Enfant : [Yassine ▼]           │
+│ [Télécharger reçu]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Finance » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module FIN-INV-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (sélecteur enfant actif + notifications + profil) + menu latéral.
+- C2 : En-tête `Finance et factures famille` et action `Télécharger reçu`.
+- C3 : Contenu principal (Facture, Montant, Payé, Reste dû, Statut).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | parent | `portal.parent.finance.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | parent | `portal.parent.finance.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | parent | `portal.parent.finance.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-par-009.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-PAR-009-D01 | Télécharger reçu | Check | Haut droite | Primaire | `parent` | `parent.finance.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent/finance` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_009_ACTION` | BP-PAR-009-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-PAR-009-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module FIN-INV-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module FIN-INV-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-PAR-009-FORM-001`** : champs propres à `Finance et factures famille`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Facture, Montant, Payé, Reste dû, Statut`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-PAR-009-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_finance` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module FIN-INV-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Changement d enfant dans le sélecteur recharge les données de l enfant sélectionné. Reste sur `/portal/parent/finance`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_finance` et entités liées de la section 17 pour FIN-INV-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : parent — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.parent.finance.read` |
-| Permissions de création | `portal.parent.finance.create` (si action prévue) |
-| Permissions de modification | `portal.parent.finance.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.parent.finance.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.parent.finance.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (parent) | Accès à `/portal/parent/finance` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-PAR-009-K01 | `parent` connecté | Ouvrir `/portal/parent/finance` | Uniquement les données autorisées affichées |
+| BP-PAR-009-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-PAR-010 — Autorisations (détaillé)
+#### BP-PAR-010 — Autorisations parentales (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-PAR-010
-- Nom exact : Autorisations
+- Nom exact : Autorisations parentales
+- Titre de navigation : Autorisations
 - Route cible : `/portal/parent/authorizations`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail parent
-- Pôle : SEC (Sécurité et traçabilité)
-- Module : SEC-PRV-02
-- Sous-modules : SEC-PRV-02
-- Rôles autorisés : parent
-- Objectif : Consulter : Autorisations — Mes enfants → Autorisations. Périmètre limité aux données autorisées pour le(s) rôle(s) : parent.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Mes enfants → Autorisations.
-- Point de sortie : Mes enfants → Autorisations (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_authorizations` et entités liées définies en section 17 pour le sous-module SEC-PRV-02.
-- Statut de spécification : DÉTAILLÉ.
+- Route existante : `/portal/parent/authorizations` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Parent
+- Pôle : GOV
+- Module : GOV-APR
+- Sous-modules : GOV-APR-01
+- Rôles autorisés : `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `parent.authorizations.read` `[CIBLE]`
+- Permissions d'action : `parent.authorizations.decide` `[CIBLE]`
+- Objectif métier : Signer ou refuser les autorisations parentales (sorties scolaires, activités, CIRC-14).
+- Prérequis : Parent authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Parent → `Autorisations`.
+- Points de sortie : Retour `/portal/parent`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Parent (Enfant : Yassine ▼) > Autorisations                          │
+│ Autorisations parentales                           [              Signer] │
+│ Objet, Date limite, Statut                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail parent | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Autorisations                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Autorisations        Profil │
+├────────────────────────────────┤
+│ Enfant : [Yassine ▼]           │
+│ [Signer]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Autorisations » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module SEC-PRV-02 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (sélecteur enfant actif + notifications + profil) + menu latéral.
+- C2 : En-tête `Autorisations parentales` et action `Signer`.
+- C3 : Contenu principal (Objet, Date limite, Statut).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | parent | `portal.parent.authorizations.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | parent | `portal.parent.authorizations.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | parent | `portal.parent.authorizations.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-par-010.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-PAR-010-D01 | Signer | Check | Haut droite | Primaire | `parent` | `parent.authorizations.decide` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent/authorizations` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_010_ACTION` | BP-PAR-010-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-PAR-010-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module SEC-PRV-02 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module SEC-PRV-02 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-PAR-010-FORM-001`** : champs propres à `Autorisations parentales`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Objet, Date limite, Statut`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-PAR-010-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_authorizations` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module SEC-PRV-02 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Changement d enfant dans le sélecteur recharge les données de l enfant sélectionné. Reste sur `/portal/parent/authorizations`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_authorizations` et entités liées de la section 17 pour SEC-PRV-02 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : parent — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.parent.authorizations.read` |
-| Permissions de création | `portal.parent.authorizations.create` (si action prévue) |
-| Permissions de modification | `portal.parent.authorizations.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.parent.authorizations.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.parent.authorizations.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (parent) | Accès à `/portal/parent/authorizations` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-PAR-010-K01 | `parent` connecté | Ouvrir `/portal/parent/authorizations` | Uniquement les données autorisées affichées |
+| BP-PAR-010-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-PAR-011 — Transport (détaillé)
+#### BP-PAR-011 — Transport scolaire enfant (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-PAR-011
-- Nom exact : Transport
+- Nom exact : Transport scolaire enfant
+- Titre de navigation : Transport
 - Route cible : `/portal/parent/transport`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail parent
-- Pôle : LOG (Logistique et services)
-- Module : LOG-TRN-01
+- Route existante : `/portal/parent/transport` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Parent
+- Pôle : LOG
+- Module : LOG-TRN
 - Sous-modules : LOG-TRN-01
-- Rôles autorisés : parent
-- Objectif : Consulter : Transport — Mes enfants → Transport. Périmètre limité aux données autorisées pour le(s) rôle(s) : parent.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Mes enfants → Transport.
-- Point de sortie : Mes enfants → Transport (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_transport` et entités liées définies en section 17 pour le sous-module LOG-TRN-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `parent.transport.read` `[CIBLE]`
+- Permissions d'action : `parent.transport.read` `[CIBLE]`
+- Objectif métier : Consulter le circuit, l'arrêt et les horaires de transport de l'enfant.
+- Prérequis : Parent authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Parent → `Transport`.
+- Points de sortie : Retour `/portal/parent`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Parent (Enfant : Yassine ▼) > Transport                              │
+│ Transport scolaire enfant                          [        Voir circuit] │
+│ Circuit, Arrêt, Horaire, Véhicule                                            │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail parent | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Transport                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Transport            Profil │
+├────────────────────────────────┤
+│ Enfant : [Yassine ▼]           │
+│ [Voir circuit]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Transport » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module LOG-TRN-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (sélecteur enfant actif + notifications + profil) + menu latéral.
+- C2 : En-tête `Transport scolaire enfant` et action `Voir circuit`.
+- C3 : Contenu principal (Circuit, Arrêt, Horaire, Véhicule).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | parent | `portal.parent.transport.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | parent | `portal.parent.transport.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | parent | `portal.parent.transport.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-par-011.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-PAR-011-D01 | Voir circuit | Check | Haut droite | Primaire | `parent` | `parent.transport.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent/transport` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_011_ACTION` | BP-PAR-011-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-PAR-011-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module LOG-TRN-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module LOG-TRN-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-PAR-011-FORM-001`** : champs propres à `Transport scolaire enfant`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Circuit, Arrêt, Horaire, Véhicule`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-PAR-011-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_transport` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module LOG-TRN-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Changement d enfant dans le sélecteur recharge les données de l enfant sélectionné. Reste sur `/portal/parent/transport`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_transport` et entités liées de la section 17 pour LOG-TRN-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : parent — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.parent.transport.read` |
-| Permissions de création | `portal.parent.transport.create` (si action prévue) |
-| Permissions de modification | `portal.parent.transport.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.parent.transport.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.parent.transport.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (parent) | Accès à `/portal/parent/transport` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-PAR-011-K01 | `parent` connecté | Ouvrir `/portal/parent/transport` | Uniquement les données autorisées affichées |
+| BP-PAR-011-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-PAR-012 — Cantine (détaillé)
+#### BP-PAR-012 — Cantine enfant (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-PAR-012
-- Nom exact : Cantine
-- Route cible : `/portal/parent/canteen`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail parent
-- Pôle : LOG (Logistique et services)
-- Module : LOG-CAN-01
+- Nom exact : Cantine enfant
+- Titre de navigation : Cantine
+- Route cible : `/portal/parent/cantine`
+- Route existante : `/portal/parent/cantine` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Parent
+- Pôle : LOG
+- Module : LOG-CAN
 - Sous-modules : LOG-CAN-01
-- Rôles autorisés : parent
-- Objectif : Consulter : Cantine — Mes enfants → Cantine. Périmètre limité aux données autorisées pour le(s) rôle(s) : parent.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Mes enfants → Cantine.
-- Point de sortie : Mes enfants → Cantine (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_canteen` et entités liées définies en section 17 pour le sous-module LOG-CAN-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `parent.canteen.read` `[CIBLE]`
+- Permissions d'action : `parent.canteen.reserve` `[CIBLE]`
+- Objectif métier : Consulter les menus de la semaine et gérer les réservations cantine de l'enfant.
+- Prérequis : Parent authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Parent → `Cantine`.
+- Points de sortie : Retour `/portal/parent`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Parent (Enfant : Yassine ▼) > Cantine                                │
+│ Cantine enfant                                     [            Réserver] │
+│ Date, Menu, Statut réservation                                               │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail parent | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Cantine                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Cantine              Profil │
+├────────────────────────────────┤
+│ Enfant : [Yassine ▼]           │
+│ [Réserver]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Cantine » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module LOG-CAN-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (sélecteur enfant actif + notifications + profil) + menu latéral.
+- C2 : En-tête `Cantine enfant` et action `Réserver`.
+- C3 : Contenu principal (Date, Menu, Statut réservation).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | parent | `portal.parent.canteen.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | parent | `portal.parent.canteen.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | parent | `portal.parent.canteen.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-par-012.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-PAR-012-D01 | Réserver | Check | Haut droite | Primaire | `parent` | `parent.canteen.reserve` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent/cantine` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_012_ACTION` | BP-PAR-012-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-PAR-012-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module LOG-CAN-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module LOG-CAN-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-PAR-012-FORM-001`** : champs propres à `Cantine enfant`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Date, Menu, Statut réservation`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-PAR-012-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_canteen` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module LOG-CAN-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Changement d enfant dans le sélecteur recharge les données de l enfant sélectionné. Reste sur `/portal/parent/cantine`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_canteen` et entités liées de la section 17 pour LOG-CAN-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : parent — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.parent.canteen.read` |
-| Permissions de création | `portal.parent.canteen.create` (si action prévue) |
-| Permissions de modification | `portal.parent.canteen.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.parent.canteen.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.parent.canteen.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (parent) | Accès à `/portal/parent/canteen` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-PAR-012-K01 | `parent` connecté | Ouvrir `/portal/parent/cantine` | Uniquement les données autorisées affichées |
+| BP-PAR-012-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-PAR-013 — Santé scolaire (détaillé)
+#### BP-PAR-013 — Santé scolaire enfant (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-PAR-013
-- Nom exact : Santé scolaire
+- Nom exact : Santé scolaire enfant
+- Titre de navigation : Santé
 - Route cible : `/portal/parent/health`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail parent
-- Pôle : LOG (Logistique et services)
-- Module : LOG-HLT-01
+- Route existante : `/portal/parent/health` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Parent
+- Pôle : LOG
+- Module : LOG-HLT
 - Sous-modules : LOG-HLT-01
-- Rôles autorisés : parent
-- Objectif : Consulter : Santé scolaire — Mes enfants → Santé. Périmètre limité aux données autorisées pour le(s) rôle(s) : parent.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Mes enfants → Santé.
-- Point de sortie : Mes enfants → Santé (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_health` et entités liées définies en section 17 pour le sous-module LOG-HLT-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `parent.health.read` `[CIBLE]`
+- Permissions d'action : `parent.health.read` `[CIBLE]`
+- Objectif métier : Consulter les visites à l'infirmerie et le suivi PAI autorisé de l'enfant.
+- Prérequis : Parent authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Parent → `Santé`.
+- Points de sortie : Retour `/portal/parent`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Parent (Enfant : Yassine ▼) > Santé                                  │
+│ Santé scolaire enfant                              [          Voir fiche] │
+│ Date, Motif, Soin                                                            │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail parent | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Santé scolaire                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Santé                Profil │
+├────────────────────────────────┤
+│ Enfant : [Yassine ▼]           │
+│ [Voir fiche]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Santé scolaire » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module LOG-HLT-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (sélecteur enfant actif + notifications + profil) + menu latéral.
+- C2 : En-tête `Santé scolaire enfant` et action `Voir fiche`.
+- C3 : Contenu principal (Date, Motif, Soin).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | parent | `portal.parent.health.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | parent | `portal.parent.health.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | parent | `portal.parent.health.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-par-013.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-PAR-013-D01 | Voir fiche | Check | Haut droite | Primaire | `parent` | `parent.health.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent/health` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_013_ACTION` | BP-PAR-013-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-PAR-013-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module LOG-HLT-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module LOG-HLT-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-PAR-013-FORM-001`** : champs propres à `Santé scolaire enfant`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Date, Motif, Soin`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-PAR-013-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_health` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module LOG-HLT-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Changement d enfant dans le sélecteur recharge les données de l enfant sélectionné. Reste sur `/portal/parent/health`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_health` et entités liées de la section 17 pour LOG-HLT-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : parent — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.parent.health.read` |
-| Permissions de création | `portal.parent.health.create` (si action prévue) |
-| Permissions de modification | `portal.parent.health.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.parent.health.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.parent.health.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (parent) | Accès à `/portal/parent/health` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-PAR-013-K01 | `parent` connecté | Ouvrir `/portal/parent/health` | Uniquement les données autorisées affichées |
+| BP-PAR-013-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-PAR-014 — Documents (détaillé)
+#### BP-PAR-014 — Documents famille (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-PAR-014
-- Nom exact : Documents
+- Nom exact : Documents famille
+- Titre de navigation : Documents
 - Route cible : `/portal/parent/documents`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail parent
-- Pôle : DOC (Documents et intégrations)
-- Module : DOC-DMS-01
+- Route existante : `/portal/parent/documents` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Parent
+- Pôle : DOC
+- Module : DOC-DMS
 - Sous-modules : DOC-DMS-01
-- Rôles autorisés : parent
-- Objectif : Consulter : Documents — Mes enfants → Documents. Périmètre limité aux données autorisées pour le(s) rôle(s) : parent.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Mes enfants → Documents.
-- Point de sortie : Mes enfants → Documents (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_documents` et entités liées définies en section 17 pour le sous-module DOC-DMS-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `parent.documents.read` `[CIBLE]`
+- Permissions d'action : `parent.documents.request` `[CIBLE]`
+- Objectif métier : Télécharger les attestations et demander un document administratif.
+- Prérequis : Parent authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Parent → `Documents`.
+- Points de sortie : Retour `/portal/parent`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Parent (Enfant : Yassine ▼) > Documents                              │
+│ Documents famille                                  [   Demander document] │
+│ Document, Date, Statut                                                       │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail parent | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Documents                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Documents            Profil │
+├────────────────────────────────┤
+│ Enfant : [Yassine ▼]           │
+│ [Demander document]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Documents » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module DOC-DMS-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (sélecteur enfant actif + notifications + profil) + menu latéral.
+- C2 : En-tête `Documents famille` et action `Demander document`.
+- C3 : Contenu principal (Document, Date, Statut).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | parent | `portal.parent.documents.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | parent | `portal.parent.documents.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | parent | `portal.parent.documents.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-par-014.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-PAR-014-D01 | Demander document | Check | Haut droite | Primaire | `parent` | `parent.documents.request` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent/documents` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_014_ACTION` | BP-PAR-014-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-PAR-014-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module DOC-DMS-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module DOC-DMS-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-PAR-014-FORM-001`** : champs propres à `Documents famille`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Document, Date, Statut`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-PAR-014-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_documents` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module DOC-DMS-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Changement d enfant dans le sélecteur recharge les données de l enfant sélectionné. Reste sur `/portal/parent/documents`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_documents` et entités liées de la section 17 pour DOC-DMS-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : parent — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.parent.documents.read` |
-| Permissions de création | `portal.parent.documents.create` (si action prévue) |
-| Permissions de modification | `portal.parent.documents.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.parent.documents.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.parent.documents.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (parent) | Accès à `/portal/parent/documents` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-PAR-014-K01 | `parent` connecté | Ouvrir `/portal/parent/documents` | Uniquement les données autorisées affichées |
+| BP-PAR-014-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-PAR-015 — Messagerie (détaillé)
+#### BP-PAR-015 — Messagerie parent (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-PAR-015
-- Nom exact : Messagerie
+- Nom exact : Messagerie parent
+- Titre de navigation : Messagerie
 - Route cible : `/portal/parent/messages`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail parent
-- Pôle : COM (Communication et portails)
-- Module : COM-MSG-01
+- Route existante : `/portal/parent/messages` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Parent
+- Pôle : COM
+- Module : COM-MSG
 - Sous-modules : COM-MSG-01
-- Rôles autorisés : parent
-- Objectif : Consulter : Messagerie — Mes enfants → Messagerie. Périmètre limité aux données autorisées pour le(s) rôle(s) : parent.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Mes enfants → Messagerie.
-- Point de sortie : Mes enfants → Messagerie (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_messages` et entités liées définies en section 17 pour le sous-module COM-MSG-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `parent.messages.read` `[CIBLE]`
+- Permissions d'action : `parent.messages.send` `[CIBLE]`
+- Objectif métier : Échanger avec les enseignants de l'enfant et l'administration.
+- Prérequis : Parent authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Parent → `Messagerie`.
+- Points de sortie : Retour `/portal/parent`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Parent (Enfant : Yassine ▼) > Messagerie                             │
+│ Messagerie parent                                  [   + Nouveau message] │
+│ Interlocuteur, Objet, Date, Statut                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail parent | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Messagerie                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Messagerie           Profil │
+├────────────────────────────────┤
+│ Enfant : [Yassine ▼]           │
+│ [+ Nouveau message]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Messagerie » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module COM-MSG-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (sélecteur enfant actif + notifications + profil) + menu latéral.
+- C2 : En-tête `Messagerie parent` et action `+ Nouveau message`.
+- C3 : Contenu principal (Interlocuteur, Objet, Date, Statut).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | parent | `portal.parent.messages.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | parent | `portal.parent.messages.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | parent | `portal.parent.messages.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-par-015.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-PAR-015-D01 | + Nouveau message | Check | Haut droite | Primaire | `parent` | `parent.messages.send` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent/messages` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_015_ACTION` | BP-PAR-015-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-PAR-015-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module COM-MSG-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module COM-MSG-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-PAR-015-FORM-001`** : champs propres à `Messagerie parent`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Interlocuteur, Objet, Date, Statut`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-PAR-015-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_messages` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module COM-MSG-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Changement d enfant dans le sélecteur recharge les données de l enfant sélectionné. Reste sur `/portal/parent/messages`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_messages` et entités liées de la section 17 pour COM-MSG-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : parent — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.parent.messages.read` |
-| Permissions de création | `portal.parent.messages.create` (si action prévue) |
-| Permissions de modification | `portal.parent.messages.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.parent.messages.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.parent.messages.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (parent) | Accès à `/portal/parent/messages` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-PAR-015-K01 | `parent` connecté | Ouvrir `/portal/parent/messages` | Uniquement les données autorisées affichées |
+| BP-PAR-015-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
@@ -19814,560 +18091,238 @@ Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle 
 **A — Identité et mission**
 - Identifiant : BP-PAR-016
 - Nom exact : Agenda et événements
-- Route cible : `/portal/parent/calendar`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail parent
-- Pôle : COM (Communication et portails)
-- Module : COM-CAL-01
+- Titre de navigation : Agenda
+- Route cible : `/portal/parent/agenda`
+- Route existante : `/portal/parent/agenda` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Parent
+- Pôle : COM
+- Module : COM-CAL
 - Sous-modules : COM-CAL-01
-- Rôles autorisés : parent
-- Objectif : Consulter : Agenda et événements — Mes enfants → Agenda. Périmètre limité aux données autorisées pour le(s) rôle(s) : parent.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Mes enfants → Agenda.
-- Point de sortie : Mes enfants → Agenda (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_calendar` et entités liées définies en section 17 pour le sous-module COM-CAL-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `parent.agenda.read` `[CIBLE]`
+- Permissions d'action : `parent.agenda.read` `[CIBLE]`
+- Objectif métier : Consulter le calendrier des événements, réunions et vacances scolaires.
+- Prérequis : Parent authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Parent → `Agenda`.
+- Points de sortie : Retour `/portal/parent`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Parent (Enfant : Yassine ▼) > Agenda                                 │
+│ Agenda et événements                               [  Ajouter calendrier] │
+│ Date, Événement, Lieu                                                        │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail parent | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Agenda et événements                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Agenda               Profil │
+├────────────────────────────────┤
+│ Enfant : [Yassine ▼]           │
+│ [Ajouter calendrier]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Agenda et événements » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module COM-CAL-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (sélecteur enfant actif + notifications + profil) + menu latéral.
+- C2 : En-tête `Agenda et événements` et action `Ajouter calendrier`.
+- C3 : Contenu principal (Date, Événement, Lieu).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | parent | `portal.parent.calendar.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | parent | `portal.parent.calendar.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | parent | `portal.parent.calendar.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-par-016.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-PAR-016-D01 | Ajouter calendrier | Check | Haut droite | Primaire | `parent` | `parent.agenda.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent/agenda` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_016_ACTION` | BP-PAR-016-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-PAR-016-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module COM-CAL-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module COM-CAL-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-PAR-016-FORM-001`** : champs propres à `Agenda et événements`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Date, Événement, Lieu`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-PAR-016-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_calendar` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module COM-CAL-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Changement d enfant dans le sélecteur recharge les données de l enfant sélectionné. Reste sur `/portal/parent/agenda`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_calendar` et entités liées de la section 17 pour COM-CAL-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : parent — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.parent.calendar.read` |
-| Permissions de création | `portal.parent.calendar.create` (si action prévue) |
-| Permissions de modification | `portal.parent.calendar.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.parent.calendar.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.parent.calendar.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (parent) | Accès à `/portal/parent/calendar` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-PAR-016-K01 | `parent` connecté | Ouvrir `/portal/parent/agenda` | Uniquement les données autorisées affichées |
+| BP-PAR-016-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-PAR-017 — Notifications (détaillé)
+#### BP-PAR-017 — Notifications parent (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-PAR-017
-- Nom exact : Notifications
+- Nom exact : Notifications parent
+- Titre de navigation : Notifications
 - Route cible : `/portal/parent/notifications`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail parent
-- Pôle : COM (Communication et portails)
-- Module : COM-NTF-03
-- Sous-modules : COM-NTF-03
-- Rôles autorisés : parent
-- Objectif : Consulter : Notifications — Mes enfants → Notifications. Périmètre limité aux données autorisées pour le(s) rôle(s) : parent.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Mes enfants → Notifications.
-- Point de sortie : Mes enfants → Notifications (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_notifications` et entités liées définies en section 17 pour le sous-module COM-NTF-03.
-- Statut de spécification : DÉTAILLÉ.
+- Route existante : `/portal/parent/notifications` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Parent
+- Pôle : COM
+- Module : COM-NTF
+- Sous-modules : COM-NTF-01
+- Rôles autorisés : `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `parent.notifications.read` `[CIBLE]`
+- Permissions d'action : `parent.notifications.read` `[CIBLE]`
+- Objectif métier : Consulter l'historique des notifications reçues.
+- Prérequis : Parent authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Parent → `Notifications`.
+- Points de sortie : Retour `/portal/parent`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Parent (Enfant : Yassine ▼) > Notifications                          │
+│ Notifications parent                               [     Tout marquer lu] │
+│ Date, Titre, Lu                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail parent | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Notifications                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Notifications        Profil │
+├────────────────────────────────┤
+│ Enfant : [Yassine ▼]           │
+│ [Tout marquer lu]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Notifications » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module COM-NTF-03 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (sélecteur enfant actif + notifications + profil) + menu latéral.
+- C2 : En-tête `Notifications parent` et action `Tout marquer lu`.
+- C3 : Contenu principal (Date, Titre, Lu).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | parent | `portal.parent.notifications.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | parent | `portal.parent.notifications.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | parent | `portal.parent.notifications.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-par-017.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-PAR-017-D01 | Tout marquer lu | Check | Haut droite | Primaire | `parent` | `parent.notifications.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent/notifications` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_017_ACTION` | BP-PAR-017-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-PAR-017-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module COM-NTF-03 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module COM-NTF-03 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-PAR-017-FORM-001`** : champs propres à `Notifications parent`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Date, Titre, Lu`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-PAR-017-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_notifications` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module COM-NTF-03 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Changement d enfant dans le sélecteur recharge les données de l enfant sélectionné. Reste sur `/portal/parent/notifications`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_notifications` et entités liées de la section 17 pour COM-NTF-03 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : parent — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.parent.notifications.read` |
-| Permissions de création | `portal.parent.notifications.create` (si action prévue) |
-| Permissions de modification | `portal.parent.notifications.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.parent.notifications.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.parent.notifications.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (parent) | Accès à `/portal/parent/notifications` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-PAR-017-K01 | `parent` connecté | Ouvrir `/portal/parent/notifications` | Uniquement les données autorisées affichées |
+| BP-PAR-017-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-PAR-018 — Mon profil (détaillé)
+#### BP-PAR-018 — Mon profil parent (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-PAR-018
-- Nom exact : Mon profil
+- Nom exact : Mon profil parent
+- Titre de navigation : Mon profil
 - Route cible : `/portal/parent/profile`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail parent
-- Pôle : SEC (Sécurité et traçabilité)
-- Module : SEC-IAM-01
+- Route existante : `/portal/parent/profile` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Parent
+- Pôle : SEC
+- Module : SEC-IAM
 - Sous-modules : SEC-IAM-01
-- Rôles autorisés : parent
-- Objectif : Consulter : Mon profil — Mes enfants → Mon profil. Périmètre limité aux données autorisées pour le(s) rôle(s) : parent.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Mes enfants → Mon profil.
-- Point de sortie : Mes enfants → Mon profil (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_profile` et entités liées définies en section 17 pour le sous-module SEC-IAM-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `parent.profile.read` `[CIBLE]`
+- Permissions d'action : `parent.profile.update` `[CIBLE]`
+- Objectif métier : Mettre à jour ses coordonnées de contact et préférences de notification.
+- Prérequis : Parent authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Parent → `Mon profil`.
+- Points de sortie : Retour `/portal/parent`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Parent (Enfant : Yassine ▼) > Mon profil                             │
+│ Mon profil parent                                  [         Enregistrer] │
+│ Nom, Email, Téléphone                                                        │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail parent | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Mon profil                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Champ, valeur, statut, date de mise à jour                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Mon profil           Profil │
+├────────────────────────────────┤
+│ Enfant : [Yassine ▼]           │
+│ [Enregistrer]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Mon profil » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module SEC-IAM-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Champ, valeur, statut, date de mise à jour | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (sélecteur enfant actif + notifications + profil) + menu latéral.
+- C2 : En-tête `Mon profil parent` et action `Enregistrer`.
+- C3 : Contenu principal (Nom, Email, Téléphone).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | parent | `portal.parent.profile.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Enregistrer le profil | Valider | Bas du formulaire | Bouton primaire | parent | `portal.parent.profile.update` | Toujours | Formulaire valide | Mise à jour des informations propres uniquement | Même page | Champs profil | Non | Profil mis à jour | « Profil mis à jour » | « Échec de la mise à jour » | UPDATE sur `profiles` (ligne propre) | Non | `audit_logs` (PROFILE_UPDATED) | Refus serveur |
-| D3 | Changer le mot de passe | Verrou | Zone sécurité | Bouton secondaire | parent | `portal.parent.profile.update` | Toujours | Mot de passe actuel valide + MFA si requis par le rôle | Flux de changement de mot de passe avec confirmation | Même page | Mot de passe actuel et nouveau | Oui | Mot de passe changé, autres sessions révoquées selon politique | « Mot de passe modifié » | « Échec du changement » | UPDATE credentials (Supabase Auth) | Notification de sécurité | `audit_logs` (PASSWORD_CHANGED) | Refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-PAR-018-D01 | Enregistrer | Check | Haut droite | Primaire | `parent` | `parent.profile.update` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent/profile` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_018_ACTION` | BP-PAR-018-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Modifier mon profil**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-PAR-018-FORM-001 |
-| Titre | Modifier mon profil |
-| Mode | Modification |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module SEC-IAM-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | full_name | Nom complet * | Input texte | 1 | Oui | Non | Texte | 2 | 120 | — | — | Nom non vide | Trim + casse d'affichage conservée | « Nom complet requis » |
-| E2 | email | Email * | Input email | 2 | Oui | Oui (en modification) | Email | 3 | 254 | Compte existant | — | Format email valide et unicité vérifiée serveur | Trim + minuscules | « Email invalide ou déjà utilisé » |
-| E3 | phone | Téléphone | Input téléphone | 3 | Non | Non | Téléphone international | 6 | 20 | — | — | Format international ou national valide | Suppression des espaces superflus | « Téléphone invalide » |
-| E4 | language | Langue d'interface | Select | 4 | Non | Non | Énuméré | — | — | fr, ar, en selon i18n | — | Valeur supportée | — | « Langue invalide » |
-| E5 | notifications_email | Notifications email | Interrupteur | 5 | Non | Non | Booléen | — | — | — | — | — | — | — |
+**Formulaire `BP-PAR-018-FORM-001`** : champs propres à `Mon profil parent`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Nom, Email, Téléphone`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-PAR-018-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_profile` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Champ, valeur, statut, date de mise à jour |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module SEC-IAM-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Changement d enfant dans le sélecteur recharge les données de l enfant sélectionné. Reste sur `/portal/parent/profile`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_profile` et entités liées de la section 17 pour SEC-IAM-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : parent — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.parent.profile.read` |
-| Permissions de création | `portal.parent.profile.create` (si action prévue) |
-| Permissions de modification | `portal.parent.profile.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.parent.profile.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.parent.profile.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (parent) | Accès à `/portal/parent/profile` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-PAR-018-K01 | `parent` connecté | Ouvrir `/portal/parent/profile` | Uniquement les données autorisées affichées |
+| BP-PAR-018-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
@@ -20376,181 +18331,77 @@ Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle 
 **A — Identité et mission**
 - Identifiant : BP-STU-001
 - Nom exact : Tableau de bord élève
+- Titre de navigation : Tableau de bord
 - Route cible : `/portal/student`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail élève
-- Pôle : PIL (Direction et pilotage)
-- Module : PIL-DAS-01
+- Route existante : `/portal/student` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Élève
+- Pôle : PIL
+- Module : PIL-DAS
 - Sous-modules : PIL-DAS-01
-- Rôles autorisés : student
-- Objectif : Consulter : Tableau de bord élève — Connexion → Dashboard. Périmètre limité aux données autorisées pour le(s) rôle(s) : student.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Connexion → Dashboard.
-- Point de sortie : Connexion → Dashboard (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_dashboard` et entités liées définies en section 17 pour le sous-module PIL-DAS-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `student.dashboard.read` `[CIBLE]`
+- Permissions d'action : `student.dashboard.read` `[CIBLE]`
+- Objectif métier : Vue quotidienne de l'élève : prochains cours, devoirs à rendre, dernières notes publiées.
+- Prérequis : Élève authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Élève → `Tableau de bord`.
+- Points de sortie : Retour `/portal/student`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Élève > Tableau de bord                                              │
+│ Tableau de bord élève                              [        Voir devoirs] │
+│ Indicateur, Valeur                                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail élève | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Tableau de bord élève                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Indicateur, valeur, évolution, période                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Tableau de bord      Profil │
+├────────────────────────────────┤
+│ [Voir devoirs]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Tableau de bord élève » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module PIL-DAS-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableaux KPI et listes du dashboard : Indicateur, valeur, évolution, période | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (notifications + profil) + menu latéral.
+- C2 : En-tête `Tableau de bord élève` et action `Voir devoirs`.
+- C3 : Contenu principal (Indicateur, Valeur).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | student | `portal.student.student.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Accéder au détail | Voir | Carte KPI / ligne de tableau | Lien | student | `portal.student.student.read` | Toujours | Donnée source existante | Navigation vers la page de détail du domaine | Page de détail liée | ID de l'enregistrement | Non | Détail affiché | — | « Donnée introuvable » | Aucune | Non | `audit_logs` (DASHBOARD_DRILLDOWN) | Message « Permissions insuffisantes » |
-| D3 | Actualiser | Rafraîchir | Haut droite | Bouton secondaire | student | `portal.student.student.read` | Toujours | — | Rechargement des KPI et tableaux | Même page | Période courante | Non | Données actualisées | « Données actualisées » | « Échec de l'actualisation » | Aucune | Non | `audit_logs` (DASHBOARD_REFRESHED) | Message « Permissions insuffisantes » |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-STU-001-D01 | Voir devoirs | Check | Haut droite | Primaire | `student` | `student.dashboard.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/student` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_001_ACTION` | BP-STU-001-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres du tableau de bord (si présents)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-STU-001-FORM-001 |
-| Titre | Filtres du tableau de bord (si présents) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module PIL-DAS-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | period | Période | Select | Filtres | Non | Non | Énuméré | — | — | période courante prédéfinie | — | Valeur supportée | — | « Période invalide » |
-| E2 | search | Recherche | Input texte | Filtres | Non | Non | Texte | 0 | 100 | — | — | Aucune restriction métier | Trim | — |
+**Formulaire `BP-STU-001-FORM-001`** : champs propres à `Tableau de bord élève`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Indicateur, Valeur`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableaux KPI et listes du dashboard**
+**G — Modales, panneaux et drawers**
+**Modale `BP-STU-001-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_dashboard` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Indicateur, valeur, évolution, période |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module PIL-DAS-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Reste sur `/portal/student`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_dashboard` et entités liées de la section 17 pour PIL-DAS-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : student — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.student.student.read` |
-| Permissions de création | `portal.student.student.create` (si action prévue) |
-| Permissions de modification | `portal.student.student.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.student.student.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.student.student.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (student) | Accès à `/portal/student` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-STU-001-K01 | `student` connecté | Ouvrir `/portal/student` | Uniquement les données autorisées affichées |
+| BP-STU-001-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
@@ -20559,3380 +18410,1420 @@ Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle 
 **A — Identité et mission**
 - Identifiant : BP-STU-002
 - Nom exact : Mes matières
+- Titre de navigation : Mes matières
 - Route cible : `/portal/student/subjects`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail élève
-- Pôle : PED (Pédagogie et vie scolaire)
-- Module : PED-CUR-02
-- Sous-modules : PED-CUR-02
-- Rôles autorisés : student
-- Objectif : Consulter : Mes matières — Dashboard → Mes matières. Périmètre limité aux données autorisées pour le(s) rôle(s) : student.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Mes matières.
-- Point de sortie : Dashboard → Mes matières (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_subjects` et entités liées définies en section 17 pour le sous-module PED-CUR-02.
-- Statut de spécification : DÉTAILLÉ.
+- Route existante : `/portal/student/subjects` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Élève
+- Pôle : PED
+- Module : PED-CUR
+- Sous-modules : PED-CUR-01
+- Rôles autorisés : `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `student.subjects.read` `[CIBLE]`
+- Permissions d'action : `student.subjects.read` `[CIBLE]`
+- Objectif métier : Consulter la liste des matières suivies, coefficients et enseignants.
+- Prérequis : Élève authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Élève → `Mes matières`.
+- Points de sortie : Retour `/portal/student`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Élève > Mes matières                                                 │
+│ Mes matières                                       [          Voir cours] │
+│ Matière, Enseignant, Coefficient                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail élève | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Mes matières                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Mes matières         Profil │
+├────────────────────────────────┤
+│ [Voir cours]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Mes matières » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module PED-CUR-02 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (notifications + profil) + menu latéral.
+- C2 : En-tête `Mes matières` et action `Voir cours`.
+- C3 : Contenu principal (Matière, Enseignant, Coefficient).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | student | `portal.student.subjects.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | student | `portal.student.subjects.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | student | `portal.student.subjects.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-stu-002.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-STU-002-D01 | Voir cours | Check | Haut droite | Primaire | `student` | `student.subjects.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/subjects` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_002_ACTION` | BP-STU-002-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-STU-002-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module PED-CUR-02 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module PED-CUR-02 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-STU-002-FORM-001`** : champs propres à `Mes matières`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Matière, Enseignant, Coefficient`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-STU-002-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_subjects` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module PED-CUR-02 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Reste sur `/portal/student/subjects`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_subjects` et entités liées de la section 17 pour PED-CUR-02 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : student — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.student.subjects.read` |
-| Permissions de création | `portal.student.subjects.create` (si action prévue) |
-| Permissions de modification | `portal.student.subjects.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.student.subjects.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.student.subjects.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (student) | Accès à `/portal/student/subjects` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-STU-002-K01 | `student` connecté | Ouvrir `/portal/student/subjects` | Uniquement les données autorisées affichées |
+| BP-STU-002-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-STU-003 — Emploi du temps (détaillé)
+#### BP-STU-003 — Emploi du temps élève (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-STU-003
-- Nom exact : Emploi du temps
+- Nom exact : Emploi du temps élève
+- Titre de navigation : Emploi du temps
 - Route cible : `/portal/student/timetable`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail élève
-- Pôle : PED (Pédagogie et vie scolaire)
-- Module : PED-TIM-01
+- Route existante : `/portal/student/timetable` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Élève
+- Pôle : PED
+- Module : PED-TIM
 - Sous-modules : PED-TIM-01
-- Rôles autorisés : student
-- Objectif : Consulter : Emploi du temps — Dashboard → Emploi du temps. Périmètre limité aux données autorisées pour le(s) rôle(s) : student.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Emploi du temps.
-- Point de sortie : Dashboard → Emploi du temps (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_timetable` et entités liées définies en section 17 pour le sous-module PED-TIM-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `student.timetable.read` `[CIBLE]`
+- Permissions d'action : `student.timetable.read` `[CIBLE]`
+- Objectif métier : Consulter son emploi du temps hebdomadaire publié.
+- Prérequis : Élève authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Élève → `Emploi du temps`.
+- Points de sortie : Retour `/portal/student`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Élève > Emploi du temps                                              │
+│ Emploi du temps élève                              [        Exporter PDF] │
+│ Horaire, Lundi..Samedi                                                       │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail élève | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Emploi du temps                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Emploi du temps      Profil │
+├────────────────────────────────┤
+│ [Exporter PDF]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Emploi du temps » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module PED-TIM-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (notifications + profil) + menu latéral.
+- C2 : En-tête `Emploi du temps élève` et action `Exporter PDF`.
+- C3 : Contenu principal (Horaire, Lundi..Samedi).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | student | `portal.student.timetable.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | student | `portal.student.timetable.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | student | `portal.student.timetable.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-stu-003.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-STU-003-D01 | Exporter PDF | Check | Haut droite | Primaire | `student` | `student.timetable.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/timetable` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_003_ACTION` | BP-STU-003-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-STU-003-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module PED-TIM-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module PED-TIM-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-STU-003-FORM-001`** : champs propres à `Emploi du temps élève`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Horaire, Lundi..Samedi`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-STU-003-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_timetable` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module PED-TIM-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Reste sur `/portal/student/timetable`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_timetable` et entités liées de la section 17 pour PED-TIM-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : student — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.student.timetable.read` |
-| Permissions de création | `portal.student.timetable.create` (si action prévue) |
-| Permissions de modification | `portal.student.timetable.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.student.timetable.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.student.timetable.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (student) | Accès à `/portal/student/timetable` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-STU-003-K01 | `student` connecté | Ouvrir `/portal/student/timetable` | Uniquement les données autorisées affichées |
+| BP-STU-003-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-STU-004 — Cours et ressources (détaillé)
+#### BP-STU-004 — Cours et ressources élève (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-STU-004
-- Nom exact : Cours et ressources
+- Nom exact : Cours et ressources élève
+- Titre de navigation : Cours
 - Route cible : `/portal/student/resources`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail élève
-- Pôle : PED (Pédagogie et vie scolaire)
-- Module : PED-LMS-01
+- Route existante : `/portal/student/resources` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Élève
+- Pôle : PED
+- Module : PED-LMS
 - Sous-modules : PED-LMS-01
-- Rôles autorisés : student
-- Objectif : Consulter : Cours et ressources — Dashboard → Cours. Périmètre limité aux données autorisées pour le(s) rôle(s) : student.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Cours.
-- Point de sortie : Dashboard → Cours (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_resources` et entités liées définies en section 17 pour le sous-module PED-LMS-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `student.resources.read` `[CIBLE]`
+- Permissions d'action : `student.resources.read` `[CIBLE]`
+- Objectif métier : Accéder aux supports de cours publiés par ses enseignants.
+- Prérequis : Élève authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Élève → `Cours`.
+- Points de sortie : Retour `/portal/student`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Élève > Cours                                                        │
+│ Cours et ressources élève                          [         Télécharger] │
+│ Matière, Support, Date                                                       │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail élève | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Cours et ressources                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Cours                Profil │
+├────────────────────────────────┤
+│ [Télécharger]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Cours et ressources » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module PED-LMS-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (notifications + profil) + menu latéral.
+- C2 : En-tête `Cours et ressources élève` et action `Télécharger`.
+- C3 : Contenu principal (Matière, Support, Date).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | student | `portal.student.resources.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | student | `portal.student.resources.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | student | `portal.student.resources.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-stu-004.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-STU-004-D01 | Télécharger | Check | Haut droite | Primaire | `student` | `student.resources.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/resources` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_004_ACTION` | BP-STU-004-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-STU-004-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module PED-LMS-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module PED-LMS-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-STU-004-FORM-001`** : champs propres à `Cours et ressources élève`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Matière, Support, Date`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-STU-004-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_resources` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module PED-LMS-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Reste sur `/portal/student/resources`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_resources` et entités liées de la section 17 pour PED-LMS-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : student — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.student.resources.read` |
-| Permissions de création | `portal.student.resources.create` (si action prévue) |
-| Permissions de modification | `portal.student.resources.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.student.resources.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.student.resources.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (student) | Accès à `/portal/student/resources` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-STU-004-K01 | `student` connecté | Ouvrir `/portal/student/resources` | Uniquement les données autorisées affichées |
+| BP-STU-004-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-STU-005 — Cahier de texte (détaillé)
+#### BP-STU-005 — Cahier de texte élève (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-STU-005
-- Nom exact : Cahier de texte
-- Route cible : `/portal/student/homework`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail élève
-- Pôle : PED (Pédagogie et vie scolaire)
-- Module : PED-HOM-01
+- Nom exact : Cahier de texte élève
+- Titre de navigation : Cahier de texte
+- Route cible : `/portal/student/textbook`
+- Route existante : `/portal/student/textbook` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Élève
+- Pôle : PED
+- Module : PED-HOM
 - Sous-modules : PED-HOM-01
-- Rôles autorisés : student
-- Objectif : Consulter : Cahier de texte — Dashboard → Cahier de texte. Périmètre limité aux données autorisées pour le(s) rôle(s) : student.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Cahier de texte.
-- Point de sortie : Dashboard → Cahier de texte (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_homework` et entités liées définies en section 17 pour le sous-module PED-HOM-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `student.textbook.read` `[CIBLE]`
+- Permissions d'action : `student.textbook.read` `[CIBLE]`
+- Objectif métier : Consulter le résumé des séances de cours effectuées.
+- Prérequis : Élève authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Élève → `Cahier de texte`.
+- Points de sortie : Retour `/portal/student`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Élève > Cahier de texte                                              │
+│ Cahier de texte élève                              [     Filtrer matière] │
+│ Date, Matière, Contenu                                                       │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail élève | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Cahier de texte                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Cahier de texte      Profil │
+├────────────────────────────────┤
+│ [Filtrer matière]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Cahier de texte » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module PED-HOM-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (notifications + profil) + menu latéral.
+- C2 : En-tête `Cahier de texte élève` et action `Filtrer matière`.
+- C3 : Contenu principal (Date, Matière, Contenu).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | student | `portal.student.homework.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | student | `portal.student.homework.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | student | `portal.student.homework.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-stu-005.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-STU-005-D01 | Filtrer matière | Check | Haut droite | Primaire | `student` | `student.textbook.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/textbook` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_005_ACTION` | BP-STU-005-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-STU-005-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module PED-HOM-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module PED-HOM-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-STU-005-FORM-001`** : champs propres à `Cahier de texte élève`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Date, Matière, Contenu`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-STU-005-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_homework` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module PED-HOM-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Reste sur `/portal/student/textbook`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_homework` et entités liées de la section 17 pour PED-HOM-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : student — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.student.homework.read` |
-| Permissions de création | `portal.student.homework.create` (si action prévue) |
-| Permissions de modification | `portal.student.homework.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.student.homework.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.student.homework.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (student) | Accès à `/portal/student/homework` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-STU-005-K01 | `student` connecté | Ouvrir `/portal/student/textbook` | Uniquement les données autorisées affichées |
+| BP-STU-005-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-STU-006 — Devoirs (détaillé)
+#### BP-STU-006 — Devoirs élève (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-STU-006
-- Nom exact : Devoirs
-- Route cible : `/portal/student/assignments`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail élève
-- Pôle : PED (Pédagogie et vie scolaire)
-- Module : PED-HOM-02
-- Sous-modules : PED-HOM-02
-- Rôles autorisés : student
-- Objectif : Consulter : Devoirs — Dashboard → Devoirs. Périmètre limité aux données autorisées pour le(s) rôle(s) : student.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Devoirs.
-- Point de sortie : Dashboard → Devoirs (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_assignments` et entités liées définies en section 17 pour le sous-module PED-HOM-02.
-- Statut de spécification : DÉTAILLÉ.
+- Nom exact : Devoirs élève
+- Titre de navigation : Devoirs
+- Route cible : `/portal/student/homework`
+- Route existante : `/portal/student/homework` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Élève
+- Pôle : PED
+- Module : PED-HOM
+- Sous-modules : PED-HOM-01
+- Rôles autorisés : `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `student.homework.read` `[CIBLE]`
+- Permissions d'action : `student.homework.submit` `[CIBLE]`
+- Objectif métier : Consulter ses devoirs et déposer un travail en ligne.
+- Prérequis : Élève authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Élève → `Devoirs`.
+- Points de sortie : Retour `/portal/student`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Élève > Devoirs                                                      │
+│ Devoirs élève                                      [      Déposer devoir] │
+│ Matière, Titre, Échéance, Statut                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail élève | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Devoirs                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Devoirs              Profil │
+├────────────────────────────────┤
+│ [Déposer devoir]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Devoirs » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module PED-HOM-02 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (notifications + profil) + menu latéral.
+- C2 : En-tête `Devoirs élève` et action `Déposer devoir`.
+- C3 : Contenu principal (Matière, Titre, Échéance, Statut).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | student | `portal.student.assignments.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | student | `portal.student.assignments.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | student | `portal.student.assignments.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-stu-006.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-STU-006-D01 | Déposer devoir | Check | Haut droite | Primaire | `student` | `student.homework.submit` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/homework` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_006_ACTION` | BP-STU-006-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-STU-006-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module PED-HOM-02 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module PED-HOM-02 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-STU-006-FORM-001`** : champs propres à `Devoirs élève`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Matière, Titre, Échéance, Statut`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-STU-006-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_assignments` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module PED-HOM-02 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Reste sur `/portal/student/homework`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_assignments` et entités liées de la section 17 pour PED-HOM-02 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : student — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.student.assignments.read` |
-| Permissions de création | `portal.student.assignments.create` (si action prévue) |
-| Permissions de modification | `portal.student.assignments.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.student.assignments.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.student.assignments.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (student) | Accès à `/portal/student/assignments` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-STU-006-K01 | `student` connecté | Ouvrir `/portal/student/homework` | Uniquement les données autorisées affichées |
+| BP-STU-006-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-STU-007 — Évaluations (détaillé)
+#### BP-STU-007 — Évaluations élève (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-STU-007
-- Nom exact : Évaluations
+- Nom exact : Évaluations élève
+- Titre de navigation : Évaluations
 - Route cible : `/portal/student/evaluations`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail élève
-- Pôle : PED (Pédagogie et vie scolaire)
-- Module : PED-GRD-01
+- Route existante : `/portal/student/evaluations` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Élève
+- Pôle : PED
+- Module : PED-GRD
 - Sous-modules : PED-GRD-01
-- Rôles autorisés : student
-- Objectif : Consulter : Évaluations — Dashboard → Évaluations. Périmètre limité aux données autorisées pour le(s) rôle(s) : student.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Évaluations.
-- Point de sortie : Dashboard → Évaluations (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_evaluations` et entités liées définies en section 17 pour le sous-module PED-GRD-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `student.evaluations.read` `[CIBLE]`
+- Permissions d'action : `student.evaluations.read` `[CIBLE]`
+- Objectif métier : Consulter le calendrier des évaluations à venir.
+- Prérequis : Élève authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Élève → `Évaluations`.
+- Points de sortie : Retour `/portal/student`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Élève > Évaluations                                                  │
+│ Évaluations élève                                  [         Voir détail] │
+│ Date, Matière, Titre                                                         │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail élève | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Évaluations                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Évaluations          Profil │
+├────────────────────────────────┤
+│ [Voir détail]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Évaluations » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module PED-GRD-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (notifications + profil) + menu latéral.
+- C2 : En-tête `Évaluations élève` et action `Voir détail`.
+- C3 : Contenu principal (Date, Matière, Titre).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | student | `portal.student.evaluations.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | student | `portal.student.evaluations.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | student | `portal.student.evaluations.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-stu-007.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-STU-007-D01 | Voir détail | Check | Haut droite | Primaire | `student` | `student.evaluations.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/evaluations` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_007_ACTION` | BP-STU-007-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-STU-007-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module PED-GRD-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module PED-GRD-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-STU-007-FORM-001`** : champs propres à `Évaluations élève`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Date, Matière, Titre`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-STU-007-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_evaluations` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module PED-GRD-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Reste sur `/portal/student/evaluations`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_evaluations` et entités liées de la section 17 pour PED-GRD-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : student — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.student.evaluations.read` |
-| Permissions de création | `portal.student.evaluations.create` (si action prévue) |
-| Permissions de modification | `portal.student.evaluations.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.student.evaluations.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.student.evaluations.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (student) | Accès à `/portal/student/evaluations` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-STU-007-K01 | `student` connecté | Ouvrir `/portal/student/evaluations` | Uniquement les données autorisées affichées |
+| BP-STU-007-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-STU-008 — Notes et résultats (détaillé)
+#### BP-STU-008 — Notes et résultats élève (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-STU-008
-- Nom exact : Notes et résultats
+- Nom exact : Notes et résultats élève
+- Titre de navigation : Notes
 - Route cible : `/portal/student/grades`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail élève
-- Pôle : PED (Pédagogie et vie scolaire)
-- Module : PED-GRD-01
+- Route existante : `/portal/student/grades` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Élève
+- Pôle : PED
+- Module : PED-GRD
 - Sous-modules : PED-GRD-01
-- Rôles autorisés : student
-- Objectif : Consulter : Notes et résultats — Dashboard → Notes. Périmètre limité aux données autorisées pour le(s) rôle(s) : student.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Notes.
-- Point de sortie : Dashboard → Notes (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_grades` et entités liées définies en section 17 pour le sous-module PED-GRD-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `student.grades.read` `[CIBLE]`
+- Permissions d'action : `student.grades.read` `[CIBLE]`
+- Objectif métier : Consulter uniquement ses notes publiées (aucune note d'un autre élève).
+- Prérequis : Élève authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Élève → `Notes`.
+- Points de sortie : Retour `/portal/student`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Élève > Notes                                                        │
+│ Notes et résultats élève                           [     Filtrer période] │
+│ Matière, Évaluation, Note                                                    │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail élève | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Notes et résultats                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Notes                Profil │
+├────────────────────────────────┤
+│ [Filtrer période]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Notes et résultats » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module PED-GRD-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (notifications + profil) + menu latéral.
+- C2 : En-tête `Notes et résultats élève` et action `Filtrer période`.
+- C3 : Contenu principal (Matière, Évaluation, Note).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | student | `portal.student.grades.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | student | `portal.student.grades.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | student | `portal.student.grades.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-stu-008.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-STU-008-D01 | Filtrer période | Check | Haut droite | Primaire | `student` | `student.grades.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/grades` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_008_ACTION` | BP-STU-008-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-STU-008-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module PED-GRD-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module PED-GRD-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-STU-008-FORM-001`** : champs propres à `Notes et résultats élève`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Matière, Évaluation, Note`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-STU-008-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_grades` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module PED-GRD-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Reste sur `/portal/student/grades`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_grades` et entités liées de la section 17 pour PED-GRD-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : student — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.student.grades.read` |
-| Permissions de création | `portal.student.grades.create` (si action prévue) |
-| Permissions de modification | `portal.student.grades.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.student.grades.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.student.grades.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (student) | Accès à `/portal/student/grades` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-STU-008-K01 | `student` connecté | Ouvrir `/portal/student/grades` | Uniquement les données autorisées affichées |
+| BP-STU-008-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-STU-009 — Bulletins (détaillé)
+#### BP-STU-009 — Bulletins élève (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-STU-009
-- Nom exact : Bulletins
+- Nom exact : Bulletins élève
+- Titre de navigation : Bulletins
 - Route cible : `/portal/student/bulletins`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail élève
-- Pôle : PED (Pédagogie et vie scolaire)
-- Module : PED-GRD-05
-- Sous-modules : PED-GRD-05
-- Rôles autorisés : student
-- Objectif : Consulter : Bulletins — Dashboard → Bulletins. Périmètre limité aux données autorisées pour le(s) rôle(s) : student.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Bulletins.
-- Point de sortie : Dashboard → Bulletins (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_bulletins` et entités liées définies en section 17 pour le sous-module PED-GRD-05.
-- Statut de spécification : DÉTAILLÉ.
+- Route existante : `/portal/student/bulletins` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Élève
+- Pôle : PED
+- Module : PED-GRD
+- Sous-modules : PED-GRD-01
+- Rôles autorisés : `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `student.bulletins.read` `[CIBLE]`
+- Permissions d'action : `student.bulletins.read` `[CIBLE]`
+- Objectif métier : Télécharger ses bulletins officiels publiés.
+- Prérequis : Élève authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Élève → `Bulletins`.
+- Points de sortie : Retour `/portal/student`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Élève > Bulletins                                                    │
+│ Bulletins élève                                    [     Télécharger PDF] │
+│ Période, Moyenne, Statut                                                     │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail élève | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Bulletins                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Bulletins            Profil │
+├────────────────────────────────┤
+│ [Télécharger PDF]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Bulletins » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module PED-GRD-05 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (notifications + profil) + menu latéral.
+- C2 : En-tête `Bulletins élève` et action `Télécharger PDF`.
+- C3 : Contenu principal (Période, Moyenne, Statut).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | student | `portal.student.bulletins.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | student | `portal.student.bulletins.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | student | `portal.student.bulletins.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-stu-009.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-STU-009-D01 | Télécharger PDF | Check | Haut droite | Primaire | `student` | `student.bulletins.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/bulletins` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_009_ACTION` | BP-STU-009-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-STU-009-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module PED-GRD-05 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module PED-GRD-05 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-STU-009-FORM-001`** : champs propres à `Bulletins élève`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Période, Moyenne, Statut`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-STU-009-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_bulletins` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module PED-GRD-05 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Reste sur `/portal/student/bulletins`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_bulletins` et entités liées de la section 17 pour PED-GRD-05 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : student — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.student.bulletins.read` |
-| Permissions de création | `portal.student.bulletins.create` (si action prévue) |
-| Permissions de modification | `portal.student.bulletins.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.student.bulletins.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.student.bulletins.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (student) | Accès à `/portal/student/bulletins` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-STU-009-K01 | `student` connecté | Ouvrir `/portal/student/bulletins` | Uniquement les données autorisées affichées |
+| BP-STU-009-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-STU-010 — Assiduité (détaillé)
+#### BP-STU-010 — Assiduité élève (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-STU-010
-- Nom exact : Assiduité
+- Nom exact : Assiduité élève
+- Titre de navigation : Assiduité
 - Route cible : `/portal/student/attendance`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail élève
-- Pôle : PED (Pédagogie et vie scolaire)
-- Module : PED-ATT-01
+- Route existante : `/portal/student/attendance` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Élève
+- Pôle : PED
+- Module : PED-ATT
 - Sous-modules : PED-ATT-01
-- Rôles autorisés : student
-- Objectif : Consulter : Assiduité — Dashboard → Assiduité. Périmètre limité aux données autorisées pour le(s) rôle(s) : student.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Assiduité.
-- Point de sortie : Dashboard → Assiduité (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_attendance` et entités liées définies en section 17 pour le sous-module PED-ATT-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `student.attendance.read` `[CIBLE]`
+- Permissions d'action : `student.attendance.read` `[CIBLE]`
+- Objectif métier : Consulter son historique d'absences et retards.
+- Prérequis : Élève authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Élève → `Assiduité`.
+- Points de sortie : Retour `/portal/student`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Élève > Assiduité                                                    │
+│ Assiduité élève                                    [         Voir détail] │
+│ Date, Type, Statut                                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail élève | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Assiduité                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Assiduité            Profil │
+├────────────────────────────────┤
+│ [Voir détail]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Assiduité » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module PED-ATT-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (notifications + profil) + menu latéral.
+- C2 : En-tête `Assiduité élève` et action `Voir détail`.
+- C3 : Contenu principal (Date, Type, Statut).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | student | `portal.student.attendance.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | student | `portal.student.attendance.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | student | `portal.student.attendance.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-stu-010.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-STU-010-D01 | Voir détail | Check | Haut droite | Primaire | `student` | `student.attendance.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/attendance` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_010_ACTION` | BP-STU-010-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-STU-010-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module PED-ATT-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module PED-ATT-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-STU-010-FORM-001`** : champs propres à `Assiduité élève`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Date, Type, Statut`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-STU-010-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_attendance` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module PED-ATT-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Reste sur `/portal/student/attendance`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_attendance` et entités liées de la section 17 pour PED-ATT-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : student — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.student.attendance.read` |
-| Permissions de création | `portal.student.attendance.create` (si action prévue) |
-| Permissions de modification | `portal.student.attendance.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.student.attendance.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.student.attendance.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (student) | Accès à `/portal/student/attendance` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-STU-010-K01 | `student` connecté | Ouvrir `/portal/student/attendance` | Uniquement les données autorisées affichées |
+| BP-STU-010-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-STU-011 — Discipline (détaillé)
+#### BP-STU-011 — Discipline élève (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-STU-011
-- Nom exact : Discipline
+- Nom exact : Discipline élève
+- Titre de navigation : Discipline
 - Route cible : `/portal/student/discipline`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail élève
-- Pôle : PED (Pédagogie et vie scolaire)
-- Module : PED-DIS-01
+- Route existante : `/portal/student/discipline` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Élève
+- Pôle : PED
+- Module : PED-DIS
 - Sous-modules : PED-DIS-01
-- Rôles autorisés : student
-- Objectif : Consulter : Discipline — Dashboard → Discipline. Périmètre limité aux données autorisées pour le(s) rôle(s) : student.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Discipline.
-- Point de sortie : Dashboard → Discipline (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_discipline` et entités liées définies en section 17 pour le sous-module PED-DIS-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `student.discipline.read` `[CIBLE]`
+- Permissions d'action : `student.discipline.read` `[CIBLE]`
+- Objectif métier : Consulter ses observations et valorisations disciplinaires.
+- Prérequis : Élève authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Élève → `Discipline`.
+- Points de sortie : Retour `/portal/student`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Élève > Discipline                                                   │
+│ Discipline élève                                   [         Voir détail] │
+│ Date, Type, Observation                                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail élève | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Discipline                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Discipline           Profil │
+├────────────────────────────────┤
+│ [Voir détail]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Discipline » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module PED-DIS-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (notifications + profil) + menu latéral.
+- C2 : En-tête `Discipline élève` et action `Voir détail`.
+- C3 : Contenu principal (Date, Type, Observation).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | student | `portal.student.discipline.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | student | `portal.student.discipline.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | student | `portal.student.discipline.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-stu-011.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-STU-011-D01 | Voir détail | Check | Haut droite | Primaire | `student` | `student.discipline.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/discipline` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_011_ACTION` | BP-STU-011-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-STU-011-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module PED-DIS-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module PED-DIS-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-STU-011-FORM-001`** : champs propres à `Discipline élève`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Date, Type, Observation`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-STU-011-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_discipline` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module PED-DIS-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Reste sur `/portal/student/discipline`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_discipline` et entités liées de la section 17 pour PED-DIS-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : student — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.student.discipline.read` |
-| Permissions de création | `portal.student.discipline.create` (si action prévue) |
-| Permissions de modification | `portal.student.discipline.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.student.discipline.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.student.discipline.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (student) | Accès à `/portal/student/discipline` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-STU-011-K01 | `student` connecté | Ouvrir `/portal/student/discipline` | Uniquement les données autorisées affichées |
+| BP-STU-011-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-STU-012 — Bibliothèque (détaillé)
+#### BP-STU-012 — Bibliothèque élève (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-STU-012
-- Nom exact : Bibliothèque
+- Nom exact : Bibliothèque élève
+- Titre de navigation : Bibliothèque
 - Route cible : `/portal/student/library`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail élève
-- Pôle : LOG (Logistique et services)
-- Module : LOG-LIB-01
+- Route existante : `/portal/student/library` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Élève
+- Pôle : LOG
+- Module : LOG-LIB
 - Sous-modules : LOG-LIB-01
-- Rôles autorisés : student
-- Objectif : Consulter : Bibliothèque — Dashboard → Bibliothèque. Périmètre limité aux données autorisées pour le(s) rôle(s) : student.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Bibliothèque.
-- Point de sortie : Dashboard → Bibliothèque (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_library` et entités liées définies en section 17 pour le sous-module LOG-LIB-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `student.library.read` `[CIBLE]`
+- Permissions d'action : `student.library.reserve` `[CIBLE]`
+- Objectif métier : Consulter ses emprunts en cours et réserver un ouvrage disponible.
+- Prérequis : Élève authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Élève → `Bibliothèque`.
+- Points de sortie : Retour `/portal/student`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Élève > Bibliothèque                                                 │
+│ Bibliothèque élève                                 [            Réserver] │
+│ Ouvrage, Échéance, Statut                                                    │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail élève | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Bibliothèque                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Bibliothèque         Profil │
+├────────────────────────────────┤
+│ [Réserver]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Bibliothèque » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module LOG-LIB-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (notifications + profil) + menu latéral.
+- C2 : En-tête `Bibliothèque élève` et action `Réserver`.
+- C3 : Contenu principal (Ouvrage, Échéance, Statut).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | student | `portal.student.library.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | student | `portal.student.library.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | student | `portal.student.library.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-stu-012.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-STU-012-D01 | Réserver | Check | Haut droite | Primaire | `student` | `student.library.reserve` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/library` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_012_ACTION` | BP-STU-012-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-STU-012-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module LOG-LIB-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module LOG-LIB-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-STU-012-FORM-001`** : champs propres à `Bibliothèque élève`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Ouvrage, Échéance, Statut`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-STU-012-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_library` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module LOG-LIB-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Reste sur `/portal/student/library`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_library` et entités liées de la section 17 pour LOG-LIB-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : student — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.student.library.read` |
-| Permissions de création | `portal.student.library.create` (si action prévue) |
-| Permissions de modification | `portal.student.library.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.student.library.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.student.library.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (student) | Accès à `/portal/student/library` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-STU-012-K01 | `student` connecté | Ouvrir `/portal/student/library` | Uniquement les données autorisées affichées |
+| BP-STU-012-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-STU-013 — Transport (détaillé)
+#### BP-STU-013 — Transport élève (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-STU-013
-- Nom exact : Transport
+- Nom exact : Transport élève
+- Titre de navigation : Transport
 - Route cible : `/portal/student/transport`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail élève
-- Pôle : LOG (Logistique et services)
-- Module : LOG-TRN-01
+- Route existante : `/portal/student/transport` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Élève
+- Pôle : LOG
+- Module : LOG-TRN
 - Sous-modules : LOG-TRN-01
-- Rôles autorisés : student
-- Objectif : Consulter : Transport — Dashboard → Transport. Périmètre limité aux données autorisées pour le(s) rôle(s) : student.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Transport.
-- Point de sortie : Dashboard → Transport (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_transport` et entités liées définies en section 17 pour le sous-module LOG-TRN-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `student.transport.read` `[CIBLE]`
+- Permissions d'action : `student.transport.read` `[CIBLE]`
+- Objectif métier : Consulter son circuit et ses horaires de ramassage scolaire.
+- Prérequis : Élève authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Élève → `Transport`.
+- Points de sortie : Retour `/portal/student`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Élève > Transport                                                    │
+│ Transport élève                                    [          Voir arrêt] │
+│ Circuit, Arrêt, Horaire                                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail élève | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Transport                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Transport            Profil │
+├────────────────────────────────┤
+│ [Voir arrêt]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Transport » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module LOG-TRN-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (notifications + profil) + menu latéral.
+- C2 : En-tête `Transport élève` et action `Voir arrêt`.
+- C3 : Contenu principal (Circuit, Arrêt, Horaire).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | student | `portal.student.transport.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | student | `portal.student.transport.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | student | `portal.student.transport.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-stu-013.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-STU-013-D01 | Voir arrêt | Check | Haut droite | Primaire | `student` | `student.transport.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/transport` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_013_ACTION` | BP-STU-013-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-STU-013-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module LOG-TRN-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module LOG-TRN-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-STU-013-FORM-001`** : champs propres à `Transport élève`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Circuit, Arrêt, Horaire`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-STU-013-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_transport` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module LOG-TRN-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Reste sur `/portal/student/transport`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_transport` et entités liées de la section 17 pour LOG-TRN-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : student — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.student.transport.read` |
-| Permissions de création | `portal.student.transport.create` (si action prévue) |
-| Permissions de modification | `portal.student.transport.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.student.transport.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.student.transport.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (student) | Accès à `/portal/student/transport` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-STU-013-K01 | `student` connecté | Ouvrir `/portal/student/transport` | Uniquement les données autorisées affichées |
+| BP-STU-013-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-STU-014 — Cantine (détaillé)
+#### BP-STU-014 — Cantine élève (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-STU-014
-- Nom exact : Cantine
+- Nom exact : Cantine élève
+- Titre de navigation : Cantine
 - Route cible : `/portal/student/canteen`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail élève
-- Pôle : LOG (Logistique et services)
-- Module : LOG-CAN-01
+- Route existante : `/portal/student/canteen` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Élève
+- Pôle : LOG
+- Module : LOG-CAN
 - Sous-modules : LOG-CAN-01
-- Rôles autorisés : student
-- Objectif : Consulter : Cantine — Dashboard → Cantine. Périmètre limité aux données autorisées pour le(s) rôle(s) : student.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Cantine.
-- Point de sortie : Dashboard → Cantine (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_canteen` et entités liées définies en section 17 pour le sous-module LOG-CAN-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `student.canteen.read` `[CIBLE]`
+- Permissions d'action : `student.canteen.read` `[CIBLE]`
+- Objectif métier : Consulter les menus de la semaine à la cantine.
+- Prérequis : Élève authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Élève → `Cantine`.
+- Points de sortie : Retour `/portal/student`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Élève > Cantine                                                      │
+│ Cantine élève                                      [           Voir menu] │
+│ Date, Menu                                                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail élève | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Cantine                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Cantine              Profil │
+├────────────────────────────────┤
+│ [Voir menu]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Cantine » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module LOG-CAN-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (notifications + profil) + menu latéral.
+- C2 : En-tête `Cantine élève` et action `Voir menu`.
+- C3 : Contenu principal (Date, Menu).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | student | `portal.student.canteen.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | student | `portal.student.canteen.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | student | `portal.student.canteen.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-stu-014.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-STU-014-D01 | Voir menu | Check | Haut droite | Primaire | `student` | `student.canteen.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/canteen` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_014_ACTION` | BP-STU-014-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-STU-014-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module LOG-CAN-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module LOG-CAN-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-STU-014-FORM-001`** : champs propres à `Cantine élève`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Date, Menu`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-STU-014-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_canteen` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module LOG-CAN-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Reste sur `/portal/student/canteen`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_canteen` et entités liées de la section 17 pour LOG-CAN-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : student — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.student.canteen.read` |
-| Permissions de création | `portal.student.canteen.create` (si action prévue) |
-| Permissions de modification | `portal.student.canteen.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.student.canteen.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.student.canteen.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (student) | Accès à `/portal/student/canteen` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-STU-014-K01 | `student` connecté | Ouvrir `/portal/student/canteen` | Uniquement les données autorisées affichées |
+| BP-STU-014-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-STU-015 — Mes demandes (détaillé)
+#### BP-STU-015 — Mes demandes élève (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-STU-015
-- Nom exact : Mes demandes
+- Nom exact : Mes demandes élève
+- Titre de navigation : Mes demandes
 - Route cible : `/portal/student/requests`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail élève
-- Pôle : GOV (Gouvernance et administration)
-- Module : GOV-TSK-01
-- Sous-modules : GOV-TSK-01
-- Rôles autorisés : student
-- Objectif : Consulter : Mes demandes — Dashboard → Mes demandes. Périmètre limité aux données autorisées pour le(s) rôle(s) : student.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Mes demandes.
-- Point de sortie : Dashboard → Mes demandes (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_requests` et entités liées définies en section 17 pour le sous-module GOV-TSK-01.
-- Statut de spécification : DÉTAILLÉ.
+- Route existante : `/portal/student/requests` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Élève
+- Pôle : DOC
+- Module : DOC-DMS
+- Sous-modules : DOC-DMS-01
+- Rôles autorisés : `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `student.requests.read` `[CIBLE]`
+- Permissions d'action : `student.requests.create` `[CIBLE]`
+- Objectif métier : Soumettre une demande administrative (attestation, carte scolaire) sans pouvoir modifier son identité.
+- Prérequis : Élève authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Élève → `Mes demandes`.
+- Points de sortie : Retour `/portal/student`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Élève > Mes demandes                                                 │
+│ Mes demandes élève                                 [  + Nouvelle demande] │
+│ Type, Date, Statut                                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail élève | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Mes demandes                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Mes demandes         Profil │
+├────────────────────────────────┤
+│ [+ Nouvelle demande]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Mes demandes » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module GOV-TSK-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (notifications + profil) + menu latéral.
+- C2 : En-tête `Mes demandes élève` et action `+ Nouvelle demande`.
+- C3 : Contenu principal (Type, Date, Statut).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | student | `portal.student.requests.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | student | `portal.student.requests.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | student | `portal.student.requests.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-stu-015.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-STU-015-D01 | + Nouvelle demande | Check | Haut droite | Primaire | `student` | `student.requests.create` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/requests` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_015_ACTION` | BP-STU-015-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-STU-015-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module GOV-TSK-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module GOV-TSK-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-STU-015-FORM-001`** : champs propres à `Mes demandes élève`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Type, Date, Statut`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-STU-015-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_requests` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module GOV-TSK-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Reste sur `/portal/student/requests`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_requests` et entités liées de la section 17 pour GOV-TSK-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : student — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.student.requests.read` |
-| Permissions de création | `portal.student.requests.create` (si action prévue) |
-| Permissions de modification | `portal.student.requests.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.student.requests.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.student.requests.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (student) | Accès à `/portal/student/requests` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-STU-015-K01 | `student` connecté | Ouvrir `/portal/student/requests` | Uniquement les données autorisées affichées |
+| BP-STU-015-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-STU-016 — Messagerie (détaillé)
+#### BP-STU-016 — Messagerie élève (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-STU-016
-- Nom exact : Messagerie
+- Nom exact : Messagerie élève
+- Titre de navigation : Messagerie
 - Route cible : `/portal/student/messages`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail élève
-- Pôle : COM (Communication et portails)
-- Module : COM-MSG-01
+- Route existante : `/portal/student/messages` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Élève
+- Pôle : COM
+- Module : COM-MSG
 - Sous-modules : COM-MSG-01
-- Rôles autorisés : student
-- Objectif : Consulter : Messagerie — Dashboard → Messagerie. Périmètre limité aux données autorisées pour le(s) rôle(s) : student.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Messagerie.
-- Point de sortie : Dashboard → Messagerie (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_messages` et entités liées définies en section 17 pour le sous-module COM-MSG-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `student.messages.read` `[CIBLE]`
+- Permissions d'action : `student.messages.send` `[CIBLE]`
+- Objectif métier : Échanger avec ses enseignants dans le cadre pédagogique.
+- Prérequis : Élève authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Élève → `Messagerie`.
+- Points de sortie : Retour `/portal/student`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Élève > Messagerie                                                   │
+│ Messagerie élève                                   [   + Nouveau message] │
+│ Destinataire, Objet, Date                                                    │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail élève | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Messagerie                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Messagerie           Profil │
+├────────────────────────────────┤
+│ [+ Nouveau message]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Messagerie » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module COM-MSG-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (notifications + profil) + menu latéral.
+- C2 : En-tête `Messagerie élève` et action `+ Nouveau message`.
+- C3 : Contenu principal (Destinataire, Objet, Date).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | student | `portal.student.messages.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | student | `portal.student.messages.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | student | `portal.student.messages.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-stu-016.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-STU-016-D01 | + Nouveau message | Check | Haut droite | Primaire | `student` | `student.messages.send` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/messages` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_016_ACTION` | BP-STU-016-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-STU-016-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module COM-MSG-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module COM-MSG-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-STU-016-FORM-001`** : champs propres à `Messagerie élève`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Destinataire, Objet, Date`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-STU-016-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_messages` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module COM-MSG-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Reste sur `/portal/student/messages`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_messages` et entités liées de la section 17 pour COM-MSG-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : student — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.student.messages.read` |
-| Permissions de création | `portal.student.messages.create` (si action prévue) |
-| Permissions de modification | `portal.student.messages.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.student.messages.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.student.messages.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (student) | Accès à `/portal/student/messages` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-STU-016-K01 | `student` connecté | Ouvrir `/portal/student/messages` | Uniquement les données autorisées affichées |
+| BP-STU-016-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-STU-017 — Agenda (détaillé)
+#### BP-STU-017 — Agenda élève (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-STU-017
-- Nom exact : Agenda
-- Route cible : `/portal/student/calendar`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail élève
-- Pôle : COM (Communication et portails)
-- Module : COM-CAL-01
+- Nom exact : Agenda élève
+- Titre de navigation : Agenda
+- Route cible : `/portal/student/agenda`
+- Route existante : `/portal/student/agenda` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Élève
+- Pôle : COM
+- Module : COM-CAL
 - Sous-modules : COM-CAL-01
-- Rôles autorisés : student
-- Objectif : Consulter : Agenda — Dashboard → Agenda. Périmètre limité aux données autorisées pour le(s) rôle(s) : student.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Agenda.
-- Point de sortie : Dashboard → Agenda (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_calendar` et entités liées définies en section 17 pour le sous-module COM-CAL-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `student.agenda.read` `[CIBLE]`
+- Permissions d'action : `student.agenda.read` `[CIBLE]`
+- Objectif métier : Consulter l'agenda des événements scolaires.
+- Prérequis : Élève authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Élève → `Agenda`.
+- Points de sortie : Retour `/portal/student`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Élève > Agenda                                                       │
+│ Agenda élève                                       [      Voir événement] │
+│ Date, Événement                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail élève | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Agenda                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Agenda               Profil │
+├────────────────────────────────┤
+│ [Voir événement]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Agenda » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module COM-CAL-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (notifications + profil) + menu latéral.
+- C2 : En-tête `Agenda élève` et action `Voir événement`.
+- C3 : Contenu principal (Date, Événement).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | student | `portal.student.calendar.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | student | `portal.student.calendar.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | student | `portal.student.calendar.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-stu-017.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-STU-017-D01 | Voir événement | Check | Haut droite | Primaire | `student` | `student.agenda.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/agenda` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_017_ACTION` | BP-STU-017-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-STU-017-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module COM-CAL-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module COM-CAL-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-STU-017-FORM-001`** : champs propres à `Agenda élève`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Date, Événement`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-STU-017-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_calendar` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module COM-CAL-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Reste sur `/portal/student/agenda`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_calendar` et entités liées de la section 17 pour COM-CAL-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : student — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.student.calendar.read` |
-| Permissions de création | `portal.student.calendar.create` (si action prévue) |
-| Permissions de modification | `portal.student.calendar.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.student.calendar.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.student.calendar.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (student) | Accès à `/portal/student/calendar` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-STU-017-K01 | `student` connecté | Ouvrir `/portal/student/agenda` | Uniquement les données autorisées affichées |
+| BP-STU-017-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-STU-018 — Notifications (détaillé)
+#### BP-STU-018 — Notifications élève (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-STU-018
-- Nom exact : Notifications
+- Nom exact : Notifications élève
+- Titre de navigation : Notifications
 - Route cible : `/portal/student/notifications`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail élève
-- Pôle : COM (Communication et portails)
-- Module : COM-NTF-03
-- Sous-modules : COM-NTF-03
-- Rôles autorisés : student
-- Objectif : Consulter : Notifications — Dashboard → Notifications. Périmètre limité aux données autorisées pour le(s) rôle(s) : student.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Notifications.
-- Point de sortie : Dashboard → Notifications (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_notifications` et entités liées définies en section 17 pour le sous-module COM-NTF-03.
-- Statut de spécification : DÉTAILLÉ.
+- Route existante : `/portal/student/notifications` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Élève
+- Pôle : COM
+- Module : COM-NTF
+- Sous-modules : COM-NTF-01
+- Rôles autorisés : `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `student.notifications.read` `[CIBLE]`
+- Permissions d'action : `student.notifications.read` `[CIBLE]`
+- Objectif métier : Consulter ses notifications personnelles.
+- Prérequis : Élève authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Élève → `Notifications`.
+- Points de sortie : Retour `/portal/student`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Élève > Notifications                                                │
+│ Notifications élève                                [     Tout marquer lu] │
+│ Date, Titre, Lu                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail élève | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Notifications                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Notifications        Profil │
+├────────────────────────────────┤
+│ [Tout marquer lu]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Notifications » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module COM-NTF-03 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (notifications + profil) + menu latéral.
+- C2 : En-tête `Notifications élève` et action `Tout marquer lu`.
+- C3 : Contenu principal (Date, Titre, Lu).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | student | `portal.student.notifications.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Voir le détail | Voir | Ligne du tableau / carte | Lien | student | `portal.student.notifications.read` | Toujours | Enregistrement visible dans le périmètre | Ouverture du détail en lecture (ou action autorisée propre : paiement, autorisation, rendu, lecture de document selon le sous-module) | Page de détail liée | ID de l'enregistrement | Selon action propre | Détail ou action propre affichée | — | « Donnée introuvable » | Aucune sauf action propre explicitement prévue par le sous-module | Selon action | `audit_logs` (VIEWED) | Message « Permissions insuffisantes » |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | student | `portal.student.notifications.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-stu-018.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-STU-018-D01 | Tout marquer lu | Check | Haut droite | Primaire | `student` | `student.notifications.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/notifications` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_018_ACTION` | BP-STU-018-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres et action propre éventuelle (selon sous-module)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-STU-018-FORM-001 |
-| Titre | Filtres et action propre éventuelle (selon sous-module) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module COM-NTF-03 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module COM-NTF-03 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-STU-018-FORM-001`** : champs propres à `Notifications élève`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Date, Titre, Lu`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-STU-018-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_notifications` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module COM-NTF-03 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Reste sur `/portal/student/notifications`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_notifications` et entités liées de la section 17 pour COM-NTF-03 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : student — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.student.notifications.read` |
-| Permissions de création | `portal.student.notifications.create` (si action prévue) |
-| Permissions de modification | `portal.student.notifications.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.student.notifications.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.student.notifications.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (student) | Accès à `/portal/student/notifications` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-STU-018-K01 | `student` connecté | Ouvrir `/portal/student/notifications` | Uniquement les données autorisées affichées |
+| BP-STU-018-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
-#### BP-STU-019 — Mon profil (détaillé)
+#### BP-STU-019 — Mon profil élève (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-STU-019
-- Nom exact : Mon profil
+- Nom exact : Mon profil élève
+- Titre de navigation : Mon profil
 - Route cible : `/portal/student/profile`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Portail élève
-- Pôle : SEC (Sécurité et traçabilité)
-- Module : SEC-IAM-01
+- Route existante : `/portal/student/profile` `[EXISTANT]` / `[CIBLE]`
+- Espace : Portail Élève
+- Pôle : SEC
+- Module : SEC-IAM
 - Sous-modules : SEC-IAM-01
-- Rôles autorisés : student
-- Objectif : Consulter : Mon profil — Dashboard → Mon profil. Périmètre limité aux données autorisées pour le(s) rôle(s) : student.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Mon profil.
-- Point de sortie : Dashboard → Mon profil (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `school_profile` et entités liées définies en section 17 pour le sous-module SEC-IAM-01.
-- Statut de spécification : DÉTAILLÉ.
+- Rôles autorisés : `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)
+- Rôles interdits : Tous les autres rôles non autorisés sur ce portail
+- Permission de lecture : `student.profile.read` `[CIBLE]`
+- Permissions d'action : `student.profile.read` `[CIBLE]`
+- Objectif métier : Consulter ses informations personnelles en lecture seule (identité immuable).
+- Prérequis : Élève authentifié, lien actif vérifié (et module M14 actif).
+- Point d'entrée : Menu Portail Élève → `Mon profil`.
+- Points de sortie : Retour `/portal/student`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Portail Élève > Mon profil                                                   │
+│ Mon profil élève                                   [Changer mot de passe] │
+│ Nom, Classe, Code Massar                                                     │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Portail élève | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Mon profil                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Champ, valeur, statut, date de mise à jour                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Mon profil           Profil │
+├────────────────────────────────┤
+│ [Changer mot de passe]                        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Mon profil » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module SEC-IAM-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Champ, valeur, statut, date de mise à jour | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure (notifications + profil) + menu latéral.
+- C2 : En-tête `Mon profil élève` et action `Changer mot de passe`.
+- C3 : Contenu principal (Nom, Classe, Code Massar).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | student | `portal.student.profile.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Enregistrer le profil | Valider | Bas du formulaire | Bouton primaire | student | `portal.student.profile.update` | Toujours | Formulaire valide | Mise à jour des informations propres uniquement | Même page | Champs profil | Non | Profil mis à jour | « Profil mis à jour » | « Échec de la mise à jour » | UPDATE sur `profiles` (ligne propre) | Non | `audit_logs` (PROFILE_UPDATED) | Refus serveur |
-| D3 | Changer le mot de passe | Verrou | Zone sécurité | Bouton secondaire | student | `portal.student.profile.update` | Toujours | Mot de passe actuel valide + MFA si requis par le rôle | Flux de changement de mot de passe avec confirmation | Même page | Mot de passe actuel et nouveau | Oui | Mot de passe changé, autres sessions révoquées selon politique | « Mot de passe modifié » | « Échec du changement » | UPDATE credentials (Supabase Auth) | Notification de sécurité | `audit_logs` (PASSWORD_CHANGED) | Refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-STU-019-D01 | Changer mot de passe | Check | Haut droite | Primaire | `student` | `student.profile.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/profile` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_019_ACTION` | BP-STU-019-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Modifier mon profil**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-STU-019-FORM-001 |
-| Titre | Modifier mon profil |
-| Mode | Modification |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module SEC-IAM-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | full_name | Nom complet * | Input texte | 1 | Oui | Non | Texte | 2 | 120 | — | — | Nom non vide | Trim + casse d'affichage conservée | « Nom complet requis » |
-| E2 | email | Email * | Input email | 2 | Oui | Oui (en modification) | Email | 3 | 254 | Compte existant | — | Format email valide et unicité vérifiée serveur | Trim + minuscules | « Email invalide ou déjà utilisé » |
-| E3 | phone | Téléphone | Input téléphone | 3 | Non | Non | Téléphone international | 6 | 20 | — | — | Format international ou national valide | Suppression des espaces superflus | « Téléphone invalide » |
-| E4 | language | Langue d'interface | Select | 4 | Non | Non | Énuméré | — | — | fr, ar, en selon i18n | — | Valeur supportée | — | « Langue invalide » |
-| E5 | notifications_email | Notifications email | Interrupteur | 5 | Non | Non | Booléen | — | — | — | — | — | — | — |
+**Formulaire `BP-STU-019-FORM-001`** : champs propres à `Mon profil élève`, sans exposition de données d'autres élèves/familles.
 
 **F — Tableaux et listes**
+- **Tableau principal** : `Nom, Classe, Code Massar`. Tri initial décroissant, pagination 20 lignes/page.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-STU-019-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Valider`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `school_profile` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Champ, valeur, statut, date de mise à jour |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module SEC-IAM-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Reste sur `/portal/student/profile`.
 
 **I — États et erreurs**
+- Aucun lien valide / note non publiée : aucune donnée exposée (« Aucune donnée disponible »).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `school_profile` et entités liées de la section 17 pour SEC-IAM-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : student — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `portal.student.profile.read` |
-| Permissions de création | `portal.student.profile.create` (si action prévue) |
-| Permissions de modification | `portal.student.profile.update` (si action prévue) |
-| Permissions d'annulation/suppression | `portal.student.profile.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `portal.student.profile.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Isolation stricte RLS : `guardian_relationships` (`parent`) ou `student_id = auth.uid()` (`student`).
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (student) | Accès à `/portal/student/profile` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-STU-019-K01 | `student` connecté | Ouvrir `/portal/student/profile` | Uniquement les données autorisées affichées |
+| BP-STU-019-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
 
 ---
 
