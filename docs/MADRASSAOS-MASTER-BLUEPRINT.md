@@ -6991,7 +6991,26 @@ Aucune modale sur cette page principale (les formulaires sont dans les sous-page
 +------------------+-------------------------------------------+
 ```
 
-*Wireframe mobile :* Menu en hamburger, cartes KPI empilées verticalement, liste des établissements, boutons d'action principaux.
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Groupe XYZ            Profil │
+├────────────────────────────────┤
+│ Sélecteur : [Toutes écoles ▼]  │
+│ Étab.: 1        | Élèves: 2    │
+│ Assiduité: 50%  | Recouv: 4600 │
+│                                │
+│ ┌────────────────────────────┐ │
+│ │ École A (ecole-demo)       │ │
+│ │ Statut: trial · Élèves: 2  │ │
+│ │ Fact: 5 200 · Enc: 4 600   │ │
+│ │          [Ouvrir] [Révoq.] │ │
+│ └────────────────────────────┘ │
+│                                │
+│ Mandats groupe (7)             │
+│ • group_owner, group_director  │
+└────────────────────────────────┘
+```
 
 **C — Composition exacte**
 
@@ -7186,7 +7205,25 @@ Aucune modale sur cette page principale (les formulaires sont dans les sous-page
 +--------------------------------------------------------------+
 ```
 
-*Wireframe mobile :* Menu en hamburger, cartes KPI empilées, liste des admissions par établissement avec filtres déroulants.
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Admissions groupe     Profil │
+├────────────────────────────────┤
+│ Sélecteur : [Toutes écoles ▼]  │
+│ Total: 48 | En attente: 12     │
+│ Acceptées: 30 | Refusées: 6    │
+│                                │
+│ Recherche [__________________] │
+│ [Filtres]       [Exporter CSV] │
+│                                │
+│ ┌────────────────────────────┐ │
+│ │ École Alpha · Yassine B.   │ │
+│ │ Niveau: 6e · Statut: Soumis│ │
+│ │                     [Voir] │ │
+│ └────────────────────────────┘ │
+└────────────────────────────────┘
+```
 
 **C — Composition exacte**
 
