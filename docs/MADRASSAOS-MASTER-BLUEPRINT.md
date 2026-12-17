@@ -8835,181 +8835,165 @@ Chaque fiche ci-dessous est une spécification individuelle complète (sections 
 **A — Identité et mission**
 - Identifiant : BP-SA1-001
 - Nom exact : Tableau de bord SaaS
+- Titre de navigation : Tableau de bord
 - Route cible : `/platform`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
-- Espace : Super Admin Interface 1
+- Route existante : `/platform` `[EXISTANT]` (`apps/web/src/app/platform/page.tsx`)
+- Espace : Super Admin Interface 1 (Console Opérateur Plateforme)
 - Pôle : PIL (Direction et pilotage)
-- Module : PIL-DAS-01
-- Sous-modules : PIL-DAS-01
-- Rôles autorisés : super_admin
-- Objectif : Consulter : Tableau de bord SaaS — Connexion → Dashboard. Périmètre limité aux données autorisées pour le(s) rôle(s) : super_admin.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Connexion → Dashboard.
-- Point de sortie : Connexion → Dashboard (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `saas_dashboard` et entités liées définies en section 17 pour le sous-module PIL-DAS-01.
-- Statut de spécification : DÉTAILLÉ.
+- Module : PIL-DAS (Tableaux de bord)
+- Sous-modules : PIL-DAS-01 (Tableaux de bord)
+- Rôles autorisés : `super_admin` (`is_platform_admin()`)
+- Rôles interdits : Tous les rôles groupe (`group_*`), établissement (`owner`..`nurse`), et portails (`teacher`, `parent`, `student`)
+- Permission de lecture : `platform.platform.read` `[CIBLE]` / `is_platform_admin()` `[EXISTANT]`
+- Permissions d'action : `platform.schools.read`, `platform.subscriptions.read`, `platform.invoices.read`, `platform.support.read` `[CIBLE]`
+- Objectif métier : Fournir au Super Admin une vue consolidée en temps réel de l'activité commerciale et opérationnelle SaaS (établissements actifs, abonnements en essai, encaissements SaaS cumulés, tickets support ouverts), ainsi qu'un accès direct aux dernières opérations et au journal d'audit SaaS.
+- Problème résolu : Évite de devoir parcourir séparément chaque liste SaaS pour évaluer la santé de la plateforme et traiter les urgences (tickets ouverts, essais arrivant à échéance, factures impayées).
+- Prérequis : Utilisateur authentifié avec rôle `super_admin` actif dans `platform_admins` (`is_active = true`). Aucun contexte d'année scolaire requis.
+- Point d'entrée : Connexion `super_admin` → redirection vers `/platform`, ou clic sur « Tableau de bord » dans le menu latéral Interface 1.
+- Points de sortie : Navigation vers Interface 2 (`/platform/schools`), Prospects (`/platform/prospects`), Accords (`/platform/agreements`), Abonnements (`/platform/subscriptions`), Factures (`/platform/invoices`), Encaissements (`/platform/payments`), Offres (`/platform/plans`), Support (`/platform/support`), Paramètres (`/platform/settings`).
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MadrassaOS │ Interface 1 — SaaS │ Interface 2 │ Notifications │ Profil      │
+├──────────────────┬───────────────────────────────────────────────────────────┤
+│ MENU INT1        │ SaaS > Tableau de bord                                    │
+│                  │                                                           │
+│ Tableau de bord ●│ Tableau de bord SaaS                        [Actualiser]  │
+│ Prospects        │ Pilotage commercial et opérationnel de la plateforme      │
+│ Accords          │                                                           │
+│ Abonnements      │ ┌──────────────┐ ┌──────────────┐ ┌──────────────────┐   │
+│ Facturation SaaS │ │ Écoles actives│ │ En essai     │ │ Encaissements    │   │
+│ Encaissements    │ │      12       │ │      4       │ │   184 500 MAD    │   │
+│ Offres & tarifs  │ └──────────────┘ └──────────────┘ └──────────────────┘   │
+│ Support          │ ┌──────────────┐                                          │
+│ Paramètres       │ │ Tickets ouv. │                                          │
+│                  │ │      3       │                                          │
+│                  │ └──────────────┘                                          │
+│                  │                                                           │
+│                  │ Recherche école [____________] Statut [Tous ▼] [Filtrer]  │
+│                  │                                                           │
+│                  │ Établissements récents                                    │
+│                  │ Code    │ Nom               │ Ville │ Statut  │ Action    │
+│                  │ SCH-001 │ École Alpha       │ Rabat │ Actif   │ [Ouvrir]  │
+│                  │ SCH-002 │ Lycée Al Amal     │ Casa  │ Essai   │ [Ouvrir]  │
+│                  │ 1–10 sur 16                               [<] [1] [2] [>] │
+│                  │                                                           │
+│                  │ Tickets support ouverts (top 5)       [Voir tous]         │
+│                  │ #T-104 │ École Alpha │ Facturation │ Haute │ Ouvert       │
+│                  │                                                           │
+│                  │ Journal d'audit SaaS (15 derniers)                        │
+│                  │ 17/12 14:10 │ admin@madrassaos │ SAAS_SUBSCRIPTION_CREATED │
+└──────────────────┴───────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Super Admin Interface 1 | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Tableau de bord SaaS                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Indicateur, valeur, évolution, période                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Tableau de bord SaaS  Profil │
+├────────────────────────────────┤
+│ [Interface 1] [Interface 2]    │
+│ [Actualiser]                   │
+│                                │
+│ ┌────────────┐ ┌────────────┐  │
+│ │ Écoles act.│ │ En essai   │  │
+│ │     12     │ │     4      │  │
+│ └────────────┘ └────────────┘  │
+│ ┌────────────┐ ┌────────────┐  │
+│ │ Encaiss.   │ │ Tickets    │  │
+│ │ 184 500 MAD│ │     3      │  │
+│ └────────────┘ └────────────┘  │
+│                                │
+│ Recherche [__________________] │
+│ Statut [Tous ▼]     [Filtrer]  │
+│                                │
+│ Établissements récents         │
+│ ┌────────────────────────────┐ │
+│ │ SCH-001 — École Alpha      │ │
+│ │ Rabat · Actif              │ │
+│ │                   [Ouvrir] │ │
+│ └────────────────────────────┘ │
+│ [Précédent] 1 / 2 [Suivant]    │
+│                                │
+│ Tickets support ouverts        │
+│ ┌────────────────────────────┐ │
+│ │ #T-104 · École Alpha       │ │
+│ │ Facturation · Haute        │ │
+│ └────────────────────────────┘ │
+│ [Voir tous les tickets]        │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Tableau de bord SaaS » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module PIL-DAS-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableaux KPI et listes du dashboard : Indicateur, valeur, évolution, période | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure SaaS commune (bascule Interface 1 / Interface 2, notifications, profil `super_admin`).
+- C2 : Menu latéral Interface 1 (9 entrées canoniques).
+- C3 : En-tête : fil d'Ariane `SaaS > Tableau de bord`, titre `Tableau de bord SaaS`, bouton `Actualiser`.
+- C4 : 4 cartes KPI (`computePlatformKpis`) :
+  - `KPI-SA1-01` — **Écoles actives** : `COUNT(schools)` où `status = 'active'` et `is_active = true`. Unité : nombre entier. Zéro si aucune. Clic → `/platform/schools?status=active`.
+  - `KPI-SA1-02` — **Abonnements en essai** : `COUNT(saas_subscriptions)` où `status = 'trial'`. Unité : nombre entier. Zéro si aucun. Clic → `/platform/subscriptions?status=trial`.
+  - `KPI-SA1-03` — **Encaissements SaaS** : `SUM(saas_invoices.paid_cents) / 100`. Unité : `MAD` (2 décimales). Zéro (`0,00 MAD`) si aucun. Clic → `/platform/payments`.
+  - `KPI-SA1-04` — **Tickets support ouverts** : `COUNT(saas_support_tickets)` où `status IN ('open', 'in_progress')`. Unité : nombre entier. Zéro si aucun. Clic → `/platform/support?status=open`.
+- C5 : Barre de filtrage rapide des établissements (`schoolQuery`, `schoolStatus`).
+- C6 : Tableau paginé des établissements récents (10 lignes/page).
+- C7 : Liste des 5 derniers tickets support ouverts + lien `Voir tous`.
+- C8 : Flux des 15 derniers événements `audit_logs` (`domain = 'saas'`).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | super_admin | `platform.platform.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Accéder au détail | Voir | Carte KPI / ligne de tableau | Lien | super_admin | `platform.platform.read` | Toujours | Donnée source existante | Navigation vers la page de détail du domaine | Page de détail liée | ID de l'enregistrement | Non | Détail affiché | — | « Donnée introuvable » | Aucune | Non | `audit_logs` (DASHBOARD_DRILLDOWN) | Message « Permissions insuffisantes » |
-| D3 | Actualiser | Rafraîchir | Haut droite | Bouton secondaire | super_admin | `platform.platform.read` | Toujours | — | Rechargement des KPI et tableaux | Même page | Période courante | Non | Données actualisées | « Données actualisées » | « Échec de l'actualisation » | Aucune | Non | `audit_logs` (DASHBOARD_REFRESHED) | Message « Permissions insuffisantes » |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-SA1-001-D01 | Actualiser | RefreshCw | Haut droite | Secondaire | `super_admin` | `platform.platform.read` | Toujours | Pas de requête en cours | Recharge les KPI et listes depuis le serveur | `/platform` | Filtres courants | Non | « Données actualisées » / « Échec de l'actualisation » | `DASHBOARD_REFRESHED` | BP-SA1-001-K01 |
+| BP-SA1-001-D02 | Filtrer | Search | Barre de filtres | Secondaire | `super_admin` | `platform.schools.read` | Toujours | Toujours | Applique `schoolQuery` et `schoolStatus`, remet `page=1` | `/platform?schoolQuery=...&schoolStatus=...` | `schoolQuery`, `schoolStatus` | Non | Liste mise à jour / « Échec du filtrage » | `VIEW_FILTERED` | BP-SA1-001-K02 |
+| BP-SA1-001-D03 | Ouvrir | ExternalLink | Fin de ligne tableau | Lien | `super_admin` | `platform.schools.read` | Ligne présente | École existante | Ouvre la fiche établissement dans Interface 2 | `/platform/schools/[id]` | `school_id` | Non | Fiche affichée / « Établissement introuvable » | `SCHOOL_VIEWED` | BP-SA1-001-K03 |
+| BP-SA1-001-D04 | Voir tous | ArrowRight | En-tête section tickets | Lien | `super_admin` | `platform.support.read` | Toujours | Toujours | Ouvre la liste complète des tickets support | `/platform/support` | Aucune | Non | Liste support affichée | — | BP-SA1-001-K04 |
+| BP-SA1-001-D05 | Précédent / Suivant | ChevronLeft/Right | Pagination tableau | Secondaire | `super_admin` | `platform.schools.read` | > 10 écoles | Page adjacente existante | Charge la page `page ± 1` | `/platform?page=...` | `page`, filtres actifs | Non | Page affichée | — | BP-SA1-001-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Filtres du tableau de bord (si présents)**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-SA1-001-FORM-001 |
-| Titre | Filtres du tableau de bord (si présents) |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module PIL-DAS-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | period | Période | Select | Filtres | Non | Non | Énuméré | — | — | période courante prédéfinie | — | Valeur supportée | — | « Période invalide » |
-| E2 | search | Recherche | Input texte | Filtres | Non | Non | Texte | 0 | 100 | — | — | Aucune restriction métier | Trim | — |
+Formulaire de filtrage uniquement (`BP-SA1-001-FORM-001`, méthode GET) :
+1. `schoolQuery` (Recherche école) : Input texte, placeholder « Nom, code ou ville », facultatif, max 100 caractères, trim.
+2. `schoolStatus` (Statut) : Select, options `Tous`, `draft` (Brouillon), `active` (Actif), `suspended` (Suspendu), `archived` (Archivé), valeur initiale `Tous`.
+Soumission : bouton `Filtrer` ou touche Entrée → met à jour les paramètres URL sans écriture en base.
 
 **F — Tableaux et listes**
+- **Tableau 1 — Établissements récents** (`schools`) : Colonnes `Code`, `Nom`, `Ville`, `Statut` (badge), `Action` (`Ouvrir`). Tri initial : `created_at` décroissant. Pagination : 10 lignes/page. État vide : « Aucun établissement enregistré ». Mobile : cartes empilées.
+- **Liste 2 — Tickets support ouverts** (`saas_support_tickets`) : Colonnes `Référence`, `Établissement`, `Sujet`, `Priorité` (badge), `Statut` (badge). Max 5 lignes. État vide : « Aucun ticket ouvert ».
+- **Liste 3 — Audit SaaS** (`audit_logs`, `domain = 'saas'`) : Colonnes `Date/Heure`, `Acteur`, `Action`. Max 15 lignes.
 
-**Tableau : Tableaux KPI et listes du dashboard**
+**G — Modales, panneaux et drawers**
+Aucune modale sur le tableau de bord SaaS (écran de pilotage et de navigation rapide ; les créations et éditions s'effectuent dans les écrans dédiés `/platform/prospects`, `/platform/agreements`, `/platform/subscriptions`, `/platform/schools`).
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `saas_dashboard` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Indicateur, valeur, évolution, période |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module PIL-DAS-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Confirmation ponctuelle (si action prévue)**
-
-Aucune modale métier obligatoire sur cette page. Toute confirmation ponctuelle prévue par une action propre du sous-module suit le contrat : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur.
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Arrivée depuis `/auth/login` (rôle `super_admin`) → `/platform`.
+- Clic sur une carte KPI → redirige vers la liste correspondante pré-filtrée.
+- Clic sur `Ouvrir` → `/platform/schools/[id]` (Interface 2).
+- Accès direct par un utilisateur non `super_admin` → redirection serveur vers `/school/dashboard`.
 
 **I — États et erreurs**
+- Chargement initial : squelettes des 4 KPI et des tableaux.
+- Aucun établissement : « Aucun établissement enregistré ».
+- Aucun résultat après filtrage : « Aucun établissement ne correspond à votre recherche » + lien réinitialisation.
+- Erreur serveur : « Impossible de charger les indicateurs SaaS » + bouton `Actualiser`.
+- Session expirée : redirection `/auth/login`.
+- Permission insuffisante : redirection `/school/dashboard` (aucune donnée SaaS exposée).
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `saas_dashboard` et entités liées de la section 17 pour PIL-DAS-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : super_admin — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `platform.platform.read` |
-| Permissions de création | `platform.platform.create` (si action prévue) |
-| Permissions de modification | `platform.platform.update` (si action prévue) |
-| Permissions d'annulation/suppression | `platform.platform.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `platform.platform.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Entités consultées : `schools`, `saas_subscriptions`, `saas_invoices`, `saas_support_tickets`, `audit_logs`, `platform_admins`, `profiles`.
+- Aucune donnée créée ou modifiée depuis cet écran.
+- Contrôle serveur obligatoire : `db.auth.getUser()` puis `db.rpc('is_platform_admin')` avant toute requête.
+- Isolation : aucune donnée scolaire interne (élèves, notes, finances d'école) n'est affichée sur le dashboard SaaS.
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (super_admin) | Accès à `/platform` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-SA1-001-K01 | `super_admin` authentifié, 12 écoles actives, 4 en essai, 184 500 MAD encaissés, 3 tickets ouverts | Accéder à `/platform` | Les 4 KPI affichent `12`, `4`, `184 500,00 MAD`, `3` ; les 3 listes s'affichent |
+| BP-SA1-001-K02 | Plusieurs écoles présentes | Saisir `Alpha` dans `schoolQuery` et cliquer `Filtrer` | Seules les écoles correspondantes s'affichent, `page=1` |
+| BP-SA1-001-K03 | Ligne `École Alpha` visible | Cliquer `Ouvrir` | Redirection vers `/platform/schools/[id]` |
+| BP-SA1-001-K04 | 3 tickets ouverts | Cliquer `Voir tous` | Redirection vers `/platform/support` |
+| BP-SA1-001-K05 | Utilisateur `owner` ou `teacher` | Accès direct à `/platform` | Redirection serveur vers `/school/dashboard`, zéro donnée SaaS |
+| BP-SA1-001-K06 | Écran 375 px | Ouvrir `/platform` | 4 KPI en grille 2×2, tableau transformé en cartes sans débordement horizontal |
 
 ---
 
@@ -9129,207 +9113,152 @@ Entités : saas_subscriptions, établissement, offre, accord commercial et audit
 **A — Identité et mission**
 - Identifiant : BP-SA1-010
 - Nom exact : Liste des encaissements SaaS
+- Titre de navigation : Encaissements
 - Route cible : `/platform/payments`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
+- Route existante : Action `recordSaasPayment` dans `/platform` `[EXISTANT]` ; route dédiée `/platform/payments` `[CIBLE]`
 - Espace : Super Admin Interface 1
 - Pôle : FIN (Finance scolaire et comptabilité)
-- Module : FIN-PAY-01
-- Sous-modules : FIN-PAY-01
-- Rôles autorisés : super_admin
-- Objectif : Gérer : Liste des encaissements SaaS — Dashboard → Encaissements. Périmètre limité aux données autorisées pour le(s) rôle(s) : super_admin.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Encaissements.
-- Point de sortie : Dashboard → Encaissements (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `saas_payments` et entités liées définies en section 17 pour le sous-module FIN-PAY-01.
-- Statut de spécification : DÉTAILLÉ.
+- Module : FIN-PAY (Encaissements)
+- Sous-modules : FIN-PAY-01 (Encaissements SaaS)
+- Rôles autorisés : `super_admin` (`is_platform_admin()`)
+- Rôles interdits : Tous les rôles groupe, établissement (`finance`, `owner`, etc.) et portails
+- Permission de lecture : `platform.payments.read` `[CIBLE]`
+- Permissions d'action : `platform.payments.create`, `platform.payments.export` `[CIBLE]`
+- Objectif métier : Consulter l'historique des encaissements SaaS payés par les établissements pour leurs abonnements et factures SaaS, et enregistrer de nouveaux paiements SaaS (virement, chèque, espèces, carte) rattachés à une facture `saas_invoices`.
+- Problème résolu : Centralise le suivi de la trésorerie SaaS de la plateforme, distinct de la comptabilité interne des écoles.
+- Prérequis : Utilisateur `super_admin` authentifié. Au moins une facture `saas_invoices` existante pour enregistrer un encaissement.
+- Point d'entrée : Menu latéral Interface 1 → `Encaissements`, ou clic sur KPI `Encaissements SaaS` depuis `/platform`.
+- Points de sortie : Fiche facture SaaS (`BP-SA1-009` `/platform/invoices/[id]`) ou retour `/platform`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MadrassaOS │ Interface 1 — SaaS │ Interface 2 │ Notifications │ Profil      │
+├──────────────────┬───────────────────────────────────────────────────────────┤
+│ MENU INT1        │ SaaS > Encaissements                                      │
+│                  │                                                           │
+│ Tableau de bord  │ Encaissements SaaS        [+ Enregistrer un paiement]     │
+│ Prospects        │ Suivi des règlements des factures SaaS                    │
+│ Accords          │                                                           │
+│ Abonnements      │ ┌──────────────────┐ ┌──────────────────┐ ┌─────────────┐ │
+│ Facturation SaaS │ │ Total encaissé   │ │ Ce mois          │ │ Nb reçus    │ │
+│ Encaissements ●  │ │ 184 500,00 MAD   │ │  24 000,00 MAD   │ │     42      │ │
+│ Offres & tarifs  │ └──────────────────┘ └──────────────────┘ └─────────────┘ │
+│ Support          │                                                           │
+│ Paramètres       │ Recherche [______________] École [Toutes ▼] Mode [Tous ▼] │
+│                  │ Période [Du JJ/MM/AAAA] [Au JJ/MM/AAAA] [Réinit.] [CSV]  │
+│                  │                                                           │
+│                  │ Référence │ Date       │ École       │ Facture │ Mode    │
+│                  │           │            │             │         │ Montant │
+│                  │ PAY-2026-42│17/12/2026 │ École Alpha │ INV-042 │ Virement│
+│                  │           │            │             │         │ 6 000 MAD│
+│                  │                                           [Voir facture] │
+│                  │ 1–20 sur 42                             [<] [1] [2] [>]  │
+└──────────────────┴───────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Super Admin Interface 1 | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Liste des encaissements SaaS                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Encaissements SaaS    Profil │
+├────────────────────────────────┤
+│ [+ Enregistrer un paiement]    │
+│                                │
+│ Total encaissé : 184 500 MAD   │
+│ Ce mois        :  24 000 MAD   │
+│ Nb reçus       : 42            │
+│                                │
+│ Recherche [__________________] │
+│ [Filtres]       [Exporter CSV] │
+│                                │
+│ ┌────────────────────────────┐ │
+│ │ PAY-2026-42 · 17/12/2026   │ │
+│ │ École Alpha · INV-042      │ │
+│ │ Virement · 6 000,00 MAD    │ │
+│ │             [Voir facture] │ │
+│ └────────────────────────────┘ │
+│ [Précédent] 1 / 3 [Suivant]    │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Liste des encaissements SaaS » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module FIN-PAY-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure SaaS commune.
+- C2 : Menu latéral Interface 1 (`Encaissements` actif).
+- C3 : En-tête : titre `Encaissements SaaS`, bouton `+ Enregistrer un paiement`.
+- C4 : 3 KPI :
+  - `KPI-SA1-010-01` — **Total encaissé** : `SUM(amount_cents) / 100` des paiements validés dans le périmètre filtré (MAD, 2 décimales).
+  - `KPI-SA1-010-02` — **Ce mois** : `SUM(amount_cents) / 100` du mois civil courant (MAD, 2 décimales).
+  - `KPI-SA1-010-03` — **Nombre de reçus** : `COUNT(saas_payments)` dans le périmètre filtré.
+- C5 : Barre de filtres : recherche (référence paiement, numéro facture, nom école), sélecteur École, sélecteur Mode (`Virement`, `Chèque`, `Espèces`, `Carte`), bornes de dates, `Réinitialiser`, `Exporter CSV`.
+- C6 : Tableau des encaissements + pagination (20 lignes/page).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | super_admin | `platform.payments.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Créer | Plus | Haut droite | Bouton primaire | super_admin | `platform.payments.create` | Si permission de création | Formulaire accessible | Ouverture de la modale ou de la page de création | Modale/page de création | Aucune | Non | Formulaire de création affiché | — | — | Aucune avant soumission | Non | `audit_logs` (CREATE_OPENED) | Bouton masqué + refus serveur |
-| D3 | Modifier | Éditer | Ligne du tableau | Bouton secondaire | super_admin | `platform.payments.update` | Si permission d'écriture | Enregistrement administrable | Ouverture de la modale de modification préremplie | Modale sur la même page | ID de l'enregistrement | Oui si modification non enregistrée | Enregistrement mis à jour | « Enregistrement mis à jour » | « Échec de la modification » | UPDATE sur `saas_payments` | Destinataire métier concerné | `audit_logs` (UPDATED) | Bouton masqué + refus serveur |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | super_admin | `platform.payments.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-sa1-010.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-SA1-010-D01 | + Enregistrer un paiement | Plus | Haut droite | Primaire | `super_admin` | `platform.payments.create` | Toujours | Au moins une facture impayée/partielle | Ouvre la modale G1 | Modale `BP-SA1-010-MODAL-001` | Aucune | Non | — | — | BP-SA1-010-K02 |
+| BP-SA1-010-D02 | Voir facture | FileText | Fin de ligne | Lien | `super_admin` | `platform.invoices.read` | Ligne présente | Facture liée existante | Ouvre la fiche facture SaaS | `/platform/invoices/[id]` | `invoice_id` | Non | Fiche affichée | `SAAS_INVOICE_VIEWED` | BP-SA1-010-K03 |
+| BP-SA1-010-D03 | Exporter CSV | Download | Barre filtres | Secondaire | `super_admin` | `platform.payments.export` | Données présentes | >= 1 ligne filtrée | Télécharge CSV UTF-8 des lignes filtrées | Téléchargement navigateur | Filtres actifs | Non | « Export terminé » / « Échec de l'export » | `SAAS_PAYMENTS_EXPORTED` | BP-SA1-010-K04 |
+| BP-SA1-010-D04 | Enregistrer | Check | Modale G1 bas droite | Primaire | `super_admin` | `platform.payments.create` | Modale ouverte | Formulaire valide, pas de requête active | Exécute `recordSaasPayment` transactionnellement | Ferme G1, recharge liste | `invoice_id`, `amount_cents`, `payment_method`, `paid_at`, `reference` | Non | « Paiement enregistré » / « Échec de l'enregistrement » | `SAAS_PAYMENT_RECORDED` | BP-SA1-010-K02 |
+| BP-SA1-010-D05 | Annuler | X | Modale G1 bas gauche | Secondaire | `super_admin` | `platform.payments.create` | Modale ouverte | Toujours | Ferme G1 sans écriture (confirmation si modifié) | `/platform/payments` | Aucune | Si modifié | — | — | BP-SA1-010-K05 |
 
 **E — Formulaires**
-
-**Formulaire : Créer / modifier un enregistrement**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-SA1-010-FORM-001 |
-| Titre | Créer / modifier un enregistrement |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module FIN-PAY-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module FIN-PAY-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-SA1-010-FORM-001` — Enregistrer un paiement SaaS** (dans modale G1) :
+1. `invoice_id` (Facture SaaS *) : Select searchable, options = factures `saas_invoices` avec reste à payer > 0 (`status IN ('issued', 'partial', 'overdue')`), obligatoire. Erreur : « Sélectionnez une facture valide ».
+2. `amount` (Montant encaissé en MAD *) : Input décimal, obligatoire, `> 0` et `<= reste_a_payer` de la facture, 2 décimales. Stocké en `amount_cents` (entier). Erreur : « Le montant doit être compris entre 0,01 et le reste dû ».
+3. `payment_method` (Mode de paiement *) : Select (`bank_transfer` Virement, `check` Chèque, `cash` Espèces, `card` Carte), obligatoire.
+4. `paid_at` (Date du paiement *) : Input date, défaut = date du jour, obligatoire, `<= aujourd'hui`.
+5. `reference` (Référence bancaire / bordereau) : Input texte, facultatif (obligatoire si mode `bank_transfer` ou `check`), max 100 caractères, trim.
 
 **F — Tableaux et listes**
+- **Tableau `saas_payments`** : Colonnes `Référence`, `Date`, `École`, `Facture` (numéro), `Mode`, `Montant (MAD)`, `Actions` (`Voir facture`). Tri initial : `paid_at` décroissant. Pagination : 20 lignes/page (options 20/50/100). État vide : « Aucun encaissement SaaS enregistré ».
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-SA1-010-MODAL-001` — Enregistrer un paiement SaaS** :
+```text
+┌──────────────────────────────────────────┐
+│ Enregistrer un paiement SaaS         [X] │
+├──────────────────────────────────────────┤
+│ Facture SaaS *                           │
+│ [INV-042 — École Alpha (Reste: 6 000) ▼] │
+│ Montant (MAD) *   [6000.00             ] │
+│ Mode *            [Virement           ▼] │
+│ Date paiement *   [17/12/2026        📅] │
+│ Référence         [VIR-2026-998        ] │
+├──────────────────────────────────────────┤
+│                  [Annuler] [Enregistrer] │
+└──────────────────────────────────────────┘
+```
+Mobile : plein écran, champs empilés, pied fixe. Focus initial sur `Facture SaaS`, Échap = Annuler.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `saas_payments` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module FIN-PAY-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Modale de création / modification**
-
-| Identifiant | BP-SA1-010-MODAL-001 |
-|----------|--------|
-| Déclencheur | Bouton de création ou de modification (section D) |
-| Titre | Créer / modifier un enregistrement |
-| Dimensions relatives | 560 px sur desktop, plein écran sur mobile |
-| Contenu | Formulaire BP-SA1-010-FORM-001 (section E) |
-| Champs | Voir section E |
-| Texte d'aide | Saisie contrôlée côté client et côté serveur ; les valeurs inconnues sont rejetées, jamais inventées. |
-| Boutons | Annuler (secondaire, gauche), Enregistrer (primaire, droite) |
-| Position des boutons | Bas de la modale, alignés à droite |
-| Validation | Client (requis/format) puis serveur (règles métier, permissions, unicité) |
-| Confirmation | Oui avant suppression et avant fermeture avec saisie non enregistrée |
-| Annulation | Fermeture sans écriture |
-| Fermeture | [X] ou Échap, avec confirmation si saisie modifiée |
-| Échap | Même comportement que « Annuler » |
-| Gestion du focus | Focus sur le premier champ à l'ouverture ; restitution au déclencheur à la fermeture |
-| Modifications non enregistrées | Alerte explicite avant perte de saisie |
-| Résultat | Écriture serveur confirmée avant tout message de succès |
-| Erreurs | Message sous le champ concerné + résumé en tête de formulaire |
-| Wireframe desktop : | Voir section B |
-| Wireframe mobile : | Vue empilée plein écran, mêmes champs dans le même ordre |
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Liste → `Voir facture` → `/platform/invoices/[id]`.
+- `+ Enregistrer un paiement` → G1 → succès → recharge `/platform/payments` avec KPI mis à jour.
 
 **I — États et erreurs**
+- Chargement : squelettes 3 KPI + tableau.
+- Vide : « Aucun encaissement SaaS enregistré ».
+- Filtre vide : « Aucun encaissement ne correspond aux filtres » + `Réinitialiser`.
+- Montant > reste dû : « Le montant dépasse le reste à payer de la facture », aucune écriture.
+- Double soumission : bouton `Enregistrer` désactivé pendant la requête.
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `saas_payments` et entités liées de la section 17 pour FIN-PAY-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : super_admin — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `platform.payments.read` |
-| Permissions de création | `platform.payments.create` (si action prévue) |
-| Permissions de modification | `platform.payments.update` (si action prévue) |
-| Permissions d'annulation/suppression | `platform.payments.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `platform.payments.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Entités : `saas_payments` (INSERT), `saas_invoices` (UPDATE `paid_cents`, `status`), `audit_logs` (INSERT `SAAS_PAYMENT_RECORDED`).
+- Transaction atomique côté serveur : mise à jour de `saas_invoices.paid_cents` et passage de `status` à `partial` ou `paid` dans la même transaction.
+- Contrôle : `is_platform_admin()` obligatoire côté serveur.
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (super_admin) | Accès à `/platform/payments` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-SA1-010-K01 | `super_admin` connecté, 42 paiements | Ouvrir `/platform/payments` | KPI et 20 premières lignes affichés |
+| BP-SA1-010-K02 | Facture `INV-042` avec reste dû 6 000 MAD | Enregistrer un paiement de 6 000 MAD | Paiement créé, `paid_cents` mis à jour, facture passe à `paid`, audit enregistré |
+| BP-SA1-010-K03 | Ligne `PAY-2026-42` | Cliquer `Voir facture` | Redirection vers `/platform/invoices/[id]` |
+| BP-SA1-010-K04 | Filtre mode `Virement` actif | Cliquer `Exporter CSV` | CSV téléchargé contenant uniquement les virements |
+| BP-SA1-010-K05 | Montant saisi > reste dû | Cliquer `Enregistrer` | Erreur de validation affichée, zéro écriture en base |
+| BP-SA1-010-K06 | Utilisateur `finance` d'une école | Accès direct `/platform/payments` | Refus serveur, redirection `/school/dashboard` |
 
 ---
 
@@ -9338,207 +9267,121 @@ Règle commune : un bouton masqué ne suffit jamais — chaque action est revér
 **A — Identité et mission**
 - Identifiant : BP-SA1-011
 - Nom exact : Catalogue des offres
-- Route cible : `/platform/offers`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
+- Titre de navigation : Offres & tarifs
+- Route cible : `/platform/plans`
+- Route existante : Actions `createSaasPlan` / `toggleSaasPlanActive` dans `/platform` `[EXISTANT]` ; route dédiée `/platform/plans` `[CIBLE]`
 - Espace : Super Admin Interface 1
-- Pôle : GOV (Gouvernance et administration)
-- Module : GOV-EST-01
-- Sous-modules : GOV-EST-01
-- Rôles autorisés : super_admin
-- Objectif : Gérer : Catalogue des offres — Dashboard → Offres. Périmètre limité aux données autorisées pour le(s) rôle(s) : super_admin.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Offres.
-- Point de sortie : Dashboard → Offres (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `saas_offers` et entités liées définies en section 17 pour le sous-module GOV-EST-01.
-- Statut de spécification : DÉTAILLÉ.
+- Pôle : FIN (Finance scolaire et comptabilité)
+- Module : FIN-FEE (Tarifs et frais)
+- Sous-modules : FIN-FEE-01 (Catalogue des offres SaaS)
+- Rôles autorisés : `super_admin` (`is_platform_admin()`)
+- Rôles interdits : Tous les rôles groupe, établissement et portails
+- Permission de lecture : `platform.plans.read` `[CIBLE]`
+- Permissions d'action : `platform.plans.create`, `platform.plans.update` `[CIBLE]`
+- Objectif métier : Gérer le catalogue des offres commerciales SaaS (`saas_plans`) : tarif en MAD, cycle de facturation (mensuel/annuel), plafond d'élèves, caractère essai (`is_trial_plan`), modules inclus (`M01`–`M14`), et activation/désactivation commerciale.
+- Problème résolu : Permet de standardiser les plans tarifaires proposés aux prospects et établissements sans coder les prix en dur.
+- Prérequis : Utilisateur `super_admin` authentifié.
+- Point d'entrée : Menu latéral Interface 1 → `Offres & tarifs`.
+- Points de sortie : Fiche offre (`BP-SA1-012` `/platform/plans/[id]`) ou retour `/platform`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MadrassaOS │ Interface 1 — SaaS │ Interface 2 │ Notifications │ Profil      │
+├──────────────────┬───────────────────────────────────────────────────────────┤
+│ MENU INT1        │ SaaS > Offres & tarifs                                    │
+│                  │                                                           │
+│ Tableau de bord  │ Catalogue des offres SaaS              [+ Nouvelle offre] │
+│ Prospects        │ Plans commerciaux et modules inclus (M01–M14)             │
+│ Accords          │                                                           │
+│ Abonnements      │ ┌──────────────┐ ┌──────────────┐ ┌──────────────────┐   │
+│ Facturation SaaS │ │ Offres actif │ │ Offres essai │ │ Abonnements liés │   │
+│ Encaissements    │ │      4       │ │      1       │ │       15         │   │
+│ Offres & tarifs ●│ └──────────────┘ └──────────────┘ └──────────────────┘   │
+│ Support          │                                                           │
+│ Paramètres       │ Recherche [______________] Statut [Toutes ▼] [Réinit.]    │
+│                  │                                                           │
+│                  │ Code    │ Nom       │ Tarif      │ Cycle   │ Max él. │ Actif│
+│                  │ TRIAL   │ Découverte│     0 MAD  │ 1 mois  │ 50      │ Oui  │
+│                  │ STD-AN  │ Standard  │ 12 000 MAD │ 12 mois │ 500     │ Oui  │
+│                  │                                       [Voir] [Désactiver] │
+└──────────────────┴───────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Super Admin Interface 1 | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Catalogue des offres                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Offres & tarifs       Profil │
+├────────────────────────────────┤
+│ [+ Nouvelle offre]             │
+│ Actives : 4 | Essai : 1        │
+│ Recherche [__________________] │
+│                                │
+│ ┌────────────────────────────┐ │
+│ │ STD-AN — Standard          │ │
+│ │ 12 000,00 MAD / 12 mois    │ │
+│ │ Max 500 élèves · Actif     │ │
+│ │        [Voir] [Désactiver] │ │
+│ └────────────────────────────┘ │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Catalogue des offres » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module GOV-EST-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure SaaS commune.
+- C2 : Menu latéral Interface 1 (`Offres & tarifs` actif).
+- C3 : En-tête : titre `Catalogue des offres SaaS`, bouton `+ Nouvelle offre`.
+- C4 : 3 KPI : Offres actives (`COUNT(saas_plans) WHERE is_active`), Offres essai (`COUNT WHERE is_trial_plan`), Abonnements liés (`COUNT(saas_subscriptions)`).
+- C5 : Recherche par code/nom + filtre statut (`Toutes`, `Actives`, `Inactives`).
+- C6 : Tableau des offres.
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | super_admin | `platform.offers.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Créer | Plus | Haut droite | Bouton primaire | super_admin | `platform.offers.create` | Si permission de création | Formulaire accessible | Ouverture de la modale ou de la page de création | Modale/page de création | Aucune | Non | Formulaire de création affiché | — | — | Aucune avant soumission | Non | `audit_logs` (CREATE_OPENED) | Bouton masqué + refus serveur |
-| D3 | Modifier | Éditer | Ligne du tableau | Bouton secondaire | super_admin | `platform.offers.update` | Si permission d'écriture | Enregistrement administrable | Ouverture de la modale de modification préremplie | Modale sur la même page | ID de l'enregistrement | Oui si modification non enregistrée | Enregistrement mis à jour | « Enregistrement mis à jour » | « Échec de la modification » | UPDATE sur `saas_offers` | Destinataire métier concerné | `audit_logs` (UPDATED) | Bouton masqué + refus serveur |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | super_admin | `platform.offers.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-sa1-011.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-SA1-011-D01 | + Nouvelle offre | Plus | Haut droite | Primaire | `super_admin` | `platform.plans.create` | Toujours | Toujours | Ouvre modale G1 | Modale `BP-SA1-011-MODAL-001` | Aucune | Non | — | — | BP-SA1-011-K02 |
+| BP-SA1-011-D02 | Voir | Eye | Fin de ligne | Lien | `super_admin` | `platform.plans.read` | Ligne présente | Offre existante | Ouvre fiche offre | `/platform/plans/[id]` | `plan_id` | Non | Fiche affichée | — | BP-SA1-011-K03 |
+| BP-SA1-011-D03 | Activer / Désactiver | Power | Fin de ligne | Secondaire | `super_admin` | `platform.plans.update` | Ligne présente | Offre existante | Exécute `toggleSaasPlanActive` | Recharge `/platform/plans` | `plan_id`, `is_active` | Oui si désactivation | « Offre mise à jour » / « Échec » | `SAAS_PLAN_TOGGLED` | BP-SA1-011-K04 |
+| BP-SA1-011-D04 | Enregistrer | Check | Modale G1 | Primaire | `super_admin` | `platform.plans.create` | Modale ouverte | Formulaire valide | Exécute `createSaasPlan` | Ferme G1, recharge liste | Champs FORM-001 | Non | « Offre créée » / « Code déjà utilisé » | `SAAS_PLAN_CREATED` | BP-SA1-011-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Créer / modifier un enregistrement**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-SA1-011-FORM-001 |
-| Titre | Créer / modifier un enregistrement |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module GOV-EST-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module GOV-EST-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-SA1-011-FORM-001` — Nouvelle offre SaaS** (modale G1) :
+1. `code` (Code offre *) : Input texte, majuscules/chiffres/tirets, 2–30 car., unique.
+2. `name` (Nom commercial *) : Input texte, 3–100 car., obligatoire.
+3. `price` (Tarif en MAD *) : Input décimal `>= 0`, 2 décimales, stocké en `price_cents`.
+4. `billing_cycle_months` (Cycle en mois *) : Select (`1`, `3`, `6`, `12`).
+5. `max_students` (Plafond élèves *) : Input entier `>= 1`.
+6. `is_trial_plan` (Offre d'essai) : Case à cocher, défaut `false`.
+7. `included_modules` (Modules inclus M01–M14) : Cases à cocher multiples (`M01`..`M14`).
 
 **F — Tableaux et listes**
+- **Tableau `saas_plans`** : Colonnes `Code`, `Nom`, `Tarif (MAD)`, `Cycle`, `Max élèves`, `Essai`, `Statut` (badge `Actif`/`Inactif`), `Actions` (`Voir`, `Activer/Désactiver`). Tri initial : `price_cents` croissant.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-SA1-011-MODAL-001` — Nouvelle offre SaaS** : 600 px desktop, plein écran mobile, contient les 7 champs de `FORM-001`, boutons `Annuler` et `Enregistrer`. Focus sur `code`, Échap = Annuler.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `saas_offers` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module GOV-EST-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Modale de création / modification**
-
-| Identifiant | BP-SA1-011-MODAL-001 |
-|----------|--------|
-| Déclencheur | Bouton de création ou de modification (section D) |
-| Titre | Créer / modifier un enregistrement |
-| Dimensions relatives | 560 px sur desktop, plein écran sur mobile |
-| Contenu | Formulaire BP-SA1-011-FORM-001 (section E) |
-| Champs | Voir section E |
-| Texte d'aide | Saisie contrôlée côté client et côté serveur ; les valeurs inconnues sont rejetées, jamais inventées. |
-| Boutons | Annuler (secondaire, gauche), Enregistrer (primaire, droite) |
-| Position des boutons | Bas de la modale, alignés à droite |
-| Validation | Client (requis/format) puis serveur (règles métier, permissions, unicité) |
-| Confirmation | Oui avant suppression et avant fermeture avec saisie non enregistrée |
-| Annulation | Fermeture sans écriture |
-| Fermeture | [X] ou Échap, avec confirmation si saisie modifiée |
-| Échap | Même comportement que « Annuler » |
-| Gestion du focus | Focus sur le premier champ à l'ouverture ; restitution au déclencheur à la fermeture |
-| Modifications non enregistrées | Alerte explicite avant perte de saisie |
-| Résultat | Écriture serveur confirmée avant tout message de succès |
-| Erreurs | Message sous le champ concerné + résumé en tête de formulaire |
-| Wireframe desktop : | Voir section B |
-| Wireframe mobile : | Vue empilée plein écran, mêmes champs dans le même ordre |
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Liste → `Voir` → `/platform/plans/[id]`.
+- Désactiver une offre n'annule pas les abonnements déjà souscrits, mais empêche toute nouvelle souscription à cette offre.
 
 **I — États et erreurs**
+- Vide : « Aucune offre configurée ».
+- Code dupliqué : « Ce code d'offre existe déjà ».
+- Erreur serveur : « Impossible de charger le catalogue des offres ».
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `saas_offers` et entités liées de la section 17 pour GOV-EST-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : super_admin — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `platform.offers.read` |
-| Permissions de création | `platform.offers.create` (si action prévue) |
-| Permissions de modification | `platform.offers.update` (si action prévue) |
-| Permissions d'annulation/suppression | `platform.offers.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `platform.offers.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Entités : `saas_plans` (SELECT, INSERT, UPDATE `is_active`), `saas_subscriptions` (COUNT), `audit_logs`.
+- Contrôle : `is_platform_admin()` obligatoire.
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (super_admin) | Accès à `/platform/offers` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-SA1-011-K01 | `super_admin` connecté | Ouvrir `/platform/plans` | Catalogue affiché trié par tarif croissant |
+| BP-SA1-011-K02 | Code `PRO-AN` inexistant | Créer offre `PRO-AN` à 24 000 MAD / 12 mois | Offre créée, visible dans le tableau, audit enregistré |
+| BP-SA1-011-K03 | Ligne `STD-AN` | Cliquer `Voir` | Redirection vers `/platform/plans/[id]` |
+| BP-SA1-011-K04 | Offre `STD-AN` active | Cliquer `Désactiver` et confirmer | Statut passe à `Inactif`, abonnements existants inchangés |
 
 ---
 
@@ -9546,208 +9389,112 @@ Règle commune : un bouton masqué ne suffit jamais — chaque action est revér
 
 **A — Identité et mission**
 - Identifiant : BP-SA1-012
-- Nom exact : Fiche offre
-- Route cible : `/platform/offers/[id]`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
+- Nom exact : Fiche offre SaaS
+- Titre de navigation : Fiche offre
+- Route cible : `/platform/plans/[id]`
+- Route existante : `[CIBLE]` (données `saas_plans` et action `toggleSaasPlanActive` `[EXISTANT]`)
 - Espace : Super Admin Interface 1
-- Pôle : GOV (Gouvernance et administration)
-- Module : GOV-EST-01
-- Sous-modules : GOV-EST-01
-- Rôles autorisés : super_admin
-- Objectif : Consulter et modifier : Fiche offre — Offres → Fiche. Périmètre limité aux données autorisées pour le(s) rôle(s) : super_admin.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Offres → Fiche.
-- Point de sortie : Offres → Fiche (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `saas_offers` et entités liées définies en section 17 pour le sous-module GOV-EST-01.
-- Statut de spécification : DÉTAILLÉ.
+- Pôle : FIN (Finance scolaire et comptabilité)
+- Module : FIN-FEE (Tarifs et frais)
+- Sous-modules : FIN-FEE-01 (Catalogue des offres SaaS)
+- Rôles autorisés : `super_admin`
+- Rôles interdits : Tous les autres rôles
+- Permission de lecture : `platform.plans.read` `[CIBLE]`
+- Permissions d'action : `platform.plans.update` `[CIBLE]`
+- Objectif métier : Consulter et modifier les caractéristiques d'une offre SaaS (`saas_plans`), visualiser les modules inclus (`M01`–`M14`) et la liste des abonnements actifs liés à cette offre.
+- Prérequis : `super_admin` authentifié, `plan_id` valide dans `saas_plans`.
+- Point d'entrée : Clic `Voir` sur `BP-SA1-011` (`/platform/plans`).
+- Points de sortie : Retour `/platform/plans` ou fiche abonnement `BP-SA1-007` (`/platform/subscriptions/[id]`).
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MadrassaOS │ Interface 1 — SaaS │ Interface 2 │ Notifications │ Profil      │
+├──────────────────┬───────────────────────────────────────────────────────────┤
+│ MENU INT1        │ SaaS > Offres & tarifs > Standard (STD-AN)                │
+│                  │                                                           │
+│ Offres & tarifs ●│ Standard (STD-AN)          [Modifier] [Désactiver]        │
+│                  │ Statut : Actif · Cycle : 12 mois · Tarif : 12 000,00 MAD  │
+│                  │                                                           │
+│                  │ Modules inclus (14)                                       │
+│                  │ [✓] M01 Élèves  [✓] M02 Admissions  [✓] M03 Pédagogie ... │
+│                  │                                                           │
+│                  │ Abonnements associés (8)                                  │
+│                  │ École        │ Début      │ Fin        │ Statut │ Action  │
+│                  │ École Alpha  │ 01/09/2026 │ 31/08/2027 │ Actif  │ [Voir]  │
+└──────────────────┴───────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Super Admin Interface 1 | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Fiche offre                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Champ, valeur, statut, date de mise à jour                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ← Fiche offre           Profil │
+├────────────────────────────────┤
+│ Standard (STD-AN) · Actif      │
+│ 12 000,00 MAD / 12 mois        │
+│ Max 500 élèves                 │
+│ [Modifier]       [Désactiver]  │
+│                                │
+│ Modules inclus (14)            │
+│ • M01 Élèves & familles        │
+│ • M02 Admissions               │
+│                                │
+│ Abonnements associés (8)       │
+│ ┌────────────────────────────┐ │
+│ │ École Alpha · Actif        │ │
+│ │ 01/09/2026 → 31/08/2027    │ │
+│ │                     [Voir] │ │
+│ └────────────────────────────┘ │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Fiche offre » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module GOV-EST-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Champ, valeur, statut, date de mise à jour | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure SaaS commune.
+- C2 : Menu latéral Interface 1 (`Offres & tarifs` actif).
+- C3 : En-tête fiche : code, nom, badge statut (`Actif`/`Inactif`), boutons `Modifier` et `Activer/Désactiver`.
+- C4 : Bloc caractéristiques : tarif (`MAD`), cycle (`mois`), plafond élèves, indicateur essai.
+- C5 : Grille des modules `M01`–`M14` inclus.
+- C6 : Tableau des abonnements `saas_subscriptions` rattachés.
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | super_admin | `platform.detail.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Modifier | Éditer | Fiche, zone actions | Bouton secondaire | super_admin | `platform.detail.update` | Si permission d'écriture | Enregistrement administrable | Ouverture de la modale de modification préremplie | Modale sur la même page | ID de l'enregistrement | Oui si modification non enregistrée | Enregistrement mis à jour | « Enregistrement mis à jour » | « Échec de la modification » | UPDATE sur `saas_offers` | Destinataire métier concerné | `audit_logs` (DETAIL_UPDATED) | Bouton masqué + refus serveur |
-| D3 | Supprimer / archiver | Corbeille | Fiche, zone actions | Bouton secondaire rouge | super_admin | `platform.detail.delete` | Si permission de suppression | Statut supprimable | Modale de confirmation puis suppression ou archivage selon la règle métier | Liste parente | ID de l'enregistrement | Oui | Enregistrement supprimé/archivé | « Suppression effectuée » | « Échec de la suppression » | DELETE/UPDATE statut sur `saas_offers` | Destinataire métier concerné | `audit_logs` (DETAIL_DELETED) | Bouton masqué + refus serveur |
-| D4 | Retour | Flèche retour | Bas de fiche | Lien | super_admin | `platform.detail.read` | Toujours | — | Retour à la liste parente | Page parente (`Offres → Fiche`) | Aucune | Non | Liste parente affichée | — | — | Aucune | Non | `audit_logs` (DETAIL_VIEWED) | — |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-SA1-012-D01 | Modifier | Edit | Haut droite | Secondaire | `super_admin` | `platform.plans.update` | Toujours | Offre existante | Ouvre modale édition G1 | Modale `BP-SA1-012-MODAL-001` | `plan_id` | Non | « Offre mise à jour » / « Échec » | `SAAS_PLAN_UPDATED` | BP-SA1-012-K02 |
+| BP-SA1-012-D02 | Activer / Désactiver | Power | Haut droite | Danger/Secondaire | `super_admin` | `platform.plans.update` | Toujours | Offre existante | Bascule `is_active` | Recharge fiche | `plan_id` | Oui si désactivation | « Statut mis à jour » | `SAAS_PLAN_TOGGLED` | BP-SA1-012-K03 |
+| BP-SA1-012-D03 | Voir | Eye | Ligne abonnement | Lien | `super_admin` | `platform.subscriptions.read` | Ligne présente | Abonnement existant | Ouvre fiche abonnement | `/platform/subscriptions/[id]` | `subscription_id` | Non | Fiche affichée | — | BP-SA1-012-K04 |
 
 **E — Formulaires**
-
-**Formulaire : Créer / modifier un enregistrement**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-SA1-012-FORM-001 |
-| Titre | Créer / modifier un enregistrement |
-| Mode | Modification |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module GOV-EST-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module GOV-EST-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-SA1-012-FORM-001` — Modifier l'offre** : mêmes champs que `BP-SA1-011-FORM-001`, avec `code` en lecture seule si au moins 1 abonnement est lié.
 
 **F — Tableaux et listes**
+- **Tableau Abonnements associés** : `École`, `Début`, `Fin`, `Statut`, `Action` (`Voir`). État vide : « Aucun abonnement souscrit sur cette offre ».
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-SA1-012-MODAL-001` — Modifier l'offre** : 600 px desktop, plein écran mobile, boutons `Annuler` / `Enregistrer`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `saas_offers` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Champ, valeur, statut, date de mise à jour |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module GOV-EST-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Modale de création / modification**
-
-| Identifiant | BP-SA1-012-MODAL-001 |
-|----------|--------|
-| Déclencheur | Bouton de création ou de modification (section D) |
-| Titre | Créer / modifier un enregistrement |
-| Dimensions relatives | 560 px sur desktop, plein écran sur mobile |
-| Contenu | Formulaire BP-SA1-012-FORM-001 (section E) |
-| Champs | Voir section E |
-| Texte d'aide | Saisie contrôlée côté client et côté serveur ; les valeurs inconnues sont rejetées, jamais inventées. |
-| Boutons | Annuler (secondaire, gauche), Enregistrer (primaire, droite) |
-| Position des boutons | Bas de la modale, alignés à droite |
-| Validation | Client (requis/format) puis serveur (règles métier, permissions, unicité) |
-| Confirmation | Oui avant suppression et avant fermeture avec saisie non enregistrée |
-| Annulation | Fermeture sans écriture |
-| Fermeture | [X] ou Échap, avec confirmation si saisie modifiée |
-| Échap | Même comportement que « Annuler » |
-| Gestion du focus | Focus sur le premier champ à l'ouverture ; restitution au déclencheur à la fermeture |
-| Modifications non enregistrées | Alerte explicite avant perte de saisie |
-| Résultat | Écriture serveur confirmée avant tout message de succès |
-| Erreurs | Message sous le champ concerné + résumé en tête de formulaire |
-| Wireframe desktop : | Voir section B |
-| Wireframe mobile : | Vue empilée plein écran, mêmes champs dans le même ordre |
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Fil d'Ariane `Offres & tarifs` → `/platform/plans`.
+- `Voir` sur un abonnement → `/platform/subscriptions/[id]`.
 
 **I — États et erreurs**
+- Offre introuvable (ID invalide) : « Offre introuvable » + bouton `Retour au catalogue`.
+- Erreur serveur : « Impossible de charger l'offre ».
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `saas_offers` et entités liées de la section 17 pour GOV-EST-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : super_admin — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `platform.detail.read` |
-| Permissions de création | `platform.detail.create` (si action prévue) |
-| Permissions de modification | `platform.detail.update` (si action prévue) |
-| Permissions d'annulation/suppression | `platform.detail.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `platform.detail.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Entités : `saas_plans`, `saas_subscriptions`, `schools`, `audit_logs`.
+- Contrôle : `is_platform_admin()` obligatoire.
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (super_admin) | Accès à `/platform/offers/[id]` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-SA1-012-K01 | Offre `STD-AN` existante | Ouvrir `/platform/plans/[id]` | Détails, modules et abonnements associés affichés |
+| BP-SA1-012-K02 | Offre `STD-AN` | Modifier le plafond à 600 élèves et enregistrer | Valeur persistée, audit enregistré |
+| BP-SA1-012-K03 | Offre active | Cliquer `Désactiver` et confirmer | Statut passe à `Inactif` |
+| BP-SA1-012-K04 | Abonnement listé | Cliquer `Voir` | Redirection vers `/platform/subscriptions/[id]` |
 
 ---
 
@@ -9755,208 +9502,110 @@ Règle commune : un bouton masqué ne suffit jamais — chaque action est revér
 
 **A — Identité et mission**
 - Identifiant : BP-SA1-013
-- Nom exact : Tickets support
+- Nom exact : Tickets support SaaS
+- Titre de navigation : Support
 - Route cible : `/platform/support`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
+- Route existante : Action `updateSupportTicketStatus` dans `/platform` `[EXISTANT]` ; route dédiée `/platform/support` `[CIBLE]`
 - Espace : Super Admin Interface 1
 - Pôle : COM (Communication et portails)
-- Module : COM-MSG-01
-- Sous-modules : COM-MSG-01
-- Rôles autorisés : super_admin
-- Objectif : Gérer : Tickets support — Dashboard → Support. Périmètre limité aux données autorisées pour le(s) rôle(s) : super_admin.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Support.
-- Point de sortie : Dashboard → Support (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `saas_support` et entités liées définies en section 17 pour le sous-module COM-MSG-01.
-- Statut de spécification : DÉTAILLÉ.
+- Module : COM-MSG (Messagerie)
+- Sous-modules : COM-MSG-01 (Support plateforme SaaS)
+- Rôles autorisés : `super_admin`
+- Rôles interdits : Tous les rôles groupe, établissement et portails
+- Permission de lecture : `platform.support.read` `[CIBLE]`
+- Permissions d'action : `platform.support.update`, `platform.support.export` `[CIBLE]`
+- Objectif métier : Suivre, filtrer, prioriser et traiter les tickets d'assistance soumis par les établissements (`saas_support_tickets`).
+- Prérequis : `super_admin` authentifié.
+- Point d'entrée : Menu latéral Interface 1 → `Support`, ou lien `Voir tous` depuis `/platform`.
+- Points de sortie : Fiche ticket (`BP-SA1-014` `/platform/support/[id]`).
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MadrassaOS │ Interface 1 — SaaS │ Interface 2 │ Notifications │ Profil      │
+├──────────────────┬───────────────────────────────────────────────────────────┤
+│ MENU INT1        │ SaaS > Support                                            │
+│                  │                                                           │
+│ Tableau de bord  │ Tickets support SaaS                     [Exporter CSV]   │
+│ ...              │ Demandes d'assistance des établissements                  │
+│ Support ●        │                                                           │
+│ Paramètres       │ [Ouverts : 3] [En cours : 2] [Résolus : 18] [Urgents : 1] │
+│                  │                                                           │
+│                  │ Recherche [____________] École [Toutes ▼] Priorité [T. ▼] │
+│                  │ Statut [Tous ▼]                            [Réinitialiser]│
+│                  │                                                           │
+│                  │ Réf    │ École       │ Sujet          │ Priorité │ Statut │
+│                  │ #T-104 │ École Alpha │ Facturation    │ Haute    │ Ouvert │
+│                  │                                            [Voir] [Traiter]│
+│                  │ 1–20 sur 23                              [<] [1] [2] [>]  │
+└──────────────────┴───────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Super Admin Interface 1 | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Tickets support                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Identifiant, nom, statut, date de mise à jour, actions                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Support SaaS          Profil │
+├────────────────────────────────┤
+│ Ouverts: 3 | En cours: 2       │
+│ Résolus: 18 | Urgents: 1       │
+│ Recherche [__________________] │
+│ [Filtres]       [Exporter CSV] │
+│                                │
+│ ┌────────────────────────────┐ │
+│ │ #T-104 · École Alpha       │ │
+│ │ Facturation · Haute        │ │
+│ │ Statut : Ouvert            │ │
+│ │           [Voir] [Traiter] │ │
+│ └────────────────────────────┘ │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Tickets support » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module COM-MSG-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Identifiant, nom, statut, date de mise à jour, actions | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure SaaS commune.
+- C2 : Menu latéral Interface 1 (`Support` actif).
+- C3 : En-tête : titre `Tickets support SaaS`, bouton `Exporter CSV`.
+- C4 : 4 KPI : Ouverts (`open`), En cours (`in_progress`), Résolus (`resolved`), Urgents (`priority = 'urgent'` et non résolus).
+- C5 : Filtres : recherche (sujet, référence, école), École, Priorité (`low`, `medium`, `high`, `urgent`), Statut (`open`, `in_progress`, `resolved`, `closed`).
+- C6 : Tableau des tickets + pagination (20/page).
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | super_admin | `platform.support.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Créer | Plus | Haut droite | Bouton primaire | super_admin | `platform.support.create` | Si permission de création | Formulaire accessible | Ouverture de la modale ou de la page de création | Modale/page de création | Aucune | Non | Formulaire de création affiché | — | — | Aucune avant soumission | Non | `audit_logs` (CREATE_OPENED) | Bouton masqué + refus serveur |
-| D3 | Modifier | Éditer | Ligne du tableau | Bouton secondaire | super_admin | `platform.support.update` | Si permission d'écriture | Enregistrement administrable | Ouverture de la modale de modification préremplie | Modale sur la même page | ID de l'enregistrement | Oui si modification non enregistrée | Enregistrement mis à jour | « Enregistrement mis à jour » | « Échec de la modification » | UPDATE sur `saas_support` | Destinataire métier concerné | `audit_logs` (UPDATED) | Bouton masqué + refus serveur |
-| D4 | Exporter CSV | Download | Haut droite | Bouton secondaire | super_admin | `platform.support.export` | Si permission d'export et données présentes | Données filtrées présentes | Génération CSV avec les filtres appliqués (PII exclue sauf permission explicite) | Téléchargement navigateur | Filtres appliqués | Non | Fichier `bp-sa1-013.csv` téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | `audit_logs` (EXPORTED) | Bouton masqué + refus serveur |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-SA1-013-D01 | Voir | Eye | Fin de ligne | Lien | `super_admin` | `platform.support.read` | Ligne présente | Ticket existant | Ouvre fiche ticket | `/platform/support/[id]` | `ticket_id` | Non | Fiche affichée | — | BP-SA1-013-K02 |
+| BP-SA1-013-D02 | Traiter | Play | Fin de ligne | Secondaire | `super_admin` | `platform.support.update` | Statut `open` | Ticket existant | Passe statut à `in_progress` (`updateSupportTicketStatus`) | Recharge liste | `ticket_id`, `status='in_progress'` | Non | « Ticket pris en charge » | `SAAS_TICKET_UPDATED` | BP-SA1-013-K03 |
+| BP-SA1-013-D03 | Exporter CSV | Download | Haut droite | Secondaire | `super_admin` | `platform.support.export` | >= 1 ligne | >= 1 ligne | Télécharge CSV filtré | Téléchargement | Filtres actifs | Non | « Export terminé » | `SAAS_TICKETS_EXPORTED` | BP-SA1-013-K04 |
 
 **E — Formulaires**
-
-**Formulaire : Créer / modifier un enregistrement**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-SA1-013-FORM-001 |
-| Titre | Créer / modifier un enregistrement |
-| Mode | Création / modification selon l'action |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module COM-MSG-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module COM-MSG-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+Formulaire de filtrage GET uniquement (`search`, `school_id`, `priority`, `status`).
 
 **F — Tableaux et listes**
+- **Tableau `saas_support_tickets`** : `Référence`, `École`, `Sujet`, `Priorité` (badge), `Statut` (badge), `Créé le`, `Actions` (`Voir`, `Traiter`). Tri initial : `created_at` décroissant.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+Aucune modale sur la liste (le traitement détaillé et les réponses s'effectuent dans `BP-SA1-014`).
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `saas_support` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Identifiant, nom, statut, date de mise à jour, actions |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module COM-MSG-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Modale de création / modification**
-
-| Identifiant | BP-SA1-013-MODAL-001 |
-|----------|--------|
-| Déclencheur | Bouton de création ou de modification (section D) |
-| Titre | Créer / modifier un enregistrement |
-| Dimensions relatives | 560 px sur desktop, plein écran sur mobile |
-| Contenu | Formulaire BP-SA1-013-FORM-001 (section E) |
-| Champs | Voir section E |
-| Texte d'aide | Saisie contrôlée côté client et côté serveur ; les valeurs inconnues sont rejetées, jamais inventées. |
-| Boutons | Annuler (secondaire, gauche), Enregistrer (primaire, droite) |
-| Position des boutons | Bas de la modale, alignés à droite |
-| Validation | Client (requis/format) puis serveur (règles métier, permissions, unicité) |
-| Confirmation | Oui avant suppression et avant fermeture avec saisie non enregistrée |
-| Annulation | Fermeture sans écriture |
-| Fermeture | [X] ou Échap, avec confirmation si saisie modifiée |
-| Échap | Même comportement que « Annuler » |
-| Gestion du focus | Focus sur le premier champ à l'ouverture ; restitution au déclencheur à la fermeture |
-| Modifications non enregistrées | Alerte explicite avant perte de saisie |
-| Résultat | Écriture serveur confirmée avant tout message de succès |
-| Erreurs | Message sous le champ concerné + résumé en tête de formulaire |
-| Wireframe desktop : | Voir section B |
-| Wireframe mobile : | Vue empilée plein écran, mêmes champs dans le même ordre |
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Liste → `Voir` → `/platform/support/[id]`.
 
 **I — États et erreurs**
+- Vide : « Aucun ticket support ».
+- Filtre vide : « Aucun ticket ne correspond aux filtres » + `Réinitialiser`.
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `saas_support` et entités liées de la section 17 pour COM-MSG-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : super_admin — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `platform.support.read` |
-| Permissions de création | `platform.support.create` (si action prévue) |
-| Permissions de modification | `platform.support.update` (si action prévue) |
-| Permissions d'annulation/suppression | `platform.support.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `platform.support.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Entités : `saas_support_tickets`, `schools`, `audit_logs`.
+- Contrôle : `is_platform_admin()` obligatoire.
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (super_admin) | Accès à `/platform/support` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-SA1-013-K01 | `super_admin` connecté | Ouvrir `/platform/support` | 4 KPI et liste des tickets affichés |
+| BP-SA1-013-K02 | Ticket `#T-104` | Cliquer `Voir` | Redirection vers `/platform/support/[id]` |
+| BP-SA1-013-K03 | Ticket `#T-104` en statut `open` | Cliquer `Traiter` | Statut passe à `in_progress`, audit enregistré |
+| BP-SA1-013-K04 | Filtre `urgent` actif | Cliquer `Exporter CSV` | CSV contient uniquement les tickets urgents |
 
 ---
 
@@ -9964,208 +9613,110 @@ Règle commune : un bouton masqué ne suffit jamais — chaque action est revér
 
 **A — Identité et mission**
 - Identifiant : BP-SA1-014
-- Nom exact : Fiche ticket
+- Nom exact : Fiche ticket support SaaS
+- Titre de navigation : Fiche ticket
 - Route cible : `/platform/support/[id]`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
+- Route existante : `[CIBLE]` (table `saas_support_tickets` et action `updateSupportTicketStatus` `[EXISTANT]`)
 - Espace : Super Admin Interface 1
 - Pôle : COM (Communication et portails)
-- Module : COM-MSG-01
-- Sous-modules : COM-MSG-01
-- Rôles autorisés : super_admin
-- Objectif : Consulter et modifier : Fiche ticket — Support → Fiche. Périmètre limité aux données autorisées pour le(s) rôle(s) : super_admin.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Support → Fiche.
-- Point de sortie : Support → Fiche (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `saas_support` et entités liées définies en section 17 pour le sous-module COM-MSG-01.
-- Statut de spécification : DÉTAILLÉ.
+- Module : COM-MSG (Messagerie)
+- Sous-modules : COM-MSG-01 (Support plateforme SaaS)
+- Rôles autorisés : `super_admin`
+- Rôles interdits : Tous les autres rôles
+- Permission de lecture : `platform.support.read` `[CIBLE]`
+- Permissions d'action : `platform.support.update` `[CIBLE]`
+- Objectif métier : Consulter le détail complet d'un ticket support SaaS, changer son statut (`open` → `in_progress` → `resolved` → `closed`) et enregistrer une réponse ou note de résolution.
+- Prérequis : `super_admin` authentifié, `ticket_id` valide.
+- Point d'entrée : Clic `Voir` sur `BP-SA1-013` (`/platform/support`) ou depuis `/platform`.
+- Points de sortie : Retour `/platform/support` ou fiche établissement `/platform/schools/[id]`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MadrassaOS │ Interface 1 — SaaS │ Interface 2 │ Notifications │ Profil      │
+├──────────────────┬───────────────────────────────────────────────────────────┤
+│ MENU INT1        │ SaaS > Support > #T-104                                   │
+│                  │                                                           │
+│ Support ●        │ #T-104 — Erreur génération facture       [Marquer résolu] │
+│                  │ École Alpha · Priorité : Haute · Statut : En cours        │
+│                  │                                                           │
+│                  │ Changer le statut : [En cours ▼]       [Mettre à jour]    │
+│                  │                                                           │
+│                  │ Description initiale                                      │
+│                  │ « Impossible de télécharger le PDF de la facture... »     │
+│                  │                                                           │
+│                  │ Réponse / Note de résolution                              │
+│                  │ [_______________________________________________________] │
+│                  │                                    [Envoyer la réponse]   │
+└──────────────────┴───────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Super Admin Interface 1 | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Fiche ticket                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Champ, valeur, statut, date de mise à jour                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ← Ticket #T-104         Profil │
+├────────────────────────────────┤
+│ Erreur génération facture      │
+│ École Alpha · Haute · En cours │
+│ Statut [En cours ▼] [Maj]      │
+│                                │
+│ Description :                  │
+│ Impossible de télécharger...   │
+│                                │
+│ Réponse :                      │
+│ [____________________________] │
+│ [Envoyer la réponse]           │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Fiche ticket » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module COM-MSG-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Champ, valeur, statut, date de mise à jour | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure SaaS commune.
+- C2 : Menu latéral Interface 1 (`Support` actif).
+- C3 : En-tête ticket : référence, sujet, école (lien vers `/platform/schools/[id]`), badges priorité et statut, bouton `Marquer résolu`.
+- C4 : Sélecteur de statut + `Mettre à jour`.
+- C5 : Corps du ticket + fil d'échanges.
+- C6 : Formulaire de réponse.
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | super_admin | `platform.detail.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Modifier | Éditer | Fiche, zone actions | Bouton secondaire | super_admin | `platform.detail.update` | Si permission d'écriture | Enregistrement administrable | Ouverture de la modale de modification préremplie | Modale sur la même page | ID de l'enregistrement | Oui si modification non enregistrée | Enregistrement mis à jour | « Enregistrement mis à jour » | « Échec de la modification » | UPDATE sur `saas_support` | Destinataire métier concerné | `audit_logs` (DETAIL_UPDATED) | Bouton masqué + refus serveur |
-| D3 | Supprimer / archiver | Corbeille | Fiche, zone actions | Bouton secondaire rouge | super_admin | `platform.detail.delete` | Si permission de suppression | Statut supprimable | Modale de confirmation puis suppression ou archivage selon la règle métier | Liste parente | ID de l'enregistrement | Oui | Enregistrement supprimé/archivé | « Suppression effectuée » | « Échec de la suppression » | DELETE/UPDATE statut sur `saas_support` | Destinataire métier concerné | `audit_logs` (DETAIL_DELETED) | Bouton masqué + refus serveur |
-| D4 | Retour | Flèche retour | Bas de fiche | Lien | super_admin | `platform.detail.read` | Toujours | — | Retour à la liste parente | Page parente (`Support → Fiche`) | Aucune | Non | Liste parente affichée | — | — | Aucune | Non | `audit_logs` (DETAIL_VIEWED) | — |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-SA1-014-D01 | Mettre à jour | Save | En-tête statut | Secondaire | `super_admin` | `platform.support.update` | Toujours | Statut modifié | Exécute `updateSupportTicketStatus` | Recharge fiche | `ticket_id`, `status` | Non | « Statut mis à jour » | `SAAS_TICKET_UPDATED` | BP-SA1-014-K02 |
+| BP-SA1-014-D02 | Marquer résolu | CheckCircle | Haut droite | Primaire | `super_admin` | `platform.support.update` | Statut != `resolved` et != `closed` | Ticket ouvert/en cours | Passe statut à `resolved` | Recharge fiche | `ticket_id`, `status='resolved'` | Non | « Ticket résolu » | `SAAS_TICKET_RESOLVED` | BP-SA1-014-K03 |
+| BP-SA1-014-D03 | Envoyer la réponse | Send | Bas formulaire | Primaire | `super_admin` | `platform.support.update` | Toujours | Message non vide | Enregistre la réponse et notifie l'école | Recharge fiche | `ticket_id`, `message` | Non | « Réponse envoyée » | `SAAS_TICKET_REPLIED` | BP-SA1-014-K04 |
 
 **E — Formulaires**
-
-**Formulaire : Créer / modifier un enregistrement**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-SA1-014-FORM-001 |
-| Titre | Créer / modifier un enregistrement |
-| Mode | Modification |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module COM-MSG-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module COM-MSG-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-SA1-014-FORM-001` — Réponse ticket** :
+1. `message` (Réponse / Note de résolution *) : Textarea, obligatoire, 5–2000 car., trim.
 
 **F — Tableaux et listes**
+Aucun tableau ; fil chronologique des échanges.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+Aucune modale nécessaire.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `saas_support` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Champ, valeur, statut, date de mise à jour |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module COM-MSG-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Modale de création / modification**
-
-| Identifiant | BP-SA1-014-MODAL-001 |
-|----------|--------|
-| Déclencheur | Bouton de création ou de modification (section D) |
-| Titre | Créer / modifier un enregistrement |
-| Dimensions relatives | 560 px sur desktop, plein écran sur mobile |
-| Contenu | Formulaire BP-SA1-014-FORM-001 (section E) |
-| Champs | Voir section E |
-| Texte d'aide | Saisie contrôlée côté client et côté serveur ; les valeurs inconnues sont rejetées, jamais inventées. |
-| Boutons | Annuler (secondaire, gauche), Enregistrer (primaire, droite) |
-| Position des boutons | Bas de la modale, alignés à droite |
-| Validation | Client (requis/format) puis serveur (règles métier, permissions, unicité) |
-| Confirmation | Oui avant suppression et avant fermeture avec saisie non enregistrée |
-| Annulation | Fermeture sans écriture |
-| Fermeture | [X] ou Échap, avec confirmation si saisie modifiée |
-| Échap | Même comportement que « Annuler » |
-| Gestion du focus | Focus sur le premier champ à l'ouverture ; restitution au déclencheur à la fermeture |
-| Modifications non enregistrées | Alerte explicite avant perte de saisie |
-| Résultat | Écriture serveur confirmée avant tout message de succès |
-| Erreurs | Message sous le champ concerné + résumé en tête de formulaire |
-| Wireframe desktop : | Voir section B |
-| Wireframe mobile : | Vue empilée plein écran, mêmes champs dans le même ordre |
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Fil d'Ariane `Support` → `/platform/support`.
+- Lien `École Alpha` → `/platform/schools/[id]`.
 
 **I — États et erreurs**
+- Ticket introuvable : « Ticket introuvable » + bouton `Retour au support`.
+- Message vide : « Veuillez saisir une réponse ».
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `saas_support` et entités liées de la section 17 pour COM-MSG-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : super_admin — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `platform.detail.read` |
-| Permissions de création | `platform.detail.create` (si action prévue) |
-| Permissions de modification | `platform.detail.update` (si action prévue) |
-| Permissions d'annulation/suppression | `platform.detail.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `platform.detail.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Entités : `saas_support_tickets`, `schools`, `audit_logs`.
+- Contrôle : `is_platform_admin()` obligatoire.
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (super_admin) | Accès à `/platform/support/[id]` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-SA1-014-K01 | Ticket `#T-104` existant | Ouvrir `/platform/support/[id]` | Sujet, école, priorité, statut et description affichés |
+| BP-SA1-014-K02 | Ticket en `open` | Sélectionner `in_progress` et cliquer `Mettre à jour` | Statut persisté à `in_progress`, audit enregistré |
+| BP-SA1-014-K03 | Ticket en `in_progress` | Cliquer `Marquer résolu` | Statut passe à `resolved`, bouton masqué |
+| BP-SA1-014-K04 | Réponse saisie | Cliquer `Envoyer la réponse` | Réponse enregistrée et visible dans le fil |
 
 ---
 
@@ -10173,204 +9724,107 @@ Règle commune : un bouton masqué ne suffit jamais — chaque action est revér
 
 **A — Identité et mission**
 - Identifiant : BP-SA1-015
-- Nom exact : Paramètres plateforme
+- Nom exact : Paramètres plateforme SaaS
+- Titre de navigation : Paramètres
 - Route cible : `/platform/settings`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
+- Route existante : `[CIBLE]` (table `platform_admins` lue dans `/platform` `[EXISTANT]`)
 - Espace : Super Admin Interface 1
-- Pôle : GOV (Gouvernance et administration)
-- Module : GOV-EST-01
-- Sous-modules : GOV-EST-01
-- Rôles autorisés : super_admin
-- Objectif : Mettre à jour : Paramètres plateforme — Dashboard → Paramètres. Périmètre limité aux données autorisées pour le(s) rôle(s) : super_admin.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Dashboard → Paramètres.
-- Point de sortie : Dashboard → Paramètres (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `saas_settings` et entités liées définies en section 17 pour le sous-module GOV-EST-01.
-- Statut de spécification : DÉTAILLÉ.
+- Pôle : SEC (Sécurité et traçabilité)
+- Module : SEC-IAM (Identités et accès)
+- Sous-modules : SEC-IAM-01 (Gouvernance plateforme SaaS)
+- Rôles autorisés : `super_admin`
+- Rôles interdits : Tous les autres rôles
+- Permission de lecture : `platform.settings.read` `[CIBLE]`
+- Permissions d'action : `platform.settings.update` `[CIBLE]`
+- Objectif métier : Configurer les paramètres globaux de la plateforme SaaS (devise par défaut `MAD`, politique MFA obligatoire pour les rôles sensibles, durée de validité des invitations propriétaires, et gestion des administrateurs plateforme `platform_admins`).
+- Prérequis : `super_admin` authentifié avec MFA AAL2 vérifié pour les modifications de sécurité.
+- Point d'entrée : Menu latéral Interface 1 → `Paramètres`.
+- Points de sortie : Retour `/platform`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MadrassaOS │ Interface 1 — SaaS │ Interface 2 │ Notifications │ Profil      │
+├──────────────────┬───────────────────────────────────────────────────────────┤
+│ MENU INT1        │ SaaS > Paramètres                                         │
+│                  │                                                           │
+│ ...              │ Paramètres plateforme SaaS                                │
+│ Paramètres ●     │ Configuration globale et administrateurs plateforme       │
+│                  │                                                           │
+│                  │ Paramètres généraux                                       │
+│                  │ Devise plateforme       [MAD (lecture seule)            ] │
+│                  │ Validité invitation (j) [7                              ] │
+│                  │ MFA rôles sensibles     [✓ Obligatoire (AAL2)           ] │
+│                  │                                  [Enregistrer paramètres] │
+│                  │                                                           │
+│                  │ Administrateurs plateforme (platform_admins)              │
+│                  │ Nom             │ Email              │ Rôle       │ Actif │
+│                  │ Admin Principal │ admin@madrassaos   │ super_admin│ Oui   │
+└──────────────────┴───────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Super Admin Interface 1 | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Paramètres plateforme                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Champ, valeur, statut, date de mise à jour                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Paramètres SaaS       Profil │
+├────────────────────────────────┤
+│ Devise : MAD                   │
+│ Validité invitation (j) : [7 ] │
+│ [✓] MFA rôles sensibles (AAL2) │
+│ [Enregistrer paramètres]       │
+│                                │
+│ Administrateurs plateforme     │
+│ ┌────────────────────────────┐ │
+│ │ Admin Principal            │ │
+│ │ admin@madrassaos · Actif   │ │
+│ └────────────────────────────┘ │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Paramètres plateforme » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module GOV-EST-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Champ, valeur, statut, date de mise à jour | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure SaaS commune.
+- C2 : Menu latéral Interface 1 (`Paramètres` actif).
+- C3 : Formulaire des paramètres globaux.
+- C4 : Tableau en lecture seule / gestion des `platform_admins`.
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | super_admin | `platform.settings.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Enregistrer les paramètres | Valider | Bas du formulaire | Bouton primaire | super_admin | `platform.settings.update` | Toujours | Formulaire valide | Validation serveur et persistance scopée à l'établissement/plateforme | Même page | Champs de paramètres | Oui si impact large | Paramètres appliqués | « Paramètres enregistrés » | « Échec de l'enregistrement » | UPDATE sur `saas_settings` | Administrateurs concernés | `audit_logs` (SETTINGS_UPDATED) | Refus serveur |
-| D3 | Réinitialiser | Réinitialiser | Bas du formulaire | Bouton secondaire | super_admin | `platform.settings.update` | Toujours | Valeurs modifiées | Réinitialisation aux valeurs enregistrées après confirmation | Même page | Aucune | Oui | Formulaire réinitialisé | « Valeurs réinitialisées » | — | Aucune | Non | — | — |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-SA1-015-D01 | Enregistrer paramètres | Save | Bas formulaire | Primaire | `super_admin` | `platform.settings.update` | Toujours | Formulaire valide, AAL2 vérifié | Enregistre les paramètres globaux | Recharge `/platform/settings` | `invitation_ttl_days`, `require_mfa_sensitive` | Non | « Paramètres enregistrés » / « Échec » | `PLATFORM_SETTINGS_UPDATED` | BP-SA1-015-K02 |
 
 **E — Formulaires**
-
-**Formulaire : Modifier les paramètres**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-SA1-015-FORM-001 |
-| Titre | Modifier les paramètres |
-| Mode | Modification |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module GOV-EST-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom affiché * | Input texte | 1 | Oui | Non | Texte | 2 | 120 | — | — | Non vide | Trim | « Nom requis » |
-| E2 | status | Statut | Select | 2 | Non | Non | Énuméré | — | — | valeurs métier du paramètre | — | Valeur autorisée | — | « Statut invalide » |
-| E3 | description | Description | Textarea | 3 | Non | Non | Texte | 0 | 1000 | — | — | Longueur maximale | Trim | « Description trop longue » |
-| E4 | enabled | Activé | Interrupteur | 4 | Non | Non | Booléen | — | — | — | — | — | — | — |
+**Formulaire `BP-SA1-015-FORM-001` — Paramètres globaux** :
+1. `default_currency` (Devise plateforme) : Lecture seule, `MAD`.
+2. `invitation_ttl_days` (Validité invitation en jours *) : Input entier `1`..`30`, défaut `7`.
+3. `require_mfa_sensitive` (MFA rôles sensibles) : Case à cocher, défaut `true`.
 
 **F — Tableaux et listes**
+- **Tableau `platform_admins`** : `Nom`, `Email`, `Rôle`, `Statut` (`Actif`/`Inactif`), `Créé le`.
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+Aucune modale nécessaire.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `saas_settings` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Champ, valeur, statut, date de mise à jour |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module GOV-EST-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Modale de création / modification**
-
-| Identifiant | BP-SA1-015-MODAL-001 |
-|----------|--------|
-| Déclencheur | Bouton de création ou de modification (section D) |
-| Titre | Modifier les paramètres |
-| Dimensions relatives | 560 px sur desktop, plein écran sur mobile |
-| Contenu | Formulaire BP-SA1-015-FORM-001 (section E) |
-| Champs | Voir section E |
-| Texte d'aide | Saisie contrôlée côté client et côté serveur ; les valeurs inconnues sont rejetées, jamais inventées. |
-| Boutons | Annuler (secondaire, gauche), Enregistrer (primaire, droite) |
-| Position des boutons | Bas de la modale, alignés à droite |
-| Validation | Client (requis/format) puis serveur (règles métier, permissions, unicité) |
-| Confirmation | Oui avant suppression et avant fermeture avec saisie non enregistrée |
-| Annulation | Fermeture sans écriture |
-| Fermeture | [X] ou Échap, avec confirmation si saisie modifiée |
-| Échap | Même comportement que « Annuler » |
-| Gestion du focus | Focus sur le premier champ à l'ouverture ; restitution au déclencheur à la fermeture |
-| Modifications non enregistrées | Alerte explicite avant perte de saisie |
-| Résultat | Écriture serveur confirmée avant tout message de succès |
-| Erreurs | Message sous le champ concerné + résumé en tête de formulaire |
-| Wireframe desktop : | Voir section B |
-| Wireframe mobile : | Vue empilée plein écran, mêmes champs dans le même ordre |
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Menu → `Paramètres` → `/platform/settings`.
 
 **I — États et erreurs**
+- MFA AAL2 manquant lors d'une modification : « Authentification MFA (AAL2) requise pour modifier les paramètres de sécurité ».
+- Valeur `invitation_ttl_days` hors `[1, 30]` : « La durée doit être comprise entre 1 et 30 jours ».
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `saas_settings` et entités liées de la section 17 pour GOV-EST-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : super_admin — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `platform.settings.read` |
-| Permissions de création | `platform.settings.create` (si action prévue) |
-| Permissions de modification | `platform.settings.update` (si action prévue) |
-| Permissions d'annulation/suppression | `platform.settings.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `platform.settings.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Entités : `platform_admins`, `profiles`, `audit_logs`.
+- Contrôle : `is_platform_admin()` + `is_aal2_verified()` pour toute écriture.
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (super_admin) | Accès à `/platform/settings` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-SA1-015-K01 | `super_admin` connecté | Ouvrir `/platform/settings` | Paramètres et liste `platform_admins` affichés |
+| BP-SA1-015-K02 | `super_admin` AAL2, durée modifiée à 14 jours | Cliquer `Enregistrer paramètres` | Valeur 14 persistée, audit enregistré |
+| BP-SA1-015-K03 | Durée saisie = 0 | Cliquer `Enregistrer paramètres` | Erreur de validation, zéro écriture |
 
 ---
 
@@ -33990,207 +33444,106 @@ Chaque fiche ci-dessous est une spécification individuelle complète (sections 
 **A — Identité et mission**
 - Identifiant : BP-SA1-009
 - Nom exact : Fiche facture SaaS
+- Titre de navigation : Fiche facture SaaS
 - Route cible : `/platform/invoices/[id]`
-- Route existante : à réconcilier avec le code dans la phase 02 (voir Annexe B) — la présente fiche est la cible fonctionnelle.
+- Route existante : `[CIBLE]` (table `saas_invoices` et action `recordSaasPayment` `[EXISTANT]`)
 - Espace : Super Admin Interface 1
 - Pôle : FIN (Finance scolaire et comptabilité)
-- Module : FIN-INV-01
-- Sous-modules : FIN-INV-01
-- Rôles autorisés : super_admin
-- Objectif : Consulter et modifier : Fiche facture SaaS — Factures → Fiche. Périmètre limité aux données autorisées pour le(s) rôle(s) : super_admin.
-- Prérequis : Utilisateur authentifié avec le(s) rôle(s) ci-dessus, périmètre actif (groupe/établissement/enfant/classe selon le rôle), module activé lorsque le sous-module relève d'un module activable M01–M14.
-- Point d'entrée : Factures → Fiche.
-- Point de sortie : Factures → Fiche (retour), détail d'un élément, ou déconnexion.
-- Sources : entité principale `saas_invoices` et entités liées définies en section 17 pour le sous-module FIN-INV-01.
-- Statut de spécification : DÉTAILLÉ.
+- Module : FIN-INV (Facturation scolaire)
+- Sous-modules : FIN-INV-01 (Facturation SaaS)
+- Rôles autorisés : `super_admin`
+- Rôles interdits : Tous les autres rôles
+- Permission de lecture : `platform.invoices.read` `[CIBLE]`
+- Permissions d'action : `platform.payments.create`, `platform.invoices.export` `[CIBLE]`
+- Objectif métier : Consulter le détail complet d'une facture SaaS (`saas_invoices`), son montant total, le cumul déjà encaissé (`paid_cents`), le reste à payer, l'historique des paiements associés, et enregistrer un nouveau paiement ou télécharger le justificatif PDF.
+- Prérequis : `super_admin` authentifié, `invoice_id` valide dans `saas_invoices`.
+- Point d'entrée : Clic `Voir` depuis `BP-SA1-008` (`/platform/invoices`) ou `Voir facture` depuis `BP-SA1-010` (`/platform/payments`).
+- Points de sortie : Retour `/platform/invoices` ou fiche établissement `/platform/schools/[id]`.
 
 **B — Wireframes**
 
-*Wireframe desktop :*
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MadrassaOS │ Interface 1 — SaaS │ Interface 2 │ Notifications │ Profil      │
+├──────────────────┬───────────────────────────────────────────────────────────┤
+│ MENU INT1        │ SaaS > Facturation SaaS > INV-2026-042                    │
+│                  │                                                           │
+│ Facturation SaaS●│ Facture INV-2026-042    [+ Enregistrer paiement] [PDF]    │
+│                  │ École Alpha · Période : 01/09/2026 – 31/08/2027           │
+│                  │                                                           │
+│                  │ ┌──────────────────┐ ┌──────────────────┐ ┌─────────────┐ │
+│                  │ │ Montant facturé  │ │ Déjà encaissé    │ │ Reste dû    │ │
+│                  │ │  12 000,00 MAD   │ │   6 000,00 MAD   │ │ 6 000,00 MAD│ │
+│                  │ └──────────────────┘ └──────────────────┘ └─────────────┘ │
+│                  │                                                           │
+│                  │ Paiements associés                                        │
+│                  │ Référence   │ Date       │ Mode     │ Montant             │
+│                  │ PAY-2026-42 │ 17/12/2026 │ Virement │ 6 000,00 MAD        │
+└──────────────────┴───────────────────────────────────────────────────────────┘
 ```
-+--------------------------------------------------------------+
-| Logo | Super Admin Interface 1 | Année scolaire | Notifications | Profil       |
-+------------------+-------------------------------------------+
-| MENU             | Fiche facture SaaS                                    |
-|                  | [KPI / filtres selon la composition]      |
-| (menu du rôle)   | Barre de recherche et filtres             |
-|                  | [Action principale]        [Exporter]     |
-|                  |-------------------------------------------|
-|                  | Champ, valeur, statut, date de mise à jour                                    |
-|                  | ... lignes dans le périmètre autorisé ... |
-|                  |-------------------------------------------|
-|                  | Résultats              < 1 2 3 >          |
-+------------------+-------------------------------------------+
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ← Facture INV-2026-042  Profil │
+├────────────────────────────────┤
+│ École Alpha · Partielle        │
+│ 01/09/2026 – 31/08/2027        │
+│ Facturé  : 12 000,00 MAD       │
+│ Encaissé :  6 000,00 MAD       │
+│ Reste dû :  6 000,00 MAD       │
+│ [+ Enregistrer paiement] [PDF] │
+│                                │
+│ Paiements associés             │
+│ ┌────────────────────────────┐ │
+│ │ PAY-2026-42 · 17/12/2026   │ │
+│ │ Virement · 6 000,00 MAD    │ │
+│ └────────────────────────────┘ │
+└────────────────────────────────┘
 ```
-*Wireframe mobile :* même ordre de lecture, menu replié, cartes empilées, filtres en accordéon, actions principales en bas de carte, aucun défilement horizontal pour les formulaires ; les tableaux deviennent des cartes conservant libellés et actions.
 
 **C — Composition exacte**
-
-| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
-|------|-----------|------|----------|------------------------|-------------|
-| C1 | Barre supérieure | Logo + nom de l'espace + année scolaire si applicable + notifications + profil | Haut | Toujours | Session valide |
-| C2 | Menu latéral | Menu du rôle (section 06) | Gauche desktop / replié mobile | Toujours | Permission de l'entrée |
-| C3 | Titre et fil d'Ariane | Titre exact « Fiche facture SaaS » + parcours | Haut du contenu | Toujours | — |
-| C4 | Filtres / recherche | Recherche textuelle et filtres du sous-module FIN-INV-01 | Sous le titre | Si la page liste ou filtre des données | Périmètre de l'utilisateur |
-| C5 | Action principale | Bouton(s) de la section D | Haut droite / zone d'action | Selon permission (section D) | Permission serveur |
-| C6 | Contenu principal | Tableau principal : Champ, valeur, statut, date de mise à jour | Centre | Toujours (état vide compris) | RLS du périmètre |
-| C7 | Pagination / pied de page | Compteur de résultats + pagination | Bas du contenu | Si liste paginée | — |
+- C1 : Barre supérieure SaaS commune.
+- C2 : Menu latéral Interface 1 (`Facturation SaaS` actif).
+- C3 : En-tête facture : numéro, école, période (`period_start` – `period_end`), badge statut (`issued`, `partial`, `paid`, `overdue`, `cancelled`), boutons `+ Enregistrer paiement` et `PDF`.
+- C4 : 3 cartes montants : `amount_cents / 100`, `paid_cents / 100`, `(amount_cents - paid_cents) / 100` en MAD.
+- C5 : Tableau des paiements `saas_payments` liés à cette facture.
 
 **D — Boutons et actions**
 
-| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
-|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
-| D1 | Rechercher / filtrer | Loupe | Barre de filtres | Recherche | super_admin | `platform.detail.read` | Toujours | Au moins un filtre ou un mot-clé | Application des filtres serveur et rechargement de la liste | Même page | Filtres sélectionnés | Non | Liste filtrée affichée | — | « Échec du filtrage » | Aucune | Non | `audit_logs` (VIEW_FILTERED) | Message « Permissions insuffisantes » |
-| D2 | Modifier | Éditer | Fiche, zone actions | Bouton secondaire | super_admin | `platform.detail.update` | Si permission d'écriture | Enregistrement administrable | Ouverture de la modale de modification préremplie | Modale sur la même page | ID de l'enregistrement | Oui si modification non enregistrée | Enregistrement mis à jour | « Enregistrement mis à jour » | « Échec de la modification » | UPDATE sur `saas_invoices` | Destinataire métier concerné | `audit_logs` (DETAIL_UPDATED) | Bouton masqué + refus serveur |
-| D3 | Supprimer / archiver | Corbeille | Fiche, zone actions | Bouton secondaire rouge | super_admin | `platform.detail.delete` | Si permission de suppression | Statut supprimable | Modale de confirmation puis suppression ou archivage selon la règle métier | Liste parente | ID de l'enregistrement | Oui | Enregistrement supprimé/archivé | « Suppression effectuée » | « Échec de la suppression » | DELETE/UPDATE statut sur `saas_invoices` | Destinataire métier concerné | `audit_logs` (DETAIL_DELETED) | Bouton masqué + refus serveur |
-| D4 | Retour | Flèche retour | Bas de fiche | Lien | super_admin | `platform.detail.read` | Toujours | — | Retour à la liste parente | Page parente (`Factures → Fiche`) | Aucune | Non | Liste parente affichée | — | — | Aucune | Non | `audit_logs` (DETAIL_VIEWED) | — |
-
-Règle commune : un bouton masqué ne suffit jamais — chaque action est revérifiée côté serveur avec la permission indiquée et le périmètre (RLS). Aucun succès n'est annoncé avant confirmation serveur.
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP-SA1-009-D01 | + Enregistrer paiement | Plus | Haut droite | Primaire | `super_admin` | `platform.payments.create` | Reste dû > 0 | Reste dû > 0 | Ouvre modale G1 pré-remplie | Modale `BP-SA1-009-MODAL-001` | `invoice_id` | Non | « Paiement enregistré » | `SAAS_PAYMENT_RECORDED` | BP-SA1-009-K02 |
+| BP-SA1-009-D02 | PDF | FileDown | Haut droite | Secondaire | `super_admin` | `platform.invoices.export` | Toujours | Facture existante | Génère et télécharge le PDF | Téléchargement navigateur | `invoice_id` | Non | « PDF généré » | `SAAS_INVOICE_PDF_EXPORTED` | BP-SA1-009-K03 |
 
 **E — Formulaires**
-
-**Formulaire : Créer / modifier un enregistrement**
-
-| Attribut | Valeur |
-|----------|--------|
-| Identifiant | BP-SA1-009-FORM-001 |
-| Titre | Créer / modifier un enregistrement |
-| Mode | Modification |
-| Ordre des champs | Voir le tableau des champs ci-dessous, dans l'ordre affiché |
-| Sections | Informations principales, puis options métier du sous-module FIN-INV-01 |
-| Boutons | Annuler, Enregistrer (libellés exacts en section D) |
-| Comportement après soumission réussie | Rechargement de la liste ou de la fiche, message de succès, fermeture de la modale le cas échéant |
-| Comportement après annulation | Fermeture sans écriture ; confirmation si saisie modifiée |
-| Gestion des modifications non enregistrées | Alerte avant perte de saisie ; protection anti-double-soumission pendant le traitement |
-
-**Champs du formulaire :**
-
-| ID | Nom technique | Libellé | Type | Position | Obligatoire | Lecture seule | Format | Longueur min | Longueur max | Valeurs autorisées | Source des options | Règles de dépendance | Validation | Unicité | Normalisation | Message d'erreur | Lecture si | Modification si | Persistance attendue |
-|----|---------------|---------|------|----------|-------------|---------------|--------|--------------|--------------|-------------------|---------------------|----------------------|------------|---------|-------------|----------------|------------|-----------------|---------------------|
-| E1 | name | Nom / titre * | Input texte | 1 | Oui | Non | Texte | 2 | 200 | — | — | Non vide après trim ; unicité dans le périmètre si le sous-module l'exige | Trim, espaces multiples réduits | « Nom ou titre requis » |
-| E2 | status | Statut * | Select | 2 | Oui | Non | Énuméré | — | — | statuts définis par le sous-module FIN-INV-01 | Statique (section 17) | Valeur autorisée pour le rôle | Minuscules | « Statut invalide » |
-| E3 | start_date | Date de début | Input date | 3 | Non | Non | Date | — | — | — | — | Cohérence avec la date de fin si les deux sont renseignées | JJ/MM/AAAA | « Date de début invalide » |
-| E4 | end_date | Date de fin | Input date | 4 | Non | Non | Date | — | — | — | Dépend de E3 | Date de fin ≥ date de début | JJ/MM/AAAA | « Date de fin invalide » |
-| E5 | amount | Montant / valeur | Input décimal | 5 | Non | Non | Décimal | 0 | 999999999.99 | — | — | Nombre ≥ 0 si le sous-module est financier ; sinon champ masqué | Arrondi à 2 décimales | « Montant invalide » |
-| E6 | description | Description / notes | Textarea | 6 | Non | Non | Texte | 0 | 2000 | — | — | Longueur maximale | Trim | « Texte trop long » |
-| E7 | attachment | Pièce jointe | Fichier | 7 | Non | Non | Fichier | — | 10 Mo | types autorisés par le sous-module | — | Type et taille valides | — | « Fichier invalide » |
+**Formulaire `BP-SA1-009-FORM-001` — Paiement sur facture** (modale G1) : `amount` (MAD, `> 0` et `<= reste dû`), `payment_method`, `paid_at`, `reference`.
 
 **F — Tableaux et listes**
+- **Tableau Paiements associés** : `Référence`, `Date`, `Mode`, `Montant (MAD)`. État vide : « Aucun paiement enregistré pour cette facture ».
 
-**Tableau : Tableau principal**
+**G — Modales, panneaux et drawers**
+**Modale `BP-SA1-009-MODAL-001`** : 520 px desktop, plein écran mobile, boutons `Annuler` / `Enregistrer`.
 
-| Attribut | Valeur |
-|----------|--------|
-| Source fonctionnelle | `saas_invoices` (jointures définies en section 17), filtrée par le périmètre de l'utilisateur |
-| Colonnes | Champ, valeur, statut, date de mise à jour |
-| Ordre | Par défaut : plus récent/modifié en premier, sauf domaine imposant un autre ordre métier documenté en section 17 |
-| Libellés | En-têtes visibles identiques aux colonnes ci-dessus |
-| Formats | Dates JJ/MM/AAAA (ou date-heure selon le domaine), montants MAD avec 2 décimales si financiers, statuts en badges, e-mails masqués si le rôle n'a pas le droit de les voir |
-| Largeurs relatives | Colonnes principales 15–30 %, actions ≤ 15 %, ajustées pour éviter tout débordement mobile (cartes) |
-| Tri initial | Date de mise à jour décroissante (ou ordre métier du sous-module) |
-| Colonnes triables | Colonnes de date, nom/titre, statut et montants |
-| Recherche | Champ libre sur les libellés métier du périmètre |
-| Champs recherchables | Nom/titre, référence, statut libellé selon le domaine |
-| Filtres | Statut, période et critères du sous-module FIN-INV-01 |
-| Valeurs des filtres | Valeurs définies en section 17 pour l'entité |
-| Pagination | Oui |
-| Nombre de lignes par page | 20 (options 20 / 50 / 100 lorsque la liste est volumineuse) |
-| Sélection individuelle | Non (sauf action groupée explicitement prévue au sous-module) |
-| Sélection multiple | Non, sauf lot explicitement prévu (import, validation groupée) |
-| Actions groupées | Non, sauf lot explicitement prévu |
-| Actions de ligne | Voir / modifier / supprimer selon la section D et les permissions |
-| Export | CSV avec filtres appliqués si permission d'export ; PII exclue sauf droit explicite |
-| Impression | Oui, A4 portrait, en-tête avec établissement/groupe et date d'édition |
-| État vide | Message adapté au nom de l'écran, sans donnée fictive |
-| État de chargement | Squelettes alignés sur la composition |
-| État d'erreur | Message + bouton Réessayer |
-| Comportement mobile | Tableau transformé en cartes, mêmes libellés et actions, aucun débordement horizontal des formulaires |
-
-**G — Modales et panneaux latéraux**
-
-**Modale : Modale de création / modification**
-
-| Identifiant | BP-SA1-009-MODAL-001 |
-|----------|--------|
-| Déclencheur | Bouton de création ou de modification (section D) |
-| Titre | Créer / modifier un enregistrement |
-| Dimensions relatives | 560 px sur desktop, plein écran sur mobile |
-| Contenu | Formulaire BP-SA1-009-FORM-001 (section E) |
-| Champs | Voir section E |
-| Texte d'aide | Saisie contrôlée côté client et côté serveur ; les valeurs inconnues sont rejetées, jamais inventées. |
-| Boutons | Annuler (secondaire, gauche), Enregistrer (primaire, droite) |
-| Position des boutons | Bas de la modale, alignés à droite |
-| Validation | Client (requis/format) puis serveur (règles métier, permissions, unicité) |
-| Confirmation | Oui avant suppression et avant fermeture avec saisie non enregistrée |
-| Annulation | Fermeture sans écriture |
-| Fermeture | [X] ou Échap, avec confirmation si saisie modifiée |
-| Échap | Même comportement que « Annuler » |
-| Gestion du focus | Focus sur le premier champ à l'ouverture ; restitution au déclencheur à la fermeture |
-| Modifications non enregistrées | Alerte explicite avant perte de saisie |
-| Résultat | Écriture serveur confirmée avant tout message de succès |
-| Erreurs | Message sous le champ concerné + résumé en tête de formulaire |
-| Wireframe desktop : | Voir section B |
-| Wireframe mobile : | Vue empilée plein écran, mêmes champs dans le même ordre |
-
-**H — Navigation et interactions**
-| Action utilisateur | Traitement | Résultat | Destination |
-|-------------------|------------|----------|-------------|
-
-| Clic sur un élément de menu autorisé | Vérification de la permission et du module activé | Navigation vers la destination | Route cible correspondante |
-| Recherche / filtre | Filtrage serveur dans le périmètre RLS | Liste mise à jour sans fuite inter-périmètres | Même page |
-| Action principale (section D) | Contrôle de permission serveur avant toute écriture | Succès confirmé ou refus explicite | Même page, modale ou détail selon section D |
-| Retour | Fermeture sans écriture non confirmée | Page parente | Parcours indiqué en section A |
+**H — Navigation et enchaînements**
+- Fil d'Ariane `Facturation SaaS` → `/platform/invoices`.
 
 **I — États et erreurs**
+- Facture introuvable : « Facture SaaS introuvable ».
+- Montant > reste dû : « Le montant dépasse le reste à payer ».
 
-| État | Contenu affiché | Actions disponibles |
-|------|-----------------|---------------------|
-| Chargement initial | Squelettes alignés sur la composition (section C) | Aucune |
-| Rechargement | Même squelette, conservation des filtres valides | Aucune |
-| Aucune donnée | Message « Aucune donnée » adapté au nom de l'écran + action principale si autorisée | Création si permission, sinon aucune |
-| Aucun résultat de recherche/filtre | « Aucun résultat trouvé » | Réinitialiser les filtres |
-| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Réessayer |
-| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Réessayer |
-| Session expirée | Redirection vers `/auth/login` avec retour prévu après reconnexion | Connexion |
-| Permission insuffisante / module désactivé | Message d'erreur explicite, aucune donnée sensible affichée | Retour vers l'espace autorisé |
-| Donnée inexistante | « Élément introuvable » | Retour à la liste parente |
-| Donnée archivée / verrouillée | Lecture seule avec motif affiché | Retour, actions permises en lecture |
-| Validation invalide | Erreurs sous les champs + résumé | Correction et resoumission |
-| Doublon | Message métier explicite sur le champ d'unicité | Correction |
-| Conflit de modification | « Cette donnée a été modifiée par un autre utilisateur » | Recharger puis réappliquer si autorisé |
-| Traitement en cours | Bouton désactivé + indicateur de progression | Aucune double soumission |
-| Succès | Message de succès uniquement après réponse serveur positive | Fermeture / navigation prévue en section D |
-| Échec partiel (import/export/lot) | Liste des éléments en échec et des éléments réussis | Réessayer les échecs uniquement |
-| Indisponibilité temporaire | « Service temporairement indisponible » | Réessayer plus tard |
-
-**J — Données, sécurité et permissions**
-
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `saas_invoices` et entités liées de la section 17 pour FIN-INV-01 |
-| Relations | Définies en section 17 (clés étrangères, cardinalités, contraintes) |
-| Données visibles | Uniquement le périmètre du rôle : super_admin — isolation par groupe/établissement/enfant/classe selon le rôle |
-| Données modifiables | Uniquement via les actions de la section D, avec la permission indiquée pour chaque bouton |
-| Permissions de lecture | `platform.detail.read` |
-| Permissions de création | `platform.detail.create` (si action prévue) |
-| Permissions de modification | `platform.detail.update` (si action prévue) |
-| Permissions d'annulation/suppression | `platform.detail.delete` (si action prévue) |
-| Permissions d'archivage | Selon le cycle de vie de l'entité en section 17 |
-| Permissions d'export | `platform.detail.export` (si export prévu) |
-| Permissions par champ sensible | Champs sensibles (montants, e-mails, données de santé/enfants) restreints aux rôles explicitement autorisés ; valeurs masquées sinon |
-| Règles de confidentialité | RLS obligatoire ; aucune donnée d'un autre périmètre ; PII minimisée à l'écran et à l'export |
-| Contrôles serveur attendus | Authentification, permission de l'action, appartenance au périmètre, validation des entrées, unicité et cohérence métier, protection anti-double-soumission |
-| Traçabilité | Écriture dans `audit_logs` pour chaque action sensible (création, modification, suppression, validation, export, accès refusé répété) |
+**J — Données, permissions et sécurité**
+- Entités : `saas_invoices`, `saas_payments`, `schools`, `audit_logs`.
+- Contrôle : `is_platform_admin()` obligatoire.
 
 **K — Tests d'acceptation**
 
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|----|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Rôle autorisé connecté (super_admin) | Accès à `/platform/invoices/[id]` | L'écran s'affiche complet, dans le périmètre autorisé | Composition section C conforme, wireframes desktop et mobile respectés | Capture desktop + mobile | PASS si aucun écart de composition/donnée | FAIL si erreur, écran vide anormal ou fuite de périmètre |
-| K2 | Action principale positive | Rôle autorisé avec la permission requise | Exécution de l'action principale de la section D avec des données valides | Résultat serveur confirmé et visible | Écriture/liste/détail conformes à la section D, audit présent | Capture avant/après + ligne d'audit | PASS si le résultat persiste après rechargement | FAIL si succès affiché sans persistance |
-| K3 | Action principale négative | Rôle autorisé, données invalides ou conflit de règle métier | Soumission invalide/doublon/conflit | Refus avec erreurs actionnables, aucune écriture partielle | Messages de la section I, données inchangées | Capture des erreurs | PASS si aucune écriture n'a lieu | FAIL si une écriture partielle survient |
-| K4 | Refus de permission et isolation | Rôle non autorisé ou utilisateur d'un autre périmètre (école/groupe/enfant/classe) | Accès direct par URL et tentative d'action | Refus explicite, aucune donnée d'un autre périmètre | Redirection/message « permissions insuffisantes », RLS respectée | Capture du refus | PASS si refus total | FAIL si accès ou donnée étrangère |
-| K5 | États et reprise | Rôle autorisé | Perte réseau pendant le traitement, puis reprise | Pas de double soumission ; succès seulement après confirmation serveur | État « traitement en cours » puis succès ou erreur explicite | Capture des deux états | PASS si reprise saine | FAIL si doublon ou faux succès |
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-SA1-009-K01 | Facture `INV-2026-042` (12 000 MAD, 6 000 payés) | Ouvrir `/platform/invoices/[id]` | Montants 12 000 / 6 000 / 6 000 MAD affichés |
+| BP-SA1-009-K02 | Reste dû 6 000 MAD | Enregistrer paiement de 6 000 MAD | Reste dû passe à 0,00 MAD, statut passe à `paid` |
+| BP-SA1-009-K03 | Facture existante | Cliquer `PDF` | Téléchargement PDF déclenché, audit enregistré |
 
 ---
 
