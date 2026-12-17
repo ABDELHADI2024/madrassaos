@@ -1353,46 +1353,2741 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 ---
 
-### R03 (suite) — Note sur les rôles restants
+### R04 — Responsable pédagogique du groupe (`group_pedagogy`)
 
-Les rôles R04 à R27 suivent la même structure de 40 sections. Leurs fiches détaillées sont disponibles dans le document complémentaire `docs/sms-blueprint-001/ROLES-DETAILES.md` (à produire en Phase 02 de rédaction). Les éléments communs sont résumés ci-dessous :
+**01 Identifiant technique :** `group_pedagogy`
 
-| Rôle | Code | Espace | Pages principales | Permissions clés |
-|------|------|--------|-------------------|------------------|
-| R04 | `group_pedagogy` | Groupe | `/group`, `/group/pedagogy`, `/group/communication`, `/group/policies` | `group.pedagogy.read`, `group.communication.read/create` |
-| R05 | `group_finance` | Groupe | `/group`, `/group/finance`, `/group/policies` | `group.finance.read`, `group.finance.export`, `group.finance.validate` |
-| R06 | `group_administration` | Groupe | `/group`, `/group/admissions`, `/group/hr`, `/group/communication`, `/group/policies` | `group.admissions.read/export`, `group.hr.read/export` |
-| R07 | `group_auditor` | Groupe | `/group` + 6 domaines (lecture seule) | `group.*.read`, `group.audit.read/export` (aucune écriture) |
-| R08 | `group_secretary` | Groupe | `/group`, `/group/admissions`, `/group/communication`, `/group/policies` | `group.admissions.read`, `group.communication.read/create` |
-| R09 | `owner` | Établissement | `/school/*` (toutes) | `*` (toutes permissions établissement) |
-| R10 | `director` | Établissement | `/school/*` (selon permissions) | 34 permissions fines |
-| R11 | `pedagogic_director` | Établissement | `/school/academics/*` | 16 permissions (pédagogie) |
-| R12 | `finance` | Établissement | `/school/finance/*` | 5 permissions (finance scolaire) |
-| R13 | `school_admin` | Établissement | `/school/governance/*`, `/school/workspace` | 18 permissions |
-| R14 | `secretary` | Établissement | `/school/admissions`, `/school/communication` | 10 permissions |
-| R15 | `admissions` | Établissement | `/school/admissions` | 7 permissions |
-| R16 | `hr` | Établissement | `/school/hr` | 2 permissions (couverture fine faible) |
-| R17 | `communication` | Établissement | `/school/communication` | 2 permissions |
-| R18 | `surveillant_general` | Établissement | `/school/attendance` | 7 permissions |
-| R19 | `surveillant` | Établissement | `/school/attendance` | 2 permissions |
-| R20 | `teacher` | Portail enseignant | `/portal/teacher/*` | Accès par affectation (classes/matières) |
-| R21 | `staff` | Établissement | `/school/workspace` | 5 permissions |
-| R22 | `transport_manager` | Établissement | `/school/logistics/transport` | 2 permissions |
-| R23 | `canteen_manager` | Établissement | `/school/logistics/canteen` | 2 permissions |
-| R24 | `librarian` | Établissement | `/school/logistics/library` | 2 permissions |
-| R25 | `nurse` | Établissement | `/school/logistics/infirmary` | 2 permissions |
-| R26 | `parent` | Portail parent | `/portal/parent/*` | 6 permissions (enfants liés uniquement) |
-| R27 | `student` | Portail élève | `/portal/student/*` | 5 permissions (propres données uniquement) |
+**02 Nom affiché :** Responsable pédagogique du Groupe
 
-**Restrictions transversales applicables à tous les rôles :**
-- Aucun accès aux établissements hors périmètre (groupe ou établissement unique).
-- Aucun accès aux données d'autres familles (portail parent/élève).
-- RLS obligatoire sur toutes les tables métier.
-- MFA (AAL2) requis pour les rôles sensibles (Super Admin, Propriétaire, Direction Finance).
-- Refus par défaut : toute action non explicitement autorisée est refusée.
-- Les refus explicites priment sur les autorisations.
+**03 Espace d'appartenance :** Groupe
+
+**04 Mission principale :** Piloter la pédagogie consolidée du groupe. Consulter les indicateurs pédagogiques par établissement, publier des annonces pédagogiques, gérer les dérogations pédagogiques locales.
+
+**05 Position dans l'organisation :** Membre du comité de direction du groupe. Relevant du propriétaire du groupe.
+
+**06 Supérieur hiérarchique éventuel :** Propriétaire du groupe.
+
+**07 Collaborateurs :** Directeur du groupe, responsables pédagogiques d'établissements, secrétaire du groupe.
+
+**08 Utilisateurs avec lesquels il interagit :** Directeurs pédagogiques d'écoles, enseignants, propriétaires d'écoles.
+
+**09 Responsabilités obligatoires de base :**
+- Consulter les indicateurs pédagogiques consolidés du groupe.
+- Gérer les dérogations pédagogiques locales par établissement.
+- Publier des annonces pédagogiques visibles par les établissements du groupe.
+- Valider les contenus pédagogiques partagés.
+
+**10 Responsabilités supplémentaires disponibles :** Aucune spécifique.
+
+**11 Responsabilités interdites :** Gérer les mandats groupe. Publier ou révoquer les politiques communes (gouvernance). Demander un rattachement d'école. Accéder aux données financières.
+
+**12 Conditions d'affectation :** Attribué par le propriétaire du groupe.
+
+**13 Conditions d'activation :** Membre actif du groupe avec rôle `group_pedagogy`.
+
+**14 Conditions de suspension :** Suspension du mandat groupe.
+
+**15 Conditions de révocation :** Révocation par le propriétaire du groupe.
+
+**16 Route d'atterrissage après connexion :** `/group`
+
+**17 Périmètre des données visibles :** Tous les établissements du groupe. Données pédagogiques consolidées (classes, matières, évaluations, présences agrégées). Sans PII individuelle d'élèves.
+
+**18 Périmètre des données modifiables :** Dérogations pédagogiques locales, annonces pédagogiques. Aucune donnée métier scolaire individuelle.
+
+**19 Inventaire exhaustif des pages :** `/group`, `/group/pedagogy`, `/group/communication`, `/group/policies`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Dashboard groupe, indicateurs pédagogiques, gestion des dérogations pédagogiques, création d'annonces, lecture des politiques.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord groupe, Pédagogie, Communication, Politiques communes (lecture).
+
+**22 Barre supérieure :** Nom du groupe, sélecteur d'établissement, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Nombre d'établissements, effectifs pédagogiques, taux de réussite consolidé, assiduité, alertes pédagogiques.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | Groupe XYZ | Sélecteur école | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU GROUPE      | Pilotage Pédagogique du Groupe            |
+|                  |                                           |
+| Tableau de bord  | [Établissements: 1] [Classes: 4]         |
+| Pédagogie        | [Élèves: 45] [Taux réussite: 82%]        |
+| Communication    | [Alertes pédagogiques: 2]                 |
+| Politiques       |                                           |
+|                  | Indicateurs pédagogiques                  |
+|                  |   École A — Réussite: 82% | Assiduité: 90%|
+|                  |   [Voir détail]                           |
+|                  |                                           |
+|                  | Annonces pédagogiques                     |
+|                  |   [Nouvelle annonce]                      |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées, liste des établissements avec indicateurs pédagogiques.
+
+**26 Indicateurs KPI :**
+- `nb_etablissements` : COUNT(écoles du groupe)
+- `total_classes` : SUM(classes par école du groupe)
+- `taux_reussite` : Moyenne pondérée des taux de réussite par école
+- `taux_assiduite_pedago` : (présences / total) * 100
+
+**27 Graphiques :** Taux de réussite par école (barres), évolution des effectifs (courbe), répartition par niveau (camembert).
+
+**28 Tableaux du dashboard :** Liste des établissements avec nom, nombre de classes, effectif, taux de réussite, assiduité, lien "Voir détail".
+
+**29 Calendrier et échéances :** Calendrier scolaire, dates d'évaluation, périodes de bulletins.
+
+**30 Alertes :** Taux de réussite faible, assiduité en baisse, contenus en attente de validation.
+
+**31 Actions rapides :** Créer une annonce pédagogique, gérer une dérogation, consulter les indicateurs.
+
+**32 Notifications reçues :** Demande de dérogation pédagogique, validation d'annonce, alerte pédagogique.
+
+**33 Notifications déclenchées :** Annonce pédagogique publiée, dérogation créée.
+
+**34 Circuits qu'il peut initier :** Création d'annonce pédagogique, création de dérogation pédagogique.
+
+**35 Circuits qu'il peut valider :** Aucun (pas de pouvoir de validation des politiques ou mandats).
+
+**36 Circuits auxquels il contribue :** Consolidation pédagogique (lecture), communication (création d'annonces).
+
+**37 Rapports et exports autorisés :** Export CSV des indicateurs pédagogiques, rapport de consolidation pédagogique.
+
+**38 Permissions détaillées par action :**
+- `group.dashboard.read` : Lire le dashboard groupe.
+- `group.pedagogy.read` : Lire les données pédagogiques du groupe.
+- `group.pedagogy.export` : Exporter les données pédagogiques.
+- `group.pedagogy.policies` : Gérer les politiques pédagogiques locales.
+- `group.communication.read` : Lire la communication du groupe.
+- `group.communication.create` : Créer une annonce.
+- `group.communication.publish` : Publier une annonce.
+- `group.policies.read` : Lire les politiques communes.
+- `group.policies.override` : Gérer les dérogations pédagogiques locales.
+- `group.audit.read` : Lire l'audit du groupe (lecture seule).
+- NOT: `group.members.manage`, `group.policies.manage`, `group.finance.*`, `group.links.*`
+
+**39 Parcours quotidien type :** Connexion → dashboard groupe → consulter les indicateurs pédagogiques → publier une annonce → gérer les dérogations → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Publier une annonce pédagogique → visible par tous les établissements du groupe.
+- Négatif : Tentative d'accès aux données financières du groupe → refus `FORBIDDEN:group.finance.read`. Tentative de gérer un mandat → refus `FORBIDDEN:group.members.manage`.
 
 ---
+
+### R05 — Responsable financier du groupe (`group_finance`)
+
+**01 Identifiant technique :** `group_finance`
+
+**02 Nom affiché :** Responsable financier du Groupe
+
+**03 Espace d'appartenance :** Groupe
+
+**04 Mission principale :** Piloter les finances consolidées du groupe. Consulter les indicateurs financiers par établissement, valider les écritures financières, gérer les dérogations financières.
+
+**05 Position dans l'organisation :** Membre du comité de direction du groupe. Relevant du propriétaire du groupe.
+
+**06 Supérieur hiérarchique éventuel :** Propriétaire du groupe.
+
+**07 Collaborateurs :** Directeur du groupe, responsables financiers d'établissements, secrétaire du groupe.
+
+**08 Utilisateurs avec lesquels il interagit :** Directeurs d'écoles, responsables financiers, comptables externes.
+
+**09 Responsabilités obligatoires de base :**
+- Consulter les indicateurs financiers consolidés du groupe.
+- Valider les écritures financières du groupe.
+- Gérer les dérogations financières locales.
+- Exporter les données financières du groupe.
+
+**10 Responsabilités supplémentaires disponibles :** Aucune spécifique.
+
+**11 Responsabilités interdites :** Gérer les mandats groupe. Publier ou révoquer les politiques communes (gouvernance). Demander un rattachement d'école. Gérer les membres du groupe. Accéder aux données pédagogiques individuelles.
+
+**12 Conditions d'affectation :** Attribué par le propriétaire du groupe.
+
+**13 Conditions d'activation :** Membre actif du groupe avec rôle `group_finance`.
+
+**14 Conditions de suspension :** Suspension du mandat groupe.
+
+**15 Conditions de révocation :** Révocation par le propriétaire du groupe.
+
+**16 Route d'atterrissage après connexion :** `/group`
+
+**17 Périmètre des données visibles :** Tous les établissements du groupe. Données financières consolidées (factures, encaissements, budgets, soldes). Sans PII individuelle d'élèves.
+
+**18 Périmètre des données modifiables :** Dérogations financières locales, validation des écritures. Aucune donnée métier scolaire individuelle.
+
+**19 Inventaire exhaustif des pages :** `/group`, `/group/finance`, `/group/policies`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Dashboard groupe, indicateurs financiers, validation des écritures, gestion des dérogations financières, lecture des politiques.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord groupe, Finance, Politiques communes (lecture).
+
+**22 Barre supérieure :** Nom du groupe, sélecteur d'établissement, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Nombre d'établissements, facturé total, encaissé total, impayés, taux de recouvrement.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | Groupe XYZ | Sélecteur école | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU GROUPE      | Pilotage Financier du Groupe              |
+|                  |                                           |
+| Tableau de bord  | [Établissements: 1] [Facturé: 5 200 MAD] |
+| Finance          | [Encaissé: 4 600 MAD] [Impayés: 600 MAD] |
+| Politiques       | [Taux de recouvrement: 88%]               |
+|                  |                                           |
+|                  | Indicateurs financiers consolidés         |
+|                  |   École A — Facturé: 5 200 | Encaissé: 4 600 |
+|                  |   [Voir détail]                           |
+|                  |                                           |
+|                  | Dérogations financières                   |
+|                  |   [Nouvelle dérogation]                   |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées, liste des établissements avec indicateurs financiers.
+
+**26 Indicateurs KPI :**
+- `nb_etablissements` : COUNT(écoles du groupe)
+- `total_facture` : SUM(factures scolaires par école du groupe)
+- `total_encaisse` : SUM(encaissements scolaires par école du groupe)
+- `taux_recouvrement` : (encaissé / facturé) * 100
+
+**27 Graphiques :** Évolutions du facturé et encaissé (courbes), taux de recouvrement par école (barres), répartition par statut de paiement (camembert).
+
+**28 Tableaux du dashboard :** Liste des établissements avec nom, facturé, encaissé, impayés, taux de recouvrement, lien "Voir détail".
+
+**29 Calendrier et échéances :** Dates de facturation, échéances de paiement, clôtures mensuelles.
+
+**30 Alertes :** Factures impayées, taux de recouvrement faible, écritures en attente de validation.
+
+**31 Actions rapides :** Valider une écriture, gérer une dérogation financière, exporter un rapport.
+
+**32 Notifications reçues :** Écriture en attente de validation, alerte impayé, demande de dérogation financière.
+
+**33 Notifications déclenchées :** Écriture validée, dérogation créée, rapport exporté.
+
+**34 Circuits qu'il peut initier :** Validation d'écriture financière, création de dérogation financière.
+
+**35 Circuits qu'il peut valider :** Validation d'écriture financière (circuit de facturation).
+
+**36 Circuits auxquels il contribue :** Consolidation financière (lecture + validation).
+
+**37 Rapports et exports autorisés :** Export CSV des données financières, rapport de consolidation financière, journal d'audit financier.
+
+**38 Permissions détaillées par action :**
+- `group.dashboard.read` : Lire le dashboard groupe.
+- `group.finance.read` : Lire les données financières du groupe.
+- `group.finance.export` : Exporter les données financières.
+- `group.finance.validate` : Valider des écritures financières.
+- `group.policies.read` : Lire les politiques communes.
+- `group.policies.override` : Gérer les dérogations financières locales.
+- `group.audit.read` : Lire l'audit du groupe (lecture seule).
+- NOT: `group.members.manage`, `group.policies.manage`, `group.links.*`, `group.admissions.manage`, `group.hr.manage`
+
+**39 Parcours quotidien type :** Connexion → dashboard groupe → consulter les indicateurs financiers → valider les écritures en attente → gérer les dérogations → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Valider une écriture financière → écriture passée en statut validé, audit journalisé.
+- Négatif : Tentative de gérer un mandat groupe → refus `FORBIDDEN:group.members.manage`. Tentative d'accès aux données pédagogiques individuelles → refus `FORBIDDEN:group.pedagogy.read_individual`.
+
+---
+
+### R06 — Responsable administratif du groupe (`group_administration`)
+
+**01 Identifiant technique :** `group_administration`
+
+**02 Nom affiché :** Responsable administratif du Groupe
+
+**03 Espace d'appartenance :** Groupe
+
+**04 Mission principale :** Piloter l'administration consolidée du groupe. Gérer les admissions, les ressources humaines et la communication du groupe. Exporter les données administratives.
+
+**05 Position dans l'organisation :** Membre du comité de direction du groupe. Relevant du propriétaire du groupe.
+
+**06 Supérieur hiérarchique éventuel :** Propriétaire du groupe.
+
+**07 Collaborateurs :** Directeur du groupe, responsables admissions, RH et communication d'établissements, secrétaire du groupe.
+
+**08 Utilisateurs avec lesquels il interagit :** Directeurs d'écoles, responsables administratifs, familles (via communication).
+
+**09 Responsabilités obligatoires de base :**
+- Consulter les indicateurs d'admissions du groupe.
+- Gérer les données RH du groupe.
+- Publier des annonces de communication du groupe.
+- Exporter les données administratives (admissions, RH).
+
+**10 Responsabilités supplémentaires disponibles :** Aucune spécifique.
+
+**11 Responsabilités interdites :** Gérer les mandats groupe. Publier ou révoquer les politiques communes (gouvernance). Demander un rattachement d'école. Gérer les membres du groupe. Accéder aux données financières.
+
+**12 Conditions d'affectation :** Attribué par le propriétaire du groupe.
+
+**13 Conditions d'activation :** Membre actif du groupe avec rôle `group_administration`.
+
+**14 Conditions de suspension :** Suspension du mandat groupe.
+
+**15 Conditions de révocation :** Révocation par le propriétaire du groupe.
+
+**16 Route d'atterrissage après connexion :** `/group`
+
+**17 Périmètre des données visibles :** Tous les établissements du groupe. Données administratives consolidées (admissions, RH, communication). Sans PII individuelle d'élèves ni de personnel.
+
+**18 Périmètre des données modifiables :** Annonces de communication du groupe. Aucune donnée métier scolaire individuelle.
+
+**19 Inventaire exhaustif des pages :** `/group`, `/group/admissions`, `/group/hr`, `/group/communication`, `/group/policies`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Dashboard groupe, table des admissions, données RH, création d'annonces, lecture des politiques.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord groupe, Admissions, Ressources humaines, Communication, Politiques communes (lecture).
+
+**22 Barre supérieure :** Nom du groupe, sélecteur d'établissement, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Nombre d'établissements, admissions en cours, effectif personnel, annonces récentes.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | Groupe XYZ | Sélecteur école | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU GROUPE      | Pilotage Administratif du Groupe          |
+|                  |                                           |
+| Tableau de bord  | [Établissements: 1] [Admissions: 5]       |
+| Admissions       | [Personnel: 12] [Annonces: 3]             |
+| RH               |                                           |
+| Communication    |                                           |
+| Politiques       |                                           |
+|                  | Admissions en cours                       |
+|                  |   École A — 5 dossiers en attente         |
+|                  |   [Voir détail]                           |
+|                  |                                           |
+|                  | Effectif personnel                        |
+|                  |   12 enseignants et personnels actifs     |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées, liste des admissions et annonces.
+
+**26 Indicateurs KPI :**
+- `nb_etablissements` : COUNT(écoles du groupe)
+- `admissions_en_cours` : COUNT(dossiers admission statut='en_cours')
+- `total_personnel` : SUM(personnel par école du groupe)
+- `annonces_actives` : COUNT(annonces statut='publié')
+
+**27 Graphiques :** Évolutions des admissions (courbes), répartition du personnel par fonction (camembert), annonces par mois (barres).
+
+**28 Tableaux du dashboard :** Liste des établissements avec nom, admissions en cours, personnel, dernières annonces, lien "Voir détail".
+
+**29 Calendrier et échéances :** Calendrier des admissions, campagnes de recrutement, dates de publication.
+
+**30 Alertes :** Dossiers d'admission en attente, annonces expirées, contrats arrivant à échéance.
+
+**31 Actions rapides :** Publier une annonce, consulter les admissions, exporter les données RH.
+
+**32 Notifications reçues :** Nouveau dossier d'admission, demande de dérogation administrative, alerte contrat.
+
+**33 Notifications déclenchées :** Annonce publiée, dossier d'admission traité, rapport exporté.
+
+**34 Circuits qu'il peut initier :** Création d'annonce de communication, traitement de dossier d'admission.
+
+**35 Circuits qu'il peut valider :** Aucun (pas de pouvoir de validation des politiques ou mandats).
+
+**36 Circuits auxquels il contribue :** Consolidation administrative (lecture), communication (création d'annonces), admission (traitement).
+
+**37 Rapports et exports autorisés :** Export CSV des admissions, export des données RH, rapport de consolidation administrative.
+
+**38 Permissions détaillées par action :**
+- `group.dashboard.read` : Lire le dashboard groupe.
+- `group.admissions.read` : Lire les admissions du groupe.
+- `group.admissions.export` : Exporter les admissions.
+- `group.hr.read` : Lire les données RH du groupe.
+- `group.hr.export` : Exporter les données RH.
+- `group.communication.read` : Lire la communication du groupe.
+- `group.communication.create` : Créer une annonce.
+- `group.communication.publish` : Publier une annonce.
+- `group.policies.read` : Lire les politiques communes.
+- `group.audit.read` : Lire l'audit du groupe (lecture seule).
+- NOT: `group.members.manage`, `group.policies.manage`, `group.finance.*`, `group.links.*`, `group.pedagogy.manage`
+
+**39 Parcours quotidien type :** Connexion → dashboard groupe → consulter les admissions → publier une annonce → gérer les données RH → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Publier une annonce de communication → visible par tous les membres du groupe.
+- Négatif : Tentative de gérer un mandat groupe → refus `FORBIDDEN:group.members.manage`. Tentative d'accéder aux données financières → refus `FORBIDDEN:group.finance.read`.
+
+---
+
+### R07 — Auditeur du groupe (`group_auditor`)
+
+**01 Identifiant technique :** `group_auditor`
+
+**02 Nom affiché :** Auditeur du Groupe
+
+**03 Espace d'appartenance :** Groupe
+
+**04 Mission principale :** Auditer et tracer toutes les activités du groupe. Lecture seule sur tous les domaines du groupe. Exporter les journaux d'audit.
+
+**05 Position dans l'organisation :** Fonction de contrôle indépendante. Relevant du propriétaire du groupe.
+
+**06 Supérieur hiérarchique éventuel :** Propriétaire du groupe.
+
+**07 Collaborateurs :** Propriétaire du groupe, directeur du groupe, responsables de chaque domaine.
+
+**08 Utilisateurs avec lesquels il interagit :** Propriétaires d'écoles, directeurs d'écoles, auditeurs externes.
+
+**09 Responsabilités obligatoires de base :**
+- Consulter tous les journaux d'audit du groupe (lecture seule).
+- Exporter les journaux d'audit pour contrôle externe.
+- Vérifier la conformité des actions des membres du groupe.
+- Signaler les anomalies détectées.
+
+**10 Responsabilités supplémentaires disponibles :** Aucune spécifique.
+
+**11 Responsabilités interdites :** Toute modification de donnée. Gérer les mandats groupe. Publier ou révoquer les politiques. Créer des annonces. Accéder en écriture à quelque domaine que ce soit.
+
+**12 Conditions d'affectation :** Attribué par le propriétaire du groupe.
+
+**13 Conditions d'activation :** Membre actif du groupe avec rôle `group_auditor`.
+
+**14 Conditions de suspension :** Suspension du mandat groupe.
+
+**15 Conditions de révocation :** Révocation par le propriétaire du groupe.
+
+**16 Route d'atterrissage après connexion :** `/group`
+
+**17 Périmètre des données visibles :** Tous les établissements du groupe. Toutes les données d'audit (lecture seule sur tous les domaines).
+
+**18 Périmètre des données modifiables :** Aucune (lecture seule).
+
+**19 Inventaire exhaustif des pages :** `/group`, `/group/audit` (lecture seule sur tous les domaines).
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Dashboard groupe, journal d'audit, export d'audit, lecture des politiques.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord groupe, Audit, Politiques communes (lecture).
+
+**22 Barre supérieure :** Nom du groupe, sélecteur d'établissement, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Nombre d'actions auditées, anomalies détectées, exports récents, alertes de conformité.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | Groupe XYZ | Sélecteur école | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU GROUPE      | Audit et Conformité du Groupe             |
+|                  |                                           |
+| Tableau de bord  | [Actions auditées: 1 240]                 |
+| Audit            | [Anomalies: 3] [Exports: 12]              |
+| Politiques       | [Alertes conformité: 2]                   |
+|                  |                                           |
+|                  | Activités récentes                        |
+|                  |   14h30 — group_owner — Modification mandat |
+|                  |   14h15 — group_director — Annonce publiée |
+|                  |   [Voir journal complet]                  |
+|                  |                                           |
+|                  | Alertes de conformité                     |
+|                  |   Accès hors périmètre détecté            |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées, liste des activités récentes.
+
+**26 Indicateurs KPI :**
+- `nb_actions_auditees` : COUNT(entrées audit_logs du groupe)
+- `nb_anomalies` : COUNT(entrées audit_logs avec statut='anomalie')
+- `nb_exports` : COUNT(exports d'audit effectués)
+- `alertes_conformite` : COUNT(alertes non résolues)
+
+**27 Graphiques :** Évolution des actions auditées (courbes), types d'actions par rôle (camembert), anomalies par sévérité (barres).
+
+**28 Tableaux du dashboard :** Liste des activités récentes avec horodatage, rôle, action, établissement, statut, lien "Voir détail".
+
+**29 Calendrier et échéances :** Calendrier des audits périodiques, dates de conformité.
+
+**30 Alertes :** Accès hors périmètre, tentative d'escalade de privilèges, action non autorisée.
+
+**31 Actions rapides :** Exporter le journal d'audit, consulter une anomalie, valider une alerte.
+
+**32 Notifications reçues :** Nouvelle anomalie détectée, demande d'export d'audit, alerte de conformité.
+
+**33 Notifications déclenchées :** Rapport d'audit généré, alerte de conformité levée.
+
+**34 Circuits qu'il peut initier :** Aucun (lecture seule, pas d'initiation de circuit métier).
+
+**35 Circuits qu'il peut valider :** Aucun (pas de pouvoir de validation métier).
+
+**36 Circuits auxquels il contribue :** Tous les circuits (observation et audit).
+
+**37 Rapports et exports autorisés :** Export CSV du journal d'audit, rapport de conformité, rapport d'anomalies.
+
+**38 Permissions détaillées par action :**
+- `group.dashboard.read` : Lire le dashboard groupe.
+- `group.*.read` : Lecture de tous les domaines du groupe (admissions, finance, pedagogy, hr, communication, policies, links, members, delegations).
+- `group.audit.read` : Lire le journal d'audit du groupe.
+- `group.audit.export` : Exporter le journal d'audit.
+- NOT: Toute permission d'écriture (`*.create`, `*.update`, `*.delete`, `*.manage`, `*.publish`, `*.validate`, `*.override`, `*.request`, `*.decide`)
+
+**39 Parcours quotidien type :** Connexion → dashboard groupe → consulter les activités récentes → vérifier les anomalies → exporter le journal d'audit → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Exporter le journal d'audit → fichier CSV généré avec toutes les entrées d'audit du groupe.
+- Négatif : Tentative de modifier une donnée → refus `FORBIDDEN:audit_write_forbidden`. Tentative de gérer un mandat → refus `FORBIDDEN:group.members.manage`.
+
+---
+
+### R08 — Secrétaire du groupe (`group_secretary`)
+
+**01 Identifiant technique :** `group_secretary`
+
+**02 Nom affiché :** Secrétaire du Groupe
+
+**03 Espace d'appartenance :** Groupe
+
+**04 Mission principale :** Assurer le secrétariat et la coordination administrative du groupe. Gérer les admissions, la communication et les rattachements écoles.
+
+**05 Position dans l'organisation :** Fonction de coordination administrative. Relevant du propriétaire du groupe.
+
+**06 Supérieur hiérarchique éventuel :** Propriétaire du groupe.
+
+**07 Collaborateurs :** Directeur du groupe, responsables admissions et communication d'établissements, secrétaire d'établissement.
+
+**08 Utilisateurs avec lesquels il interagit :** Propriétaires d'écoles, directeurs d'écoles, familles (via communication).
+
+**09 Responsabilités obligatoires de base :**
+- Gérer les admissions du groupe.
+- Publier des annonces de communication du groupe.
+- Gérer les rattachements écoles du groupe.
+- Coordonner les secrétaires d'établissements.
+
+**10 Responsabilités supplémentaires disponibles :** Aucune spécifique.
+
+**11 Responsabilités interdites :** Gérer les mandats groupe. Publier ou révoquer les politiques communes (gouvernance). Accéder aux données financières. Gérer les membres du groupe.
+
+**12 Conditions d'affectation :** Attribué par le propriétaire du groupe.
+
+**13 Conditions d'activation :** Membre actif du groupe avec rôle `group_secretary`.
+
+**14 Conditions de suspension :** Suspension du mandat groupe.
+
+**15 Conditions de révocation :** Révocation par le propriétaire du groupe.
+
+**16 Route d'atterrissage après connexion :** `/group`
+
+**17 Périmètre des données visibles :** Tous les établissements du groupe. Données d'admissions, de communication et de rattachements.
+
+**18 Périmètre des données modifiables :** Annonces de communication, dossiers d'admission, rattachements écoles.
+
+**19 Inventaire exhaustif des pages :** `/group`, `/group/admissions`, `/group/communication`, `/group/policies`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Dashboard groupe, table des admissions, gestion des rattachements, création d'annonces, lecture des politiques.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord groupe, Admissions, Communication, Politiques communes (lecture).
+
+**22 Barre supérieure :** Nom du groupe, sélecteur d'établissement, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Nombre d'établissements, admissions en cours, annonces récentes, rattachements en attente.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | Groupe XYZ | Sélecteur école | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU GROUPE      | Secrétariat du Groupe                     |
+|                  |                                           |
+| Tableau de bord  | [Établissements: 1] [Admissions: 5]       |
+| Admissions       | [Annonces: 3] [Rattachements: 2]          |
+| Communication    |                                           |
+| Politiques       |                                           |
+|                  | Admissions en cours                       |
+|                  |   École A — 5 dossiers en attente         |
+|                  |   [Traiter]                               |
+|                  |                                           |
+|                  | Rattachements écoles                      |
+|                  |   École B — en attente de décision        |
+|                  |   [Accepter] [Refuser]                    |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées, liste des admissions et rattachements.
+
+**26 Indicateurs KPI :**
+- `nb_etablissements` : COUNT(écoles du groupe)
+- `admissions_en_cours` : COUNT(dossiers admission statut='en_cours')
+- `rattachements_en_attente` : COUNT(rattachements statut='en_attente')
+- `annonces_actives` : COUNT(annonces statut='publié')
+
+**27 Graphiques :** Évolutions des admissions (courbes), statuts des rattachements (camembert), annonces par mois (barres).
+
+**28 Tableaux du dashboard :** Liste des établissements avec nom, admissions en cours, rattachements, dernières annonces, lien "Voir détail".
+
+**29 Calendrier et échéances :** Calendrier des admissions, dates de rattachement, campagnes de communication.
+
+**30 Alertes :** Dossiers d'admission en attente, rattachements expirés, annonces à publier.
+
+**31 Actions rapides :** Traiter un dossier d'admission, décider un rattachement, publier une annonce.
+
+**32 Notifications reçues :** Nouveau dossier d'admission, demande de rattachement, alerte de rattachement expiré.
+
+**33 Notifications déclenchées :** Dossier d'admission traité, décision de rattachement, annonce publiée.
+
+**34 Circuits qu'il peut initier :** Création d'annonce de communication, demande de rattachement d'école.
+
+**35 Circuits qu'il peut valider :** Aucun (pas de pouvoir de validation des politiques ou mandats).
+
+**36 Circuits auxquels il contribue :** Admission (traitement), rattachement école (décision), communication (création).
+
+**37 Rapports et exports autorisés :** Export CSV des admissions, rapport de rattachement, rapport de communication.
+
+**38 Permissions détaillées par action :**
+- `group.dashboard.read` : Lire le dashboard groupe.
+- `group.admissions.read` : Lire les admissions du groupe.
+- `group.communication.read` : Lire la communication du groupe.
+- `group.communication.create` : Créer une annonce.
+- `group.communication.publish` : Publier une annonce.
+- `group.policies.read` : Lire les politiques communes.
+- `group.links.read` : Lire les rattachements écoles.
+- `group.audit.read` : Lire l'audit du groupe (lecture seule).
+- NOT: `group.members.manage`, `group.policies.manage`, `group.finance.*`, `group.links.request`, `group.links.decide`, `group.hr.manage`
+
+**39 Parcours quotidien type :** Connexion → dashboard groupe → traiter les admissions → décider les rattachements → publier des annonces → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Décider un rattachement d'école → école rattachée au groupe, consolidation activée.
+- Négatif : Tentative d'accéder aux données financières → refus `FORBIDDEN:group.finance.read`. Tentative de gérer un mandat → refus `FORBIDDEN:group.members.manage`.
+
+---
+
+### R09 — Propriétaire d'établissement (`owner`)
+
+**01 Identifiant technique :** `owner`
+
+**02 Nom affiché :** Propriétaire
+
+**03 Espace d'appartenance :** Établissement
+
+**04 Mission principale :** Propriétaire légal de l'établissement. Accès total à toutes les fonctionnalités de l'établissement. Désigne le directeur et valide l'ouverture de l'établissement.
+
+**05 Position dans l'organisation :** Sommet de la hiérarchie de l'établissement. Propriétaire légal.
+
+**06 Supérieur hiérarchique éventuel :** Propriétaire du groupe (si rattaché) ou propriétaire du produit SaaS (si indépendant).
+
+**07 Collaborateurs :** Directeur de l'établissement, responsables de chaque domaine (finance, pédagogie, RH, etc.).
+
+**08 Utilisateurs avec lesquels il interagit :** Propriétaire du groupe, directeur d'établissement, familles (indirectement).
+
+**09 Responsabilités obligatoires de base :**
+- Valider l'ouverture de l'établissement.
+- Désigner le directeur de l'établissement.
+- Gérer l'abonnement de l'établissement.
+- Valider les décisions structurantes de l'établissement.
+
+**10 Responsabilités supplémentaires disponibles :** Aucune (accès total par définition).
+
+**11 Responsabilités interdites :** Accéder aux établissements hors de son périmètre. Obtenir automatiquement les droits Super Admin SaaS.
+
+**12 Conditions d'affectation :** Créé par le Super Admin SaaS ou le propriétaire du groupe.
+
+**13 Conditions d'activation :** Compte actif, établissement rattaché et ouvert.
+
+**14 Conditions de suspension :** Suspension du compte ou fermeture de l'établissement.
+
+**15 Conditions de révocation :** Révocation par le propriétaire du groupe ou le Super Admin SaaS.
+
+**16 Route d'atterrissage après connexion :** `/school/dashboard`
+
+**17 Périmètre des données visibles :** Toutes les données de l'établissement (élèves, personnel, finances, pédagogie, etc.).
+
+**18 Périmètre des données modifiables :** Toutes les données de l'établissement.
+
+**19 Inventaire exhaustif des pages :** Toutes les pages `/school/*`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Toutes les sous-pages et sous-écrans de l'établissement.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord, Classes, Matières, Évaluations, Notes, Présences, Admissions, Élèves, Communication, Finance, RH, Logistique, Gouvernance, Paramètres.
+
+**22 Barre supérieure :** Nom de l'établissement, année scolaire, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Effectifs, admissions, résultats, finances, présences, alertes.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | École Alpha | Année 2026-27 | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU ÉCOLE       | Tableau de bord Propriétaire              |
+|                  |                                           |
+| Dashboard        | [Élèves: 150] [Personnel: 25]            |
+| Classes          | [Admissions: 12] [Taux réussite: 85%]    |
+| Matières         | [Facturé: 45 000 MAD] [Encaissé: 40 000] |
+| Évaluations      |                                           |
+| Notes            |                                           |
+| Présences        |                                           |
+| Admissions       |                                           |
+| Élèves           |                                           |
+| Communication    |                                           |
+| Finance          |                                           |
+| RH               |                                           |
+| Logistique       |                                           |
+| Gouvernance      |                                           |
+| Paramètres       |                                           |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées, actions principales.
+
+**26 Indicateurs KPI :**
+- `nb_eleves` : COUNT(élèves inscrits)
+- `nb_personnel` : COUNT(personnel actif)
+- `taux_reussite` : Moyenne des taux de réussite par classe
+- `total_facture` : SUM(factures scolaires)
+
+**27 Graphiques :** Évolution des effectifs (courbes), répartition par classe (camembert), résultats financiers (barres).
+
+**28 Tableaux du dashboard :** Liste des classes avec nom, effectif, taux de réussite, professeur principal, lien "Voir détail".
+
+**29 Calendrier et échéances :** Calendrier scolaire, dates de facturation, périodes d'évaluation.
+
+**30 Alertes :** Effectifs en baisse, factures impayées, alertes de sécurité.
+
+**31 Actions rapides :** Valider l'ouverture, désigner le directeur, gérer l'abonnement.
+
+**32 Notifications reçues :** Demande d'ouverture, alerte d'abonnement, ticket support.
+
+**33 Notifications déclenchées :** Décision d'ouverture, désignation de directeur, modification d'abonnement.
+
+**34 Circuits qu'il peut initier :** Création d'établissement, validation d'ouverture, changement de directeur.
+
+**35 Circuits qu'il peut valider :** Ouverture d'établissement, changement de propriétaire.
+
+**36 Circuits auxquels il contribue :** Tous les circuits de l'établissement (décideur final).
+
+**37 Rapports et exports autorisés :** Rapport d'activité de l'établissement, export des données complètes, journal d'audit.
+
+**38 Permissions détaillées par action :**
+- `school.*.read` : Lecture de toutes les données de l'établissement.
+- `school.*.create` : Création de toutes les données de l'établissement.
+- `school.*.update` : Modification de toutes les données de l'établissement.
+- `school.*.delete` : Suppression de toutes les données de l'établissement.
+- `school.*.validate` : Validation de toutes les actions de l'établissement.
+- `school.*.export` : Export de toutes les données de l'établissement.
+- `school.subscriptions.manage` : Gestion de l'abonnement.
+- `school.users.manage` : Gestion des utilisateurs de l'établissement.
+
+**39 Parcours quotidien type :** Connexion → dashboard établissement → consulter les indicateurs → valider les décisions structurantes → gérer l'abonnement → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Valider l'ouverture de l'établissement → établissement passé en statut 'ouvert', directeur peut se connecter.
+- Négatif : Tentative d'accéder à un autre établissement → refus `FORBIDDEN_SCOPE`. Tentative d'obtenir les droits Super Admin → refus `FORBIDDEN_PLATFORM_ADMIN`.
+
+---
+
+### R10 — Directeur d'établissement (`director`)
+
+**01 Identifiant technique :** `director`
+
+**02 Nom affiché :** Directeur
+
+**03 Espace d'appartenance :** Établissement
+
+**04 Mission principale :** Pilotage opérationnel de l'établissement. Gestion quotidienne de toutes les fonctions pédagogiques, administratives et financières sous la responsabilité du propriétaire.
+
+**05 Position dans l'organisation :** Second du propriétaire. Responsable opérationnel de l'établissement.
+
+**06 Supérieur hiérarchique éventuel :** Propriétaire de l'établissement.
+
+**07 Collaborateurs :** Directeur pédagogique, responsable financier, administrateur, secrétaire, responsables de chaque domaine.
+
+**08 Utilisateurs avec lesquels il interagit :** Enseignants, surveillants, familles, propriétaire du groupe.
+
+**09 Responsabilités obligatoires de base :**
+- Piloter l'opérationnel de l'établissement.
+- Valider les inscriptions et réinscriptions.
+- Superviser les résultats pédagogiques.
+- Gérer le budget de l'établissement.
+
+**10 Responsabilités supplémentaires disponibles :** Configuration des responsabilités supplémentaires par le propriétaire.
+
+**11 Responsabilités interdites :** Accéder aux établissements hors de son périmètre. Modifier l'abonnement SaaS (réservé au propriétaire).
+
+**12 Conditions d'affectation :** Attribué par le propriétaire de l'établissement.
+
+**13 Conditions d'activation :** Compte actif, établissement ouvert, rôle `director` actif.
+
+**14 Conditions de suspension :** Suspension du compte ou fermeture de l'établissement.
+
+**15 Conditions de révocation :** Révocation par le propriétaire de l'établissement.
+
+**16 Route d'atterrissage après connexion :** `/school/dashboard`
+
+**17 Périmètre des données visibles :** Toutes les données de l'établissement selon ses permissions fines.
+
+**18 Périmètre des données modifiables :** Données selon ses permissions fines (34 permissions).
+
+**19 Inventaire exhaustif des pages :** `/school/*` (selon permissions).
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Toutes les sous-pages selon permissions.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord, Classes, Matières, Évaluations, Notes, Présences, Admissions, Élèves, Communication, Finance, RH, Logistique, Gouvernance.
+
+**22 Barre supérieure :** Nom de l'établissement, année scolaire, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Effectifs, admissions, résultats, présences, finances, alertes opérationnelles.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | École Alpha | Année 2026-27 | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU ÉCOLE       | Tableau de bord Directeur                 |
+|                  |                                           |
+| Dashboard        | [Élèves: 150] [Personnel: 25]            |
+| Classes          | [Admissions: 12] [Taux réussite: 85%]    |
+| Matières         | [Facturé: 45 000 MAD] [Encaissé: 40 000] |
+| Évaluations      | [Alertes: 3]                              |
+| Notes            |                                           |
+| Présences        |                                           |
+| Admissions       |                                           |
+| Élèves           |                                           |
+| Communication    |                                           |
+| Finance          |                                           |
+| RH               |                                           |
+| Logistique       |                                           |
+| Gouvernance      |                                           |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+
+**26 Indicateurs KPI :**
+- `nb_eleves` : COUNT(élèves inscrits)
+- `taux_reussite` : Moyenne des taux de réussite
+- `taux_assiduite` : (présences / total) * 100
+- `total_facture` : SUM(factures scolaires)
+
+**27 Graphiques :** Répartition des effectifs par classe, évolution des résultats, présence/absence.
+
+**28 Tableaux du dashboard :** Liste des classes avec effectif, taux de réussite, professeur principal.
+
+**29 Calendrier et échéances :** Calendrier scolaire, dates d'évaluation, échéances financières.
+
+**30 Alertes :** Taux d'absentéisme élevé, impayés, résultats en baisse.
+
+**31 Actions rapides :** Valider une inscription, consulter les résultats, gérer une alerte.
+
+**32 Notifications reçues :** Nouvelle inscription, alerte de résultat, ticket parent.
+
+**33 Notifications déclenchées :** Décision d'inscription, publication de résultat, communication famille.
+
+**34 Circuits qu'il peut initier :** Admission, pédagogie, notes, présences, discipline.
+
+**35 Circuits qu'il peut valider :** Admission, validation des résultats, validation des présences.
+
+**36 Circuits auxquels il contribue :** Tous les circuits de l'établissement.
+
+**37 Rapports et exports autorisés :** Rapport d'activité, export des classes, export des résultats, export des présences.
+
+**38 Permissions détaillées par action (34 permissions fines) :**
+- `school.dashboard.read`, `school.classes.read/write`, `school.subjects.read/write`
+- `school.evaluations.read/write`, `school.grades.read/write/validate`
+- `school.attendance.read/write`, `school.admissions.read/write/validate`
+- `school.students.read/write`, `school.communication.read/write`
+- `school.finance.read`, `school.hr.read`
+- `school.settings.read/write`, `school.users.read`
+
+**39 Parcours quotidien type :** Connexion → dashboard → consulter les alertes → valider les admissions → superviser les résultats → gérer les présences → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Valider une admission → élève inscrit, dossier créé, famille notifiée.
+- Négatif : Tentative de modifier l'abonnement SaaS → refus `FORBIDDEN:school.subscriptions.manage`. Tentative d'accéder à un autre établissement → refus `FORBIDDEN_SCOPE`.
+
+---
+
+### R11 — Directeur pédagogique (`pedagogic_director`)
+
+**01 Identifiant technique :** `pedagogic_director`
+
+**02 Nom affiché :** Directeur pédagogique
+
+**03 Espace d'appartenance :** Établissement
+
+**04 Mission principale :** Pilotage pédagogique de lénagement. Gestion des classes, matières, programmes, évaluations et notes. Supervision des enseignants.
+
+**05 Position dans l'organisation :** Responsable pédagogique de l'établissement. Relevant du directeur.
+
+**06 Supérieur hiérarchique éventuel :** Directeur de l'établissement.
+
+**07 Collaborateurs :** Enseignants, surveillant général, secrétaire, responsable admissions.
+
+**08 Utilisateurs avec lesquels il interagit :** Élèves, familles (via communication), directeurs d'autres établissements.
+
+**09 Responsabilités obligatoires de base :**
+- Gérer les classes, matières et programmes.
+- Superviser les évaluations et la publication des notes.
+- Valider les emplois du temps.
+- Superviser les enseignants.
+
+**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+
+**11 Responsabilités interdites :** Accéder aux données financières complètes. Gérer le personnel RH. Accéder aux établissements hors de son périmètre.
+
+**12 Conditions d'affectation :** Attribué par le directeur de l'établissement.
+
+**13 Conditions d'activation :** Compte actif, rôle `pedagogic_director` actif.
+
+**14 Conditions de suspension :** Suspension du compte.
+
+**15 Conditions de révocation :** Révocation par le directeur de l'établissement.
+
+**16 Route d'atterrissage après connexion :** `/school/academics`
+
+**17 Périmètre des données visibles :** Données pédagogiques de l'établissement (classes, matières, évaluations, notes, présences agrégées par classe).
+
+**18 Périmètre des données modifiables :** Classes, matières, programmes, évaluations, notes.
+
+**19 Inventaire exhaustif des pages :** `/school/academics/*`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Classes, matières, programmes, évaluations, examens, emplois du temps, compétences, années scolaires.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord, Classes, Matières, Programmes, Évaluations, Examens, Emplois du temps, Compétences, Années scolaires.
+
+**22 Barre supérieure :** Nom de l'établissement, année scolaire, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Nombre de classes, matières, évaluations en cours, taux de réussite, alertes pédagogiques.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | École Alpha | Année 2026-27 | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU ÉCOLE       | Tableau de bord Directeur Pédagogique     |
+|                  |                                           |
+| Dashboard        | [Classes: 8] [Matières: 24]              |
+| Classes          | [Évaluations: 15] [Taux réussite: 82%]   |
+| Matières         | [Alertes pédagogiques: 2]                |
+| Programmes       |                                           |
+| Évaluations      |                                           |
+| Examens          |                                           |
+| Emplois du temps |                                           |
+| Compétences      |                                           |
+| Années scolaires |                                           |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+
+**26 Indicateurs KPI :**
+- `nb_classes` : COUNT(classes)
+- `nb_matieres` : COUNT(matières)
+- `nb_evaluations_en_cours` : COUNT(évaluations statut='en_cours')
+- `taux_reussite` : Moyenne des taux de réussite
+
+**27 Graphiques :** Répartition des classes par niveau, évolution des taux de réussite, évaluations par matière.
+
+**28 Tableaux du dashboard :** Liste des classes avec nom, effectif, taux de réussite, professeur principal.
+
+**29 Calendrier et échéances :** Calendrier pédagogique, dates d'évaluation, périodes de bulletins.
+
+**30 Alertes :** Évaluations en retard, taux de réussite faible, matières sans enseignant.
+
+**31 Actions rapides :** Valider un emploi du temps, publier des notes, gérer une évaluation.
+
+**32 Notifications reçues :** Évaluation en attente, demande d'emploi du temps, alerte pédagogique.
+
+**33 Notifications déclenchées :** Notes publiées, emploi du temps validé, évaluation créée.
+
+**34 Circuits qu'il peut initier :** Pédagogie, notes, devoirs, planning.
+
+**35 Circuits qu'il peut valider :** Pédagogie, notes, validation des résultats.
+
+**36 Circuits auxquels il contribue :** Pédagogie, admissions (affectation classe), planning.
+
+**37 Rapports et exports autorisés :** Rapport pédagogique, export des classes, export des notes, export des matières.
+
+**38 Permissions détaillées par action (16 permissions pédagogie) :**
+- `school.classes.read/write`, `school.subjects.read/write`
+- `school.programs.read/write`, `school.evaluations.read/write`
+- `school.grades.read/write/validate`, `school.timetable.read/write`
+- `school.competencies.read/write`, `school.academic_years.read/write`
+
+**39 Parcours quotidien type :** Connexion → dashboard pédagogique → consulter les évaluations → valider les notes → gérer les emplois du temps → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Publier des notes → notes visibles par les enseignants et familles, bulletins générés.
+- Négatif : Tentative d'accéder aux finances complètes → refus `FORBIDDEN:school.finance.read`. Tentative d'accéder à un autre établissement → refus `FORBIDDEN_SCOPE`.
+
+---
+
+### R12 — Responsable financier (`finance`)
+
+**01 Identifiant technique :** `finance`
+
+**02 Nom affiché :** Responsable financier
+
+**03 Espace d'appartenance :** Établissement
+
+**04 Mission principale :** Gestion financière de l'établissement. Tarifs, factures, encaissements, budgétisation, comptabilité.
+
+**05 Position dans l'organisation :** Responsable financier de l'établissement. Relevant du directeur.
+
+**06 Supérieur hiérarchique éventuel :** Directeur de l'établissement.
+
+**07 Collaborateurs :** Caissier, comptable, secrétaire, directeur.
+
+**08 Utilisateurs avec lesquels il interagit :** Familles (paiements), fournisseurs, propriétaire de l'établissement.
+
+**09 Responsabilités obligatoires de base :**
+- Gérer les grilles tarifaires et les frais.
+- Émettre et suivre les factures scolaires.
+- Enregistrer les encaissements et paiements.
+- Gérer la caisse et le rapprochement.
+
+**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+
+**11 Responsabilités interdites :** Accéder aux données pédagogiques individuelles. Gérer le personnel RH. Accéder aux établissements hors de son périmètre.
+
+**12 Conditions d'affectation :** Attribué par le directeur de l'établissement.
+
+**13 Conditions d'activation :** Compte actif, rôle `finance` actif.
+
+**14 Conditions de suspension :** Suspension du compte.
+
+**15 Conditions de révocation :** Révocation par le directeur de l'établissement.
+
+**16 Route d'atterrissage après connexion :** `/school/finance`
+
+**17 Périmètre des données visibles :** Données financières de l'établissement (tarifs, factures, paiements, caisses, budgets).
+
+**18 Périmètre des données modifiables :** Tarifs, factures, paiements, caisses, dépenses, budgets.
+
+**19 Inventaire exhaustif des pages :** `/school/finance/*`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Tarifs, factures, paiements, caisses, dépenses, budgets, comptabilité.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord, Tarifs, Factures, Paiements, Caisses, Dépenses, Budgets, Comptabilité.
+
+**22 Barre supérieure :** Nom de l'établissement, année scolaire, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Facturé, encaissé, impayés, taux de recouvrement, soldes de caisse.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | École Alpha | Année 2026-27 | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU ÉCOLE       | Tableau de bord Responsable Financier     |
+|                  |                                           |
+| Dashboard        | [Facturé: 45 000 MAD] [Encaissé: 40 000] |
+| Tarifs           | [Impayés: 5 000 MAD] [Taux recouvrement: 89%]|
+| Factures         |                                           |
+| Paiements        |                                           |
+| Caisses          |                                           |
+| Dépenses         |                                           |
+| Budgets          |                                           |
+| Comptabilité     |                                           |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+
+**26 Indicateurs KPI :**
+- `total_facture` : SUM(factures scolaires)
+- `total_encaisse` : SUM(encaissements)
+- `total_impaye` : SUM(factures statut='impayé')
+- `taux_recouvrement` : (encaissé / facturé) * 100
+
+**27 Graphiques :** Évolution du facturé et encaissé, répartition par statut de paiement, dépenses par catégorie.
+
+**28 Tableaux du dashboard :** Liste des factures avec numéro, élève, montant, statut, date échéance.
+
+**29 Calendrier et échéances :** Dates de facturation, échéances de paiement, clôtures mensuelles.
+
+**30 Alertes :** Factures impayées, taux de recouvrement faible, solde de caisse bas.
+
+**31 Actions rapides :** Émettre une facture, enregistrer un paiement, relancer un impayé.
+
+**32 Notifications reçues :** Paiement en retard, facture impayée, alerte de caisse.
+
+**33 Notifications déclenchées :** Facture émise, paiement enregistré, relance envoyée.
+
+**34 Circuits qu'il peut initier :** Facturation, dépenses, encaissements.
+
+**35 Circuits qu'il peut valider :** Facturation, validation des dépenses.
+
+**36 Circuits auxquels il contribue :** Admission (facturation inscription), cantine (facturation repas), transport (facturation abonnement).
+
+**37 Rapports et exports autorisés :** Rapport financier, export des factures, export des paiements, export comptable.
+
+**38 Permissions détaillées par action (5 permissions finance scolaire) :**
+- `school.finance.fees.read/write`, `school.finance.invoices.read/write`
+- `school.finance.payments.read/write`, `school.finance.cash.read/write`
+- `school.finance.expenses.read/write`
+
+**39 Parcours quotidien type :** Connexion → dashboard financier → consulter les impayés → émettre des factures → enregistrer les encaissements → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Émettre une facture → facture créée, famille notifiée, échéance programmée.
+- Négatif : Tentative d'accéder aux données pédagogiques individuelles → refus `FORBIDDEN:school.grades.read`. Tentative d'accéder à un autre établissement → refus `FORBIDDEN_SCOPE`.
+
+---
+
+### R13 — Administrateur d'établissement (`school_admin`)
+
+**01 Identifiant technique :** `school_admin`
+
+**02 Nom affiché :** Administrateur Établissement
+
+**03 Espace d'appartenance :** Établissement
+
+**04 Mission principale :** Administration technique de l'établissement. Gestion des utilisateurs, rôles, permissions, modules et gouvernance de l'établissement.
+
+**05 Position dans l'organisation :** Responsable administratif et technique de l'établissement. Relevant du directeur.
+
+**06 Supérieur hiérarchique éventuel :** Directeur de l'établissement.
+
+**07 Collaborateurs :** Secrétaire, directeur, responsables de chaque domaine.
+
+**08 Utilisateurs avec lesquels il interagit :** Enseignants, personnel, familles (via comptes), propriétaire de l'établissement.
+
+**09 Responsabilités obligatoires de base :**
+- Gérer les utilisateurs et leurs comptes de l'établissement.
+- Attribuer les rôles et permissions aux utilisateurs.
+- Configurer les modules activables de l'établissement.
+- Gérer la gouvernance de l'établissement (délégations, approbations).
+
+**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+
+**11 Responsabilités interdites :** Accéder aux données pédagogiques individuelles (notes, présences élèves). Gérer les finances de l'établissement. Accéder aux établissements hors de son périmètre.
+
+**12 Conditions d'affectation :** Attribué par le directeur de l'établissement.
+
+**13 Conditions d'activation :** Compte actif, rôle `school_admin` actif.
+
+**14 Conditions de suspension :** Suspension du compte.
+
+**15 Conditions de révocation :** Révocation par le directeur de l'établissement.
+
+**16 Route d'atterrissage après connexion :** `/school/governance`
+
+**17 Périmètre des données visibles :** Données de gouvernance de l'établissement (utilisateurs, rôles, permissions, modules, délégations).
+
+**18 Périmètre des données modifiables :** Utilisateurs, rôles, permissions, modules, délégations, approbations.
+
+**19 Inventaire exhaustif des pages :** `/school/governance/*`, `/school/workspace`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Gouvernance, approbations, audit, délégations, rôles, permissions, organisation, privacy, sécurité, workflows, workspace.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord, Gouvernance, Approbations, Audit, Délégations, Rôles, Permissions, Organisation, Privacy, Sécurité, Workflows, Workspace.
+
+**22 Barre supérieure :** Nom de l'établissement, année scolaire, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Nombre d'utilisateurs, rôles actifs, modules activés, demandes d'approbation, alertes de sécurité.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | École Alpha | Année 2026-27 | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU ÉCOLE       | Tableau de bord Administrateur            |
+|                  |                                           |
+| Dashboard        | [Utilisateurs: 45] [Rôles actifs: 12]    |
+| Gouvernance      | [Modules activés: 10] [Approbations: 3]  |
+| Approbations     |                                           |
+| Audit            |                                           |
+| Délégations      |                                           |
+| Rôles            |                                           |
+| Permissions      |                                           |
+| Organisation     |                                           |
+| Privacy          |                                           |
+| Sécurité         |                                           |
+| Workflows        |                                           |
+| Workspace        |                                           |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+
+**26 Indicateurs KPI :**
+- `nb_utilisateurs` : COUNT(utilisateurs de l'établissement)
+- `nb_roles_actifs` : COUNT(roles distincts utilisés)
+- `nb_modules_actives` : COUNT(modules activés)
+- `nb_approbations_attente` : COUNT(demandes approbation statut='en_attente')
+
+**27 Graphiques :** Répartition des utilisateurs par rôle, modules les plus utilisés, demandes d'approbation par type.
+
+**28 Tableaux du dashboard :** Liste des utilisateurs avec nom, rôle, email, statut, dernière connexion.
+
+**29 Calendrier et échéances :** Calendrier des révisions de permissions, renouvellements de modules.
+
+**30 Alertes :** Utilisateur sans rôle, demande d'approbation en attente, module expiré.
+
+**31 Actions rapides :** Créer un utilisateur, attribuer un rôle, valider une approbation.
+
+**32 Notifications reçues :** Nouvelle demande d'approbation, alerte de sécurité, demande de délégation.
+
+**33 Notifications déclenchées :** Utilisateur créé, rôle attribué, approbation validée.
+
+**34 Circuits qu'il peut initier :** Délégations, workflows, approbations.
+
+**35 Circuits qu'il peut valider :** Approbations, délégations.
+
+**36 Circuits auxquels il contribue :** Tous les circuits (gestion des permissions et déléguations).
+
+**37 Rapports et exports autorisés :** Rapport de gouvernance, export des utilisateurs, export des rôles, journal d'audit.
+
+**38 Permissions détaillées par action (18 permissions) :**
+- `school.users.read/write`, `school.roles.read/write`
+- `school.permissions.read/write`, `school.modules.read/write`
+- `school.governance.read/write`, `school.delegations.read/write`
+- `school.approvals.read/write`, `school.audit.read`
+
+**39 Parcours quotidien type :** Connexion → dashboard administrateur → gérer les utilisateurs → valider les approbations → configurer les modules → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Créer un utilisateur et lui attribuer un rôle → compte créé, utilisateur peut se connecter avec son rôle.
+- Négatif : Tentative d'accéder aux notes des élèves → refus `FORBIDDEN:school.grades.read`. Tentative d'accéder à un autre établissement → refus `FORBIDDEN_SCOPE`.
+
+---
+
+### R14 — Secrétaire (`secretary`)
+
+**01 Identifiant technique :** `secretary`
+
+**02 Nom affiché :** Secrétaire
+
+**03 Espace d'appartenance :** Établissement
+
+**04 Mission principale :** Secrétariat de l'établissement. Gestion des admissions, de la communication et des tâches administratives courantes.
+
+**05 Position dans l'organisation :** Responsable du secrétariat. Relevant du directeur.
+
+**06 Supérieur hiérarchique éventuel :** Directeur de l'établissement.
+
+**07 Collaborateurs :** Responsable admissions, responsable communication, directeur, enseignants.
+
+**08 Utilisateurs avec lesquels il interagit :** Familles, élèves, enseignants, fournisseurs.
+
+**09 Responsabilités obligatoires de base :**
+- Traiter les dossiers d'admission et de réinscription.
+- Gérer la communication interne et externe de l'établissement.
+- Gérer les tâches administratives et les courriers.
+- Accueillir et orienter les visiteurs et familles.
+
+**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+
+**11 Responsabilités interdites :** Accéder aux données financières complètes. Gérer les notes et évaluations. Gérer le personnel RH. Accéder aux établissements hors de son périmètre.
+
+**12 Conditions d'affectation :** Attribué par le directeur de l'établissement.
+
+**13 Conditions d'activation :** Compte actif, rôle `secretary` actif.
+
+**14 Conditions de suspension :** Suspension du compte.
+
+**15 Conditions de révocation :** Révocation par le directeur de l'établissement.
+
+**16 Route d'atterrissage après connexion :** `/school/admissions`
+
+**17 Périmètre des données visibles :** Données d'admissions, de communication et de tâches de l'établissement.
+
+**18 Périmètre des données modifiables :** Dossiers d'admission, annonces de communication, tâches administratives.
+
+**19 Inventaire exhaustif des pages :** `/school/admissions`, `/school/communication`, `/school/tasks`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Admissions, réinscriptions, messages, notifications, tâches, workflows.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord, Admissions, Communication, Messages, Notifications, Tâches.
+
+**22 Barre supérieure :** Nom de l'établissement, année scolaire, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Admissions en cours, messages non lus, tâches en attente, annonces récentes.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | École Alpha | Année 2026-27 | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU ÉCOLE       | Tableau de bord Secrétaire                |
+|                  |                                           |
+| Dashboard        | [Admissions: 8] [Messages: 15]           |
+| Admissions       | [Tâches: 12] [Annonces: 3]               |
+| Communication    |                                           |
+| Messages         |                                           |
+| Notifications    |                                           |
+| Tâches           |                                           |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+
+**26 Indicateurs KPI :**
+- `admissions_en_cours` : COUNT(dossiers admission statut='en_cours')
+- `messages_non_lus` : COUNT(messages statut='non_lu')
+- `taches_en_attente` : COUNT(tâches statut='en_attente')
+- `annonces_recentes` : COUNT(annonces période='semaine')
+
+**27 Graphiques :** Évolutions des admissions, messages par type, tâches par statut.
+
+**28 Tableaux du dashboard :** Liste des admissions en cours avec nom d'élève, statut, date de dossier, lien "Traiter".
+
+**29 Calendrier et échéances :** Calendrier des admissions, dates de réinscription, campagnes de communication.
+
+**30 Alertes :** Dossiers d'admission en attente, messages urgents, tâches en retard.
+
+**31 Actions rapides :** Traiter un dossier d'admission, envoyer un message, créer une tâche.
+
+**32 Notifications reçues :** Nouveau dossier d'admission, message parent, alerte de tâche.
+
+**33 Notifications déclenchées :** Dossier traité, message envoyé, tâche créée.
+
+**34 Circuits qu'il peut initier :** Admission, communication, tâches.
+
+**35 Circuits qu'il peut valider :** Admission (traitement), communication (envoi).
+
+**36 Circuits auxquels il contribue :** Admission, communication, planning (tâches).
+
+**37 Rapports et exports autorisés :** Rapport d'admission, export des messages, export des tâches.
+
+**38 Permissions détaillées par action (10 permissions) :**
+- `school.admissions.read/write`, `school.admissions.enrollments.read/write`
+- `school.communication.read/write`, `school.communication.messages.read/write`
+- `school.communication.notifications.read/write`
+- `school.tasks.read/write`
+
+**39 Parcours quotidien type :** Connexion → dashboard secrétaire → traiter les admissions → répondre aux messages → gérer les tâches → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Traiter un dossier d'admission → admission validée, famille notifiée, élève inscrit.
+- Négatif : Tentative d'accéder aux données financières → refus `FORBIDDEN:school.finance.read`. Tentative d'accéder à un autre établissement → refus `FORBIDDEN_SCOPE`.
+
+---
+
+### R15 — Responsable admissions (`admissions`)
+
+**01 Identifiant technique :** `admissions`
+
+**02 Nom affiché :** Responsable admissions
+
+**03 Espace d'appartenance :** Établissement
+
+**04 Mission principale :** Gestion complète des admissions et réinscriptions. Dossiers de candidature, décisions d'admission, listes d'attente.
+
+**05 Position dans l'organisation :** Responsable des admissions. Relevant du directeur.
+
+**06 Supérieur hiérarchique éventuel :** Directeur de l'établissement.
+
+**07 Collaborateurs :** Secrétaire, directeur, responsable pédagogique, familles.
+
+**08 Utilisateurs avec lesquels il interagit :** Familles, futurs élèves, écoles d'origine.
+
+**09 Responsabilités obligatoires de base :**
+- Gérer les formulaires de candidature et les dossiers d'admission.
+- Traiter les réinscriptions annuelles.
+- Gérer les listes d'attente.
+- Prendre les décisions d'admission (avec validation du directeur).
+
+**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+
+**11 Responsabilités interdites :** Accéder aux données financières complètes. Gérer les notes et évaluations. Valider seul une admission (nécessite validation du directeur).
+
+**12 Conditions d'affectation :** Attribué par le directeur de l'établissement.
+
+**13 Conditions d'activation :** Compte actif, rôle `admissions` actif.
+
+**14 Conditions de suspension :** Suspension du compte.
+
+**15 Conditions de révocation :** Révocation par le directeur de l'établissement.
+
+**16 Route d'atterrissage après connexion :** `/school/admissions`
+
+**17 Périmètre des données visibles :** Données d'admissions de l'établissement (candidatures, dossiers, décisions, listes d'attente).
+
+**18 Périmètre des données modifiables :** Dossiers d'admission, décisions, listes d'attente, réinscriptions.
+
+**19 Inventaire exhaustif des pages :** `/school/admissions`, `/school/admissions/enrollments`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Formulaires de candidature, pièces et dossiers, listes d'attente, décisions d'admission, réinscriptions.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord, Admissions, Réinscriptions.
+
+**22 Barre supérieure :** Nom de l'établissement, année scolaire, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Candidatures en cours, admissions validées, réinscriptions, listes d'attente.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | École Alpha | Année 2026-27 | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU ÉCOLE       | Tableau de bord Responsable Admissions    |
+|                  |                                           |
+| Dashboard        | [Candidatures: 25] [Admissions: 12]      |
+| Admissions       | [Réinscriptions: 45] [Liste attente: 8]  |
+| Réinscriptions   |                                           |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+
+**26 Indicateurs KPI :**
+- `candidatures_en_cours` : COUNT(dossiers statut='en_cours')
+- `admissions_validees` : COUNT(dossiers statut='admis')
+- `reinscriptions` : COUNT(élèves réinscrits)
+- `liste_attente` : COUNT(élèves en liste d'attente)
+
+**27 Graphiques :** Évolutions des candidatures, répartition par statut d'admission, réinscriptions par niveau.
+
+**28 Tableaux du dashboard :** Liste des candidatures avec nom d'élève, niveau, statut, date de dossier, lien "Traiter".
+
+**29 Calendrier et échéances :** Calendrier des admissions, campagnes de réinscription, dates de rentrée.
+
+**30 Alertes :** Dossiers incomplets, candidatures en attente, places limitées par niveau.
+
+**31 Actions rapides :** Traiter une candidature, valider une admission, gérer une liste d'attente.
+
+**32 Notifications reçues :** Nouvelle candidature, dossier incomplet, demande de réinscription.
+
+**33 Notifications déclenchées :** Décision d'admission, notification famille, confirmation d'inscription.
+
+**34 Circuits qu'il peut initier :** Admission, réinscription.
+
+**35 Circuits qu'il peut valider :** Admission (traitement du dossier, décision sous validation du directeur).
+
+**36 Circuits auxquels il contribue :** Admission, pédagogie (affectation classe), finance (facturation inscription).
+
+**37 Rapports et exports autorisés :** Rapport d'admission, export des candidatures, export des admissions, export des réinscriptions.
+
+**38 Permissions détaillées par action (7 permissions) :**
+- `school.admissions.read/write`, `school.admissions.enrollments.read/write`
+- `school.admissions.decisions.read/write`, `school.admissions.waitlist.read/write`
+
+**39 Parcours quotidien type :** Connexion → dashboard admissions → traiter les candidatures → gérer les listes d'attente → valider les réinscriptions → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Valider une admission → élève admis, famille notifiée, place réservée.
+- Négatif : Tentative d'accéder aux données financières → refus `FORBIDDEN:school.finance.read`. Tentative d'accéder à un autre établissement → refus `FORBIDDEN_SCOPE`.
+
+---
+
+### R16 — Responsable RH (`hr`)
+
+**01 Identifiant technique :** `hr`
+
+**02 Nom affiché :** Responsable RH
+
+**03 Espace d'appartenance :** Établissement
+
+**04 Mission principale :** Gestion des ressources humaines de l'établissement. Dossiers du personnel, contrats, congés, paie, recrutement.
+
+**05 Position dans l'organisation :** Responsable RH de l'établissement. Relevant du directeur.
+
+**06 Supérieur hiérarchique éventuel :** Directeur de l'établissement.
+
+**07 Collaborateurs :** Directeur, secrétaire, responsables de département, personnel.
+
+**08 Utilisateurs avec lesquels il interagit :** Enseignants, personnel administratif, candidats, organismes sociaux.
+
+**09 Responsabilités obligatoires de base :**
+- Gérer les dossiers du personnel et les contrats.
+- Gérer les congés et absences du personnel.
+- Suivre les qualifications et habilitations.
+- Gérer le recrutement et l'onboarding.
+
+**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+
+**11 Responsabilités interdites :** Accéder aux données financières complètes. Gérer les notes des élèves. Accéder aux établissements hors de son périmètre.
+
+**12 Conditions d'affectation :** Attribué par le directeur de l'établissement.
+
+**13 Conditions d'activation :** Compte actif, rôle `hr` actif.
+
+**14 Conditions de suspension :** Suspension du compte.
+
+**15 Conditions de révocation :** Révocation par le directeur de l'établissement.
+
+**16 Route d'atterrissage après connexion :** `/school/hr`
+
+**17 Périmètre des données visibles :** Données RH de l'établissement (dossiers personnel, contrats, congés, qualifications).
+
+**18 Périmètre des données modifiables :** Dossiers du personnel, congés, qualifications, recrutement.
+
+**19 Inventaire exhaustif des pages :** `/school/hr/*`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Employés, carrière, congés, paie, qualifications, recrutement.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord, RH, Employés, Carrière, Congés, Paie, Qualifications, Recrutement.
+
+**22 Barre supérieure :** Nom de l'établissement, année scolaire, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Effectif personnel, congés en cours, recrutements en cours, contrats arrivant à échéance.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | École Alpha | Année 2026-27 | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU ÉCOLE       | Tableau de bord Responsable RH            |
+|                  |                                           |
+| Dashboard        | [Personnel: 45] [Congés: 8]              |
+| RH               | [Recrutements: 3] [Contrats échus: 2]    |
+| Employés         |                                           |
+| Carrière         |                                           |
+| Congés           |                                           |
+| Paie             |                                           |
+| Qualifications   |                                           |
+| Recrutement      |                                           |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+
+**26 Indicateurs KPI :**
+- `effectif_personnel` : COUNT(personnel actif)
+- `conges_en_cours` : COUNT(congés statut='en_cours')
+- `recrutements_en_cours` : COUNT(recrutements statut='en_cours')
+- `contrats_echeance` : COUNT(contrats date_fin < +30j)
+
+**27 Graphiques :** Répartition du personnel par fonction, congés par type, évolutions des effectifs.
+
+**28 Tableaux du dashboard :** Liste du personnel avec nom, fonction, contrat, statut, date d'embauche.
+
+**29 Calendrier et échéances :** Calendrier des congés, dates de paie, échéances de contrats.
+
+**30 Alertes :** Contrats arrivant à échéance, congés non soldés, absences prolongées.
+
+**31 Actions rapides :** Gérer un congé, créer un recrutement, mettre à jour un dossier.
+
+**32 Notifications reçues :** Demande de congé, contrat arrivant à échéance, nouvelle candidature.
+
+**33 Notifications déclenchées :** Congé validé, contrat signé, candidature traitée.
+
+**34 Circuits qu'il peut initier :** RH (congés), recrutement.
+
+**35 Circuits qu'il peut valider :** RH (congés, absences).
+
+**36 Circuits auxquels il contribue :** RH, planning (remplacements).
+
+**37 Rapports et exports autorisés :** Rapport RH, export des employés, export des congés, export de la paie.
+
+**38 Permissions détaillées par action (2 permissions couverture fine faible) :**
+- `school.hr.employees.read/write`, `school.hr.leaves.read/write`
+
+**39 Parcours quotidien type :** Connexion → dashboard RH → gérer les congés → suivre le recrutement → mettre à jour les dossiers → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Valider un congé → congé passé en statut validé, planning mis à jour, employé notifié.
+- Négatif : Tentative d'accéder aux données financières → refus `FORBIDDEN:school.finance.read`. Tentative d'accéder à un autre établissement → refus `FORBIDDEN_SCOPE`.
+
+---
+
+### R17 — Responsable communication (`communication`)
+
+**01 Identifiant technique :** `communication`
+
+**02 Nom affiché :** Responsable communication
+
+**03 Espace d'appartenance :** Établissement
+
+**04 Mission principale :** Gestion de la communication de l'établissement. Messages, notifications, annonces, calendrier et événements.
+
+**05 Position dans l'organisation :** Responsable de la communication. Relevant du directeur.
+
+**06 Supérieur hiérarchique éventuel :** Directeur de l'établissement.
+
+**07 Collaborateurs :** Secrétaire, directeur, enseignants, familles.
+
+**08 Utilisateurs avec lesquels il interagit :** Familles, élèves, enseignants, partenaires extérieurs.
+
+**09 Responsabilités obligatoires de base :**
+- Gérer les messages et conversations internes.
+- Envoyer les notifications aux familles et au personnel.
+- Publier les annonces de l'établissement.
+- Gérer le calendrier scolaire et les événements.
+
+**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+
+**11 Responsabilités interdites :** Accéder aux données financières complètes. Gérer les notes des élèves. Gérer le personnel RH. Accéder aux établissements hors de son périmètre.
+
+**12 Conditions d'affectation :** Attribué par le directeur de l'établissement.
+
+**13 Conditions d'activation :** Compte actif, rôle `communication` actif.
+
+**14 Conditions de suspension :** Suspension du compte.
+
+**15 Conditions de révocation :** Révocation par le directeur de l'établissement.
+
+**16 Route d'atterrissage après connexion :** `/school/communication`
+
+**17 Périmètre des données visibles :** Données de communication de l'établissement (messages, notifications, annonces, calendrier).
+
+**18 Périmètre des données modifiables :** Messages, notifications, annonces, événements du calendrier.
+
+**19 Inventaire exhaustif des pages :** `/school/communication/*`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Messages, notifications, tâches, calendrier, événements, enquêtes.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord, Communication, Messages, Notifications, Tâches.
+
+**22 Barre supérieure :** Nom de l'établissement, année scolaire, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Messages non lus, notifications en attente, annonces récentes, événements à venir.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | École Alpha | Année 2026-27 | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU ÉCOLE       | Tableau de bord Responsable Communication |
+|                  |                                           |
+| Dashboard        | [Messages: 25] [Notifications: 12]       |
+| Communication    | [Annonces: 5] [Événements: 8]            |
+| Messages         |                                           |
+| Notifications    |                                           |
+| Tâches           |                                           |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+
+**26 Indicateurs KPI :**
+- `messages_non_lus` : COUNT(messages statut='non_lu')
+- `notifications_en_attente` : COUNT(notifications statut='en_attente')
+- `annonces_recentes` : COUNT(annonces période='semaine')
+- `evenements_a_venir` : COUNT(événements date > aujourd'hui)
+
+**27 Graphiques :** Messages par type, notifications par canal, annonces par mois, événements par type.
+
+**28 Tableaux du dashboard :** Liste des messages récents avec expéditeur, destinataire, sujet, date, statut.
+
+**29 Calendrier et échéances :** Calendrier scolaire, réunions parents-enseignants, sorties et événements.
+
+**30 Alertes :** Messages non lus urgents, notifications en échec, événements oubliés.
+
+**31 Actions rapides :** Envoyer un message, publier une annonce, créer un événement.
+
+**32 Notifications reçues :** Message parent, notification système, demande de communication.
+
+**33 Notifications déclenchées :** Message envoyé, annonce publiée, notification envoyée.
+
+**34 Circuits qu'il peut initier :** Communication, notifications, événements.
+
+**35 Circuits qu'il peut valider :** Communication (envoi de messages).
+
+**36 Circuits auxquels il contribue :** Communication, admission (accueil familles), planning (événements).
+
+**37 Rapports et exports autorisés :** Rapport de communication, export des messages, export des notifications, journal d'envoi.
+
+**38 Permissions détaillées par action (2 permissions) :**
+- `school.communication.read/write`, `school.communication.messages.read/write`
+
+**39 Parcours quotidien type :** Connexion → dashboard communication → répondre aux messages → publier des annonces → gérer le calendrier → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Publier une annonce → annonce visible par les familles et le personnel, notification envoyée.
+- Négatif : Tentative d'accéder aux données financières → refus `FORBIDDEN:school.finance.read`. Tentative d'accéder à un autre établissement → refus `FORBIDDEN_SCOPE`.
+
+---
+
+### R18 — Surveillant général (`surveillant_general`)
+
+**01 Identifiant technique :** `surveillant_general`
+
+**02 Nom affiché :** Surveillant général
+
+**03 Espace d'appartenance :** Établissement
+
+**04 Mission principale :** Supervision de la vie scolaire. Gestion des présences, absences, retards, discipline et encadrement des élèves.
+
+**05 Position dans l'organisation :** Responsable de la vie scolaire. Relevant du directeur.
+
+**06 Supérieur hiérarchique éventuel :** Directeur de l'établissement.
+
+**07 Collaborateurs :** Surveillants, directeur pédagogique, secrétaire, enseignants.
+
+**08 Utilisateurs avec lesquels il interagit :** Élèves, familles (via secrétaire), agents de sécurité.
+
+**09 Responsabilités obligatoires de base :**
+- Superviser les appels de présence et les retards.
+- Gérer les absences et les justificatifs.
+- Gérer les incidents de discipline et les sanctions.
+- Encadrer les élèves hors des cours (récréation, entrées/sorties).
+
+**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+
+**11 Responsabilités interdites :** Accéder aux données financières complètes. Modifier les notes des élèves. Gérer le personnel RH. Accéder aux établissements hors de son périmètre.
+
+**12 Conditions d'affectation :** Attribué par le directeur de l'établissement.
+
+**13 Conditions d'activation :** Compte actif, rôle `surveillant_general` actif.
+
+**14 Conditions de suspension :** Suspension du compte.
+
+**15 Conditions de révocation :** Révocation par le directeur de l'établissement.
+
+**16 Route d'atterrissage après connexion :** `/school/attendance`
+
+**17 Périmètre des données visibles :** Données de vie scolaire de l'établissement (présences, absences, retards, discipline).
+
+**18 Périmètre des données modifiables :** Présences, absences, retards, incidents de discipline.
+
+**19 Inventaire exhaustif des pages :** `/school/attendance`, `/school/discipline`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Appel de présence, absences et retards, justificatifs, alertes, incidents de discipline, sanctions.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord, Présences, Discipline.
+
+**22 Barre supérieure :** Nom de l'établissement, année scolaire, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Présences du jour, absences non justifiées, retards, incidents de discipline, alertes.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | École Alpha | Année 2026-27 | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU ÉCOLE       | Tableau de bord Surveillant Général       |
+|                  |                                           |
+| Dashboard        | [Présences aujourd'hui: 95%]             |
+| Présences        | [Absences non justifiées: 3]             |
+| Discipline       | [Retards: 7] [Incidents: 2]              |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+
+**26 Indicateurs KPI :**
+- `taux_presence` : (présences / total élèves) * 100
+- `absences_non_justifiees` : COUNT(absences statut='non_justifiée')
+- `retards` : COUNT(retards du jour)
+- `incidents_discipline` : COUNT(incidents statut='ouvert')
+
+**27 Graphiques :** Taux de présence par classe, absences par motif, retards par heure, incidents par type.
+
+**28 Tableaux du dashboard :** Liste des absences non justifiées avec nom d'élève, classe, date, motif, lien "Justifier".
+
+**29 Calendrier et échéances :** Calendrier des présences, périodes de contrôle des absences.
+
+**30 Alertes :** Absences non justifiées, retards répétés, incidents de discipline non traités.
+
+**31 Actions rapides :** Valider une présence, justifier une absence, enregistrer un incident.
+
+**32 Notifications reçues :** Absence non justifiée, retard répété, incident signalé.
+
+**33 Notifications déclenchées :** Absence signalée, incident enregistré, famille notifiée.
+
+**34 Circuits qu'il peut initier :** Présences, discipline.
+
+**35 Circuits qu'il peut valider :** Présences, absences, discipline.
+
+**36 Circuits auxquels il contribue :** Présences, discipline, pédagogique (suivi des absences).
+
+**37 Rapports et exports autorisés :** Rapport de vie scolaire, export des présences, export des absences, export des incidents de discipline.
+
+**38 Permissions détaillées par action (7 permissions) :**
+- `school.attendance.read/write`, `school.attendance.justifications.read/write`
+- `school.discipline.read/write`, `school.discipline.sanctions.read/write`
+
+**39 Parcours quotidien type :** Connexion → dashboard vie scolaire → valider les présences du jour → traiter les absences → gérer les incidents → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Justifier une absence → absence passée en statut justifiée, famille notifiée, dossier mis à jour.
+- Négatif : Tentative d'accéder aux données financières → refus `FORBIDDEN:school.finance.read`. Tentative d'accéder à un autre établissement → refus `FORBIDDEN_SCOPE`.
+
+---
+
+### R19 — Surveillant (`surveillant`)
+
+**01 Identifiant technique :** `surveillant`
+
+**02 Nom affiché :** Surveillant
+
+**03 Espace d'appartenance :** Établissement
+
+**04 Mission principale :** Encadrement des élèves et prise des présences. Assistance au surveillant général pour la surveillance des espaces scolaires.
+
+**05 Position dans l'organisation :** Membre de l'équipe de vie scolaire. Relevant du surveillant général.
+
+**06 Supérieur hiérarchique éventuel :** Surveillant général de l'établissement.
+
+**07 Collaborateurs :** Surveillant général, enseignants, secrétaire, agents de sécurité.
+
+**08 Utilisateurs avec lesquels il interagit :** Élèves, familles (via surveillant général).
+
+**09 Responsabilités obligatoires de base :**
+- Prendre les présences des classes affectées.
+- Surveiller les espaces scolaires (courriers, entrées/sorties, récréation).
+- Signaler les absences et retards au surveillant général.
+- Signaler les incidents de discipline.
+
+**10 Responsabilités supplémentaires disponibles :** Configuration par le surveillant général.
+
+**11 Responsabilités interdites :** Valider seul une absence ou un incident (nécessite l'approbation du surveillant général). Accéder aux données financières complètes. Modifier les notes des élèves. Accéder aux établissements hors de son périmètre.
+
+**12 Conditions d'affectation :** Attribué par le surveillant général ou le directeur.
+
+**13 Conditions d'activation :** Compte actif, rôle `surveillant` actif.
+
+**14 Conditions de suspension :** Suspension du compte.
+
+**15 Conditions de révocation :** Révocation par le surveillant général ou le directeur.
+
+**16 Route d'atterrissage après connexion :** `/school/attendance`
+
+**17 Périmètre des données visibles :** Données de présence des classes affectées et des incidents signalés.
+
+**18 Périmètre des données modifiables :** Présences des classes affectées, signalements d'incidents.
+
+**19 Inventaire exhaustif des pages :** `/school/attendance`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Appel de présence, signalement d'incidents, liste des absences.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord, Présences.
+
+**22 Barre supérieure :** Nom de l'établissement, année scolaire, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Présences des classes affectées, absences du jour, signalements en attente.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | École Alpha | Année 2026-27 | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU ÉCOLE       | Tableau de bord Surveillant               |
+|                  |                                           |
+| Dashboard        | [Mes classes: 4] [Présences: 120]        |
+| Présences        | [Absences du jour: 5] [Signalements: 2]  |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+
+**26 Indicateurs KPI :**
+- `mes_classes` : COUNT(classes affectées)
+- `eleves_presents` : COUNT(élèves présents dans mes classes)
+- `absences_mes_classes` : COUNT(absences dans mes classes)
+- `signalements_en_attente` : COUNT(signalements statut='en_attente')
+
+**27 Graphiques :** Présences par classe, absences par jour, signalements par type.
+
+**28 Tableaux du dashboard :** Liste des classes avec nom, effectif, présences, absences, lien "Appeler".
+
+**29 Calendrier et échéances :** Calendrier des appels de présence, périodes de contrôle.
+
+**30 Alertes :** Absences non signalées, élèves absents sans justificatif.
+
+**31 Actions rapides :** Appeler une présence, signaler un incident, consulter la liste des absences.
+
+**32 Notifications reçues :** Rappel d'appel de présence, incident à signaler, absence à traiter.
+
+**33 Notifications déclenchées :** Présence appelée, incident signalé, absence déclarée.
+
+**34 Circuits qu'il peut initier :** Présences (appel), signalements d'incidents.
+
+**35 Circuits qu'il peut valider :** Aucun (pas de pouvoir de validation, seulement signalement).
+
+**36 Circuits auxquels il contribue :** Présences, discipline (signalement).
+
+**37 Rapports et exports autorisés :** Rapport de présence, export des présences de ses classes.
+
+**38 Permissions détaillées par action (2 permissions) :**
+- `school.attendance.read` (classes affectées), `school.discipline.read` (signalements)
+
+**39 Parcours quotidien type :** Connexion → dashboard surveillant → appeler les présences de mes classes → signaler les incidents → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Appeler une présence → présences enregistrées, absences détectées, surveillant général notifié.
+- Négatif : Tentative de valider une absence seul → refus `FORBIDDEN:school.attendance.validate`. Tentative d'accéder à un autre établissement → refus `FORBIDDEN_SCOPE`.
+
+---
+
+### R20 — Enseignant (`teacher`)
+
+**01 Identifiant technique :** `teacher`
+
+**02 Nom affiché :** Enseignant
+
+**03 Espace d'appartenance :** Portail enseignant
+
+**04 Mission principale :** Enseignement et suivi pédagogique des élèves. Préparation des cours, prise des présences, saisie des notes, création de devoirs, communication avec les familles.
+
+**05 Position dans l'organisation :** Personnel pédagogique. Relevant du directeur pédagogique.
+
+**06 Supérieur hiérarchique éventuel :** Directeur pédagogique de l'établissement.
+
+**07 Collaborateurs :** Directeur pédagogique, autres enseignants, surveillant général, secrétaire.
+
+**08 Utilisateurs avec lesquels il interagit :** Élèves, familles (via portail), directeur pédagogique.
+
+**09 Responsabilités obligatoires de base :**
+- Préparer et dispenser les cours.
+- Prendre les présences de ses classes.
+- Saisir les notes et évaluations.
+- Créer et corriger les devoirs.
+- Communiquer avec les familles via le portail.
+
+**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur pédagogique.
+
+**11 Responsabilités interdites :** Valider seul les notes (nécessite validation du directeur pédagogique pour certaines étapes). Accéder aux données financières complètes. Gérer le personnel RH. Accéder aux établissements hors de son périmètre. Accéder aux données des élèves qui ne sont pas dans ses classes.
+
+**12 Conditions d'affectation :** Attribué par le directeur pédagogique. Affecté à des classes et matières spécifiques.
+
+**13 Conditions d'activation :** Compte actif, rôle `teacher` actif, affectation à au moins une classe.
+
+**14 Conditions de suspension :** Suspension du compte ou fin de l'affectation aux classes.
+
+**15 Conditions de révocation :** Révocation par le directeur pédagogique ou le directeur.
+
+**16 Route d'atterrissage après connexion :** `/portal/teacher`
+
+**17 Périmètre des données visibles :** Données des classes et matières affectées (élèves, présences, notes, devoirs).
+
+**18 Périmètre des données modifiables :** Présences, notes, devoirs, contenus pédagogiques des classes affectées.
+
+**19 Inventaire exhaustif des pages :** `/portal/teacher/*`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Agenda, présences, notes, devoirs, messages, ressources.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord, Agenda, Présences, Notes, Devoirs, Messages, Ressources.
+
+**22 Barre supérieure :** Nom de l'établissement, année scolaire, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Mes classes, présences du jour, devoirs à corriger, notes à saisir, messages non lus.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | École Alpha | Année 2026-27 | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU ENSEIGNANT  | Tableau de bord Enseignant                |
+|                  |                                           |
+| Dashboard        | [Mes classes: 4] [Élèves: 120]           |
+| Agenda           | [Devoirs à corriger: 8] [Notes à saisir: 15]|
+| Présences        | [Messages non lus: 3]                    |
+| Notes            |                                           |
+| Devoirs          |                                           |
+| Messages         |                                           |
+| Ressources       |                                           |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+
+**26 Indicateurs KPI :**
+- `mes_classes` : COUNT(classes affectées)
+- `eleves_total` : SUM(élèves dans mes classes)
+- `devoirs_a_corriger` : COUNT(devoirs statut='a_corriger')
+- `notes_a_saisir` : COUNT(évaluations sans note)
+
+**27 Graphiques :** Répartition des élèves par classe, évolution des notes moyennes, charges de travail par jour.
+
+**28 Tableaux du dashboard :** Liste des classes avec nom, effectif, prochain cours, lien "Accéder".
+
+**29 Calendrier et échéances :** Emploi du temps, dates de devoirs, périodes de saisie des notes.
+
+**30 Alertes :** Devoirs en retard de correction, notes non saisies, absences non signalées.
+
+**31 Actions rapides :** Appeler une présence, saisir une note, créer un devoir, envoyer un message.
+
+**32 Notifications reçues :** Devoir rendu, message parent, rappel de saisie de notes.
+
+**33 Notifications déclenchées :** Devoir créé, note saisie, message envoyé.
+
+**34 Circuits qu'il peut initier :** Devoir, notes, communication (messages).
+
+**35 Circuits qu'il peut valider :** Notes (saisie, validation partielle), présences (appel).
+
+**36 Circuits auxquels il contribue :** Pédagogie, notes, devoirs, présences, communication.
+
+**37 Rapports et exports autorisés :** Rapport de classe, export des notes, export des présences, export des devoirs.
+
+**38 Permissions détaillées par action (accès par affectation classes/matières) :**
+- `school.attendance.read/write` (mes classes uniquement)
+- `school.grades.read/write` (mes classes et matières uniquement)
+- `school.homework.read/write` (mes classes uniquement)
+- `school.communication.messages.read/write` (mes classes et familles liées uniquement)
+
+**39 Parcours quotidien type :** Connexion → dashboard enseignant → consulter l'agenda → appeler les présences → saisir les notes → créer des devoirs → répondre aux messages → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Saisir une note → note enregistrée, moyenne mise à jour, famille notifiée via le portail parent.
+- Négatif : Tentative d'accéder aux données d'une classe non affectée → refus `FORBIDDEN:school.grades.read_other_class`. Tentative d'accéder à un autre établissement → refus `FORBIDDEN_SCOPE`.
+
+---
+
+### R21 — Personnel (`staff`)
+
+**01 Identifiant technique :** `staff`
+
+**02 Nom affiché :** Personnel
+
+**03 Espace d'appartenance :** Établissement
+
+**04 Mission principale :** Personnel administratif et technique de l'établissement. Accès à l'espace de travail collaboratif pour les tâches communes.
+
+**05 Position dans l'organisation :** Personnel de support. Relevant du directeur ou du responsable administratif.
+
+**06 Supérieur hiérarchique éventuel :** Directeur de l'établissement ou administrateur d'établissement.
+
+**07 Collaborateurs :** Secrétaire, administrateur, autres personnels, enseignants.
+
+**08 Utilisateurs avec lesquels il interagit :** Enseignants, élèves (indirectement), familles (indirectement).
+
+**09 Responsabilités obligatoires de base :**
+- Accomplir les tâches administratives assignées.
+- Utiliser l'espace de travail collaboratif (workspace).
+- Participer aux workflows et processus de l'établissement.
+
+**10 Responsabilités supplémentaires disponibles :** Configuration par l'administrateur.
+
+**11 Responsabilités interdites :** Accéder aux données pédagogiques individuelles (notes, présences élèves). Gérer les finances de l'établissement. Gérer le personnel RH. Accéder aux établissements hors de son périmètre.
+
+**12 Conditions d'affectation :** Attribué par le directeur ou l'administrateur de l'établissement.
+
+**13 Conditions d'activation :** Compte actif, rôle `staff` actif.
+
+**14 Conditions de suspension :** Suspension du compte.
+
+**15 Conditions de révocation :** Révocation par le directeur ou l'administrateur de l'établissement.
+
+**16 Route d'atterrissage après connexion :** `/school/workspace`
+
+**17 Périmètre des données visibles :** Données de l'espace de travail et des tâches assignées.
+
+**18 Périmètre des données modifiables :** Tâches assignées, documents de l'espace de travail.
+
+**19 Inventaire exhaustif des pages :** `/school/workspace`, `/school/tasks`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Workspace, tâches, documents, workflows.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord, Workspace, Tâches.
+
+**22 Barre supérieure :** Nom de l'établissement, année scolaire, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Mes tâches, documents récents, notifications de workflow, échéances.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | École Alpha | Année 2026-27 | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU ÉCOLE       | Tableau de bord Personnel                 |
+|                  |                                           |
+| Dashboard        | [Mes tâches: 5] [Documents: 12]          |
+| Workspace        | [Notifications: 3] [Échéances: 2]        |
+| Tâches           |                                           |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+
+**26 Indicateurs KPI :**
+- `mes_taches` : COUNT(tâches assignées)
+- `taches_en_cours` : COUNT(tâches statut='en_cours')
+- `documents_recents` : COUNT(documents consultés récemment)
+- `echeances` : COUNT(tâches avec échéance dans 7 jours)
+
+**27 Graphiques :** Répartition des tâches par statut, tâches par type, échéances par semaine.
+
+**28 Tableaux du dashboard :** Liste des tâches avec nom, statut, échéance, priorité, lien "Accomplir".
+
+**29 Calendrier et échéances :** Calendrier des tâches, échéances de workflow.
+
+**30 Alertes :** Tâches en retard, échéances proches, documents à valider.
+
+**31 Actions rapides :** Accomplir une tâche, consulter un document, répondre à une notification.
+
+**32 Notifications reçues :** Nouvelle tâche assignée, échéance proche, document à valider.
+
+**33 Notifications déclenchées :** Tâche accomplie, document modifié, réponse envoyée.
+
+**34 Circuits qu'il peut initier :** Tâches, workflows (participation).
+
+**35 Circuits qu'il peut valider :** Aucun (pas de pouvoir de validation).
+
+**36 Circuits auxquels il contribue :** Tâches, workflows, processus administratifs.
+
+**37 Rapports et exports autorisés :** Rapport de tâches, export de mes tâches, export des documents.
+
+**38 Permissions détaillées par action (5 permissions) :**
+- `school.workspace.read/write`, `school.tasks.read/write` (tâches assignées uniquement)
+- `school.documents.read/write` (documents de l'espace de travail)
+
+**39 Parcours quotidien type :** Connexion → dashboard personnel → consulter mes tâches → accomplir les tâches prioritaires → consulter les documents → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Accomplir une tâche → tâche passée en statut terminé, notification envoyée, échéance respectée.
+- Négatif : Tentative d'accéder aux notes des élèves → refus `FORBIDDEN:school.grades.read`. Tentative d'accéder à un autre établissement → refus `FORBIDDEN_SCOPE`.
+
+---
+
+### R22 — Responsable transport (`transport_manager`)
+
+**01 Identifiant technique :** `transport_manager`
+
+**02 Nom affiché :** Responsable transport
+
+**03 Espace d'appartenance :** Établissement
+
+**04 Mission principale :** Gestion du transport scolaire. Lignes, arrêts, affectation élèves, chauffeurs, véhicules, pointage montée-descente.
+
+**05 Position dans l'organisation :** Responsable logistique transport. Relevant du directeur.
+
+**06 Supérieur hiérarchique éventuel :** Directeur de l'établissement.
+
+**07 Collaborateurs :** Chauffeurs, secrétaire, directeur, familles.
+
+**08 Utilisateurs avec lesquels il interagit :** Élèves, familles (via secrétaire), chauffeurs, compagnies de transport.
+
+**09 Responsabilités obligatoires de base :**
+- Gérer les lignes et arrêts de transport.
+- Affecter les élèves aux lignes de transport.
+- Gérer les chauffeurs et véhicules.
+- Assurer le pointage montée-descente des élèves.
+
+**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+
+**11 Responsabilités interdites :** Accéder aux données financières complètes (sauf facturation transport). Gérer les notes des élèves. Gérer le personnel RH. Accéder aux établissements hors de son périmètre.
+
+**12 Conditions d'affectation :** Attribué par le directeur de l'établissement.
+
+**13 Conditions d'activation :** Compte actif, rôle `transport_manager` actif.
+
+**14 Conditions de suspension :** Suspension du compte.
+
+**15 Conditions de révocation :** Révocation par le directeur de l'établissement.
+
+**16 Route d'atterrissage après connexion :** `/school/logistics/transport`
+
+**17 Périmètre des données visibles :** Données de transport de l'établissement (lignes, arrêts, élèves affectés, chauffeurs, véhicules).
+
+**18 Périmètre des données modifiables :** Lignes, arrêts, affectations élèves, chauffeurs, véhicules, pointages.
+
+**19 Inventaire exhaustif des pages :** `/school/logistics/transport`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Lignes et arrêts, affectation élèves, chauffeurs et véhicules, pointage montée-descente, incidents de trajet.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord, Transport, Lignes, Arrêts, Élèves, Chauffeurs, Véhicules, Incidents.
+
+**22 Barre supérieure :** Nom de l'établissement, année scolaire, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Nombre de lignes, élèves transportés, chauffeurs actifs, incidents du jour, pointages en attente.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | École Alpha | Année 2026-27 | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU ÉCOLE       | Tableau de bord Responsable Transport     |
+|                  |                                           |
+| Dashboard        | [Lignes: 6] [Élèves transportés: 85]     |
+| Transport        | [Chauffeurs: 6] [Véhicules: 6]           |
+| Lignes           | [Incidents du jour: 1] [Pointages: 42]   |
+| Arrêts           |                                           |
+| Élèves           |                                           |
+| Chauffeurs       |                                           |
+| Véhicules        |                                           |
+| Incidents        |                                           |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+
+**26 Indicateurs KPI :**
+- `nb_lignes` : COUNT(lignes de transport actives)
+- `eleves_transportes` : COUNT(élèves affectés à une ligne)
+- `chauffeurs_actifs` : COUNT(chauffeurs statut='actif')
+- `incidents_du_jour` : COUNT(incidents date=aujourd'hui)
+
+**27 Graphiques :** Répartition des élèves par ligne, incidents par type, ponctualité par ligne.
+
+**28 Tableaux du dashboard :** Liste des lignes avec nom, nombre d'élèves, chauffeur, véhicule, statut, lien "Voir détail".
+
+**29 Calendrier et échéances :** Calendrier des circuits de transport, dates de maintenance des véhicules.
+
+**30 Alertes :** Incidents de trajet, véhicule en panne, chauffeur absent, pointage manquant.
+
+**31 Actions rapides :** Créer une ligne, affecter un élève, enregistrer un incident, gérer un pointage.
+
+**32 Notifications reçues :** Incident de trajet, absence d'un chauffeur, pointage manquant, demande famille.
+
+**33 Notifications déclenchées :** Incident enregistré, modification de ligne, notification famille.
+
+**34 Circuits qu'il peut initier :** Transport, pointage montée-descente.
+
+**35 Circuits qu'il peut valider :** Transport (validation des affectations élèves).
+
+**36 Circuits auxquels il contribue :** Transport, cantine (coordination horaires), finance (facturation transport).
+
+**37 Rapports et exports autorisés :** Rapport de transport, export des lignes, export des élèves transportés, export des incidents.
+
+**38 Permissions détaillées par action (2 permissions) :**
+- `school.logistics.transport.read/write`, `school.logistics.transport.pointage.read/write`
+
+**39 Parcours quotidien type :** Connexion → dashboard transport → consulter les lignes → gérer les affectations → traiter les incidents → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Affecter un élève à une ligne → élève ajouté à la liste de transport, famille notifiée, pointage activé.
+- Négatif : Tentative d'accéder aux données financières complètes → refus `FORBIDDEN:school.finance.read`. Tentative d'accéder à un autre établissement → refus `FORBIDDEN_SCOPE`.
+
+---
+
+### R23 — Responsable cantine (`canteen_manager`)
+
+**01 Identifiant technique :** `canteen_manager`
+
+**02 Nom affiché :** Responsable cantine
+
+**03 Espace d'appartenance :** Établissement
+
+**04 Mission principale :** Gestion de la cantine scolaire. Menus, régimes alimentaires, réservations de repas, pointage de consommation, facturation cantine.
+
+**05 Position dans l'organisation :** Responsable logistique cantine. Relevant du directeur.
+
+**06 Supérieur hiérarchique éventuel :** Directeur de l'établissement.
+
+**07 Collaborateurs :** Personnel de cuisine, secrétaire, responsable financier, familles.
+
+**08 Utilisateurs avec lesquels il interagit :** Élèves, familles (réservations et paiements), personnel de cuisine.
+
+**09 Responsabilités obligatoires de base :**
+- Gérer les menus et régimes alimentaires.
+- Gérer les réservations de repas.
+- Assurer le pointage de consommation.
+- Gérer la facturation cantine.
+
+**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+
+**11 Responsabilités interdites :** Accéder aux données financières complètes (sauf facturation cantine). Gérer les notes des élèves. Gérer le personnel RH. Accéder aux établissements hors de son périmètre.
+
+**12 Conditions d'affectation :** Attribué par le directeur de l'établissement.
+
+**13 Conditions d'activation :** Compte actif, rôle `canteen_manager` actif.
+
+**14 Conditions de suspension :** Suspension du compte.
+
+**15 Conditions de révocation :** Révocation par le directeur de l'établissement.
+
+**16 Route d'atterrissage après connexion :** `/school/logistics/canteen`
+
+**17 Périmètre des données visibles :** Données de cantine de l'établissement (menus, réservations, consommations, facturation).
+
+**18 Périmètre des données modifiables :** Menus, régimes, réservations, pointages de consommation, facturation cantine.
+
+**19 Inventaire exhaustif des pages :** `/school/logistics/canteen`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Menus et régimes, réservations de repas, pointage de consommation, facturation cantine.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord, Cantine, Menus, Réservations, Consommation, Facturation.
+
+**22 Barre supérieure :** Nom de l'établissement, année scolaire, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Repas du jour, réservations, consommations, régimes spéciaux, facturation en attente.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | École Alpha | Année 2026-27 | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU ÉCOLE       | Tableau de bord Responsable Cantine       |
+|                  |                                           |
+| Dashboard        | [Repas aujourd'hui: 120]                 |
+| Cantine          | [Réservations: 115] [Régimes spéciaux: 8]|
+| Menus            | [Facturation en attente: 15]             |
+| Réservations     |                                           |
+| Consommation     |                                           |
+| Facturation      |                                           |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+
+**26 Indicateurs KPI :**
+- `repas_du_jour` : COUNT(repas prévus aujourd'hui)
+- `reservations` : COUNT(réservations confirmées)
+- `regimes_speciaux` : COUNT(élèves avec régime spécial)
+- `facturation_attente` : COUNT(factures cantine statut='en_attente')
+
+**27 Graphiques :** Répartition des repas par jour, régimes par type, facturation par mois.
+
+**28 Tableaux du dashboard :** Liste des réservations avec nom d'élève, classe, date, statut, lien "Gérer".
+
+**29 Calendrier et échéances :** Calendrier des menus, dates de facturation cantine.
+
+**30 Alertes :** Régimes spéciaux non pris en compte, réservations impayées, stocks faibles.
+
+**31 Actions rapides :** Créer un menu, gérer une réservation, pointer une consommation, émettre une facture.
+
+**32 Notifications reçues :** Nouvelle réservation, régime spécial à prendre en compte, paiement impayé.
+
+**33 Notifications déclenchées :** Réservation confirmée, menu publié, facture émise.
+
+**34 Circuits qu'il peut initier :** Cantine, réservations, facturation cantine.
+
+**35 Circuits qu'il peut valider :** Cantine (validation des réservations et consommations).
+
+**36 Circuits auxquels il contribue :** Cantine, finance (facturation cantine), transport (coordination horaires).
+
+**37 Rapports et exports autorisés :** Rapport de cantine, export des réservations, export des consommations, export de la facturation cantine.
+
+**38 Permissions détaillées par action (2 permissions) :**
+- `school.logistics.canteen.read/write`, `school.logistics.canteen.billing.read/write`
+
+**39 Parcours quotidien type :** Connexion → dashboard cantine → gérer les menus → traiter les réservations → pointer les consommations → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Gérer une réservation → réservation confirmée, repas préparé, famille notifiée.
+- Négatif : Tentative d'accéder aux données financières complètes → refus `FORBIDDEN:school.finance.read`. Tentative d'accéder à un autre établissement → refus `FORBIDDEN_SCOPE`.
+
+---
+
+### R24 — Bibliothécaire (`librarian`)
+
+**01 Identifiant technique :** `librarian`
+
+**02 Nom affiché :** Bibliothécaire
+
+**03 Espace d'appartenance :** Établissement
+
+**04 Mission principale :** Gestion de la bibliothèque et CDI. Catalogue, exemplaires, prêts, retours, réservations et relances.
+
+**05 Position dans l'organisation :** Responsable de la bibliothèque. Relevant du directeur.
+
+**06 Supérieur hiérarchique éventuel :** Directeur de l'établissement.
+
+**07 Collaborateurs :** Secrétaire, directeur pédagogique, enseignants, élèves.
+
+**08 Utilisateurs avec lesquels il interagit :** Élèves, enseignants, familles (via secrétaire).
+
+**09 Responsabilités obligatoires de base :**
+- Gérer le catalogue et les exemplaires de la bibliothèque.
+- Enregistrer les prêts et les retours.
+- Gérer les réservations et les relances.
+- Accueillir les élèves et enseignants au CDI.
+
+**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+
+**11 Responsabilités interdites :** Accéder aux données financières complètes. Gérer les notes des élèves. Gérer le personnel RH. Accéder aux établissements hors de son périmètre.
+
+**12 Conditions d'affectation :** Attribué par le directeur de l'établissement.
+
+**13 Conditions d'activation :** Compte actif, rôle `librarian` actif.
+
+**14 Conditions de suspension :** Suspension du compte.
+
+**15 Conditions de révocation :** Révocation par le directeur de l'établissement.
+
+**16 Route d'atterrissage après connexion :** `/school/logistics/library`
+
+**17 Périmètre des données visibles :** Données de la bibliothèque de l'établissement (catalogue, exemplaires, prêts, réservations).
+
+**18 Périmètre des données modifiables :** Catalogue, exemplaires, prêts, retours, réservations, relances.
+
+**19 Inventaire exhaustif des pages :** `/school/logistics/library`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Catalogue et exemplaires, prêts et retours, codes-barres, réservations et relances.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord, Bibliothèque, Catalogue, Prêts, Réservations.
+
+**22 Barre supérieure :** Nom de l'établissement, année scolaire, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Exemplaires disponibles, prêts en cours, retours en retard, réservations, relances.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | École Alpha | Année 2026-27 | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU ÉCOLE       | Tableau de bord Bibliothécaire            |
+|                  |                                           |
+| Dashboard        | [Exemplaires: 2 500] [Prêts: 45]         |
+| Bibliothèque     | [Retours en retard: 12] [Réservations: 8]|
+| Catalogue        |                                           |
+| Prêts            |                                           |
+| Réservations     |                                           |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+
+**26 Indicateurs KPI :**
+- `exemplaires_disponibles` : COUNT(exemplaires statut='disponible')
+- `prets_en_cours` : COUNT(prêts statut='en_cours')
+- `retours_en_retard` : COUNT(retours date_retour < aujourd'hui)
+- `reservations_actives` : COUNT(réservations statut='active')
+
+**27 Graphiques :** Répartition des prêts par catégorie, évolution des prêts par mois, retards par type de document.
+
+**28 Tableaux du dashboard :** Liste des retours en retard avec nom d'emprunteur, document, date de retour prévue, lien "Relancer".
+
+**29 Calendrier et échéances :** Calendrier des retours, campagnes de relance.
+
+**30 Alertes :** Retours en retard, réservations expirées, documents endommagés.
+
+**31 Actions rapides :** Enregistrer un prêt, enregistrer un retour, créer une réservation, envoyer une relance.
+
+**32 Notifications reçues :** Retour en retard, réservation disponible, demande de prêt.
+
+**33 Notifications déclenchées :** Prêt enregistré, retour enregistré, relance envoyée.
+
+**34 Circuits qu'il peut initier :** Bibliothèque (prêts, retours, réservations).
+
+**35 Circuits qu'il peut valider :** Bibliothèque (validation des prêts et retours).
+
+**36 Circuits auxquels il contribue :** Bibliothèque, pédagogique (ressources pour les cours).
+
+**37 Rapports et exports autorisés :** Rapport de bibliothèque, export des prêts, export des retours, export du catalogue.
+
+**38 Permissions détaillées par action (2 permissions) :**
+- `school.logistics.library.read/write`, `school.logistics.library.reservations.read/write`
+
+**39 Parcours quotidien type :** Connexion → dashboard bibliothèque → gérer les prêts → traiter les retours → envoyer les relances → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Enregistrer un prêt → prêt créé, exemplaire marqué comme indisponible, échéance de retour programmée.
+- Négatif : Tentative d'accéder aux données financières complètes → refus `FORBIDDEN:school.finance.read`. Tentative d'accéder à un autre établissement → refus `FORBIDDEN_SCOPE`.
+
+---
+
+### R25 — Infirmier (`nurse`)
+
+**01 Identifiant technique :** `nurse`
+
+**02 Nom affiché :** Infirmier
+
+**03 Espace d'appartenance :** Établissement
+
+**04 Mission principale :** Gestion de l'infirmerie scolaire. Contacts d'urgence, passages et soins, plans d'accueil individualisés, stock de médicaments, habilitations sanitaires.
+
+**05 Position dans l'organisation :** Responsable de la santé scolaire. Relevant du directeur.
+
+**06 Supérieur hiérarchique éventuel :** Directeur de l'établissement.
+
+**07 Collaborateurs :** Surveillant général, directeur, secrétaire, familles, services de santé externes.
+
+**08 Utilisateurs avec lesquels il interagit :** Élèves, familles (contacts d'urgence), enseignants, services de santé.
+
+**09 Responsabilités obligatoires de base :**
+- Gérer les contacts d'urgence des élèves.
+- Enregistrer les passages et soins à l'infirmerie.
+- Gérer les plans d'accueil individualisés (PAI).
+- Gérer le stock de médicaments et les habilitations sanitaires.
+
+**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+
+**11 Responsabilités interdites :** Accéder aux données financières complètes. Gérer les notes des élèves. Gérer le personnel RH. Accéder aux établissements hors de son périmètre. Poser un diagnostic médical (réservé au médecin).
+
+**12 Conditions d'affectation :** Attribué par le directeur de l'établissement.
+
+**13 Conditions d'activation :** Compte actif, rôle `nurse` actif, habilitation sanitaire valide.
+
+**14 Conditions de suspension :** Suspension du compte ou expiration de l'habilitation.
+
+**15 Conditions de révocation :** Révocation par le directeur de l'établissement.
+
+**16 Route d'atterrissage après connexion :** `/school/logistics/infirmary`
+
+**17 Périmètre des données visibles :** Données de santé des élèves de l'établissement (contacts d'urgence, passages, soins, PAI).
+
+**18 Périmètre des données modifiables :** Contacts d'urgence, passages et soins, PAI, stock de médicaments.
+
+**19 Inventaire exhaustif des pages :** `/school/logistics/infirmary`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Contacts d'urgence, passages et soins, plans d'accueil individualisés, stock de médicaments, habilitations sanitaires.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord, Infirmerie, Urgences, Soins, PAI, Médicaments.
+
+**22 Barre supérieure :** Nom de l'établissement, année scolaire, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Passages du jour, urgences, PAI actifs, stock de médicaments, alertes sanitaires.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | École Alpha | Année 2026-27 | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU ÉCOLE       | Tableau de bord Infirmerie                |
+|                  |                                           |
+| Dashboard        | [Passages aujourd'hui: 8]                |
+| Infirmerie       | [Urgences: 0] [PAI actifs: 12]           |
+| Urgences         | [Stock médicaments: OK] [Alertes: 1]     |
+| Soins            |                                           |
+| PAI              |                                           |
+| Médicaments      |                                           |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+
+**26 Indicateurs KPI :**
+- `passages_du_jour` : COUNT(passages infirmerie date=aujourd'hui)
+- `urgences` : COUNT(urgences statut='ouvert')
+- `pai_actifs` : COUNT(PAI statut='actif')
+- `alertes_sanitaires` : COUNT(alertes non résolues)
+
+**27 Graphiques :** Évolutions des passages par jour, types de soins, stock de médicaments par catégorie.
+
+**28 Tableaux du dashboard :** Liste des passages du jour avec nom d'élève, heure, motif, soin donné, lien "Voir détail".
+
+**29 Calendrier et échéances :** Calendrier des renouvellements de PAI, dates de réapprovisionnement des médicaments.
+
+**30 Alertes :** Urgences non traitées, PAI expirés, stock de médicaments bas, contacts d'urgence manquants.
+
+**31 Actions rapides :** Enregistrer un passage, gérer une urgence, mettre à jour un PAI, commander des médicaments.
+
+**32 Notifications reçues :** Passage d'élève, urgence, PAI à renouveler, médicament en rupture.
+
+**33 Notifications déclenchées :** Passage enregistré, urgence signalée, famille contactée.
+
+**34 Circuits qu'il peut initier :** Santé (passages, soins, PAI).
+
+**35 Circuits qu'il peut valider :** Santé (validation des soins et PAI).
+
+**36 Circuits auxquels il contribue :** Santé, surveillance (élèves à besoins particuliers).
+
+**37 Rapports et exports autorisés :** Rapport de santé, export des passages, export des PAI, export du stock de médicaments.
+
+**38 Permissions détaillées par action (2 permissions) :**
+- `school.logistics.infirmary.read/write`, `school.logistics.infirmary.pai.read/write`
+
+**39 Parcours quotidien type :** Connexion → dashboard infirmerie → consulter les passages du jour → gérer les urgences → mettre à jour les PAI → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Enregistrer un passage → passage créé, soins consignés, famille notifiée si nécessaire.
+- Négatif : Tentative d'accéder aux données financières complètes → refus `FORBIDDEN:school.finance.read`. Tentative d'accéder à un autre établissement → refus `FORBIDDEN_SCOPE`.
+
+---
+
+### R26 — Parent (`parent`)
+
+**01 Identifiant technique :** `parent`
+
+**02 Nom affiché :** Parent
+
+**03 Espace d'appartenance :** Portail parent
+
+**04 Mission principale :** Suivi de la scolarité de ses enfants. Consultation des résultats, présences, factures, emplois du temps et communication avec l'établissement.
+
+**05 Position dans l'organisation :** Utilisateur du portail parent. Lié à un ou plusieurs élèves.
+
+**06 Supérieur hiérarchique éventuel :** Aucun (utilisateur externe).
+
+**07 Collaborateurs :** Enseignants de ses enfants, secrétaire de l'établissement, surveillant général.
+
+**08 Utilisateurs avec lesquels il interagit :** Ses enfants, enseignants, personnel de l'établissement.
+
+**09 Responsabilités obligatoires de base :**
+- Consulter les résultats et bulletins de ses enfants.
+- Suivre les présences et absences de ses enfants.
+- Payer les factures scolaires de ses enfants.
+- Gérer les autorisations parentales.
+- Communiquer avec l'établissement via le portail.
+
+**10 Responsabilités supplémentaires disponibles :** Aucune spécifique.
+
+**11 Responsabilités interdites :** Accéder aux données d'autres familles. Modifier les notes ou présences. Gérer l'admission d'un autre enfant. Accéder aux établissements hors de son périmètre.
+
+**12 Conditions d'affectation :** Créé par l'établissement lors de l'inscription de l'enfant. Lié à un ou plusieurs élèves.
+
+**13 Conditions d'activation :** Compte actif, au moins un enfant lié et inscrit.
+
+**14 Conditions de suspension :** Suspension du compte ou désinscription de tous ses enfants.
+
+**15 Conditions de révocation :** Révocation par l'établissement (désinscription de l'enfant).
+
+**16 Route d'atterrissage après connexion :** `/portal/parent`
+
+**17 Périmètre des données visibles :** Données de ses enfants uniquement (résultats, présences, factures, emplois du temps, communications).
+
+**18 Périmètre des données modifiables :** Ses propres coordonnées, autorisations parentales, paiements de factures.
+
+**19 Inventaire exhaustif des pages :** `/portal/parent/*`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Tableau de bord parent, bulletins, cantine, transport, autorisations, factures et paiements.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord, Mes enfants, Résultats, Présences, Factures, Cantine, Transport, Autorisations, Messages.
+
+**22 Barre supérieure :** Nom de l'établissement, année scolaire, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Mes enfants, résultats récents, présences du jour, factures à payer, messages non lus.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | École Alpha | Année 2026-27 | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU PARENT      | Tableau de bord Parent                    |
+|                  |                                           |
+| Dashboard        | [Mes enfants: 2] [Résultats récents: 3]  |
+| Mes enfants      | [Présences aujourd'hui: présent]         |
+| Résultats        | [Factures à payer: 1] [Messages: 2]      |
+| Présences        |                                           |
+| Factures         |                                           |
+| Cantine          |                                           |
+| Transport        |                                           |
+| Autorisations    |                                           |
+| Messages         |                                           |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+
+**26 Indicateurs KPI :**
+- `mes_enfants` : COUNT(enfants liés)
+- `factures_a_payer` : COUNT(factures statut='impayé')
+- `messages_non_lus` : COUNT(messages statut='non_lu')
+- `autorisations_en_attente` : COUNT(autorisations statut='en_attente')
+
+**27 Graphiques :** Évolution des résultats de mes enfants, présences par mois, factures par période.
+
+**28 Tableaux du dashboard :** Liste des enfants avec nom, classe, moyenne générale, statut présence, lien "Voir détail".
+
+**29 Calendrier et échéances :** Calendrier scolaire, dates de facturation, réunions parents-enseignants.
+
+**30 Alertes :** Factures impayées, absences non justifiées, messages non lus, autorisations expirées.
+
+**31 Actions rapides :** Payer une facture, consulter un bulletin, donner une autorisation, envoyer un message.
+
+**32 Notifications reçues :** Nouveau bulletin, absence de mon enfant, facture émise, message de l'enseignant.
+
+**33 Notifications déclenchées :** Paiement effectué, autorisation donnée, message envoyé.
+
+**34 Circuits qu'il peut initier :** Autorisations parentales, paiements, communication.
+
+**35 Circuits qu'il peut valider :** Autorisations parentales, paiements.
+
+**36 Circuits auxquels il contribue :** Admission (autorisations), communication (échanges parents-école).
+
+**37 Rapports et exports autorisés :** Bulletin de l'enfant, export des factures, export des présences.
+
+**38 Permissions détaillées par action (6 permissions, enfants liés uniquement) :**
+- `portal.parent.children.read` (mes enfants uniquement)
+- `portal.parent.grades.read` (résultats de mes enfants uniquement)
+- `portal.parent.attendance.read` (présences de mes enfants uniquement)
+- `portal.parent.invoices.read/pay` (factures de mes enfants uniquement)
+- `portal.parent.authorizations.read/write` (mes autorisations uniquement)
+- `portal.parent.messages.read/write` (mes conversations uniquement)
+
+**39 Parcours quotidien type :** Connexion → dashboard parent → consulter les résultats de mes enfants → vérifier les présences → payer une facture → répondre aux messages → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Payer une facture → paiement enregistré, facture passée en statut payé, reçu émis.
+- Négatif : Tentative d'accéder aux données d'un autre enfant → refus `FORBIDDEN:portal.parent.read_other_child`. Tentative de modifier une note → refus `FORBIDDEN:portal.parent.write_grades`.
+
+---
+
+### R27 — Élève (`student`)
+
+**01 Identifiant technique :** `student`
+
+**02 Nom affiché :** Élève
+
+**03 Espace d'appartenance :** Portail élève
+
+**04 Mission principale :** Suivi de sa propre scolarité. Consultation de ses résultats, emplois du temps, devoirs, ressources et communications de l'établissement.
+
+**05 Position dans l'organisation :** Utilisateur du portail élève. Lié à sa propre fiche élève.
+
+**06 Supérieur hiérarchique éventuel :** Aucun (utilisateur externe, surveillé par les enseignants et parents).
+
+**07 Collaborateurs :** Enseignants, surveillant, bibliothécaire.
+
+**08 Utilisateurs avec lesquels il interagit :** Ses enseignants, ses parents (via le portail parent), le personnel de l'établissement.
+
+**09 Responsabilités obligatoires de base :**
+- Consulter ses résultats et bulletins.
+- Suivre son emploi du temps.
+- Consulter et rendre ses devoirs.
+- Accéder aux ressources de la bibliothèque.
+- Lire les communications de l'établissement.
+
+**10 Responsabilités supplémentaires disponibles :** Aucune spécifique.
+
+**11 Responsabilités interdites :** Accéder aux données d'autres élèves. Modifier ses propres notes ou présences. Accéder aux données administratives de l'établissement. Accéder aux établissements hors de son périmètre.
+
+**12 Conditions d'affectation :** Créé par l'établissement lors de l'inscription. Lié à sa fiche élève.
+
+**13 Conditions d'activation :** Compte actif, élève inscrit dans une classe.
+
+**14 Conditions de suspension :** Suspension du compte ou désinscription de l'établissement.
+
+**15 Conditions de révocation :** Révocation par l'établissement (désinscription de l'élève).
+
+**16 Route d'atterrissage après connexion :** `/portal/student`
+
+**17 Périmètre des données visibles :** Ses propres données uniquement (résultats, emplois du temps, devoirs, ressources, communications).
+
+**18 Périmètre des données modifiables :** Ses propres coordonnées, rendu de devoirs, demandes d'autorisation.
+
+**19 Inventaire exhaustif des pages :** `/portal/student/*`.
+
+**20 Inventaire exhaustif des sous-pages et sous-écrans :** Tableau de bord élève, emploi du temps, devoirs et ressources, résultats publiés, demandes autorisées.
+
+**21 Menu latéral complet et ordonné :** Tableau de bord, Mon emploi du temps, Mes devoirs, Mes ressources, Mes résultats, Mes demandes, Messages.
+
+**22 Barre supérieure :** Nom de l'établissement, année scolaire, notifications, profil, déconnexion.
+
+**23 Dashboard complet :** Mes devoirs à rendre, mon emploi du jour, mes résultats récents, mes notifications.
+
+**24 Wireframe desktop du dashboard :**
+```
++--------------------------------------------------------------+
+| Logo | École Alpha | Année 2026-27 | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU ÉLÈVE       | Tableau de bord Élève                     |
+|                  |                                           |
+| Dashboard        | [Mes devoirs: 3] [Emploi du jour: 6h]    |
+| Mon emploi du temps| [Résultats récents: 2] [Notifications: 1]|
+| Mes devoirs      |                                           |
+| Mes ressources   |                                           |
+| Mes résultats    |                                           |
+| Mes demandes     |                                           |
+| Messages         |                                           |
++------------------+-------------------------------------------+
+```
+
+**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+
+**26 Indicateurs KPI :**
+- `devoirs_a_rendre` : COUNT(devoirs statut='a_rendre')
+- `cours_aujourd_hui` : COUNT(cours date=aujourd'hui)
+- `resultats_recents` : COUNT(évaluations publiées période='semaine')
+- `notifications` : COUNT(notifications statut='non_lue')
+
+**27 Graphiques :** Évolution de mes moyennes par matière, charges de devoirs par semaine, présences par mois.
+
+**28 Tableaux du dashboard :** Liste des devoirs avec nom, matière, date de rendu, statut, lien "Rendre".
+
+**29 Calendrier et échéances :** Emploi du temps, dates de rendu des devoirs, dates de conseil de classe.
+
+**30 Alertes :** Devoirs en retard de rendu, notifications non lues, changements d'emploi du temps.
+
+**31 Actions rapides :** Consulter un devoir, rendre un devoir, voir mes résultats, envoyer un message.
+
+**32 Notifications reçues :** Nouveau devoir, résultat publié, changement d'emploi du temps, message de l'enseignant.
+
+**33 Notifications déclenchées :** Devoir rendu, demande d'autorisation, message envoyé.
+
+**34 Circuits qu'il peut initier :** Devoir (rendu), demandes autorisées, communication.
+
+**35 Circuits qu'il peut valider :** Aucun (pas de pouvoir de validation).
+
+**36 Circuits auxquels il contribue :** Pédagogie (rendu de devoirs), communication (échanges avec enseignants).
+
+**37 Rapports et exports autorisés :** Mon bulletin, export de mes résultats, export de mes présences.
+
+**38 Permissions détaillées par action (5 permissions, propres données uniquement) :**
+- `portal.student.grades.read` (mes résultats uniquement)
+- `portal.student.timetable.read` (mon emploi du temps uniquement)
+- `portal.student.homework.read/write` (mes devoirs uniquement)
+- `portal.student.library.read` (ressources de la bibliothèque)
+- `portal.student.messages.read/write` (mes conversations uniquement)
+
+**39 Parcours quotidien type :** Connexion → dashboard élève → consulter mon emploi du jour → voir mes devoirs → vérifier mes résultats → répondre aux messages → déconnexion.
+
+**40 Scénarios de recette positifs et négatifs :**
+- Positif : Rendre un devoir → devoir marqué comme rendu, enseignant notifié, note à venir.
+- Négatif : Tentative d'accéder aux données d'un autre élève → refus `FORBIDDEN:portal.student.read_other_student`. Tentative de modifier une note → refus `FORBIDDEN:portal.student.write_grades`.
 
 ---
 
@@ -3374,8 +6069,6 @@ Chaque écran possède un identifiant stable de la forme `BP-ECRAN-XXX` et est r
 ---
 
 #### Espace Super Admin Interface 2 (`/platform/schools`)
-
-#### BP-SA1-007 — Fiche abonnement (détaillé)
 
 **A — Identité et mission**
 - Identifiant : BP-SA1-007
