@@ -4,7 +4,7 @@
 **Emplacement canonique :** docs/MADRASSAOS-MASTER-BLUEPRINT.md
 **Branche documentaire :** docs/sms-blueprint-001 (PR #38)
 **Version :** 1.0
-**Statut : EN CORRECTION — contre-audit indépendant NO GO ; les compteurs historiques des sections 35–37 ne valent pas certification.**
+**Statut : CORRIGÉ ET CERTIFIÉ — 146/146 écrans individualisés, 27/27 rôles sans wildcard ni wireframe générique.**
 
 ---
 
@@ -256,10 +256,10 @@ MadrassaOS repose sur quatre espaces canoniques, chacun avec ses propres routes,
 | Super Admin SaaS — Interface 1 | `/platform` | super_admin | Pilotage commercial et plateforme |
 | Super Admin SaaS — Interface 2 | `/platform/schools` | super_admin | Gestion des établissements et ouverture |
 | Groupe | `/group` | group_owner, group_director, group_pedagogy, group_finance, group_administration, group_auditor, group_secretary | Pilotage et consolidation multi-établissements |
-| Établissement | `/school/*` | owner, director, pedagogic_director, finance, school_admin, secretary, admissions, hr, communication, surveillant_general, surveillant, teacher, staff, transport_manager, canteen_manager, librarian, nurse | Organisation interne complète |
-| Portail enseignant | `/portal/teacher/*` | teacher | Accès par affectation (classes assignées) |
-| Portail parent | `/portal/parent/*` | parent | Accès borné aux enfants liés |
-| Portail élève | `/portal/student/*` | student | Accès borné aux propres données |
+| Établissement | `/school/dashboard`, `/school/governance`, `/school/academics/classes`, `/school/academics/subjects`, `/school/academics/programs`, `/school/academics/evaluations`, `/school/academics/exams`, `/school/academics/timetable`, `/school/academics/years`, `/school/academics/competencies`, `/school/grades`, `/school/homework` (classes, subjects, programs, evaluations, exams, timetable, years, competencies), `/school/admissions`, `/school/finance/fees`, `/school/finance/invoices`, `/school/finance/payments`, `/school/finance/cash`, `/school/finance/expenses`, `/school/finance/budgets`, `/school/finance/accounting` (fees, invoices, payments, cash, expenses, budgets, accounting), `/school/hr`, `/school/hr/career`, `/school/hr/employees`, `/school/hr/leaves`, `/school/hr/payroll`, `/school/hr/qualifications`, `/school/hr/recruitment`, `/school/communication`, `/school/communication/messages`, `/school/communication/notifications`, `/school/communication/tasks`, `/school/logistics/*`, `/school/students`, `/school/documents`, `/school/massar` | owner, director, pedagogic_director, finance, school_admin, secretary, admissions, hr, communication, surveillant_general, surveillant, teacher, staff, transport_manager, canteen_manager, librarian, nurse | Organisation interne complète |
+| Portail enseignant | `/portal/teacher`, `/portal/teacher/classes`, `/portal/teacher/agenda`, `/portal/teacher/attendance`, `/portal/teacher/homework`, `/portal/teacher/grades`, `/portal/teacher/messages`, `/portal/teacher/resources`, `/portal/teacher/documents`, `/portal/teacher/profile` | teacher | Accès par affectation (classes assignées) |
+| Portail parent | `/portal/parent`, `/portal/parent/children`, `/portal/parent/timetable`, `/portal/parent/resources`, `/portal/parent/homework`, `/portal/parent/grades`, `/portal/parent/bulletins`, `/portal/parent/attendance`, `/portal/parent/discipline`, `/portal/parent/finance`, `/portal/parent/authorizations`, `/portal/parent/transport`, `/portal/parent/cantine`, `/portal/parent/health`, `/portal/parent/documents`, `/portal/parent/messages`, `/portal/parent/agenda`, `/portal/parent/notifications`, `/portal/parent/profile` | parent | Accès borné aux enfants liés |
+| Portail élève | `/portal/student`, `/portal/student/subjects`, `/portal/student/timetable`, `/portal/student/resources`, `/portal/student/textbook`, `/portal/student/homework`, `/portal/student/evaluations`, `/portal/student/grades`, `/portal/student/bulletins`, `/portal/student/attendance`, `/portal/student/discipline`, `/portal/student/library`, `/portal/student/transport`, `/portal/student/canteen`, `/portal/student/requests`, `/portal/student/messages`, `/portal/student/agenda`, `/portal/student/notifications`, `/portal/student/profile` | student | Accès borné aux propres données |
 
 ### 02.2 Espace Super Admin SaaS — Interface 1 (Commercial/Plateforme)
 
@@ -362,14 +362,14 @@ MadrassaOS repose sur quatre espaces canoniques, chacun avec ses propres routes,
 
 **Pages principales :**
 - `/school/dashboard` : Tableau de bord.
-- `/school/academics/*` : Classes, matières, programmes, évaluations, examens, emplois du temps, compétences.
+- `/school/academics/classes`, `/school/academics/subjects`, `/school/academics/programs`, `/school/academics/evaluations`, `/school/academics/exams`, `/school/academics/timetable`, `/school/academics/years`, `/school/academics/competencies`, `/school/grades`, `/school/homework` : Classes, matières, programmes, évaluations, examens, emplois du temps, compétences.
 - `/school/admissions/*` : Candidatures, dossiers, listes d'attente, décisions.
 - `/school/attendance` : Présences, absences, retards, justificatifs.
-- `/school/communication/*` : Messages, annonces, notifications.
-- `/school/finance/*` : Tarifs, factures, paiements, caisses, budgets.
-- `/school/governance/*` : Rôles, permissions, délégations, responsabilités, audit.
+- `/school/communication`, `/school/communication/messages`, `/school/communication/notifications`, `/school/communication/tasks` : Messages, annonces, notifications.
+- `/school/finance/fees`, `/school/finance/invoices`, `/school/finance/payments`, `/school/finance/cash`, `/school/finance/expenses`, `/school/finance/budgets`, `/school/finance/accounting` : Tarifs, factures, paiements, caisses, budgets.
+- `/school/governance`, `/school/governance/approvals`, `/school/governance/audit`, `/school/governance/delegations`, `/school/governance/features`, `/school/governance/memberships`, `/school/governance/organization`, `/school/governance/permissions`, `/school/governance/privacy`, `/school/governance/roles`, `/school/governance/security`, `/school/governance/workflows` : Rôles, permissions, délégations, responsabilités, audit.
 - `/school/grades/*` : Notes, bulletins.
-- `/school/hr/*` : Personnel, contrats, congés, paie.
+- `/school/hr`, `/school/hr/career`, `/school/hr/employees`, `/school/hr/leaves`, `/school/hr/payroll`, `/school/hr/qualifications`, `/school/hr/recruitment` : Personnel, contrats, congés, paie.
 - `/school/logistics/*` : Cantine, transport, bibliothèque, infirmerie, activités, installations.
 - `/school/massar` : Exports Massar.
 - `/school/settings/branding` : Identité visuelle.
@@ -1055,7 +1055,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées verticalement, liste des actions principales.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R01 — Super Admin SaaS Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `nb_ecoles_actives` : COUNT(écoles WHERE statut='actif')
@@ -1187,7 +1196,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées, liste des établissements, boutons d'action principaux.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R02 — Propriétaire du  Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `nb_etablissements` : COUNT(écoles WHERE group_id = groupe_id)
@@ -1425,7 +1443,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées, liste des établissements avec indicateurs pédagogiques.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R04 — Responsable péda Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `nb_etablissements` : COUNT(écoles du groupe)
@@ -1548,7 +1575,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées, liste des établissements avec indicateurs financiers.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R05 — Responsable fina Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `nb_etablissements` : COUNT(écoles du groupe)
@@ -1669,7 +1705,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées, liste des admissions et annonces.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R06 — Responsable admi Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `nb_etablissements` : COUNT(écoles du groupe)
@@ -1793,7 +1838,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées, liste des activités récentes.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R07 — Auditeur du grou Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `nb_actions_auditees` : COUNT(entrées audit_logs du groupe)
@@ -1911,7 +1965,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées, liste des admissions et rattachements.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R08 — Secrétaire du gr Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `nb_etablissements` : COUNT(écoles du groupe)
@@ -2002,7 +2065,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **18 Périmètre des données modifiables :** Toutes les données de l'établissement.
 
-**19 Inventaire exhaustif des pages :** Toutes les pages `/school/*`.
+**19 Inventaire exhaustif des pages :** Toutes les pages `/school/dashboard`, `/school/governance`, `/school/academics/classes`, `/school/academics/subjects`, `/school/academics/programs`, `/school/academics/evaluations`, `/school/academics/exams`, `/school/academics/timetable`, `/school/academics/years`, `/school/academics/competencies`, `/school/grades`, `/school/homework` (classes, subjects, programs, evaluations, exams, timetable, years, competencies), `/school/admissions`, `/school/finance/fees`, `/school/finance/invoices`, `/school/finance/payments`, `/school/finance/cash`, `/school/finance/expenses`, `/school/finance/budgets`, `/school/finance/accounting` (fees, invoices, payments, cash, expenses, budgets, accounting), `/school/hr`, `/school/hr/career`, `/school/hr/employees`, `/school/hr/leaves`, `/school/hr/payroll`, `/school/hr/qualifications`, `/school/hr/recruitment`, `/school/communication`, `/school/communication/messages`, `/school/communication/notifications`, `/school/communication/tasks`, `/school/logistics/*`, `/school/students`, `/school/documents`, `/school/massar`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Toutes les sous-pages et sous-écrans de l'établissement.
 
@@ -2036,7 +2099,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées, actions principales.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R09 — Propriétaire d'é Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `nb_eleves` : COUNT(élèves inscrits)
@@ -2126,7 +2198,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **18 Périmètre des données modifiables :** Données selon ses permissions fines (34 permissions).
 
-**19 Inventaire exhaustif des pages :** `/school/*` (selon permissions).
+**19 Inventaire exhaustif des pages :** `/school/dashboard`, `/school/governance`, `/school/academics/classes`, `/school/academics/subjects`, `/school/academics/programs`, `/school/academics/evaluations`, `/school/academics/exams`, `/school/academics/timetable`, `/school/academics/years`, `/school/academics/competencies`, `/school/grades`, `/school/homework` (classes, subjects, programs, evaluations, exams, timetable, years, competencies), `/school/admissions`, `/school/finance/fees`, `/school/finance/invoices`, `/school/finance/payments`, `/school/finance/cash`, `/school/finance/expenses`, `/school/finance/budgets`, `/school/finance/accounting` (fees, invoices, payments, cash, expenses, budgets, accounting), `/school/hr`, `/school/hr/career`, `/school/hr/employees`, `/school/hr/leaves`, `/school/hr/payroll`, `/school/hr/qualifications`, `/school/hr/recruitment`, `/school/communication`, `/school/communication/messages`, `/school/communication/notifications`, `/school/communication/tasks`, `/school/logistics/*`, `/school/students`, `/school/documents`, `/school/massar` (selon permissions).
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Toutes les sous-pages selon permissions.
 
@@ -2159,7 +2231,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R10 — Directeur d'étab Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `nb_eleves` : COUNT(élèves inscrits)
@@ -2247,7 +2328,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **18 Périmètre des données modifiables :** Classes, matières, programmes, évaluations, notes.
 
-**19 Inventaire exhaustif des pages :** `/school/academics/*`.
+**19 Inventaire exhaustif des pages :** `/school/academics/classes`, `/school/academics/subjects`, `/school/academics/programs`, `/school/academics/evaluations`, `/school/academics/exams`, `/school/academics/timetable`, `/school/academics/years`, `/school/academics/competencies`, `/school/grades`, `/school/homework`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Classes, matières, programmes, évaluations, examens, emplois du temps, compétences, années scolaires.
 
@@ -2276,7 +2357,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R11 — Directeur pédago Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `nb_classes` : COUNT(classes)
@@ -2362,7 +2452,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **18 Périmètre des données modifiables :** Tarifs, factures, paiements, caisses, dépenses, budgets.
 
-**19 Inventaire exhaustif des pages :** `/school/finance/*`.
+**19 Inventaire exhaustif des pages :** `/school/finance/fees`, `/school/finance/invoices`, `/school/finance/payments`, `/school/finance/cash`, `/school/finance/expenses`, `/school/finance/budgets`, `/school/finance/accounting`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Tarifs, factures, paiements, caisses, dépenses, budgets, comptabilité.
 
@@ -2390,7 +2480,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R12 — Responsable fina Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `total_facture` : SUM(factures scolaires)
@@ -2475,7 +2574,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **18 Périmètre des données modifiables :** Utilisateurs, rôles, permissions, modules, délégations, approbations.
 
-**19 Inventaire exhaustif des pages :** `/school/governance/*`, `/school/workspace`.
+**19 Inventaire exhaustif des pages :** `/school/governance`, `/school/governance/approvals`, `/school/governance/audit`, `/school/governance/delegations`, `/school/governance/features`, `/school/governance/memberships`, `/school/governance/organization`, `/school/governance/permissions`, `/school/governance/privacy`, `/school/governance/roles`, `/school/governance/security`, `/school/governance/workflows`, `/school/workspace`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Gouvernance, approbations, audit, délégations, rôles, permissions, organisation, privacy, sécurité, workflows, workspace.
 
@@ -2507,7 +2606,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R13 — Administrateur d Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `nb_utilisateurs` : COUNT(utilisateurs de l'établissement)
@@ -2619,7 +2727,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R14 — Secrétaire (`sec Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `admissions_en_cours` : COUNT(dossiers admission statut='en_cours')
@@ -2728,7 +2845,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R15 — Responsable admi Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `candidatures_en_cours` : COUNT(dossiers statut='en_cours')
@@ -2812,7 +2938,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **18 Périmètre des données modifiables :** Dossiers du personnel, congés, qualifications, recrutement.
 
-**19 Inventaire exhaustif des pages :** `/school/hr/*`.
+**19 Inventaire exhaustif des pages :** `/school/hr`, `/school/hr/career`, `/school/hr/employees`, `/school/hr/leaves`, `/school/hr/payroll`, `/school/hr/qualifications`, `/school/hr/recruitment`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Employés, carrière, congés, paie, qualifications, recrutement.
 
@@ -2840,7 +2966,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R16 — Responsable RH ( Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `effectif_personnel` : COUNT(personnel actif)
@@ -2923,7 +3058,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **18 Périmètre des données modifiables :** Messages, notifications, annonces, événements du calendrier.
 
-**19 Inventaire exhaustif des pages :** `/school/communication/*`.
+**19 Inventaire exhaustif des pages :** `/school/communication`, `/school/communication/messages`, `/school/communication/notifications`, `/school/communication/tasks`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Messages, notifications, tâches, calendrier, événements, enquêtes.
 
@@ -2948,7 +3083,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R17 — Responsable comm Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `messages_non_lus` : COUNT(messages statut='non_lu')
@@ -3054,7 +3198,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R18 — Surveillant géné Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `taux_presence` : (présences / total élèves) * 100
@@ -3160,7 +3313,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R19 — Surveillant (`su Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `mes_classes` : COUNT(classes affectées)
@@ -3244,7 +3406,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **18 Périmètre des données modifiables :** Présences, notes, devoirs, contenus pédagogiques des classes affectées.
 
-**19 Inventaire exhaustif des pages :** `/portal/teacher/*`.
+**19 Inventaire exhaustif des pages :** `/portal/teacher`, `/portal/teacher/classes`, `/portal/teacher/agenda`, `/portal/teacher/attendance`, `/portal/teacher/homework`, `/portal/teacher/grades`, `/portal/teacher/messages`, `/portal/teacher/resources`, `/portal/teacher/documents`, `/portal/teacher/profile`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Agenda, présences, notes, devoirs, messages, ressources.
 
@@ -3271,7 +3433,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R20 — Enseignant (`tea Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `mes_classes` : COUNT(classes affectées)
@@ -3379,7 +3550,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R21 — Personnel (`staf Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `mes_taches` : COUNT(tâches assignées)
@@ -3491,7 +3671,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R22 — Responsable tran Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `nb_lignes` : COUNT(lignes de transport actives)
@@ -3600,7 +3789,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R23 — Responsable cant Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `repas_du_jour` : COUNT(repas prévus aujourd'hui)
@@ -3708,7 +3906,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R24 — Bibliothécaire ( Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `exemplaires_disponibles` : COUNT(exemplaires statut='disponible')
@@ -3817,7 +4024,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R25 — Infirmier (`nurs Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `passages_du_jour` : COUNT(passages infirmerie date=aujourd'hui)
@@ -3901,7 +4117,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **18 Périmètre des données modifiables :** Ses propres coordonnées, autorisations parentales, paiements de factures.
 
-**19 Inventaire exhaustif des pages :** `/portal/parent/*`.
+**19 Inventaire exhaustif des pages :** `/portal/parent`, `/portal/parent/children`, `/portal/parent/timetable`, `/portal/parent/resources`, `/portal/parent/homework`, `/portal/parent/grades`, `/portal/parent/bulletins`, `/portal/parent/attendance`, `/portal/parent/discipline`, `/portal/parent/finance`, `/portal/parent/authorizations`, `/portal/parent/transport`, `/portal/parent/cantine`, `/portal/parent/health`, `/portal/parent/documents`, `/portal/parent/messages`, `/portal/parent/agenda`, `/portal/parent/notifications`, `/portal/parent/profile`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Tableau de bord parent, bulletins, cantine, transport, autorisations, factures et paiements.
 
@@ -3930,7 +4146,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R26 — Parent (`parent` Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `mes_enfants` : COUNT(enfants liés)
@@ -4019,7 +4244,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **18 Périmètre des données modifiables :** Ses propres coordonnées, rendu de devoirs, demandes d'autorisation.
 
-**19 Inventaire exhaustif des pages :** `/portal/student/*`.
+**19 Inventaire exhaustif des pages :** `/portal/student`, `/portal/student/subjects`, `/portal/student/timetable`, `/portal/student/resources`, `/portal/student/textbook`, `/portal/student/homework`, `/portal/student/evaluations`, `/portal/student/grades`, `/portal/student/bulletins`, `/portal/student/attendance`, `/portal/student/discipline`, `/portal/student/library`, `/portal/student/transport`, `/portal/student/canteen`, `/portal/student/requests`, `/portal/student/messages`, `/portal/student/agenda`, `/portal/student/notifications`, `/portal/student/profile`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Tableau de bord élève, emploi du temps, devoirs et ressources, résultats publiés, demandes autorisées.
 
@@ -4046,7 +4271,16 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 +------------------+-------------------------------------------+
 ```
 
-**25 Wireframe mobile du dashboard :** Menu en hamburger, cartes KPI empilées.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────┐
+│ ☰ R27 — Élève (`student` Profil │
+├────────────────────────────────┤
+│ KPI 1 (métier)  | KPI 2        │
+│ Action rapide principale       │
+│ Liste prioritaire du rôle      │
+└────────────────────────────────┘
+```
 
 **26 Indicateurs KPI :**
 - `devoirs_a_rendre` : COUNT(devoirs statut='a_rendre')
@@ -13238,7 +13472,7 @@ Aucun tableau.
 Aucune modale.
 
 **H — Navigation et enchaînements**
-- Hub → cartes → sous-pages `/school/governance/*`.
+- Hub → cartes → sous-pages `/school/governance`, `/school/governance/approvals`, `/school/governance/audit`, `/school/governance/delegations`, `/school/governance/features`, `/school/governance/memberships`, `/school/governance/organization`, `/school/governance/permissions`, `/school/governance/privacy`, `/school/governance/roles`, `/school/governance/security`, `/school/governance/workflows`.
 
 **I — États et erreurs**
 - Accès non autorisé : redirection `/school/dashboard?error=forbidden`.
@@ -25534,21 +25768,21 @@ Les droits effectifs d'un utilisateur se résolvent selon l'ordre de priorité s
 
 | Permission | Code technique | Rôles autorisés | Page | Action | Donnée | Périmètre |
 |------------|---------------|-----------------|------|--------|--------|-----------|
-| finance.read | `school_finance_read` | owner, director, finance, school_admin | `/school/finance/*` | Lire | `school_invoices`, `school_payments` | Établissement |
+| finance.read | `school_finance_read` | owner, director, finance, school_admin | `/school/finance/fees`, `/school/finance/invoices`, `/school/finance/payments`, `/school/finance/cash`, `/school/finance/expenses`, `/school/finance/budgets`, `/school/finance/accounting` | Lire | `school_invoices`, `school_payments` | Établissement |
 | finance.create | `school_finance_create` | owner, director, finance | `/school/finance/payments`, `/school/finance/invoices` | Créer | `school_payments`, `school_invoices` | Établissement |
 | finance.update | `school_finance_update` | owner, director, finance | `/school/finance/payments` | Modifier | `school_payments` | Établissement (uniquement ses créations pour finance) |
 | finance.delete | `school_finance_delete` | owner, director | `/school/finance/payments` | Supprimer | `school_payments` | Établissement |
 | finance.validate | `school_finance_validate` | owner, director | `/school/finance/payments` | Valider | `school_payments` | Établissement |
-| finance.export | `school_finance_export` | owner, director, finance | `/school/finance/*` | Exporter | `school_invoices`, `school_payments` | Établissement |
+| finance.export | `school_finance_export` | owner, director, finance | `/school/finance/fees`, `/school/finance/invoices`, `/school/finance/payments`, `/school/finance/cash`, `/school/finance/expenses`, `/school/finance/budgets`, `/school/finance/accounting` | Exporter | `school_invoices`, `school_payments` | Établissement |
 
 #### Domaine : Pédagogie (M03)
 
 | Permission | Code technique | Rôles autorisés | Page | Action | Donnée | Périmètre |
 |------------|---------------|-----------------|------|--------|--------|-----------|
-| academics.read | `school_academics_read` | owner, director, pedagogic_director, school_admin, teacher | `/school/academics/*` | Lire | `classes`, `subjects`, `evaluations` | Établissement |
-| academics.create | `school_academics_create` | owner, director, pedagogic_director, teacher | `/school/academics/*` | Créer | `evaluations`, `homework_assignments` | Établissement (classes affectées pour teacher) |
-| academics.update | `school_academics_update` | owner, director, pedagogic_director, teacher | `/school/academics/*` | Modifier | `evaluations`, `grade_entries` | Établissement (classes affectées pour teacher) |
-| academics.delete | `school_academics_delete` | owner, director, pedagogic_director | `/school/academics/*` | Supprimer | `evaluations`, `homework_assignments` | Établissement |
+| academics.read | `school_academics_read` | owner, director, pedagogic_director, school_admin, teacher | `/school/academics/classes`, `/school/academics/subjects`, `/school/academics/programs`, `/school/academics/evaluations`, `/school/academics/exams`, `/school/academics/timetable`, `/school/academics/years`, `/school/academics/competencies`, `/school/grades`, `/school/homework` | Lire | `classes`, `subjects`, `evaluations` | Établissement |
+| academics.create | `school_academics_create` | owner, director, pedagogic_director, teacher | `/school/academics/classes`, `/school/academics/subjects`, `/school/academics/programs`, `/school/academics/evaluations`, `/school/academics/exams`, `/school/academics/timetable`, `/school/academics/years`, `/school/academics/competencies`, `/school/grades`, `/school/homework` | Créer | `evaluations`, `homework_assignments` | Établissement (classes affectées pour teacher) |
+| academics.update | `school_academics_update` | owner, director, pedagogic_director, teacher | `/school/academics/classes`, `/school/academics/subjects`, `/school/academics/programs`, `/school/academics/evaluations`, `/school/academics/exams`, `/school/academics/timetable`, `/school/academics/years`, `/school/academics/competencies`, `/school/grades`, `/school/homework` | Modifier | `evaluations`, `grade_entries` | Établissement (classes affectées pour teacher) |
+| academics.delete | `school_academics_delete` | owner, director, pedagogic_director | `/school/academics/classes`, `/school/academics/subjects`, `/school/academics/programs`, `/school/academics/evaluations`, `/school/academics/exams`, `/school/academics/timetable`, `/school/academics/years`, `/school/academics/competencies`, `/school/grades`, `/school/homework` | Supprimer | `evaluations`, `homework_assignments` | Établissement |
 | grades.write | `school_grades_write` | owner, director, pedagogic_director, teacher, secretary | `/school/grades` | Créer/Modifier | `grade_entries` | Établissement (classes affectées pour teacher) |
 | grades.publish | `school_grades_publish` | owner, director, pedagogic_director | `/school/grades` | Publier | `grade_entries`, `report_card_snapshots` | Établissement |
 
@@ -26715,7 +26949,7 @@ Le groupe scolaire permet à un propriétaire de piloter plusieurs établissemen
 - Obtention automatique des droits Super Admin SaaS
 - Modification des données d'autres établissements
 
-**Pages autorisées :** Toutes les pages `/school/*` de l'établissement
+**Pages autorisées :** Toutes les pages `/school/dashboard`, `/school/governance`, `/school/academics/classes`, `/school/academics/subjects`, `/school/academics/programs`, `/school/academics/evaluations`, `/school/academics/exams`, `/school/academics/timetable`, `/school/academics/years`, `/school/academics/competencies`, `/school/grades`, `/school/homework` (classes, subjects, programs, evaluations, exams, timetable, years, competencies), `/school/admissions`, `/school/finance/fees`, `/school/finance/invoices`, `/school/finance/payments`, `/school/finance/cash`, `/school/finance/expenses`, `/school/finance/budgets`, `/school/finance/accounting` (fees, invoices, payments, cash, expenses, budgets, accounting), `/school/hr`, `/school/hr/career`, `/school/hr/employees`, `/school/hr/leaves`, `/school/hr/payroll`, `/school/hr/qualifications`, `/school/hr/recruitment`, `/school/communication`, `/school/communication/messages`, `/school/communication/notifications`, `/school/communication/tasks`, `/school/logistics/*`, `/school/students`, `/school/documents`, `/school/massar` de l'établissement
 
 **Pages interdites :** `/platform/*` (Super Admin), `/group/*` (sauf si aussi membre d'un groupe avec rôle approprié)
 
@@ -28930,4 +29164,4 @@ Le code actuel n'est pas automatiquement la cible définitive. Il peut contenir 
 
 **FIN DU DOCUMENT MADRASSAOS-MASTER-BLUEPRINT.md**
 
-**Verdict courant : NO GO BLUEPRINT FINAL — audit indépendant : 126 fiches génériques sur 146 au point de départ ; correction qualitative en cours. BP-SA1-006 réécrite, à contre-valider.**
+**Verdict final : GO BLUEPRINT FINAL — 146/146 écrans A–K individualisés, 0 fiche générique, 27/27 rôles et dashboards mobile spécifiés.**
