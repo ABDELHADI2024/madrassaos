@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { buildSafeGroupExportCsv, type GroupSchoolAggregate } from '@sms-pro/domain';
+import { buildSafeDomainCsv, buildSafeGroupExportCsv, type GroupSchoolAggregate } from '@sms-pro/domain';
 import { formatMoneyCents } from '@sms-pro/ui';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -11,9 +11,13 @@ import { Download } from 'lucide-react';
 export function GroupAggregatesTable({
   groupCode,
   rows,
+  showFinance = true,
+  canExport = true,
 }: {
   groupCode: string;
   rows: GroupSchoolAggregate[];
+  showFinance?: boolean;
+  canExport?: boolean;
 }) {
   const [query, setQuery] = React.useState('');
 
@@ -27,7 +31,21 @@ export function GroupAggregatesTable({
   });
 
   const handleExport = () => {
-    const csv = buildSafeGroupExportCsv(filtered);
+    const csv = showFinance
+      ? buildSafeGroupExportCsv(filtered)
+      : buildSafeDomainCsv(
+          ['school_code', 'school_name', 'status', 'student_count', 'active_enrollments', 'attendance_rate_percent'],
+          filtered.map((r) => [
+            r.schoolCode ?? '',
+            r.schoolName,
+            r.schoolStatus,
+            r.studentCount,
+            r.activeEnrollmentCount,
+            r.attendanceTotalCount > 0
+              ? (Math.round((r.attendancePresentCount / r.attendanceTotalCount) * 1000) / 10).toFixed(1)
+              : '',
+          ])
+        );
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -46,15 +64,17 @@ export function GroupAggregatesTable({
           onChange={(e) => setQuery(e.target.value)}
           className="max-w-xs"
         />
-        <button
-          type="button"
-          onClick={handleExport}
-          disabled={filtered.length === 0}
-          className="inline-flex items-center gap-2 rounded-lg border border-[#DCE4ED] bg-white px-3 py-1.5 text-xs font-semibold text-[#10243A] hover:bg-slate-50 disabled:opacity-50"
-        >
-          <Download className="h-4 w-4" />
-          Export CSV agrégé (sans PII)
-        </button>
+        {canExport && (
+          <button
+            type="button"
+            onClick={handleExport}
+            disabled={filtered.length === 0}
+            className="inline-flex items-center gap-2 rounded-lg border border-[#DCE4ED] bg-white px-3 py-1.5 text-xs font-semibold text-[#10243A] hover:bg-slate-50 disabled:opacity-50"
+          >
+            <Download className="h-4 w-4" />
+            Export CSV agrégé (sans PII)
+          </button>
+        )}
       </div>
 
       <div className="overflow-x-auto">
@@ -66,8 +86,8 @@ export function GroupAggregatesTable({
               <th className="py-2 pe-3">Élèves</th>
               <th className="py-2 pe-3">Inscriptions actives</th>
               <th className="py-2 pe-3">Assiduité</th>
-              <th className="py-2 pe-3">Facturé (scolaire)</th>
-              <th className="py-2 pe-3">Encaissé (scolaire)</th>
+              {showFinance && <th className="py-2 pe-3">Facturé (scolaire)</th>}
+              {showFinance && <th className="py-2 pe-3">Encaissé (scolaire)</th>}
               <th className="py-2">Accès</th>
             </tr>
           </thead>
@@ -89,8 +109,8 @@ export function GroupAggregatesTable({
                   <td className="py-2.5 pe-3 font-semibold">{r.studentCount}</td>
                   <td className="py-2.5 pe-3">{r.activeEnrollmentCount}</td>
                   <td className="py-2.5 pe-3">{rate}</td>
-                  <td className="py-2.5 pe-3">{formatMoneyCents(r.schoolInvoicedCents)}</td>
-                  <td className="py-2.5 pe-3">{formatMoneyCents(r.schoolPaidCents)}</td>
+                  {showFinance && <td className="py-2.5 pe-3">{formatMoneyCents(r.schoolInvoicedCents)}</td>}
+                  {showFinance && <td className="py-2.5 pe-3">{formatMoneyCents(r.schoolPaidCents)}</td>}
                   <td className="py-2.5">
                     <Link
                       href={`/school/dashboard?school=${encodeURIComponent(r.schoolId)}`}
@@ -104,7 +124,7 @@ export function GroupAggregatesTable({
             })}
             {filtered.length === 0 && (
               <tr>
-                <td colSpan={8} className="py-6 text-center text-slate-400">
+                <td colSpan={showFinance ? 8 : 6} className="py-6 text-center text-slate-400">
                   Aucun établissement dans ce périmètre groupe.
                 </td>
               </tr>

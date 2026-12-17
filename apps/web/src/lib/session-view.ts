@@ -108,18 +108,29 @@ async function getSessionViewUncached(selectedSchoolId?: string) {
   // La RPC est la source d'autorité ; un profil historique ne confère aucun privilège.
   const isAdmin = admin.data === true;
   const isOwner = Boolean(school && school.owner_user_id === user.id);
-  // Comptes groupe sans membership école : reconnus via group_memberships (SF003-L03)
-  const { data: groupMemberships } = !isAdmin && !isOwner && !role
-    ? await db.from('group_memberships').select('role_code, group_id').eq('user_id', user.id).eq('status', 'active').limit(1)
-    : { data: [] };
-  const groupRoleCode = groupMemberships?.[0]?.role_code ?? null;
+  // Comptes groupe (y compris propriétaires via school_groups.owner_user_id et multi-groupes)
+  const [{ data: groupMemberships }, { data: ownedGroups }] = await Promise.all([
+    db.from('group_memberships').select('role_code, group_id, status').eq('user_id', user.id).eq('status', 'active'),
+    db.from('school_groups').select('id').eq('owner_user_id', user.id),
+  ]);
+  const activeGroupMemberships = groupMemberships ?? [];
+  const ownedGroupIds = (ownedGroups ?? []).map((g: { id: string }) => g.id);
+  const ownedGroupId = ownedGroupIds[0] ?? null;
+  const primaryGroupMembership =
+    activeGroupMemberships.find((m) => m.role_code === 'group_owner') ??
+    activeGroupMemberships[0] ??
+    null;
+  const activeGroupId = ownedGroupId ?? primaryGroupMembership?.group_id ?? null;
+  const groupRoleCode = ownedGroupId
+    ? 'group_owner'
+    : (primaryGroupMembership?.role_code ?? null);
   const groupLabels: Record<string, string> = {
     group_owner: 'Propriétaire du Groupe',
     group_director: 'Directeur Groupe',
-    group_administration: 'Administration Groupe',
-    group_secretary: 'Secrétariat Groupe',
-    group_finance: 'Finance Groupe',
-    group_pedagogy: 'Pédagogie Groupe',
+    group_administration: 'Responsable Administratif Groupe',
+    group_secretary: 'Secrétaire Groupe',
+    group_finance: 'Responsable Financier Groupe',
+    group_pedagogy: 'Responsable Pédagogique Groupe',
     group_auditor: 'Auditeur Groupe',
   };
   const code = isAdmin ? 'platform' : isOwner ? 'owner' : (school && !schools.error && !memberships.error ? (role?.code ?? groupRoleCode ?? 'unknown') : (groupRoleCode ?? 'unknown'));
@@ -155,6 +166,8 @@ async function getSessionViewUncached(selectedSchoolId?: string) {
         : (groupLabels[code] ?? role?.label ?? 'Affectation à vérifier'),
     isPlatformAdmin: isAdmin,
     isOwner: isOwner || isAdmin,
+    groupId: activeGroupId,
+    groupRoleCode,
     landingRoute:
       typeof role?.route === 'string' && role.route.startsWith('/') && !role.route.startsWith('//')
         ? role.route
