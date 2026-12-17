@@ -7363,8 +7363,35 @@ Aucune modale sur cette page.
 - Statut de spécification : DÉTAILLÉ.
 
 **B — Wireframes**
-*Desktop :* Liste des annonces du groupe avec titre, auteur, date, statut, actions (voir, publier, archiver). Filtres par statut et date.
-*Mobile :* Liste des annonces empilée verticalement, boutons d'action en bas de chaque carte.
+
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MadrassaOS │ Groupe XYZ │ Sélecteur école ▼ │ Notifications │ Profil        │
+├──────────────────┬───────────────────────────────────────────────────────────┤
+│ MENU GROUPE      │ Groupe > Communication                                    │
+│ Communication ●  │ Communication groupe                 [+ Nouvelle annonce] │
+│                  │ Statut [Tous ▼] Période [Ce mois ▼]   [Réinitialiser]     │
+│                  │ Titre                  │ Auteur       │ Date   │ Statut   │
+│                  │ Rentrée 2026-2027      │ Direction    │ 01/09  │ Publiée  │
+│                  │                                       [Voir] [Archiver]   │
+└──────────────────┴───────────────────────────────────────────────────────────┘
+```
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Communication groupe  Profil │
+├────────────────────────────────┤
+│ [+ Nouvelle annonce]           │
+│ Statut [Tous ▼]                │
+│ ┌────────────────────────────┐ │
+│ │ Rentrée 2026-2027 · Publiée│ │
+│ │ Direction · 01/09/2026     │ │
+│ │           [Voir] [Archiver]│ │
+│ └────────────────────────────┘ │
+└────────────────────────────────┘
+```
 
 **C — Composition exacte**
 | Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
@@ -7485,8 +7512,34 @@ Aucune modale sur cette page.
 - Statut de spécification : DÉTAILLÉ.
 
 **B — Wireframes**
-*Desktop :* Tableau des finances par établissement avec colonnes facturé, encaissé, impayé, taux de recouvrement. Cartes KPI en haut.
-*Mobile :* Cartes financières empilées, tableau en mode carte.
+
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MadrassaOS │ Groupe XYZ │ Sélecteur école ▼ │ Notifications │ Profil        │
+├──────────────────┬───────────────────────────────────────────────────────────┤
+│ MENU GROUPE      │ Groupe > Finance                                          │
+│ Finance ●        │ Finance groupe (consolidation)           [Exporter CSV]   │
+│                  │ [Facturé: 520k MAD] [Encaissé: 460k MAD] [Impayés: 60k]   │
+│                  │ École        │ Facturé    │ Encaissé   │ Impayés  │ Taux  │
+│                  │ École Alpha  │ 300 000 MAD│ 280 000 MAD│ 20 000   │ 93,3% │
+└──────────────────┴───────────────────────────────────────────────────────────┘
+```
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Finance groupe        Profil │
+├────────────────────────────────┤
+│ Facturé: 520k | Encaissé: 460k │
+│ Impayés: 60k MAD               │
+│ [Exporter CSV]                 │
+│ ┌────────────────────────────┐ │
+│ │ École Alpha · 93,3%        │ │
+│ │ Fact: 300k · Enc: 280k     │ │
+│ └────────────────────────────┘ │
+└────────────────────────────────┘
+```
 
 **C — Composition exacte**
 | Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
@@ -7586,8 +7639,33 @@ Aucun formulaire sur cette page.
 - Statut de spécification : DÉTAILLÉ.
 
 **B — Wireframes**
-*Desktop :* Tableau du personnel par établissement avec colonnes effectif, contrats, congés en cours. Cartes KPI en haut.
-*Mobile :* Cartes RH empilées, tableau en mode carte.
+
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MadrassaOS │ Groupe XYZ │ Sélecteur école ▼ │ Notifications │ Profil        │
+├──────────────────┬───────────────────────────────────────────────────────────┤
+│ MENU GROUPE      │ Groupe > Ressources humaines                              │
+│ RH ●             │ RH groupe (consolidation)                [Exporter CSV]   │
+│                  │ [Effectif: 85] [Enseignants: 52] [Congés en cours: 4]     │
+│                  │ École        │ Effectif │ Enseignants │ Absences │ Congés │
+│                  │ École Alpha  │ 45       │ 28          │ 2        │ 1      │
+└──────────────────┴───────────────────────────────────────────────────────────┘
+```
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ RH groupe             Profil │
+├────────────────────────────────┤
+│ Effectif: 85 | Enseignants: 52 │
+│ Congés en cours: 4             │
+│ ┌────────────────────────────┐ │
+│ │ École Alpha · 45 pers.     │ │
+│ │ Enseignants: 28 · Congés:1 │ │
+│ └────────────────────────────┘ │
+└────────────────────────────────┘
+```
 
 **C — Composition exacte**
 | Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
@@ -7675,8 +7753,32 @@ Aucune modale sur cette page.
 - Statut de spécification : DÉTAILLÉ.
 
 **B — Wireframes**
-*Desktop :* Tableau des indicateurs pédagogiques par établissement avec classes, matières, taux de réussite. Cartes KPI en haut.
-*Mobile :* Cartes pédagogiques empilées, tableau en mode carte.
+
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MadrassaOS │ Groupe XYZ │ Sélecteur école ▼ │ Notifications │ Profil        │
+├──────────────────┬───────────────────────────────────────────────────────────┤
+│ MENU GROUPE      │ Groupe > Pédagogie                                        │
+│ Pédagogie ●      │ Pédagogie groupe (consolidation)         [Exporter CSV]   │
+│                  │ [Moyenne groupe: 14,2/20] [Réussite: 91%] [Assiduité: 95%]│
+│                  │ École        │ Classes │ Moyenne │ Réussite │ Assiduité   │
+│                  │ École Alpha  │ 18      │ 14,5/20 │ 93%      │ 96%         │
+└──────────────────┴───────────────────────────────────────────────────────────┘
+```
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Pédagogie groupe      Profil │
+├────────────────────────────────┤
+│ Moyenne: 14,2/20 | Réuss: 91%  │
+│ ┌────────────────────────────┐ │
+│ │ École Alpha · 18 classes   │ │
+│ │ Moy: 14,5/20 · Assid: 96%  │ │
+│ └────────────────────────────┘ │
+└────────────────────────────────┘
+```
 
 **C — Composition exacte**
 | Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
@@ -7764,8 +7866,32 @@ Aucune modale sur cette page.
 - Statut de spécification : DÉTAILLÉ.
 
 **B — Wireframes**
-*Desktop :* Liste des politiques avec nom, description, statut, établissements concernés, actions (activer, révoquer, dérogation).
-*Mobile :* Liste des politiques empilée, boutons d'action en bas de chaque carte.
+
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MadrassaOS │ Groupe XYZ │ Sélecteur école ▼ │ Notifications │ Profil        │
+├──────────────────┬───────────────────────────────────────────────────────────┤
+│ MENU GROUPE      │ Groupe > Politiques communes                              │
+│ Politiques ●     │ Politiques communes du groupe      [+ Nouvelle politique] │
+│                  │ Domaine [Tous ▼] Statut [Tous ▼]                          │
+│                  │ Titre                  │ Domaine   │ Statut  │ Actions    │
+│                  │ Charte de notation     │ Pédagogie │ Active  │ [Voir]     │
+└──────────────────┴───────────────────────────────────────────────────────────┘
+```
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Politiques communes   Profil │
+├────────────────────────────────┤
+│ [+ Nouvelle politique]         │
+│ ┌────────────────────────────┐ │
+│ │ Charte de notation · Active│ │
+│ │ Domaine : Pédagogie [Voir] │ │
+│ └────────────────────────────┘ │
+└────────────────────────────────┘
+```
 
 **C — Composition exacte**
 | Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
@@ -7883,8 +8009,33 @@ Aucune modale sur cette page.
 - Statut de spécification : DÉTAILLÉ.
 
 **B — Wireframes**
-*Desktop :* Tableau des membres du groupe avec nom, email, rôle, statut, date de mandat, actions (modifier rôle, révoquer).
-*Mobile :* Liste des membres empilée, boutons d'action en bas de chaque carte.
+
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MadrassaOS │ Groupe XYZ │ Sélecteur école ▼ │ Notifications │ Profil        │
+├──────────────────┬───────────────────────────────────────────────────────────┤
+│ MENU GROUPE      │ Groupe > Membres et mandats                               │
+│ Mandats ●        │ Gestion des mandats groupe            [+ Nouveau mandat]  │
+│                  │ Membre         │ Email            │ Rôle groupe │ Statut  │
+│                  │ Karim Benali   │ k@groupe.ma      │ group_owner │ Actif   │
+│                  │                                       [Modifier] [Révoq.] │
+└──────────────────┴───────────────────────────────────────────────────────────┘
+```
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Mandats groupe        Profil │
+├────────────────────────────────┤
+│ [+ Nouveau mandat]             │
+│ ┌────────────────────────────┐ │
+│ │ Karim Benali · group_owner │ │
+│ │ k@groupe.ma · Actif        │ │
+│ │        [Modifier] [Révoq.] │ │
+│ └────────────────────────────┘ │
+└────────────────────────────────┘
+```
 
 **C — Composition exacte**
 | Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
@@ -8013,8 +8164,32 @@ Aucune modale sur cette page.
 - Statut de spécification : DÉTAILLÉ.
 
 **B — Wireframes**
-*Desktop :* Tableau des rattachements avec école, statut, date de demande, actions (accepter, rejeter, révoquer).
-*Mobile :* Liste des rattachements empilée, boutons d'action en bas de chaque carte.
+
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MadrassaOS │ Groupe XYZ │ Sélecteur école ▼ │ Notifications │ Profil        │
+├──────────────────┬───────────────────────────────────────────────────────────┤
+│ MENU GROUPE      │ Groupe > Rattachements écoles                             │
+│ Rattachements ●  │ Rattachements d'établissements     [+ Demander rattachem.]│
+│                  │ École        │ Code    │ Statut lien │ Date     │ Actions │
+│                  │ École Alpha  │ SCH-001 │ Actif       │ 01/09/26 │[Révoq.] │
+└──────────────────┴───────────────────────────────────────────────────────────┘
+```
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Rattachements         Profil │
+├────────────────────────────────┤
+│ [+ Demander rattachement]      │
+│ ┌────────────────────────────┐ │
+│ │ École Alpha (SCH-001)      │ │
+│ │ Lien : Actif · 01/09/2026  │ │
+│ │                 [Révoquer] │ │
+│ └────────────────────────────┘ │
+└────────────────────────────────┘
+```
 
 **C — Composition exacte**
 | Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
@@ -8144,8 +8319,32 @@ Aucune modale sur cette page.
 - Statut de spécification : DÉTAILLÉ.
 
 **B — Wireframes**
-*Desktop :* Tableau d'audit avec horodatage, utilisateur, action, entité, établissement, statut. Filtres par date, utilisateur, action.
-*Mobile :* Liste d'audit empilée, filtres déroulants.
+
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MadrassaOS │ Groupe XYZ │ Sélecteur école ▼ │ Notifications │ Profil        │
+├──────────────────┬───────────────────────────────────────────────────────────┤
+│ MENU GROUPE      │ Groupe > Journal d'audit                                  │
+│ Audit ●          │ Journal d'audit groupe                   [Exporter CSV]   │
+│                  │ Acteur [Tous ▼] Action [Toutes ▼] Période [7j ▼]          │
+│                  │ Date/Heure       │ Acteur       │ Action          │ Cible │
+│                  │ 17/12/2026 14:00 │ k@groupe.ma  │ GROUP_POLICY_UP │ POL-1 │
+└──────────────────┴───────────────────────────────────────────────────────────┘
+```
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Audit groupe          Profil │
+├────────────────────────────────┤
+│ [Filtres]       [Exporter CSV] │
+│ ┌────────────────────────────┐ │
+│ │ 17/12 14:00 · k@groupe.ma  │ │
+│ │ GROUP_POLICY_UPDATED       │ │
+│ └────────────────────────────┘ │
+└────────────────────────────────┘
+```
 
 **C — Composition exacte**
 | Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
@@ -8237,8 +8436,29 @@ Aucune modale sur cette page.
 - Statut de spécification : DÉTAILLÉ.
 
 **B — Wireframes**
-*Desktop :* Formulaire d'export avec sélection du domaine, période, format, établissements. Bouton « Exporter ». Tableau aperçu des données.
-*Mobile :* Formulaire empilé verticalement, sélecteurs déroulants.
+
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ MadrassaOS │ Groupe XYZ │ Sélecteur école ▼ │ Notifications │ Profil        │
+├──────────────────┬───────────────────────────────────────────────────────────┤
+│ MENU GROUPE      │ Groupe > Exports CSV                                      │
+│ Exports ●        │ Export CSV consolidé groupe                               │
+│                  │ Périmètre [Toutes écoles ▼] Jeu de données [Finance ▼]    │
+│                  │ Période [01/09/2026 – 17/12/2026]        [Générer CSV]    │
+└──────────────────┴───────────────────────────────────────────────────────────┘
+```
+
+*Wireframe mobile (375–390 px) :*
+```text
+┌────────────────────────────────┐
+│ ☰ Exports CSV           Profil │
+├────────────────────────────────┤
+│ Périmètre [Toutes écoles ▼]    │
+│ Données   [Finance ▼]          │
+│ [Générer CSV]                  │
+└────────────────────────────────┘
+```
 
 **C — Composition exacte**
 | Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
