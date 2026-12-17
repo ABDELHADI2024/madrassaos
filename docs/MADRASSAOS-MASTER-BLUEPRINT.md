@@ -7617,6 +7617,214 @@ Aucune modale sur cette page.
 
 ---
 
+#### BP-GRP-006 — Pédagogie groupe (détaillé)
+
+**A — Identité et mission**
+- Identifiant : BP-GRP-006
+- Nom exact : Pédagogie groupe
+- Route cible : `/group/pedagogy`
+- Route existante : Oui
+- Espace : Groupe
+- Pôle : PED (Pédagogie et vie scolaire)
+- Module : PED-GRD (Notes et bulletins)
+- Sous-modules : PED-GRD-01 (Évaluations chiffrées)
+- Rôles autorisés : group_owner, group_director, group_pedagogy, group_auditor
+- Objectif : Consultation consolidée des indicateurs pédagogiques de tous les établissements du groupe.
+- Prérequis : Utilisateur authentifié, membre d'un groupe avec l'un des rôles autorisés.
+- Point d'entrée : Menu latéral Groupe > Pédagogie.
+- Point de sortie : Retour au dashboard groupe.
+- Sources : Tables `school_classes`, `school_grades`, `schools`, `group_school_links`.
+- Statut de spécification : DÉTAILLÉ.
+
+**B — Wireframes**
+*Desktop :* Tableau des indicateurs pédagogiques par établissement avec classes, matières, taux de réussite. Cartes KPI en haut.
+*Mobile :* Cartes pédagogiques empilées, tableau en mode carte.
+
+**C — Composition exacte**
+| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
+|------|-----------|------|----------|------------------------|-------------|
+| C1 | Barre supérieure | Logo + nom du groupe + notifications + profil | Haut | Toujours | — |
+| C2 | Menu latéral | Menu latéral Groupe | Gauche | Toujours | Rôle groupe |
+| C3 | Titre de page | « Pédagogie groupe » | Haut | Toujours | — |
+| C4 | Cartes KPI | 3 cartes (Classes totales, Matières, Taux de réussite) | Sous le titre | Toujours | Rôle autorisé |
+| C5 | Tableau pédagogie | Liste pédagogique par établissement | Centre | Toujours | Rôle autorisé |
+
+**D — Boutons et actions**
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
+|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
+| D1 | Exporter CSV | Download | Haut droite | Bouton secondaire | group_owner, group_director, group_pedagogy, group_auditor | group.pedagogy.export | Toujours | Données présentes | Téléchargement CSV | Téléchargement navigateur | Filtres appliqués | Non | Fichier CSV généré | « Export terminé » | « Échec de l'export » | Aucune | Non | audit_logs (GROUP_PEDAGOGY_EXPORTED) | Redirection avec erreur |
+
+**E — Formulaires**
+Aucun formulaire sur cette page.
+
+**F — Tableaux et listes**
+**Tableau : Pédagogie par établissement**
+| Attribut | Valeur |
+|----------|--------|
+| Source fonctionnelle | Table `school_classes` jointe avec `school_grades` et `schools` |
+| Colonnes | Établissement, Classes, Matières, Élèves, Taux de réussite, Assiduité, Actions |
+| Ordre | Taux de réussite décroissant |
+| Pagination | Oui, 20 lignes par page |
+| État vide | « Aucune donnée pédagogique » |
+
+**G — Modales et panneaux latéraux**
+Aucune modale sur cette page.
+
+**H — Navigation et interactions**
+| Action utilisateur | Traitement | Résultat | Destination |
+|-------------------|------------|----------|-------------|
+| Clic sur « Exporter CSV » | Génération du CSV | Téléchargement du fichier | Téléchargement navigateur |
+| Clic sur une ligne | Ouverture du détail pédagogique de l'école | Page détail pédagogie | `/group/pedagogy/[school_id]` |
+
+**I — États et erreurs**
+| État | Contenu affiché | Actions disponibles |
+|------|-----------------|---------------------|
+| Chargement initial | Squelette des cartes KPI et du tableau | Aucune |
+| Aucune donnée | « Aucune donnée pédagogique » | Bouton « Exporter CSV » masqué |
+| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Bouton « Réessayer » |
+| Permission insuffisante | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » |
+
+**J — Données, sécurité et permissions**
+| Attribut | Valeur |
+|----------|--------|
+| Entités manipulées | `school_classes`, `school_grades` |
+| Relations | `school_classes.school_id` → `schools.id` |
+| Données visibles | Données pédagogiques des établissements rattachés au groupe |
+| Données modifiables | Aucune (consultation uniquement) |
+| Permissions de lecture | `group.pedagogy.read` |
+| Permissions d'export | `group.pedagogy.export` |
+| Règles de confidentialité | Données pédagogiques consolidées sans PII individuelle détaillée |
+| Contrôles serveur attendus | Vérification de l'authentification, vérification de l'appartenance au groupe, vérification des permissions |
+| Traçabilité | Écriture dans `audit_logs` avec domaine 'group', action_code 'GROUP_PEDAGOGY_EXPORTED', entité 'group_pedagogy' |
+
+**K — Tests d'acceptation**
+| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
+|------|----------|-------|------|------|------------------|-----------------|--------------|--------------|
+| K1 | Affichage normal | Utilisateur group_pedagogy connecté | Accès à `/group/pedagogy` | Tableau pédagogie s'affiche | Tableau avec établissements, données pédagogiques | Capture d'écran du tableau | PASS si le tableau s'affiche | FAIL si erreur 403/404 |
+| K2 | Exporter CSV | Utilisateur group_pedagogy connecté | Clic sur « Exporter CSV » | Fichier CSV téléchargé | Fichier CSV avec données pédagogiques | Fichier CSV téléchargé | PASS si le CSV contient les données | FAIL si fichier vide |
+| K3 | Accès interdit | Utilisateur group_finance | Accès direct à `/group/pedagogy` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
+
+---
+
+#### BP-GRP-007 — Politiques communes (détaillé)
+
+**A — Identité et mission**
+- Identifiant : BP-GRP-007
+- Nom exact : Politiques communes
+- Route cible : `/group/policies`
+- Route existante : Oui
+- Espace : Groupe
+- Pôle : GOV (Gouvernance et administration)
+- Module : GOV-APR (Autorisations et validations)
+- Sous-modules : GOV-APR-01 (Catalogue des permissions)
+- Rôles autorisés : group_owner, group_director, group_pedagogy, group_finance, group_administration, group_secretary, group_auditor
+- Objectif : Consultation et gestion des politiques communes appliquées à tous les établissements du groupe.
+- Prérequis : Utilisateur authentifié, membre d'un groupe avec l'un des rôles autorisés.
+- Point d'entrée : Menu latéral Groupe > Politiques communes.
+- Point de sortie : Retour au dashboard groupe.
+- Sources : Tables `group_policy_overrides`, `schools`, `group_school_links`.
+- Statut de spécification : DÉTAILLÉ.
+
+**B — Wireframes**
+*Desktop :* Liste des politiques avec nom, description, statut, établissements concernés, actions (activer, révoquer, dérogation).
+*Mobile :* Liste des politiques empilée, boutons d'action en bas de chaque carte.
+
+**C — Composition exacte**
+| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
+|------|-----------|------|----------|------------------------|-------------|
+| C1 | Barre supérieure | Logo + nom du groupe + notifications + profil | Haut | Toujours | — |
+| C2 | Menu latéral | Menu latéral Groupe | Gauche | Toujours | Rôle groupe |
+| C3 | Titre de page | « Politiques communes » | Haut | Toujours | — |
+| C4 | Liste politiques | Cartes de politique avec nom, statut, établissements | Centre | Toujours | Rôle autorisé |
+| C5 | Bouton gérer | « Gérer les politiques » | Haut droite | group_owner, group_director | Rôle avec permission manage |
+
+**D — Boutons et actions**
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
+|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
+| D1 | Gérer les politiques | Réglages | Haut droite | Bouton primaire | group_owner, group_director | group.policies.manage | Toujours | — | Ouverture de la gestion des politiques | Modal | Aucune | Non | Politiques gérées | « Politiques mises à jour » | « Échec de la mise à jour » | UPDATE sur group_policy_overrides | Notification aux membres | audit_logs (GROUP_POLICIES_MANAGED) | Redirection avec erreur |
+| D2 | Gérer dérogation | Dérogation | Ligne politique | Bouton | group_owner, group_director, group_pedagogy, group_finance, group_administration, group_secretary | group.policies.override | Toujours | Politique existe | Ouverture du formulaire de dérogation | Modal | ID de la politique | Oui | Dérogation créée | « Dérogation créée » | « Échec de la création » | INSERT sur group_policy_overrides | Notification aux établissements | audit_logs (GROUP_POLICY_OVERRIDE_CREATED) | Redirection avec erreur |
+
+**E — Formulaires**
+**Formulaire : Créer une dérogation**
+| Attribut | Valeur |
+|----------|--------|
+| Identifiant | BP-GRP-007-FORM-001 |
+| Titre | Créer une dérogation |
+| Mode | Création |
+| Ordre des champs | Politique, Établissement, Motif, Durée, Statut |
+| Sections | Détails de la dérogation, Options d'application |
+| Boutons | Annuler, Créer |
+| Comportement après soumission | Dérogation créée, liste rechargée, modale fermée |
+
+**Champs du formulaire :**
+| ID | Nom technique | Libellé | Type | Position | Obligatoire | Format | Validation | Message d'erreur |
+|----|---------------|---------|------|----------|-------------|--------|------------|------------------|
+| E1 | policy_id | Politique * | Select | 1 | Oui | Énuméré | Doit exister | « Politique invalide » |
+| E2 | school_id | Établissement * | Select | 2 | Oui | UUID | Doit exister | « Établissement invalide » |
+| E3 | reason | Motif * | Textarea | 3 | Oui | Texte | Non blanc | « Motif requis » |
+| E4 | duration | Durée | Input texte | 4 | Non | Texte | Format valide | « Durée invalide » |
+| E5 | status | Statut * | Select | 5 | Oui | Énuméré | Valeur valide | « Statut invalide » |
+
+**F — Tableaux et listes**
+**Tableau : Politiques communes**
+| Attribut | Valeur |
+|----------|--------|
+| Source fonctionnelle | Table `group_policy_overrides` filtrée par groupe_id |
+| Colonnes | Politique, Description, Statut, Établissements, Actions |
+| Ordre | Nom croissant |
+| Pagination | Oui, 20 lignes par page |
+| État vide | « Aucune politique définie » |
+
+**G — Modales et panneaux latéraux**
+**Modale : Gérer les politiques**
+| Attribut | Valeur |
+|----------|--------|
+| Identifiant | BP-GRP-007-MODAL-001 |
+| Déclencheur | Bouton « Gérer les politiques » |
+| Titre | Gestion des politiques communes |
+| Dimensions | 700px desktop, plein écran mobile |
+| Contenu | Liste des politiques avec actions d'activation/révocation |
+| Boutons | Fermer (secondaire, gauche), Enregistrer (primaire, droite) |
+
+**H — Navigation et interactions**
+| Action utilisateur | Traitement | Résultat | Destination |
+|-------------------|------------|----------|-------------|
+| Clic sur « Gérer les politiques » | Ouverture de la modale | Modale affichée | Même page (modale) |
+| Clic sur « Gérer dérogation » | Ouverture du formulaire de dérogation | Formulaire affiché | Même page (modale) |
+| Clic sur « Créer » (dérogation) | Création de la dérogation | Dérogation créée, liste rechargée | Même page |
+
+**I — États et erreurs**
+| État | Contenu affiché | Actions disponibles |
+|------|-----------------|---------------------|
+| Chargement initial | Squelette de la liste | Aucune |
+| Aucune donnée | « Aucune politique définie » | Bouton « Gérer les politiques » visible |
+| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Bouton « Réessayer » |
+| Permission insuffisante | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » |
+
+**J — Données, sécurité et permissions**
+| Attribut | Valeur |
+|----------|--------|
+| Entités manipulées | `group_policy_overrides` |
+| Relations | `group_policy_overrides.group_id` → `school_groups.id`, `group_policy_overrides.school_id` → `schools.id` |
+| Données visibles | Politiques du groupe de l'utilisateur |
+| Données modifiables | Politiques et dérogations (selon rôle) |
+| Permissions de lecture | `group.policies.read` |
+| Permissions de gestion | `group.policies.manage` |
+| Permissions de dérogation | `group.policies.override` |
+| Règles de confidentialité | Politiques visibles par tous les membres du groupe |
+| Contrôles serveur attendus | Vérification de l'authentification, vérification de l'appartenance au groupe, vérification des permissions |
+| Traçabilité | Écriture dans `audit_logs` avec domaine 'group', action_code 'GROUP_POLICIES_MANAGED'/'GROUP_POLICY_OVERRIDE_CREATED', entité 'group_policy' |
+
+**K — Tests d'acceptation**
+| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
+|------|----------|-------|------|------|------------------|-----------------|--------------|--------------|
+| K1 | Affichage normal | Utilisateur groupe connecté | Accès à `/group/policies` | Liste des politiques s'affiche | Tableau avec politiques, statuts, actions | Capture d'écran de la liste | PASS si la liste s'affiche | FAIL si erreur 403/404 |
+| K2 | Gérer les politiques | Utilisateur group_owner connecté | Clic sur « Gérer les politiques », modification, « Enregistrer » | Politiques mises à jour | Liste rechargée avec nouvelles politiques | Capture d'écran de la modification | PASS si les politiques sont mises à jour | FAIL si erreur de validation |
+| K3 | Créer dérogation | Utilisateur avec permission override | Clic sur « Gérer dérogation », remplissage, « Créer » | Dérogation créée | Nouvelle dérogation dans la liste | Capture d'écran de la création | PASS si la dérogation apparaît | FAIL si erreur de validation |
+| K4 | Accès interdit | Utilisateur sans rôle groupe | Accès direct à `/group/policies` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
+
+---
+
 #### Espace Établissement (`/school`)
 
 | ID | Écran | Route | Rôle | Module | Sous-module | Parcours |
