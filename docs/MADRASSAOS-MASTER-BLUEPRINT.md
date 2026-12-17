@@ -4,7 +4,7 @@
 **Emplacement canonique :** docs/MADRASSAOS-MASTER-BLUEPRINT.md
 **Branche documentaire :** docs/sms-blueprint-001 (PR #38)
 **Version :** 1.0
-**Statut : CORRIGÉ ET CERTIFIÉ — 146/146 écrans individualisés, 27/27 rôles sans wildcard ni wireframe générique.**
+**Statut : EN CONTRE-AUDIT — certification suspendue : incohérences métier détectées malgré CI verte.**
 
 ---
 
@@ -9744,14 +9744,6 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PIL-DAS-01 
 #### BP-SA1-006 — Liste des abonnements (détaillé)
 
 **A — Identité et mission**
-- Route cible : `/platform/subscriptions`
-- Espace : Super Admin Interface 1
-- Pôle : GOV (Gouvernance et administration)
-- Module : GOV-EST (Structure établissement)
-- Sous-modules : GOV-EST-01 (Fiche école et identité visuelle)
-- Rôles autorisés : `super_admin`
-- Rôles interdits : tous les autres rôles (accès plateforme réservé)
-- Permission de lecture : `platform.subscriptions.read` `[CIBLE]`
 - Cible : `/platform/subscriptions`, Interface 1, super_admin uniquement, GOV-EST-01. Consulter les contrats SaaS par établissement et accéder à leur gestion. Les codes platform.subscriptions.read/create/export sont des contrats cibles à réconcilier avec les contrôles serveur existants.
 - Entrée : menu Abonnements. Sortie : fiche BP-SA1-007 ou retour au tableau de bord. Aucun contexte d'année scolaire requis.
 - Les décisions de présentation ci-dessous sont des propositions de conception ; le catalogue, les états et les règles contractuelles canoniques priment.
@@ -9791,15 +9783,7 @@ Mobile :
 ```
 
 **C — Composition exacte**
-| Zone | Composant | Type | Position | Source de données | Format / permission | Visibilité | Interaction | État vide |
-|------|-----------|------|----------|-------------------|---------------------|------------|-------------|-----------|
-| C1 | Barre supérieure | Logo + contexte (Accueil) + notifications + profil | Haut | Session | Permission de lecture de l’écran | Toujours | Notifications, profil, déconnexion | N/A |
-| C2 | Menu latéral | Menu du rôle () | Gauche / replié mobile | Section 06 | Entrées selon permissions | Toujours | Navigation vers les écrans autorisés | N/A |
-| C3 | Fil d’Ariane + titre | « Liste des abonnements (détaillé) » | Haut du contenu | Parcours : Dashboard | — | Toujours | Retour arrière | N/A |
-| C4 | Filtres | Recherche + filtres du sous-module  (voir F) | Sous le titre | `audit_logs` | Lecture | Si données filtrables | Filtrer / réinitialiser | « Aucun résultat » |
-| C5 | Actions principales | Boutons de la section D | Haut droite / ligne | Section D | Permission par bouton | Selon permission | Voir section D | N/A |
-| C6 | Contenu principal | Tableau/cartes de `audit_logs` (voir F) | Centre | `audit_logs` scopée RLS | Lecture du périmètre | Toujours | Tri, pagination, actions de ligne | Message d’état vide de la section I |
-| C7 | Pagination + alertes | Compteur + pages ; alertes métier | Bas | Requête paginée | Lecture | Si liste paginée | Changer de page | « Aucun enregistrement » |
+C1 barre SaaS commune ; C2 titre et fil d'Ariane ; C3 trois compteurs par statut (COUNT des abonnements dans le périmètre filtré, sans pagination, zéro si aucun) ; C4 recherche par nom/code école et offre, filtres établissement et statut ; C5 tableau ; C6 pagination. Cliquer un compteur applique son statut au filtre. Les chiffres du wireframe sont fictifs.
 
 **D — Boutons et actions**
 | ID | Libellé | Position | Permission cible | Condition | Clic → résultat |
@@ -9813,107 +9797,46 @@ Mobile :
 | BP-SA1-006-D07 | Précédent / Suivant | Pagination | platform.subscriptions.read | Page adjacente disponible | Change page, conserve filtres |
 | BP-SA1-006-D08 | Réessayer | État erreur | platform.subscriptions.read | Chargement échoué | Relance lecture, conserve filtres |
 
-**E — Formulaires**
-**Formulaire `BP-SA1-006-FORM-001`** — création/modification dans le périmètre de `audit_logs` (sous-module ). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
+**E — Formulaire BP-SA1-006-FORM-001 : Créer un abonnement**
+| Champ | Type | Initial | Requis | Validation / erreur | Persistance cible |
+|---|---|---|---|---|---|
+| Établissement | Select searchable | Vide | Oui | ID existant autorisé ; « Sélectionnez un établissement valide » | school_id |
+| Offre | Select | Vide | Oui | Offre contractuellement disponible ; « Offre indisponible » | Référence offre |
+| Date de début | Date | Vide | Oui | Date valide ; « Date de début invalide » | start_date |
+| Date de fin | Date | Vide | Selon contrat | Si renseignée, >= début ; « La fin précède le début » | end_date |
+| Montant (MAD) | Décimal | Tarif de l'offre | Oui | >= 0, deux décimales, conforme à l'accord ; « Montant incompatible avec l'accord » | Montant en unité monétaire mineure |
+| Statut initial | Lecture seule | Calcul serveur | Oui | Déterminé par les préconditions contractuelles et d'ouverture, jamais forcé par le formulaire | status |
 
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Domain | `domain` | Domain | Texte | Texte | 1 | Saisir domain | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité audit_logs (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module  et invariants de l’entité | « Domain : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `audit_logs.domain` |
-| E2 | Actor User Id | `actor_user_id` | Actor User Id | Select (référentiel du périmètre) | UUID/référentiel | 2 | Saisir actor User Id | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité audit_logs (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module  et invariants de l’entité | « Actor User Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `audit_logs.actor_user_id` |
-| E3 | Action Code | `action_code` | Action Code | Texte court | Texte | 3 | Saisir action Code | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité audit_logs (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module  et invariants de l’entité | « Action Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `audit_logs.action_code` |
-| E4 | Entity Type | `entity_type` | Entity Type | Texte | Texte | 4 | Saisir entity Type | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité audit_logs (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module  et invariants de l’entité | « Entity Type : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `audit_logs.entity_type` |
-| E5 | Entity Id | `entity_id` | Entity Id | Select (référentiel du périmètre) | UUID/référentiel | 5 | Saisir entity Id | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité audit_logs (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module  et invariants de l’entité | « Entity Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `audit_logs.entity_id` |
-| E6 | Metadata | `metadata` | Metadata | Texte | Texte | 6 | Saisir metadata | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité audit_logs (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module  et invariants de l’entité | « Metadata : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `audit_logs.metadata` |
+Les options proviennent des établissements et offres autorisés. Le montant ne peut pas être librement modifié en contradiction avec l'accord. L'association offre/accord et les statuts techniques doivent être réconciliés avec les entités de la section 17 avant implémentation ; aucun nouveau code DB n'est présumé existant.
 
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module  ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+**F — Tableau**
+Colonnes dans l'ordre : établissement (nom + code), offre (libellé), début (JJ/MM/AAAA), fin (date ou « Sans échéance » si contrat le permet), montant (MAD, 2 décimales), statut (badge), action Voir. Tri initial début décroissant puis ID stable ; 20 lignes/page, options 50/100. Filtres établissement et statut (valeurs canoniques de l'entité), recherche nom/code/offre ; changement de filtre remet page 1. Export mêmes colonnes sans action, UTF-8. Pas de suppression ni d'action groupée depuis la liste.
 
-**F — Tableaux et listes**
-**Tableau principal — `audit_logs`** (sous-module )
-
-| Attribut | Contrat |
-|----------|---------|
-| ID / objectif | `BP-SA1-006-TABLE-001` — afficher les données de « Liste des abonnements (détaillé) » dans le périmètre du rôle |
-| Source | `audit_logs` (section 17), jointures du sous-module , scopée RLS (école/groupe/enfant/classe selon le rôle) |
-| Colonnes exactes (ordre) | `domain`, `actor_user_id`, `action_code`, `entity_type`, `entity_id`, `metadata` + actions de ligne (section D) |
-| Largeurs relatives | Libellé principal 25 %, autres colonnes 12–18 %, actions ≤ 15 % |
-| Formats | Dates JJ/MM/AAAA ; montants MAD 2 décimales si financiers ; statuts en badges libellés ; valeur nulle « — » ; aucun HTML non échappé |
-| Tri autorisé | Colonnes date/libellé/montant/statut ; tri initial : plus récent/modifié d’abord |
-| Recherche | Texte libre sur libellé/référence du périmètre |
-| Filtres | Statut, période et critère de contexte de l’écran ; combinaison AND ; réinitialisation explicite ; valeurs par défaut = année/période courante |
-| Pagination | Oui ; 20 lignes/page (50/100 si le volume l’exige et si l’écran le prévoit) ; conservation de la page après action locale |
-| Sélection | Ligne individuelle pour ouvrir le détail ; sélection multiple uniquement si une action groupée du sous-module l’exige (section D) |
-| Actions de ligne | Celles de la section D, masquées sans permission ET revérifiées serveur |
-| Export | CSV si permission d’export : colonnes affichées, filtres appliqués, PII exclue sauf droit explicite, nom de fichier horodaté, gros volumes en tâche tracée |
-| Impression | A4 portrait, en-tête contexte + date d’édition, mêmes colonnes |
-| Chargement / vide / aucun résultat / erreur | Squelettes ; « Aucun enregistrement » ; « Aucun résultat pour ces filtres » + réinitialisation ; erreur + Réessayer (section I) |
-| Mobile | Cartes empilées conservant libellés, valeurs et actions ; filtres en accordéon ; aucun débordement horizontal des formulaires |
-| Statuts affichés | Valeurs et transitions définies en section 17 pour `audit_logs` ; badge + libellé, jamais la seule couleur |
-
-**G — Modales, panneaux et drawers**
-**Modale `BP-SA1-006-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA1-006-FORM-001`)
-
-*Wireframe desktop :*
-```text
-┌──────────────────────────────────────────┐
-│ Liste des abonnements (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Domain
-│ Actor User Id
-│ Action Code
-│ Entity Type
-│ Entity Id
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+**G — Modale G1**
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Domain; Actor User Id; Action Code; Entity Type; Entity Id), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
++------------------------------------------+
+| Créer un abonnement                  [X] |
+| Établissement * [____________________ v] |
+| Offre *         [____________________ v] |
+| Début *         [JJ/MM/AAAA]             |
+| Fin             [JJ/MM/AAAA]             |
+| Montant MAD *   [______________________] |
+| Statut initial  Calculé par le serveur   |
+|                 [Annuler] [Enregistrer]  |
++------------------------------------------+
+```
+Mobile : plein écran, titre et X en haut, mêmes six champs empilés dans cet ordre, pied fixe Annuler / Enregistrer. Focus établissement à l'ouverture, retour au déclencheur à la fermeture. X et Échap équivalent à Annuler. Confirmation « Abandonner les modifications ? » si saisie modifiée. Erreurs sous les champs ; échec serveur conserve la saisie.
 
-**H — Navigation et enchaînements**
-| Origine → action → destination | Paramètres | Traitement | Résultat |
-|---|---|---|---|
-| Menu du rôle / dashboard → entrée de menu → `` | Contexte courant (école/groupe/enfant) | Contrôle permission + module | Écran chargé dans le périmètre |
-| Notification / lien profond → accès direct → `` | Lien signé ou contexte | Même contrôles ; refus explicite si hors périmètre | Écran ou page de refus, aucune donnée étrangère |
-| Tableau/liste → action de ligne (section D) → détail ou modale | ID de l’enregistrement | Revérification serveur | Détail/modale ou refus |
-| Après création/modification/validation | ID créé ou inchangé | Rechargement ciblé, filtres conservés si valides | Liste/fiche à jour, message confirmé serveur |
-| Après annulation | Aucun | Fermeture sans écriture (confirmation si saisie) | Retour à l’écran d’origine, focus restitué |
-| Changement de contexte (école, année, enfant, classe) | Nouveau contexte | Rechargement complet scopé au nouveau périmètre | Données de l’ancien contexte jamais conservées |
-| Session expirée / accès refusé | URL demandée | Redirection login ou erreur explicite | Reprise après reconnexion si autorisée |
+**H — Navigation**
+Liste → Voir → BP-SA1-007 ; retour conserve filtres et page. Créer → G1 → succès → BP-SA1-007. Annuler → liste inchangée. Les changements de filtre sont reflétés dans les paramètres URL sans données sensibles.
 
 **I — États et erreurs**
-| État | Déclencheur | Contenu visible / message exact | Actions possibles | Récupération | Effet sur les données |
-|------|--------------|--------------------------------|-------------------|--------------|--------------------------|
-| Chargement initial / partiel | Ouverture de l’écran | Squelettes ; puis données paginées | Aucune pendant le chargement | Attente automatique | Aucun |
-| Données disponibles | Requête réussie | Tableau/cartes du périmètre | Actions de la section D | — | Lecture |
-| Aucun enregistrement | Périmètre vide | « Aucun enregistrement » adapté à « Liste des abonnements (détaillé) » | Création si permission, sinon aucune | Créer si autorisé | Aucun |
-| Aucun résultat | Filtres sans correspondance | « Aucun résultat pour ces filtres » | Réinitialiser les filtres | Réinitialisation | Aucun |
-| Données incomplètes | Source manquante pour un calcul | Valeur « — » + motif au survol/texte | Action dépendante désactivée avec motif | Compléter la source | Aucun |
-| Module désactivé / responsabilité révoquée / affectation inactive | Module M fermé, responsabilité retirée, fin d’affectation | « Accès indisponible pour votre profil ou module désactivé » | Retour à l’espace autorisé | Réactivation par l’autorité compétente | Aucun |
-| Permission insuffisante | Rôle/permission absente | « Permissions insuffisantes » (sans exposer la donnée) | Retour | Demande à l’administrateur | Aucun |
-| Session expirée / perte de connexion | JWT expiré, réseau coupé | « Session expirée » / « Erreur de connexion. Veuillez réessayer. » | Reconnexion / Réessayer | Reprise sans double écriture | Aucune écriture non confirmée |
-| Erreur serveur | Échec 5xx contrôlé | « Erreur serveur. Veuillez contacter l’administrateur. » (code de corrélation) | Réessayer | Réessai idempotent si action prévue | Aucune écriture partielle |
-| Validation / conflit / doublon | Règle de la section E non respectée, unicité, version concurrente | Messages sous champs + résumé ; conflit : « Cette donnée a été modifiée par un autre utilisateur » | Corriger / recharger | Correction puis resoumission unique | Aucune écriture partielle |
-| Donnée archivée / verrouillée | Statut terminal ou verrou d’édition | Lecture seule avec motif | Lecture/export si autorisés | Réouverture selon section 17 | Aucune modification |
-| Traitement en cours / double soumission | Envoi en cours | Boutons désactivés, progression | Aucune (anti-double-clic) | Attente de la confirmation serveur | Une seule écriture |
-| Succès / échec partiel | Réponse serveur | Succès seulement si confirmé ; échec partiel listé par élément | OK / réessayer les seuls échecs | Reprise ciblée | Écritures confirmées uniquement |
+Chargement : squelettes des trois compteurs et du tableau. Vide : « Aucun abonnement » ; création si autorisée. Filtre vide : « Aucun abonnement ne correspond aux filtres » + Réinitialiser. Erreur lecture : « Impossible de charger les abonnements » + Réessayer. Échec création : « Impossible de créer l'abonnement » et détail métier, aucune écriture partielle. Conflit contrat : « Un abonnement incompatible existe déjà ». Session expirée : login ; refus : aucune donnée. Pendant soumission, Enregistrer désactivé ; succès uniquement après confirmation serveur.
 
-**J — Données, permissions et sécurité**
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `audit_logs` ; entités liées du sous-module  (section 12) ; `audit_logs` |
-| Relations | Définies en section 17 pour `audit_logs` |
-| Périmètre |  — isolation RLS par école/groupe/enfant/classe selon le rôle ; changement de contexte recharge tout le périmètre |
-| Données visibles / modifiables | Celles des actions de la section D uniquement ; aucune écriture hors fiche |
-| Permissions | Lecture, création, modification, suppression, validation, export : voir section A et chaque bouton de la section D (permission cible marquée `[CIBLE]` quand elle n’est pas encore implémentée — jamais présentée comme existante) |
-| Responsabilités | Base du rôle (section 05 §09) + supplémentaires éventuelles (§10) attribuées par le propriétaire/directeur compétent ; jamais au-delà des modules autorisés à l’établissement |
-| Contrôles serveur | Authentification, permission de l’action, appartenance au périmètre, validation des entrées, unicité/cohérence, anti-double-soumission — le masquage d’un bouton ne suffit jamais |
-| Confidentialité | PII minimisée à l’écran et à l’export ; données d’enfants/santé/finances selon les rôles explicites uniquement |
-| Traçabilité | `audit_logs` : accès refusés répétés, écritures, validations, exports (codes en section D) |
+**J — Données et permissions**
+Entités : saas_subscriptions, établissement, offre, accord commercial et audit (section 17). Contrôle super_admin et permission par action côté serveur. Vérifier existence et cohérence des références, dates, montant, unicité métier et préconditions d'ouverture. Aucune activation d'établissement ou de modules implicite. Création transactionnelle et idempotente ; audit acteur, abonnement, établissement, date et résultat. Pas de suppression depuis cet écran. Les permissions sont des cibles fonctionnelles, pas une affirmation sur les grants actuels.
 
-**K — Tests d’acceptation**
+**K — Tests d'acceptation**
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SA1-006-K01 | 12 actifs, 2 suspendus, 1 annulé | Ouvrir liste | Compteurs 12/2/1, 15 lignes avant pagination |
@@ -9926,11 +9849,6 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SA1-006-K08 | Utilisateur établissement | Accès URL ou action directe | Refus serveur, aucune donnée SaaS |
 | BP-SA1-006-K09 | Filtre actif | Exporter | CSV contient toutes et uniquement les lignes filtrées |
 | BP-SA1-006-K10 | Écran 375 px | Ouvrir liste puis G1 | Cartes lisibles, champs et boutons accessibles sans défilement horizontal |
-| BP-SA1-006-K11 | Rôle autorisé () avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA1-006-K12 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA1-006-K13 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA1-006-K14 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SA1-006-K15 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
 
@@ -38896,4 +38814,4 @@ Compléments calculés : boutons = 251 ; formulaires = 146 ; champs = 358 ; tabl
 
 **FIN DU DOCUMENT MADRASSAOS-MASTER-BLUEPRINT.md**
 
-**Verdict final : GO BLUEPRINT FINAL — 146/146 écrans A–K individualisés, 0 fiche générique, 27/27 rôles et dashboards mobile spécifiés.**
+**Verdict final : NO GO — contre-audit métier en cours. BP-SA1-006 restauré après détection d’une association erronée aux journaux audit_logs ; les compteurs historiques ne constituent pas une certification indépendante.**
