@@ -6944,6 +6944,199 @@ Aucune modale sur cette page principale (les formulaires sont dans les sous-page
 | BP-GRP-010 | Journal d'audit groupe | `/group/audit` | group_owner, group_auditor | SEC | SEC-AUD-01 | Dashboard → Audit |
 | BP-GRP-011 | Export CSV groupe | `/group/export` | group_owner, group_director, group_finance, group_pedagogy, group_administration, group_secretary, group_auditor | DOC | DOC-MSS-02 | Dashboard → Export |
 
+#### BP-GRP-001 — Tableau de bord groupe (détaillé)
+
+**A — Identité et mission**
+- Identifiant : BP-GRP-001
+- Nom exact : Tableau de bord groupe
+- Route cible : `/group`
+- Route existante : Oui
+- Espace : Groupe
+- Pôle : PIL (Direction et pilotage)
+- Module : PIL-DAS (Tableaux de bord)
+- Sous-modules : PIL-DAS-01 (Tableaux de bord)
+- Rôles autorisés : group_owner, group_director, group_pedagogy, group_finance, group_administration, group_auditor, group_secretary
+- Objectif : Vue d'ensemble consolidée du groupe scolaire avec indicateurs par établissement.
+- Prérequis : Utilisateur authentifié, membre actif d'un groupe avec l'un des 7 rôles groupe.
+- Point d'entrée : Connexion avec rôle groupe → redirection vers `/group`.
+- Point de sortie : Navigation vers une page du groupe ou déconnexion.
+- Sources : Tables `school_groups`, `group_memberships`, `schools`, `group_school_links`, `audit_logs`.
+- Statut de spécification : DÉTAILLÉ.
+
+**B — Wireframes**
+
+*Wireframe desktop :*
+```
++--------------------------------------------------------------+
+| Logo | Groupe XYZ | Sélecteur école | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU GROUPE      | Gouvernance de Groupe Scolaire            |
+|                  | Consolidation multi-établissements        |
+|                  |                                           |
+| Tableau de bord  | [Établissements: 1] [Élèves: 2]           |
+| Admissions       | [Assiduité: 50%] [Recouvrement: 4 600 MAD]|
+| Finance          |                                           |
+| Pédagogie        | [École A (ecole-demonstration)]           |
+| RH               |   Statut: trial | Élèves: 2 | Assiduité: 50% |
+| Communication    |   Facturé: 5 200 MAD | Encaissé: 4 600 MAD |
+| Politiques       |   [Ouvrir]                                |
+|                  |                                           |
+|                  | Rattachements consentis                   |
+|                  |   École Démonstration — active            |
+|                  |   [Révoquer]                              |
+|                  |                                           |
+|                  | Mandats groupe (7)                        |
+|                  |   group_owner, group_director, ...        |
++------------------+-------------------------------------------+
+```
+
+*Wireframe mobile :* Menu en hamburger, cartes KPI empilées verticalement, liste des établissements, boutons d'action principaux.
+
+**C — Composition exacte**
+
+| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
+|------|-----------|------|----------|------------------------|-------------|
+| C1 | Barre supérieure | Logo + nom du groupe + sélecteur d'école + notifications + profil | Haut | Toujours | — |
+| C2 | Menu latéral | Menu latéral Groupe (7 entrées selon rôle) | Gauche | Toujours | Rôle groupe |
+| C3 | Titre de page | « Gouvernance de Groupe Scolaire » | Haut, sous barre supérieure | Toujours | — |
+| C4 | Sous-titre | « Consolidation multi-établissements » | Sous le titre | Toujours | — |
+| C5 | Cartes KPI | 4 cartes (Établissements, Élèves, Assiduité, Recouvrement) | Sous le sous-titre | Toujours | Rôle groupe |
+| C6 | Tableau établissements | Liste des établissements rattachés avec statut | Centre | Toujours | Rôle groupe |
+| C7 | Section mandats | Liste des 7 mandats groupe avec rôles | Bas | Toujours | group_owner, group_auditor |
+| C8 | Bouton action | « Ouvrir » (accéder à une école) | Ligne établissement | Toujours | group_owner, group_director |
+
+**D — Boutons et actions**
+
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
+|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
+| D1 | Ouvrir école | Flèche externe | Ligne établissement | Lien | group_owner, group_director | group.links.read | Toujours | École rattachée | Ouverture de l'école sélectionnée | `/school/dashboard` | ID de l'école | Non | Dashboard de l'école affiché | — | — | Aucune | Non | audit_logs (GROUP_SCHOOL_OPENED) | Redirection avec erreur |
+| D2 | Révoquer rattachement | Corbeille | Ligne établissement | Bouton secondaire | group_owner | group.links.decide | Toujours | École active | Suppression du rattachement | Modal de confirmation | ID de l'école | Oui | Rattachement révoqué | « Rattachement révoqué » | « Échec de la révocation » | DELETE sur group_school_links | Notification au propriétaire | audit_logs (GROUP_LINK_REVOKED) | Redirection avec erreur |
+| D3 | Gérer mandats | Utilisateurs | Menu latéral | Navigation | group_owner | group.members.manage | Toujours | — | Ouverture de la gestion des mandats | `/group/members` | Aucune | Non | Page gestion mandats | — | — | Aucune | Non | audit_logs (GROUP_MEMBERS_VIEWED) | Redirection avec erreur |
+
+**E — Formulaires**
+
+**Formulaire : Aucun (page de consultation)**
+- Aucun formulaire sur cette page (consultation uniquement).
+
+**F — Tableaux et listes**
+
+**Tableau : Établissements rattachés**
+
+| Attribut | Valeur |
+|----------|--------|
+| Source fonctionnelle | Table `group_school_links` jointe avec `schools` |
+| Colonnes | Nom école, Statut, Élèves, Inscriptions actives, Assiduité, Facturé, Encaissé, Actions |
+| Ordre | Nom croissant |
+| Libellés | Nom école, Statut, Élèves, Inscriptions actives, Assiduité, Facturé, Encaissé, Actions |
+| Formats | Statut : badge coloré, Assiduité : pourcentage, Montants : MAD avec 2 décimales |
+| Largeurs relatives | Nom 25%, Statut 15%, Élèves 10%, Inscriptions 12%, Assiduité 12%, Facturé 12%, Encaissé 10%, Actions 6% |
+| Tri initial | Nom croissant |
+| Colonnes triables | Nom école, Statut, Élèves, Assiduité, Facturé, Encaissé |
+| Recherche | Non |
+| Champs recherchables | Non applicable |
+| Filtres | Statut de l'établissement |
+| Valeurs des filtres | Actif, Suspendu, Inactif |
+| Pagination | Oui, 20 lignes par page |
+| Nombre de lignes par page | 20 (configurable : 20, 50, 100) |
+| Sélection individuelle | Non |
+| Sélection multiple | Non |
+| Actions groupées | Non |
+| Actions de ligne | Ouvrir (lien), Révoquer (bouton, owner uniquement) |
+| Export | CSV, avec filtres appliqués |
+| Impression | Oui, format A4 portrait |
+| État vide | « Aucun établissement rattaché » |
+| État de chargement | Squelette de tableau |
+| État d'erreur | « Erreur lors du chargement des établissements » |
+| Comportement mobile | Tableau empilé en cartes |
+
+**G — Modales et panneaux latéraux**
+
+**Modale : Confirmer révocation de rattachement**
+
+| Attribut | Valeur |
+|----------|--------|
+| Identifiant | BP-GRP-001-MODAL-001 |
+| Déclencheur | Bouton « Révoquer » (ligne établissement) |
+| Titre | Révoquer le rattachement |
+| Dimensions relatives | 500px de large sur desktop, plein écran sur mobile |
+| Contenu | Texte de confirmation + nom de l'école |
+| Champs | Aucun |
+| Texte d'aide | « Cette action retirera l'école du groupe. Les données consolidées ne seront plus incluses. » |
+| Boutons | Annuler (secondaire, gauche), Révoquer (primaire rouge, droite) |
+| Position des boutons | Bas de la modale, alignés à droite |
+| Validation | Aucune |
+| Confirmation | Oui, obligatoire avant révocation |
+| Annulation | Fermeture de la modale sans modification |
+| Fermeture | Clic sur [X] ou touche Échap |
+| Échap | Ferme la modale |
+| Gestion du focus | Focus sur « Annuler » à l'ouverture |
+| Modifications non enregistrées | N/A |
+| Résultat | Rattachement supprimé, tableau rechargé |
+| Erreurs | Affichage en rouge sous le bouton |
+| Wireframe desktop : | Voir section B |
+| Wireframe mobile : | Voir section B |
+
+**H — Navigation et interactions**
+
+| Action utilisateur | Traitement | Résultat | Destination |
+|-------------------|------------|----------|-------------|
+| Clic sur « Ouvrir » | Redirection vers l'école | Dashboard de l'école | `/school/dashboard` |
+| Clic sur « Révoquer » | Ouverture de la modale de confirmation | Modale affichée | Même page (modale) |
+| Clic sur « Confirmer révocation » | Suppression du rattachement | Tableau rechargé sans l'école | Même page |
+| Clic sur menu « Admissions » | Navigation vers admissions groupe | Page admissions | `/group/admissions` |
+| Clic sur menu « Finance » | Navigation vers finance groupe | Page finance | `/group/finance` |
+| Clic sur menu « Mandats » | Navigation vers gestion mandats | Page mandats | `/group/members` |
+| Clic sur pagination | Chargement de la page suivante | Tableau mis à jour | Même page |
+
+**I — États et erreurs**
+
+| État | Contenu affiché | Actions disponibles |
+|------|-----------------|---------------------|
+| Chargement initial | Squelette des cartes KPI et du tableau | Aucune |
+| Rechargement | Même que chargement initial | Aucune |
+| Aucune donnée | « Aucun établissement rattaché » | Boutons du menu latéral visibles |
+| Aucun résultat de recherche | « Aucun résultat trouvé » | Bouton « Réinitialiser les filtres » |
+| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Bouton « Réessayer » |
+| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Bouton « Réessayer » |
+| Session expirée | Redirection vers `/auth/login` | Connexion requise |
+| Permission insuffisante | Redirection avec message d'erreur | Page d'erreur « Permissions insuffisantes » |
+| Module désactivé | Entrée de menu grise ou masquée | Non applicable |
+| Donnée inexistante | « L'établissement demandé n'existe pas » | Bouton « Retour » |
+| Validation invalide | Message d'erreur en rouge sous le champ | Corriger le champ |
+| Traitement en cours | Spinner de chargement | Aucune action possible pendant le traitement |
+| Succès | Message vert « Action réussie » | Bouton « OK » pour fermer |
+| Indisponibilité temporaire | « Service temporairement indisponible » | Bouton « Réessayer plus tard » |
+
+**J — Données, sécurité et permissions**
+
+| Attribut | Valeur |
+|----------|--------|
+| Entités manipulées | `group_school_links`, `schools` |
+| Relations | `group_school_links.group_id` → `school_groups.id`, `group_school_links.school_id` → `schools.id` |
+| Données visibles | Tous les établissements rattachés au groupe de l'utilisateur |
+| Données modifiables | Rattachements écoles (group_owner uniquement) |
+| Permissions de lecture | `group.links.read` |
+| Permissions de création | `group.links.request` |
+| Permissions de modification | Non applicable |
+| Permissions de suppression | `group.links.decide` |
+| Permissions d'archivage | Non applicable |
+| Permissions d'export | Non applicable sur cette page |
+| Permissions par champ sensible | Aucun champ sensible spécifique |
+| Règles de confidentialité | Données consolidées sans PII individuelle d'élèves |
+| Contrôles serveur attendus | Vérification de l'authentification, vérification de l'appartenance au groupe, vérification des permissions par rôle |
+| Traçabilité | Écriture dans `audit_logs` avec domaine 'group', action_code 'GROUP_LINK_REVOKED'/'GROUP_SCHOOL_OPENED', entité 'group_school_link' |
+
+**K — Tests d'acceptation**
+
+| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
+|------|----------|-------|------|------|------------------|-----------------|--------------|--------------|
+| K1 | Affichage normal | Utilisateur group_owner connecté, école rattachée | Accès à `/group` | Dashboard groupe s'affiche avec les établissements | Tableau affiché avec écoles, KPI, mandats | Capture d'écran du dashboard | PASS si le dashboard s'affiche correctement | FAIL si erreur 403/404 |
+| K2 | Ouvrir une école | Utilisateur group_owner connecté | Clic sur « Ouvrir » sur une école | Dashboard de l'école s'affiche | Redirection vers `/school/dashboard` | Capture d'écran de la redirection | PASS si l'école s'ouvre | FAIL si erreur ou refus |
+| K3 | Révoquer un rattachement | Utilisateur group_owner connecté | Clic sur « Révoquer », puis « Confirmer » | Rattachement supprimé | École absent du tableau, message de succès | Capture d'écran de la suppression | PASS si l'école n'apparaît plus | FAIL si l'école est toujours présente |
+| K4 | Accès interdit (rôle non autorisé) | Utilisateur group_pedagogy | Clic sur « Révoquer » | Refus avec message d'erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
+
+---
+
 #### Espace Établissement (`/school`)
 
 | ID | Écran | Route | Rôle | Module | Sous-module | Parcours |
