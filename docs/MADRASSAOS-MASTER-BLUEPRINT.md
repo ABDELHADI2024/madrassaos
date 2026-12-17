@@ -7825,6 +7825,470 @@ Aucune modale sur cette page.
 
 ---
 
+#### BP-GRP-008 — Gestion mandats (détaillé)
+
+**A — Identité et mission**
+- Identifiant : BP-GRP-008
+- Nom exact : Gestion mandats
+- Route cible : `/group/members`
+- Route existante : Oui
+- Espace : Groupe
+- Pôle : GOV (Gouvernance et administration)
+- Module : GOV-NOM (Nominations et délégations)
+- Sous-modules : GOV-NOM-01 (Nomination des responsables)
+- Rôles autorisés : group_owner
+- Objectif : Gestion des membres et mandats du groupe (6 rôles attribuables).
+- Prérequis : Utilisateur authentifié, rôle group_owner.
+- Point d'entrée : Menu latéral Groupe > Gestion mandats.
+- Point de sortie : Retour au dashboard groupe.
+- Sources : Tables `group_memberships`, `profiles`, `school_groups`.
+- Statut de spécification : DÉTAILLÉ.
+
+**B — Wireframes**
+*Desktop :* Tableau des membres du groupe avec nom, email, rôle, statut, date de mandat, actions (modifier rôle, révoquer).
+*Mobile :* Liste des membres empilée, boutons d'action en bas de chaque carte.
+
+**C — Composition exacte**
+| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
+|------|-----------|------|----------|------------------------|-------------|
+| C1 | Barre supérieure | Logo + nom du groupe + notifications + profil | Haut | Toujours | — |
+| C2 | Menu latéral | Menu latéral Groupe | Gauche | Toujours | Rôle groupe_owner |
+| C3 | Titre de page | « Gestion mandats » | Haut | Toujours | — |
+| C4 | Tableau membres | Liste des membres du groupe avec rôle et statut | Centre | Toujours | group_owner |
+| C5 | Bouton inviter | « Inviter un membre » | Haut droite | group_owner | Rôle group_owner |
+
+**D — Boutons et actions**
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
+|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
+| D1 | Inviter un membre | Utilisateur plus | Haut droite | Bouton primaire | group_owner | group.members.manage | Toujours | — | Ouverture du formulaire d'invitation | Modal | Aucune | Non | Invitation envoyée | « Invitation envoyée » | « Échec de l'envoi » | INSERT sur group_memberships | Notification au invité | audit_logs (GROUP_MEMBER_INVITED) | Redirection avec erreur |
+| D2 | Modifier rôle | Utilisateur | Ligne membre | Bouton secondaire | group_owner | group.members.manage | Toujours | Membre existe | Ouverture du formulaire de modification de rôle | Modal | ID du membre | Oui | Rôle modifié | « Rôle modifié » | « Échec de la modification » | UPDATE sur group_memberships | Notification au membre | audit_logs (GROUP_MEMBER_ROLE_CHANGED) | Redirection avec erreur |
+| D3 | Révoquer mandat | Corbeille | Ligne membre | Bouton secondaire rouge | group_owner | group.members.manage | Toujours | Membre existe | Suppression du mandat | Modal de confirmation | ID du membre | Oui | Mandat révoqué | « Mandat révoqué » | « Échec de la révocation » | DELETE sur group_memberships | Notification au membre | audit_logs (GROUP_MEMBER_REVOKED) | Redirection avec erreur |
+
+**E — Formulaires**
+**Formulaire : Inviter un membre**
+| Attribut | Valeur |
+|----------|--------|
+| Identifiant | BP-GRP-008-FORM-001 |
+| Titre | Inviter un membre |
+| Mode | Création |
+| Ordre des champs | Email, Rôle, Établissement, Message |
+| Sections | Informations du membre, Options de mandat |
+| Boutons | Annuler, Inviter |
+| Comportement après soumission | Invitation envoyée, tableau rechargé, modale fermée |
+
+**Champs du formulaire :**
+| ID | Nom technique | Libellé | Type | Position | Obligatoire | Format | Validation | Message d'erreur |
+|----|---------------|---------|------|----------|-------------|--------|------------|------------------|
+| E1 | email | Email * | Input email | 1 | Oui | Email valide | Format email valide | « Email invalide » |
+| E2 | role | Rôle * | Select | 2 | Oui | Énuméré | Valeur dans la liste des 6 rôles | « Rôle invalide » |
+| E3 | school_id | Établissement | Select | 3 | Non | UUID | Doit exister si renseigné | « Établissement invalide » |
+| E4 | message | Message | Textarea | 4 | Non | Texte | Longueur max 500 | « Message trop long » |
+
+**F — Tableaux et listes**
+**Tableau : Membres du groupe**
+| Attribut | Valeur |
+|----------|--------|
+| Source fonctionnelle | Table `group_memberships` jointe avec `profiles` |
+| Colonnes | Nom, Email, Rôle, Statut, Date de mandat, Actions |
+| Ordre | Nom croissant |
+| Pagination | Oui, 20 lignes par page |
+| État vide | « Aucun membre dans le groupe » |
+
+**G — Modales et panneaux latéraux**
+**Modale : Inviter un membre**
+| Attribut | Valeur |
+|----------|--------|
+| Identifiant | BP-GRP-008-MODAL-001 |
+| Déclencheur | Bouton « Inviter un membre » |
+| Titre | Inviter un membre au groupe |
+| Dimensions | 500px desktop, plein écran mobile |
+| Contenu | Formulaire E1-E4 |
+| Boutons | Annuler (secondaire, gauche), Inviter (primaire, droite) |
+
+**Modale : Confirmer révocation de mandat**
+| Attribut | Valeur |
+|----------|--------|
+| Identifiant | BP-GRP-008-MODAL-002 |
+| Déclencheur | Bouton « Révoquer » (ligne membre) |
+| Titre | Révoquer le mandat |
+| Dimensions | 500px desktop, plein écran mobile |
+| Contenu | Texte de confirmation + nom du membre |
+| Boutons | Annuler (secondaire, gauche), Révoquer (primaire rouge, droite) |
+
+**H — Navigation et interactions**
+| Action utilisateur | Traitement | Résultat | Destination |
+|-------------------|------------|----------|-------------|
+| Clic sur « Inviter un membre » | Ouverture de la modale d'invitation | Modale affichée | Même page (modale) |
+| Clic sur « Inviter » | Envoi de l'invitation | Membre ajouté au tableau | Même page |
+| Clic sur « Modifier rôle » | Ouverture du formulaire de modification | Formulaire affiché | Même page (modale) |
+| Clic sur « Révoquer » | Ouverture de la modale de confirmation | Modale affichée | Même page (modale) |
+| Clic sur « Confirmer révocation » | Suppression du mandat | Membre retiré du tableau | Même page |
+
+**I — États et erreurs**
+| État | Contenu affiché | Actions disponibles |
+|------|-----------------|---------------------|
+| Chargement initial | Squelette du tableau | Aucune |
+| Aucune donnée | « Aucun membre dans le groupe » | Bouton « Inviter un membre » visible |
+| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Bouton « Réessayer » |
+| Permission insuffisante | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » |
+
+**J — Données, sécurité et permissions**
+| Attribut | Valeur |
+|----------|--------|
+| Entités manipulées | `group_memberships` |
+| Relations | `group_memberships.group_id` → `school_groups.id`, `group_memberships.user_id` → `profiles.id` |
+| Données visibles | Membres du groupe de l'utilisateur (group_owner uniquement) |
+| Données modifiables | Rôles et statuts des membres (group_owner uniquement) |
+| Permissions de lecture | `group.members.read` |
+| Permissions de gestion | `group.members.manage` |
+| Règles de confidentialité | Données des membres du groupe, accès réservé au propriétaire |
+| Contrôles serveur attendus | Vérification de l'authentification, vérification du rôle group_owner, vérification que l'utilisateur ne peut pas s'auto-révocier |
+| Traçabilité | Écriture dans `audit_logs` avec domaine 'group', action_code 'GROUP_MEMBER_INVITED'/'GROUP_MEMBER_ROLE_CHANGED'/'GROUP_MEMBER_REVOKED', entité 'group_membership' |
+
+**K — Tests d'acceptation**
+| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
+|------|----------|-------|------|------|------------------|-----------------|--------------|--------------|
+| K1 | Affichage normal | Utilisateur group_owner connecté | Accès à `/group/members` | Tableau membres s'affiche | Tableau avec membres, rôles, statuts | Capture d'écran du tableau | PASS si le tableau s'affiche | FAIL si erreur 403/404 |
+| K2 | Inviter un membre | Utilisateur group_owner connecté | Clic sur « Inviter un membre », remplissage, « Inviter » | Invitation envoyée, membre ajouté | Nouvelle ligne dans le tableau | Capture d'écran de l'invitation | PASS si le membre apparaît | FAIL si erreur de validation |
+| K3 | Révoquer un mandat | Utilisateur group_owner connecté | Clic sur « Révoquer », « Confirmer » | Mandat révoqué, membre retiré | Membre absent du tableau | Capture d'écran de la révocation | PASS si le membre n'apparaît plus | FAIL si le membre est toujours présent |
+| K4 | Accès interdit | Utilisateur group_director | Accès direct à `/group/members` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
+
+---
+
+#### BP-GRP-009 — Rattachements écoles (détaillé)
+
+**A — Identité et mission**
+- Identifiant : BP-GRP-009
+- Nom exact : Rattachements écoles
+- Route cible : `/group/links`
+- Route existante : Oui
+- Espace : Groupe
+- Pôle : GOV (Gouvernance et administration)
+- Module : GOV-GRP (Gouvernance de groupe)
+- Sous-modules : GOV-GRP-01 (Établissements du groupe)
+- Rôles autorisés : group_owner, group_director, group_auditor
+- Objectif : Gestion des rattachements écoles au groupe (demander, accepter, rejeter, révoquer).
+- Prérequis : Utilisateur authentifié, membre d'un groupe avec l'un des rôles autorisés.
+- Point d'entrée : Menu latéral Groupe > Rattachements écoles.
+- Point de sortie : Retour au dashboard groupe.
+- Sources : Tables `group_school_links`, `schools`, `group_school_links_requests`.
+- Statut de spécification : DÉTAILLÉ.
+
+**B — Wireframes**
+*Desktop :* Tableau des rattachements avec école, statut, date de demande, actions (accepter, rejeter, révoquer).
+*Mobile :* Liste des rattachements empilée, boutons d'action en bas de chaque carte.
+
+**C — Composition exacte**
+| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
+|------|-----------|------|----------|------------------------|-------------|
+| C1 | Barre supérieure | Logo + nom du groupe + notifications + profil | Haut | Toujours | — |
+| C2 | Menu latéral | Menu latéral Groupe | Gauche | Toujours | Rôle groupe |
+| C3 | Titre de page | « Rattachements écoles » | Haut | Toujours | — |
+| C4 | Tableau rattachements | Liste des rattachements avec statut et actions | Centre | Toujours | Rôle autorisé |
+| C5 | Bouton demander | « Demander rattachement » | Haut droite | group_owner, group_director | Rôle avec permission request |
+
+**D — Boutons et actions**
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
+|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
+| D1 | Demander rattachement | École plus | Haut droite | Bouton primaire | group_owner, group_director | group.links.request | Toujours | — | Ouverture du formulaire de demande | Modal | Aucune | Non | Demande envoyée | « Demande envoyée » | « Échec de l'envoi » | INSERT sur group_school_links_requests | Notification au propriétaire | audit_logs (GROUP_LINK_REQUESTED) | Redirection avec erreur |
+| D2 | Accepter rattachement | Valider | Ligne rattachement | Bouton primaire | group_owner | group.links.decide | Toujours | Demande en attente | Acceptation du rattachement | Modal de confirmation | ID du rattachement | Oui | Rattachement accepté | « Rattachement accepté » | « Échec de l'acceptation » | UPDATE sur group_school_links | Notification au propriétaire école | audit_logs (GROUP_LINK_ACCEPTED) | Redirection avec erreur |
+| D3 | Rejeter rattachement | Corbeille | Ligne rattachement | Bouton secondaire rouge | group_owner | group.links.decide | Toujours | Demande en attente | Rejet du rattachement | Modal de confirmation | ID du rattachement | Oui | Rattachement rejeté | « Rattachement rejeté » | « Échec du rejet » | DELETE sur group_school_links_requests | Notification au propriétaire école | audit_logs (GROUP_LINK_REJECTED) | Redirection avec erreur |
+
+**E — Formulaires**
+**Formulaire : Demander un rattachement**
+| Attribut | Valeur |
+|----------|--------|
+| Identifiant | BP-GRP-009-FORM-001 |
+| Titre | Demander un rattachement d'école |
+| Mode | Création |
+| Ordre des champs | École, Motif, Date d'effet, Statut |
+| Sections | Informations du rattachement, Options d'intégration |
+| Boutons | Annuler, Demander |
+| Comportement après soumission | Demande envoyée, tableau rechargé, modale fermée |
+
+**Champs du formulaire :**
+| ID | Nom technique | Libellé | Type | Position | Obligatoire | Format | Validation | Message d'erreur |
+|----|---------------|---------|------|----------|-------------|--------|------------|------------------|
+| E1 | school_id | École * | Select | 1 | Oui | UUID | Doit exister et ne pas être déjà rattachée | « École invalide » |
+| E2 | reason | Motif * | Textarea | 2 | Oui | Texte | Non blanc | « Motif requis » |
+| E3 | effective_date | Date d'effet * | Input date | 3 | Oui | Date | Doit être future ou actuelle | « Date invalide » |
+
+**F — Tableaux et listes**
+**Tableau : Rattachements écoles**
+| Attribut | Valeur |
+|----------|--------|
+| Source fonctionnelle | Table `group_school_links` jointe avec `schools` |
+| Colonnes | École, Statut, Date de demande, Date d'effet, Actions |
+| Ordre | Date de demande décroissante |
+| Pagination | Oui, 20 lignes par page |
+| État vide | « Aucun rattachement » |
+
+**G — Modales et panneaux latéraux**
+**Modale : Demander un rattachement**
+| Attribut | Valeur |
+|----------|--------|
+| Identifiant | BP-GRP-009-MODAL-001 |
+| Déclencheur | Bouton « Demander rattachement » |
+| Titre | Demander un rattachement d'école |
+| Dimensions | 500px desktop, plein écran mobile |
+| Contenu | Formulaire E1-E3 |
+| Boutons | Annuler (secondaire, gauche), Demander (primaire, droite) |
+
+**Modale : Confirmer acceptation/rejet**
+| Attribut | Valeur |
+|----------|--------|
+| Identifiant | BP-GRP-009-MODAL-002 |
+| Déclencheur | Bouton « Accepter » ou « Rejeter » (ligne rattachement) |
+| Titre | Confirmer la décision de rattachement |
+| Dimensions | 500px desktop, plein écran mobile |
+| Contenu | Texte de confirmation + nom de l'école |
+| Boutons | Annuler (secondaire, gauche), Confirmer (primaire, droite) |
+
+**H — Navigation et interactions**
+| Action utilisateur | Traitement | Résultat | Destination |
+|-------------------|------------|----------|-------------|
+| Clic sur « Demander rattachement » | Ouverture de la modale de demande | Modale affichée | Même page (modale) |
+| Clic sur « Demander » | Envoi de la demande | Demande créée, tableau rechargé | Même page |
+| Clic sur « Accepter » | Ouverture de la modale de confirmation | Modale affichée | Même page (modale) |
+| Clic sur « Confirmer acceptation » | Acceptation du rattachement | École rattachée, tableau rechargé | Même page |
+| Clic sur « Rejeter » | Ouverture de la modale de confirmation | Modale affichée | Même page (modale) |
+| Clic sur « Confirmer rejet » | Rejet du rattachement | Demande retirée, tableau rechargé | Même page |
+
+**I — États et erreurs**
+| État | Contenu affiché | Actions disponibles |
+|------|-----------------|---------------------|
+| Chargement initial | Squelette du tableau | Aucune |
+| Aucune donnée | « Aucun rattachement » | Bouton « Demander rattachement » visible |
+| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Bouton « Réessayer » |
+| Permission insuffisante | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » |
+
+**J — Données, sécurité et permissions**
+| Attribut | Valeur |
+|----------|--------|
+| Entités manipulées | `group_school_links`, `group_school_links_requests` |
+| Relations | `group_school_links.group_id` → `school_groups.id`, `group_school_links.school_id` → `schools.id` |
+| Données visibles | Rattachements du groupe de l'utilisateur |
+| Données modifiables | Rattachements et demandes (selon rôle) |
+| Permissions de lecture | `group.links.read` |
+| Permissions de demande | `group.links.request` |
+| Permissions de décision | `group.links.decide` |
+| Règles de confidentialité | Rattachements visibles par les membres autorisés du groupe |
+| Contrôles serveur attendus | Vérification de l'authentification, vérification de l'appartenance au groupe, vérification des permissions, consentement du propriétaire école pour l'acceptation |
+| Traçabilité | Écriture dans `audit_logs` avec domaine 'group', action_code 'GROUP_LINK_REQUESTED'/'GROUP_LINK_ACCEPTED'/'GROUP_LINK_REJECTED'/'GROUP_LINK_REVOKED', entité 'group_school_link' |
+
+**K — Tests d'acceptation**
+| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
+|------|----------|-------|------|------|------------------|-----------------|--------------|--------------|
+| K1 | Affichage normal | Utilisateur group_owner connecté | Accès à `/group/links` | Tableau rattachements s'affiche | Tableau avec écoles, statuts, actions | Capture d'écran du tableau | PASS si le tableau s'affiche | FAIL si erreur 403/404 |
+| K2 | Demander rattachement | Utilisateur group_owner connecté | Clic sur « Demander rattachement », remplissage, « Demander » | Demande créée, apparaît dans le tableau | Nouvelle ligne avec statut en_attente | Capture d'écran de la demande | PASS si la demande apparaît | FAIL si erreur de validation |
+| K3 | Accepter rattachement | Utilisateur group_owner connecté | Clic sur « Accepter », « Confirmer » | Rattachement accepté, école active | Statut passé en actif, école dans le groupe | Capture d'écran de l'acceptation | PASS si l'école est rattachée | FAIL si erreur ou refus |
+| K4 | Accès interdit | Utilisateur group_pedagogy | Accès direct à `/group/links` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
+
+---
+
+#### BP-GRP-010 — Journal d'audit groupe (détaillé)
+
+**A — Identité et mission**
+- Identifiant : BP-GRP-010
+- Nom exact : Journal d'audit groupe
+- Route cible : `/group/audit`
+- Route existante : Oui
+- Espace : Groupe
+- Pôle : SEC (Sécurité et traçabilité)
+- Module : SEC-AUD (Audit et preuves)
+- Sous-modules : SEC-AUD-01 (Journal d'audit)
+- Rôles autorisés : group_owner, group_auditor
+- Objectif : Consultation et export du journal d'audit des actions du groupe.
+- Prérequis : Utilisateur authentifié, rôle group_owner ou group_auditor.
+- Point d'entrée : Menu latéral Groupe > Journal d'audit.
+- Point de sortie : Retour au dashboard groupe.
+- Sources : Tables `audit_logs`, `group_memberships`, `schools`.
+- Statut de spécification : DÉTAILLÉ.
+
+**B — Wireframes**
+*Desktop :* Tableau d'audit avec horodatage, utilisateur, action, entité, établissement, statut. Filtres par date, utilisateur, action.
+*Mobile :* Liste d'audit empilée, filtres déroulants.
+
+**C — Composition exacte**
+| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
+|------|-----------|------|----------|------------------------|-------------|
+| C1 | Barre supérieure | Logo + nom du groupe + notifications + profil | Haut | Toujours | — |
+| C2 | Menu latéral | Menu latéral Groupe | Gauche | Toujours | Rôle groupe_owner ou group_auditor |
+| C3 | Titre de page | « Journal d'audit groupe » | Haut | Toujours | — |
+| C4 | Cartes KPI | 3 cartes (Actions auditées, Anomalies, Exports récents) | Sous le titre | Toujours | Rôle autorisé |
+| C5 | Barre de filtres | Date, Utilisateur, Action | Sous les KPI | Toujours | Rôle autorisé |
+| C6 | Tableau d'audit | Liste des actions d'audit | Centre | Toujours | Rôle autorisé |
+
+**D — Boutons et actions**
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
+|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
+| D1 | Exporter audit | Download | Haut droite | Bouton secondaire | group_owner, group_auditor | group.audit.export | Toujours | Données présentes | Téléchargement CSV du journal d'audit | Téléchargement navigateur | Filtres appliqués | Non | Fichier CSV généré | « Export terminé » | « Échec de l'export » | Aucune | Non | audit_logs (GROUP_AUDIT_EXPORTED) | Redirection avec erreur |
+| D2 | Voir détail | Voir | Ligne d'audit | Lien | group_owner, group_auditor | group.audit.read | Toujours | Entrée d'audit existe | Ouverture du détail de l'action | `/group/audit/[id]` | ID de l'entrée | Non | Détail de l'action affiché | — | — | Aucune | Non | audit_logs (GROUP_AUDIT_VIEWED) | Redirection avec erreur |
+
+**E — Formulaires**
+Aucun formulaire sur cette page.
+
+**F — Tableaux et listes**
+**Tableau : Journal d'audit du groupe**
+| Attribut | Valeur |
+|----------|--------|
+| Source fonctionnelle | Table `audit_logs` filtrée par groupe_id |
+| Colonnes | Horodatage, Utilisateur, Action, Entité, Établissement, Statut, Détails |
+| Ordre | Horodatage décroissant |
+| Pagination | Oui, 50 lignes par page |
+| État vide | « Aucune action auditée » |
+
+**G — Modales et panneaux latéraux**
+Aucune modale sur cette page.
+
+**H — Navigation et interactions**
+| Action utilisateur | Traitement | Résultat | Destination |
+|-------------------|------------|----------|-------------|
+| Clic sur « Exporter audit » | Génération du CSV avec filtres | Téléchargement du fichier | Téléchargement navigateur |
+| Clic sur « Voir détail » | Ouverture du détail de l'action | Page détail d'audit | `/group/audit/[id]` |
+| Sélection d'un filtre | Filtrage du tableau | Tableau mis à jour | Même page |
+
+**I — États et erreurs**
+| État | Contenu affiché | Actions disponibles |
+|------|-----------------|---------------------|
+| Chargement initial | Squelette du tableau | Aucune |
+| Aucune donnée | « Aucune action auditée » | Bouton « Exporter audit » masqué |
+| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Bouton « Réessayer » |
+| Permission insuffisante | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » |
+
+**J — Données, sécurité et permissions**
+| Attribut | Valeur |
+|----------|--------|
+| Entités manipulées | `audit_logs` |
+| Relations | `audit_logs.group_id` → `school_groups.id` (optionnel) |
+| Données visibles | Actions d'audit du groupe de l'utilisateur |
+| Données modifiables | Aucune (lecture seule) |
+| Permissions de lecture | `group.audit.read` |
+| Permissions d'export | `group.audit.export` |
+| Règles de confidentialité | Journal d'audit confidentiel, accès réservé aux rôles autorisés |
+| Contrôles serveur attendus | Vérification de l'authentification, vérification du rôle group_owner ou group_auditor |
+| Traçabilité | Écriture dans `audit_logs` avec domaine 'group', action_code 'GROUP_AUDIT_EXPORTED'/'GROUP_AUDIT_VIEWED', entité 'group_audit' |
+
+**K — Tests d'acceptation**
+| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
+|------|----------|-------|------|------|------------------|-----------------|--------------|--------------|
+| K1 | Affichage normal | Utilisateur group_auditor connecté | Accès à `/group/audit` | Tableau d'audit s'affiche | Tableau avec actions, horodatages, statuts | Capture d'écran du tableau | PASS si le tableau s'affiche | FAIL si erreur 403/404 |
+| K2 | Exporter audit | Utilisateur group_auditor connecté | Clic sur « Exporter audit » | Fichier CSV téléchargé | Fichier CSV avec données d'audit filtrées | Fichier CSV téléchargé | PASS si le CSV contient les données | FAIL si fichier vide |
+| K3 | Voir détail | Utilisateur group_owner connecté | Clic sur « Voir détail » (ligne d'audit) | Détail de l'action s'affiche | Page détail avec toutes les informations | Capture d'écran du détail | PASS si le détail s'affiche | FAIL si erreur ou refus |
+| K4 | Accès interdit | Utilisateur group_pedagogy | Accès direct à `/group/audit` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
+
+---
+
+#### BP-GRP-011 — Export CSV groupe (détaillé)
+
+**A — Identité et mission**
+- Identifiant : BP-GRP-011
+- Nom exact : Export CSV groupe
+- Route cible : `/group/export`
+- Route existante : Oui
+- Espace : Groupe
+- Pôle : DOC (Documents et intégrations)
+- Module : DOC-MSS (Échanges Massar)
+- Sous-modules : DOC-MSS-02 (Export agrégé)
+- Rôles autorisés : group_owner, group_director, group_finance, group_pedagogy, group_administration, group_secretary, group_auditor
+- Objectif : Export des données du groupe au format CSV (admissions, finance, pédagogie, RH, audit).
+- Prérequis : Utilisateur authentifié, membre d'un groupe avec l'un des rôles autorisés.
+- Point d'entrée : Menu latéral Groupe > Export CSV.
+- Point de sortie : Téléchargement du fichier CSV.
+- Sources : Toutes les tables du groupe selon le domaine sélectionné.
+- Statut de spécification : DÉTAILLÉ.
+
+**B — Wireframes**
+*Desktop :* Formulaire d'export avec sélection du domaine, période, format, établissements. Bouton « Exporter ». Tableau aperçu des données.
+*Mobile :* Formulaire empilé verticalement, sélecteurs déroulants.
+
+**C — Composition exacte**
+| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
+|------|-----------|------|----------|------------------------|-------------|
+| C1 | Barre supérieure | Logo + nom du groupe + notifications + profil | Haut | Toujours | — |
+| C2 | Menu latéral | Menu latéral Groupe | Gauche | Toujours | Rôle groupe |
+| C3 | Titre de page | « Export CSV groupe » | Haut | Toujours | — |
+| C4 | Formulaire d'export | Sélecteurs de domaine, période, établissements | Centre | Toujours | Rôle autorisé |
+| C5 | Bouton exporter | « Exporter CSV » | Bas droite du formulaire | Toujours | Rôle autorisé |
+| C6 | Tableau aperçu | Aperçu des données à exporter | Sous le formulaire | Toujours | Données présentes |
+
+**D — Boutons et actions**
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
+|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
+| D1 | Exporter CSV | Download | Bas droite | Bouton primaire | group_owner, group_director, group_finance, group_pedagogy, group_administration, group_secretary, group_auditor | group.audit.export | Toujours | Données présentes et domaine sélectionné | Génération du CSV et téléchargement | Téléchargement navigateur | Filtres, domaine, établissements | Non | Fichier CSV généré et téléchargé | « Export terminé » | « Échec de l'export » | Aucune | Non | audit_logs (GROUP_EXPORT_CSV) | Redirection avec erreur |
+| D2 | Aperçu données | Œil | Sous le formulaire | Bouton secondaire | group_owner, group_director, group_finance, group_pedagogy, group_administration, group_secretary, group_auditor | group.audit.read | Toujours | Domaine sélectionné | Affichage de l'aperçu des données | Même page | Domaine, filtres | Non | Tableau aperçu affiché | — | — | Aucune | Non | audit_logs (GROUP_EXPORT_PREVIEW) | Redirection avec erreur |
+
+**E — Formulaires**
+**Formulaire : Configurer l'export**
+| Attribut | Valeur |
+|----------|--------|
+| Identifiant | BP-GRP-011-FORM-001 |
+| Titre | Configurer l'export CSV |
+| Mode | Création |
+| Ordre des champs | Domaine, Période, Établissements, Inclure PII |
+| Sections | Sélection des données, Options d'export |
+| Boutons | Annuler, Exporter CSV |
+| Comportement après soumission | Génération du CSV, téléchargement automatique |
+
+**Champs du formulaire :**
+| ID | Nom technique | Libellé | Type | Position | Obligatoire | Format | Validation | Message d'erreur |
+|----|---------------|---------|------|----------|-------------|--------|------------|------------------|
+| E1 | domain | Domaine * | Select | 1 | Oui | Énuméré | admissions, finance, pedagogy, hr, communication, audit | « Domaine invalide » |
+| E2 | period_start | Date début | Input date | 2 | Non | Date | Doit être <= date fin | « Date début invalide » |
+| E3 | period_end | Date fin | Input date | 3 | Non | Date | Doit être >= date début | « Date fin invalide » |
+| E4 | schools | Établissements | Select multiple | 4 | Non | UUID | Doit exister | « Établissement invalide » |
+| E5 | include_pii | Inclure PII | Checkbox | 5 | Non | Booléen | — | — |
+
+**F — Tableaux et listes**
+**Tableau : Aperçu des données à exporter**
+| Attribut | Valeur |
+|----------|--------|
+| Source fonctionnelle | Requête agrégée selon le domaine sélectionné |
+| Colonnes | Selon le domaine (ex: admissions : élève, établissement, statut, date) |
+| Ordre | Selon le domaine |
+| Pagination | Oui, 10 lignes par page (aperçu uniquement) |
+| État vide | « Aucune donnée à afficher » |
+
+**G — Modales et panneaux latéraux**
+Aucune modale sur cette page.
+
+**H — Navigation et interactions**
+| Action utilisateur | Traitement | Résultat | Destination |
+|-------------------|------------|----------|-------------|
+| Sélection d'un domaine | Mise à jour des champs disponibles | Formulaire mis à jour | Même page |
+| Clic sur « Aperçu données » | Génération de l'aperçu | Tableau aperçu affiché | Même page |
+| Clic sur « Exporter CSV » | Génération et téléchargement du CSV | Fichier téléchargé | Téléchargement navigateur |
+
+**I — États et erreurs**
+| État | Contenu affiché | Actions disponibles |
+|------|-----------------|---------------------|
+| Chargement initial | Squelette du formulaire | Aucune |
+| Aucune donnée | « Aucune donnée à exporter » | Bouton « Exporter CSV » désactivé |
+| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Bouton « Réessayer » |
+| Permission insuffisante | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » |
+
+**J — Données, sécurité et permissions**
+| Attribut | Valeur |
+|----------|--------|
+| Entités manipulées | Toutes les tables du groupe selon le domaine |
+| Relations | Selon le domaine sélectionné |
+| Données visibles | Données du groupe de l'utilisateur (sans PII si option décochée) |
+| Données modifiables | Aucune (export uniquement) |
+| Permissions de lecture | `group.audit.read` (pour l'export) |
+| Règles de confidentialité | Export sans PII par défaut, option PII réservée aux rôles autorisés |
+| Contrôles serveur attendus | Vérification de l'authentification, vérification de l'appartenance au groupe, vérification des permissions, limitation de la taille de l'export |
+| Traçabilité | Écriture dans `audit_logs` avec domaine 'group', action_code 'GROUP_EXPORT_CSV', entité 'group_export' |
+
+**K — Tests d'acceptation**
+| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
+|------|----------|-------|------|------|------------------|-----------------|--------------|--------------|
+| K1 | Affichage normal | Utilisateur groupe connecté | Accès à `/group/export` | Formulaire d'export s'affiche | Formulaire avec sélecteurs, bouton exporter | Capture d'écran du formulaire | PASS si le formulaire s'affiche | FAIL si erreur 403/404 |
+| K2 | Exporter CSV | Utilisateur groupe connecté | Sélection du domaine, « Exporter CSV » | Fichier CSV téléchargé | Fichier CSV avec données du domaine | Fichier CSV téléchargé | PASS si le CSV contient les données | FAIL si fichier vide |
+| K3 | Aperçu données | Utilisateur groupe connecté | Sélection du domaine, « Aperçu données » | Tableau aperçu affiché | Tableau avec un échantillon de données | Capture d'écran de l'aperçu | PASS si l'aperçu s'affiche | FAIL si erreur |
+| K4 | Accès interdit | Utilisateur sans rôle groupe | Accès direct à `/group/export` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
+
+---
+
 #### Espace Établissement (`/school`)
 
 | ID | Écran | Route | Rôle | Module | Sous-module | Parcours |
