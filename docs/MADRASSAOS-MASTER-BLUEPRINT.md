@@ -15894,7 +15894,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module DOC-DMS-01 
 | ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | BP-SCH-020-D01 | + Nouveau tarif | Plus | Haut droite | Primaire | `finance`, `owner` | `school.fees.create` | Permission création | Année ouverte | Ouvre modale G1 | Modale `BP-SCH-020-MODAL-001` | Aucune | Non | « Tarif créé » | `FEE_CREATED` | BP-SCH-020-K02 |
-| BP-SCH-020-D03 | Modifier | — | Zone actions / ligne | Secondaire | `owner` | `school.fees.update` | Si permission | Si administrable | Exécute l’action avec contrôle serveur | Même page / modale | ID | Oui si sensible | « Action effectuée » | `audit_logs` | BP-SCH-020-K02 |
+| BP-SCH-020-D03 | Modifier | — | Zone actions / ligne | Secondaire | `owner` | `school.fees.update` | Si permission | Si administrable | Exécute l’action avec contrôle serveur | BP-SCH-020-MODAL-001 en mode modification, préremplie | ID du tarif | Non à l’ouverture | « Tarif modifié » après enregistrement | `audit_logs` | BP-SCH-020-K02 |
 
 **E — Formulaires**
 **Formulaire `BP-SCH-020-FORM-001`** — création/modification dans le périmètre de `fee_structures` (sous-module FIN-FEE-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
@@ -15903,12 +15903,11 @@ Action propre éventuelle (« filtre » uniquement si le sous-module DOC-DMS-01 
 |----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
 | E1 | Libellé | `label` | Libellé | Input texte | Texte | 1 | Saisir libellé | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité fee_structures (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-FEE-01 et invariants de l’entité | « Libellé : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `fee_structures.label` |
 | E2 | Montant (centimes, MAD) | `amount_cents` | Montant (centimes, MAD) | Décimal | Texte | 2 | Saisir montant (centimes, MAD) | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité fee_structures (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-FEE-01 et invariants de l’entité | « Montant (centimes, MAD) : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `fee_structures.amount_cents` |
-| E3 | Périodicité | `periodicity` | Périodicité | Texte | Texte | 3 | Saisir périodicité | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité fee_structures (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-FEE-01 et invariants de l’entité | « Périodicité : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `fee_structures.periodicity` |
 | E4 | Statut | `status` | Statut | Select | Texte | 4 | Saisir statut | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité fee_structures (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-FEE-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `fee_structures.status` |
 | E5 | Catégorie | `category` | Catégorie | Select | Énuméré | 5 | Sélectionner une catégorie | `tuition` | Oui | Oui | Valeurs fermées | `tuition`, `registration`, `transport`, `canteen`, `other` | Libellés de la grille | — | Toujours visible ; activée si création autorisée | Sélection requise | Valeur dans la liste fermée, revérifiée serveur | « Catégorie invalide » | Minuscules, aucune transformation | — | `school.fees.create` / `school.fees.update` `[CIBLE]` | `fee_structures.category` (extension cible de l’entité, section 17) |
 | E6 | Niveau | `level_id` | Niveau | Select | UUID | 6 | Tous les niveaux | Vide (= tous niveaux) | Non | Oui | Référence valide | Niveaux de l’année scolaire | Table `school_levels` du périmètre | Dépend de l’année scolaire filtrée | Visible si la grille est par niveau | Si renseigné : niveau existant dans l’année | « Niveau invalide » | Aucune | — | `school.fees.create` / `school.fees.update` `[CIBLE]` | `fee_structures.level_id` (extension cible) |
 | E7 | Année scolaire | `academic_year_id` | Année scolaire | Select | UUID | 7 | Année courante | Année active | Oui | Oui avant clôture de l’année | Référence valide | Années de l’établissement | Table `academic_years` | Dépend du périmètre école | Toujours visible | Année existante et non clôturée pour une création | « Année scolaire invalide ou clôturée » | Aucune | — | `school.fees.create` `[CIBLE]` | `fee_structures.academic_year_id` |
-| E8 | Fréquence | `frequency` | Périodicité détaillée | Select | Énuméré | 8 | Mensuelle | `monthly` | Oui | Oui | Valeurs fermées | `monthly`, `trimester`, `annual`, `one_time` | Libellés de la grille | — | Visible si la catégorie l’exige | Cohérence catégorie/fréquence revérifiée serveur | « Fréquence invalide » | Minuscules | — | `school.fees.create` / `school.fees.update` `[CIBLE]` | `fee_structures.periodicity` |
+| E8 | Périodicité | `periodicity` | Périodicité | Select | Énuméré | 8 | Mensuelle | `monthly` | Oui | Oui | Valeurs fermées | `monthly`, `trimester`, `annual`, `one_time` | Libellés de la grille | — | Visible si la catégorie l’exige | Cohérence catégorie/fréquence revérifiée serveur | « Fréquence invalide » | Minuscules | — | `school.fees.create` / `school.fees.update` `[CIBLE]` | `fee_structures.periodicity` |
 
 Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
 Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-FEE-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
@@ -15920,7 +15919,7 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-F
 |----------|---------|
 | ID / objectif | `BP-SCH-020-TABLE-001` — afficher les données de « Tarifs et frais scolaires (détaillé) » dans le périmètre du rôle |
 | Source | `fee_structures` (section 17), jointures du sous-module FIN-FEE-01, scopée RLS (école/groupe/enfant/classe selon le rôle) |
-| Colonnes exactes (ordre) | `label`, `amount_cents`, `periodicity`, `status` + actions de ligne (section D) |
+| Colonnes exactes (ordre) | `label`, `category`, `level_id`, `amount_cents`, `periodicity` + actions de ligne (section D) |
 | Largeurs relatives | Libellé principal 25 %, autres colonnes 12–18 %, actions ≤ 15 % |
 | Formats | Dates JJ/MM/AAAA ; montants MAD 2 décimales si financiers ; statuts en badges libellés ; valeur nulle « — » ; aucun HTML non échappé |
 | Tri autorisé | Colonnes date/libellé/montant/statut ; tri initial : plus récent/modifié d’abord |
@@ -15941,19 +15940,36 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-F
 *Wireframe desktop :*
 ```text
 ┌──────────────────────────────────────────┐
-│ Tarifs et frais scolaires (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Libellé
-│ Montant (centimes, MAD)
-│ Périodicité
-│ Statut
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
+│ Nouveau tarif / Modifier le tarif    [X] │
+│ Libellé *          [___________________] │
+│ Montant MAD *      [___________________] │
+│ Statut             [_________________▼] │
+│ Catégorie *        [_________________▼] │
+│ Niveau             [Tous             ▼] │
+│ Année scolaire *   [_________________▼] │
+│ Périodicité *      [_________________▼] │
+│ Messages de validation                   │
+│             [Annuler] [Enregistrer]      │
 └──────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Libellé; Montant (centimes, MAD); Périodicité; Statut), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
+*Wireframe mobile :*
+```text
+┌──────────────────────────────┐
+│ Nouveau / Modifier       [X] │
+│ Libellé *                    │
+│ [__________________________] │
+│ Montant MAD *                │
+│ [__________________________] │
+│ Statut [__________________▼] │
+│ Catégorie * [_____________▼] │
+│ Niveau [Tous______________▼] │
+│ Année * [_________________▼] │
+│ Périodicité * [___________▼] │
+│ Messages de validation       │
+│ [Annuler] [Enregistrer]       │
+└──────────────────────────────┘
+```
+
 Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
 
 **H — Navigation et enchaînements**
