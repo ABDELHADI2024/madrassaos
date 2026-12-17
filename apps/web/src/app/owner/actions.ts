@@ -137,3 +137,78 @@ export async function reactivateMember(formData: FormData) {
   revalidatePath('/owner/members');
   redirect('/owner/members?saved=reactivated');
 }
+
+export async function upsertResponsibility(formData: FormData) {
+  const { db, school } = await requireOwnerContext();
+  const responsibilityCode = field(formData, 'responsibility_code');
+  const roleCode = field(formData, 'role_code');
+
+  if (responsibilityCode.length < 2 || roleCode.length < 2) {
+    redirect('/owner/governance?error=INVALID_RESPONSIBILITY');
+  }
+
+  const { data: role } = await db
+    .from('school_roles')
+    .select('id')
+    .eq('school_id', school.id)
+    .eq('code', roleCode)
+    .maybeSingle();
+
+  if (!role) {
+    redirect('/owner/governance?error=ROLE_NOT_FOUND');
+  }
+
+  const { error } = await db
+    .from('v4_school_responsibilities')
+    .upsert(
+      {
+        school_id: school.id,
+        responsibility_code: responsibilityCode,
+        role_code: roleCode,
+        created_by: school.owner_user_id,
+      },
+      { onConflict: 'school_id,responsibility_code,role_code' }
+    );
+
+  if (error) {
+    redirect('/owner/governance?error=' + encodeURIComponent(error.message));
+  }
+
+  revalidatePath('/owner/governance');
+  redirect('/owner/governance?saved=responsibility');
+}
+
+export async function upsertDelegation(formData: FormData) {
+  const { db, school, user } = await requireOwnerContext();
+  const delegateUserId = field(formData, 'delegate_user_id');
+  const reason = field(formData, 'reason');
+  const status = field(formData, 'status') || 'pending';
+  const startsAt = field(formData, 'starts_at') || new Date().toISOString();
+  const endsAt = field(formData, 'ends_at') || null;
+  const permissions = field(formData, 'permissions') || '[]';
+
+  if (!z.string().uuid().safeParse(delegateUserId).success || reason.length < 2) {
+    redirect('/owner/governance?error=INVALID_DELEGATION');
+  }
+
+  const { error } = await db
+    .from('delegations')
+    .insert({
+      school_id: school.id,
+      delegator_user_id: user.id,
+      delegate_user_id: delegateUserId,
+      granted_permissions: JSON.parse(permissions),
+      starts_at: startsAt,
+      ends_at: endsAt,
+      status: status,
+      reason: reason,
+      created_at: new Date().toISOString(),
+    });
+
+  if (error) {
+    redirect('/owner/governance?error=' + encodeURIComponent(error.message));
+  }
+
+  revalidatePath('/owner/governance');
+  redirect('/owner/governance?saved=delegation');
+}
