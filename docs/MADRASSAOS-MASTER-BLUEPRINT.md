@@ -35638,6 +35638,3698 @@ Cette section détaille chacun des 244 sous-modules avec :
 
 ---
 
+### 12.9 Sous-modules complémentaires détaillés (MISSION 03 — couverture individuelle des 244)
+Chaque entrée ci-dessous complète la section 12 pour les sous-modules qui n'avaient qu'une mention d'inventaire. Format identique à 12.2–12.8 : objectif, rôles, écran(s) BP réel(s), actions, permissions, données, dépendances, circuit, critères d'acceptation, état actuel (CSV), cible et écart.
+
+**GOV-NOM-01 — Nomination des responsables**
+- Objectif : Nomination des responsables — supporter le parcours métier du sous-module GOV-NOM-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : group_owner
+- Rôles lecteurs : group_owner
+- Rôles modificateurs : group_owner (uniquement via les permissions d'écriture de la fiche BP-GRP-008)
+- Rôles validateurs : selon la fiche BP-GRP-008, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/group/members` — fiche(s) A–K : BP-GRP-008
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-GRP-008 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-GRP-008 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-NOM ; écran BP-GRP-008 ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-GRP-008 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-GRP-008).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**GOV-NOM-02 — Délégations temporaires**
+- Objectif : Délégations temporaires — supporter le parcours métier du sous-module GOV-NOM-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-030)
+- Rôles validateurs : selon la fiche BP-SCH-030, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/school/governance/delegations` — fiche(s) A–K : BP-SCH-030
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-030 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-030 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-NOM ; écran BP-SCH-030 ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-030 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-030).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**GOV-NOM-03 — Révocation et expiration**
+- Objectif : Révocation et expiration — supporter le parcours métier du sous-module GOV-NOM-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-030)
+- Rôles validateurs : selon la fiche BP-SCH-030, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/school/governance/delegations` — fiche(s) A–K : BP-SCH-030
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-030 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-030 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-NOM ; écran BP-SCH-030 ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-030 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-030).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**GOV-NOM-04 — Suppléances**
+- Objectif : Suppléances — supporter le parcours métier du sous-module GOV-NOM-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-030)
+- Rôles validateurs : selon la fiche BP-SCH-030, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/school/governance/delegations` — fiche(s) A–K : BP-SCH-030
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-030 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-030 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-NOM ; écran BP-SCH-030 ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-030 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-030).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**GOV-APR-01 — Catalogue des permissions**
+- Objectif : Catalogue des permissions — supporter le parcours métier du sous-module GOV-APR-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, group_administration, group_auditor, group_director, group_finance, group_owner, group_pedagogy, group_secretary, owner, school_admin
+- Rôles lecteurs : director, group_administration, group_auditor, group_director, group_finance, group_owner, group_pedagogy, group_secretary, owner, school_admin
+- Rôles modificateurs : director, group_administration, group_auditor, group_director, group_finance, group_owner, group_pedagogy, group_secretary, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-GRP-007)
+- Rôles validateurs : selon la fiche BP-GRP-007, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/group/policies`, `/school/governance/approvals`, `/school/governance/features` — fiche(s) A–K : BP-GRP-007, BP-SCH-028, BP-SCH-031
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-GRP-007 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-GRP-007 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-APR ; écran BP-GRP-007, BP-SCH-028, BP-SCH-031 ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-GRP-007 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-GRP-007).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**GOV-APR-02 — Politiques d'approbation**
+- Objectif : Politiques d'approbation — supporter le parcours métier du sous-module GOV-APR-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-028)
+- Rôles validateurs : selon la fiche BP-SCH-028, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/school/governance/approvals` — fiche(s) A–K : BP-SCH-028
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-028 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-028 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-APR ; écran BP-SCH-028 ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-028 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-028).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**GOV-APR-03 — Séparation des tâches**
+- Objectif : Séparation des tâches — supporter le parcours métier du sous-module GOV-APR-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-034)
+- Rôles validateurs : selon la fiche BP-SCH-034, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/school/governance/permissions` — fiche(s) A–K : BP-SCH-034
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-034 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-034 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-APR ; écran BP-SCH-034 ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-034 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-034).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**GOV-APR-04 — Seuils et exceptions**
+- Objectif : Seuils et exceptions — supporter le parcours métier du sous-module GOV-APR-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-028)
+- Rôles validateurs : selon la fiche BP-SCH-028, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/school/governance/approvals` — fiche(s) A–K : BP-SCH-028
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-028 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-028 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-APR ; écran BP-SCH-028 ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-028 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-028).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**GOV-APR-05 — Demandes en attente**
+- Objectif : Demandes en attente — supporter le parcours métier du sous-module GOV-APR-05 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-028)
+- Rôles validateurs : selon la fiche BP-SCH-028, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/school/governance/approvals` — fiche(s) A–K : BP-SCH-028
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-028 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-028 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-APR ; écran BP-SCH-028 ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-028 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-028).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**GOV-EST-01 — Fiche école et identité visuelle**
+- Objectif : Fiche école et identité visuelle — supporter le parcours métier du sous-module GOV-EST-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin, super_admin
+- Rôles lecteurs : director, owner, school_admin, super_admin
+- Rôles modificateurs : director, owner, school_admin, super_admin (uniquement via les permissions d'écriture de la fiche BP-SA1-002)
+- Rôles validateurs : selon la fiche BP-SA1-002, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-01)
+- Écran principal : `/platform/prospects`, `/platform/prospects/[id]`, `/platform/agreements`, `/platform/agreements/[id]`, `/platform/subscriptions`, `/platform/subscriptions/[id]`, `/platform/offers`, `/platform/offers/[id]`, `/platform/settings`, `/platform/schools`, `/platform/schools/[id]`, `/platform/schools/[id]`, `/platform/schools/[id]`, `/platform/schools/[id]`, `/platform/schools/[id]`, `/platform/schools/create`, `/platform/schools/create/wizard`, `/platform/schools/[id]/modules`, `/school/catalog`, `/school/settings/branding` — fiche(s) A–K : BP-SA1-002, BP-SA1-003, BP-SA1-004, BP-SA1-005, BP-SA1-006, BP-SA1-007, BP-SA1-011, BP-SA1-012, BP-SA1-015, BP-SA2-001, BP-SA2-002, BP-SA2-003, BP-SA2-004, BP-SA2-005, BP-SA2-006, BP-SA2-009, BP-SA2-010, BP-SA2-012, BP-SCH-013, BP-SCH-056
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-01, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SA1-002 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SA1-002 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-EST ; écran BP-SA1-002, BP-SA1-003, BP-SA1-004, BP-SA1-005, BP-SA1-006, BP-SA1-007, BP-SA1-011, BP-SA1-012, BP-SA1-015, BP-SA2-001, BP-SA2-002, BP-SA2-003, BP-SA2-004, BP-SA2-005, BP-SA2-006, BP-SA2-009, BP-SA2-010, BP-SA2-012, BP-SCH-013, BP-SCH-056 ; circuit CIRC-01.
+- Circuit : CIRC-01 (section 16).
+- Critères d'acceptation : l'écran BP-SA1-002 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SA1-002).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**GOV-EST-02 — Sites et bâtiments**
+- Objectif : Sites et bâtiments — supporter le parcours métier du sous-module GOV-EST-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-051)
+- Rôles validateurs : selon la fiche BP-SCH-051, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-01)
+- Écran principal : `/school/logistics/facilities` — fiche(s) A–K : BP-SCH-051
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-01, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-051 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-051 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-EST ; écran BP-SCH-051 ; circuit CIRC-01.
+- Circuit : CIRC-01 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-051 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-051).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**GOV-EST-03 — Cycles et niveaux**
+- Objectif : Cycles et niveaux — supporter le parcours métier du sous-module GOV-EST-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-008)
+- Rôles validateurs : selon la fiche BP-SCH-008, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-01)
+- Écran principal : `/school/academics/years` — fiche(s) A–K : BP-SCH-008
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-01, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-008 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-008 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-EST ; écran BP-SCH-008 ; circuit CIRC-01.
+- Circuit : CIRC-01 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-008 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-008).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**GOV-EST-04 — Calendrier et années scolaires**
+- Objectif : Calendrier et années scolaires — supporter le parcours métier du sous-module GOV-EST-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-060)
+- Rôles validateurs : selon la fiche BP-SCH-060, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-01)
+- Écran principal : `/school/year-transition` — fiche(s) A–K : BP-SCH-060
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-01, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-060 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-060 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-EST ; écran BP-SCH-060 ; circuit CIRC-01.
+- Circuit : CIRC-01 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-060 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-060).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**GOV-EST-05 — Assistant de rentrée**
+- Objectif : Assistant de rentrée — supporter le parcours métier du sous-module GOV-EST-05 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : super_admin
+- Rôles lecteurs : super_admin
+- Rôles modificateurs : super_admin (uniquement via les permissions d'écriture de la fiche BP-SA1-002)
+- Rôles validateurs : selon la fiche BP-SA1-002, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-01)
+- Écran principal : `/platform/prospects` — fiche(s) A–K : BP-SA1-002
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-01, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SA1-002 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SA1-002 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-EST ; écran BP-SA1-002 ; circuit CIRC-01.
+- Circuit : CIRC-01 (section 16).
+- Critères d'acceptation : l'écran BP-SA1-002 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SA1-002).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**GOV-GRP-01 — Établissements du groupe**
+- Objectif : Établissements du groupe — supporter le parcours métier du sous-module GOV-GRP-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : group_auditor, group_director, group_owner
+- Rôles lecteurs : group_auditor, group_director, group_owner
+- Rôles modificateurs : group_auditor, group_director, group_owner (uniquement via les permissions d'écriture de la fiche BP-GRP-009)
+- Rôles validateurs : selon la fiche BP-GRP-009, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/group/links` — fiche(s) A–K : BP-GRP-009
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-GRP-009 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-GRP-009 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-GRP ; écran BP-GRP-009 ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-GRP-009 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-GRP-009).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**GOV-GRP-02 — Politiques communes**
+- Objectif : Politiques communes — supporter le parcours métier du sous-module GOV-GRP-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : group_administration, group_auditor, group_director, group_finance, group_owner, group_pedagogy, group_secretary
+- Rôles lecteurs : group_administration, group_auditor, group_director, group_finance, group_owner, group_pedagogy, group_secretary
+- Rôles modificateurs : group_administration, group_auditor, group_director, group_finance, group_owner, group_pedagogy, group_secretary (uniquement via les permissions d'écriture de la fiche BP-GRP-007)
+- Rôles validateurs : selon la fiche BP-GRP-007, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/group/policies` — fiche(s) A–K : BP-GRP-007
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-GRP-007 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-GRP-007 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-GRP ; écran BP-GRP-007 ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-GRP-007 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-GRP-007).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**GOV-GRP-03 — Autonomie locale**
+- Objectif : Autonomie locale — supporter le parcours métier du sous-module GOV-GRP-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : group_administration, group_auditor, group_director, group_finance, group_owner, group_pedagogy, group_secretary
+- Rôles lecteurs : group_administration, group_auditor, group_director, group_finance, group_owner, group_pedagogy, group_secretary
+- Rôles modificateurs : group_administration, group_auditor, group_director, group_finance, group_owner, group_pedagogy, group_secretary (uniquement via les permissions d'écriture de la fiche BP-GRP-007)
+- Rôles validateurs : selon la fiche BP-GRP-007, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/group/policies` — fiche(s) A–K : BP-GRP-007
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-GRP-007 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-GRP-007 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-GRP ; écran BP-GRP-007 ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-GRP-007 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-GRP-007).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**GOV-GRP-04 — Validations inter-établissements**
+- Objectif : Validations inter-établissements — supporter le parcours métier du sous-module GOV-GRP-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : group_auditor, group_director, group_owner
+- Rôles lecteurs : group_auditor, group_director, group_owner
+- Rôles modificateurs : group_auditor, group_director, group_owner (uniquement via les permissions d'écriture de la fiche BP-GRP-009)
+- Rôles validateurs : selon la fiche BP-GRP-009, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/group/links` — fiche(s) A–K : BP-GRP-009
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-GRP-009 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-GRP-009 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-GRP ; écran BP-GRP-009 ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-GRP-009 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-GRP-009).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**GOV-TSK-01 — Tâches manuelles et automatiques**
+- Objectif : Tâches manuelles et automatiques — supporter le parcours métier du sous-module GOV-TSK-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : admissions, communication, director, hr, owner, school_admin, secretary, staff, student, teacher
+- Rôles lecteurs : admissions, communication, director, hr, owner, school_admin, secretary, staff, student, teacher
+- Rôles modificateurs : admissions, communication, director, hr, owner, school_admin, secretary, staff, student, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-017)
+- Rôles validateurs : selon la fiche BP-SCH-017, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-05)
+- Écran principal : `/school/communication/tasks`, `/school/tasks`, `/school/workspace`, `/portal/student/requests` — fiche(s) A–K : BP-SCH-017, BP-SCH-058, BP-SCH-059, BP-STU-015
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-05, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-017 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-017 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-TSK ; écran BP-SCH-017, BP-SCH-058, BP-SCH-059, BP-STU-015 ; circuit CIRC-05.
+- Circuit : CIRC-05 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-017 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-017).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**GOV-TSK-02 — Échéances et escalades**
+- Objectif : Échéances et escalades — supporter le parcours métier du sous-module GOV-TSK-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin, teacher
+- Rôles lecteurs : director, owner, school_admin, teacher
+- Rôles modificateurs : director, owner, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-058)
+- Rôles validateurs : selon la fiche BP-SCH-058, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-05)
+- Écran principal : `/school/tasks` — fiche(s) A–K : BP-SCH-058
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-05, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-058 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-058 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-TSK ; écran BP-SCH-058 ; circuit CIRC-05.
+- Circuit : CIRC-05 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-058 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-058).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**GOV-TSK-03 — Workflows configurables**
+- Objectif : Workflows configurables — supporter le parcours métier du sous-module GOV-TSK-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-038)
+- Rôles validateurs : selon la fiche BP-SCH-038, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-05)
+- Écran principal : `/school/governance/workflows` — fiche(s) A–K : BP-SCH-038
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-05, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-038 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-038 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-TSK ; écran BP-SCH-038 ; circuit CIRC-05.
+- Circuit : CIRC-05 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-038 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-038).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**GOV-TSK-04 — Notifications de responsabilité**
+- Objectif : Notifications de responsabilité — supporter le parcours métier du sous-module GOV-TSK-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : admissions, communication, director, hr, owner, school_admin, secretary, teacher
+- Rôles lecteurs : admissions, communication, director, hr, owner, school_admin, secretary, teacher
+- Rôles modificateurs : admissions, communication, director, hr, owner, school_admin, secretary, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-014)
+- Rôles validateurs : selon la fiche BP-SCH-014, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-05)
+- Écran principal : `/school/communication` — fiche(s) A–K : BP-SCH-014
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-05, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-014 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-014 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent GOV-TSK ; écran BP-SCH-014 ; circuit CIRC-05.
+- Circuit : CIRC-05 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-014 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-014).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-STU-01 — Dossier élève**
+- Objectif : Dossier élève — supporter le parcours métier du sous-module PED-STU-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : admissions, director, owner, parent, pedagogic_director, school_admin, secretary, teacher
+- Rôles lecteurs : admissions, director, owner, parent, pedagogic_director, school_admin, secretary, teacher
+- Rôles modificateurs : admissions, director, owner, parent, pedagogic_director, school_admin, secretary, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-057)
+- Rôles validateurs : selon la fiche BP-SCH-057, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-02)
+- Écran principal : `/school/students`, `/portal/parent/children` — fiche(s) A–K : BP-SCH-057, BP-PAR-002
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-02, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-057 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-057 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-STU ; écran BP-SCH-057, BP-PAR-002 ; circuit CIRC-02.
+- Circuit : CIRC-02 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-057 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-057).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-STU-02 — Responsables légaux**
+- Objectif : Responsables légaux — supporter le parcours métier du sous-module PED-STU-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : admissions, director, owner, pedagogic_director, school_admin, secretary, teacher
+- Rôles lecteurs : admissions, director, owner, pedagogic_director, school_admin, secretary, teacher
+- Rôles modificateurs : admissions, director, owner, pedagogic_director, school_admin, secretary, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-057)
+- Rôles validateurs : selon la fiche BP-SCH-057, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-02)
+- Écran principal : `/school/students` — fiche(s) A–K : BP-SCH-057
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-02, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-057 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-057 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-STU ; écran BP-SCH-057 ; circuit CIRC-02.
+- Circuit : CIRC-02 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-057 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-057).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-STU-03 — Contacts et autorisations de sortie**
+- Objectif : Contacts et autorisations de sortie — supporter le parcours métier du sous-module PED-STU-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : admissions, director, owner, pedagogic_director, school_admin, secretary, teacher
+- Rôles lecteurs : admissions, director, owner, pedagogic_director, school_admin, secretary, teacher
+- Rôles modificateurs : admissions, director, owner, pedagogic_director, school_admin, secretary, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-057)
+- Rôles validateurs : selon la fiche BP-SCH-057, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-02)
+- Écran principal : `/school/students` — fiche(s) A–K : BP-SCH-057
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-02, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-057 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-057 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-STU ; écran BP-SCH-057 ; circuit CIRC-02.
+- Circuit : CIRC-02 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-057 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-057).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-STU-04 — Relations fratrie**
+- Objectif : Relations fratrie — supporter le parcours métier du sous-module PED-STU-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : admissions, director, owner, pedagogic_director, school_admin, secretary, teacher
+- Rôles lecteurs : admissions, director, owner, pedagogic_director, school_admin, secretary, teacher
+- Rôles modificateurs : admissions, director, owner, pedagogic_director, school_admin, secretary, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-057)
+- Rôles validateurs : selon la fiche BP-SCH-057, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-02)
+- Écran principal : `/school/students` — fiche(s) A–K : BP-SCH-057
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-02, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-057 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-057 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-STU ; écran BP-SCH-057 ; circuit CIRC-02.
+- Circuit : CIRC-02 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-057 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-057).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-STU-05 — Transferts sécurisés**
+- Objectif : Transferts sécurisés — supporter le parcours métier du sous-module PED-STU-05 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : admissions, director, owner, pedagogic_director, school_admin, secretary, teacher
+- Rôles lecteurs : admissions, director, owner, pedagogic_director, school_admin, secretary, teacher
+- Rôles modificateurs : admissions, director, owner, pedagogic_director, school_admin, secretary, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-057)
+- Rôles validateurs : selon la fiche BP-SCH-057, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-02)
+- Écran principal : `/school/students` — fiche(s) A–K : BP-SCH-057
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-02, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-057 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-057 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-STU ; écran BP-SCH-057 ; circuit CIRC-02.
+- Circuit : CIRC-02 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-057 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-057).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-STU-06 — Consentements**
+- Objectif : Consentements — supporter le parcours métier du sous-module PED-STU-06 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : admissions, director, owner, pedagogic_director, school_admin, secretary, teacher
+- Rôles lecteurs : admissions, director, owner, pedagogic_director, school_admin, secretary, teacher
+- Rôles modificateurs : admissions, director, owner, pedagogic_director, school_admin, secretary, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-057)
+- Rôles validateurs : selon la fiche BP-SCH-057, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-02)
+- Écran principal : `/school/students` — fiche(s) A–K : BP-SCH-057
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-02, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-057 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-057 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-STU ; écran BP-SCH-057 ; circuit CIRC-02.
+- Circuit : CIRC-02 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-057 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-057).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-CLS-01 — Niveaux et filières**
+- Objectif : Niveaux et filières — supporter le parcours métier du sous-module PED-CLS-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-002)
+- Rôles validateurs : selon la fiche BP-SCH-002, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-03)
+- Écran principal : `/school/academics/classes` — fiche(s) A–K : BP-SCH-002
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-03, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-002 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-002 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-CLS ; écran BP-SCH-002 ; circuit CIRC-03.
+- Circuit : CIRC-03 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-002 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-002).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-CLS-02 — Classes et groupes**
+- Objectif : Classes et groupes — supporter le parcours métier du sous-module PED-CLS-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-002)
+- Rôles validateurs : selon la fiche BP-SCH-002, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-03)
+- Écran principal : `/school/academics/classes`, `/portal/teacher/agenda` — fiche(s) A–K : BP-SCH-002, BP-PRT-002
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-03, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-002 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-002 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-CLS ; écran BP-SCH-002, BP-PRT-002 ; circuit CIRC-03.
+- Circuit : CIRC-03 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-002 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-002).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-CLS-03 — Affectation des élèves**
+- Objectif : Affectation des élèves — supporter le parcours métier du sous-module PED-CLS-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-002)
+- Rôles validateurs : selon la fiche BP-SCH-002, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-03)
+- Écran principal : `/school/academics/classes` — fiche(s) A–K : BP-SCH-002
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-03, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-002 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-002 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-CLS ; écran BP-SCH-002 ; circuit CIRC-03.
+- Circuit : CIRC-03 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-002 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-002).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-CLS-04 — Passage et redoublement**
+- Objectif : Passage et redoublement — supporter le parcours métier du sous-module PED-CLS-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-002)
+- Rôles validateurs : selon la fiche BP-SCH-002, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-03)
+- Écran principal : `/school/academics/classes` — fiche(s) A–K : BP-SCH-002
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-03, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-002 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-002 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-CLS ; écran BP-SCH-002 ; circuit CIRC-03.
+- Circuit : CIRC-03 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-002 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-002).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-CLS-05 — Changement de classe**
+- Objectif : Changement de classe — supporter le parcours métier du sous-module PED-CLS-05 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-002)
+- Rôles validateurs : selon la fiche BP-SCH-002, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-03)
+- Écran principal : `/school/academics/classes` — fiche(s) A–K : BP-SCH-002
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-03, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-002 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-002 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-CLS ; écran BP-SCH-002 ; circuit CIRC-03.
+- Circuit : CIRC-03 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-002 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-002).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-CUR-01 — Référentiels par pays**
+- Objectif : Référentiels par pays — supporter le parcours métier du sous-module PED-CUR-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-003)
+- Rôles validateurs : selon la fiche BP-SCH-003, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-03)
+- Écran principal : `/school/academics/subjects` — fiche(s) A–K : BP-SCH-003
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-03, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-003 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-003 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-CUR ; écran BP-SCH-003 ; circuit CIRC-03.
+- Circuit : CIRC-03 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-003 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-003).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-CUR-02 — Matières et coefficients**
+- Objectif : Matières et coefficients — supporter le parcours métier du sous-module PED-CUR-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, student, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, student, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, student, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-003)
+- Rôles validateurs : selon la fiche BP-SCH-003, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-03)
+- Écran principal : `/school/academics/subjects`, `/portal/student/subjects` — fiche(s) A–K : BP-SCH-003, BP-STU-002
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-03, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-003 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-003 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-CUR ; écran BP-SCH-003, BP-STU-002 ; circuit CIRC-03.
+- Circuit : CIRC-03 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-003 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-003).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-CUR-03 — Progressions pédagogiques**
+- Objectif : Progressions pédagogiques — supporter le parcours métier du sous-module PED-CUR-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-004)
+- Rôles validateurs : selon la fiche BP-SCH-004, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-03)
+- Écran principal : `/school/academics/programs` — fiche(s) A–K : BP-SCH-004
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-03, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-004 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-004 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-CUR ; écran BP-SCH-004 ; circuit CIRC-03.
+- Circuit : CIRC-03 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-004 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-004).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-CUR-04 — Objectifs d'apprentissage**
+- Objectif : Objectifs d'apprentissage — supporter le parcours métier du sous-module PED-CUR-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-004)
+- Rôles validateurs : selon la fiche BP-SCH-004, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-03)
+- Écran principal : `/school/academics/programs` — fiche(s) A–K : BP-SCH-004
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-03, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-004 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-004 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-CUR ; écran BP-SCH-004 ; circuit CIRC-03.
+- Circuit : CIRC-03 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-004 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-004).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-TIM-01 — Créneaux et calendriers**
+- Objectif : Créneaux et calendriers — supporter le parcours métier du sous-module PED-TIM-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, parent, pedagogic_director, school_admin, student, teacher
+- Rôles lecteurs : director, owner, parent, pedagogic_director, school_admin, student, teacher
+- Rôles modificateurs : director, owner, parent, pedagogic_director, school_admin, student, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-007)
+- Rôles validateurs : selon la fiche BP-SCH-007, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-04)
+- Écran principal : `/school/academics/timetable`, `/portal/teacher/timetable`, `/portal/parent/timetable`, `/portal/student/timetable` — fiche(s) A–K : BP-SCH-007, BP-PRT-003, BP-PAR-019, BP-STU-003
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-04, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-007 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-007 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-TIM ; écran BP-SCH-007, BP-PRT-003, BP-PAR-019, BP-STU-003 ; circuit CIRC-04.
+- Circuit : CIRC-04 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-007 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-007).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-TIM-02 — Salles et ressources**
+- Objectif : Salles et ressources — supporter le parcours métier du sous-module PED-TIM-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-007)
+- Rôles validateurs : selon la fiche BP-SCH-007, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-04)
+- Écran principal : `/school/academics/timetable` — fiche(s) A–K : BP-SCH-007
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-04, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-007 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-007 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-TIM ; écran BP-SCH-007 ; circuit CIRC-04.
+- Circuit : CIRC-04 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-007 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-007).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-TIM-03 — Disponibilités enseignants**
+- Objectif : Disponibilités enseignants — supporter le parcours métier du sous-module PED-TIM-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-007)
+- Rôles validateurs : selon la fiche BP-SCH-007, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-04)
+- Écran principal : `/school/academics/timetable` — fiche(s) A–K : BP-SCH-007
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-04, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-007 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-007 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-TIM ; écran BP-SCH-007 ; circuit CIRC-04.
+- Circuit : CIRC-04 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-007 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-007).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-TIM-04 — Génération sans conflits**
+- Objectif : Génération sans conflits — supporter le parcours métier du sous-module PED-TIM-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-007)
+- Rôles validateurs : selon la fiche BP-SCH-007, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-04)
+- Écran principal : `/school/academics/timetable` — fiche(s) A–K : BP-SCH-007
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-04, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-007 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-007 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-TIM ; écran BP-SCH-007 ; circuit CIRC-04.
+- Circuit : CIRC-04 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-007 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-007).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-TIM-05 — Remplacements ponctuels**
+- Objectif : Remplacements ponctuels — supporter le parcours métier du sous-module PED-TIM-05 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-007)
+- Rôles validateurs : selon la fiche BP-SCH-007, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-04)
+- Écran principal : `/school/academics/timetable` — fiche(s) A–K : BP-SCH-007
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-04, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-007 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-007 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-TIM ; écran BP-SCH-007 ; circuit CIRC-04.
+- Circuit : CIRC-04 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-007 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-007).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-ATT-01 — Appel enseignant**
+- Objectif : Appel enseignant — supporter le parcours métier du sous-module PED-ATT-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, parent, pedagogic_director, school_admin, secretary, student, surveillant, surveillant_general, teacher
+- Rôles lecteurs : director, owner, parent, pedagogic_director, school_admin, secretary, student, surveillant, surveillant_general, teacher
+- Rôles modificateurs : director, owner, parent, pedagogic_director, school_admin, secretary, student, surveillant, surveillant_general, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-012)
+- Rôles validateurs : selon la fiche BP-SCH-012, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-09)
+- Écran principal : `/school/attendance`, `/portal/teacher/attendance`, `/portal/parent/attendance`, `/portal/student/attendance` — fiche(s) A–K : BP-SCH-012, BP-PRT-004, BP-PAR-007, BP-STU-010
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-09, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-012 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-012 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-ATT ; écran BP-SCH-012, BP-PRT-004, BP-PAR-007, BP-STU-010 ; circuit CIRC-09.
+- Circuit : CIRC-09 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-012 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-012).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-ATT-02 — Absences et retards**
+- Objectif : Absences et retards — supporter le parcours métier du sous-module PED-ATT-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, secretary, surveillant, surveillant_general, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, secretary, surveillant, surveillant_general, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, secretary, surveillant, surveillant_general, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-012)
+- Rôles validateurs : selon la fiche BP-SCH-012, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-09)
+- Écran principal : `/school/attendance` — fiche(s) A–K : BP-SCH-012
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-09, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-012 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-012 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-ATT ; écran BP-SCH-012 ; circuit CIRC-09.
+- Circuit : CIRC-09 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-012 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-012).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-ATT-03 — Justificatifs parents**
+- Objectif : Justificatifs parents — supporter le parcours métier du sous-module PED-ATT-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, secretary, surveillant, surveillant_general, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, secretary, surveillant, surveillant_general, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, secretary, surveillant, surveillant_general, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-012)
+- Rôles validateurs : selon la fiche BP-SCH-012, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-09)
+- Écran principal : `/school/attendance` — fiche(s) A–K : BP-SCH-012
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-09, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-012 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-012 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-ATT ; écran BP-SCH-012 ; circuit CIRC-09.
+- Circuit : CIRC-09 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-012 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-012).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-ATT-04 — Alertes et suivi**
+- Objectif : Alertes et suivi — supporter le parcours métier du sous-module PED-ATT-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, secretary, surveillant, surveillant_general, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, secretary, surveillant, surveillant_general, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, secretary, surveillant, surveillant_general, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-012)
+- Rôles validateurs : selon la fiche BP-SCH-012, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-09)
+- Écran principal : `/school/attendance` — fiche(s) A–K : BP-SCH-012
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-09, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-012 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-012 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-ATT ; écran BP-SCH-012 ; circuit CIRC-09.
+- Circuit : CIRC-09 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-012 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-012).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-HOM-01 — Leçons du jour**
+- Objectif : Leçons du jour — supporter le parcours métier du sous-module PED-HOM-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, parent, pedagogic_director, school_admin, student, teacher
+- Rôles lecteurs : director, owner, parent, pedagogic_director, school_admin, student, teacher
+- Rôles modificateurs : director, owner, parent, pedagogic_director, school_admin, student, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-040)
+- Rôles validateurs : selon la fiche BP-SCH-040, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-06)
+- Écran principal : `/school/homework`, `/portal/teacher/homework`, `/portal/parent/homework`, `/portal/student/homework` — fiche(s) A–K : BP-SCH-040, BP-PRT-005, BP-PAR-004, BP-STU-005
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-06, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-040 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-040 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-HOM ; écran BP-SCH-040, BP-PRT-005, BP-PAR-004, BP-STU-005 ; circuit CIRC-06.
+- Circuit : CIRC-06 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-040 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-040).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-HOM-02 — Devoirs et échéances**
+- Objectif : Devoirs et échéances — supporter le parcours métier du sous-module PED-HOM-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : student
+- Rôles lecteurs : student
+- Rôles modificateurs : student (uniquement via les permissions d'écriture de la fiche BP-STU-006)
+- Rôles validateurs : selon la fiche BP-STU-006, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-06)
+- Écran principal : `/portal/student/assignments` — fiche(s) A–K : BP-STU-006
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-06, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-STU-006 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-STU-006 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-HOM ; écran BP-STU-006 ; circuit CIRC-06.
+- Circuit : CIRC-06 (section 16).
+- Critères d'acceptation : l'écran BP-STU-006 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-STU-006).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-HOM-03 — Pièces jointes**
+- Objectif : Pièces jointes — supporter le parcours métier du sous-module PED-HOM-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-040)
+- Rôles validateurs : selon la fiche BP-SCH-040, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-06)
+- Écran principal : `/school/homework` — fiche(s) A–K : BP-SCH-040
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-06, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-040 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-040 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-HOM ; écran BP-SCH-040 ; circuit CIRC-06.
+- Circuit : CIRC-06 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-040 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-040).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-HOM-04 — Suivi des rendus**
+- Objectif : Suivi des rendus — supporter le parcours métier du sous-module PED-HOM-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-040)
+- Rôles validateurs : selon la fiche BP-SCH-040, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-06)
+- Écran principal : `/school/homework` — fiche(s) A–K : BP-SCH-040
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-06, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-040 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-040 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-HOM ; écran BP-SCH-040 ; circuit CIRC-06.
+- Circuit : CIRC-06 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-040 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-040).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-GRD-01 — Évaluations chiffrées**
+- Objectif : Évaluations chiffrées — supporter le parcours métier du sous-module PED-GRD-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, group_auditor, group_director, group_owner, group_pedagogy, owner, parent, pedagogic_director, school_admin, secretary, student, teacher
+- Rôles lecteurs : director, group_auditor, group_director, group_owner, group_pedagogy, owner, parent, pedagogic_director, school_admin, secretary, student, teacher
+- Rôles modificateurs : director, group_auditor, group_director, group_owner, group_pedagogy, owner, parent, pedagogic_director, school_admin, secretary, student, teacher (uniquement via les permissions d'écriture de la fiche BP-GRP-006)
+- Rôles validateurs : selon la fiche BP-GRP-006, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-07)
+- Écran principal : `/group/pedagogy`, `/school/academics/evaluations`, `/school/grades`, `/portal/teacher/grades`, `/portal/parent/grades`, `/portal/student/evaluations`, `/portal/student/grades` — fiche(s) A–K : BP-GRP-006, BP-SCH-005, BP-SCH-039, BP-PRT-006, BP-PAR-005, BP-STU-007, BP-STU-008
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-07, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-GRP-006 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-GRP-006 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-GRD ; écran BP-GRP-006, BP-SCH-005, BP-SCH-039, BP-PRT-006, BP-PAR-005, BP-STU-007, BP-STU-008 ; circuit CIRC-07.
+- Circuit : CIRC-07 (section 16).
+- Critères d'acceptation : l'écran BP-GRP-006 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-GRP-006).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-GRD-02 — Coefficients et moyennes**
+- Objectif : Coefficients et moyennes — supporter le parcours métier du sous-module PED-GRD-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, secretary, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, secretary, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, secretary, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-039)
+- Rôles validateurs : selon la fiche BP-SCH-039, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-07)
+- Écran principal : `/school/grades` — fiche(s) A–K : BP-SCH-039
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-07, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-039 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-039 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-GRD ; écran BP-SCH-039 ; circuit CIRC-07.
+- Circuit : CIRC-07 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-039 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-039).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-GRD-03 — Appréciations**
+- Objectif : Appréciations — supporter le parcours métier du sous-module PED-GRD-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, secretary, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, secretary, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, secretary, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-039)
+- Rôles validateurs : selon la fiche BP-SCH-039, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-07)
+- Écran principal : `/school/grades` — fiche(s) A–K : BP-SCH-039
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-07, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-039 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-039 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-GRD ; écran BP-SCH-039 ; circuit CIRC-07.
+- Circuit : CIRC-07 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-039 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-039).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-GRD-04 — Validation des résultats**
+- Objectif : Validation des résultats — supporter le parcours métier du sous-module PED-GRD-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : group_auditor, group_director, group_owner, group_pedagogy
+- Rôles lecteurs : group_auditor, group_director, group_owner, group_pedagogy
+- Rôles modificateurs : group_auditor, group_director, group_owner, group_pedagogy (uniquement via les permissions d'écriture de la fiche BP-GRP-006)
+- Rôles validateurs : selon la fiche BP-GRP-006, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-07)
+- Écran principal : `/group/pedagogy` — fiche(s) A–K : BP-GRP-006
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-07, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-GRP-006 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-GRP-006 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-GRD ; écran BP-GRP-006 ; circuit CIRC-07.
+- Circuit : CIRC-07 (section 16).
+- Critères d'acceptation : l'écran BP-GRP-006 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-GRP-006).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-GRD-05 — Publication et PDF**
+- Objectif : Publication et PDF — supporter le parcours métier du sous-module PED-GRD-05 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : parent, student
+- Rôles lecteurs : parent, student
+- Rôles modificateurs : parent, student (uniquement via les permissions d'écriture de la fiche BP-PAR-006)
+- Rôles validateurs : selon la fiche BP-PAR-006, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-07)
+- Écran principal : `/portal/parent/bulletins`, `/portal/student/bulletins` — fiche(s) A–K : BP-PAR-006, BP-STU-009
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-07, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-PAR-006 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-PAR-006 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-GRD ; écran BP-PAR-006, BP-STU-009 ; circuit CIRC-07.
+- Circuit : CIRC-07 (section 16).
+- Critères d'acceptation : l'écran BP-PAR-006 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-PAR-006).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-CMP-01 — Référentiel de compétences**
+- Objectif : Référentiel de compétences — supporter le parcours métier du sous-module PED-CMP-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-009)
+- Rôles validateurs : selon la fiche BP-SCH-009, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-07)
+- Écran principal : `/school/academics/competencies` — fiche(s) A–K : BP-SCH-009
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-07, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-009 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-009 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-CMP ; écran BP-SCH-009 ; circuit CIRC-07.
+- Circuit : CIRC-07 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-009 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-009).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-CMP-02 — Grilles d'évaluation**
+- Objectif : Grilles d'évaluation — supporter le parcours métier du sous-module PED-CMP-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-009)
+- Rôles validateurs : selon la fiche BP-SCH-009, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-07)
+- Écran principal : `/school/academics/competencies` — fiche(s) A–K : BP-SCH-009
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-07, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-009 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-009 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-CMP ; écran BP-SCH-009 ; circuit CIRC-07.
+- Circuit : CIRC-07 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-009 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-009).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-CMP-03 — Progression individuelle**
+- Objectif : Progression individuelle — supporter le parcours métier du sous-module PED-CMP-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-009)
+- Rôles validateurs : selon la fiche BP-SCH-009, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-07)
+- Écran principal : `/school/academics/competencies` — fiche(s) A–K : BP-SCH-009
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-07, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-009 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-009 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-CMP ; écran BP-SCH-009 ; circuit CIRC-07.
+- Circuit : CIRC-07 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-009 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-009).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-CMP-04 — Bilans sans notes**
+- Objectif : Bilans sans notes — supporter le parcours métier du sous-module PED-CMP-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-009)
+- Rôles validateurs : selon la fiche BP-SCH-009, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-07)
+- Écran principal : `/school/academics/competencies` — fiche(s) A–K : BP-SCH-009
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-07, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-009 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-009 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-CMP ; écran BP-SCH-009 ; circuit CIRC-07.
+- Circuit : CIRC-07 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-009 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-009).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-EXM-01 — Calendrier des épreuves**
+- Objectif : Calendrier des épreuves — supporter le parcours métier du sous-module PED-EXM-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-006)
+- Rôles validateurs : selon la fiche BP-SCH-006, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-08)
+- Écran principal : `/school/academics/exams` — fiche(s) A–K : BP-SCH-006
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-08, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-006 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-006 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-EXM ; écran BP-SCH-006 ; circuit CIRC-08.
+- Circuit : CIRC-08 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-006 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-006).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-EXM-02 — Convocations**
+- Objectif : Convocations — supporter le parcours métier du sous-module PED-EXM-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-006)
+- Rôles validateurs : selon la fiche BP-SCH-006, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-08)
+- Écran principal : `/school/academics/exams` — fiche(s) A–K : BP-SCH-006
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-08, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-006 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-006 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-EXM ; écran BP-SCH-006 ; circuit CIRC-08.
+- Circuit : CIRC-08 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-006 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-006).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-EXM-03 — Placement en salle**
+- Objectif : Placement en salle — supporter le parcours métier du sous-module PED-EXM-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-006)
+- Rôles validateurs : selon la fiche BP-SCH-006, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-08)
+- Écran principal : `/school/academics/exams` — fiche(s) A–K : BP-SCH-006
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-08, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-006 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-006 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-EXM ; écran BP-SCH-006 ; circuit CIRC-08.
+- Circuit : CIRC-08 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-006 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-006).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-EXM-04 — Anonymat des copies**
+- Objectif : Anonymat des copies — supporter le parcours métier du sous-module PED-EXM-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-006)
+- Rôles validateurs : selon la fiche BP-SCH-006, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-08)
+- Écran principal : `/school/academics/exams` — fiche(s) A–K : BP-SCH-006
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-08, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-006 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-006 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-EXM ; écran BP-SCH-006 ; circuit CIRC-08.
+- Circuit : CIRC-08 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-006 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-006).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-EXM-05 — Résultats et procès-verbaux**
+- Objectif : Résultats et procès-verbaux — supporter le parcours métier du sous-module PED-EXM-05 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-006)
+- Rôles validateurs : selon la fiche BP-SCH-006, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-08)
+- Écran principal : `/school/academics/exams` — fiche(s) A–K : BP-SCH-006
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-08, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-006 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-006 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-EXM ; écran BP-SCH-006 ; circuit CIRC-08.
+- Circuit : CIRC-08 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-006 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-006).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-LMS-01 — Ressources et vidéos**
+- Objectif : Ressources et vidéos — supporter le parcours métier du sous-module PED-LMS-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : parent, student, teacher
+- Rôles lecteurs : parent, student, teacher
+- Rôles modificateurs : parent, student, teacher (uniquement via les permissions d'écriture de la fiche BP-PRT-008)
+- Rôles validateurs : selon la fiche BP-PRT-008, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-06)
+- Écran principal : `/portal/teacher/resources`, `/portal/parent/resources`, `/portal/student/resources` — fiche(s) A–K : BP-PRT-008, BP-PAR-003, BP-STU-004
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-06, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-PRT-008 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-PRT-008 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-LMS ; écran BP-PRT-008, BP-PAR-003, BP-STU-004 ; circuit CIRC-06.
+- Circuit : CIRC-06 (section 16).
+- Critères d'acceptation : l'écran BP-PRT-008 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-PRT-008).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-LMS-02 — Quiz et exercices**
+- Objectif : Quiz et exercices — supporter le parcours métier du sous-module PED-LMS-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-040)
+- Rôles validateurs : selon la fiche BP-SCH-040, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-06)
+- Écran principal : `/school/homework` — fiche(s) A–K : BP-SCH-040
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-06, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-040 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-040 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-LMS ; écran BP-SCH-040 ; circuit CIRC-06.
+- Circuit : CIRC-06 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-040 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-040).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-LMS-03 — Dépôt de travaux**
+- Objectif : Dépôt de travaux — supporter le parcours métier du sous-module PED-LMS-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-040)
+- Rôles validateurs : selon la fiche BP-SCH-040, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-06)
+- Écran principal : `/school/homework` — fiche(s) A–K : BP-SCH-040
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-06, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-040 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-040 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-LMS ; écran BP-SCH-040 ; circuit CIRC-06.
+- Circuit : CIRC-06 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-040 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-040).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-LMS-04 — Correction et feedback**
+- Objectif : Correction et feedback — supporter le parcours métier du sous-module PED-LMS-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-040)
+- Rôles validateurs : selon la fiche BP-SCH-040, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-06)
+- Écran principal : `/school/homework` — fiche(s) A–K : BP-SCH-040
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-06, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-040 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-040 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-LMS ; écran BP-SCH-040 ; circuit CIRC-06.
+- Circuit : CIRC-06 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-040 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-040).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-LMS-05 — Suivi d'apprentissage**
+- Objectif : Suivi d'apprentissage — supporter le parcours métier du sous-module PED-LMS-05 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, teacher
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, teacher
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-040)
+- Rôles validateurs : selon la fiche BP-SCH-040, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-06)
+- Écran principal : `/school/homework` — fiche(s) A–K : BP-SCH-040
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-06, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-040 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-040 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-LMS ; écran BP-SCH-040 ; circuit CIRC-06.
+- Circuit : CIRC-06 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-040 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-040).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-DIS-01 — Incidents et avertissements**
+- Objectif : Incidents et avertissements — supporter le parcours métier du sous-module PED-DIS-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, parent, pedagogic_director, school_admin, student, surveillant, surveillant_general
+- Rôles lecteurs : director, owner, parent, pedagogic_director, school_admin, student, surveillant, surveillant_general
+- Rôles modificateurs : director, owner, parent, pedagogic_director, school_admin, student, surveillant, surveillant_general (uniquement via les permissions d'écriture de la fiche BP-SCH-018)
+- Rôles validateurs : selon la fiche BP-SCH-018, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-10)
+- Écran principal : `/school/discipline`, `/portal/parent/discipline`, `/portal/student/discipline` — fiche(s) A–K : BP-SCH-018, BP-PAR-008, BP-STU-011
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-10, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-018 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-018 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-DIS ; écran BP-SCH-018, BP-PAR-008, BP-STU-011 ; circuit CIRC-10.
+- Circuit : CIRC-10 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-018 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-018).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-DIS-02 — Sanctions et recours**
+- Objectif : Sanctions et recours — supporter le parcours métier du sous-module PED-DIS-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, surveillant, surveillant_general
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, surveillant, surveillant_general
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, surveillant, surveillant_general (uniquement via les permissions d'écriture de la fiche BP-SCH-018)
+- Rôles validateurs : selon la fiche BP-SCH-018, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-10)
+- Écran principal : `/school/discipline` — fiche(s) A–K : BP-SCH-018
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-10, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-018 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-018 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-DIS ; écran BP-SCH-018 ; circuit CIRC-10.
+- Circuit : CIRC-10 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-018 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-018).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-DIS-03 — Récompenses et distinctions**
+- Objectif : Récompenses et distinctions — supporter le parcours métier du sous-module PED-DIS-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, surveillant, surveillant_general
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, surveillant, surveillant_general
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, surveillant, surveillant_general (uniquement via les permissions d'écriture de la fiche BP-SCH-018)
+- Rôles validateurs : selon la fiche BP-SCH-018, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-10)
+- Écran principal : `/school/discipline` — fiche(s) A–K : BP-SCH-018
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-10, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-018 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-018 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-DIS ; écran BP-SCH-018 ; circuit CIRC-10.
+- Circuit : CIRC-10 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-018 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-018).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-DIS-04 — Suivi éducatif**
+- Objectif : Suivi éducatif — supporter le parcours métier du sous-module PED-DIS-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, pedagogic_director, school_admin, surveillant, surveillant_general
+- Rôles lecteurs : director, owner, pedagogic_director, school_admin, surveillant, surveillant_general
+- Rôles modificateurs : director, owner, pedagogic_director, school_admin, surveillant, surveillant_general (uniquement via les permissions d'écriture de la fiche BP-SCH-018)
+- Rôles validateurs : selon la fiche BP-SCH-018, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-10)
+- Écran principal : `/school/discipline` — fiche(s) A–K : BP-SCH-018
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-10, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-018 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-018 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-DIS ; écran BP-SCH-018 ; circuit CIRC-10.
+- Circuit : CIRC-10 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-018 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-018).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-ORI-01 — Entretiens et conseils**
+- Objectif : Entretiens et conseils — supporter le parcours métier du sous-module PED-ORI-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-03)
+- Écran principal : `—` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-03, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-ORI ; écran AUCUN (à créer) ; circuit CIRC-03.
+- Circuit : CIRC-03 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-ORI-02 — Parcours d'orientation**
+- Objectif : Parcours d'orientation — supporter le parcours métier du sous-module PED-ORI-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-03)
+- Écran principal : `—` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-03, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-ORI ; écran AUCUN (à créer) ; circuit CIRC-03.
+- Circuit : CIRC-03 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-ORI-03 — Accompagnement individualisé**
+- Objectif : Accompagnement individualisé — supporter le parcours métier du sous-module PED-ORI-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-03)
+- Écran principal : `—` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-03, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-ORI ; écran AUCUN (à créer) ; circuit CIRC-03.
+- Circuit : CIRC-03 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PED-ORI-04 — Suivi des décisions**
+- Objectif : Suivi des décisions — supporter le parcours métier du sous-module PED-ORI-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-03)
+- Écran principal : `—` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-03, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `students / enrollments (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PED-ORI ; écran AUCUN (à créer) ; circuit CIRC-03.
+- Circuit : CIRC-03 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-INV-01 — Factures par élève**
+- Objectif : Factures par élève — supporter le parcours métier du sous-module FIN-INV-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, group_auditor, group_director, group_finance, group_owner, owner, parent, school_admin, super_admin
+- Rôles lecteurs : director, finance, group_auditor, group_director, group_finance, group_owner, owner, parent, school_admin, super_admin
+- Rôles modificateurs : director, finance, group_auditor, group_director, group_finance, group_owner, owner, parent, school_admin, super_admin (uniquement via les permissions d'écriture de la fiche BP-SA1-008)
+- Rôles validateurs : selon la fiche BP-SA1-008, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-11)
+- Écran principal : `/platform/invoices`, `/platform/invoices/[id]`, `/platform/schools/[id]`, `/group/finance`, `/school/finance/invoices`, `/portal/parent/finance` — fiche(s) A–K : BP-SA1-008, BP-SA1-009, BP-SA2-007, BP-GRP-004, BP-SCH-021, BP-PAR-009
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-11, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SA1-008 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SA1-008 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-INV ; écran BP-SA1-008, BP-SA1-009, BP-SA2-007, BP-GRP-004, BP-SCH-021, BP-PAR-009 ; circuit CIRC-11.
+- Circuit : CIRC-11 (section 16).
+- Critères d'acceptation : l'écran BP-SA1-008 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SA1-008).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-INV-02 — Avoirs et corrections**
+- Objectif : Avoirs et corrections — supporter le parcours métier du sous-module FIN-INV-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-021)
+- Rôles validateurs : selon la fiche BP-SCH-021, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-11)
+- Écran principal : `/school/finance/invoices` — fiche(s) A–K : BP-SCH-021
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-11, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-021 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-021 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-INV ; écran BP-SCH-021 ; circuit CIRC-11.
+- Circuit : CIRC-11 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-021 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-021).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-INV-03 — Échéanciers**
+- Objectif : Échéanciers — supporter le parcours métier du sous-module FIN-INV-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-021)
+- Rôles validateurs : selon la fiche BP-SCH-021, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-11)
+- Écran principal : `/school/finance/invoices` — fiche(s) A–K : BP-SCH-021
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-11, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-021 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-021 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-INV ; écran BP-SCH-021 ; circuit CIRC-11.
+- Circuit : CIRC-11 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-021 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-021).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-INV-04 — Documents et reçus**
+- Objectif : Documents et reçus — supporter le parcours métier du sous-module FIN-INV-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-021)
+- Rôles validateurs : selon la fiche BP-SCH-021, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-11)
+- Écran principal : `/school/finance/invoices` — fiche(s) A–K : BP-SCH-021
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-11, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-021 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-021 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-INV ; écran BP-SCH-021 ; circuit CIRC-11.
+- Circuit : CIRC-11 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-021 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-021).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-PAY-01 — Espèces et chèques**
+- Objectif : Espèces et chèques — supporter le parcours métier du sous-module FIN-PAY-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin, super_admin
+- Rôles lecteurs : director, finance, owner, school_admin, super_admin
+- Rôles modificateurs : director, finance, owner, school_admin, super_admin (uniquement via les permissions d'écriture de la fiche BP-SA1-010)
+- Rôles validateurs : selon la fiche BP-SA1-010, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-11)
+- Écran principal : `/platform/payments`, `/school/finance/payments` — fiche(s) A–K : BP-SA1-010, BP-SCH-022
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-11, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SA1-010 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SA1-010 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-PAY ; écran BP-SA1-010, BP-SCH-022 ; circuit CIRC-11.
+- Circuit : CIRC-11 (section 16).
+- Critères d'acceptation : l'écran BP-SA1-010 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SA1-010).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-PAY-02 — Virements**
+- Objectif : Virements — supporter le parcours métier du sous-module FIN-PAY-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-022)
+- Rôles validateurs : selon la fiche BP-SCH-022, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-11)
+- Écran principal : `/school/finance/payments` — fiche(s) A–K : BP-SCH-022
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-11, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-022 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-022 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-PAY ; écran BP-SCH-022 ; circuit CIRC-11.
+- Circuit : CIRC-11 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-022 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-022).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-PAY-03 — Paiement en ligne**
+- Objectif : Paiement en ligne — supporter le parcours métier du sous-module FIN-PAY-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : super_admin
+- Rôles lecteurs : super_admin
+- Rôles modificateurs : super_admin (uniquement via les permissions d'écriture de la fiche BP-SA1-010)
+- Rôles validateurs : selon la fiche BP-SA1-010, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-11)
+- Écran principal : `/platform/payments` — fiche(s) A–K : BP-SA1-010
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-11, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SA1-010 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SA1-010 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-PAY ; écran BP-SA1-010 ; circuit CIRC-11.
+- Circuit : CIRC-11 (section 16).
+- Critères d'acceptation : l'écran BP-SA1-010 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SA1-010).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-PAY-04 — Affectation des règlements**
+- Objectif : Affectation des règlements — supporter le parcours métier du sous-module FIN-PAY-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-022)
+- Rôles validateurs : selon la fiche BP-SCH-022, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-11)
+- Écran principal : `/school/finance/payments` — fiche(s) A–K : BP-SCH-022
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-11, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-022 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-022 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-PAY ; écran BP-SCH-022 ; circuit CIRC-11.
+- Circuit : CIRC-11 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-022 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-022).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-PAY-05 — Annulations et remboursements**
+- Objectif : Annulations et remboursements — supporter le parcours métier du sous-module FIN-PAY-05 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-022)
+- Rôles validateurs : selon la fiche BP-SCH-022, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-11)
+- Écran principal : `/school/finance/payments` — fiche(s) A–K : BP-SCH-022
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-11, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-022 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-022 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-PAY ; écran BP-SCH-022 ; circuit CIRC-11.
+- Circuit : CIRC-11 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-022 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-022).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-DUN-01 — Suivi des soldes**
+- Objectif : Suivi des soldes — supporter le parcours métier du sous-module FIN-DUN-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-024)
+- Rôles validateurs : selon la fiche BP-SCH-024, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-11)
+- Écran principal : `/school/finance/expenses` — fiche(s) A–K : BP-SCH-024
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-11, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-024 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-024 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-DUN ; écran BP-SCH-024 ; circuit CIRC-11.
+- Circuit : CIRC-11 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-024 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-024).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-DUN-02 — Relances configurables**
+- Objectif : Relances configurables — supporter le parcours métier du sous-module FIN-DUN-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-020)
+- Rôles validateurs : selon la fiche BP-SCH-020, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-11)
+- Écran principal : `/school/finance/fees`, `/school/finance/invoices` — fiche(s) A–K : BP-SCH-020, BP-SCH-021
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-11, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-020 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-020 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-DUN ; écran BP-SCH-020, BP-SCH-021 ; circuit CIRC-11.
+- Circuit : CIRC-11 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-020 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-020).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-DUN-03 — Plans d'apurement**
+- Objectif : Plans d'apurement — supporter le parcours métier du sous-module FIN-DUN-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-024)
+- Rôles validateurs : selon la fiche BP-SCH-024, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-11)
+- Écran principal : `/school/finance/expenses` — fiche(s) A–K : BP-SCH-024
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-11, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-024 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-024 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-DUN ; écran BP-SCH-024 ; circuit CIRC-11.
+- Circuit : CIRC-11 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-024 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-024).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-DUN-04 — Litiges et régularisations**
+- Objectif : Litiges et régularisations — supporter le parcours métier du sous-module FIN-DUN-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-024)
+- Rôles validateurs : selon la fiche BP-SCH-024, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-11)
+- Écran principal : `/school/finance/expenses` — fiche(s) A–K : BP-SCH-024
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-11, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-024 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-024 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-DUN ; écran BP-SCH-024 ; circuit CIRC-11.
+- Circuit : CIRC-11 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-024 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-024).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-CSH-01 — Ouverture et clôture de caisse**
+- Objectif : Ouverture et clôture de caisse — supporter le parcours métier du sous-module FIN-CSH-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-023)
+- Rôles validateurs : selon la fiche BP-SCH-023, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-12)
+- Écran principal : `/school/finance/cash` — fiche(s) A–K : BP-SCH-023
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-12, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-023 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-023 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-CSH ; écran BP-SCH-023 ; circuit CIRC-12.
+- Circuit : CIRC-12 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-023 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-023).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-CSH-02 — Petites dépenses**
+- Objectif : Petites dépenses — supporter le parcours métier du sous-module FIN-CSH-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-023)
+- Rôles validateurs : selon la fiche BP-SCH-023, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-12)
+- Écran principal : `/school/finance/cash` — fiche(s) A–K : BP-SCH-023
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-12, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-023 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-023 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-CSH ; écran BP-SCH-023 ; circuit CIRC-12.
+- Circuit : CIRC-12 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-023 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-023).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-CSH-03 — Rapprochements**
+- Objectif : Rapprochements — supporter le parcours métier du sous-module FIN-CSH-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-023)
+- Rôles validateurs : selon la fiche BP-SCH-023, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-12)
+- Écran principal : `/school/finance/cash` — fiche(s) A–K : BP-SCH-023
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-12, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-023 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-023 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-CSH ; écran BP-SCH-023 ; circuit CIRC-12.
+- Circuit : CIRC-12 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-023 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-023).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-CSH-04 — Justificatifs**
+- Objectif : Justificatifs — supporter le parcours métier du sous-module FIN-CSH-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-023)
+- Rôles validateurs : selon la fiche BP-SCH-023, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-12)
+- Écran principal : `/school/finance/cash` — fiche(s) A–K : BP-SCH-023
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-12, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-023 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-023 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-CSH ; écran BP-SCH-023 ; circuit CIRC-12.
+- Circuit : CIRC-12 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-023 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-023).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-ACC-01 — Plan comptable localisé**
+- Objectif : Plan comptable localisé — supporter le parcours métier du sous-module FIN-ACC-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-026)
+- Rôles validateurs : selon la fiche BP-SCH-026, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-12)
+- Écran principal : `/school/finance/accounting` — fiche(s) A–K : BP-SCH-026
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-12, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-026 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-026 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-ACC ; écran BP-SCH-026 ; circuit CIRC-12.
+- Circuit : CIRC-12 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-026 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-026).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-ACC-02 — Journaux comptables**
+- Objectif : Journaux comptables — supporter le parcours métier du sous-module FIN-ACC-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-026)
+- Rôles validateurs : selon la fiche BP-SCH-026, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-12)
+- Écran principal : `/school/finance/accounting` — fiche(s) A–K : BP-SCH-026
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-12, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-026 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-026 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-ACC ; écran BP-SCH-026 ; circuit CIRC-12.
+- Circuit : CIRC-12 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-026 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-026).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-ACC-03 — Écritures et clôtures**
+- Objectif : Écritures et clôtures — supporter le parcours métier du sous-module FIN-ACC-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-026)
+- Rôles validateurs : selon la fiche BP-SCH-026, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-12)
+- Écran principal : `/school/finance/accounting` — fiche(s) A–K : BP-SCH-026
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-12, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-026 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-026 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-ACC ; écran BP-SCH-026 ; circuit CIRC-12.
+- Circuit : CIRC-12 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-026 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-026).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-ACC-04 — Bilans et états**
+- Objectif : Bilans et états — supporter le parcours métier du sous-module FIN-ACC-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-026)
+- Rôles validateurs : selon la fiche BP-SCH-026, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-12)
+- Écran principal : `/school/finance/accounting` — fiche(s) A–K : BP-SCH-026
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-12, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-026 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-026 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-ACC ; écran BP-SCH-026 ; circuit CIRC-12.
+- Circuit : CIRC-12 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-026 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-026).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-ACC-05 — Exports expert-comptable**
+- Objectif : Exports expert-comptable — supporter le parcours métier du sous-module FIN-ACC-05 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-026)
+- Rôles validateurs : selon la fiche BP-SCH-026, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-12)
+- Écran principal : `/school/finance/accounting` — fiche(s) A–K : BP-SCH-026
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-12, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-026 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-026 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-ACC ; écran BP-SCH-026 ; circuit CIRC-12.
+- Circuit : CIRC-12 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-026 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-026).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-BUD-01 — Budgets et enveloppes**
+- Objectif : Budgets et enveloppes — supporter le parcours métier du sous-module FIN-BUD-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-025)
+- Rôles validateurs : selon la fiche BP-SCH-025, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-12)
+- Écran principal : `/school/finance/budgets` — fiche(s) A–K : BP-SCH-025
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-12, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-025 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-025 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-BUD ; écran BP-SCH-025 ; circuit CIRC-12.
+- Circuit : CIRC-12 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-025 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-025).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-BUD-02 — Demandes d'achat**
+- Objectif : Demandes d'achat — supporter le parcours métier du sous-module FIN-BUD-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-025)
+- Rôles validateurs : selon la fiche BP-SCH-025, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-12)
+- Écran principal : `/school/finance/budgets` — fiche(s) A–K : BP-SCH-025
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-12, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-025 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-025 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-BUD ; écran BP-SCH-025 ; circuit CIRC-12.
+- Circuit : CIRC-12 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-025 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-025).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-BUD-03 — Fournisseurs et commandes**
+- Objectif : Fournisseurs et commandes — supporter le parcours métier du sous-module FIN-BUD-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-025)
+- Rôles validateurs : selon la fiche BP-SCH-025, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-12)
+- Écran principal : `/school/finance/budgets` — fiche(s) A–K : BP-SCH-025
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-12, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-025 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-025 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-BUD ; écran BP-SCH-025 ; circuit CIRC-12.
+- Circuit : CIRC-12 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-025 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-025).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**FIN-BUD-04 — Validation des dépenses**
+- Objectif : Validation des dépenses — supporter le parcours métier du sous-module FIN-BUD-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, finance, owner, school_admin
+- Rôles lecteurs : director, finance, owner, school_admin
+- Rôles modificateurs : director, finance, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-025)
+- Rôles validateurs : selon la fiche BP-SCH-025, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-12)
+- Écran principal : `/school/finance/budgets` — fiche(s) A–K : BP-SCH-025
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-12, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-025 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-025 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_invoices / school_payments` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent FIN-BUD ; écran BP-SCH-025 ; circuit CIRC-12.
+- Circuit : CIRC-12 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-025 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-025).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-SPO-01 — Emploi du temps**
+- Objectif : Emploi du temps — supporter le parcours métier du sous-module COM-SPO-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : student
+- Rôles lecteurs : student
+- Rôles modificateurs : student (uniquement via les permissions d'écriture de la fiche BP-STU-001)
+- Rôles validateurs : selon la fiche BP-STU-001, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-06)
+- Écran principal : `/portal/student` — fiche(s) A–K : BP-STU-001
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-06, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-STU-001 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-STU-001 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-SPO ; écran BP-STU-001 ; circuit CIRC-06.
+- Circuit : CIRC-06 (section 16).
+- Critères d'acceptation : l'écran BP-STU-001 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-STU-001).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-SPO-02 — Devoirs et ressources**
+- Objectif : Devoirs et ressources — supporter le parcours métier du sous-module COM-SPO-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : student
+- Rôles lecteurs : student
+- Rôles modificateurs : student (uniquement via les permissions d'écriture de la fiche BP-STU-001)
+- Rôles validateurs : selon la fiche BP-STU-001, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-06)
+- Écran principal : `/portal/student` — fiche(s) A–K : BP-STU-001
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-06, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-STU-001 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-STU-001 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-SPO ; écran BP-STU-001 ; circuit CIRC-06.
+- Circuit : CIRC-06 (section 16).
+- Critères d'acceptation : l'écran BP-STU-001 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-STU-001).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-SPO-03 — Résultats publiés**
+- Objectif : Résultats publiés — supporter le parcours métier du sous-module COM-SPO-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : student
+- Rôles lecteurs : student
+- Rôles modificateurs : student (uniquement via les permissions d'écriture de la fiche BP-STU-001)
+- Rôles validateurs : selon la fiche BP-STU-001, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-06)
+- Écran principal : `/portal/student` — fiche(s) A–K : BP-STU-001
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-06, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-STU-001 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-STU-001 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-SPO ; écran BP-STU-001 ; circuit CIRC-06.
+- Circuit : CIRC-06 (section 16).
+- Critères d'acceptation : l'écran BP-STU-001 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-STU-001).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-SPO-04 — Demandes autorisées**
+- Objectif : Demandes autorisées — supporter le parcours métier du sous-module COM-SPO-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : student
+- Rôles lecteurs : student
+- Rôles modificateurs : student (uniquement via les permissions d'écriture de la fiche BP-STU-001)
+- Rôles validateurs : selon la fiche BP-STU-001, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-06)
+- Écran principal : `/portal/student` — fiche(s) A–K : BP-STU-001
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-06, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-STU-001 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-STU-001 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-SPO ; écran BP-STU-001 ; circuit CIRC-06.
+- Circuit : CIRC-06 (section 16).
+- Critères d'acceptation : l'écran BP-STU-001 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-STU-001).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-TPO-01 — Classes attribuées**
+- Objectif : Classes attribuées — supporter le parcours métier du sous-module COM-TPO-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : teacher
+- Rôles lecteurs : teacher
+- Rôles modificateurs : teacher (uniquement via les permissions d'écriture de la fiche BP-PRT-001)
+- Rôles validateurs : selon la fiche BP-PRT-001, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-06)
+- Écran principal : `/portal/teacher` — fiche(s) A–K : BP-PRT-001
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-06, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-PRT-001 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-PRT-001 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-TPO ; écran BP-PRT-001 ; circuit CIRC-06.
+- Circuit : CIRC-06 (section 16).
+- Critères d'acceptation : l'écran BP-PRT-001 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-PRT-001).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-TPO-02 — Appel et notes**
+- Objectif : Appel et notes — supporter le parcours métier du sous-module COM-TPO-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : teacher
+- Rôles lecteurs : teacher
+- Rôles modificateurs : teacher (uniquement via les permissions d'écriture de la fiche BP-PRT-001)
+- Rôles validateurs : selon la fiche BP-PRT-001, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-06)
+- Écran principal : `/portal/teacher` — fiche(s) A–K : BP-PRT-001
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-06, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-PRT-001 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-PRT-001 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-TPO ; écran BP-PRT-001 ; circuit CIRC-06.
+- Circuit : CIRC-06 (section 16).
+- Critères d'acceptation : l'écran BP-PRT-001 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-PRT-001).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-TPO-03 — Devoirs et contenus**
+- Objectif : Devoirs et contenus — supporter le parcours métier du sous-module COM-TPO-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : teacher
+- Rôles lecteurs : teacher
+- Rôles modificateurs : teacher (uniquement via les permissions d'écriture de la fiche BP-PRT-001)
+- Rôles validateurs : selon la fiche BP-PRT-001, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-06)
+- Écran principal : `/portal/teacher` — fiche(s) A–K : BP-PRT-001
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-06, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-PRT-001 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-PRT-001 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-TPO ; écran BP-PRT-001 ; circuit CIRC-06.
+- Circuit : CIRC-06 (section 16).
+- Critères d'acceptation : l'écran BP-PRT-001 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-PRT-001).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-TPO-04 — Communication autorisée**
+- Objectif : Communication autorisée — supporter le parcours métier du sous-module COM-TPO-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : teacher
+- Rôles lecteurs : teacher
+- Rôles modificateurs : teacher (uniquement via les permissions d'écriture de la fiche BP-PRT-001)
+- Rôles validateurs : selon la fiche BP-PRT-001, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-06)
+- Écran principal : `/portal/teacher` — fiche(s) A–K : BP-PRT-001
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-06, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-PRT-001 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-PRT-001 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-TPO ; écran BP-PRT-001 ; circuit CIRC-06.
+- Circuit : CIRC-06 (section 16).
+- Critères d'acceptation : l'écran BP-PRT-001 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-PRT-001).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-MSG-01 — Conversations internes**
+- Objectif : Conversations internes — supporter le parcours métier du sous-module COM-MSG-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : admissions, communication, director, group_administration, group_auditor, group_director, group_owner, group_pedagogy, group_secretary, hr, owner, parent, school_admin, secretary, student, super_admin, teacher
+- Rôles lecteurs : admissions, communication, director, group_administration, group_auditor, group_director, group_owner, group_pedagogy, group_secretary, hr, owner, parent, school_admin, secretary, student, super_admin, teacher
+- Rôles modificateurs : admissions, communication, director, group_administration, group_auditor, group_director, group_owner, group_pedagogy, group_secretary, hr, owner, parent, school_admin, secretary, student, super_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SA1-013)
+- Rôles validateurs : selon la fiche BP-SA1-013, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `/platform/support`, `/platform/support/[id]`, `/group/communication`, `/school/communication`, `/school/communication/messages`, `/portal/teacher/messages`, `/portal/parent/messages`, `/portal/student/messages` — fiche(s) A–K : BP-SA1-013, BP-SA1-014, BP-GRP-003, BP-SCH-014, BP-SCH-015, BP-PRT-007, BP-PAR-015, BP-STU-016
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SA1-013 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SA1-013 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-MSG ; écran BP-SA1-013, BP-SA1-014, BP-GRP-003, BP-SCH-014, BP-SCH-015, BP-PRT-007, BP-PAR-015, BP-STU-016 ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-SA1-013 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SA1-013).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-MSG-02 — Échanges parents-école**
+- Objectif : Échanges parents-école — supporter le parcours métier du sous-module COM-MSG-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : admissions, communication, director, hr, owner, school_admin, secretary, teacher
+- Rôles lecteurs : admissions, communication, director, hr, owner, school_admin, secretary, teacher
+- Rôles modificateurs : admissions, communication, director, hr, owner, school_admin, secretary, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-014)
+- Rôles validateurs : selon la fiche BP-SCH-014, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `/school/communication` — fiche(s) A–K : BP-SCH-014
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-014 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-014 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-MSG ; écran BP-SCH-014 ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-014 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-014).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-MSG-03 — Modération et signalement**
+- Objectif : Modération et signalement — supporter le parcours métier du sous-module COM-MSG-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : super_admin
+- Rôles lecteurs : super_admin
+- Rôles modificateurs : super_admin (uniquement via les permissions d'écriture de la fiche BP-SA1-013)
+- Rôles validateurs : selon la fiche BP-SA1-013, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `/platform/support` — fiche(s) A–K : BP-SA1-013
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SA1-013 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SA1-013 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-MSG ; écran BP-SA1-013 ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-SA1-013 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SA1-013).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-MSG-04 — Pièces jointes**
+- Objectif : Pièces jointes — supporter le parcours métier du sous-module COM-MSG-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : super_admin
+- Rôles lecteurs : super_admin
+- Rôles modificateurs : super_admin (uniquement via les permissions d'écriture de la fiche BP-SA1-013)
+- Rôles validateurs : selon la fiche BP-SA1-013, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `/platform/support` — fiche(s) A–K : BP-SA1-013
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SA1-013 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SA1-013 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-MSG ; écran BP-SA1-013 ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-SA1-013 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SA1-013).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-NTF-01 — E-mails transactionnels**
+- Objectif : E-mails transactionnels — supporter le parcours métier du sous-module COM-NTF-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : admissions, communication, director, hr, owner, school_admin, secretary
+- Rôles lecteurs : admissions, communication, director, hr, owner, school_admin, secretary
+- Rôles modificateurs : admissions, communication, director, hr, owner, school_admin, secretary (uniquement via les permissions d'écriture de la fiche BP-SCH-016)
+- Rôles validateurs : selon la fiche BP-SCH-016, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `/school/communication/notifications` — fiche(s) A–K : BP-SCH-016
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-016 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-016 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-NTF ; écran BP-SCH-016 ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-016 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-016).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-NTF-02 — SMS**
+- Objectif : SMS — supporter le parcours métier du sous-module COM-NTF-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : admissions, communication, director, hr, owner, school_admin, secretary
+- Rôles lecteurs : admissions, communication, director, hr, owner, school_admin, secretary
+- Rôles modificateurs : admissions, communication, director, hr, owner, school_admin, secretary (uniquement via les permissions d'écriture de la fiche BP-SCH-016)
+- Rôles validateurs : selon la fiche BP-SCH-016, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `/school/communication/notifications` — fiche(s) A–K : BP-SCH-016
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-016 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-016 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-NTF ; écran BP-SCH-016 ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-016 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-016).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-NTF-03 — Notifications push**
+- Objectif : Notifications push — supporter le parcours métier du sous-module COM-NTF-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : admissions, communication, director, hr, owner, parent, school_admin, secretary, student
+- Rôles lecteurs : admissions, communication, director, hr, owner, parent, school_admin, secretary, student
+- Rôles modificateurs : admissions, communication, director, hr, owner, parent, school_admin, secretary, student (uniquement via les permissions d'écriture de la fiche BP-SCH-016)
+- Rôles validateurs : selon la fiche BP-SCH-016, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `/school/communication/notifications`, `/portal/parent/notifications`, `/portal/student/notifications` — fiche(s) A–K : BP-SCH-016, BP-PAR-017, BP-STU-018
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-016 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-016 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-NTF ; écran BP-SCH-016, BP-PAR-017, BP-STU-018 ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-016 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-016).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-NTF-04 — Préférences et consentements**
+- Objectif : Préférences et consentements — supporter le parcours métier du sous-module COM-NTF-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : admissions, communication, director, hr, owner, school_admin, secretary, teacher
+- Rôles lecteurs : admissions, communication, director, hr, owner, school_admin, secretary, teacher
+- Rôles modificateurs : admissions, communication, director, hr, owner, school_admin, secretary, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-014)
+- Rôles validateurs : selon la fiche BP-SCH-014, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `/school/communication` — fiche(s) A–K : BP-SCH-014
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-014 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-014 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-NTF ; écran BP-SCH-014 ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-014 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-014).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-NTF-05 — Journal d'envoi**
+- Objectif : Journal d'envoi — supporter le parcours métier du sous-module COM-NTF-05 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : admissions, communication, director, hr, owner, school_admin, secretary, teacher
+- Rôles lecteurs : admissions, communication, director, hr, owner, school_admin, secretary, teacher
+- Rôles modificateurs : admissions, communication, director, hr, owner, school_admin, secretary, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-014)
+- Rôles validateurs : selon la fiche BP-SCH-014, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `/school/communication` — fiche(s) A–K : BP-SCH-014
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-014 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-014 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-NTF ; écran BP-SCH-014 ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-014 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-014).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-CAL-01 — Calendrier scolaire**
+- Objectif : Calendrier scolaire — supporter le parcours métier du sous-module COM-CAL-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : parent, student
+- Rôles lecteurs : parent, student
+- Rôles modificateurs : parent, student (uniquement via les permissions d'écriture de la fiche BP-PAR-016)
+- Rôles validateurs : selon la fiche BP-PAR-016, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-04)
+- Écran principal : `/portal/parent/calendar`, `/portal/student/calendar` — fiche(s) A–K : BP-PAR-016, BP-STU-017
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-04, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-PAR-016 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-PAR-016 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-CAL ; écran BP-PAR-016, BP-STU-017 ; circuit CIRC-04.
+- Circuit : CIRC-04 (section 16).
+- Critères d'acceptation : l'écran BP-PAR-016 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-PAR-016).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-CAL-02 — Réunions parents-enseignants**
+- Objectif : Réunions parents-enseignants — supporter le parcours métier du sous-module COM-CAL-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : admissions, communication, director, hr, owner, school_admin, secretary, teacher
+- Rôles lecteurs : admissions, communication, director, hr, owner, school_admin, secretary, teacher
+- Rôles modificateurs : admissions, communication, director, hr, owner, school_admin, secretary, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-014)
+- Rôles validateurs : selon la fiche BP-SCH-014, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-04)
+- Écran principal : `/school/communication` — fiche(s) A–K : BP-SCH-014
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-04, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-014 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-014 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-CAL ; écran BP-SCH-014 ; circuit CIRC-04.
+- Circuit : CIRC-04 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-014 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-014).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-CAL-03 — Sorties et événements**
+- Objectif : Sorties et événements — supporter le parcours métier du sous-module COM-CAL-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-049)
+- Rôles validateurs : selon la fiche BP-SCH-049, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-04)
+- Écran principal : `/school/logistics/activities` — fiche(s) A–K : BP-SCH-049
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-04, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-049 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-049 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-CAL ; écran BP-SCH-049 ; circuit CIRC-04.
+- Circuit : CIRC-04 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-049 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-049).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-CAL-04 — Inscriptions aux événements**
+- Objectif : Inscriptions aux événements — supporter le parcours métier du sous-module COM-CAL-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-049)
+- Rôles validateurs : selon la fiche BP-SCH-049, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-04)
+- Écran principal : `/school/logistics/activities` — fiche(s) A–K : BP-SCH-049
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-04, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-049 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-049 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-CAL ; écran BP-SCH-049 ; circuit CIRC-04.
+- Circuit : CIRC-04 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-049 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-049).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-SRV-01 — Questionnaires**
+- Objectif : Questionnaires — supporter le parcours métier du sous-module COM-SRV-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : admissions, communication, director, hr, owner, school_admin, secretary, teacher
+- Rôles lecteurs : admissions, communication, director, hr, owner, school_admin, secretary, teacher
+- Rôles modificateurs : admissions, communication, director, hr, owner, school_admin, secretary, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-014)
+- Rôles validateurs : selon la fiche BP-SCH-014, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `/school/communication` — fiche(s) A–K : BP-SCH-014
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-014 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-014 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-SRV ; écran BP-SCH-014 ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-014 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-014).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-SRV-02 — Campagnes et ciblage**
+- Objectif : Campagnes et ciblage — supporter le parcours métier du sous-module COM-SRV-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `—` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-SRV ; écran AUCUN (à créer) ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-SRV-03 — Résultats agrégés**
+- Objectif : Résultats agrégés — supporter le parcours métier du sous-module COM-SRV-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : admissions, communication, director, hr, owner, school_admin, secretary, teacher
+- Rôles lecteurs : admissions, communication, director, hr, owner, school_admin, secretary, teacher
+- Rôles modificateurs : admissions, communication, director, hr, owner, school_admin, secretary, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-014)
+- Rôles validateurs : selon la fiche BP-SCH-014, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `/school/communication` — fiche(s) A–K : BP-SCH-014
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-014 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-014 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-SRV ; écran BP-SCH-014 ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-014 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-014).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**COM-SRV-04 — Anonymisation**
+- Objectif : Anonymisation — supporter le parcours métier du sous-module COM-SRV-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `—` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `messages / notifications` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent COM-SRV ; écran AUCUN (à créer) ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-TRN-01 — Lignes et arrêts**
+- Objectif : Lignes et arrêts — supporter le parcours métier du sous-module LOG-TRN-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, parent, school_admin, student, transport_manager
+- Rôles lecteurs : director, owner, parent, school_admin, student, transport_manager
+- Rôles modificateurs : director, owner, parent, school_admin, student, transport_manager (uniquement via les permissions d'écriture de la fiche BP-SCH-054)
+- Rôles validateurs : selon la fiche BP-SCH-054, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-16)
+- Écran principal : `/school/logistics/transport`, `/portal/parent/transport`, `/portal/student/transport` — fiche(s) A–K : BP-SCH-054, BP-PAR-011, BP-STU-013
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-16, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-054 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-054 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-TRN ; écran BP-SCH-054, BP-PAR-011, BP-STU-013 ; circuit CIRC-16.
+- Circuit : CIRC-16 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-054 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-054).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-TRN-02 — Affectation élèves**
+- Objectif : Affectation élèves — supporter le parcours métier du sous-module LOG-TRN-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin, transport_manager
+- Rôles lecteurs : director, owner, school_admin, transport_manager
+- Rôles modificateurs : director, owner, school_admin, transport_manager (uniquement via les permissions d'écriture de la fiche BP-SCH-054)
+- Rôles validateurs : selon la fiche BP-SCH-054, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-16)
+- Écran principal : `/school/logistics/transport` — fiche(s) A–K : BP-SCH-054
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-16, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-054 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-054 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-TRN ; écran BP-SCH-054 ; circuit CIRC-16.
+- Circuit : CIRC-16 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-054 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-054).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-TRN-03 — Chauffeurs et véhicules**
+- Objectif : Chauffeurs et véhicules — supporter le parcours métier du sous-module LOG-TRN-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin, transport_manager
+- Rôles lecteurs : director, owner, school_admin, transport_manager
+- Rôles modificateurs : director, owner, school_admin, transport_manager (uniquement via les permissions d'écriture de la fiche BP-SCH-054)
+- Rôles validateurs : selon la fiche BP-SCH-054, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-16)
+- Écran principal : `/school/logistics/transport` — fiche(s) A–K : BP-SCH-054
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-16, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-054 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-054 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-TRN ; écran BP-SCH-054 ; circuit CIRC-16.
+- Circuit : CIRC-16 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-054 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-054).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-TRN-04 — Pointage montée-descente**
+- Objectif : Pointage montée-descente — supporter le parcours métier du sous-module LOG-TRN-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin, transport_manager
+- Rôles lecteurs : director, owner, school_admin, transport_manager
+- Rôles modificateurs : director, owner, school_admin, transport_manager (uniquement via les permissions d'écriture de la fiche BP-SCH-054)
+- Rôles validateurs : selon la fiche BP-SCH-054, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-16)
+- Écran principal : `/school/logistics/transport` — fiche(s) A–K : BP-SCH-054
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-16, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-054 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-054 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-TRN ; écran BP-SCH-054 ; circuit CIRC-16.
+- Circuit : CIRC-16 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-054 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-054).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-TRN-05 — Incidents de trajet**
+- Objectif : Incidents de trajet — supporter le parcours métier du sous-module LOG-TRN-05 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin, transport_manager
+- Rôles lecteurs : director, owner, school_admin, transport_manager
+- Rôles modificateurs : director, owner, school_admin, transport_manager (uniquement via les permissions d'écriture de la fiche BP-SCH-054)
+- Rôles validateurs : selon la fiche BP-SCH-054, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-16)
+- Écran principal : `/school/logistics/transport` — fiche(s) A–K : BP-SCH-054
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-16, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-054 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-054 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-TRN ; écran BP-SCH-054 ; circuit CIRC-16.
+- Circuit : CIRC-16 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-054 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-054).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-LIB-01 — Catalogue et exemplaires**
+- Objectif : Catalogue et exemplaires — supporter le parcours métier du sous-module LOG-LIB-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, librarian, owner, school_admin, student
+- Rôles lecteurs : director, librarian, owner, school_admin, student
+- Rôles modificateurs : director, librarian, owner, school_admin, student (uniquement via les permissions d'écriture de la fiche BP-SCH-053)
+- Rôles validateurs : selon la fiche BP-SCH-053, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-18)
+- Écran principal : `/school/logistics/library`, `/portal/student/library` — fiche(s) A–K : BP-SCH-053, BP-STU-012
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-18, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-053 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-053 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-LIB ; écran BP-SCH-053, BP-STU-012 ; circuit CIRC-18.
+- Circuit : CIRC-18 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-053 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-053).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-LIB-02 — Prêts et retours**
+- Objectif : Prêts et retours — supporter le parcours métier du sous-module LOG-LIB-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, librarian, owner, school_admin
+- Rôles lecteurs : director, librarian, owner, school_admin
+- Rôles modificateurs : director, librarian, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-053)
+- Rôles validateurs : selon la fiche BP-SCH-053, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-18)
+- Écran principal : `/school/logistics/library` — fiche(s) A–K : BP-SCH-053
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-18, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-053 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-053 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-LIB ; écran BP-SCH-053 ; circuit CIRC-18.
+- Circuit : CIRC-18 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-053 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-053).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-LIB-03 — Codes-barres**
+- Objectif : Codes-barres — supporter le parcours métier du sous-module LOG-LIB-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, librarian, owner, school_admin
+- Rôles lecteurs : director, librarian, owner, school_admin
+- Rôles modificateurs : director, librarian, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-053)
+- Rôles validateurs : selon la fiche BP-SCH-053, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-18)
+- Écran principal : `/school/logistics/library` — fiche(s) A–K : BP-SCH-053
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-18, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-053 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-053 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-LIB ; écran BP-SCH-053 ; circuit CIRC-18.
+- Circuit : CIRC-18 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-053 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-053).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-LIB-04 — Réservations et relances**
+- Objectif : Réservations et relances — supporter le parcours métier du sous-module LOG-LIB-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, librarian, owner, school_admin
+- Rôles lecteurs : director, librarian, owner, school_admin
+- Rôles modificateurs : director, librarian, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-053)
+- Rôles validateurs : selon la fiche BP-SCH-053, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-18)
+- Écran principal : `/school/logistics/library` — fiche(s) A–K : BP-SCH-053
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-18, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-053 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-053 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-LIB ; écran BP-SCH-053 ; circuit CIRC-18.
+- Circuit : CIRC-18 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-053 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-053).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-HLT-01 — Contacts d'urgence**
+- Objectif : Contacts d'urgence — supporter le parcours métier du sous-module LOG-HLT-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, nurse, owner, parent, school_admin
+- Rôles lecteurs : director, nurse, owner, parent, school_admin
+- Rôles modificateurs : director, nurse, owner, parent, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-052)
+- Rôles validateurs : selon la fiche BP-SCH-052, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-19)
+- Écran principal : `/school/logistics/infirmary`, `/portal/parent/health` — fiche(s) A–K : BP-SCH-052, BP-PAR-013
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-19, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-052 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-052 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-HLT ; écran BP-SCH-052, BP-PAR-013 ; circuit CIRC-19.
+- Circuit : CIRC-19 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-052 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-052).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-HLT-02 — Passages et soins**
+- Objectif : Passages et soins — supporter le parcours métier du sous-module LOG-HLT-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, nurse, owner, school_admin
+- Rôles lecteurs : director, nurse, owner, school_admin
+- Rôles modificateurs : director, nurse, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-052)
+- Rôles validateurs : selon la fiche BP-SCH-052, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-19)
+- Écran principal : `/school/logistics/infirmary` — fiche(s) A–K : BP-SCH-052
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-19, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-052 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-052 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-HLT ; écran BP-SCH-052 ; circuit CIRC-19.
+- Circuit : CIRC-19 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-052 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-052).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-HLT-03 — Plans d'accueil individualisés**
+- Objectif : Plans d'accueil individualisés — supporter le parcours métier du sous-module LOG-HLT-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, nurse, owner, school_admin
+- Rôles lecteurs : director, nurse, owner, school_admin
+- Rôles modificateurs : director, nurse, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-052)
+- Rôles validateurs : selon la fiche BP-SCH-052, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-19)
+- Écran principal : `/school/logistics/infirmary` — fiche(s) A–K : BP-SCH-052
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-19, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-052 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-052 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-HLT ; écran BP-SCH-052 ; circuit CIRC-19.
+- Circuit : CIRC-19 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-052 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-052).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-HLT-04 — Stock de médicaments**
+- Objectif : Stock de médicaments — supporter le parcours métier du sous-module LOG-HLT-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, nurse, owner, school_admin
+- Rôles lecteurs : director, nurse, owner, school_admin
+- Rôles modificateurs : director, nurse, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-052)
+- Rôles validateurs : selon la fiche BP-SCH-052, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-19)
+- Écran principal : `/school/logistics/infirmary` — fiche(s) A–K : BP-SCH-052
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-19, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-052 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-052 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-HLT ; écran BP-SCH-052 ; circuit CIRC-19.
+- Circuit : CIRC-19 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-052 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-052).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-HLT-05 — Habilitations sanitaires**
+- Objectif : Habilitations sanitaires — supporter le parcours métier du sous-module LOG-HLT-05 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, nurse, owner, school_admin
+- Rôles lecteurs : director, nurse, owner, school_admin
+- Rôles modificateurs : director, nurse, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-052)
+- Rôles validateurs : selon la fiche BP-SCH-052, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-19)
+- Écran principal : `/school/logistics/infirmary` — fiche(s) A–K : BP-SCH-052
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-19, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-052 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-052 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-HLT ; écran BP-SCH-052 ; circuit CIRC-19.
+- Circuit : CIRC-19 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-052 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-052).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-ACT-01 — Clubs et ateliers**
+- Objectif : Clubs et ateliers — supporter le parcours métier du sous-module LOG-ACT-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-049)
+- Rôles validateurs : selon la fiche BP-SCH-049, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-05)
+- Écran principal : `/school/logistics/activities` — fiche(s) A–K : BP-SCH-049
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-05, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-049 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-049 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-ACT ; écran BP-SCH-049 ; circuit CIRC-05.
+- Circuit : CIRC-05 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-049 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-049).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-ACT-02 — Garderie et étude surveillée**
+- Objectif : Garderie et étude surveillée — supporter le parcours métier du sous-module LOG-ACT-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-049)
+- Rôles validateurs : selon la fiche BP-SCH-049, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-05)
+- Écran principal : `/school/logistics/activities` — fiche(s) A–K : BP-SCH-049
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-05, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-049 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-049 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-ACT ; écran BP-SCH-049 ; circuit CIRC-05.
+- Circuit : CIRC-05 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-049 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-049).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-ACT-03 — Inscriptions et présences**
+- Objectif : Inscriptions et présences — supporter le parcours métier du sous-module LOG-ACT-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-049)
+- Rôles validateurs : selon la fiche BP-SCH-049, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-05)
+- Écran principal : `/school/logistics/activities` — fiche(s) A–K : BP-SCH-049
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-05, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-049 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-049 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-ACT ; écran BP-SCH-049 ; circuit CIRC-05.
+- Circuit : CIRC-05 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-049 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-049).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-ACT-04 — Tarifs des activités**
+- Objectif : Tarifs des activités — supporter le parcours métier du sous-module LOG-ACT-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-049)
+- Rôles validateurs : selon la fiche BP-SCH-049, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-05)
+- Écran principal : `/school/logistics/activities` — fiche(s) A–K : BP-SCH-049
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-05, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-049 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-049 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-ACT ; écran BP-SCH-049 ; circuit CIRC-05.
+- Circuit : CIRC-05 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-049 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-049).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-AST-01 — Matériel et mobilier**
+- Objectif : Matériel et mobilier — supporter le parcours métier du sous-module LOG-AST-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-048)
+- Rôles validateurs : selon la fiche BP-SCH-048, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-05)
+- Écran principal : `/school/logistics`, `/school/logistics/facilities` — fiche(s) A–K : BP-SCH-048, BP-SCH-051
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-05, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-048 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-048 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-AST ; écran BP-SCH-048, BP-SCH-051 ; circuit CIRC-05.
+- Circuit : CIRC-05 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-048 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-048).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-AST-02 — Affectation des actifs**
+- Objectif : Affectation des actifs — supporter le parcours métier du sous-module LOG-AST-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-051)
+- Rôles validateurs : selon la fiche BP-SCH-051, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-05)
+- Écran principal : `/school/logistics/facilities` — fiche(s) A–K : BP-SCH-051
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-05, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-051 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-051 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-AST ; écran BP-SCH-051 ; circuit CIRC-05.
+- Circuit : CIRC-05 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-051 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-051).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-AST-03 — Maintenance et réparations**
+- Objectif : Maintenance et réparations — supporter le parcours métier du sous-module LOG-AST-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-051)
+- Rôles validateurs : selon la fiche BP-SCH-051, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-05)
+- Écran principal : `/school/logistics/facilities` — fiche(s) A–K : BP-SCH-051
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-05, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-051 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-051 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-AST ; écran BP-SCH-051 ; circuit CIRC-05.
+- Circuit : CIRC-05 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-051 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-051).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-AST-04 — Amortissements et sorties**
+- Objectif : Amortissements et sorties — supporter le parcours métier du sous-module LOG-AST-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-048)
+- Rôles validateurs : selon la fiche BP-SCH-048, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-05)
+- Écran principal : `/school/logistics` — fiche(s) A–K : BP-SCH-048
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-05, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-048 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-048 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-AST ; écran BP-SCH-048 ; circuit CIRC-05.
+- Circuit : CIRC-05 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-048 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-048).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-FAC-01 — Salles et réservations**
+- Objectif : Salles et réservations — supporter le parcours métier du sous-module LOG-FAC-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-051)
+- Rôles validateurs : selon la fiche BP-SCH-051, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-05)
+- Écran principal : `/school/logistics/facilities` — fiche(s) A–K : BP-SCH-051
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-05, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-051 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-051 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-FAC ; écran BP-SCH-051 ; circuit CIRC-05.
+- Circuit : CIRC-05 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-051 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-051).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-FAC-02 — Maintenance bâtiments**
+- Objectif : Maintenance bâtiments — supporter le parcours métier du sous-module LOG-FAC-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-051)
+- Rôles validateurs : selon la fiche BP-SCH-051, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-05)
+- Écran principal : `/school/logistics/facilities` — fiche(s) A–K : BP-SCH-051
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-05, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-051 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-051 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-FAC ; écran BP-SCH-051 ; circuit CIRC-05.
+- Circuit : CIRC-05 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-051 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-051).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-FAC-03 — Incidents de sécurité**
+- Objectif : Incidents de sécurité — supporter le parcours métier du sous-module LOG-FAC-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-05)
+- Écran principal : `—` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-05, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-FAC ; écran AUCUN (à créer) ; circuit CIRC-05.
+- Circuit : CIRC-05 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**LOG-FAC-04 — Visiteurs et accès physiques**
+- Objectif : Visiteurs et accès physiques — supporter le parcours métier du sous-module LOG-FAC-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-051)
+- Rôles validateurs : selon la fiche BP-SCH-051, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-05)
+- Écran principal : `/school/logistics/facilities` — fiche(s) A–K : BP-SCH-051
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-05, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-051 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-051 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `logistics (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent LOG-FAC ; écran BP-SCH-051 ; circuit CIRC-05.
+- Circuit : CIRC-05 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-051 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-051).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**HR-EMP-01 — Identité et pièces RH**
+- Objectif : Identité et pièces RH — supporter le parcours métier du sous-module HR-EMP-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, group_administration, group_auditor, group_director, group_owner, hr, owner, school_admin
+- Rôles lecteurs : director, group_administration, group_auditor, group_director, group_owner, hr, owner, school_admin
+- Rôles modificateurs : director, group_administration, group_auditor, group_director, group_owner, hr, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-GRP-005)
+- Rôles validateurs : selon la fiche BP-GRP-005, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-15)
+- Écran principal : `/group/hr`, `/school/hr`, `/school/hr/employees` — fiche(s) A–K : BP-GRP-005, BP-SCH-041, BP-SCH-043
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-15, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-GRP-005 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-GRP-005 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_hr_employees (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent HR-EMP ; écran BP-GRP-005, BP-SCH-041, BP-SCH-043 ; circuit CIRC-15.
+- Circuit : CIRC-15 (section 16).
+- Critères d'acceptation : l'écran BP-GRP-005 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-GRP-005).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**HR-EMP-02 — Contrats et avenants**
+- Objectif : Contrats et avenants — supporter le parcours métier du sous-module HR-EMP-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, hr, owner, school_admin
+- Rôles lecteurs : director, hr, owner, school_admin
+- Rôles modificateurs : director, hr, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-041)
+- Rôles validateurs : selon la fiche BP-SCH-041, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-15)
+- Écran principal : `/school/hr` — fiche(s) A–K : BP-SCH-041
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-15, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-041 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-041 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_hr_employees (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent HR-EMP ; écran BP-SCH-041 ; circuit CIRC-15.
+- Circuit : CIRC-15 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-041 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-041).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**HR-EMP-03 — Qualifications**
+- Objectif : Qualifications — supporter le parcours métier du sous-module HR-EMP-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, hr, owner, school_admin
+- Rôles lecteurs : director, hr, owner, school_admin
+- Rôles modificateurs : director, hr, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-046)
+- Rôles validateurs : selon la fiche BP-SCH-046, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-15)
+- Écran principal : `/school/hr/qualifications` — fiche(s) A–K : BP-SCH-046
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-15, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-046 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-046 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_hr_employees (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent HR-EMP ; écran BP-SCH-046 ; circuit CIRC-15.
+- Circuit : CIRC-15 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-046 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-046).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**HR-EMP-04 — Historique professionnel**
+- Objectif : Historique professionnel — supporter le parcours métier du sous-module HR-EMP-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : group_administration, group_auditor, group_director, group_owner
+- Rôles lecteurs : group_administration, group_auditor, group_director, group_owner
+- Rôles modificateurs : group_administration, group_auditor, group_director, group_owner (uniquement via les permissions d'écriture de la fiche BP-GRP-005)
+- Rôles validateurs : selon la fiche BP-GRP-005, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-15)
+- Écran principal : `/group/hr` — fiche(s) A–K : BP-GRP-005
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-15, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-GRP-005 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-GRP-005 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_hr_employees (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent HR-EMP ; écran BP-GRP-005 ; circuit CIRC-15.
+- Circuit : CIRC-15 (section 16).
+- Critères d'acceptation : l'écran BP-GRP-005 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-GRP-005).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**HR-WRK-01 — Plannings et heures**
+- Objectif : Plannings et heures — supporter le parcours métier du sous-module HR-WRK-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, hr, owner, school_admin
+- Rôles lecteurs : director, hr, owner, school_admin
+- Rôles modificateurs : director, hr, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-041)
+- Rôles validateurs : selon la fiche BP-SCH-041, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-15)
+- Écran principal : `/school/hr` — fiche(s) A–K : BP-SCH-041
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-15, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-041 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-041 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_hr_employees (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent HR-WRK ; écran BP-SCH-041 ; circuit CIRC-15.
+- Circuit : CIRC-15 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-041 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-041).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**HR-WRK-02 — Congés et absences**
+- Objectif : Congés et absences — supporter le parcours métier du sous-module HR-WRK-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, hr, owner, school_admin
+- Rôles lecteurs : director, hr, owner, school_admin
+- Rôles modificateurs : director, hr, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-044)
+- Rôles validateurs : selon la fiche BP-SCH-044, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-15)
+- Écran principal : `/school/hr/leaves` — fiche(s) A–K : BP-SCH-044
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-15, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-044 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-044 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_hr_employees (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent HR-WRK ; écran BP-SCH-044 ; circuit CIRC-15.
+- Circuit : CIRC-15 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-044 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-044).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**HR-WRK-03 — Remplacements**
+- Objectif : Remplacements — supporter le parcours métier du sous-module HR-WRK-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, hr, owner, school_admin
+- Rôles lecteurs : director, hr, owner, school_admin
+- Rôles modificateurs : director, hr, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-044)
+- Rôles validateurs : selon la fiche BP-SCH-044, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-15)
+- Écran principal : `/school/hr/leaves` — fiche(s) A–K : BP-SCH-044
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-15, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-044 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-044 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_hr_employees (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent HR-WRK ; écran BP-SCH-044 ; circuit CIRC-15.
+- Circuit : CIRC-15 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-044 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-044).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**HR-WRK-04 — Heures supplémentaires**
+- Objectif : Heures supplémentaires — supporter le parcours métier du sous-module HR-WRK-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, hr, owner, school_admin
+- Rôles lecteurs : director, hr, owner, school_admin
+- Rôles modificateurs : director, hr, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-041)
+- Rôles validateurs : selon la fiche BP-SCH-041, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-15)
+- Écran principal : `/school/hr` — fiche(s) A–K : BP-SCH-041
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-15, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-041 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-041 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_hr_employees (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent HR-WRK ; écran BP-SCH-041 ; circuit CIRC-15.
+- Circuit : CIRC-15 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-041 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-041).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**HR-PAYR-01 — Éléments variables**
+- Objectif : Éléments variables — supporter le parcours métier du sous-module HR-PAYR-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, hr, owner, school_admin
+- Rôles lecteurs : director, hr, owner, school_admin
+- Rôles modificateurs : director, hr, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-045)
+- Rôles validateurs : selon la fiche BP-SCH-045, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-15)
+- Écran principal : `/school/hr/payroll` — fiche(s) A–K : BP-SCH-045
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-15, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-045 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-045 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_hr_employees (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent HR-PAYR ; écran BP-SCH-045 ; circuit CIRC-15.
+- Circuit : CIRC-15 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-045 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-045).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**HR-PAYR-02 — Calcul de paie localisé**
+- Objectif : Calcul de paie localisé — supporter le parcours métier du sous-module HR-PAYR-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, hr, owner, school_admin
+- Rôles lecteurs : director, hr, owner, school_admin
+- Rôles modificateurs : director, hr, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-045)
+- Rôles validateurs : selon la fiche BP-SCH-045, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-15)
+- Écran principal : `/school/hr/payroll` — fiche(s) A–K : BP-SCH-045
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-15, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-045 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-045 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_hr_employees (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent HR-PAYR ; écran BP-SCH-045 ; circuit CIRC-15.
+- Circuit : CIRC-15 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-045 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-045).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**HR-PAYR-03 — Bulletins de salaire**
+- Objectif : Bulletins de salaire — supporter le parcours métier du sous-module HR-PAYR-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, hr, owner, school_admin
+- Rôles lecteurs : director, hr, owner, school_admin
+- Rôles modificateurs : director, hr, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-045)
+- Rôles validateurs : selon la fiche BP-SCH-045, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-15)
+- Écran principal : `/school/hr/payroll` — fiche(s) A–K : BP-SCH-045
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-15, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-045 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-045 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_hr_employees (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent HR-PAYR ; écran BP-SCH-045 ; circuit CIRC-15.
+- Circuit : CIRC-15 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-045 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-045).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**HR-PAYR-04 — Exports déclaratifs**
+- Objectif : Exports déclaratifs — supporter le parcours métier du sous-module HR-PAYR-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, hr, owner, school_admin
+- Rôles lecteurs : director, hr, owner, school_admin
+- Rôles modificateurs : director, hr, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-045)
+- Rôles validateurs : selon la fiche BP-SCH-045, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-15)
+- Écran principal : `/school/hr/payroll` — fiche(s) A–K : BP-SCH-045
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-15, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-045 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-045 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_hr_employees (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent HR-PAYR ; écran BP-SCH-045 ; circuit CIRC-15.
+- Circuit : CIRC-15 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-045 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-045).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**HR-HRD-01 — Recrutement**
+- Objectif : Recrutement — supporter le parcours métier du sous-module HR-HRD-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, hr, owner, school_admin
+- Rôles lecteurs : director, hr, owner, school_admin
+- Rôles modificateurs : director, hr, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-047)
+- Rôles validateurs : selon la fiche BP-SCH-047, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-15)
+- Écran principal : `/school/hr/recruitment` — fiche(s) A–K : BP-SCH-047
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-15, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-047 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-047 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_hr_employees (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent HR-HRD ; écran BP-SCH-047 ; circuit CIRC-15.
+- Circuit : CIRC-15 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-047 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-047).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**HR-HRD-02 — Entretiens et évaluations**
+- Objectif : Entretiens et évaluations — supporter le parcours métier du sous-module HR-HRD-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, hr, owner, school_admin
+- Rôles lecteurs : director, hr, owner, school_admin
+- Rôles modificateurs : director, hr, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-042)
+- Rôles validateurs : selon la fiche BP-SCH-042, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-15)
+- Écran principal : `/school/hr/career` — fiche(s) A–K : BP-SCH-042
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-15, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-042 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-042 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_hr_employees (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent HR-HRD ; écran BP-SCH-042 ; circuit CIRC-15.
+- Circuit : CIRC-15 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-042 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-042).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**HR-HRD-03 — Formation continue**
+- Objectif : Formation continue — supporter le parcours métier du sous-module HR-HRD-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, hr, owner, school_admin
+- Rôles lecteurs : director, hr, owner, school_admin
+- Rôles modificateurs : director, hr, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-042)
+- Rôles validateurs : selon la fiche BP-SCH-042, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-15)
+- Écran principal : `/school/hr/career` — fiche(s) A–K : BP-SCH-042
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-15, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-042 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-042 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_hr_employees (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent HR-HRD ; écran BP-SCH-042 ; circuit CIRC-15.
+- Circuit : CIRC-15 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-042 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-042).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**HR-HRD-04 — Suivi des habilitations**
+- Objectif : Suivi des habilitations — supporter le parcours métier du sous-module HR-HRD-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, hr, owner, school_admin
+- Rôles lecteurs : director, hr, owner, school_admin
+- Rôles modificateurs : director, hr, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-042)
+- Rôles validateurs : selon la fiche BP-SCH-042, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-15)
+- Écran principal : `/school/hr/career` — fiche(s) A–K : BP-SCH-042
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-15, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-042 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-042 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `school_hr_employees (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent HR-HRD ; écran BP-SCH-042 ; circuit CIRC-15.
+- Circuit : CIRC-15 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-042 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-042).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PIL-REP-01 — Rapports personnalisés**
+- Objectif : Rapports personnalisés — supporter le parcours métier du sous-module PIL-REP-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/school/reports` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / reporting agrégé` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PIL-REP ; écran AUCUN (à créer) ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PIL-REP-02 — Exports CSV et Excel**
+- Objectif : Exports CSV et Excel — supporter le parcours métier du sous-module PIL-REP-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-055)
+- Rôles validateurs : selon la fiche BP-SCH-055, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/school/massar` — fiche(s) A–K : BP-SCH-055
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-055 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-055 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / reporting agrégé` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PIL-REP ; écran BP-SCH-055 ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-055 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-055).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PIL-REP-03 — Rapports PDF**
+- Objectif : Rapports PDF — supporter le parcours métier du sous-module PIL-REP-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/school/reports` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / reporting agrégé` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PIL-REP ; écran AUCUN (à créer) ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PIL-REP-04 — Planification de diffusion**
+- Objectif : Planification de diffusion — supporter le parcours métier du sous-module PIL-REP-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `—` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / reporting agrégé` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PIL-REP ; écran AUCUN (à créer) ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PIL-OBJ-01 — Objectifs par service**
+- Objectif : Objectifs par service — supporter le parcours métier du sous-module PIL-OBJ-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/school/reports` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / reporting agrégé` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PIL-OBJ ; écran AUCUN (à créer) ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PIL-OBJ-02 — Plans d'action**
+- Objectif : Plans d'action — supporter le parcours métier du sous-module PIL-OBJ-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin, teacher
+- Rôles lecteurs : director, owner, school_admin, teacher
+- Rôles modificateurs : director, owner, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-058)
+- Rôles validateurs : selon la fiche BP-SCH-058, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/school/tasks` — fiche(s) A–K : BP-SCH-058
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-058 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-058 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / reporting agrégé` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PIL-OBJ ; écran BP-SCH-058 ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-058 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-058).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PIL-OBJ-03 — Contrôles qualité**
+- Objectif : Contrôles qualité — supporter le parcours métier du sous-module PIL-OBJ-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/school/reports` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / reporting agrégé` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PIL-OBJ ; écran AUCUN (à créer) ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PIL-OBJ-04 — Enquêtes de satisfaction**
+- Objectif : Enquêtes de satisfaction — supporter le parcours métier du sous-module PIL-OBJ-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : admissions, communication, director, hr, owner, school_admin, secretary, teacher
+- Rôles lecteurs : admissions, communication, director, hr, owner, school_admin, secretary, teacher
+- Rôles modificateurs : admissions, communication, director, hr, owner, school_admin, secretary, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-014)
+- Rôles validateurs : selon la fiche BP-SCH-014, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/school/communication` — fiche(s) A–K : BP-SCH-014
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-014 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-014 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / reporting agrégé` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PIL-OBJ ; écran BP-SCH-014 ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-014 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-014).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PIL-RSK-01 — Registre des risques**
+- Objectif : Registre des risques — supporter le parcours métier du sous-module PIL-RSK-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/school/reports` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / reporting agrégé` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PIL-RSK ; écran AUCUN (à créer) ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PIL-RSK-02 — Incidents et signalements**
+- Objectif : Incidents et signalements — supporter le parcours métier du sous-module PIL-RSK-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/school/reports` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / reporting agrégé` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PIL-RSK ; écran AUCUN (à créer) ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PIL-RSK-03 — Actions correctives**
+- Objectif : Actions correctives — supporter le parcours métier du sous-module PIL-RSK-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin, teacher
+- Rôles lecteurs : director, owner, school_admin, teacher
+- Rôles modificateurs : director, owner, school_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-058)
+- Rôles validateurs : selon la fiche BP-SCH-058, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/school/tasks` — fiche(s) A–K : BP-SCH-058
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-058 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-058 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / reporting agrégé` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PIL-RSK ; écran BP-SCH-058 ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-058 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-058).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**PIL-RSK-04 — Suivi réglementaire par pays**
+- Objectif : Suivi réglementaire par pays — supporter le parcours métier du sous-module PIL-RSK-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `—` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / reporting agrégé` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent PIL-RSK ; écran AUCUN (à créer) ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**DOC-DMS-01 — Modèles et attestations**
+- Objectif : Modèles et attestations — supporter le parcours métier du sous-module DOC-DMS-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, parent, school_admin, secretary, teacher
+- Rôles lecteurs : director, owner, parent, school_admin, secretary, teacher
+- Rôles modificateurs : director, owner, parent, school_admin, secretary, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-019)
+- Rôles validateurs : selon la fiche BP-SCH-019, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `/school/documents`, `/portal/teacher/documents`, `/portal/parent/documents` — fiche(s) A–K : BP-SCH-019, BP-PRT-009, BP-PAR-014
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-019 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-019 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `documents (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent DOC-DMS ; écran BP-SCH-019, BP-PRT-009, BP-PAR-014 ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-019 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-019).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**DOC-DMS-02 — Génération PDF**
+- Objectif : Génération PDF — supporter le parcours métier du sous-module DOC-DMS-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin, secretary, teacher
+- Rôles lecteurs : director, owner, school_admin, secretary, teacher
+- Rôles modificateurs : director, owner, school_admin, secretary, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-019)
+- Rôles validateurs : selon la fiche BP-SCH-019, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `/school/documents` — fiche(s) A–K : BP-SCH-019
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-019 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-019 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `documents (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent DOC-DMS ; écran BP-SCH-019 ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-019 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-019).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**DOC-DMS-03 — Archivage et versionnage**
+- Objectif : Archivage et versionnage — supporter le parcours métier du sous-module DOC-DMS-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin, secretary, teacher
+- Rôles lecteurs : director, owner, school_admin, secretary, teacher
+- Rôles modificateurs : director, owner, school_admin, secretary, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-019)
+- Rôles validateurs : selon la fiche BP-SCH-019, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `/school/documents` — fiche(s) A–K : BP-SCH-019
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-019 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-019 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `documents (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent DOC-DMS ; écran BP-SCH-019 ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-019 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-019).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**DOC-DMS-04 — Signatures et validations**
+- Objectif : Signatures et validations — supporter le parcours métier du sous-module DOC-DMS-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin, secretary, teacher
+- Rôles lecteurs : director, owner, school_admin, secretary, teacher
+- Rôles modificateurs : director, owner, school_admin, secretary, teacher (uniquement via les permissions d'écriture de la fiche BP-SCH-019)
+- Rôles validateurs : selon la fiche BP-SCH-019, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `/school/documents` — fiche(s) A–K : BP-SCH-019
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-019 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-019 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `documents (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent DOC-DMS ; écran BP-SCH-019 ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-019 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-019).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**DOC-MSS-01 — Import élèves Excel**
+- Objectif : Import élèves Excel — supporter le parcours métier du sous-module DOC-MSS-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-055)
+- Rôles validateurs : selon la fiche BP-SCH-055, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `/school/massar` — fiche(s) A–K : BP-SCH-055
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-055 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-055 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `documents (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent DOC-MSS ; écran BP-SCH-055 ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-055 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-055).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**DOC-MSS-02 — Export notes Excel**
+- Objectif : Export notes Excel — supporter le parcours métier du sous-module DOC-MSS-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : group_administration, group_auditor, group_director, group_finance, group_owner, group_pedagogy, group_secretary
+- Rôles lecteurs : group_administration, group_auditor, group_director, group_finance, group_owner, group_pedagogy, group_secretary
+- Rôles modificateurs : group_administration, group_auditor, group_director, group_finance, group_owner, group_pedagogy, group_secretary (uniquement via les permissions d'écriture de la fiche BP-GRP-011)
+- Rôles validateurs : selon la fiche BP-GRP-011, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `/group/export` — fiche(s) A–K : BP-GRP-011
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-GRP-011 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-GRP-011 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `documents (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent DOC-MSS ; écran BP-GRP-011 ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-GRP-011 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-GRP-011).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**DOC-MSS-03 — Contrôle et rapprochement**
+- Objectif : Contrôle et rapprochement — supporter le parcours métier du sous-module DOC-MSS-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-055)
+- Rôles validateurs : selon la fiche BP-SCH-055, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `/school/massar` — fiche(s) A–K : BP-SCH-055
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-055 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-055 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `documents (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent DOC-MSS ; écran BP-SCH-055 ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-055 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-055).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**DOC-MSS-04 — Historique des imports**
+- Objectif : Historique des imports — supporter le parcours métier du sous-module DOC-MSS-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-055)
+- Rôles validateurs : selon la fiche BP-SCH-055, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `/school/massar` — fiche(s) A–K : BP-SCH-055
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-055 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-055 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `documents (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent DOC-MSS ; écran BP-SCH-055 ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-055 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-055).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**DOC-API-01 — API autorisées**
+- Objectif : API autorisées — supporter le parcours métier du sous-module DOC-API-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `—` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `documents (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent DOC-API ; écran AUCUN (à créer) ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**DOC-API-02 — Webhooks**
+- Objectif : Webhooks — supporter le parcours métier du sous-module DOC-API-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `—` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `documents (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent DOC-API ; écran AUCUN (à créer) ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**DOC-API-03 — Connecteurs paiement**
+- Objectif : Connecteurs paiement — supporter le parcours métier du sous-module DOC-API-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `—` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `documents (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent DOC-API ; écran AUCUN (à créer) ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**DOC-API-04 — Connecteurs SMS et e-mail**
+- Objectif : Connecteurs SMS et e-mail — supporter le parcours métier du sous-module DOC-API-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `—` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `documents (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent DOC-API ; écran AUCUN (à créer) ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**DOC-API-05 — Journal d'intégration**
+- Objectif : Journal d'intégration — supporter le parcours métier du sous-module DOC-API-05 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-13)
+- Écran principal : `—` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-13, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `documents (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent DOC-API ; écran AUCUN (à créer) ; circuit CIRC-13.
+- Circuit : CIRC-13 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**DOC-MIG-01 — Modèles d'import**
+- Objectif : Modèles d'import — supporter le parcours métier du sous-module DOC-MIG-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-055)
+- Rôles validateurs : selon la fiche BP-SCH-055, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-01)
+- Écran principal : `/school/massar` — fiche(s) A–K : BP-SCH-055
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-01, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-055 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-055 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `documents (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent DOC-MIG ; écran BP-SCH-055 ; circuit CIRC-01.
+- Circuit : CIRC-01 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-055 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-055).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**DOC-MIG-02 — Prévisualisation et validation**
+- Objectif : Prévisualisation et validation — supporter le parcours métier du sous-module DOC-MIG-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-055)
+- Rôles validateurs : selon la fiche BP-SCH-055, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-01)
+- Écran principal : `/school/massar` — fiche(s) A–K : BP-SCH-055
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-01, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-055 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-055 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `documents (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent DOC-MIG ; écran BP-SCH-055 ; circuit CIRC-01.
+- Circuit : CIRC-01 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-055 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-055).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**DOC-MIG-03 — Déduplication**
+- Objectif : Déduplication — supporter le parcours métier du sous-module DOC-MIG-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-055)
+- Rôles validateurs : selon la fiche BP-SCH-055, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-01)
+- Écran principal : `/school/massar` — fiche(s) A–K : BP-SCH-055
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-01, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-055 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-055 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `documents (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent DOC-MIG ; écran BP-SCH-055 ; circuit CIRC-01.
+- Circuit : CIRC-01 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-055 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-055).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**DOC-MIG-04 — Rejets et corrections**
+- Objectif : Rejets et corrections — supporter le parcours métier du sous-module DOC-MIG-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-055)
+- Rôles validateurs : selon la fiche BP-SCH-055, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-01)
+- Écran principal : `/school/massar` — fiche(s) A–K : BP-SCH-055
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-01, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-055 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-055 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `documents (détail en 17.2.17+)` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent DOC-MIG ; écran BP-SCH-055 ; circuit CIRC-01.
+- Circuit : CIRC-01 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-055 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-055).
+- État actuel : IMPLEMENTE NON TESTE — Aucune session authentifiée de recette disponible
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Aucune session authentifiée de recette disponible — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**SEC-IAM-01 — Authentification**
+- Objectif : Authentification — supporter le parcours métier du sous-module SEC-IAM-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, parent, school_admin, student, super_admin, teacher
+- Rôles lecteurs : director, owner, parent, school_admin, student, super_admin, teacher
+- Rôles modificateurs : director, owner, parent, school_admin, student, super_admin, teacher (uniquement via les permissions d'écriture de la fiche BP-SA2-011)
+- Rôles validateurs : selon la fiche BP-SA2-011, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-01)
+- Écran principal : `/platform/schools/[id]/invite`, `/school/governance/security`, `/portal/teacher/profile`, `/portal/parent/profile`, `/portal/student/profile` — fiche(s) A–K : BP-SA2-011, BP-SCH-037, BP-PRT-010, BP-PAR-018, BP-STU-019
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-01, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SA2-011 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SA2-011 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / profiles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent SEC-IAM ; écran BP-SA2-011, BP-SCH-037, BP-PRT-010, BP-PAR-018, BP-STU-019 ; circuit CIRC-01.
+- Circuit : CIRC-01 (section 16).
+- Critères d'acceptation : l'écran BP-SA2-011 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SA2-011).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**SEC-IAM-02 — Rôles par établissement**
+- Objectif : Rôles par établissement — supporter le parcours métier du sous-module SEC-IAM-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-033)
+- Rôles validateurs : selon la fiche BP-SCH-033, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-01)
+- Écran principal : `/school/governance/org` — fiche(s) A–K : BP-SCH-033
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-01, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-033 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-033 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / profiles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent SEC-IAM ; écran BP-SCH-033 ; circuit CIRC-01.
+- Circuit : CIRC-01 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-033 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-033).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**SEC-IAM-03 — Permissions granulaires**
+- Objectif : Permissions granulaires — supporter le parcours métier du sous-module SEC-IAM-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-034)
+- Rôles validateurs : selon la fiche BP-SCH-034, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-01)
+- Écran principal : `/school/governance/permissions` — fiche(s) A–K : BP-SCH-034
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-01, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-034 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-034 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / profiles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent SEC-IAM ; écran BP-SCH-034 ; circuit CIRC-01.
+- Circuit : CIRC-01 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-034 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-034).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**SEC-IAM-04 — Accès multi-écoles**
+- Objectif : Accès multi-écoles — supporter le parcours métier du sous-module SEC-IAM-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : super_admin
+- Rôles lecteurs : super_admin
+- Rôles modificateurs : super_admin (uniquement via les permissions d'écriture de la fiche BP-SA2-011)
+- Rôles validateurs : selon la fiche BP-SA2-011, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-01)
+- Écran principal : `/platform/schools/[id]/invite` — fiche(s) A–K : BP-SA2-011
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-01, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SA2-011 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SA2-011 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / profiles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent SEC-IAM ; écran BP-SA2-011 ; circuit CIRC-01.
+- Circuit : CIRC-01 (section 16).
+- Critères d'acceptation : l'écran BP-SA2-011 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SA2-011).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**SEC-IAM-05 — Sessions et révocation**
+- Objectif : Sessions et révocation — supporter le parcours métier du sous-module SEC-IAM-05 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-029)
+- Rôles validateurs : selon la fiche BP-SCH-029, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-01)
+- Écran principal : `/school/governance/audit` — fiche(s) A–K : BP-SCH-029
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-01, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-029 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-029 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / profiles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent SEC-IAM ; écran BP-SCH-029 ; circuit CIRC-01.
+- Circuit : CIRC-01 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-029 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-029).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**SEC-AUD-01 — Journal des actions**
+- Objectif : Journal des actions — supporter le parcours métier du sous-module SEC-AUD-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, group_auditor, group_owner, owner, school_admin, super_admin
+- Rôles lecteurs : director, group_auditor, group_owner, owner, school_admin, super_admin
+- Rôles modificateurs : director, group_auditor, group_owner, owner, school_admin, super_admin (uniquement via les permissions d'écriture de la fiche BP-SA2-008)
+- Rôles validateurs : selon la fiche BP-SA2-008, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/platform/schools/[id]`, `/group/audit`, `/school/governance/audit` — fiche(s) A–K : BP-SA2-008, BP-GRP-010, BP-SCH-029
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SA2-008 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SA2-008 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / profiles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent SEC-AUD ; écran BP-SA2-008, BP-GRP-010, BP-SCH-029 ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-SA2-008 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SA2-008).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**SEC-AUD-02 — Historique des validations**
+- Objectif : Historique des validations — supporter le parcours métier du sous-module SEC-AUD-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-029)
+- Rôles validateurs : selon la fiche BP-SCH-029, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/school/governance/audit` — fiche(s) A–K : BP-SCH-029
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-029 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-029 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / profiles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent SEC-AUD ; écran BP-SCH-029 ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-029 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-029).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**SEC-AUD-03 — Exports d'audit**
+- Objectif : Exports d'audit — supporter le parcours métier du sous-module SEC-AUD-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-029)
+- Rôles validateurs : selon la fiche BP-SCH-029, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/school/governance/audit` — fiche(s) A–K : BP-SCH-029
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-029 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-029 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / profiles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent SEC-AUD ; écran BP-SCH-029 ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-029 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-029).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**SEC-AUD-04 — Alertes de sécurité**
+- Objectif : Alertes de sécurité — supporter le parcours métier du sous-module SEC-AUD-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : super_admin
+- Rôles lecteurs : super_admin
+- Rôles modificateurs : super_admin (uniquement via les permissions d'écriture de la fiche BP-SA2-008)
+- Rôles validateurs : selon la fiche BP-SA2-008, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-20)
+- Écran principal : `/platform/schools/[id]` — fiche(s) A–K : BP-SA2-008
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-20, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SA2-008 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SA2-008 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / profiles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent SEC-AUD ; écran BP-SA2-008 ; circuit CIRC-20.
+- Circuit : CIRC-20 (section 16).
+- Critères d'acceptation : l'écran BP-SA2-008 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SA2-008).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**SEC-PRV-01 — Classification des données**
+- Objectif : Classification des données — supporter le parcours métier du sous-module SEC-PRV-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-035)
+- Rôles validateurs : selon la fiche BP-SCH-035, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-14)
+- Écran principal : `/school/governance/privacy` — fiche(s) A–K : BP-SCH-035
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-14, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-035 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-035 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / profiles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent SEC-PRV ; écran BP-SCH-035 ; circuit CIRC-14.
+- Circuit : CIRC-14 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-035 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-035).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**SEC-PRV-02 — Consentements et finalités**
+- Objectif : Consentements et finalités — supporter le parcours métier du sous-module SEC-PRV-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : parent
+- Rôles lecteurs : parent
+- Rôles modificateurs : parent (uniquement via les permissions d'écriture de la fiche BP-PAR-010)
+- Rôles validateurs : selon la fiche BP-PAR-010, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-14)
+- Écran principal : `/portal/parent/authorizations` — fiche(s) A–K : BP-PAR-010
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-14, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-PAR-010 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-PAR-010 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / profiles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent SEC-PRV ; écran BP-PAR-010 ; circuit CIRC-14.
+- Circuit : CIRC-14 (section 16).
+- Critères d'acceptation : l'écran BP-PAR-010 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-PAR-010).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**SEC-PRV-03 — Rétention et suppression**
+- Objectif : Rétention et suppression — supporter le parcours métier du sous-module SEC-PRV-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-035)
+- Rôles validateurs : selon la fiche BP-SCH-035, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-14)
+- Écran principal : `/school/governance/privacy` — fiche(s) A–K : BP-SCH-035
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-14, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-035 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-035 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / profiles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent SEC-PRV ; écran BP-SCH-035 ; circuit CIRC-14.
+- Circuit : CIRC-14 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-035 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-035).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**SEC-PRV-04 — Droits des personnes**
+- Objectif : Droits des personnes — supporter le parcours métier du sous-module SEC-PRV-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-035)
+- Rôles validateurs : selon la fiche BP-SCH-035, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-14)
+- Écran principal : `/school/governance/privacy` — fiche(s) A–K : BP-SCH-035
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-14, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-035 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-035 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / profiles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent SEC-PRV ; écran BP-SCH-035 ; circuit CIRC-14.
+- Circuit : CIRC-14 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-035 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-035).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**SEC-PRV-05 — Accès aux données sensibles**
+- Objectif : Accès aux données sensibles — supporter le parcours métier du sous-module SEC-PRV-05 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : director, owner, school_admin
+- Rôles lecteurs : director, owner, school_admin
+- Rôles modificateurs : director, owner, school_admin (uniquement via les permissions d'écriture de la fiche BP-SCH-034)
+- Rôles validateurs : selon la fiche BP-SCH-034, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-14)
+- Écran principal : `/school/governance/permissions` — fiche(s) A–K : BP-SCH-034
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-14, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SCH-034 ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-SCH-034 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / profiles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent SEC-PRV ; écran BP-SCH-034 ; circuit CIRC-14.
+- Circuit : CIRC-14 (section 16).
+- Critères d'acceptation : l'écran BP-SCH-034 est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-SCH-034).
+- État actuel : INTERFACE UNIQUEMENT — Validation métier E2E non prouvée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Validation métier E2E non prouvée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**SEC-BCP-01 — Sauvegardes**
+- Objectif : Sauvegardes — supporter le parcours métier du sous-module SEC-BCP-01 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-01)
+- Écran principal : `/school/settings/backup` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-01, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / profiles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent SEC-BCP ; écran AUCUN (à créer) ; circuit CIRC-01.
+- Circuit : CIRC-01 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**SEC-BCP-02 — Restauration testée**
+- Objectif : Restauration testée — supporter le parcours métier du sous-module SEC-BCP-02 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-01)
+- Écran principal : `/school/settings/backup` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-01, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / profiles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent SEC-BCP ; écran AUCUN (à créer) ; circuit CIRC-01.
+- Circuit : CIRC-01 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : INTERFACE UNIQUEMENT — Fonctionnalité partielle ou interface sans couverture complète
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Fonctionnalité partielle ou interface sans couverture complète — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**SEC-BCP-03 — Disponibilité et incidents**
+- Objectif : Disponibilité et incidents — supporter le parcours métier du sous-module SEC-BCP-03 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-01)
+- Écran principal : `—` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-01, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / profiles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent SEC-BCP ; écran AUCUN (à créer) ; circuit CIRC-01.
+- Circuit : CIRC-01 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
+**SEC-BCP-04 — Plan de continuité**
+- Objectif : Plan de continuité — supporter le parcours métier du sous-module SEC-BCP-04 dans le périmètre autorisé des rôles ci-dessous.
+- Rôle initiateur : Selon les politiques RLS du pôle
+- Rôles lecteurs : Selon les politiques RLS du pôle
+- Rôles modificateurs : Selon les politiques RLS du pôle (uniquement via les permissions d'écriture de la fiche BP-À-CRÉER)
+- Rôles validateurs : selon la fiche BP-À-CRÉER, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-01)
+- Écran principal : `—` — fiche(s) A–K : AUCUN (à créer)
+- Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-01, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-À-CRÉER ; aucune action hors fiche n'est autorisée.
+- Permissions : voir section J de la fiche BP-À-CRÉER (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
+- Données : `audit_logs / profiles` — attributs, relations, contraintes et cycle de vie en section 17.
+- Dépendances : module parent SEC-BCP ; écran AUCUN (à créer) ; circuit CIRC-01.
+- Circuit : CIRC-01 (section 16).
+- Critères d'acceptation : l'écran BP-À-CRÉER est conforme à sa fiche A–K ; les actions réussies persistent après rechargement ; les refus de permission et les validations invalides n'écrivent aucune donnée (tests K1–K5 de la fiche BP-À-CRÉER).
+- État actuel : NON IMPLEMENTE — Sous-module sans implémentation vérifiée
+- État cible : Fonctionnement complet avec validation métier serveur, RLS et audit.
+- Écart : Sous-module sans implémentation vérifiée — à résorber en phase 02/03, sans inventer de comportement (Annexe B).
+
 ## 13 — Les 14 modules activables
 
 ### 13.1 Présentation
@@ -38583,7 +42275,254 @@ La matrice de traçabilité permet de suivre chaque exigence depuis son origine 
 
 ### 31.5 Tableau de traçabilité complet
 
-La matrice complète (244 sous-modules × 27 rôles × pages associées) est maintenue dans un fichier séparé : `docs/sms-blueprint-001/MATRICE-TRACABILITE.csv`.
+La matrice complète ci-dessous est maintenue **dans ce document** (aucun fichier séparé requis). Une ligne = un sous-module ; les écrans, actions, permissions, données, circuits et tests pointent vers les fiches A–K réelles de la section 09.
+
+| Sous-module | Nom | Écran(s) BP | Route(s) | Rôles | Composant/Formulaire | Action | Permission (fiche §J) | Donnée | Circuit | Test |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GOV-ORG-01 | Postes et services | BP-SCH-027, BP-SCH-032, BP-SCH-033 | /school/governance, /school/governance/memberships, /school/governance/org | director, owner, school_admin | BP-SCH-027-FORM-001, BP-SCH-032-FORM-001, BP-SCH-033-FORM-001 | BP-SCH-027 §D, BP-SCH-032 §D, BP-SCH-033 §D | Fiche §J de BP-SCH-027, BP-SCH-032, BP-SCH-033 | memberships / school_roles | CIRC-20 | BP-SCH-027 K1–K5, BP-SCH-032 K1–K5, BP-SCH-033 K1–K5 |
+| GOV-ORG-02 | Cumul de fonctions | BP-SCH-036 | /school/governance/roles | director, owner, school_admin | BP-SCH-036-FORM-001 | BP-SCH-036 §D | Fiche §J de BP-SCH-036 | memberships / school_roles | CIRC-20 | BP-SCH-036 K1–K5 |
+| GOV-ORG-03 | Affectations et rattachements | BP-SCH-033 | /school/governance/org | director, owner, school_admin | BP-SCH-033-FORM-001 | BP-SCH-033 §D | Fiche §J de BP-SCH-033 | memberships / school_roles | CIRC-20 | BP-SCH-033 K1–K5 |
+| GOV-ORG-04 | Historique organisationnel | BP-SCH-029 | /school/governance/audit | director, owner, school_admin | BP-SCH-029-FORM-001 | BP-SCH-029 §D | Fiche §J de BP-SCH-029 | memberships / school_roles | CIRC-20 | BP-SCH-029 K1–K5 |
+| GOV-NOM-01 | Nomination des responsables | BP-GRP-008 | /group/members | group_owner | BP-GRP-008-FORM-001 | BP-GRP-008 §D | Fiche §J de BP-GRP-008 | memberships / school_roles | CIRC-20 | BP-GRP-008 K1–K5 |
+| GOV-NOM-02 | Délégations temporaires | BP-SCH-030 | /school/governance/delegations | director, owner, school_admin | BP-SCH-030-FORM-001 | BP-SCH-030 §D | Fiche §J de BP-SCH-030 | memberships / school_roles | CIRC-20 | BP-SCH-030 K1–K5 |
+| GOV-NOM-03 | Révocation et expiration | BP-SCH-030 | /school/governance/delegations | director, owner, school_admin | BP-SCH-030-FORM-001 | BP-SCH-030 §D | Fiche §J de BP-SCH-030 | memberships / school_roles | CIRC-20 | BP-SCH-030 K1–K5 |
+| GOV-NOM-04 | Suppléances | BP-SCH-030 | /school/governance/delegations | director, owner, school_admin | BP-SCH-030-FORM-001 | BP-SCH-030 §D | Fiche §J de BP-SCH-030 | memberships / school_roles | CIRC-20 | BP-SCH-030 K1–K5 |
+| GOV-APR-01 | Catalogue des permissions | BP-GRP-007, BP-SCH-028, BP-SCH-031 | /group/policies, /school/governance/approvals, /school/governance/features | director, group_administration, group_auditor, group_director, group_finance, group_owner, group_pedagogy, group_secretary, owner, school_admin | BP-GRP-007-FORM-001, BP-SCH-028-FORM-001, BP-SCH-031-FORM-001 | BP-GRP-007 §D, BP-SCH-028 §D, BP-SCH-031 §D | Fiche §J de BP-GRP-007, BP-SCH-028, BP-SCH-031 | memberships / school_roles | CIRC-20 | BP-GRP-007 K1–K5, BP-SCH-028 K1–K5, BP-SCH-031 K1–K5 |
+| GOV-APR-02 | Politiques d'approbation | BP-SCH-028 | /school/governance/approvals | director, owner, school_admin | BP-SCH-028-FORM-001 | BP-SCH-028 §D | Fiche §J de BP-SCH-028 | memberships / school_roles | CIRC-20 | BP-SCH-028 K1–K5 |
+| GOV-APR-03 | Séparation des tâches | BP-SCH-034 | /school/governance/permissions | director, owner, school_admin | BP-SCH-034-FORM-001 | BP-SCH-034 §D | Fiche §J de BP-SCH-034 | memberships / school_roles | CIRC-20 | BP-SCH-034 K1–K5 |
+| GOV-APR-04 | Seuils et exceptions | BP-SCH-028 | /school/governance/approvals | director, owner, school_admin | BP-SCH-028-FORM-001 | BP-SCH-028 §D | Fiche §J de BP-SCH-028 | memberships / school_roles | CIRC-20 | BP-SCH-028 K1–K5 |
+| GOV-APR-05 | Demandes en attente | BP-SCH-028 | /school/governance/approvals | director, owner, school_admin | BP-SCH-028-FORM-001 | BP-SCH-028 §D | Fiche §J de BP-SCH-028 | memberships / school_roles | CIRC-20 | BP-SCH-028 K1–K5 |
+| GOV-EST-01 | Fiche école et identité visuelle | BP-SA1-002, BP-SA1-003, BP-SA1-004, BP-SA1-005, BP-SA1-006, BP-SA1-007, BP-SA1-011, BP-SA1-012, BP-SA1-015, BP-SA2-001, BP-SA2-002, BP-SA2-003, BP-SA2-004, BP-SA2-005, BP-SA2-006, BP-SA2-009, BP-SA2-010, BP-SA2-012, BP-SCH-013, BP-SCH-056 | /platform/prospects, /platform/prospects/[id], /platform/agreements, /platform/agreements/[id], /platform/subscriptions, /platform/subscriptions/[id], /platform/offers, /platform/offers/[id], /platform/settings, /platform/schools, /platform/schools/[id], /platform/schools/[id], /platform/schools/[id], /platform/schools/[id], /platform/schools/[id], /platform/schools/create, /platform/schools/create/wizard, /platform/schools/[id]/modules, /school/catalog, /school/settings/branding | director, owner, school_admin, super_admin | BP-SA1-002-FORM-001, BP-SA1-003-FORM-001, BP-SA1-004-FORM-001, BP-SA1-005-FORM-001, BP-SA1-006-FORM-001, BP-SA1-007-FORM-001, BP-SA1-011-FORM-001, BP-SA1-012-FORM-001, BP-SA1-015-FORM-001, BP-SA2-001-FORM-001, BP-SA2-002-FORM-001, BP-SA2-003-FORM-001, BP-SA2-004-FORM-001, BP-SA2-005-FORM-001, BP-SA2-006-FORM-001, BP-SA2-009-FORM-001, BP-SA2-010-FORM-001, BP-SA2-012-FORM-001, BP-SCH-013-FORM-001, BP-SCH-056-FORM-001 | BP-SA1-002 §D, BP-SA1-003 §D, BP-SA1-004 §D, BP-SA1-005 §D, BP-SA1-006 §D, BP-SA1-007 §D, BP-SA1-011 §D, BP-SA1-012 §D, BP-SA1-015 §D, BP-SA2-001 §D, BP-SA2-002 §D, BP-SA2-003 §D, BP-SA2-004 §D, BP-SA2-005 §D, BP-SA2-006 §D, BP-SA2-009 §D, BP-SA2-010 §D, BP-SA2-012 §D, BP-SCH-013 §D, BP-SCH-056 §D | Fiche §J de BP-SA1-002, BP-SA1-003, BP-SA1-004, BP-SA1-005, BP-SA1-006, BP-SA1-007, BP-SA1-011, BP-SA1-012, BP-SA1-015, BP-SA2-001, BP-SA2-002, BP-SA2-003, BP-SA2-004, BP-SA2-005, BP-SA2-006, BP-SA2-009, BP-SA2-010, BP-SA2-012, BP-SCH-013, BP-SCH-056 | memberships / school_roles | CIRC-01 | BP-SA1-002 K1–K5, BP-SA1-003 K1–K5, BP-SA1-004 K1–K5, BP-SA1-005 K1–K5, BP-SA1-006 K1–K5, BP-SA1-007 K1–K5, BP-SA1-011 K1–K5, BP-SA1-012 K1–K5, BP-SA1-015 K1–K5, BP-SA2-001 K1–K5, BP-SA2-002 K1–K5, BP-SA2-003 K1–K5, BP-SA2-004 K1–K5, BP-SA2-005 K1–K5, BP-SA2-006 K1–K5, BP-SA2-009 K1–K5, BP-SA2-010 K1–K5, BP-SA2-012 K1–K5, BP-SCH-013 K1–K5, BP-SCH-056 K1–K5 |
+| GOV-EST-02 | Sites et bâtiments | BP-SCH-051 | /school/logistics/facilities | director, owner, school_admin | BP-SCH-051-FORM-001 | BP-SCH-051 §D | Fiche §J de BP-SCH-051 | memberships / school_roles | CIRC-01 | BP-SCH-051 K1–K5 |
+| GOV-EST-03 | Cycles et niveaux | BP-SCH-008 | /school/academics/years | director, owner, pedagogic_director, school_admin | BP-SCH-008-FORM-001 | BP-SCH-008 §D | Fiche §J de BP-SCH-008 | memberships / school_roles | CIRC-01 | BP-SCH-008 K1–K5 |
+| GOV-EST-04 | Calendrier et années scolaires | BP-SCH-060 | /school/year-transition | director, owner, school_admin | BP-SCH-060-FORM-001 | BP-SCH-060 §D | Fiche §J de BP-SCH-060 | memberships / school_roles | CIRC-01 | BP-SCH-060 K1–K5 |
+| GOV-EST-05 | Assistant de rentrée | BP-SA1-002 | /platform/prospects | super_admin | BP-SA1-002-FORM-001 | BP-SA1-002 §D | Fiche §J de BP-SA1-002 | memberships / school_roles | CIRC-01 | BP-SA1-002 K1–K5 |
+| GOV-GRP-01 | Établissements du groupe | BP-GRP-009 | /group/links | group_auditor, group_director, group_owner | BP-GRP-009-FORM-001 | BP-GRP-009 §D | Fiche §J de BP-GRP-009 | memberships / school_roles | CIRC-20 | BP-GRP-009 K1–K5 |
+| GOV-GRP-02 | Politiques communes | BP-GRP-007 | /group/policies | group_administration, group_auditor, group_director, group_finance, group_owner, group_pedagogy, group_secretary | BP-GRP-007-FORM-001 | BP-GRP-007 §D | Fiche §J de BP-GRP-007 | memberships / school_roles | CIRC-20 | BP-GRP-007 K1–K5 |
+| GOV-GRP-03 | Autonomie locale | BP-GRP-007 | /group/policies | group_administration, group_auditor, group_director, group_finance, group_owner, group_pedagogy, group_secretary | BP-GRP-007-FORM-001 | BP-GRP-007 §D | Fiche §J de BP-GRP-007 | memberships / school_roles | CIRC-20 | BP-GRP-007 K1–K5 |
+| GOV-GRP-04 | Validations inter-établissements | BP-GRP-009 | /group/links | group_auditor, group_director, group_owner | BP-GRP-009-FORM-001 | BP-GRP-009 §D | Fiche §J de BP-GRP-009 | memberships / school_roles | CIRC-20 | BP-GRP-009 K1–K5 |
+| GOV-TSK-01 | Tâches manuelles et automatiques | BP-SCH-017, BP-SCH-058, BP-SCH-059, BP-STU-015 | /school/communication/tasks, /school/tasks, /school/workspace, /portal/student/requests | admissions, communication, director, hr, owner, school_admin, secretary, staff, student, teacher | BP-SCH-017-FORM-001, BP-SCH-058-FORM-001, BP-SCH-059-FORM-001, BP-STU-015-FORM-001 | BP-SCH-017 §D, BP-SCH-058 §D, BP-SCH-059 §D, BP-STU-015 §D | Fiche §J de BP-SCH-017, BP-SCH-058, BP-SCH-059, BP-STU-015 | memberships / school_roles | CIRC-05 | BP-SCH-017 K1–K5, BP-SCH-058 K1–K5, BP-SCH-059 K1–K5, BP-STU-015 K1–K5 |
+| GOV-TSK-02 | Échéances et escalades | BP-SCH-058 | /school/tasks | director, owner, school_admin, teacher | BP-SCH-058-FORM-001 | BP-SCH-058 §D | Fiche §J de BP-SCH-058 | memberships / school_roles | CIRC-05 | BP-SCH-058 K1–K5 |
+| GOV-TSK-03 | Workflows configurables | BP-SCH-038 | /school/governance/workflows | director, owner, school_admin | BP-SCH-038-FORM-001 | BP-SCH-038 §D | Fiche §J de BP-SCH-038 | memberships / school_roles | CIRC-05 | BP-SCH-038 K1–K5 |
+| GOV-TSK-04 | Notifications de responsabilité | BP-SCH-014 | /school/communication | admissions, communication, director, hr, owner, school_admin, secretary, teacher | BP-SCH-014-FORM-001 | BP-SCH-014 §D | Fiche §J de BP-SCH-014 | memberships / school_roles | CIRC-05 | BP-SCH-014 K1–K5 |
+| PED-ADM-01 | Formulaires de candidature | BP-GRP-002, BP-SCH-010 | /group/admissions, /school/admissions | admissions, director, group_administration, group_auditor, group_director, group_owner, group_pedagogy, group_secretary, owner, school_admin, secretary | BP-GRP-002-FORM-001, BP-SCH-010-FORM-001 | BP-GRP-002 §D, BP-SCH-010 §D | Fiche §J de BP-GRP-002, BP-SCH-010 | students / enrollments (détail en 17.2.17+) | CIRC-02 | BP-GRP-002 K1–K5, BP-SCH-010 K1–K5 |
+| PED-ADM-02 | Pièces et dossiers | BP-SCH-010 | /school/admissions | admissions, director, owner, school_admin, secretary | BP-SCH-010-FORM-001 | BP-SCH-010 §D | Fiche §J de BP-SCH-010 | students / enrollments (détail en 17.2.17+) | CIRC-02 | BP-SCH-010 K1–K5 |
+| PED-ADM-03 | Listes d'attente | BP-SCH-010 | /school/admissions | admissions, director, owner, school_admin, secretary | BP-SCH-010-FORM-001 | BP-SCH-010 §D | Fiche §J de BP-SCH-010 | students / enrollments (détail en 17.2.17+) | CIRC-02 | BP-SCH-010 K1–K5 |
+| PED-ADM-04 | Décisions d'admission | BP-SCH-010 | /school/admissions | admissions, director, owner, school_admin, secretary | BP-SCH-010-FORM-001 | BP-SCH-010 §D | Fiche §J de BP-SCH-010 | students / enrollments (détail en 17.2.17+) | CIRC-02 | BP-SCH-010 K1–K5 |
+| PED-ADM-05 | Réinscriptions | BP-SCH-011 | /school/admissions/enrollments | admissions, director, owner, school_admin, secretary | BP-SCH-011-FORM-001 | BP-SCH-011 §D | Fiche §J de BP-SCH-011 | students / enrollments (détail en 17.2.17+) | CIRC-02 | BP-SCH-011 K1–K5 |
+| PED-STU-01 | Dossier élève | BP-SCH-057, BP-PAR-002 | /school/students, /portal/parent/children | admissions, director, owner, parent, pedagogic_director, school_admin, secretary, teacher | BP-SCH-057-FORM-001, BP-PAR-002-FORM-001 | BP-SCH-057 §D, BP-PAR-002 §D | Fiche §J de BP-SCH-057, BP-PAR-002 | students / enrollments (détail en 17.2.17+) | CIRC-02 | BP-SCH-057 K1–K5, BP-PAR-002 K1–K5 |
+| PED-STU-02 | Responsables légaux | BP-SCH-057 | /school/students | admissions, director, owner, pedagogic_director, school_admin, secretary, teacher | BP-SCH-057-FORM-001 | BP-SCH-057 §D | Fiche §J de BP-SCH-057 | students / enrollments (détail en 17.2.17+) | CIRC-02 | BP-SCH-057 K1–K5 |
+| PED-STU-03 | Contacts et autorisations de sortie | BP-SCH-057 | /school/students | admissions, director, owner, pedagogic_director, school_admin, secretary, teacher | BP-SCH-057-FORM-001 | BP-SCH-057 §D | Fiche §J de BP-SCH-057 | students / enrollments (détail en 17.2.17+) | CIRC-02 | BP-SCH-057 K1–K5 |
+| PED-STU-04 | Relations fratrie | BP-SCH-057 | /school/students | admissions, director, owner, pedagogic_director, school_admin, secretary, teacher | BP-SCH-057-FORM-001 | BP-SCH-057 §D | Fiche §J de BP-SCH-057 | students / enrollments (détail en 17.2.17+) | CIRC-02 | BP-SCH-057 K1–K5 |
+| PED-STU-05 | Transferts sécurisés | BP-SCH-057 | /school/students | admissions, director, owner, pedagogic_director, school_admin, secretary, teacher | BP-SCH-057-FORM-001 | BP-SCH-057 §D | Fiche §J de BP-SCH-057 | students / enrollments (détail en 17.2.17+) | CIRC-02 | BP-SCH-057 K1–K5 |
+| PED-STU-06 | Consentements | BP-SCH-057 | /school/students | admissions, director, owner, pedagogic_director, school_admin, secretary, teacher | BP-SCH-057-FORM-001 | BP-SCH-057 §D | Fiche §J de BP-SCH-057 | students / enrollments (détail en 17.2.17+) | CIRC-02 | BP-SCH-057 K1–K5 |
+| PED-CLS-01 | Niveaux et filières | BP-SCH-002 | /school/academics/classes | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-002-FORM-001 | BP-SCH-002 §D | Fiche §J de BP-SCH-002 | students / enrollments (détail en 17.2.17+) | CIRC-03 | BP-SCH-002 K1–K5 |
+| PED-CLS-02 | Classes et groupes | BP-SCH-002, BP-PRT-002 | /school/academics/classes, /portal/teacher/agenda | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-002-FORM-001, BP-PRT-002-FORM-001 | BP-SCH-002 §D, BP-PRT-002 §D | Fiche §J de BP-SCH-002, BP-PRT-002 | students / enrollments (détail en 17.2.17+) | CIRC-03 | BP-SCH-002 K1–K5, BP-PRT-002 K1–K5 |
+| PED-CLS-03 | Affectation des élèves | BP-SCH-002 | /school/academics/classes | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-002-FORM-001 | BP-SCH-002 §D | Fiche §J de BP-SCH-002 | students / enrollments (détail en 17.2.17+) | CIRC-03 | BP-SCH-002 K1–K5 |
+| PED-CLS-04 | Passage et redoublement | BP-SCH-002 | /school/academics/classes | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-002-FORM-001 | BP-SCH-002 §D | Fiche §J de BP-SCH-002 | students / enrollments (détail en 17.2.17+) | CIRC-03 | BP-SCH-002 K1–K5 |
+| PED-CLS-05 | Changement de classe | BP-SCH-002 | /school/academics/classes | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-002-FORM-001 | BP-SCH-002 §D | Fiche §J de BP-SCH-002 | students / enrollments (détail en 17.2.17+) | CIRC-03 | BP-SCH-002 K1–K5 |
+| PED-CUR-01 | Référentiels par pays | BP-SCH-003 | /school/academics/subjects | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-003-FORM-001 | BP-SCH-003 §D | Fiche §J de BP-SCH-003 | students / enrollments (détail en 17.2.17+) | CIRC-03 | BP-SCH-003 K1–K5 |
+| PED-CUR-02 | Matières et coefficients | BP-SCH-003, BP-STU-002 | /school/academics/subjects, /portal/student/subjects | director, owner, pedagogic_director, school_admin, student, teacher | BP-SCH-003-FORM-001, BP-STU-002-FORM-001 | BP-SCH-003 §D, BP-STU-002 §D | Fiche §J de BP-SCH-003, BP-STU-002 | students / enrollments (détail en 17.2.17+) | CIRC-03 | BP-SCH-003 K1–K5, BP-STU-002 K1–K5 |
+| PED-CUR-03 | Progressions pédagogiques | BP-SCH-004 | /school/academics/programs | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-004-FORM-001 | BP-SCH-004 §D | Fiche §J de BP-SCH-004 | students / enrollments (détail en 17.2.17+) | CIRC-03 | BP-SCH-004 K1–K5 |
+| PED-CUR-04 | Objectifs d'apprentissage | BP-SCH-004 | /school/academics/programs | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-004-FORM-001 | BP-SCH-004 §D | Fiche §J de BP-SCH-004 | students / enrollments (détail en 17.2.17+) | CIRC-03 | BP-SCH-004 K1–K5 |
+| PED-TIM-01 | Créneaux et calendriers | BP-SCH-007, BP-PRT-003, BP-PAR-019, BP-STU-003 | /school/academics/timetable, /portal/teacher/timetable, /portal/parent/timetable, /portal/student/timetable | director, owner, parent, pedagogic_director, school_admin, student, teacher | BP-SCH-007-FORM-001, BP-PRT-003-FORM-001, BP-PAR-019-FORM-001, BP-STU-003-FORM-001 | BP-SCH-007 §D, BP-PRT-003 §D, BP-PAR-019 §D, BP-STU-003 §D | Fiche §J de BP-SCH-007, BP-PRT-003, BP-PAR-019, BP-STU-003 | students / enrollments (détail en 17.2.17+) | CIRC-04 | BP-SCH-007 K1–K5, BP-PRT-003 K1–K5, BP-PAR-019 K1–K5, BP-STU-003 K1–K5 |
+| PED-TIM-02 | Salles et ressources | BP-SCH-007 | /school/academics/timetable | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-007-FORM-001 | BP-SCH-007 §D | Fiche §J de BP-SCH-007 | students / enrollments (détail en 17.2.17+) | CIRC-04 | BP-SCH-007 K1–K5 |
+| PED-TIM-03 | Disponibilités enseignants | BP-SCH-007 | /school/academics/timetable | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-007-FORM-001 | BP-SCH-007 §D | Fiche §J de BP-SCH-007 | students / enrollments (détail en 17.2.17+) | CIRC-04 | BP-SCH-007 K1–K5 |
+| PED-TIM-04 | Génération sans conflits | BP-SCH-007 | /school/academics/timetable | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-007-FORM-001 | BP-SCH-007 §D | Fiche §J de BP-SCH-007 | students / enrollments (détail en 17.2.17+) | CIRC-04 | BP-SCH-007 K1–K5 |
+| PED-TIM-05 | Remplacements ponctuels | BP-SCH-007 | /school/academics/timetable | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-007-FORM-001 | BP-SCH-007 §D | Fiche §J de BP-SCH-007 | students / enrollments (détail en 17.2.17+) | CIRC-04 | BP-SCH-007 K1–K5 |
+| PED-ATT-01 | Appel enseignant | BP-SCH-012, BP-PRT-004, BP-PAR-007, BP-STU-010 | /school/attendance, /portal/teacher/attendance, /portal/parent/attendance, /portal/student/attendance | director, owner, parent, pedagogic_director, school_admin, secretary, student, surveillant, surveillant_general, teacher | BP-SCH-012-FORM-001, BP-PRT-004-FORM-001, BP-PAR-007-FORM-001, BP-STU-010-FORM-001 | BP-SCH-012 §D, BP-PRT-004 §D, BP-PAR-007 §D, BP-STU-010 §D | Fiche §J de BP-SCH-012, BP-PRT-004, BP-PAR-007, BP-STU-010 | students / enrollments (détail en 17.2.17+) | CIRC-09 | BP-SCH-012 K1–K5, BP-PRT-004 K1–K5, BP-PAR-007 K1–K5, BP-STU-010 K1–K5 |
+| PED-ATT-02 | Absences et retards | BP-SCH-012 | /school/attendance | director, owner, pedagogic_director, school_admin, secretary, surveillant, surveillant_general, teacher | BP-SCH-012-FORM-001 | BP-SCH-012 §D | Fiche §J de BP-SCH-012 | students / enrollments (détail en 17.2.17+) | CIRC-09 | BP-SCH-012 K1–K5 |
+| PED-ATT-03 | Justificatifs parents | BP-SCH-012 | /school/attendance | director, owner, pedagogic_director, school_admin, secretary, surveillant, surveillant_general, teacher | BP-SCH-012-FORM-001 | BP-SCH-012 §D | Fiche §J de BP-SCH-012 | students / enrollments (détail en 17.2.17+) | CIRC-09 | BP-SCH-012 K1–K5 |
+| PED-ATT-04 | Alertes et suivi | BP-SCH-012 | /school/attendance | director, owner, pedagogic_director, school_admin, secretary, surveillant, surveillant_general, teacher | BP-SCH-012-FORM-001 | BP-SCH-012 §D | Fiche §J de BP-SCH-012 | students / enrollments (détail en 17.2.17+) | CIRC-09 | BP-SCH-012 K1–K5 |
+| PED-HOM-01 | Leçons du jour | BP-SCH-040, BP-PRT-005, BP-PAR-004, BP-STU-005 | /school/homework, /portal/teacher/homework, /portal/parent/homework, /portal/student/homework | director, owner, parent, pedagogic_director, school_admin, student, teacher | BP-SCH-040-FORM-001, BP-PRT-005-FORM-001, BP-PAR-004-FORM-001, BP-STU-005-FORM-001 | BP-SCH-040 §D, BP-PRT-005 §D, BP-PAR-004 §D, BP-STU-005 §D | Fiche §J de BP-SCH-040, BP-PRT-005, BP-PAR-004, BP-STU-005 | students / enrollments (détail en 17.2.17+) | CIRC-06 | BP-SCH-040 K1–K5, BP-PRT-005 K1–K5, BP-PAR-004 K1–K5, BP-STU-005 K1–K5 |
+| PED-HOM-02 | Devoirs et échéances | BP-STU-006 | /portal/student/assignments | student | BP-STU-006-FORM-001 | BP-STU-006 §D | Fiche §J de BP-STU-006 | students / enrollments (détail en 17.2.17+) | CIRC-06 | BP-STU-006 K1–K5 |
+| PED-HOM-03 | Pièces jointes | BP-SCH-040 | /school/homework | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-040-FORM-001 | BP-SCH-040 §D | Fiche §J de BP-SCH-040 | students / enrollments (détail en 17.2.17+) | CIRC-06 | BP-SCH-040 K1–K5 |
+| PED-HOM-04 | Suivi des rendus | BP-SCH-040 | /school/homework | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-040-FORM-001 | BP-SCH-040 §D | Fiche §J de BP-SCH-040 | students / enrollments (détail en 17.2.17+) | CIRC-06 | BP-SCH-040 K1–K5 |
+| PED-GRD-01 | Évaluations chiffrées | BP-GRP-006, BP-SCH-005, BP-SCH-039, BP-PRT-006, BP-PAR-005, BP-STU-007, BP-STU-008 | /group/pedagogy, /school/academics/evaluations, /school/grades, /portal/teacher/grades, /portal/parent/grades, /portal/student/evaluations, /portal/student/grades | director, group_auditor, group_director, group_owner, group_pedagogy, owner, parent, pedagogic_director, school_admin, secretary, student, teacher | BP-GRP-006-FORM-001, BP-SCH-005-FORM-001, BP-SCH-039-FORM-001, BP-PRT-006-FORM-001, BP-PAR-005-FORM-001, BP-STU-007-FORM-001, BP-STU-008-FORM-001 | BP-GRP-006 §D, BP-SCH-005 §D, BP-SCH-039 §D, BP-PRT-006 §D, BP-PAR-005 §D, BP-STU-007 §D, BP-STU-008 §D | Fiche §J de BP-GRP-006, BP-SCH-005, BP-SCH-039, BP-PRT-006, BP-PAR-005, BP-STU-007, BP-STU-008 | students / enrollments (détail en 17.2.17+) | CIRC-07 | BP-GRP-006 K1–K5, BP-SCH-005 K1–K5, BP-SCH-039 K1–K5, BP-PRT-006 K1–K5, BP-PAR-005 K1–K5, BP-STU-007 K1–K5, BP-STU-008 K1–K5 |
+| PED-GRD-02 | Coefficients et moyennes | BP-SCH-039 | /school/grades | director, owner, pedagogic_director, school_admin, secretary, teacher | BP-SCH-039-FORM-001 | BP-SCH-039 §D | Fiche §J de BP-SCH-039 | students / enrollments (détail en 17.2.17+) | CIRC-07 | BP-SCH-039 K1–K5 |
+| PED-GRD-03 | Appréciations | BP-SCH-039 | /school/grades | director, owner, pedagogic_director, school_admin, secretary, teacher | BP-SCH-039-FORM-001 | BP-SCH-039 §D | Fiche §J de BP-SCH-039 | students / enrollments (détail en 17.2.17+) | CIRC-07 | BP-SCH-039 K1–K5 |
+| PED-GRD-04 | Validation des résultats | BP-GRP-006 | /group/pedagogy | group_auditor, group_director, group_owner, group_pedagogy | BP-GRP-006-FORM-001 | BP-GRP-006 §D | Fiche §J de BP-GRP-006 | students / enrollments (détail en 17.2.17+) | CIRC-07 | BP-GRP-006 K1–K5 |
+| PED-GRD-05 | Publication et PDF | BP-PAR-006, BP-STU-009 | /portal/parent/bulletins, /portal/student/bulletins | parent, student | BP-PAR-006-FORM-001, BP-STU-009-FORM-001 | BP-PAR-006 §D, BP-STU-009 §D | Fiche §J de BP-PAR-006, BP-STU-009 | students / enrollments (détail en 17.2.17+) | CIRC-07 | BP-PAR-006 K1–K5, BP-STU-009 K1–K5 |
+| PED-CMP-01 | Référentiel de compétences | BP-SCH-009 | /school/academics/competencies | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-009-FORM-001 | BP-SCH-009 §D | Fiche §J de BP-SCH-009 | students / enrollments (détail en 17.2.17+) | CIRC-07 | BP-SCH-009 K1–K5 |
+| PED-CMP-02 | Grilles d'évaluation | BP-SCH-009 | /school/academics/competencies | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-009-FORM-001 | BP-SCH-009 §D | Fiche §J de BP-SCH-009 | students / enrollments (détail en 17.2.17+) | CIRC-07 | BP-SCH-009 K1–K5 |
+| PED-CMP-03 | Progression individuelle | BP-SCH-009 | /school/academics/competencies | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-009-FORM-001 | BP-SCH-009 §D | Fiche §J de BP-SCH-009 | students / enrollments (détail en 17.2.17+) | CIRC-07 | BP-SCH-009 K1–K5 |
+| PED-CMP-04 | Bilans sans notes | BP-SCH-009 | /school/academics/competencies | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-009-FORM-001 | BP-SCH-009 §D | Fiche §J de BP-SCH-009 | students / enrollments (détail en 17.2.17+) | CIRC-07 | BP-SCH-009 K1–K5 |
+| PED-EXM-01 | Calendrier des épreuves | BP-SCH-006 | /school/academics/exams | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-006-FORM-001 | BP-SCH-006 §D | Fiche §J de BP-SCH-006 | students / enrollments (détail en 17.2.17+) | CIRC-08 | BP-SCH-006 K1–K5 |
+| PED-EXM-02 | Convocations | BP-SCH-006 | /school/academics/exams | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-006-FORM-001 | BP-SCH-006 §D | Fiche §J de BP-SCH-006 | students / enrollments (détail en 17.2.17+) | CIRC-08 | BP-SCH-006 K1–K5 |
+| PED-EXM-03 | Placement en salle | BP-SCH-006 | /school/academics/exams | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-006-FORM-001 | BP-SCH-006 §D | Fiche §J de BP-SCH-006 | students / enrollments (détail en 17.2.17+) | CIRC-08 | BP-SCH-006 K1–K5 |
+| PED-EXM-04 | Anonymat des copies | BP-SCH-006 | /school/academics/exams | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-006-FORM-001 | BP-SCH-006 §D | Fiche §J de BP-SCH-006 | students / enrollments (détail en 17.2.17+) | CIRC-08 | BP-SCH-006 K1–K5 |
+| PED-EXM-05 | Résultats et procès-verbaux | BP-SCH-006 | /school/academics/exams | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-006-FORM-001 | BP-SCH-006 §D | Fiche §J de BP-SCH-006 | students / enrollments (détail en 17.2.17+) | CIRC-08 | BP-SCH-006 K1–K5 |
+| PED-LMS-01 | Ressources et vidéos | BP-PRT-008, BP-PAR-003, BP-STU-004 | /portal/teacher/resources, /portal/parent/resources, /portal/student/resources | parent, student, teacher | BP-PRT-008-FORM-001, BP-PAR-003-FORM-001, BP-STU-004-FORM-001 | BP-PRT-008 §D, BP-PAR-003 §D, BP-STU-004 §D | Fiche §J de BP-PRT-008, BP-PAR-003, BP-STU-004 | students / enrollments (détail en 17.2.17+) | CIRC-06 | BP-PRT-008 K1–K5, BP-PAR-003 K1–K5, BP-STU-004 K1–K5 |
+| PED-LMS-02 | Quiz et exercices | BP-SCH-040 | /school/homework | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-040-FORM-001 | BP-SCH-040 §D | Fiche §J de BP-SCH-040 | students / enrollments (détail en 17.2.17+) | CIRC-06 | BP-SCH-040 K1–K5 |
+| PED-LMS-03 | Dépôt de travaux | BP-SCH-040 | /school/homework | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-040-FORM-001 | BP-SCH-040 §D | Fiche §J de BP-SCH-040 | students / enrollments (détail en 17.2.17+) | CIRC-06 | BP-SCH-040 K1–K5 |
+| PED-LMS-04 | Correction et feedback | BP-SCH-040 | /school/homework | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-040-FORM-001 | BP-SCH-040 §D | Fiche §J de BP-SCH-040 | students / enrollments (détail en 17.2.17+) | CIRC-06 | BP-SCH-040 K1–K5 |
+| PED-LMS-05 | Suivi d'apprentissage | BP-SCH-040 | /school/homework | director, owner, pedagogic_director, school_admin, teacher | BP-SCH-040-FORM-001 | BP-SCH-040 §D | Fiche §J de BP-SCH-040 | students / enrollments (détail en 17.2.17+) | CIRC-06 | BP-SCH-040 K1–K5 |
+| PED-DIS-01 | Incidents et avertissements | BP-SCH-018, BP-PAR-008, BP-STU-011 | /school/discipline, /portal/parent/discipline, /portal/student/discipline | director, owner, parent, pedagogic_director, school_admin, student, surveillant, surveillant_general | BP-SCH-018-FORM-001, BP-PAR-008-FORM-001, BP-STU-011-FORM-001 | BP-SCH-018 §D, BP-PAR-008 §D, BP-STU-011 §D | Fiche §J de BP-SCH-018, BP-PAR-008, BP-STU-011 | students / enrollments (détail en 17.2.17+) | CIRC-10 | BP-SCH-018 K1–K5, BP-PAR-008 K1–K5, BP-STU-011 K1–K5 |
+| PED-DIS-02 | Sanctions et recours | BP-SCH-018 | /school/discipline | director, owner, pedagogic_director, school_admin, surveillant, surveillant_general | BP-SCH-018-FORM-001 | BP-SCH-018 §D | Fiche §J de BP-SCH-018 | students / enrollments (détail en 17.2.17+) | CIRC-10 | BP-SCH-018 K1–K5 |
+| PED-DIS-03 | Récompenses et distinctions | BP-SCH-018 | /school/discipline | director, owner, pedagogic_director, school_admin, surveillant, surveillant_general | BP-SCH-018-FORM-001 | BP-SCH-018 §D | Fiche §J de BP-SCH-018 | students / enrollments (détail en 17.2.17+) | CIRC-10 | BP-SCH-018 K1–K5 |
+| PED-DIS-04 | Suivi éducatif | BP-SCH-018 | /school/discipline | director, owner, pedagogic_director, school_admin, surveillant, surveillant_general | BP-SCH-018-FORM-001 | BP-SCH-018 §D | Fiche §J de BP-SCH-018 | students / enrollments (détail en 17.2.17+) | CIRC-10 | BP-SCH-018 K1–K5 |
+| PED-ORI-01 | Entretiens et conseils | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | students / enrollments (détail en 17.2.17+) | CIRC-03 | — |
+| PED-ORI-02 | Parcours d'orientation | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | students / enrollments (détail en 17.2.17+) | CIRC-03 | — |
+| PED-ORI-03 | Accompagnement individualisé | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | students / enrollments (détail en 17.2.17+) | CIRC-03 | — |
+| PED-ORI-04 | Suivi des décisions | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | students / enrollments (détail en 17.2.17+) | CIRC-03 | — |
+| FIN-FEE-01 | Grilles tarifaires | BP-SCH-020 | /school/finance/fees | director, finance, owner, school_admin | BP-SCH-020-FORM-001 | BP-SCH-020 §D | Fiche §J de BP-SCH-020 | school_invoices / school_payments | CIRC-11 | BP-SCH-020 K1–K5 |
+| FIN-FEE-02 | Frais d'inscription | BP-SCH-020 | /school/finance/fees | director, finance, owner, school_admin | BP-SCH-020-FORM-001 | BP-SCH-020 §D | Fiche §J de BP-SCH-020 | school_invoices / school_payments | CIRC-11 | BP-SCH-020 K1–K5 |
+| FIN-FEE-03 | Mensualités et échéanciers | BP-SCH-020 | /school/finance/fees | director, finance, owner, school_admin | BP-SCH-020-FORM-001 | BP-SCH-020 §D | Fiche §J de BP-SCH-020 | school_invoices / school_payments | CIRC-11 | BP-SCH-020 K1–K5 |
+| FIN-FEE-04 | Bourses et remises | BP-SCH-020 | /school/finance/fees | director, finance, owner, school_admin | BP-SCH-020-FORM-001 | BP-SCH-020 §D | Fiche §J de BP-SCH-020 | school_invoices / school_payments | CIRC-11 | BP-SCH-020 K1–K5 |
+| FIN-FEE-05 | Règles de fratrie | BP-SCH-020 | /school/finance/fees | director, finance, owner, school_admin | BP-SCH-020-FORM-001 | BP-SCH-020 §D | Fiche §J de BP-SCH-020 | school_invoices / school_payments | CIRC-11 | BP-SCH-020 K1–K5 |
+| FIN-INV-01 | Factures par élève | BP-SA1-008, BP-SA1-009, BP-SA2-007, BP-GRP-004, BP-SCH-021, BP-PAR-009 | /platform/invoices, /platform/invoices/[id], /platform/schools/[id], /group/finance, /school/finance/invoices, /portal/parent/finance | director, finance, group_auditor, group_director, group_finance, group_owner, owner, parent, school_admin, super_admin | BP-SA1-008-FORM-001, BP-SA1-009-FORM-001, BP-SA2-007-FORM-001, BP-GRP-004-FORM-001, BP-SCH-021-FORM-001, BP-PAR-009-FORM-001 | BP-SA1-008 §D, BP-SA1-009 §D, BP-SA2-007 §D, BP-GRP-004 §D, BP-SCH-021 §D, BP-PAR-009 §D | Fiche §J de BP-SA1-008, BP-SA1-009, BP-SA2-007, BP-GRP-004, BP-SCH-021, BP-PAR-009 | school_invoices / school_payments | CIRC-11 | BP-SA1-008 K1–K5, BP-SA1-009 K1–K5, BP-SA2-007 K1–K5, BP-GRP-004 K1–K5, BP-SCH-021 K1–K5, BP-PAR-009 K1–K5 |
+| FIN-INV-02 | Avoirs et corrections | BP-SCH-021 | /school/finance/invoices | director, finance, owner, school_admin | BP-SCH-021-FORM-001 | BP-SCH-021 §D | Fiche §J de BP-SCH-021 | school_invoices / school_payments | CIRC-11 | BP-SCH-021 K1–K5 |
+| FIN-INV-03 | Échéanciers | BP-SCH-021 | /school/finance/invoices | director, finance, owner, school_admin | BP-SCH-021-FORM-001 | BP-SCH-021 §D | Fiche §J de BP-SCH-021 | school_invoices / school_payments | CIRC-11 | BP-SCH-021 K1–K5 |
+| FIN-INV-04 | Documents et reçus | BP-SCH-021 | /school/finance/invoices | director, finance, owner, school_admin | BP-SCH-021-FORM-001 | BP-SCH-021 §D | Fiche §J de BP-SCH-021 | school_invoices / school_payments | CIRC-11 | BP-SCH-021 K1–K5 |
+| FIN-PAY-01 | Espèces et chèques | BP-SA1-010, BP-SCH-022 | /platform/payments, /school/finance/payments | director, finance, owner, school_admin, super_admin | BP-SA1-010-FORM-001, BP-SCH-022-FORM-001 | BP-SA1-010 §D, BP-SCH-022 §D | Fiche §J de BP-SA1-010, BP-SCH-022 | school_invoices / school_payments | CIRC-11 | BP-SA1-010 K1–K5, BP-SCH-022 K1–K5 |
+| FIN-PAY-02 | Virements | BP-SCH-022 | /school/finance/payments | director, finance, owner, school_admin | BP-SCH-022-FORM-001 | BP-SCH-022 §D | Fiche §J de BP-SCH-022 | school_invoices / school_payments | CIRC-11 | BP-SCH-022 K1–K5 |
+| FIN-PAY-03 | Paiement en ligne | BP-SA1-010 | /platform/payments | super_admin | BP-SA1-010-FORM-001 | BP-SA1-010 §D | Fiche §J de BP-SA1-010 | school_invoices / school_payments | CIRC-11 | BP-SA1-010 K1–K5 |
+| FIN-PAY-04 | Affectation des règlements | BP-SCH-022 | /school/finance/payments | director, finance, owner, school_admin | BP-SCH-022-FORM-001 | BP-SCH-022 §D | Fiche §J de BP-SCH-022 | school_invoices / school_payments | CIRC-11 | BP-SCH-022 K1–K5 |
+| FIN-PAY-05 | Annulations et remboursements | BP-SCH-022 | /school/finance/payments | director, finance, owner, school_admin | BP-SCH-022-FORM-001 | BP-SCH-022 §D | Fiche §J de BP-SCH-022 | school_invoices / school_payments | CIRC-11 | BP-SCH-022 K1–K5 |
+| FIN-DUN-01 | Suivi des soldes | BP-SCH-024 | /school/finance/expenses | director, finance, owner, school_admin | BP-SCH-024-FORM-001 | BP-SCH-024 §D | Fiche §J de BP-SCH-024 | school_invoices / school_payments | CIRC-11 | BP-SCH-024 K1–K5 |
+| FIN-DUN-02 | Relances configurables | BP-SCH-020, BP-SCH-021 | /school/finance/fees, /school/finance/invoices | director, finance, owner, school_admin | BP-SCH-020-FORM-001, BP-SCH-021-FORM-001 | BP-SCH-020 §D, BP-SCH-021 §D | Fiche §J de BP-SCH-020, BP-SCH-021 | school_invoices / school_payments | CIRC-11 | BP-SCH-020 K1–K5, BP-SCH-021 K1–K5 |
+| FIN-DUN-03 | Plans d'apurement | BP-SCH-024 | /school/finance/expenses | director, finance, owner, school_admin | BP-SCH-024-FORM-001 | BP-SCH-024 §D | Fiche §J de BP-SCH-024 | school_invoices / school_payments | CIRC-11 | BP-SCH-024 K1–K5 |
+| FIN-DUN-04 | Litiges et régularisations | BP-SCH-024 | /school/finance/expenses | director, finance, owner, school_admin | BP-SCH-024-FORM-001 | BP-SCH-024 §D | Fiche §J de BP-SCH-024 | school_invoices / school_payments | CIRC-11 | BP-SCH-024 K1–K5 |
+| FIN-CSH-01 | Ouverture et clôture de caisse | BP-SCH-023 | /school/finance/cash | director, finance, owner, school_admin | BP-SCH-023-FORM-001 | BP-SCH-023 §D | Fiche §J de BP-SCH-023 | school_invoices / school_payments | CIRC-12 | BP-SCH-023 K1–K5 |
+| FIN-CSH-02 | Petites dépenses | BP-SCH-023 | /school/finance/cash | director, finance, owner, school_admin | BP-SCH-023-FORM-001 | BP-SCH-023 §D | Fiche §J de BP-SCH-023 | school_invoices / school_payments | CIRC-12 | BP-SCH-023 K1–K5 |
+| FIN-CSH-03 | Rapprochements | BP-SCH-023 | /school/finance/cash | director, finance, owner, school_admin | BP-SCH-023-FORM-001 | BP-SCH-023 §D | Fiche §J de BP-SCH-023 | school_invoices / school_payments | CIRC-12 | BP-SCH-023 K1–K5 |
+| FIN-CSH-04 | Justificatifs | BP-SCH-023 | /school/finance/cash | director, finance, owner, school_admin | BP-SCH-023-FORM-001 | BP-SCH-023 §D | Fiche §J de BP-SCH-023 | school_invoices / school_payments | CIRC-12 | BP-SCH-023 K1–K5 |
+| FIN-ACC-01 | Plan comptable localisé | BP-SCH-026 | /school/finance/accounting | director, finance, owner, school_admin | BP-SCH-026-FORM-001 | BP-SCH-026 §D | Fiche §J de BP-SCH-026 | school_invoices / school_payments | CIRC-12 | BP-SCH-026 K1–K5 |
+| FIN-ACC-02 | Journaux comptables | BP-SCH-026 | /school/finance/accounting | director, finance, owner, school_admin | BP-SCH-026-FORM-001 | BP-SCH-026 §D | Fiche §J de BP-SCH-026 | school_invoices / school_payments | CIRC-12 | BP-SCH-026 K1–K5 |
+| FIN-ACC-03 | Écritures et clôtures | BP-SCH-026 | /school/finance/accounting | director, finance, owner, school_admin | BP-SCH-026-FORM-001 | BP-SCH-026 §D | Fiche §J de BP-SCH-026 | school_invoices / school_payments | CIRC-12 | BP-SCH-026 K1–K5 |
+| FIN-ACC-04 | Bilans et états | BP-SCH-026 | /school/finance/accounting | director, finance, owner, school_admin | BP-SCH-026-FORM-001 | BP-SCH-026 §D | Fiche §J de BP-SCH-026 | school_invoices / school_payments | CIRC-12 | BP-SCH-026 K1–K5 |
+| FIN-ACC-05 | Exports expert-comptable | BP-SCH-026 | /school/finance/accounting | director, finance, owner, school_admin | BP-SCH-026-FORM-001 | BP-SCH-026 §D | Fiche §J de BP-SCH-026 | school_invoices / school_payments | CIRC-12 | BP-SCH-026 K1–K5 |
+| FIN-BUD-01 | Budgets et enveloppes | BP-SCH-025 | /school/finance/budgets | director, finance, owner, school_admin | BP-SCH-025-FORM-001 | BP-SCH-025 §D | Fiche §J de BP-SCH-025 | school_invoices / school_payments | CIRC-12 | BP-SCH-025 K1–K5 |
+| FIN-BUD-02 | Demandes d'achat | BP-SCH-025 | /school/finance/budgets | director, finance, owner, school_admin | BP-SCH-025-FORM-001 | BP-SCH-025 §D | Fiche §J de BP-SCH-025 | school_invoices / school_payments | CIRC-12 | BP-SCH-025 K1–K5 |
+| FIN-BUD-03 | Fournisseurs et commandes | BP-SCH-025 | /school/finance/budgets | director, finance, owner, school_admin | BP-SCH-025-FORM-001 | BP-SCH-025 §D | Fiche §J de BP-SCH-025 | school_invoices / school_payments | CIRC-12 | BP-SCH-025 K1–K5 |
+| FIN-BUD-04 | Validation des dépenses | BP-SCH-025 | /school/finance/budgets | director, finance, owner, school_admin | BP-SCH-025-FORM-001 | BP-SCH-025 §D | Fiche §J de BP-SCH-025 | school_invoices / school_payments | CIRC-12 | BP-SCH-025 K1–K5 |
+| COM-PRT-01 | Tableau de bord enfants | BP-PAR-001 | /portal/parent | parent | BP-PAR-001-FORM-001 | BP-PAR-001 §D | Fiche §J de BP-PAR-001 | messages / notifications | CIRC-14 | BP-PAR-001 K1–K5 |
+| COM-PRT-02 | Suivi scolaire | BP-PAR-001 | /portal/parent | parent | BP-PAR-001-FORM-001 | BP-PAR-001 §D | Fiche §J de BP-PAR-001 | messages / notifications | CIRC-14 | BP-PAR-001 K1–K5 |
+| COM-PRT-03 | Factures et paiements | BP-PAR-001 | /portal/parent | parent | BP-PAR-001-FORM-001 | BP-PAR-001 §D | Fiche §J de BP-PAR-001 | messages / notifications | CIRC-14 | BP-PAR-001 K1–K5 |
+| COM-PRT-04 | Autorisations parentales | BP-PAR-001 | /portal/parent | parent | BP-PAR-001-FORM-001 | BP-PAR-001 §D | Fiche §J de BP-PAR-001 | messages / notifications | CIRC-14 | BP-PAR-001 K1–K5 |
+| COM-SPO-01 | Emploi du temps | BP-STU-001 | /portal/student | student | BP-STU-001-FORM-001 | BP-STU-001 §D | Fiche §J de BP-STU-001 | messages / notifications | CIRC-06 | BP-STU-001 K1–K5 |
+| COM-SPO-02 | Devoirs et ressources | BP-STU-001 | /portal/student | student | BP-STU-001-FORM-001 | BP-STU-001 §D | Fiche §J de BP-STU-001 | messages / notifications | CIRC-06 | BP-STU-001 K1–K5 |
+| COM-SPO-03 | Résultats publiés | BP-STU-001 | /portal/student | student | BP-STU-001-FORM-001 | BP-STU-001 §D | Fiche §J de BP-STU-001 | messages / notifications | CIRC-06 | BP-STU-001 K1–K5 |
+| COM-SPO-04 | Demandes autorisées | BP-STU-001 | /portal/student | student | BP-STU-001-FORM-001 | BP-STU-001 §D | Fiche §J de BP-STU-001 | messages / notifications | CIRC-06 | BP-STU-001 K1–K5 |
+| COM-TPO-01 | Classes attribuées | BP-PRT-001 | /portal/teacher | teacher | BP-PRT-001-FORM-001 | BP-PRT-001 §D | Fiche §J de BP-PRT-001 | messages / notifications | CIRC-06 | BP-PRT-001 K1–K5 |
+| COM-TPO-02 | Appel et notes | BP-PRT-001 | /portal/teacher | teacher | BP-PRT-001-FORM-001 | BP-PRT-001 §D | Fiche §J de BP-PRT-001 | messages / notifications | CIRC-06 | BP-PRT-001 K1–K5 |
+| COM-TPO-03 | Devoirs et contenus | BP-PRT-001 | /portal/teacher | teacher | BP-PRT-001-FORM-001 | BP-PRT-001 §D | Fiche §J de BP-PRT-001 | messages / notifications | CIRC-06 | BP-PRT-001 K1–K5 |
+| COM-TPO-04 | Communication autorisée | BP-PRT-001 | /portal/teacher | teacher | BP-PRT-001-FORM-001 | BP-PRT-001 §D | Fiche §J de BP-PRT-001 | messages / notifications | CIRC-06 | BP-PRT-001 K1–K5 |
+| COM-MSG-01 | Conversations internes | BP-SA1-013, BP-SA1-014, BP-GRP-003, BP-SCH-014, BP-SCH-015, BP-PRT-007, BP-PAR-015, BP-STU-016 | /platform/support, /platform/support/[id], /group/communication, /school/communication, /school/communication/messages, /portal/teacher/messages, /portal/parent/messages, /portal/student/messages | admissions, communication, director, group_administration, group_auditor, group_director, group_owner, group_pedagogy, group_secretary, hr, owner, parent, school_admin, secretary, student, super_admin, teacher | BP-SA1-013-FORM-001, BP-SA1-014-FORM-001, BP-GRP-003-FORM-001, BP-SCH-014-FORM-001, BP-SCH-015-FORM-001, BP-PRT-007-FORM-001, BP-PAR-015-FORM-001, BP-STU-016-FORM-001 | BP-SA1-013 §D, BP-SA1-014 §D, BP-GRP-003 §D, BP-SCH-014 §D, BP-SCH-015 §D, BP-PRT-007 §D, BP-PAR-015 §D, BP-STU-016 §D | Fiche §J de BP-SA1-013, BP-SA1-014, BP-GRP-003, BP-SCH-014, BP-SCH-015, BP-PRT-007, BP-PAR-015, BP-STU-016 | messages / notifications | CIRC-13 | BP-SA1-013 K1–K5, BP-SA1-014 K1–K5, BP-GRP-003 K1–K5, BP-SCH-014 K1–K5, BP-SCH-015 K1–K5, BP-PRT-007 K1–K5, BP-PAR-015 K1–K5, BP-STU-016 K1–K5 |
+| COM-MSG-02 | Échanges parents-école | BP-SCH-014 | /school/communication | admissions, communication, director, hr, owner, school_admin, secretary, teacher | BP-SCH-014-FORM-001 | BP-SCH-014 §D | Fiche §J de BP-SCH-014 | messages / notifications | CIRC-13 | BP-SCH-014 K1–K5 |
+| COM-MSG-03 | Modération et signalement | BP-SA1-013 | /platform/support | super_admin | BP-SA1-013-FORM-001 | BP-SA1-013 §D | Fiche §J de BP-SA1-013 | messages / notifications | CIRC-13 | BP-SA1-013 K1–K5 |
+| COM-MSG-04 | Pièces jointes | BP-SA1-013 | /platform/support | super_admin | BP-SA1-013-FORM-001 | BP-SA1-013 §D | Fiche §J de BP-SA1-013 | messages / notifications | CIRC-13 | BP-SA1-013 K1–K5 |
+| COM-NTF-01 | E-mails transactionnels | BP-SCH-016 | /school/communication/notifications | admissions, communication, director, hr, owner, school_admin, secretary | BP-SCH-016-FORM-001 | BP-SCH-016 §D | Fiche §J de BP-SCH-016 | messages / notifications | CIRC-13 | BP-SCH-016 K1–K5 |
+| COM-NTF-02 | SMS | BP-SCH-016 | /school/communication/notifications | admissions, communication, director, hr, owner, school_admin, secretary | BP-SCH-016-FORM-001 | BP-SCH-016 §D | Fiche §J de BP-SCH-016 | messages / notifications | CIRC-13 | BP-SCH-016 K1–K5 |
+| COM-NTF-03 | Notifications push | BP-SCH-016, BP-PAR-017, BP-STU-018 | /school/communication/notifications, /portal/parent/notifications, /portal/student/notifications | admissions, communication, director, hr, owner, parent, school_admin, secretary, student | BP-SCH-016-FORM-001, BP-PAR-017-FORM-001, BP-STU-018-FORM-001 | BP-SCH-016 §D, BP-PAR-017 §D, BP-STU-018 §D | Fiche §J de BP-SCH-016, BP-PAR-017, BP-STU-018 | messages / notifications | CIRC-13 | BP-SCH-016 K1–K5, BP-PAR-017 K1–K5, BP-STU-018 K1–K5 |
+| COM-NTF-04 | Préférences et consentements | BP-SCH-014 | /school/communication | admissions, communication, director, hr, owner, school_admin, secretary, teacher | BP-SCH-014-FORM-001 | BP-SCH-014 §D | Fiche §J de BP-SCH-014 | messages / notifications | CIRC-13 | BP-SCH-014 K1–K5 |
+| COM-NTF-05 | Journal d'envoi | BP-SCH-014 | /school/communication | admissions, communication, director, hr, owner, school_admin, secretary, teacher | BP-SCH-014-FORM-001 | BP-SCH-014 §D | Fiche §J de BP-SCH-014 | messages / notifications | CIRC-13 | BP-SCH-014 K1–K5 |
+| COM-CAL-01 | Calendrier scolaire | BP-PAR-016, BP-STU-017 | /portal/parent/calendar, /portal/student/calendar | parent, student | BP-PAR-016-FORM-001, BP-STU-017-FORM-001 | BP-PAR-016 §D, BP-STU-017 §D | Fiche §J de BP-PAR-016, BP-STU-017 | messages / notifications | CIRC-04 | BP-PAR-016 K1–K5, BP-STU-017 K1–K5 |
+| COM-CAL-02 | Réunions parents-enseignants | BP-SCH-014 | /school/communication | admissions, communication, director, hr, owner, school_admin, secretary, teacher | BP-SCH-014-FORM-001 | BP-SCH-014 §D | Fiche §J de BP-SCH-014 | messages / notifications | CIRC-04 | BP-SCH-014 K1–K5 |
+| COM-CAL-03 | Sorties et événements | BP-SCH-049 | /school/logistics/activities | director, owner, school_admin | BP-SCH-049-FORM-001 | BP-SCH-049 §D | Fiche §J de BP-SCH-049 | messages / notifications | CIRC-04 | BP-SCH-049 K1–K5 |
+| COM-CAL-04 | Inscriptions aux événements | BP-SCH-049 | /school/logistics/activities | director, owner, school_admin | BP-SCH-049-FORM-001 | BP-SCH-049 §D | Fiche §J de BP-SCH-049 | messages / notifications | CIRC-04 | BP-SCH-049 K1–K5 |
+| COM-SRV-01 | Questionnaires | BP-SCH-014 | /school/communication | admissions, communication, director, hr, owner, school_admin, secretary, teacher | BP-SCH-014-FORM-001 | BP-SCH-014 §D | Fiche §J de BP-SCH-014 | messages / notifications | CIRC-13 | BP-SCH-014 K1–K5 |
+| COM-SRV-02 | Campagnes et ciblage | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | messages / notifications | CIRC-13 | — |
+| COM-SRV-03 | Résultats agrégés | BP-SCH-014 | /school/communication | admissions, communication, director, hr, owner, school_admin, secretary, teacher | BP-SCH-014-FORM-001 | BP-SCH-014 §D | Fiche §J de BP-SCH-014 | messages / notifications | CIRC-13 | BP-SCH-014 K1–K5 |
+| COM-SRV-04 | Anonymisation | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | messages / notifications | CIRC-13 | — |
+| LOG-CAN-01 | Menus et régimes | BP-SCH-050, BP-PAR-012, BP-STU-014 | /school/logistics/canteen, /portal/parent/canteen, /portal/student/canteen | canteen_manager, director, owner, parent, school_admin, student | BP-SCH-050-FORM-001, BP-PAR-012-FORM-001, BP-STU-014-FORM-001 | BP-SCH-050 §D, BP-PAR-012 §D, BP-STU-014 §D | Fiche §J de BP-SCH-050, BP-PAR-012, BP-STU-014 | logistics (détail en 17.2.17+) | CIRC-17 | BP-SCH-050 K1–K5, BP-PAR-012 K1–K5, BP-STU-014 K1–K5 |
+| LOG-CAN-02 | Réservations de repas | BP-SCH-050 | /school/logistics/canteen | canteen_manager, director, owner, school_admin | BP-SCH-050-FORM-001 | BP-SCH-050 §D | Fiche §J de BP-SCH-050 | logistics (détail en 17.2.17+) | CIRC-17 | BP-SCH-050 K1–K5 |
+| LOG-CAN-03 | Pointage de consommation | BP-SCH-050 | /school/logistics/canteen | canteen_manager, director, owner, school_admin | BP-SCH-050-FORM-001 | BP-SCH-050 §D | Fiche §J de BP-SCH-050 | logistics (détail en 17.2.17+) | CIRC-17 | BP-SCH-050 K1–K5 |
+| LOG-CAN-04 | Facturation cantine | BP-SCH-050 | /school/logistics/canteen | canteen_manager, director, owner, school_admin | BP-SCH-050-FORM-001 | BP-SCH-050 §D | Fiche §J de BP-SCH-050 | logistics (détail en 17.2.17+) | CIRC-17 | BP-SCH-050 K1–K5 |
+| LOG-TRN-01 | Lignes et arrêts | BP-SCH-054, BP-PAR-011, BP-STU-013 | /school/logistics/transport, /portal/parent/transport, /portal/student/transport | director, owner, parent, school_admin, student, transport_manager | BP-SCH-054-FORM-001, BP-PAR-011-FORM-001, BP-STU-013-FORM-001 | BP-SCH-054 §D, BP-PAR-011 §D, BP-STU-013 §D | Fiche §J de BP-SCH-054, BP-PAR-011, BP-STU-013 | logistics (détail en 17.2.17+) | CIRC-16 | BP-SCH-054 K1–K5, BP-PAR-011 K1–K5, BP-STU-013 K1–K5 |
+| LOG-TRN-02 | Affectation élèves | BP-SCH-054 | /school/logistics/transport | director, owner, school_admin, transport_manager | BP-SCH-054-FORM-001 | BP-SCH-054 §D | Fiche §J de BP-SCH-054 | logistics (détail en 17.2.17+) | CIRC-16 | BP-SCH-054 K1–K5 |
+| LOG-TRN-03 | Chauffeurs et véhicules | BP-SCH-054 | /school/logistics/transport | director, owner, school_admin, transport_manager | BP-SCH-054-FORM-001 | BP-SCH-054 §D | Fiche §J de BP-SCH-054 | logistics (détail en 17.2.17+) | CIRC-16 | BP-SCH-054 K1–K5 |
+| LOG-TRN-04 | Pointage montée-descente | BP-SCH-054 | /school/logistics/transport | director, owner, school_admin, transport_manager | BP-SCH-054-FORM-001 | BP-SCH-054 §D | Fiche §J de BP-SCH-054 | logistics (détail en 17.2.17+) | CIRC-16 | BP-SCH-054 K1–K5 |
+| LOG-TRN-05 | Incidents de trajet | BP-SCH-054 | /school/logistics/transport | director, owner, school_admin, transport_manager | BP-SCH-054-FORM-001 | BP-SCH-054 §D | Fiche §J de BP-SCH-054 | logistics (détail en 17.2.17+) | CIRC-16 | BP-SCH-054 K1–K5 |
+| LOG-LIB-01 | Catalogue et exemplaires | BP-SCH-053, BP-STU-012 | /school/logistics/library, /portal/student/library | director, librarian, owner, school_admin, student | BP-SCH-053-FORM-001, BP-STU-012-FORM-001 | BP-SCH-053 §D, BP-STU-012 §D | Fiche §J de BP-SCH-053, BP-STU-012 | logistics (détail en 17.2.17+) | CIRC-18 | BP-SCH-053 K1–K5, BP-STU-012 K1–K5 |
+| LOG-LIB-02 | Prêts et retours | BP-SCH-053 | /school/logistics/library | director, librarian, owner, school_admin | BP-SCH-053-FORM-001 | BP-SCH-053 §D | Fiche §J de BP-SCH-053 | logistics (détail en 17.2.17+) | CIRC-18 | BP-SCH-053 K1–K5 |
+| LOG-LIB-03 | Codes-barres | BP-SCH-053 | /school/logistics/library | director, librarian, owner, school_admin | BP-SCH-053-FORM-001 | BP-SCH-053 §D | Fiche §J de BP-SCH-053 | logistics (détail en 17.2.17+) | CIRC-18 | BP-SCH-053 K1–K5 |
+| LOG-LIB-04 | Réservations et relances | BP-SCH-053 | /school/logistics/library | director, librarian, owner, school_admin | BP-SCH-053-FORM-001 | BP-SCH-053 §D | Fiche §J de BP-SCH-053 | logistics (détail en 17.2.17+) | CIRC-18 | BP-SCH-053 K1–K5 |
+| LOG-HLT-01 | Contacts d'urgence | BP-SCH-052, BP-PAR-013 | /school/logistics/infirmary, /portal/parent/health | director, nurse, owner, parent, school_admin | BP-SCH-052-FORM-001, BP-PAR-013-FORM-001 | BP-SCH-052 §D, BP-PAR-013 §D | Fiche §J de BP-SCH-052, BP-PAR-013 | logistics (détail en 17.2.17+) | CIRC-19 | BP-SCH-052 K1–K5, BP-PAR-013 K1–K5 |
+| LOG-HLT-02 | Passages et soins | BP-SCH-052 | /school/logistics/infirmary | director, nurse, owner, school_admin | BP-SCH-052-FORM-001 | BP-SCH-052 §D | Fiche §J de BP-SCH-052 | logistics (détail en 17.2.17+) | CIRC-19 | BP-SCH-052 K1–K5 |
+| LOG-HLT-03 | Plans d'accueil individualisés | BP-SCH-052 | /school/logistics/infirmary | director, nurse, owner, school_admin | BP-SCH-052-FORM-001 | BP-SCH-052 §D | Fiche §J de BP-SCH-052 | logistics (détail en 17.2.17+) | CIRC-19 | BP-SCH-052 K1–K5 |
+| LOG-HLT-04 | Stock de médicaments | BP-SCH-052 | /school/logistics/infirmary | director, nurse, owner, school_admin | BP-SCH-052-FORM-001 | BP-SCH-052 §D | Fiche §J de BP-SCH-052 | logistics (détail en 17.2.17+) | CIRC-19 | BP-SCH-052 K1–K5 |
+| LOG-HLT-05 | Habilitations sanitaires | BP-SCH-052 | /school/logistics/infirmary | director, nurse, owner, school_admin | BP-SCH-052-FORM-001 | BP-SCH-052 §D | Fiche §J de BP-SCH-052 | logistics (détail en 17.2.17+) | CIRC-19 | BP-SCH-052 K1–K5 |
+| LOG-ACT-01 | Clubs et ateliers | BP-SCH-049 | /school/logistics/activities | director, owner, school_admin | BP-SCH-049-FORM-001 | BP-SCH-049 §D | Fiche §J de BP-SCH-049 | logistics (détail en 17.2.17+) | CIRC-05 | BP-SCH-049 K1–K5 |
+| LOG-ACT-02 | Garderie et étude surveillée | BP-SCH-049 | /school/logistics/activities | director, owner, school_admin | BP-SCH-049-FORM-001 | BP-SCH-049 §D | Fiche §J de BP-SCH-049 | logistics (détail en 17.2.17+) | CIRC-05 | BP-SCH-049 K1–K5 |
+| LOG-ACT-03 | Inscriptions et présences | BP-SCH-049 | /school/logistics/activities | director, owner, school_admin | BP-SCH-049-FORM-001 | BP-SCH-049 §D | Fiche §J de BP-SCH-049 | logistics (détail en 17.2.17+) | CIRC-05 | BP-SCH-049 K1–K5 |
+| LOG-ACT-04 | Tarifs des activités | BP-SCH-049 | /school/logistics/activities | director, owner, school_admin | BP-SCH-049-FORM-001 | BP-SCH-049 §D | Fiche §J de BP-SCH-049 | logistics (détail en 17.2.17+) | CIRC-05 | BP-SCH-049 K1–K5 |
+| LOG-AST-01 | Matériel et mobilier | BP-SCH-048, BP-SCH-051 | /school/logistics, /school/logistics/facilities | director, owner, school_admin | BP-SCH-048-FORM-001, BP-SCH-051-FORM-001 | BP-SCH-048 §D, BP-SCH-051 §D | Fiche §J de BP-SCH-048, BP-SCH-051 | logistics (détail en 17.2.17+) | CIRC-05 | BP-SCH-048 K1–K5, BP-SCH-051 K1–K5 |
+| LOG-AST-02 | Affectation des actifs | BP-SCH-051 | /school/logistics/facilities | director, owner, school_admin | BP-SCH-051-FORM-001 | BP-SCH-051 §D | Fiche §J de BP-SCH-051 | logistics (détail en 17.2.17+) | CIRC-05 | BP-SCH-051 K1–K5 |
+| LOG-AST-03 | Maintenance et réparations | BP-SCH-051 | /school/logistics/facilities | director, owner, school_admin | BP-SCH-051-FORM-001 | BP-SCH-051 §D | Fiche §J de BP-SCH-051 | logistics (détail en 17.2.17+) | CIRC-05 | BP-SCH-051 K1–K5 |
+| LOG-AST-04 | Amortissements et sorties | BP-SCH-048 | /school/logistics | director, owner, school_admin | BP-SCH-048-FORM-001 | BP-SCH-048 §D | Fiche §J de BP-SCH-048 | logistics (détail en 17.2.17+) | CIRC-05 | BP-SCH-048 K1–K5 |
+| LOG-FAC-01 | Salles et réservations | BP-SCH-051 | /school/logistics/facilities | director, owner, school_admin | BP-SCH-051-FORM-001 | BP-SCH-051 §D | Fiche §J de BP-SCH-051 | logistics (détail en 17.2.17+) | CIRC-05 | BP-SCH-051 K1–K5 |
+| LOG-FAC-02 | Maintenance bâtiments | BP-SCH-051 | /school/logistics/facilities | director, owner, school_admin | BP-SCH-051-FORM-001 | BP-SCH-051 §D | Fiche §J de BP-SCH-051 | logistics (détail en 17.2.17+) | CIRC-05 | BP-SCH-051 K1–K5 |
+| LOG-FAC-03 | Incidents de sécurité | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | logistics (détail en 17.2.17+) | CIRC-05 | — |
+| LOG-FAC-04 | Visiteurs et accès physiques | BP-SCH-051 | /school/logistics/facilities | director, owner, school_admin | BP-SCH-051-FORM-001 | BP-SCH-051 §D | Fiche §J de BP-SCH-051 | logistics (détail en 17.2.17+) | CIRC-05 | BP-SCH-051 K1–K5 |
+| HR-EMP-01 | Identité et pièces RH | BP-GRP-005, BP-SCH-041, BP-SCH-043 | /group/hr, /school/hr, /school/hr/employees | director, group_administration, group_auditor, group_director, group_owner, hr, owner, school_admin | BP-GRP-005-FORM-001, BP-SCH-041-FORM-001, BP-SCH-043-FORM-001 | BP-GRP-005 §D, BP-SCH-041 §D, BP-SCH-043 §D | Fiche §J de BP-GRP-005, BP-SCH-041, BP-SCH-043 | school_hr_employees (détail en 17.2.17+) | CIRC-15 | BP-GRP-005 K1–K5, BP-SCH-041 K1–K5, BP-SCH-043 K1–K5 |
+| HR-EMP-02 | Contrats et avenants | BP-SCH-041 | /school/hr | director, hr, owner, school_admin | BP-SCH-041-FORM-001 | BP-SCH-041 §D | Fiche §J de BP-SCH-041 | school_hr_employees (détail en 17.2.17+) | CIRC-15 | BP-SCH-041 K1–K5 |
+| HR-EMP-03 | Qualifications | BP-SCH-046 | /school/hr/qualifications | director, hr, owner, school_admin | BP-SCH-046-FORM-001 | BP-SCH-046 §D | Fiche §J de BP-SCH-046 | school_hr_employees (détail en 17.2.17+) | CIRC-15 | BP-SCH-046 K1–K5 |
+| HR-EMP-04 | Historique professionnel | BP-GRP-005 | /group/hr | group_administration, group_auditor, group_director, group_owner | BP-GRP-005-FORM-001 | BP-GRP-005 §D | Fiche §J de BP-GRP-005 | school_hr_employees (détail en 17.2.17+) | CIRC-15 | BP-GRP-005 K1–K5 |
+| HR-WRK-01 | Plannings et heures | BP-SCH-041 | /school/hr | director, hr, owner, school_admin | BP-SCH-041-FORM-001 | BP-SCH-041 §D | Fiche §J de BP-SCH-041 | school_hr_employees (détail en 17.2.17+) | CIRC-15 | BP-SCH-041 K1–K5 |
+| HR-WRK-02 | Congés et absences | BP-SCH-044 | /school/hr/leaves | director, hr, owner, school_admin | BP-SCH-044-FORM-001 | BP-SCH-044 §D | Fiche §J de BP-SCH-044 | school_hr_employees (détail en 17.2.17+) | CIRC-15 | BP-SCH-044 K1–K5 |
+| HR-WRK-03 | Remplacements | BP-SCH-044 | /school/hr/leaves | director, hr, owner, school_admin | BP-SCH-044-FORM-001 | BP-SCH-044 §D | Fiche §J de BP-SCH-044 | school_hr_employees (détail en 17.2.17+) | CIRC-15 | BP-SCH-044 K1–K5 |
+| HR-WRK-04 | Heures supplémentaires | BP-SCH-041 | /school/hr | director, hr, owner, school_admin | BP-SCH-041-FORM-001 | BP-SCH-041 §D | Fiche §J de BP-SCH-041 | school_hr_employees (détail en 17.2.17+) | CIRC-15 | BP-SCH-041 K1–K5 |
+| HR-PAYR-01 | Éléments variables | BP-SCH-045 | /school/hr/payroll | director, hr, owner, school_admin | BP-SCH-045-FORM-001 | BP-SCH-045 §D | Fiche §J de BP-SCH-045 | school_hr_employees (détail en 17.2.17+) | CIRC-15 | BP-SCH-045 K1–K5 |
+| HR-PAYR-02 | Calcul de paie localisé | BP-SCH-045 | /school/hr/payroll | director, hr, owner, school_admin | BP-SCH-045-FORM-001 | BP-SCH-045 §D | Fiche §J de BP-SCH-045 | school_hr_employees (détail en 17.2.17+) | CIRC-15 | BP-SCH-045 K1–K5 |
+| HR-PAYR-03 | Bulletins de salaire | BP-SCH-045 | /school/hr/payroll | director, hr, owner, school_admin | BP-SCH-045-FORM-001 | BP-SCH-045 §D | Fiche §J de BP-SCH-045 | school_hr_employees (détail en 17.2.17+) | CIRC-15 | BP-SCH-045 K1–K5 |
+| HR-PAYR-04 | Exports déclaratifs | BP-SCH-045 | /school/hr/payroll | director, hr, owner, school_admin | BP-SCH-045-FORM-001 | BP-SCH-045 §D | Fiche §J de BP-SCH-045 | school_hr_employees (détail en 17.2.17+) | CIRC-15 | BP-SCH-045 K1–K5 |
+| HR-HRD-01 | Recrutement | BP-SCH-047 | /school/hr/recruitment | director, hr, owner, school_admin | BP-SCH-047-FORM-001 | BP-SCH-047 §D | Fiche §J de BP-SCH-047 | school_hr_employees (détail en 17.2.17+) | CIRC-15 | BP-SCH-047 K1–K5 |
+| HR-HRD-02 | Entretiens et évaluations | BP-SCH-042 | /school/hr/career | director, hr, owner, school_admin | BP-SCH-042-FORM-001 | BP-SCH-042 §D | Fiche §J de BP-SCH-042 | school_hr_employees (détail en 17.2.17+) | CIRC-15 | BP-SCH-042 K1–K5 |
+| HR-HRD-03 | Formation continue | BP-SCH-042 | /school/hr/career | director, hr, owner, school_admin | BP-SCH-042-FORM-001 | BP-SCH-042 §D | Fiche §J de BP-SCH-042 | school_hr_employees (détail en 17.2.17+) | CIRC-15 | BP-SCH-042 K1–K5 |
+| HR-HRD-04 | Suivi des habilitations | BP-SCH-042 | /school/hr/career | director, hr, owner, school_admin | BP-SCH-042-FORM-001 | BP-SCH-042 §D | Fiche §J de BP-SCH-042 | school_hr_employees (détail en 17.2.17+) | CIRC-15 | BP-SCH-042 K1–K5 |
+| PIL-DAS-01 | Effectifs et admissions | BP-SA1-001, BP-GRP-001, BP-SCH-001, BP-PRT-001, BP-PAR-001, BP-STU-001 | /platform, /group, /school/dashboard, /portal/teacher, /portal/parent, /portal/student | admissions, canteen_manager, communication, director, finance, group_administration, group_auditor, group_director, group_finance, group_owner, group_pedagogy, group_secretary, hr, librarian, nurse, owner, parent, pedagogic_director, school_admin, secretary, staff, student, super_admin, surveillant, surveillant_general, teacher, transport_manager | BP-SA1-001-FORM-001, BP-GRP-001-FORM-001, BP-SCH-001-FORM-001, BP-PRT-001-FORM-001, BP-PAR-001-FORM-001, BP-STU-001-FORM-001 | BP-SA1-001 §D, BP-GRP-001 §D, BP-SCH-001 §D, BP-PRT-001 §D, BP-PAR-001 §D, BP-STU-001 §D | Fiche §J de BP-SA1-001, BP-GRP-001, BP-SCH-001, BP-PRT-001, BP-PAR-001, BP-STU-001 | audit_logs / reporting agrégé | CIRC-20 | BP-SA1-001 K1–K5, BP-GRP-001 K1–K5, BP-SCH-001 K1–K5, BP-PRT-001 K1–K5, BP-PAR-001 K1–K5, BP-STU-001 K1–K5 |
+| PIL-DAS-02 | Réussite et résultats | BP-SCH-001 | /school/dashboard | admissions, canteen_manager, communication, director, finance, hr, librarian, nurse, owner, pedagogic_director, school_admin, secretary, staff, surveillant, surveillant_general, teacher, transport_manager | BP-SCH-001-FORM-001 | BP-SCH-001 §D | Fiche §J de BP-SCH-001 | audit_logs / reporting agrégé | CIRC-20 | BP-SCH-001 K1–K5 |
+| PIL-DAS-03 | Absentéisme | BP-SCH-001 | /school/dashboard | admissions, canteen_manager, communication, director, finance, hr, librarian, nurse, owner, pedagogic_director, school_admin, secretary, staff, surveillant, surveillant_general, teacher, transport_manager | BP-SCH-001-FORM-001 | BP-SCH-001 §D | Fiche §J de BP-SCH-001 | audit_logs / reporting agrégé | CIRC-20 | BP-SCH-001 K1–K5 |
+| PIL-DAS-04 | Indicateurs financiers | BP-SCH-001 | /school/dashboard | admissions, canteen_manager, communication, director, finance, hr, librarian, nurse, owner, pedagogic_director, school_admin, secretary, staff, surveillant, surveillant_general, teacher, transport_manager | BP-SCH-001-FORM-001 | BP-SCH-001 §D | Fiche §J de BP-SCH-001 | audit_logs / reporting agrégé | CIRC-20 | BP-SCH-001 K1–K5 |
+| PIL-DAS-05 | Indicateurs RH | BP-SCH-001 | /school/dashboard | admissions, canteen_manager, communication, director, finance, hr, librarian, nurse, owner, pedagogic_director, school_admin, secretary, staff, surveillant, surveillant_general, teacher, transport_manager | BP-SCH-001-FORM-001 | BP-SCH-001 §D | Fiche §J de BP-SCH-001 | audit_logs / reporting agrégé | CIRC-20 | BP-SCH-001 K1–K5 |
+| PIL-REP-01 | Rapports personnalisés | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | audit_logs / reporting agrégé | CIRC-20 | — |
+| PIL-REP-02 | Exports CSV et Excel | BP-SCH-055 | /school/massar | director, owner, school_admin | BP-SCH-055-FORM-001 | BP-SCH-055 §D | Fiche §J de BP-SCH-055 | audit_logs / reporting agrégé | CIRC-20 | BP-SCH-055 K1–K5 |
+| PIL-REP-03 | Rapports PDF | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | audit_logs / reporting agrégé | CIRC-20 | — |
+| PIL-REP-04 | Planification de diffusion | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | audit_logs / reporting agrégé | CIRC-20 | — |
+| PIL-OBJ-01 | Objectifs par service | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | audit_logs / reporting agrégé | CIRC-20 | — |
+| PIL-OBJ-02 | Plans d'action | BP-SCH-058 | /school/tasks | director, owner, school_admin, teacher | BP-SCH-058-FORM-001 | BP-SCH-058 §D | Fiche §J de BP-SCH-058 | audit_logs / reporting agrégé | CIRC-20 | BP-SCH-058 K1–K5 |
+| PIL-OBJ-03 | Contrôles qualité | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | audit_logs / reporting agrégé | CIRC-20 | — |
+| PIL-OBJ-04 | Enquêtes de satisfaction | BP-SCH-014 | /school/communication | admissions, communication, director, hr, owner, school_admin, secretary, teacher | BP-SCH-014-FORM-001 | BP-SCH-014 §D | Fiche §J de BP-SCH-014 | audit_logs / reporting agrégé | CIRC-20 | BP-SCH-014 K1–K5 |
+| PIL-RSK-01 | Registre des risques | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | audit_logs / reporting agrégé | CIRC-20 | — |
+| PIL-RSK-02 | Incidents et signalements | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | audit_logs / reporting agrégé | CIRC-20 | — |
+| PIL-RSK-03 | Actions correctives | BP-SCH-058 | /school/tasks | director, owner, school_admin, teacher | BP-SCH-058-FORM-001 | BP-SCH-058 §D | Fiche §J de BP-SCH-058 | audit_logs / reporting agrégé | CIRC-20 | BP-SCH-058 K1–K5 |
+| PIL-RSK-04 | Suivi réglementaire par pays | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | audit_logs / reporting agrégé | CIRC-20 | — |
+| DOC-DMS-01 | Modèles et attestations | BP-SCH-019, BP-PRT-009, BP-PAR-014 | /school/documents, /portal/teacher/documents, /portal/parent/documents | director, owner, parent, school_admin, secretary, teacher | BP-SCH-019-FORM-001, BP-PRT-009-FORM-001, BP-PAR-014-FORM-001 | BP-SCH-019 §D, BP-PRT-009 §D, BP-PAR-014 §D | Fiche §J de BP-SCH-019, BP-PRT-009, BP-PAR-014 | documents (détail en 17.2.17+) | CIRC-13 | BP-SCH-019 K1–K5, BP-PRT-009 K1–K5, BP-PAR-014 K1–K5 |
+| DOC-DMS-02 | Génération PDF | BP-SCH-019 | /school/documents | director, owner, school_admin, secretary, teacher | BP-SCH-019-FORM-001 | BP-SCH-019 §D | Fiche §J de BP-SCH-019 | documents (détail en 17.2.17+) | CIRC-13 | BP-SCH-019 K1–K5 |
+| DOC-DMS-03 | Archivage et versionnage | BP-SCH-019 | /school/documents | director, owner, school_admin, secretary, teacher | BP-SCH-019-FORM-001 | BP-SCH-019 §D | Fiche §J de BP-SCH-019 | documents (détail en 17.2.17+) | CIRC-13 | BP-SCH-019 K1–K5 |
+| DOC-DMS-04 | Signatures et validations | BP-SCH-019 | /school/documents | director, owner, school_admin, secretary, teacher | BP-SCH-019-FORM-001 | BP-SCH-019 §D | Fiche §J de BP-SCH-019 | documents (détail en 17.2.17+) | CIRC-13 | BP-SCH-019 K1–K5 |
+| DOC-MSS-01 | Import élèves Excel | BP-SCH-055 | /school/massar | director, owner, school_admin | BP-SCH-055-FORM-001 | BP-SCH-055 §D | Fiche §J de BP-SCH-055 | documents (détail en 17.2.17+) | CIRC-13 | BP-SCH-055 K1–K5 |
+| DOC-MSS-02 | Export notes Excel | BP-GRP-011 | /group/export | group_administration, group_auditor, group_director, group_finance, group_owner, group_pedagogy, group_secretary | BP-GRP-011-FORM-001 | BP-GRP-011 §D | Fiche §J de BP-GRP-011 | documents (détail en 17.2.17+) | CIRC-13 | BP-GRP-011 K1–K5 |
+| DOC-MSS-03 | Contrôle et rapprochement | BP-SCH-055 | /school/massar | director, owner, school_admin | BP-SCH-055-FORM-001 | BP-SCH-055 §D | Fiche §J de BP-SCH-055 | documents (détail en 17.2.17+) | CIRC-13 | BP-SCH-055 K1–K5 |
+| DOC-MSS-04 | Historique des imports | BP-SCH-055 | /school/massar | director, owner, school_admin | BP-SCH-055-FORM-001 | BP-SCH-055 §D | Fiche §J de BP-SCH-055 | documents (détail en 17.2.17+) | CIRC-13 | BP-SCH-055 K1–K5 |
+| DOC-API-01 | API autorisées | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | documents (détail en 17.2.17+) | CIRC-13 | — |
+| DOC-API-02 | Webhooks | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | documents (détail en 17.2.17+) | CIRC-13 | — |
+| DOC-API-03 | Connecteurs paiement | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | documents (détail en 17.2.17+) | CIRC-13 | — |
+| DOC-API-04 | Connecteurs SMS et e-mail | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | documents (détail en 17.2.17+) | CIRC-13 | — |
+| DOC-API-05 | Journal d'intégration | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | documents (détail en 17.2.17+) | CIRC-13 | — |
+| DOC-MIG-01 | Modèles d'import | BP-SCH-055 | /school/massar | director, owner, school_admin | BP-SCH-055-FORM-001 | BP-SCH-055 §D | Fiche §J de BP-SCH-055 | documents (détail en 17.2.17+) | CIRC-01 | BP-SCH-055 K1–K5 |
+| DOC-MIG-02 | Prévisualisation et validation | BP-SCH-055 | /school/massar | director, owner, school_admin | BP-SCH-055-FORM-001 | BP-SCH-055 §D | Fiche §J de BP-SCH-055 | documents (détail en 17.2.17+) | CIRC-01 | BP-SCH-055 K1–K5 |
+| DOC-MIG-03 | Déduplication | BP-SCH-055 | /school/massar | director, owner, school_admin | BP-SCH-055-FORM-001 | BP-SCH-055 §D | Fiche §J de BP-SCH-055 | documents (détail en 17.2.17+) | CIRC-01 | BP-SCH-055 K1–K5 |
+| DOC-MIG-04 | Rejets et corrections | BP-SCH-055 | /school/massar | director, owner, school_admin | BP-SCH-055-FORM-001 | BP-SCH-055 §D | Fiche §J de BP-SCH-055 | documents (détail en 17.2.17+) | CIRC-01 | BP-SCH-055 K1–K5 |
+| SEC-IAM-01 | Authentification | BP-SA2-011, BP-SCH-037, BP-PRT-010, BP-PAR-018, BP-STU-019 | /platform/schools/[id]/invite, /school/governance/security, /portal/teacher/profile, /portal/parent/profile, /portal/student/profile | director, owner, parent, school_admin, student, super_admin, teacher | BP-SA2-011-FORM-001, BP-SCH-037-FORM-001, BP-PRT-010-FORM-001, BP-PAR-018-FORM-001, BP-STU-019-FORM-001 | BP-SA2-011 §D, BP-SCH-037 §D, BP-PRT-010 §D, BP-PAR-018 §D, BP-STU-019 §D | Fiche §J de BP-SA2-011, BP-SCH-037, BP-PRT-010, BP-PAR-018, BP-STU-019 | audit_logs / profiles | CIRC-01 | BP-SA2-011 K1–K5, BP-SCH-037 K1–K5, BP-PRT-010 K1–K5, BP-PAR-018 K1–K5, BP-STU-019 K1–K5 |
+| SEC-IAM-02 | Rôles par établissement | BP-SCH-033 | /school/governance/org | director, owner, school_admin | BP-SCH-033-FORM-001 | BP-SCH-033 §D | Fiche §J de BP-SCH-033 | audit_logs / profiles | CIRC-01 | BP-SCH-033 K1–K5 |
+| SEC-IAM-03 | Permissions granulaires | BP-SCH-034 | /school/governance/permissions | director, owner, school_admin | BP-SCH-034-FORM-001 | BP-SCH-034 §D | Fiche §J de BP-SCH-034 | audit_logs / profiles | CIRC-01 | BP-SCH-034 K1–K5 |
+| SEC-IAM-04 | Accès multi-écoles | BP-SA2-011 | /platform/schools/[id]/invite | super_admin | BP-SA2-011-FORM-001 | BP-SA2-011 §D | Fiche §J de BP-SA2-011 | audit_logs / profiles | CIRC-01 | BP-SA2-011 K1–K5 |
+| SEC-IAM-05 | Sessions et révocation | BP-SCH-029 | /school/governance/audit | director, owner, school_admin | BP-SCH-029-FORM-001 | BP-SCH-029 §D | Fiche §J de BP-SCH-029 | audit_logs / profiles | CIRC-01 | BP-SCH-029 K1–K5 |
+| SEC-AUD-01 | Journal des actions | BP-SA2-008, BP-GRP-010, BP-SCH-029 | /platform/schools/[id], /group/audit, /school/governance/audit | director, group_auditor, group_owner, owner, school_admin, super_admin | BP-SA2-008-FORM-001, BP-GRP-010-FORM-001, BP-SCH-029-FORM-001 | BP-SA2-008 §D, BP-GRP-010 §D, BP-SCH-029 §D | Fiche §J de BP-SA2-008, BP-GRP-010, BP-SCH-029 | audit_logs / profiles | CIRC-20 | BP-SA2-008 K1–K5, BP-GRP-010 K1–K5, BP-SCH-029 K1–K5 |
+| SEC-AUD-02 | Historique des validations | BP-SCH-029 | /school/governance/audit | director, owner, school_admin | BP-SCH-029-FORM-001 | BP-SCH-029 §D | Fiche §J de BP-SCH-029 | audit_logs / profiles | CIRC-20 | BP-SCH-029 K1–K5 |
+| SEC-AUD-03 | Exports d'audit | BP-SCH-029 | /school/governance/audit | director, owner, school_admin | BP-SCH-029-FORM-001 | BP-SCH-029 §D | Fiche §J de BP-SCH-029 | audit_logs / profiles | CIRC-20 | BP-SCH-029 K1–K5 |
+| SEC-AUD-04 | Alertes de sécurité | BP-SA2-008 | /platform/schools/[id] | super_admin | BP-SA2-008-FORM-001 | BP-SA2-008 §D | Fiche §J de BP-SA2-008 | audit_logs / profiles | CIRC-20 | BP-SA2-008 K1–K5 |
+| SEC-PRV-01 | Classification des données | BP-SCH-035 | /school/governance/privacy | director, owner, school_admin | BP-SCH-035-FORM-001 | BP-SCH-035 §D | Fiche §J de BP-SCH-035 | audit_logs / profiles | CIRC-14 | BP-SCH-035 K1–K5 |
+| SEC-PRV-02 | Consentements et finalités | BP-PAR-010 | /portal/parent/authorizations | parent | BP-PAR-010-FORM-001 | BP-PAR-010 §D | Fiche §J de BP-PAR-010 | audit_logs / profiles | CIRC-14 | BP-PAR-010 K1–K5 |
+| SEC-PRV-03 | Rétention et suppression | BP-SCH-035 | /school/governance/privacy | director, owner, school_admin | BP-SCH-035-FORM-001 | BP-SCH-035 §D | Fiche §J de BP-SCH-035 | audit_logs / profiles | CIRC-14 | BP-SCH-035 K1–K5 |
+| SEC-PRV-04 | Droits des personnes | BP-SCH-035 | /school/governance/privacy | director, owner, school_admin | BP-SCH-035-FORM-001 | BP-SCH-035 §D | Fiche §J de BP-SCH-035 | audit_logs / profiles | CIRC-14 | BP-SCH-035 K1–K5 |
+| SEC-PRV-05 | Accès aux données sensibles | BP-SCH-034 | /school/governance/permissions | director, owner, school_admin | BP-SCH-034-FORM-001 | BP-SCH-034 §D | Fiche §J de BP-SCH-034 | audit_logs / profiles | CIRC-14 | BP-SCH-034 K1–K5 |
+| SEC-BCP-01 | Sauvegardes | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | audit_logs / profiles | CIRC-01 | — |
+| SEC-BCP-02 | Restauration testée | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | audit_logs / profiles | CIRC-01 | — |
+| SEC-BCP-03 | Disponibilité et incidents | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | audit_logs / profiles | CIRC-01 | — |
+| SEC-BCP-04 | Plan de continuité | À CRÉER | — | Selon les politiques RLS du pôle | — | — | Fiche §J de À CRÉER | audit_logs / profiles | CIRC-01 | — |
 
 **Colonnes du CSV :**
 - exigence_id : Identifiant de l'exigence (ex: BP-FIN-ENC-001)
