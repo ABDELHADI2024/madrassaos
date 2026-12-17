@@ -7137,6 +7137,174 @@ Aucune modale sur cette page principale (les formulaires sont dans les sous-page
 
 ---
 
+#### BP-GRP-002 — Admissions groupe (détaillé)
+
+**A — Identité et mission**
+- Identifiant : BP-GRP-002
+- Nom exact : Admissions groupe
+- Route cible : `/group/admissions`
+- Route existante : Oui
+- Espace : Groupe
+- Pôle : PED (Pédagogie et vie scolaire)
+- Module : PED-ADM (Admissions et inscriptions)
+- Sous-modules : PED-ADM-01 (Formulaires de candidature)
+- Rôles autorisés : group_owner, group_director, group_pedagogy, group_administration, group_secretary, group_auditor
+- Objectif : Consultation consolidée des admissions de tous les établissements du groupe.
+- Prérequis : Utilisateur authentifié, membre d'un groupe avec l'un des rôles autorisés.
+- Point d'entrée : Menu latéral Groupe > Admissions.
+- Point de sortie : Retour au dashboard groupe ou fiche d'un établissement.
+- Sources : Tables `schools`, `enrollments`, `admissions`, `group_school_links`.
+- Statut de spécification : DÉTAILLÉ.
+
+**B — Wireframes**
+
+*Wireframe desktop :*
+```
++--------------------------------------------------------------+
+| Logo | Groupe XYZ | Sélecteur école | Notifications | Profil |
++------------------+-------------------------------------------+
+| MENU GROUPE      | Admissions du Groupe                      |
+|                  |                                           |
+| Tableau de bord  | [Candidatures totales: 45]               |
+| Admissions       | [En attente: 12] [Validées: 25]          |
+| Finance          | [En attente: 8] [Rejetées: 3]            |
+| Pédagogie        |                                           |
+| RH               |                                           |
+| Communication    |                                           |
+| Politiques       |                                           |
+|                  |                                           |
+|                  | Admissions par établissement              |
+|                  |                                           |
+|                  | École A — 12 candidatures (5 en attente) |
+|                  |   [Voir détail]                          |
+|                  |                                           |
+|                  | École B — 8 candidatures (2 en attente)  |
+|                  |   [Voir détail]                          |
+|                  |                                           |
+|                  | Filtres : Statut | Période | Établissement |
++--------------------------------------------------------------+
+```
+
+*Wireframe mobile :* Menu en hamburger, cartes KPI empilées, liste des admissions par établissement avec filtres déroulants.
+
+**C — Composition exacte**
+
+| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
+|------|-----------|------|----------|------------------------|-------------|
+| C1 | Barre supérieure | Logo + nom du groupe + sélecteur d'école + notifications + profil | Haut | Toujours | — |
+| C2 | Menu latéral | Menu latéral Groupe | Gauche | Toujours | Rôle groupe |
+| C3 | Titre de page | « Admissions groupe » | Haut, sous barre supérieure | Toujours | — |
+| C4 | Sous-titre | « Consultation des admissions par établissement » | Sous le titre | Toujours | — |
+| C5 | Cartes KPI | 3 cartes (Candidatures totales, En attente, Validées) | Sous le sous-titre | Toujours | Rôle autorisé |
+| C6 | Barre de filtres | Statut, Période, Établissement | Sous les KPI | Toujours | Rôle autorisé |
+| C7 | Tableau admissions | Liste des admissions par établissement | Centre | Toujours | Rôle autorisé |
+| C8 | Bouton action | « Voir détail » (par établissement) | Ligne du tableau | Toujours | Rôle autorisé |
+
+**D — Boutons et actions**
+
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
+|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
+| D1 | Voir détail | Voir | Ligne du tableau | Lien | group_owner, group_director, group_pedagogy, group_administration, group_secretary, group_auditor | group.admissions.read | Toujours | Candidature existe | Ouverture du détail des admissions de l'école | `/group/admissions/[school_id]` | ID de l'école | Non | Détail admissions affiché | — | — | Aucune | Non | audit_logs (GROUP_ADMISSIONS_VIEWED) | Redirection avec erreur |
+| D2 | Exporter CSV | Download | Haut droite | Bouton secondaire | group_owner, group_director, group_finance, group_pedagogy, group_administration, group_secretary, group_auditor | group.admissions.export | Toujours | Données présentes | Téléchargement CSV des admissions filtrées | Téléchargement navigateur | Filtres appliqués | Non | Fichier CSV généré | « Export terminé » | « Échec de l'export » | Aucune | Non | audit_logs (GROUP_ADMISSIONS_EXPORTED) | Redirection avec erreur |
+| D3 | Filtrer par statut | Filtre | Barre de filtres | Dropdown | group_owner, group_director, group_pedagogy, group_administration, group_secretary, group_auditor | group.admissions.read | Toujours | — | Filtrage du tableau par statut | Même page | Statut sélectionné | Non | Tableau filtré | — | — | Aucune | Non | audit_logs (GROUP_ADMISSIONS_FILTERED) | Redirection avec erreur |
+
+**E — Formulaires**
+
+**Formulaire : Aucun (page de consultation)**
+- Aucun formulaire sur cette page (consultation uniquement).
+
+**F — Tableaux et listes**
+
+**Tableau : Admissions par établissement**
+
+| Attribut | Valeur |
+|----------|--------|
+| Source fonctionnelle | Table `admissions` jointe avec `schools` et `group_school_links` |
+| Colonnes | Établissement, Total candidatures, En attente, Validées, Rejetées, Taux d'admission, Actions |
+| Ordre | Total candidatures décroissant |
+| Libellés | Établissement, Total candidatures, En attente, Validées, Rejetées, Taux d'admission, Actions |
+| Formats | Taux d'admission : pourcentage, Statut : badge coloré |
+| Largeurs relatives | Établissement 25%, Total 15%, En attente 12%, Validées 12%, Rejetées 10%, Taux 12%, Actions 14% |
+| Tri initial | Total candidatures décroissant |
+| Colonnes triables | Établissement, Total candidatures, En attente, Validées, Rejetées, Taux d'admission |
+| Recherche | Champ « Rechercher une école » |
+| Champs recherchables | Nom de l'établissement |
+| Filtres | Statut, Période, Établissement |
+| Valeurs des filtres | Tous les statuts, Toutes les périodes, Tous les établissements |
+| Pagination | Oui, 20 lignes par page |
+| Nombre de lignes par page | 20 (configurable : 20, 50, 100) |
+| Sélection individuelle | Non |
+| Sélection multiple | Non |
+| Actions groupées | Non |
+| Actions de ligne | Voir détail (lien) |
+| Export | CSV, avec filtres appliqués |
+| Impression | Oui, format A4 portrait |
+| État vide | « Aucune admission enregistrée » |
+| État de chargement | Squelette de tableau |
+| État d'erreur | « Erreur lors du chargement des admissions » |
+| Comportement mobile | Tableau empilé en cartes |
+
+**G — Modales et panneaux latéraux**
+
+Aucune modale sur cette page.
+
+**H — Navigation et interactions**
+
+| Action utilisateur | Traitement | Résultat | Destination |
+|-------------------|------------|----------|-------------|
+| Clic sur « Voir détail » | Ouverture du détail des admissions de l'école | Page détail admissions | `/group/admissions/[school_id]` |
+| Clic sur « Exporter CSV » | Génération du CSV avec filtres | Téléchargement du fichier CSV | Téléchargement navigateur |
+| Sélection d'un statut | Filtrage du tableau | Tableau mis à jour | Même page |
+| Sélection d'une période | Filtrage du tableau | Tableau mis à jour | Même page |
+| Clic sur pagination | Chargement de la page suivante | Tableau mis à jour | Même page |
+
+**I — États et erreurs**
+
+| État | Contenu affiché | Actions disponibles |
+|------|-----------------|---------------------|
+| Chargement initial | Squelette des cartes KPI et du tableau | Aucune |
+| Rechargement | Même que chargement initial | Aucune |
+| Aucune donnée | « Aucune admission enregistrée » | Bouton « Exporter CSV » masqué |
+| Aucun résultat de recherche | « Aucun résultat trouvé » | Bouton « Réinitialiser les filtres » |
+| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Bouton « Réessayer » |
+| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Bouton « Réessayer » |
+| Session expirée | Redirection vers `/auth/login` | Connexion requise |
+| Permission insuffisante | Redirection avec message d'erreur | Page d'erreur « Permissions insuffisantes » |
+| Module désactivé | Entrée de menu grise ou masquée | Non applicable |
+| Traitement en cours | Spinner de chargement | Aucune action possible pendant le traitement |
+| Succès | Message vert « Export terminé » | Bouton « OK » pour fermer |
+| Indisponibilité temporaire | « Service temporairement indisponible » | Bouton « Réessayer plus tard » |
+
+**J — Données, sécurité et permissions**
+
+| Attribut | Valeur |
+|----------|--------|
+| Entités manipulées | `admissions`, `schools`, `group_school_links` |
+| Relations | `admissions.school_id` → `schools.id`, `group_school_links.school_id` → `schools.id` |
+| Données visibles | Admissions des établissements rattachés au groupe de l'utilisateur |
+| Données modifiables | Aucune (consultation uniquement sur cette page) |
+| Permissions de lecture | `group.admissions.read` |
+| Permissions de création | Non applicable |
+| Permissions de modification | Non applicable |
+| Permissions de suppression | Non applicable |
+| Permissions d'archivage | Non applicable |
+| Permissions d'export | `group.admissions.export` |
+| Permissions par champ sensible | Aucun champ sensible spécifique |
+| Règles de confidentialité | Données d'admission consolidées sans PII individuelle détaillée |
+| Contrôles serveur attendus | Vérification de l'authentification, vérification de l'appartenance au groupe, vérification des permissions par rôle |
+| Traçabilité | Écriture dans `audit_logs` avec domaine 'group', action_code 'GROUP_ADMISSIONS_VIEWED'/'GROUP_ADMISSIONS_EXPORTED'/'GROUP_ADMISSIONS_FILTERED', entité 'group_admission' |
+
+**K — Tests d'acceptation**
+
+| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
+|------|----------|-------|------|------|------------------|-----------------|--------------|--------------|
+| K1 | Affichage normal | Utilisateur groupe connecté, admissions existent | Accès à `/group/admissions` | Tableau admissions s'affiche | Tableau avec établissements, KPI, filtres | Capture d'écran du tableau | PASS si le tableau s'affiche correctement | FAIL si erreur 403/404 |
+| K2 | Voir détail | Utilisateur groupe connecté | Clic sur « Voir détail » (ligne école) | Détail admissions de l'école | Page détail admissions affichée | Capture d'écran du détail | PASS si le détail s'affiche | FAIL si erreur ou refus |
+| K3 | Exporter CSV | Utilisateur groupe connecté | Clic sur « Exporter CSV » | Fichier CSV téléchargé | Fichier CSV avec données filtrées | Fichier CSV téléchargé | PASS si le CSV contient les données | FAIL si fichier vide |
+| K4 | Accès interdit | Utilisateur sans rôle groupe | Accès direct à `/group/admissions` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
+
+---
+
 #### Espace Établissement (`/school`)
 
 | ID | Écran | Route | Rôle | Module | Sous-module | Parcours |
