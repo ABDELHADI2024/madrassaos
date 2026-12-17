@@ -8354,6 +8354,394 @@ Aucune modale sur cette page.
 | BP-SCH-059 | Workspace | `/school/workspace` | owner, director, school_admin, staff | GOV | GOV-TSK-01 | Dashboard → Workspace |
 | BP-SCH-060 | Rentrée | `/school/year-transition` | owner, director, school_admin | PED | GOV-EST-04 | Dashboard → Rentrée |
 
+#### BP-SCH-001 — Tableau de bord établissement (détaillé)
+
+**A — Identité et mission**
+- Identifiant : BP-SCH-001
+- Nom exact : Tableau de bord établissement
+- Route cible : `/school/dashboard`
+- Route existante : Oui
+- Espace : Établissement
+- Pôle : PIL (Direction et pilotage)
+- Module : PIL-DAS (Tableaux de bord)
+- Sous-modules : PIL-DAS-01 (Tableaux de bord)
+- Rôles autorisés : owner, director, pedagogic_director, finance, school_admin, secretary, admissions, hr, communication, surveillant_general, surveillant, teacher, staff, transport_manager, canteen_manager, librarian, nurse
+- Objectif : Vue d'ensemble de l'établissement avec indicateurs clés par domaine.
+- Prérequis : Utilisateur authentifié, membre de l'établissement avec l'un des 16 rôles.
+- Point d'entrée : Connexion avec rôle établissement → redirection vers `/school/dashboard`.
+- Point de sortie : Navigation vers une page de l'établissement ou déconnexion.
+- Sources : Tables `schools`, `students`, `enrollments`, `school_invoices`, `school_payments`, `audit_logs`.
+- Statut de spécification : DÉTAILLÉ.
+
+**B — Wireframes**
+*Desktop :* Cartes KPI en haut (élèves, personnel, taux de réussite, facturé), tableaux par domaine (classes, présences, finances), alertes récentes.
+*Mobile :* Cartes KPI empilées verticalement, menus déroulants par domaine.
+
+**C — Composition exacte**
+| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
+|------|-----------|------|----------|------------------------|-------------|
+| C1 | Barre supérieure | Logo + nom de l'établissement + année scolaire + notifications + profil | Haut | Toujours | — |
+| C2 | Menu latéral | Menu latéral Établissement (selon rôle) | Gauche | Toujours | Rôle établissement |
+| C3 | Titre de page | « Tableau de bord établissement » | Haut, sous barre supérieure | Toujours | — |
+| C4 | Sous-titre | « Pilotage de l'établissement » | Sous le titre | Toujours | — |
+| C5 | Cartes KPI | 4-6 cartes selon rôle (élèves, personnel, taux réussite, facturé, encaissé, présences) | Sous le sous-titre | Toujours | Rôle établissement |
+| C6 | Tableau classes | Liste des classes avec effectif et taux de réussite | Centre gauche | Toujours | Rôle avec accès classes |
+| C7 | Tableau présences | Présences du jour et absences non justifiées | Centre droite | Toujours | Rôle avec accès présences |
+| C8 | Tableau finances | Facturé, encaissé, impayés du mois | Bas | Toujours | Rôle avec accès finance |
+| C9 | Section alertes | Alertes récentes et notifications | Bas | Toujours | Rôle établissement |
+
+**D — Boutons et actions**
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
+|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
+| D1 | Voir détail classe | Voir | Ligne du tableau classes | Lien | owner, director, pedagogic_director, school_admin, teacher | school.classes.read | Toujours | Classe existe | Ouverture du détail de la classe | `/school/academics/classes/[id]` | ID de la classe | Non | Détail classe affiché | — | — | Aucune | Non | audit_logs (SCHOOL_CLASS_VIEWED) | Redirection avec erreur |
+| D2 | Gérer une alerte | Cloche | Carte alerte | Bouton | owner, director, surveillant_general | school.dashboard.read | Toujours | Alerte existe | Ouverture du détail de l'alerte | `/school/dashboard/alert/[id]` | ID de l'alerte | Non | Détail alerte affiché | — | — | Aucune | Non | audit_logs (SCHOOL_ALERT_VIEWED) | Redirection avec erreur |
+
+**E — Formulaires**
+Aucun formulaire sur cette page.
+
+**F — Tableaux et listes**
+**Tableau : Classes de l'établissement**
+| Attribut | Valeur |
+|----------|--------|
+| Source fonctionnelle | Table `school_classes` filtrée par school_id |
+| Colonnes | Classe, Niveau, Effectif, Professeur principal, Taux de réussite, Actions |
+| Ordre | Nom de classe croissant |
+| Pagination | Oui, 20 lignes par page |
+| État vide | « Aucune classe configurée » |
+
+**Tableau : Présences du jour**
+| Attribut | Valeur |
+|----------|--------|
+| Source fonctionnelle | Table `school_attendance` filtrée par school_id et date du jour |
+| Colonnes | Classe, Présents, Absents, Retards, Taux de présence |
+| Ordre | Taux de présence croissant |
+| État vide | « Aucune présence enregistrée aujourd'hui » |
+
+**G — Modales et panneaux latéraux**
+Aucune modale sur cette page.
+
+**H — Navigation et interactions**
+| Action utilisateur | Traitement | Résultat | Destination |
+|-------------------|------------|----------|-------------|
+| Clic sur « Voir détail classe » | Ouverture du détail de la classe | Page détail classe | `/school/academics/classes/[id]` |
+| Clic sur « Gérer une alerte » | Ouverture du détail de l'alerte | Page détail alerte | `/school/dashboard/alert/[id]` |
+| Clic sur menu « Classes » | Navigation vers classes | Page classes | `/school/academics/classes` |
+| Clic sur menu « Présences » | Navigation vers présences | Page présences | `/school/attendance` |
+
+**I — États et erreurs**
+| État | Contenu affiché | Actions disponibles |
+|------|-----------------|---------------------|
+| Chargement initial | Squelette des cartes KPI et des tableaux | Aucune |
+| Rechargement | Même que chargement initial | Aucune |
+| Aucune donnée | « Aucune donnée disponible » | Boutons du menu latéral visibles |
+| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Bouton « Réessayer » |
+| Erreur serveur | « Erreur serveur. Veuillez contacter l'administrateur. » | Bouton « Réessayer » |
+| Session expirée | Redirection vers `/auth/login` | Connexion requise |
+| Permission insuffisante | Redirection avec message d'erreur | Page d'erreur « Permissions insuffisantes » |
+| Module désactivé | Entrée de menu grise ou masquée | Non applicable |
+| Traitement en cours | Spinner de chargement | Aucune action possible pendant le traitement |
+| Succès | Message vert « Action réussie » | Bouton « OK » pour fermer |
+| Indisponibilité temporaire | « Service temporairement indisponible » | Bouton « Réessayer plus tard » |
+
+**J — Données, sécurité et permissions**
+| Attribut | Valeur |
+|----------|--------|
+| Entités manipulées | `schools`, `students`, `school_classes`, `school_attendance`, `school_invoices` |
+| Relations | Toutes les tables filtrées par school_id |
+| Données visibles | Données de l'établissement de l'utilisateur selon son rôle |
+| Données modifiables | Aucune sur cette page (consultation uniquement) |
+| Permissions de lecture | `school.dashboard.read` |
+| Permissions d'export | Non applicable |
+| Règles de confidentialité | Données de l'établissement uniquement, isolation par school_id (RLS) |
+| Contrôles serveur attendus | Vérification de l'authentification, vérification de l'appartenance à l'établissement, vérification des permissions par rôle |
+| Traçabilité | Écriture dans `audit_logs` avec domaine 'school', action_code 'SCHOOL_DASHBOARD_VIEWED', entité 'school_dashboard' |
+
+**K — Tests d'acceptation**
+| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
+|------|----------|-------|------|------|------------------|-----------------|--------------|--------------|
+| K1 | Affichage normal | Utilisateur établissement connecté | Accès à `/school/dashboard` | Dashboard s'affiche avec KPI et tableaux | Tableau avec KPI, classes, présences, finances | Capture d'écran du dashboard | PASS si le dashboard s'affiche | FAIL si erreur 403/404 |
+| K2 | Voir détail classe | Utilisateur avec accès classes | Clic sur « Voir détail » (ligne classe) | Détail classe s'affiche | Page détail classe affichée | Capture d'écran du détail | PASS si le détail s'affiche | FAIL si erreur ou refus |
+| K3 | Accès interdit | Utilisateur sans rôle établissement | Accès direct à `/school/dashboard` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
+| K4 | Isolation des données | Utilisateur de l'école A | Accès à `/school/dashboard` | Seules les données de l'école A s'affichent | Aucun donnée de l'école B visible | Capture d'écran du dashboard | PASS si isolation respectée | FAIL si données d'une autre école visibles |
+
+---
+
+#### BP-SCH-002 — Classes (détaillé)
+
+**A — Identité et mission**
+- Identifiant : BP-SCH-002
+- Nom exact : Classes
+- Route cible : `/school/academics/classes`
+- Route existante : Oui
+- Espace : Établissement
+- Pôle : PED (Pédagogie et vie scolaire)
+- Module : PED-CLS (Classes et scolarité)
+- Sous-modules : PED-CLS-02 (Classes et groupes)
+- Rôles autorisés : owner, director, pedagogic_director, school_admin, teacher
+- Objectif : Gestion des classes de l'établissement (création, modification, affectation élèves/professeurs).
+- Prérequis : Utilisateur authentifié, rôle avec accès aux classes.
+- Point d'entrée : Menu latéral Établissement > Classes.
+- Point de sortie : Retour au dashboard ou fiche d'une classe.
+- Sources : Tables `school_classes`, `school_levels`, `school_profiles`.
+- Statut de spécification : DÉTAILLÉ.
+
+**B — Wireframes**
+*Desktop :* Tableau des classes avec colonnes nom, niveau, effectif, professeur principal, salle, actions. Bouton « Créer une classe » en haut.
+*Mobile :* Liste des classes empilée, cartes avec effectif et professeur.
+
+**C — Composition exacte**
+| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
+|------|-----------|------|----------|------------------------|-------------|
+| C1 | Barre supérieure | Logo + nom de l'établissement + année scolaire + notifications + profil | Haut | Toujours | — |
+| C2 | Menu latéral | Menu latéral Établissement | Gauche | Toujours | Rôle établissement |
+| C3 | Titre de page | « Classes » | Haut | Toujours | — |
+| C4 | Sous-titre | « Gestion des classes et groupes » | Sous le titre | Toujours | — |
+| C5 | Bouton action | « Créer une classe » | Haut droite | Rôle avec accès écriture | Rôle owner, director, school_admin |
+| C6 | Tableau classes | Liste des classes avec effectif et professeur | Centre | Toujours | Rôle avec accès lecture |
+| C7 | Barre de filtres | Niveau, Professeur principal, Salle | Sous le titre | Toujours | Rôle avec accès lecture |
+
+**D — Boutons et actions**
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
+|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
+| D1 | Créer une classe | Plus | Haut droite | Bouton primaire | owner, director, pedagogic_director, school_admin | school.classes.create | Toujours | — | Ouverture du formulaire de création | Modal | Aucune | Non | Classe créée | « Classe créée » | « Échec de la création » | INSERT sur school_classes | Notification au directeur | audit_logs (SCHOOL_CLASS_CREATED) | Redirection avec erreur |
+| D2 | Modifier une classe | Éditer | Ligne du tableau | Bouton secondaire | owner, director, pedagogic_director, school_admin | school.classes.update | Toujours | Classe existe | Ouverture du formulaire de modification | Modal | ID de la classe | Oui | Classe modifiée | « Classe modifiée » | « Échec de la modification » | UPDATE sur school_classes | Notification au directeur | audit_logs (SCHOOL_CLASS_UPDATED) | Redirection avec erreur |
+| D3 | Supprimer une classe | Corbeille | Ligne du tableau | Bouton secondaire rouge | owner, director, school_admin | school.classes.delete | Toujours | Classe existe et vide | Suppression de la classe | Modal de confirmation | ID de la classe | Oui | Classe supprimée | « Classe supprimée » | « Échec de la suppression » | DELETE sur school_classes | Notification au directeur | audit_logs (SCHOOL_CLASS_DELETED) | Redirection avec erreur |
+| D4 | Voir détail | Voir | Ligne du tableau | Lien | owner, director, pedagogic_director, school_admin, teacher | school.classes.read | Toujours | Classe existe | Ouverture du détail de la classe | `/school/academics/classes/[id]` | ID de la classe | Non | Détail classe affiché | — | — | Aucune | Non | audit_logs (SCHOOL_CLASS_VIEWED) | Redirection avec erreur |
+
+**E — Formulaires**
+**Formulaire : Créer/Modifier une classe**
+| Attribut | Valeur |
+|----------|--------|
+| Identifiant | BP-SCH-002-FORM-001 |
+| Titre | Créer une classe / Modifier une classe |
+| Mode | Création ou Modification |
+| Ordre des champs | Nom, Niveau, Salle, Professeur principal, Effectif max |
+| Sections | Informations de la classe, Affectations |
+| Boutons | Annuler, Enregistrer |
+| Comportement après soumission | Classe créée/modifiée, tableau rechargé, modale fermée |
+
+**Champs du formulaire :**
+| ID | Nom technique | Libellé | Type | Position | Obligatoire | Format | Validation | Message d'erreur |
+|----|---------------|---------|------|----------|-------------|--------|------------|------------------|
+| E1 | name | Nom * | Input texte | 1 | Oui | Texte | 3-50 caractères, non blanc | « Nom requis » |
+| E2 | level_id | Niveau * | Select | 2 | Oui | UUID | Doit exister | « Niveau invalide » |
+| E3 | room | Salle | Input texte | 3 | Non | Texte | 1-20 caractères | « Salle invalide » |
+| E4 | head_teacher_id | Professeur principal | Select | 4 | Non | UUID | Doit être un enseignant | « Professeur invalide » |
+| E5 | max_students | Effectif max | Input numérique | 5 | Non | Entier | 1-60 | « Effectif invalide » |
+
+**F — Tableaux et listes**
+**Tableau : Classes de l'établissement**
+| Attribut | Valeur |
+|----------|--------|
+| Source fonctionnelle | Table `school_classes` filtrée par school_id |
+| Colonnes | Nom, Niveau, Salle, Professeur principal, Effectif, Actions |
+| Ordre | Nom croissant |
+| Pagination | Oui, 20 lignes par page |
+| État vide | « Aucune classe configurée » |
+
+**G — Modales et panneaux latéraux**
+**Modale : Créer/Modifier une classe**
+| Attribut | Valeur |
+|----------|--------|
+| Identifiant | BP-SCH-002-MODAL-001 |
+| Déclencheur | Bouton « Créer une classe » ou « Modifier » |
+| Titre | Créer une classe / Modifier une classe |
+| Dimensions | 500px desktop, plein écran mobile |
+| Contenu | Formulaire E1-E5 |
+| Boutons | Annuler (secondaire, gauche), Enregistrer (primaire, droite) |
+
+**Modale : Confirmer suppression**
+| Attribut | Valeur |
+|----------|--------|
+| Identifiant | BP-SCH-002-MODAL-002 |
+| Déclencheur | Bouton « Supprimer » |
+| Titre | Supprimer la classe |
+| Dimensions | 450px desktop, plein écran mobile |
+| Contenu | Texte de confirmation + nom de la classe |
+| Boutons | Annuler (secondaire, gauche), Supprimer (primaire rouge, droite) |
+
+**H — Navigation et interactions**
+| Action utilisateur | Traitement | Résultat | Destination |
+|-------------------|------------|----------|-------------|
+| Clic sur « Créer une classe » | Ouverture du formulaire de création | Modale affichée | Même page (modale) |
+| Clic sur « Enregistrer » | Création de la classe | Classe créée, tableau rechargé | Même page |
+| Clic sur « Modifier » | Ouverture du formulaire de modification | Modale affichée avec données actuelles | Même page (modale) |
+| Clic sur « Supprimer » | Ouverture de la modale de confirmation | Modale affichée | Même page (modale) |
+| Clic sur « Voir détail » | Ouverture du détail de la classe | Page détail classe | `/school/academics/classes/[id]` |
+
+**I — États et erreurs**
+| État | Contenu affiché | Actions disponibles |
+|------|-----------------|---------------------|
+| Chargement initial | Squelette du tableau | Aucune |
+| Aucune donnée | « Aucune classe configurée » | Bouton « Créer une classe » visible |
+| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Bouton « Réessayer » |
+| Permission insuffisante | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » |
+| Doublon | « Une classe avec ce nom existe déjà » | Corriger le nom |
+
+**J — Données, sécurité et permissions**
+| Attribut | Valeur |
+|----------|--------|
+| Entités manipulées | `school_classes` |
+| Relations | `school_classes.level_id` → `school_levels.id`, `school_classes.head_teacher_id` → `profiles.id` |
+| Données visibles | Classes de l'établissement de l'utilisateur |
+| Données modifiables | Classes de l'établissement (selon rôle) |
+| Permissions de lecture | `school.classes.read` |
+| Permissions de création | `school.classes.create` |
+| Permissions de modification | `school.classes.update` |
+| Permissions de suppression | `school.classes.delete` |
+| Règles de confidentialité | Données des classes de l'établissement uniquement (RLS par school_id) |
+| Contrôles serveur attendus | Vérification de l'authentification, vérification de l'appartenance à l'établissement, vérification des permissions |
+| Traçabilité | Écriture dans `audit_logs` avec domaine 'school', action_code 'SCHOOL_CLASS_CREATED'/'SCHOOL_CLASS_UPDATED'/'SCHOOL_CLASS_DELETED', entité 'school_class' |
+
+**K — Tests d'acceptation**
+| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
+|------|----------|-------|------|------|------------------|-----------------|--------------|--------------|
+| K1 | Affichage normal | Utilisateur avec accès classes | Accès à `/school/academics/classes` | Tableau des classes s'affiche | Tableau avec classes, effectifs, professeurs | Capture d'écran du tableau | PASS si le tableau s'affiche | FAIL si erreur 403/404 |
+| K2 | Créer une classe | Utilisateur avec permission create | Clic sur « Créer une classe », remplissage, « Enregistrer » | Classe créée, apparaît dans le tableau | Nouvelle ligne dans le tableau | Capture d'écran de la création | PASS si la classe apparaît | FAIL si erreur de validation |
+| K3 | Modifier une classe | Utilisateur avec permission update | Clic sur « Modifier », changement, « Enregistrer » | Classe modifiée, tableau rechargé | Données modifiées dans le tableau | Capture d'écran de la modification | PASS si la classe est modifiée | FAIL si erreur de validation |
+| K4 | Supprimer une classe | Utilisateur avec permission delete | Clic sur « Supprimer », « Confirmer » | Classe supprimée, retirée du tableau | Classe absente du tableau | Capture d'écran de la suppression | PASS si la classe n'apparaît plus | FAIL si la classe est toujours présente |
+| K5 | Accès interdit | Utilisateur sans rôle établissement | Accès direct à `/school/academics/classes` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
+
+---
+
+#### BP-SCH-003 — Matières (détaillé)
+
+**A — Identité et mission**
+- Identifiant : BP-SCH-003
+- Nom exact : Matières
+- Route cible : `/school/academics/subjects`
+- Route existante : Oui
+- Espace : Établissement
+- Pôle : PED (Pédagogie et vie scolaire)
+- Module : PED-CUR (Programmes et matières)
+- Sous-modules : PED-CUR-02 (Matières et coefficients)
+- Rôles autorisés : owner, director, pedagogic_director, school_admin, teacher
+- Objectif : Gestion des matières enseignées dans l'établissement avec coefficients.
+- Prérequis : Utilisateur authentifié, rôle avec accès aux matières.
+- Point d'entrée : Menu latéral Établissement > Matières.
+- Point de sortie : Retour au dashboard ou fiche d'une matière.
+- Sources : Tables `school_subjects`, `school_coefficients`.
+- Statut de spécification : DÉTAILLÉ.
+
+**B — Wireframes**
+*Desktop :* Tableau des matières avec colonnes nom, code, coefficient, catégorie, actions. Bouton « Créer une matière » en haut.
+*Mobile :* Liste des matières empilée, cartes avec nom et coefficient.
+
+**C — Composition exacte**
+| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
+|------|-----------|------|----------|------------------------|-------------|
+| C1 | Barre supérieure | Logo + nom de l'établissement + année scolaire + notifications + profil | Haut | Toujours | — |
+| C2 | Menu latéral | Menu latéral Établissement | Gauche | Toujours | Rôle établissement |
+| C3 | Titre de page | « Matières » | Haut | Toujours | — |
+| C4 | Sous-titre | « Gestion des matières et coefficients » | Sous le titre | Toujours | — |
+| C5 | Bouton action | « Créer une matière » | Haut droite | Rôle avec accès écriture | Rôle owner, director, school_admin |
+| C6 | Tableau matières | Liste des matières avec coefficient et catégorie | Centre | Toujours | Rôle avec accès lecture |
+| C7 | Barre de filtres | Catégorie, Niveau | Sous le titre | Toujours | Rôle avec accès lecture |
+
+**D — Boutons et actions**
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
+|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
+| D1 | Créer une matière | Plus | Haut droite | Bouton primaire | owner, director, pedagogic_director, school_admin | school.subjects.create | Toujours | — | Ouverture du formulaire de création | Modal | Aucune | Non | Matière créée | « Matière créée » | « Échec de la création » | INSERT sur school_subjects | Notification au directeur | audit_logs (SCHOOL_SUBJECT_CREATED) | Redirection avec erreur |
+| D2 | Modifier une matière | Éditer | Ligne du tableau | Bouton secondaire | owner, director, pedagogic_director, school_admin | school.subjects.update | Toujours | Matière existe | Ouverture du formulaire de modification | Modal | ID de la matière | Oui | Matière modifiée | « Matière modifiée » | « Échec de la modification » | UPDATE sur school_subjects | Notification au directeur | audit_logs (SCHOOL_SUBJECT_UPDATED) | Redirection avec erreur |
+| D3 | Supprimer une matière | Corbeille | Ligne du tableau | Bouton secondaire rouge | owner, director, school_admin | school.subjects.delete | Toujours | Matière existe et non utilisée | Suppression de la matière | Modal de confirmation | ID de la matière | Oui | Matière supprimée | « Matière supprimée » | « Échec de la suppression » | DELETE sur school_subjects | Notification au directeur | audit_logs (SCHOOL_SUBJECT_DELETED) | Redirection avec erreur |
+| D4 | Voir détail | Voir | Ligne du tableau | Lien | owner, director, pedagogic_director, school_admin, teacher | school.subjects.read | Toujours | Matière existe | Ouverture du détail de la matière | `/school/academics/subjects/[id]` | ID de la matière | Non | Détail matière affiché | — | — | Aucune | Non | audit_logs (SCHOOL_SUBJECT_VIEWED) | Redirection avec erreur |
+
+**E — Formulaires**
+**Formulaire : Créer/Modifier une matière**
+| Attribut | Valeur |
+|----------|--------|
+| Identifiant | BP-SCH-003-FORM-001 |
+| Titre | Créer une matière / Modifier une matière |
+| Mode | Création ou Modification |
+| Ordre des champs | Nom, Code, Catégorie, Coefficient, Description |
+| Sections | Informations de la matière, Coefficient et catégorie |
+| Boutons | Annuler, Enregistrer |
+| Comportement après soumission | Matière créée/modifiée, tableau rechargé, modale fermée |
+
+**Champs du formulaire :**
+| ID | Nom technique | Libellé | Type | Position | Obligatoire | Format | Validation | Message d'erreur |
+|----|---------------|---------|------|----------|-------------|--------|------------|------------------|
+| E1 | name | Nom * | Input texte | 1 | Oui | Texte | 3-100 caractères | « Nom requis » |
+| E2 | code | Code * | Input texte | 2 | Oui | Texte | 2-10 caractères alphanumériques, unique | « Code requis ou déjà utilisé » |
+| E3 | category | Catégorie * | Select | 3 | Oui | Énuméré | Valeur dans la liste | « Catégorie invalide » |
+| E4 | coefficient | Coefficient * | Input décimal | 4 | Oui | Décimal | 0.1-10.0, 2 décimales | « Coefficient invalide » |
+| E5 | description | Description | Textarea | 5 | Non | Texte | 0-500 caractères | « Description trop longue » |
+
+**F — Tableaux et listes**
+**Tableau : Matières de l'établissement**
+| Attribut | Valeur |
+|----------|--------|
+| Source fonctionnelle | Table `school_subjects` filtrée par school_id |
+| Colonnes | Nom, Code, Catégorie, Coefficient, Actions |
+| Ordre | Nom croissant |
+| Pagination | Oui, 20 lignes par page |
+| État vide | « Aucune matière configurée » |
+
+**G — Modales et panneaux latéraux**
+**Modale : Créer/Modifier une matière**
+| Attribut | Valeur |
+|----------|--------|
+| Identifiant | BP-SCH-003-MODAL-001 |
+| Déclencheur | Bouton « Créer une matière » ou « Modifier » |
+| Titre | Créer une matière / Modifier une matière |
+| Dimensions | 500px desktop, plein écran mobile |
+| Contenu | Formulaire E1-E5 |
+| Boutons | Annuler (secondaire, gauche), Enregistrer (primaire, droite) |
+
+**Modale : Confirmer suppression**
+| Attribut | Valeur |
+|----------|--------|
+| Identifiant | BP-SCH-003-MODAL-002 |
+| Déclencheur | Bouton « Supprimer » |
+| Titre | Supprimer la matière |
+| Dimensions | 450px desktop, plein écran mobile |
+| Contenu | Texte de confirmation + nom de la matière |
+| Boutons | Annuler (secondaire, gauche), Supprimer (primaire rouge, droite) |
+
+**H — Navigation et interactions**
+| Action utilisateur | Traitement | Résultat | Destination |
+|-------------------|------------|----------|-------------|
+| Clic sur « Créer une matière » | Ouverture du formulaire de création | Modale affichée | Même page (modale) |
+| Clic sur « Enregistrer » | Création de la matière | Matière créée, tableau rechargé | Même page |
+| Clic sur « Modifier » | Ouverture du formulaire de modification | Modale affichée avec données actuelles | Même page (modale) |
+| Clic sur « Supprimer » | Ouverture de la modale de confirmation | Modale affichée | Même page (modale) |
+| Clic sur « Voir détail » | Ouverture du détail de la matière | Page détail matière | `/school/academics/subjects/[id]` |
+
+**I — États et erreurs**
+| État | Contenu affiché | Actions disponibles |
+|------|-----------------|---------------------|
+| Chargement initial | Squelette du tableau | Aucune |
+| Aucune donnée | « Aucune matière configurée » | Bouton « Créer une matière » visible |
+| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Bouton « Réessayer » |
+| Permission insuffisante | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » |
+| Doublon | « Une matière avec ce code existe déjà » | Corriger le code |
+
+**J — Données, sécurité et permissions**
+| Attribut | Valeur |
+|----------|--------|
+| Entités manipulées | `school_subjects`, `school_coefficients` |
+| Relations | `school_subjects.school_id` → `schools.id` |
+| Données visibles | Matières de l'établissement de l'utilisateur |
+| Données modifiables | Matières de l'établissement (selon rôle) |
+| Permissions de lecture | `school.subjects.read` |
+| Permissions de création | `school.subjects.create` |
+| Permissions de modification | `school.subjects.update` |
+| Permissions de suppression | `school.subjects.delete` |
+| Règles de confidentialité | Données des matières de l'établissement uniquement (RLS par school_id) |
+| Contrôles serveur attendus | Vérification de l'authentification, vérification de l'appartenance à l'établissement, vérification des permissions, unicité du code par établissement |
+| Traçabilité | Écriture dans `audit_logs` avec domaine 'school', action_code 'SCHOOL_SUBJECT_CREATED'/'SCHOOL_SUBJECT_UPDATED'/'SCHOOL_SUBJECT_DELETED', entité 'school_subject' |
+
+**K — Tests d'acceptation**
+| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
+|------|----------|-------|------|------|------------------|-----------------|--------------|--------------|
+| K1 | Affichage normal | Utilisateur avec accès matières | Accès à `/school/academics/subjects` | Tableau des matières s'affiche | Tableau avec matières, codes, coefficients | Capture d'écran du tableau | PASS si le tableau s'affiche | FAIL si erreur 403/404 |
+| K2 | Créer une matière | Utilisateur avec permission create | Clic sur « Créer une matière », remplissage, « Enregistrer » | Matière créée, apparaît dans le tableau | Nouvelle ligne dans le tableau | Capture d'écran de la création | PASS si la matière apparaît | FAIL si erreur de validation |
+| K3 | Modifier une matière | Utilisateur avec permission update | Clic sur « Modifier », changement, « Enregistrer » | Matière modifiée, tableau rechargé | Données modifiées dans le tableau | Capture d'écran de la modification | PASS si la matière est modifiée | FAIL si erreur de validation |
+| K4 | Supprimer une matière | Utilisateur avec permission delete | Clic sur « Supprimer », « Confirmer » | Matière supprimée, retirée du tableau | Matière absente du tableau | Capture d'écran de la suppression | PASS si la matière n'apparaît plus | FAIL si la matière est toujours présente |
+| K5 | Accès interdit | Utilisateur sans rôle établissement | Accès direct à `/school/academics/subjects` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
+
+---
+
 #### Espace Portail Enseignant (`/portal/teacher`)
 
 | ID | Écran | Route | Rôle | Module | Sous-module | Parcours |
