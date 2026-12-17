@@ -7235,17 +7235,11 @@ Aucune modale sur cette page principale (les formulaires sont dans les sous-page
 ```
 
 **C — Composition exacte**
-| Zone | Composant | Type | Position | Source de données | Format / permission | Visibilité | Interaction | État vide |
-|------|-----------|------|----------|-------------------|---------------------|------------|-------------|-----------|
-| C1 | Barre supérieure | Logo + contexte (Accueil > Group) + notifications + profil | Haut | Session | Permission de lecture de l’écran | Toujours | Notifications, profil, déconnexion | N/A |
-| C2 | Menu latéral | Menu du rôle (group_owner, group_director, group_pedagogy, group_finance, group_administration, group_auditor, group_secretary) | Gauche / replié mobile | Section 06 | Entrées selon permissions | Toujours | Navigation vers les écrans autorisés | N/A |
-| C3 | Fil d’Ariane + titre | « Tableau de bord groupe (détaillé) » | Haut du contenu | Parcours : Dashboard | — | Toujours | Retour arrière | N/A |
-| C4 | Filtres | Recherche + filtres du sous-module PIL-DAS-01 (voir F) | Sous le titre | `audit_logs` | Lecture | Si données filtrables | Filtrer / réinitialiser | « Aucun résultat » |
-| C5 | Actions principales | Boutons de la section D | Haut droite / ligne | Section D | Permission par bouton | Selon permission | Voir section D | N/A |
-| C6 | Contenu principal | Tableau/cartes de `audit_logs` (voir F) | Centre | `audit_logs` scopée RLS | Lecture du périmètre | Toujours | Tri, pagination, actions de ligne | Message d’état vide de la section I |
-| C7 | Pagination + alertes | Compteur + pages ; alertes métier | Bas | Requête paginée | Lecture | Si liste paginée | Changer de page | « Aucun enregistrement » |
-
-KPI affichés : chaque carte indique libellé exact, valeur, unité, période (année scolaire courante sauf filtre explicite), périmètre (école/groupe/enfant/classe) et destination au clic vers la fiche du domaine source ; valeur nulle affichée « — », zéro affiché « 0 » (jamais confondu avec absence), actualisation à chaque chargement/filtre.
+- En-tête et menu du rôle selon sections 06–08 ; contexte conforme à A.
+- Cartes métier : Établissements : nombre de rattachements actifs ; élèves : inscriptions actives distinctes ; assiduité : présences / appels renseignés ; recouvrement : somme des paiements confirmés en MAD.
+- Listes : Établissements : nom, statut, élèves, assiduité, facturé, encaissé, Ouvrir ; rattachements : école, statut, Révoquer si autorisé ; mandats : rôle, membre, statut.
+- Sources fonctionnelles : school_groups, group_memberships, group_school_links, schools, enrollments, attendance_records, school_invoices, school_payments. Les noms physiques et jointures non confirmés restent [CIBLE], à vérifier en phase 03.
+- Les chiffres des wireframes sont illustratifs. Période visible avec chaque indicateur ; dénominateur nul ou source indisponible : « — », jamais zéro inventé. Les cartes et listes sont masquées si leur permission de lecture manque.
 
 **D — Boutons et actions**
 | ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
@@ -7259,26 +7253,8 @@ KPI affichés : chaque carte indique libellé exact, valeur, unité, période (a
 Action propre éventuelle (« filtre » uniquement si le sous-module PIL-DAS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
 
 **F — Tableaux et listes**
-**Tableau principal — `audit_logs`** (sous-module PIL-DAS-01)
-
-| Attribut | Contrat |
-|----------|---------|
-| ID / objectif | `BP-GRP-001-TABLE-001` — afficher les données de « Tableau de bord groupe (détaillé) » dans le périmètre du rôle |
-| Source | `audit_logs` (section 17), jointures du sous-module PIL-DAS-01, scopée RLS (école/groupe/enfant/classe selon le rôle) |
-| Colonnes exactes (ordre) | `domain`, `actor_user_id`, `action_code`, `entity_type`, `entity_id`, `metadata` + actions de ligne (section D) |
-| Largeurs relatives | Libellé principal 25 %, autres colonnes 12–18 %, actions ≤ 15 % |
-| Formats | Dates JJ/MM/AAAA ; montants MAD 2 décimales si financiers ; statuts en badges libellés ; valeur nulle « — » ; aucun HTML non échappé |
-| Tri autorisé | Colonnes date/libellé/montant/statut ; tri initial : plus récent/modifié d’abord |
-| Recherche | Texte libre sur libellé/référence du périmètre |
-| Filtres | Statut, période et critère de contexte de l’écran ; combinaison AND ; réinitialisation explicite ; valeurs par défaut = année/période courante |
-| Pagination | Oui ; 20 lignes/page (50/100 si le volume l’exige et si l’écran le prévoit) ; conservation de la page après action locale |
-| Sélection | Ligne individuelle pour ouvrir le détail ; sélection multiple uniquement si une action groupée du sous-module l’exige (section D) |
-| Actions de ligne | Celles de la section D, masquées sans permission ET revérifiées serveur |
-| Export | CSV si permission d’export : colonnes affichées, filtres appliqués, PII exclue sauf droit explicite, nom de fichier horodaté, gros volumes en tâche tracée |
-| Impression | A4 portrait, en-tête contexte + date d’édition, mêmes colonnes |
-| Chargement / vide / aucun résultat / erreur | Squelettes ; « Aucun enregistrement » ; « Aucun résultat pour ces filtres » + réinitialisation ; erreur + Réessayer (section I) |
-| Mobile | Cartes empilées conservant libellés, valeurs et actions ; filtres en accordéon ; aucun débordement horizontal des formulaires |
-| Statuts affichés | Valeurs et transitions définies en section 17 pour `audit_logs` ; badge + libellé, jamais la seule couleur |
+Établissements : nom, statut, élèves, assiduité, facturé, encaissé, Ouvrir ; rattachements : école, statut, Révoquer si autorisé ; mandats : rôle, membre, statut.
+Sources : school_groups, group_memberships, group_school_links, schools, enrollments, attendance_records, school_invoices, school_payments. Lecture seule sur le dashboard, sauf action métier explicitement contractualisée en D. Aucun export implicite. Les actions de ligne renvoient exclusivement aux destinations de D. Sur mobile, cartes reprenant les mêmes valeurs autorisées. Tri chronologique décroissant pour événements passés, croissant pour échéances futures ; pagination selon B, sinon aperçu et accès à la liste métier. Les valeurs absentes sont « — » ; état vide distinct d’une erreur.
 
 **G — Modales, panneaux et drawers**
 **Non applicable — aucune interaction ne nécessite de modale** (justification métier : écran de consultation ou d’action inline dans le périmètre group_owner, group_director, group_pedagogy, group_finance, group_administration, group_auditor, group_secretary pour le sous-module PIL-DAS-01 ; les filtres et l’action propre éventuelle sont inline, sans superposition). Si une confirmation ponctuelle est exigée par l’action propre du sous-module, elle suit le contrat commun : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur — sans créer de modale métier supplémentaire.
@@ -7312,17 +7288,11 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PIL-DAS-01 
 | Succès / échec partiel | Réponse serveur | Succès seulement si confirmé ; échec partiel listé par élément | OK / réessayer les seuls échecs | Reprise ciblée | Écritures confirmées uniquement |
 
 **J — Données, permissions et sécurité**
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `audit_logs` ; entités liées du sous-module PIL-DAS-01 (section 12) ; `audit_logs` |
-| Relations | Définies en section 17 pour `audit_logs` |
-| Périmètre | group_owner, group_director, group_pedagogy, group_finance, group_administration, group_auditor, group_secretary — isolation RLS par école/groupe/enfant/classe selon le rôle ; changement de contexte recharge tout le périmètre |
-| Données visibles / modifiables | Celles des actions de la section D uniquement ; aucune écriture hors fiche |
-| Permissions | Lecture, création, modification, suppression, validation, export : voir section A et chaque bouton de la section D (permission cible marquée `[CIBLE]` quand elle n’est pas encore implémentée — jamais présentée comme existante) |
-| Responsabilités | Base du rôle (section 05 §09) + supplémentaires éventuelles (§10) attribuées par le propriétaire/directeur compétent ; jamais au-delà des modules autorisés à l’établissement |
-| Contrôles serveur | Authentification, permission de l’action, appartenance au périmètre, validation des entrées, unicité/cohérence, anti-double-soumission — le masquage d’un bouton ne suffit jamais |
-| Confidentialité | PII minimisée à l’écran et à l’export ; données d’enfants/santé/finances selon les rôles explicites uniquement |
-| Traçabilité | `audit_logs` : accès refusés répétés, écritures, validations, exports (codes en section D) |
+- Sources métier : school_groups, group_memberships, group_school_links, schools, enrollments, attendance_records, school_invoices, school_payments.
+- Périmètre : Groupe actif et rattachements consentis uniquement ; finances et pédagogie selon mandat.
+- Contrôle serveur du rôle actif, des permissions par bloc et par action, du module et du périmètre à chaque lecture et navigation ; aucune confiance dans un identifiant transmis par le client.
+- `audit_logs` sert exclusivement à la traçabilité et, pour le SaaS, au bloc journal explicitement autorisé ; jamais au calcul des KPI métier.
+- Aucune mutation de données depuis les cartes de synthèse ; seules les actions D explicitement autorisées peuvent déclencher une mutation. Les contrats physiques non confirmés sont [CIBLE].
 
 **K — Tests d’acceptation**
 | ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
@@ -8993,17 +8963,11 @@ Action propre éventuelle (« filtre » uniquement si le sous-module DOC-MSS-02 
 Ordre mobile : contexte école/année, KPI empilées, classes, présences du jour, alertes ; actions rapides en bas de carte.
 
 **C — Composition exacte**
-| Zone | Composant | Type | Position | Source de données | Format / permission | Visibilité | Interaction | État vide |
-|------|-----------|------|----------|-------------------|---------------------|------------|-------------|-----------|
-| C1 | Barre supérieure | Logo + contexte (Accueil > School > Dashboard) + notifications + profil | Haut | Session | Permission de lecture de l’écran | Toujours | Notifications, profil, déconnexion | N/A |
-| C2 | Menu latéral | Menu du rôle (owner, director, pedagogic_director, finance, school_admin, secretary, admissions, hr, communication, surveillant_general, surveillant, teacher, staff, transport_manager, canteen_manager, librarian, nurse) | Gauche / replié mobile | Section 06 | Entrées selon permissions | Toujours | Navigation vers les écrans autorisés | N/A |
-| C3 | Fil d’Ariane + titre | « Tableau de bord établissement (détaillé) » | Haut du contenu | Parcours : Dashboard | — | Toujours | Retour arrière | N/A |
-| C4 | Filtres | Recherche + filtres du sous-module PIL-DAS-01 (voir F) | Sous le titre | `audit_logs` | Lecture | Si données filtrables | Filtrer / réinitialiser | « Aucun résultat » |
-| C5 | Actions principales | Boutons de la section D | Haut droite / ligne | Section D | Permission par bouton | Selon permission | Voir section D | N/A |
-| C6 | Contenu principal | Tableau/cartes de `audit_logs` (voir F) | Centre | `audit_logs` scopée RLS | Lecture du périmètre | Toujours | Tri, pagination, actions de ligne | Message d’état vide de la section I |
-| C7 | Pagination + alertes | Compteur + pages ; alertes métier | Bas | Requête paginée | Lecture | Si liste paginée | Changer de page | « Aucun enregistrement » |
-
-KPI affichés : chaque carte indique libellé exact, valeur, unité, période (année scolaire courante sauf filtre explicite), périmètre (école/groupe/enfant/classe) et destination au clic vers la fiche du domaine source ; valeur nulle affichée « — », zéro affiché « 0 » (jamais confondu avec absence), actualisation à chaque chargement/filtre.
+- En-tête et menu du rôle selon sections 06–08 ; contexte conforme à A.
+- Cartes métier : Élèves : inscriptions actives distinctes ; personnel : employés actifs ; réussite : résultats publiés satisfaisant le seuil pédagogique configuré / résultats publiés évaluables ; facturé et encaissé : sommes distinctes en MAD ; présences : présents / appels renseignés.
+- Listes : Classes : nom, effectif, indicateur de réussite si autorisé, détail ; présences du jour et alertes métier autorisées.
+- Sources fonctionnelles : schools, enrollments, hr_employees_contracts_leaves, grades, school_classes, attendance_records, school_invoices, school_payments. Les noms physiques et jointures non confirmés restent [CIBLE], à vérifier en phase 03.
+- Les chiffres des wireframes sont illustratifs. Période visible avec chaque indicateur ; dénominateur nul ou source indisponible : « — », jamais zéro inventé. Les cartes et listes sont masquées si leur permission de lecture manque.
 
 **D — Boutons et actions**
 | ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
@@ -9016,26 +8980,8 @@ KPI affichés : chaque carte indique libellé exact, valeur, unité, période (a
 Action propre éventuelle (« filtre » uniquement si le sous-module PIL-DAS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
 
 **F — Tableaux et listes**
-**Tableau principal — `audit_logs`** (sous-module PIL-DAS-01)
-
-| Attribut | Contrat |
-|----------|---------|
-| ID / objectif | `BP-SCH-001-TABLE-001` — afficher les données de « Tableau de bord établissement (détaillé) » dans le périmètre du rôle |
-| Source | `audit_logs` (section 17), jointures du sous-module PIL-DAS-01, scopée RLS (école/groupe/enfant/classe selon le rôle) |
-| Colonnes exactes (ordre) | `domain`, `actor_user_id`, `action_code`, `entity_type`, `entity_id`, `metadata` + actions de ligne (section D) |
-| Largeurs relatives | Libellé principal 25 %, autres colonnes 12–18 %, actions ≤ 15 % |
-| Formats | Dates JJ/MM/AAAA ; montants MAD 2 décimales si financiers ; statuts en badges libellés ; valeur nulle « — » ; aucun HTML non échappé |
-| Tri autorisé | Colonnes date/libellé/montant/statut ; tri initial : plus récent/modifié d’abord |
-| Recherche | Texte libre sur libellé/référence du périmètre |
-| Filtres | Statut, période et critère de contexte de l’écran ; combinaison AND ; réinitialisation explicite ; valeurs par défaut = année/période courante |
-| Pagination | Oui ; 20 lignes/page (50/100 si le volume l’exige et si l’écran le prévoit) ; conservation de la page après action locale |
-| Sélection | Ligne individuelle pour ouvrir le détail ; sélection multiple uniquement si une action groupée du sous-module l’exige (section D) |
-| Actions de ligne | Celles de la section D, masquées sans permission ET revérifiées serveur |
-| Export | CSV si permission d’export : colonnes affichées, filtres appliqués, PII exclue sauf droit explicite, nom de fichier horodaté, gros volumes en tâche tracée |
-| Impression | A4 portrait, en-tête contexte + date d’édition, mêmes colonnes |
-| Chargement / vide / aucun résultat / erreur | Squelettes ; « Aucun enregistrement » ; « Aucun résultat pour ces filtres » + réinitialisation ; erreur + Réessayer (section I) |
-| Mobile | Cartes empilées conservant libellés, valeurs et actions ; filtres en accordéon ; aucun débordement horizontal des formulaires |
-| Statuts affichés | Valeurs et transitions définies en section 17 pour `audit_logs` ; badge + libellé, jamais la seule couleur |
+Classes : nom, effectif, indicateur de réussite si autorisé, détail ; présences du jour et alertes métier autorisées.
+Sources : schools, enrollments, hr_employees_contracts_leaves, grades, school_classes, attendance_records, school_invoices, school_payments. Lecture seule sur le dashboard, sauf action métier explicitement contractualisée en D. Aucun export implicite. Les actions de ligne renvoient exclusivement aux destinations de D. Sur mobile, cartes reprenant les mêmes valeurs autorisées. Tri chronologique décroissant pour événements passés, croissant pour échéances futures ; pagination selon B, sinon aperçu et accès à la liste métier. Les valeurs absentes sont « — » ; état vide distinct d’une erreur.
 
 **G — Modales, panneaux et drawers**
 **Non applicable — aucune interaction ne nécessite de modale** (justification métier : écran de consultation ou d’action inline dans le périmètre owner, director, pedagogic_director, finance, school_admin, secretary, admissions, hr, communication, surveillant_general, surveillant, teacher, staff, transport_manager, canteen_manager, librarian, nurse pour le sous-module PIL-DAS-01 ; les filtres et l’action propre éventuelle sont inline, sans superposition). Si une confirmation ponctuelle est exigée par l’action propre du sous-module, elle suit le contrat commun : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur — sans créer de modale métier supplémentaire.
@@ -9069,17 +9015,11 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PIL-DAS-01 
 | Succès / échec partiel | Réponse serveur | Succès seulement si confirmé ; échec partiel listé par élément | OK / réessayer les seuls échecs | Reprise ciblée | Écritures confirmées uniquement |
 
 **J — Données, permissions et sécurité**
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `audit_logs` ; entités liées du sous-module PIL-DAS-01 (section 12) ; `audit_logs` |
-| Relations | Définies en section 17 pour `audit_logs` |
-| Périmètre | owner, director, pedagogic_director, finance, school_admin, secretary, admissions, hr, communication, surveillant_general, surveillant, teacher, staff, transport_manager, canteen_manager, librarian, nurse — isolation RLS par école/groupe/enfant/classe selon le rôle ; changement de contexte recharge tout le périmètre |
-| Données visibles / modifiables | Celles des actions de la section D uniquement ; aucune écriture hors fiche |
-| Permissions | Lecture, création, modification, suppression, validation, export : voir section A et chaque bouton de la section D (permission cible marquée `[CIBLE]` quand elle n’est pas encore implémentée — jamais présentée comme existante) |
-| Responsabilités | Base du rôle (section 05 §09) + supplémentaires éventuelles (§10) attribuées par le propriétaire/directeur compétent ; jamais au-delà des modules autorisés à l’établissement |
-| Contrôles serveur | Authentification, permission de l’action, appartenance au périmètre, validation des entrées, unicité/cohérence, anti-double-soumission — le masquage d’un bouton ne suffit jamais |
-| Confidentialité | PII minimisée à l’écran et à l’export ; données d’enfants/santé/finances selon les rôles explicites uniquement |
-| Traçabilité | `audit_logs` : accès refusés répétés, écritures, validations, exports (codes en section D) |
+- Sources métier : schools, enrollments, hr_employees_contracts_leaves, grades, school_classes, attendance_records, school_invoices, school_payments.
+- Périmètre : École et année actives ; blocs financiers, RH et pédagogiques filtrés par permission ; aucune donnée médicale individuelle.
+- Contrôle serveur du rôle actif, des permissions par bloc et par action, du module et du périmètre à chaque lecture et navigation ; aucune confiance dans un identifiant transmis par le client.
+- `audit_logs` sert exclusivement à la traçabilité et, pour le SaaS, au bloc journal explicitement autorisé ; jamais au calcul des KPI métier.
+- Aucune mutation de données depuis les cartes de synthèse ; seules les actions D explicitement autorisées peuvent déclencher une mutation. Les contrats physiques non confirmés sont [CIBLE].
 
 **K — Tests d’acceptation**
 | ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
@@ -9633,17 +9573,11 @@ Chaque fiche ci-dessous est une spécification individuelle complète (sections 
 ```
 
 **C — Composition exacte**
-| Zone | Composant | Type | Position | Source de données | Format / permission | Visibilité | Interaction | État vide |
-|------|-----------|------|----------|-------------------|---------------------|------------|-------------|-----------|
-| C1 | Barre supérieure | Logo + contexte (Accueil > Platform) + notifications + profil | Haut | Session | Permission de lecture de l’écran | Toujours | Notifications, profil, déconnexion | N/A |
-| C2 | Menu latéral | Menu du rôle (`super_admin` (`is_platform_admin()`)) | Gauche / replié mobile | Section 06 | Entrées selon permissions | Toujours | Navigation vers les écrans autorisés | N/A |
-| C3 | Fil d’Ariane + titre | « Tableau de bord SaaS (détaillé) » | Haut du contenu | Parcours : Dashboard | — | Toujours | Retour arrière | N/A |
-| C4 | Filtres | Recherche + filtres du sous-module PIL-DAS-01 (voir F) | Sous le titre | `audit_logs` | Lecture | Si données filtrables | Filtrer / réinitialiser | « Aucun résultat » |
-| C5 | Actions principales | Boutons de la section D | Haut droite / ligne | Section D | Permission par bouton | Selon permission | Voir section D | N/A |
-| C6 | Contenu principal | Tableau/cartes de `audit_logs` (voir F) | Centre | `audit_logs` scopée RLS | Lecture du périmètre | Toujours | Tri, pagination, actions de ligne | Message d’état vide de la section I |
-| C7 | Pagination + alertes | Compteur + pages ; alertes métier | Bas | Requête paginée | Lecture | Si liste paginée | Changer de page | « Aucun enregistrement » |
-
-KPI affichés : chaque carte indique libellé exact, valeur, unité, période (année scolaire courante sauf filtre explicite), périmètre (école/groupe/enfant/classe) et destination au clic vers la fiche du domaine source ; valeur nulle affichée « — », zéro affiché « 0 » (jamais confondu avec absence), actualisation à chaque chargement/filtre.
+- En-tête et menu du rôle selon sections 06–08 ; contexte conforme à A.
+- Cartes métier : Écoles actives : nombre d’écoles actives ; essais : nombre d’abonnements en essai ; encaissements : somme des paiements SaaS confirmés en MAD ; tickets : nombre de tickets ouverts.
+- Listes : Établissements récents : code, nom, ville, statut, Ouvrir ; tickets ouverts : référence, école, objet, priorité, statut ; journal SaaS : date, acteur, action (lecture seule).
+- Sources fonctionnelles : schools, saas_agreements_subscriptions_invoices ; encaissements SaaS et tickets support (sources techniques à confirmer). Les noms physiques et jointures non confirmés restent [CIBLE], à vérifier en phase 03.
+- Les chiffres des wireframes sont illustratifs. Période visible avec chaque indicateur ; dénominateur nul ou source indisponible : « — », jamais zéro inventé. Les cartes et listes sont masquées si leur permission de lecture manque.
 
 **D — Boutons et actions**
 | ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
@@ -9659,26 +9593,8 @@ KPI affichés : chaque carte indique libellé exact, valeur, unité, période (a
 Action propre éventuelle (« filtre » uniquement si le sous-module PIL-DAS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
 
 **F — Tableaux et listes**
-**Tableau principal — `audit_logs`** (sous-module PIL-DAS-01)
-
-| Attribut | Contrat |
-|----------|---------|
-| ID / objectif | `BP-SA1-001-TABLE-001` — afficher les données de « Tableau de bord SaaS (détaillé) » dans le périmètre du rôle |
-| Source | `audit_logs` (section 17), jointures du sous-module PIL-DAS-01, scopée RLS (école/groupe/enfant/classe selon le rôle) |
-| Colonnes exactes (ordre) | `domain`, `actor_user_id`, `action_code`, `entity_type`, `entity_id`, `metadata` + actions de ligne (section D) |
-| Largeurs relatives | Libellé principal 25 %, autres colonnes 12–18 %, actions ≤ 15 % |
-| Formats | Dates JJ/MM/AAAA ; montants MAD 2 décimales si financiers ; statuts en badges libellés ; valeur nulle « — » ; aucun HTML non échappé |
-| Tri autorisé | Colonnes date/libellé/montant/statut ; tri initial : plus récent/modifié d’abord |
-| Recherche | Texte libre sur libellé/référence du périmètre |
-| Filtres | Statut, période et critère de contexte de l’écran ; combinaison AND ; réinitialisation explicite ; valeurs par défaut = année/période courante |
-| Pagination | Oui ; 20 lignes/page (50/100 si le volume l’exige et si l’écran le prévoit) ; conservation de la page après action locale |
-| Sélection | Ligne individuelle pour ouvrir le détail ; sélection multiple uniquement si une action groupée du sous-module l’exige (section D) |
-| Actions de ligne | Celles de la section D, masquées sans permission ET revérifiées serveur |
-| Export | CSV si permission d’export : colonnes affichées, filtres appliqués, PII exclue sauf droit explicite, nom de fichier horodaté, gros volumes en tâche tracée |
-| Impression | A4 portrait, en-tête contexte + date d’édition, mêmes colonnes |
-| Chargement / vide / aucun résultat / erreur | Squelettes ; « Aucun enregistrement » ; « Aucun résultat pour ces filtres » + réinitialisation ; erreur + Réessayer (section I) |
-| Mobile | Cartes empilées conservant libellés, valeurs et actions ; filtres en accordéon ; aucun débordement horizontal des formulaires |
-| Statuts affichés | Valeurs et transitions définies en section 17 pour `audit_logs` ; badge + libellé, jamais la seule couleur |
+Établissements récents : code, nom, ville, statut, Ouvrir ; tickets ouverts : référence, école, objet, priorité, statut ; journal SaaS : date, acteur, action (lecture seule).
+Sources : schools, saas_agreements_subscriptions_invoices ; encaissements SaaS et tickets support (sources techniques à confirmer). Lecture seule sur le dashboard, sauf action métier explicitement contractualisée en D. Aucun export implicite. Les actions de ligne renvoient exclusivement aux destinations de D. Sur mobile, cartes reprenant les mêmes valeurs autorisées. Tri chronologique décroissant pour événements passés, croissant pour échéances futures ; pagination selon B, sinon aperçu et accès à la liste métier. Les valeurs absentes sont « — » ; état vide distinct d’une erreur.
 
 **G — Modales, panneaux et drawers**
 **Non applicable — aucune interaction ne nécessite de modale** (justification métier : écran de consultation ou d’action inline dans le périmètre `super_admin` (`is_platform_admin()`) pour le sous-module PIL-DAS-01 ; les filtres et l’action propre éventuelle sont inline, sans superposition). Si une confirmation ponctuelle est exigée par l’action propre du sous-module, elle suit le contrat commun : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur — sans créer de modale métier supplémentaire.
@@ -9712,17 +9628,11 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PIL-DAS-01 
 | Succès / échec partiel | Réponse serveur | Succès seulement si confirmé ; échec partiel listé par élément | OK / réessayer les seuls échecs | Reprise ciblée | Écritures confirmées uniquement |
 
 **J — Données, permissions et sécurité**
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `audit_logs` ; entités liées du sous-module PIL-DAS-01 (section 12) ; `audit_logs` |
-| Relations | Définies en section 17 pour `audit_logs` |
-| Périmètre | `super_admin` (`is_platform_admin()`) — isolation RLS par école/groupe/enfant/classe selon le rôle ; changement de contexte recharge tout le périmètre |
-| Données visibles / modifiables | Celles des actions de la section D uniquement ; aucune écriture hors fiche |
-| Permissions | Lecture, création, modification, suppression, validation, export : voir section A et chaque bouton de la section D (permission cible marquée `[CIBLE]` quand elle n’est pas encore implémentée — jamais présentée comme existante) |
-| Responsabilités | Base du rôle (section 05 §09) + supplémentaires éventuelles (§10) attribuées par le propriétaire/directeur compétent ; jamais au-delà des modules autorisés à l’établissement |
-| Contrôles serveur | Authentification, permission de l’action, appartenance au périmètre, validation des entrées, unicité/cohérence, anti-double-soumission — le masquage d’un bouton ne suffit jamais |
-| Confidentialité | PII minimisée à l’écran et à l’export ; données d’enfants/santé/finances selon les rôles explicites uniquement |
-| Traçabilité | `audit_logs` : accès refusés répétés, écritures, validations, exports (codes en section D) |
+- Sources métier : schools, saas_agreements_subscriptions_invoices ; encaissements SaaS et tickets support (sources techniques à confirmer).
+- Périmètre : Super Admin actif ; aucune donnée scolaire individuelle.
+- Contrôle serveur du rôle actif, des permissions par bloc et par action, du module et du périmètre à chaque lecture et navigation ; aucune confiance dans un identifiant transmis par le client.
+- `audit_logs` sert exclusivement à la traçabilité et, pour le SaaS, au bloc journal explicitement autorisé ; jamais au calcul des KPI métier.
+- Aucune mutation de données depuis les cartes de synthèse ; seules les actions D explicitement autorisées peuvent déclencher une mutation. Les contrats physiques non confirmés sont [CIBLE].
 
 **K — Tests d’acceptation**
 | ID | Given | When | Then |
@@ -22470,48 +22380,24 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-CLS-01 
 ```
 
 **C — Composition exacte**
-| Zone | Composant | Type | Position | Source de données | Format / permission | Visibilité | Interaction | État vide |
-|------|-----------|------|----------|-------------------|---------------------|------------|-------------|-----------|
-| C1 | Barre supérieure | Logo + contexte (Accueil > Portal > Teacher) + notifications + profil | Haut | Session | Permission de lecture de l’écran | Toujours | Notifications, profil, déconnexion | N/A |
-| C2 | Menu latéral | Menu du rôle (`teacher` (strictement limité à ses classes et matières affectées)) | Gauche / replié mobile | Section 06 | Entrées selon permissions | Toujours | Navigation vers les écrans autorisés | N/A |
-| C3 | Fil d’Ariane + titre | « Tableau de bord enseignant (détaillé) » | Haut du contenu | Parcours : Dashboard | — | Toujours | Retour arrière | N/A |
-| C4 | Filtres | Recherche + filtres du sous-module PIL-DAS-01 (voir F) | Sous le titre | `audit_logs` | Lecture | Si données filtrables | Filtrer / réinitialiser | « Aucun résultat » |
-| C5 | Actions principales | Boutons de la section D | Haut droite / ligne | Section D | Permission par bouton | Selon permission | Voir section D | N/A |
-| C6 | Contenu principal | Tableau/cartes de `audit_logs` (voir F) | Centre | `audit_logs` scopée RLS | Lecture du périmètre | Toujours | Tri, pagination, actions de ligne | Message d’état vide de la section I |
-| C7 | Pagination + alertes | Compteur + pages ; alertes métier | Bas | Requête paginée | Lecture | Si liste paginée | Changer de page | « Aucun enregistrement » |
-
-KPI affichés : chaque carte indique libellé exact, valeur, unité, période (année scolaire courante sauf filtre explicite), périmètre (école/groupe/enfant/classe) et destination au clic vers la fiche du domaine source ; valeur nulle affichée « — », zéro affiché « 0 » (jamais confondu avec absence), actualisation à chaque chargement/filtre.
+- En-tête et menu du rôle selon sections 06–08 ; contexte conforme à A.
+- Cartes métier : Classes : classes distinctes affectées ; cours du jour : créneaux affectés du jour ; appels en attente : créneaux nécessitant un appel non finalisé ; notes en attente : évaluations affectées non finalisées.
+- Listes : Cours : heure, classe, matière, état de l’appel, Faire l’appel ; devoirs à corriger et évaluations à venir : titre, classe, échéance.
+- Sources fonctionnelles : teaching_assignments, timetable_slots, attendance_records, homework, homework_submissions, evaluations, grades. Les noms physiques et jointures non confirmés restent [CIBLE], à vérifier en phase 03.
+- Les chiffres des wireframes sont illustratifs. Période visible avec chaque indicateur ; dénominateur nul ou source indisponible : « — », jamais zéro inventé. Les cartes et listes sont masquées si leur permission de lecture manque.
 
 **D — Boutons et actions**
 | ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| BP-PRT-001-D01 | Faire l'appel | Check | Haut droite | Primaire | `teacher` | `teacher.dashboard.read` | Affectation active | Formulaire valide | Ouvre /portal/teacher/attendance | Recharge page | Données affectées | Non | « Enregistrement effectué » | `BP_PRT_001_ACTION` | BP-PRT-001-K02 |
+| BP-PRT-001-D01 | Faire l'appel | Check | Haut droite | Primaire | `teacher` | `teacher.dashboard.read` | Affectation active | Créneau affecté accessible | Ouvre la page d’appel sans écrire | `/portal/teacher/attendance` | Identifiant du créneau affecté | Non | Page d’appel affichée / « Créneau inaccessible » | `BP_PRT_001_ACTION` | BP-PRT-001-K02 |
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `teacher` (strictement limité à ses classes et matières affectées) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PRT-001-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
 Action propre éventuelle (« filtre » uniquement si le sous-module PIL-DAS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
 
 **F — Tableaux et listes**
-**Tableau principal — `audit_logs`** (sous-module PIL-DAS-01)
-
-| Attribut | Contrat |
-|----------|---------|
-| ID / objectif | `BP-PRT-001-TABLE-001` — afficher les données de « Tableau de bord enseignant (détaillé) » dans le périmètre du rôle |
-| Source | `audit_logs` (section 17), jointures du sous-module PIL-DAS-01, scopée RLS (école/groupe/enfant/classe selon le rôle) |
-| Colonnes exactes (ordre) | `domain`, `actor_user_id`, `action_code`, `entity_type`, `entity_id`, `metadata` + actions de ligne (section D) |
-| Largeurs relatives | Libellé principal 25 %, autres colonnes 12–18 %, actions ≤ 15 % |
-| Formats | Dates JJ/MM/AAAA ; montants MAD 2 décimales si financiers ; statuts en badges libellés ; valeur nulle « — » ; aucun HTML non échappé |
-| Tri autorisé | Colonnes date/libellé/montant/statut ; tri initial : plus récent/modifié d’abord |
-| Recherche | Texte libre sur libellé/référence du périmètre |
-| Filtres | Statut, période et critère de contexte de l’écran ; combinaison AND ; réinitialisation explicite ; valeurs par défaut = année/période courante |
-| Pagination | Oui ; 20 lignes/page (50/100 si le volume l’exige et si l’écran le prévoit) ; conservation de la page après action locale |
-| Sélection | Ligne individuelle pour ouvrir le détail ; sélection multiple uniquement si une action groupée du sous-module l’exige (section D) |
-| Actions de ligne | Celles de la section D, masquées sans permission ET revérifiées serveur |
-| Export | CSV si permission d’export : colonnes affichées, filtres appliqués, PII exclue sauf droit explicite, nom de fichier horodaté, gros volumes en tâche tracée |
-| Impression | A4 portrait, en-tête contexte + date d’édition, mêmes colonnes |
-| Chargement / vide / aucun résultat / erreur | Squelettes ; « Aucun enregistrement » ; « Aucun résultat pour ces filtres » + réinitialisation ; erreur + Réessayer (section I) |
-| Mobile | Cartes empilées conservant libellés, valeurs et actions ; filtres en accordéon ; aucun débordement horizontal des formulaires |
-| Statuts affichés | Valeurs et transitions définies en section 17 pour `audit_logs` ; badge + libellé, jamais la seule couleur |
+Cours : heure, classe, matière, état de l’appel, Faire l’appel ; devoirs à corriger et évaluations à venir : titre, classe, échéance.
+Sources : teaching_assignments, timetable_slots, attendance_records, homework, homework_submissions, evaluations, grades. Lecture seule sur le dashboard, sauf action métier explicitement contractualisée en D. Aucun export implicite. Les actions de ligne renvoient exclusivement aux destinations de D. Sur mobile, cartes reprenant les mêmes valeurs autorisées. Tri chronologique décroissant pour événements passés, croissant pour échéances futures ; pagination selon B, sinon aperçu et accès à la liste métier. Les valeurs absentes sont « — » ; état vide distinct d’une erreur.
 
 **G — Modales, panneaux et drawers**
 **Non applicable — aucune interaction ne nécessite de modale** (justification métier : écran de consultation ou d’action inline dans le périmètre `teacher` (strictement limité à ses classes et matières affectées) pour le sous-module PIL-DAS-01 ; les filtres et l’action propre éventuelle sont inline, sans superposition). Si une confirmation ponctuelle est exigée par l’action propre du sous-module, elle suit le contrat commun : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur — sans créer de modale métier supplémentaire.
@@ -22545,17 +22431,11 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PIL-DAS-01 
 | Succès / échec partiel | Réponse serveur | Succès seulement si confirmé ; échec partiel listé par élément | OK / réessayer les seuls échecs | Reprise ciblée | Écritures confirmées uniquement |
 
 **J — Données, permissions et sécurité**
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `audit_logs` ; entités liées du sous-module PIL-DAS-01 (section 12) ; `audit_logs` |
-| Relations | Définies en section 17 pour `audit_logs` |
-| Périmètre | `teacher` (strictement limité à ses classes et matières affectées) — isolation RLS par école/groupe/enfant/classe selon le rôle ; changement de contexte recharge tout le périmètre |
-| Données visibles / modifiables | Celles des actions de la section D uniquement ; aucune écriture hors fiche |
-| Permissions | Lecture, création, modification, suppression, validation, export : voir section A et chaque bouton de la section D (permission cible marquée `[CIBLE]` quand elle n’est pas encore implémentée — jamais présentée comme existante) |
-| Responsabilités | Base du rôle (section 05 §09) + supplémentaires éventuelles (§10) attribuées par le propriétaire/directeur compétent ; jamais au-delà des modules autorisés à l’établissement |
-| Contrôles serveur | Authentification, permission de l’action, appartenance au périmètre, validation des entrées, unicité/cohérence, anti-double-soumission — le masquage d’un bouton ne suffit jamais |
-| Confidentialité | PII minimisée à l’écran et à l’export ; données d’enfants/santé/finances selon les rôles explicites uniquement |
-| Traçabilité | `audit_logs` : accès refusés répétés, écritures, validations, exports (codes en section D) |
+- Sources métier : teaching_assignments, timetable_slots, attendance_records, homework, homework_submissions, evaluations, grades.
+- Périmètre : Enseignant actif ; classes et matières affectées uniquement.
+- Contrôle serveur du rôle actif, des permissions par bloc et par action, du module et du périmètre à chaque lecture et navigation ; aucune confiance dans un identifiant transmis par le client.
+- `audit_logs` sert exclusivement à la traçabilité et, pour le SaaS, au bloc journal explicitement autorisé ; jamais au calcul des KPI métier.
+- Aucune mutation de données depuis les cartes de synthèse ; seules les actions D explicitement autorisées peuvent déclencher une mutation. Les contrats physiques non confirmés sont [CIBLE].
 
 **K — Tests d’acceptation**
 | ID | Given | When | Then |
@@ -24025,48 +23905,24 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 ```
 
 **C — Composition exacte**
-| Zone | Composant | Type | Position | Source de données | Format / permission | Visibilité | Interaction | État vide |
-|------|-----------|------|----------|-------------------|---------------------|------------|-------------|-----------|
-| C1 | Barre supérieure | Logo + contexte (Accueil > Portal > Parent) + notifications + profil | Haut | Session | Permission de lecture de l’écran | Toujours | Notifications, profil, déconnexion | N/A |
-| C2 | Menu latéral | Menu du rôle (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) | Gauche / replié mobile | Section 06 | Entrées selon permissions | Toujours | Navigation vers les écrans autorisés | N/A |
-| C3 | Fil d’Ariane + titre | « Tableau de bord parent (détaillé) » | Haut du contenu | Parcours : Dashboard | — | Toujours | Retour arrière | N/A |
-| C4 | Filtres | Recherche + filtres du sous-module PIL-DAS-01 (voir F) | Sous le titre | `audit_logs` | Lecture | Si données filtrables | Filtrer / réinitialiser | « Aucun résultat » |
-| C5 | Actions principales | Boutons de la section D | Haut droite / ligne | Section D | Permission par bouton | Selon permission | Voir section D | N/A |
-| C6 | Contenu principal | Tableau/cartes de `audit_logs` (voir F) | Centre | `audit_logs` scopée RLS | Lecture du périmètre | Toujours | Tri, pagination, actions de ligne | Message d’état vide de la section I |
-| C7 | Pagination + alertes | Compteur + pages ; alertes métier | Bas | Requête paginée | Lecture | Si liste paginée | Changer de page | « Aucun enregistrement » |
-
-KPI affichés : chaque carte indique libellé exact, valeur, unité, période (année scolaire courante sauf filtre explicite), périmètre (école/groupe/enfant/classe) et destination au clic vers la fiche du domaine source ; valeur nulle affichée « — », zéro affiché « 0 » (jamais confondu avec absence), actualisation à chaque chargement/filtre.
+- En-tête et menu du rôle selon sections 06–08 ; contexte conforme à A.
+- Cartes métier : Absences récentes : absences de l’enfant sélectionné sur la période affichée ; notes : dernières notes publiées ; reste dû : factures exigibles moins paiements imputés et avoirs applicables ; annonces : messages destinés au parent.
+- Listes : Absences : date, état ; notes : matière, note, barème ; factures : référence, échéance, reste dû ; annonces : titre, date.
+- Sources fonctionnelles : students, enrollments, attendance_records, grades, school_invoices, school_payments, notifications_outbox. Les noms physiques et jointures non confirmés restent [CIBLE], à vérifier en phase 03.
+- Les chiffres des wireframes sont illustratifs. Période visible avec chaque indicateur ; dénominateur nul ou source indisponible : « — », jamais zéro inventé. Les cartes et listes sont masquées si leur permission de lecture manque.
 
 **D — Boutons et actions**
 | ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| BP-PAR-001-D01 | Voir détails | Check | Haut droite | Primaire | `parent` | `parent.dashboard.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_001_ACTION` | BP-PAR-001-K02 |
+| BP-PAR-001-D01 | Voir détails | Check | Haut droite | Primaire | `parent` | `parent.dashboard.read` | Lien actif | Toujours | Ouvre la fiche des enfants rattachés | `/portal/parent/children` | Enfant sélectionné, lien vérifié | Non | Fiche affichée / « Accès refusé » | `BP_PAR_001_ACTION` | BP-PAR-001-K02 |
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PAR-001-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
 Action propre éventuelle (« filtre » uniquement si le sous-module PIL-DAS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
 
 **F — Tableaux et listes**
-**Tableau principal — `audit_logs`** (sous-module PIL-DAS-01)
-
-| Attribut | Contrat |
-|----------|---------|
-| ID / objectif | `BP-PAR-001-TABLE-001` — afficher les données de « Tableau de bord parent (détaillé) » dans le périmètre du rôle |
-| Source | `audit_logs` (section 17), jointures du sous-module PIL-DAS-01, scopée RLS (école/groupe/enfant/classe selon le rôle) |
-| Colonnes exactes (ordre) | `domain`, `actor_user_id`, `action_code`, `entity_type`, `entity_id`, `metadata` + actions de ligne (section D) |
-| Largeurs relatives | Libellé principal 25 %, autres colonnes 12–18 %, actions ≤ 15 % |
-| Formats | Dates JJ/MM/AAAA ; montants MAD 2 décimales si financiers ; statuts en badges libellés ; valeur nulle « — » ; aucun HTML non échappé |
-| Tri autorisé | Colonnes date/libellé/montant/statut ; tri initial : plus récent/modifié d’abord |
-| Recherche | Texte libre sur libellé/référence du périmètre |
-| Filtres | Statut, période et critère de contexte de l’écran ; combinaison AND ; réinitialisation explicite ; valeurs par défaut = année/période courante |
-| Pagination | Oui ; 20 lignes/page (50/100 si le volume l’exige et si l’écran le prévoit) ; conservation de la page après action locale |
-| Sélection | Ligne individuelle pour ouvrir le détail ; sélection multiple uniquement si une action groupée du sous-module l’exige (section D) |
-| Actions de ligne | Celles de la section D, masquées sans permission ET revérifiées serveur |
-| Export | CSV si permission d’export : colonnes affichées, filtres appliqués, PII exclue sauf droit explicite, nom de fichier horodaté, gros volumes en tâche tracée |
-| Impression | A4 portrait, en-tête contexte + date d’édition, mêmes colonnes |
-| Chargement / vide / aucun résultat / erreur | Squelettes ; « Aucun enregistrement » ; « Aucun résultat pour ces filtres » + réinitialisation ; erreur + Réessayer (section I) |
-| Mobile | Cartes empilées conservant libellés, valeurs et actions ; filtres en accordéon ; aucun débordement horizontal des formulaires |
-| Statuts affichés | Valeurs et transitions définies en section 17 pour `audit_logs` ; badge + libellé, jamais la seule couleur |
+Absences : date, état ; notes : matière, note, barème ; factures : référence, échéance, reste dû ; annonces : titre, date.
+Sources : students, enrollments, attendance_records, grades, school_invoices, school_payments, notifications_outbox. Lecture seule sur le dashboard, sauf action métier explicitement contractualisée en D. Aucun export implicite. Les actions de ligne renvoient exclusivement aux destinations de D. Sur mobile, cartes reprenant les mêmes valeurs autorisées. Tri chronologique décroissant pour événements passés, croissant pour échéances futures ; pagination selon B, sinon aperçu et accès à la liste métier. Les valeurs absentes sont « — » ; état vide distinct d’une erreur.
 
 **G — Modales, panneaux et drawers**
 **Non applicable — aucune interaction ne nécessite de modale** (justification métier : écran de consultation ou d’action inline dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) pour le sous-module PIL-DAS-01 ; les filtres et l’action propre éventuelle sont inline, sans superposition). Si une confirmation ponctuelle est exigée par l’action propre du sous-module, elle suit le contrat commun : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur — sans créer de modale métier supplémentaire.
@@ -24100,17 +23956,11 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PIL-DAS-01 
 | Succès / échec partiel | Réponse serveur | Succès seulement si confirmé ; échec partiel listé par élément | OK / réessayer les seuls échecs | Reprise ciblée | Écritures confirmées uniquement |
 
 **J — Données, permissions et sécurité**
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `audit_logs` ; entités liées du sous-module PIL-DAS-01 (section 12) ; `audit_logs` |
-| Relations | Définies en section 17 pour `audit_logs` |
-| Périmètre | `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) — isolation RLS par école/groupe/enfant/classe selon le rôle ; changement de contexte recharge tout le périmètre |
-| Données visibles / modifiables | Celles des actions de la section D uniquement ; aucune écriture hors fiche |
-| Permissions | Lecture, création, modification, suppression, validation, export : voir section A et chaque bouton de la section D (permission cible marquée `[CIBLE]` quand elle n’est pas encore implémentée — jamais présentée comme existante) |
-| Responsabilités | Base du rôle (section 05 §09) + supplémentaires éventuelles (§10) attribuées par le propriétaire/directeur compétent ; jamais au-delà des modules autorisés à l’établissement |
-| Contrôles serveur | Authentification, permission de l’action, appartenance au périmètre, validation des entrées, unicité/cohérence, anti-double-soumission — le masquage d’un bouton ne suffit jamais |
-| Confidentialité | PII minimisée à l’écran et à l’export ; données d’enfants/santé/finances selon les rôles explicites uniquement |
-| Traçabilité | `audit_logs` : accès refusés répétés, écritures, validations, exports (codes en section D) |
+- Sources métier : students, enrollments, attendance_records, grades, school_invoices, school_payments, notifications_outbox.
+- Périmètre : Parent actif, lien parent-enfant actif vérifié serveur ; aucune donnée d’un autre enfant.
+- Contrôle serveur du rôle actif, des permissions par bloc et par action, du module et du périmètre à chaque lecture et navigation ; aucune confiance dans un identifiant transmis par le client.
+- `audit_logs` sert exclusivement à la traçabilité et, pour le SaaS, au bloc journal explicitement autorisé ; jamais au calcul des KPI métier.
+- Aucune mutation de données depuis les cartes de synthèse ; seules les actions D explicitement autorisées peuvent déclencher une mutation. Les contrats physiques non confirmés sont [CIBLE].
 
 **K — Tests d’acceptation**
 | ID | Given | When | Then |
@@ -26706,48 +26556,24 @@ Action propre éventuelle (« filtre » uniquement si le sous-module SEC-IAM-01 
 ```
 
 **C — Composition exacte**
-| Zone | Composant | Type | Position | Source de données | Format / permission | Visibilité | Interaction | État vide |
-|------|-----------|------|----------|-------------------|---------------------|------------|-------------|-----------|
-| C1 | Barre supérieure | Logo + contexte (Accueil > Portal > Student) + notifications + profil | Haut | Session | Permission de lecture de l’écran | Toujours | Notifications, profil, déconnexion | N/A |
-| C2 | Menu latéral | Menu du rôle (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) | Gauche / replié mobile | Section 06 | Entrées selon permissions | Toujours | Navigation vers les écrans autorisés | N/A |
-| C3 | Fil d’Ariane + titre | « Tableau de bord élève (détaillé) » | Haut du contenu | Parcours : Dashboard | — | Toujours | Retour arrière | N/A |
-| C4 | Filtres | Recherche + filtres du sous-module PIL-DAS-01 (voir F) | Sous le titre | `audit_logs` | Lecture | Si données filtrables | Filtrer / réinitialiser | « Aucun résultat » |
-| C5 | Actions principales | Boutons de la section D | Haut droite / ligne | Section D | Permission par bouton | Selon permission | Voir section D | N/A |
-| C6 | Contenu principal | Tableau/cartes de `audit_logs` (voir F) | Centre | `audit_logs` scopée RLS | Lecture du périmètre | Toujours | Tri, pagination, actions de ligne | Message d’état vide de la section I |
-| C7 | Pagination + alertes | Compteur + pages ; alertes métier | Bas | Requête paginée | Lecture | Si liste paginée | Changer de page | « Aucun enregistrement » |
-
-KPI affichés : chaque carte indique libellé exact, valeur, unité, période (année scolaire courante sauf filtre explicite), périmètre (école/groupe/enfant/classe) et destination au clic vers la fiche du domaine source ; valeur nulle affichée « — », zéro affiché « 0 » (jamais confondu avec absence), actualisation à chaque chargement/filtre.
+- En-tête et menu du rôle selon sections 06–08 ; contexte conforme à A.
+- Cartes métier : Cours : prochains créneaux de la classe ; devoirs : devoirs publiés non rendus et non clôturés ; notes : dernières notes publiées de l’élève.
+- Listes : Cours : heure, matière ; devoirs : titre, matière, échéance, état ; notes : matière, note, barème.
+- Sources fonctionnelles : students, enrollments, timetable_slots, homework, homework_submissions, grades. Les noms physiques et jointures non confirmés restent [CIBLE], à vérifier en phase 03.
+- Les chiffres des wireframes sont illustratifs. Période visible avec chaque indicateur ; dénominateur nul ou source indisponible : « — », jamais zéro inventé. Les cartes et listes sont masquées si leur permission de lecture manque.
 
 **D — Boutons et actions**
 | ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| BP-STU-001-D01 | Voir devoirs | Check | Haut droite | Primaire | `student` | `student.dashboard.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/student` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_001_ACTION` | BP-STU-001-K02 |
+| BP-STU-001-D01 | Voir devoirs | Check | Haut droite | Primaire | `student` | `student.dashboard.read` | Lien actif | Toujours | Ouvre la liste des devoirs publiés | `/portal/student/homework` | Inscription personnelle vérifiée | Non | Liste affichée / « Accès refusé » | `BP_STU_001_ACTION` | BP-STU-001-K02 |
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-001-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
 Action propre éventuelle (« filtre » uniquement si le sous-module PIL-DAS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
 
 **F — Tableaux et listes**
-**Tableau principal — `audit_logs`** (sous-module PIL-DAS-01)
-
-| Attribut | Contrat |
-|----------|---------|
-| ID / objectif | `BP-STU-001-TABLE-001` — afficher les données de « Tableau de bord élève (détaillé) » dans le périmètre du rôle |
-| Source | `audit_logs` (section 17), jointures du sous-module PIL-DAS-01, scopée RLS (école/groupe/enfant/classe selon le rôle) |
-| Colonnes exactes (ordre) | `domain`, `actor_user_id`, `action_code`, `entity_type`, `entity_id`, `metadata` + actions de ligne (section D) |
-| Largeurs relatives | Libellé principal 25 %, autres colonnes 12–18 %, actions ≤ 15 % |
-| Formats | Dates JJ/MM/AAAA ; montants MAD 2 décimales si financiers ; statuts en badges libellés ; valeur nulle « — » ; aucun HTML non échappé |
-| Tri autorisé | Colonnes date/libellé/montant/statut ; tri initial : plus récent/modifié d’abord |
-| Recherche | Texte libre sur libellé/référence du périmètre |
-| Filtres | Statut, période et critère de contexte de l’écran ; combinaison AND ; réinitialisation explicite ; valeurs par défaut = année/période courante |
-| Pagination | Oui ; 20 lignes/page (50/100 si le volume l’exige et si l’écran le prévoit) ; conservation de la page après action locale |
-| Sélection | Ligne individuelle pour ouvrir le détail ; sélection multiple uniquement si une action groupée du sous-module l’exige (section D) |
-| Actions de ligne | Celles de la section D, masquées sans permission ET revérifiées serveur |
-| Export | CSV si permission d’export : colonnes affichées, filtres appliqués, PII exclue sauf droit explicite, nom de fichier horodaté, gros volumes en tâche tracée |
-| Impression | A4 portrait, en-tête contexte + date d’édition, mêmes colonnes |
-| Chargement / vide / aucun résultat / erreur | Squelettes ; « Aucun enregistrement » ; « Aucun résultat pour ces filtres » + réinitialisation ; erreur + Réessayer (section I) |
-| Mobile | Cartes empilées conservant libellés, valeurs et actions ; filtres en accordéon ; aucun débordement horizontal des formulaires |
-| Statuts affichés | Valeurs et transitions définies en section 17 pour `audit_logs` ; badge + libellé, jamais la seule couleur |
+Cours : heure, matière ; devoirs : titre, matière, échéance, état ; notes : matière, note, barème.
+Sources : students, enrollments, timetable_slots, homework, homework_submissions, grades. Lecture seule sur le dashboard, sauf action métier explicitement contractualisée en D. Aucun export implicite. Les actions de ligne renvoient exclusivement aux destinations de D. Sur mobile, cartes reprenant les mêmes valeurs autorisées. Tri chronologique décroissant pour événements passés, croissant pour échéances futures ; pagination selon B, sinon aperçu et accès à la liste métier. Les valeurs absentes sont « — » ; état vide distinct d’une erreur.
 
 **G — Modales, panneaux et drawers**
 **Non applicable — aucune interaction ne nécessite de modale** (justification métier : écran de consultation ou d’action inline dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) pour le sous-module PIL-DAS-01 ; les filtres et l’action propre éventuelle sont inline, sans superposition). Si une confirmation ponctuelle est exigée par l’action propre du sous-module, elle suit le contrat commun : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur — sans créer de modale métier supplémentaire.
@@ -26781,17 +26607,11 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PIL-DAS-01 
 | Succès / échec partiel | Réponse serveur | Succès seulement si confirmé ; échec partiel listé par élément | OK / réessayer les seuls échecs | Reprise ciblée | Écritures confirmées uniquement |
 
 **J — Données, permissions et sécurité**
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `audit_logs` ; entités liées du sous-module PIL-DAS-01 (section 12) ; `audit_logs` |
-| Relations | Définies en section 17 pour `audit_logs` |
-| Périmètre | `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) — isolation RLS par école/groupe/enfant/classe selon le rôle ; changement de contexte recharge tout le périmètre |
-| Données visibles / modifiables | Celles des actions de la section D uniquement ; aucune écriture hors fiche |
-| Permissions | Lecture, création, modification, suppression, validation, export : voir section A et chaque bouton de la section D (permission cible marquée `[CIBLE]` quand elle n’est pas encore implémentée — jamais présentée comme existante) |
-| Responsabilités | Base du rôle (section 05 §09) + supplémentaires éventuelles (§10) attribuées par le propriétaire/directeur compétent ; jamais au-delà des modules autorisés à l’établissement |
-| Contrôles serveur | Authentification, permission de l’action, appartenance au périmètre, validation des entrées, unicité/cohérence, anti-double-soumission — le masquage d’un bouton ne suffit jamais |
-| Confidentialité | PII minimisée à l’écran et à l’export ; données d’enfants/santé/finances selon les rôles explicites uniquement |
-| Traçabilité | `audit_logs` : accès refusés répétés, écritures, validations, exports (codes en section D) |
+- Sources métier : students, enrollments, timetable_slots, homework, homework_submissions, grades.
+- Périmètre : Élève actif ; inscription personnelle uniquement ; aucune note non publiée ni donnée d’un autre élève.
+- Contrôle serveur du rôle actif, des permissions par bloc et par action, du module et du périmètre à chaque lecture et navigation ; aucune confiance dans un identifiant transmis par le client.
+- `audit_logs` sert exclusivement à la traçabilité et, pour le SaaS, au bloc journal explicitement autorisé ; jamais au calcul des KPI métier.
+- Aucune mutation de données depuis les cartes de synthèse ; seules les actions D explicitement autorisées peuvent déclencher une mutation. Les contrats physiques non confirmés sont [CIBLE].
 
 **K — Tests d’acceptation**
 | ID | Given | When | Then |
