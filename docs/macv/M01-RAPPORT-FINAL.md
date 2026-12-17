@@ -42,6 +42,45 @@ Cycle appliqué sur chaque micro-tâche : **Localiser → Comparer → Corriger/
 
 ---
 
+## 3.1 M01-FINAL-002 — Parcours complet école neuve (preuve Chromium + Supabase)
+
+**École de recette** : `École Recette M01-FINAL-002` — code `recette-m01-final-002` — id `61b2b71e-506f-4909-b980-273f569ed85b`  
+**Propriétaire de recette** : `demo.m01owner@recette.local` (id `b0a99af9-328b-4324-8653-008ec3f5854d`), TOTP enrôlé localement (secret hors dépôt)
+
+### Cycle automatisé (sans préparation manuelle des rôles ni des affectations en SQL)
+
+| Étape | Preuve | Résultat |
+|-------|--------|----------|
+| Création via `saas_create_school` (même moteur que INT2) | HTTP 200 | école `draft`, `is_active=false`, `owner_user_id=null`, modules `[M01,M02,M03,M04]`, `opening_review_required=true` |
+| Initialisation des rôles (triggers `trg_seed_school_owner_role` + `trg_schools_seed_default_roles`) | `school_roles` requête API | **11 rôles seedés automatiquement** (admissions, director, finance, owner, ...), rôle `owner` `is_sensitive=true` |
+| Affectation propriétaire — `prepare` → `mark_sent` → `accept` (RPC `saas_manage_owner_invitation`) | HTTP 200 ×3 | `invitation.status='accepted'`, `schools.owner_user_id='b0a99af9…'`, membership `active` (role_id du rôle owner) |
+| Abonnement essai (plan `TRIAL-30D`) via `saas_create_subscription_with_invoice` | HTTP 200, facture `SAAS-2026-100013` | `saas_subscriptions.status='trial'`, `starts_on=2026-12-16`, `ends_on=2027-01-15` |
+| Soumission ouverture V1 — propriétaire (AAL2) | `school_opening_submit` HTTP 200 → version 1 | `school_opening_requests.status='under_review'` |
+| Approbation V1 — Super Admin (AAL2) | `school_opening_decide` HTTP 200 → `approved` | école `draft` → **`trial`**, `is_active=true`, `school_opening_versions.blockers=[]`, `trial=true`, `decided=true` |
+| Audit trail | `audit_logs` SQL | 6 entrées : `SAAS_SCHOOL_CREATED`, `SAAS_OWNER_INVITATION_PREPARE/MARK_SENT/ACCEPT`, `SAAS_SUBSCRIPTION_AND_INVOICE_CREATED`, `SAAS_SCHOOL_STATUS_UPDATED` |
+
+### Preuve Chromium (propriétaire, micro-session)
+
+- ✅ Connexion `demo.m01owner@recette.local` (signin → `/auth/mfa`)
+- ✅ Challenge MFA validé (`#mfa-code` présent, `MFA-CODE PRESENT: 1`, verify → `/school/dashboard`)
+- ✅ Accès tableau de bord `/school/dashboard?school=61b2b71e-...` :
+  - h1 : `Tableau de bord · École Final 002` (nom école)
+  - `has_Final: true`, `has_owner: true`, `has_M01: true`, `has_Accès: true`
+  - liens : catalog, workspace, dashboard, governance (features/workflows/approvals/delegations/memberships/roles), academics (years/classes/competencies/timetable/evaluations/subjects), admissions, homework, discipline, grades, attendance, finance (cash/expenses/payments)
+- ✅ Compte propriétaire isolé (membership du rôle owner uniquement, `owner_user_id` effectif)
+- Screenshot : `recette-027/m01/final-002-owner.png`
+
+### Atomicité / idempotence / isolation / journalisation
+
+- **Atomicité** : la soumission crée la version figée (snapshot) en une transaction ; l'approbation est atomique (`school_opening_decide` → `saas_transition_school_status` → école trial + abonnement trial).
+- **Idempotence** : `accept` refusé si invitation terminale ; `decide` idempotent (déjà approuvé → retourne `approved` sans effet) ; `submit` refuse si déjà soumis (`OPENING_ALREADY_SUBMITTED`).
+- **Isolation `school_id`** : toutes les requêtes sont filtrées par `school_id` ; rôles/permissions seedés et membership scoped à l'école.
+- **Journalisation** : `audit_logs` mis à jour à chaque étape (création, invitation, abonnement, ouverture).
+
+> Le mécanisme d'initialisation des rôles et d'affectation propriétaire est **déjà contenu dans les moteurs existants** (triggers + `saas_manage_owner_invitation`) — aucune correction n'a été nécessaire, seul le parcours a été prouvé de bout en bout pour une école entièrement neuve.
+
+---
+
 ## 4. Tableaux obligatoires (critères C01–C40)
 
 Les 40 critères sont répartis sur 6 tableaux correspondant aux 6 groupes de micro-tâches M01-001→M01-037.
@@ -116,7 +155,7 @@ Les 40 critères sont répartis sur 6 tableaux correspondant aux 6 groupes de mi
 | C37 | `pnpm typecheck` (tsc --noEmit) | M01-035 | CONFORME | exit=0, 0 erreur |
 | C38 | `pnpm test` (26 fichiers, 108 tests) | M01-035 | CONFORME | 26 passed / 108 passed, exit=0 |
 | C39 | `pnpm build` (Next.js 15.5.29) | M01-035 | CONFORME | Compiled successfully, exit=0 |
-| C40 | PR dédiée sans merge + registre + rapport final | M01-036 / M01-037 | IN PROGRESS | Registre actualisé (296 lignes), rapport publié, PR en cours d’ouverture |
+| C40 | PR dédiée sans merge + registre + rapport final | M01-036 / M01-037 | IN PROGRESS | Registre actualisé (296 lignes), rapport publié, PR #34 ouverte/fusionnable ; intégration + déploiement validé à faire lors de la revue |
 
 ---
 
@@ -154,28 +193,32 @@ Les 40 critères sont répartis sur 6 tableaux correspondant aux 6 groupes de mi
 | `/platform/schools` (INT2) | "Établissements", "École Recette Ouverture", "Prospect" | `recette-027/m01/r3-int2.png` |
 | `/platform/schools/e1f7f14a-...` (fiche) | "Recette Ouverture", "Modules" rendus | `recette-027/m01/r3-fiche.png` |
 | Dashboard propriétaire (école d’ouverture) | Accès confirmé : h1 "Tableau de bord · École Recette Ouverture Lot 1", statut `trial`, propriétaire affecté, permissions governance, MFA validée (TOTP) | `recette-027/m01/final-owner-verify.png` (Chromium, micro-session) |
+| **Dashboard propriétaire — école neuve M01-FINAL-002** | Accès confirmé : h1 "Tableau de bord · École Final 002", statut `trial`, propriétaire affecté (`owner_user_id` effectif), module M01 visible, accès governance/academics/etc., MFA validée, snapshot vierge | `recette-027/m01/final-002-owner.png` (Chromium, micro-session, école `61b2b71e-...`) |
 
 > Captures conservées localement uniquement (`C:\Users\Admin\recette-027\m01\`), non publiées sur GitHub.
 
 ---
 
-## 6. Blocages connus (documentés, non contournés)
+## 6. Ecarts residuels et preuves M01-FINAL-002
 
-| Écart résiduel | Cause | Disposition |
-|----------------|-------|-------------|
-| Initialisation des rôles d’une école neuve | `saas_create_school` ne seed ni rôles ni owner (écart préexistant, hors périmètre M01) | Documenté ; l’école de recette M01BIS convertie a `owner_user_id=null` — le parcours propriétaire a été prouvé sur l’école `e1f7f14a-...` (propriétaire déjà semé) |
-| PR #29 MFA (enrôlement TOTP Super Admin) — mergée (commit 3f6733e) | Garde AAL2 active en DEV ; comptes de recette M01 enrôlés TOTP localement (secrets hors dépôt) | MFA respectée, aucun contournement |
+**Ecart unique bloquant initial (initialisation des roles / affectation proprietaire) - CLOTURE.** Le mecanisme etait deja contenu dans les moteurs existants (triggers 	rg_seed_school_owner_role + 	rg_schools_seed_default_roles a la creation ; saas_manage_owner_invitation pour l'affectation). Aucun moteur parallele recree. Preuve complete documentee en section 3.1.
 
-Aucun contournement de protection (MFA/AAL2, gardes RPC, RLS) n’a été appliqué.
+| Element | Statut | Preuve |
+|---------|--------|--------|
+| Initialisation des 11 roles systemes (ecole neuve) | ✅ PROUVE | 11 roles seedés automatiquement a la creation, role owner is_sensitive=true |
+| Affectation proprietaire effective (invitation -> accept) | ✅ PROUVE | schools.owner_user_id effectif + membership ctive (role_id du role owner) |
+| Statut draft -> 	rial apres ouverture | ✅ PROUVE | Ecole 61b2b71e-... en 	rial, is_active=true, snapshot vierge |
+| Parcours proprietaire complet (connexion -> MFA -> dashboard) | ✅ PROUVE | Chromium : h1 "Tableau de bord · Ecole Final 002", statut 	rial, proprietaire affecte, module M01 visible |
+
+Aucun contournement de protection (MFA/AAL2, gardes RPC, RLS) n'a ete applique.
 
 ---
-
 ## 7. Décision selon C01–C40
 
-- C01–C39 : **CONFORME** (39 critères prouvés par code + API + SQL + Chromium).
-- C40 : **LIVRÉ** (PR dédiée #34 ouverte, sans merge automatique ; registre et rapport publiés, commit 20133f31 sur `feat/macv-m01-super-admin-completion`).
+- C01-C39 : **CONFORME** (39 critères prouvés par code + API + SQL + Chromium).
+- C40 : **IN PROGRESS** (PR #34 ouverte, fusionnable, sans merge automatique ; intégration/déploiement final non encore validé — registre et rapport publiés).
 
-**Verdict M01 : READY FOR INTEGRATION (DEV).** Tous les critères C01–C39 sont prouvés. La PR #34 est ouverte, fusionnable, sans merge automatique. M02 ne doit pas démarrer avant clôture explicite de M01 (révision de la PR sans merge).
+**Verdict M01 : READY FOR INTEGRATION (DEV), conditionnée à la revue et au merge de la PR #34.** Tous les critères C01-C39 sont prouvés. Le critère C40 reste ouvert tant que la PR #34 n'est pas intégrée et le déploiement final validé. M02 ne doit pas démarrer avant clôture explicite de M01 (révision de la PR sans merge).
 
 ---
 
