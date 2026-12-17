@@ -7305,6 +7305,318 @@ Aucune modale sur cette page.
 
 ---
 
+#### BP-GRP-003 — Communication groupe (détaillé)
+
+**A — Identité et mission**
+- Identifiant : BP-GRP-003
+- Nom exact : Communication groupe
+- Route cible : `/group/communication`
+- Route existante : Oui
+- Espace : Groupe
+- Pôle : COM (Communication et portails)
+- Module : COM-MSG (Messagerie)
+- Sous-modules : COM-MSG-01 (Conversations internes)
+- Rôles autorisés : group_owner, group_director, group_pedagogy, group_administration, group_secretary, group_auditor
+- Objectif : Consultation et envoi d'annonces de communication à l'échelle du groupe.
+- Prérequis : Utilisateur authentifié, membre d'un groupe avec l'un des rôles autorisés.
+- Point d'entrée : Menu latéral Groupe > Communication.
+- Point de sortie : Retour au dashboard groupe.
+- Sources : Tables `group_announcements`, `group_memberships`, `audit_logs`.
+- Statut de spécification : DÉTAILLÉ.
+
+**B — Wireframes**
+*Desktop :* Liste des annonces du groupe avec titre, auteur, date, statut, actions (voir, publier, archiver). Filtres par statut et date.
+*Mobile :* Liste des annonces empilée verticalement, boutons d'action en bas de chaque carte.
+
+**C — Composition exacte**
+| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
+|------|-----------|------|----------|------------------------|-------------|
+| C1 | Barre supérieure | Logo + nom du groupe + notifications + profil | Haut | Toujours | — |
+| C2 | Menu latéral | Menu latéral Groupe | Gauche | Toujours | Rôle groupe |
+| C3 | Titre de page | « Communication groupe » | Haut | Toujours | — |
+| C4 | Liste annonces | Cartes d'annonces avec titre, auteur, date | Centre | Toujours | Rôle autorisé |
+| C5 | Bouton créer | « Nouvelle annonce » | Haut droite | group_owner, group_director, group_pedagogy, group_administration, group_secretary | Rôle avec permission create |
+
+**D — Boutons et actions**
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
+|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
+| D1 | Nouvelle annonce | Plus | Haut droite | Bouton primaire | group_owner, group_director, group_pedagogy, group_administration, group_secretary | group.communication.create | Toujours | — | Ouverture du formulaire de création | Modale | Aucune | Non | Annonce créée | « Annonce publiée » | « Échec de la création » | INSERT sur group_announcements | Notification aux membres | audit_logs (GROUP_ANNOUNCEMENT_CREATED) | Redirection avec erreur |
+| D2 | Voir annonce | Voir | Ligne annonce | Lien | group_owner, group_director, group_pedagogy, group_administration, group_secretary, group_auditor | group.communication.read | Toujours | Annonce existe | Ouverture du détail de l'annonce | `/group/communication/[id]` | ID de l'annonce | Non | Détail affiché | — | — | Aucune | Non | audit_logs (GROUP_ANNOUNCEMENT_VIEWED) | Redirection avec erreur |
+
+**E — Formulaires**
+**Formulaire : Créer une annonce**
+| Attribut | Valeur |
+|----------|--------|
+| Identifiant | BP-GRP-003-FORM-001 |
+| Titre | Créer une annonce |
+| Mode | Création |
+| Ordre des champs | Titre, Contenu, Destinataires, Statut |
+| Sections | Contenu de l'annonce, Options de diffusion |
+| Boutons | Annuler, Publier |
+| Comportement après soumission | Annonce créée, tableau rechargé, modale fermée |
+| Comportement après annulation | Fermeture de la modale sans modification |
+| Gestion des modifications non enregistrées | Alerte si l'utilisateur tente de quitter sans enregistrer |
+
+**Champs du formulaire :**
+| ID | Nom technique | Libellé | Type | Position | Obligatoire | Format | Longueur max | Validation | Message d'erreur |
+|----|---------------|---------|------|----------|-------------|--------|--------------|------------|------------------|
+| E1 | title | Titre * | Input texte | 1 | Oui | Texte | 200 | Non blanc | « Titre requis » |
+| E2 | content | Contenu * | Textarea | 2 | Oui | Texte | 5000 | Non blanc | « Contenu requis » |
+| E3 | recipients | Destinataires | Select multiple | 3 | Non | Énuméré | — | Valeurs valides | « Destinataires invalides » |
+| E4 | status | Statut * | Select | 4 | Oui | Énuméré | — | brouillard, publié, archivé | « Statut invalide » |
+
+**F — Tableaux et listes**
+**Tableau : Annonces du groupe**
+| Attribut | Valeur |
+|----------|--------|
+| Source fonctionnelle | Table `group_announcements` filtrée par groupe_id |
+| Colonnes | Titre, Auteur, Date, Statut, Actions |
+| Ordre | Date décroissante |
+| Largeurs relatives | Titre 30%, Auteur 20%, Date 15%, Statut 15%, Actions 20% |
+| Pagination | Oui, 20 lignes par page |
+| État vide | « Aucune annonce publiée » |
+
+**G — Modales et panneaux latéraux**
+**Modale : Créer une annonce**
+| Attribut | Valeur |
+|----------|--------|
+| Identifiant | BP-GRP-003-MODAL-001 |
+| Déclencheur | Bouton « Nouvelle annonce » |
+| Titre | Nouvelle annonce |
+| Dimensions | 600px desktop, plein écran mobile |
+| Contenu | Formulaire E1-E4 |
+| Boutons | Annuler (secondaire, gauche), Publier (primaire, droite) |
+
+**H — Navigation et interactions**
+| Action utilisateur | Traitement | Résultat | Destination |
+|-------------------|------------|----------|-------------|
+| Clic sur « Nouvelle annonce » | Ouverture de la modale | Modale affichée | Même page (modale) |
+| Clic sur « Publier » | Création de l'annonce | Annonce créée, tableau rechargé | Même page |
+| Clic sur « Voir annonce » | Ouverture du détail | Détail de l'annonce | `/group/communication/[id]` |
+
+**I — États et erreurs**
+| État | Contenu affiché | Actions disponibles |
+|------|-----------------|---------------------|
+| Chargement initial | Squelette de la liste | Aucune |
+| Aucune donnée | « Aucune annonce publiée » | Bouton « Nouvelle annonce » visible |
+| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Bouton « Réessayer » |
+| Permission insuffisante | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » |
+
+**J — Données, sécurité et permissions**
+| Attribut | Valeur |
+|----------|--------|
+| Entités manipulées | `group_announcements` |
+| Relations | `group_announcements.group_id` → `school_groups.id`, `group_announcements.author_id` → `profiles.id` |
+| Données visibles | Annonces du groupe de l'utilisateur |
+| Données modifiables | Annonces créées par l'utilisateur (si propriétaire ou auteur) |
+| Permissions de lecture | `group.communication.read` |
+| Permissions de création | `group.communication.create` |
+| Permissions de publication | `group.communication.publish` |
+| Permissions d'export | Non applicable |
+| Règles de confidentialité | Annonces visibles par tous les membres du groupe |
+| Contrôles serveur attendus | Vérification de l'authentification, vérification de l'appartenance au groupe |
+| Traçabilité | Écriture dans `audit_logs` avec domaine 'group', action_code 'GROUP_ANNOUNCEMENT_CREATED'/'GROUP_ANNOUNCEMENT_VIEWED', entité 'group_announcement' |
+
+**K — Tests d'acceptation**
+| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
+|------|----------|-------|------|------|------------------|-----------------|--------------|--------------|
+| K1 | Affichage normal | Utilisateur groupe connecté | Accès à `/group/communication` | Liste des annonces s'affiche | Tableau avec annonces, filtres, boutons | Capture d'écran de la liste | PASS si la liste s'affiche | FAIL si erreur 403/404 |
+| K2 | Créer une annonce | Utilisateur avec permission create | Clic sur « Nouvelle annonce », remplissage, « Publier » | Annonce créée, apparaît dans la liste | Nouvelle ligne dans le tableau | Capture d'écran de la création | PASS si l'annonce apparaît | FAIL si erreur de validation |
+| K3 | Voir une annonce | Utilisateur groupe connecté | Clic sur « Voir annonce » | Détail de l'annonce s'affiche | Page détail avec contenu complet | Capture d'écran du détail | PASS si le détail s'affiche | FAIL si erreur 403/404 |
+| K4 | Accès interdit | Utilisateur sans rôle groupe | Accès direct à `/group/communication` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
+
+---
+
+#### BP-GRP-004 — Finance groupe (détaillé)
+
+**A — Identité et mission**
+- Identifiant : BP-GRP-004
+- Nom exact : Finance groupe
+- Route cible : `/group/finance`
+- Route existante : Oui
+- Espace : Groupe
+- Pôle : FIN (Finance scolaire et comptabilité)
+- Module : FIN-INV (Facturation scolaire)
+- Sous-modules : FIN-INV-01 (Factures par élève)
+- Rôles autorisés : group_owner, group_director, group_finance, group_auditor
+- Objectif : Consultation consolidée des données financières de tous les établissements du groupe.
+- Prérequis : Utilisateur authentifié, membre d'un groupe avec l'un des rôles autorisés.
+- Point d'entrée : Menu latéral Groupe > Finance.
+- Point de sortie : Retour au dashboard groupe.
+- Sources : Tables `school_invoices`, `school_payments`, `schools`, `group_school_links`.
+- Statut de spécification : DÉTAILLÉ.
+
+**B — Wireframes**
+*Desktop :* Tableau des finances par établissement avec colonnes facturé, encaissé, impayé, taux de recouvrement. Cartes KPI en haut.
+*Mobile :* Cartes financières empilées, tableau en mode carte.
+
+**C — Composition exacte**
+| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
+|------|-----------|------|----------|------------------------|-------------|
+| C1 | Barre supérieure | Logo + nom du groupe + notifications + profil | Haut | Toujours | — |
+| C2 | Menu latéral | Menu latéral Groupe | Gauche | Toujours | Rôle groupe |
+| C3 | Titre de page | « Finance groupe » | Haut | Toujours | — |
+| C4 | Cartes KPI | 4 cartes (Facturé, Encaissé, Impayés, Taux recouvrement) | Sous le titre | Toujours | Rôle autorisé |
+| C5 | Tableau finances | Liste financière par établissement | Centre | Toujours | Rôle autorisé |
+
+**D — Boutons et actions**
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
+|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
+| D1 | Exporter CSV | Download | Haut droite | Bouton secondaire | group_owner, group_director, group_finance, group_auditor | group.finance.export | Toujours | Données présentes | Téléchargement CSV | Téléchargement navigateur | Filtres appliqués | Non | Fichier CSV généré | « Export terminé » | « Échec de l'export » | Aucune | Non | audit_logs (GROUP_FINANCE_EXPORTED) | Redirection avec erreur |
+| D2 | Valider écriture | Valider | Ligne du tableau | Bouton | group_finance | group.finance.validate | Toujours | Écriture en attente | Validation de l'écriture financière | Modal de confirmation | ID de l'écriture | Oui | Écriture validée | « Écriture validée » | « Échec de la validation » | UPDATE sur school_invoices | Notification au propriétaire | audit_logs (GROUP_FINANCE_VALIDATED) | Redirection avec erreur |
+
+**E — Formulaires**
+Aucun formulaire sur cette page.
+
+**F — Tableaux et listes**
+**Tableau : Finances par établissement**
+| Attribut | Valeur |
+|----------|--------|
+| Source fonctionnelle | Table `school_invoices` jointe avec `schools` et `group_school_links` |
+| Colonnes | Établissement, Facturé, Encaissé, Impayés, Taux de recouvrement, Actions |
+| Ordre | Facturé décroissant |
+| Pagination | Oui, 20 lignes par page |
+| État vide | « Aucune donnée financière » |
+
+**G — Modales et panneaux latéraux**
+**Modale : Valider une écriture**
+| Attribut | Valeur |
+|----------|--------|
+| Identifiant | BP-GRP-004-MODAL-001 |
+| Déclencheur | Bouton « Valider » (ligne du tableau) |
+| Titre | Valider l'écriture financière |
+| Dimensions | 500px desktop, plein écran mobile |
+| Contenu | Texte de confirmation + montant de l'écriture |
+| Boutons | Annuler (secondaire, gauche), Valider (primaire, droite) |
+
+**H — Navigation et interactions**
+| Action utilisateur | Traitement | Résultat | Destination |
+|-------------------|------------|----------|-------------|
+| Clic sur « Exporter CSV » | Génération du CSV | Téléchargement du fichier | Téléchargement navigateur |
+| Clic sur « Valider » | Ouverture de la modale de confirmation | Modale affichée | Même page (modale) |
+| Clic sur « Confirmer validation » | Validation de l'écriture | Tableau rechargé | Même page |
+
+**I — États et erreurs**
+| État | Contenu affiché | Actions disponibles |
+|------|-----------------|---------------------|
+| Chargement initial | Squelette des cartes KPI et du tableau | Aucune |
+| Aucune donnée | « Aucune donnée financière » | Bouton « Exporter CSV » masqué |
+| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Bouton « Réessayer » |
+| Permission insuffisante | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » |
+
+**J — Données, sécurité et permissions**
+| Attribut | Valeur |
+|----------|--------|
+| Entités manipulées | `school_invoices`, `school_payments` |
+| Relations | `school_invoices.school_id` → `schools.id` |
+| Données visibles | Données financières des établissements rattachés au groupe |
+| Données modifiables | Validation des écritures (group_finance uniquement) |
+| Permissions de lecture | `group.finance.read` |
+| Permissions de validation | `group.finance.validate` |
+| Permissions d'export | `group.finance.export` |
+| Règles de confidentialité | Données financières consolidées, accès réservé aux rôles autorisés |
+| Contrôles serveur attendus | Vérification de l'authentification, vérification de l'appartenance au groupe, vérification des permissions |
+| Traçabilité | Écriture dans `audit_logs` avec domaine 'group', action_code 'GROUP_FINANCE_VALIDATED'/'GROUP_FINANCE_EXPORTED', entité 'group_finance' |
+
+**K — Tests d'acceptation**
+| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
+|------|----------|-------|------|------|------------------|-----------------|--------------|--------------|
+| K1 | Affichage normal | Utilisateur group_finance connecté | Accès à `/group/finance` | Tableau finances s'affiche | Tableau avec établissements, KPI financiers | Capture d'écran du tableau | PASS si le tableau s'affiche | FAIL si erreur 403/404 |
+| K2 | Valider écriture | Utilisateur group_finance connecté | Clic sur « Valider », « Confirmer » | Écriture validée, tableau rechargé | Statut de l'écriture passé en validé | Capture d'écran de la validation | PASS si l'écriture est validée | FAIL si erreur de validation |
+| K3 | Exporter CSV | Utilisateur group_finance connecté | Clic sur « Exporter CSV » | Fichier CSV téléchargé | Fichier CSV avec données financières | Fichier CSV téléchargé | PASS si le CSV contient les données | FAIL si fichier vide |
+| K4 | Accès interdit | Utilisateur group_pedagogy | Accès direct à `/group/finance` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
+
+---
+
+#### BP-GRP-005 — RH groupe (détaillé)
+
+**A — Identité et mission**
+- Identifiant : BP-GRP-005
+- Nom exact : RH groupe
+- Route cible : `/group/hr`
+- Route existante : Oui
+- Espace : Groupe
+- Pôle : HR (Ressources humaines)
+- Module : HR-EMP (Dossiers du personnel)
+- Sous-modules : HR-EMP-01 (Dossiers du personnel)
+- Rôles autorisés : group_owner, group_director, group_administration, group_auditor
+- Objectif : Consultation consolidée des données RH de tous les établissements du groupe.
+- Prérequis : Utilisateur authentifié, membre d'un groupe avec l'un des rôles autorisés.
+- Point d'entrée : Menu latéral Groupe > Ressources humaines.
+- Point de sortie : Retour au dashboard groupe.
+- Sources : Tables `school_hr_employees`, `schools`, `group_school_links`.
+- Statut de spécification : DÉTAILLÉ.
+
+**B — Wireframes**
+*Desktop :* Tableau du personnel par établissement avec colonnes effectif, contrats, congés en cours. Cartes KPI en haut.
+*Mobile :* Cartes RH empilées, tableau en mode carte.
+
+**C — Composition exacte**
+| Zone | Composant | Type | Position | Conditions d'affichage | Dépendances |
+|------|-----------|------|----------|------------------------|-------------|
+| C1 | Barre supérieure | Logo + nom du groupe + notifications + profil | Haut | Toujours | — |
+| C2 | Menu latéral | Menu latéral Groupe | Gauche | Toujours | Rôle groupe |
+| C3 | Titre de page | « RH groupe » | Haut | Toujours | — |
+| C4 | Cartes KPI | 3 cartes (Effectif total, Contrats actifs, Congés en cours) | Sous le titre | Toujours | Rôle autorisé |
+| C5 | Tableau RH | Liste du personnel par établissement | Centre | Toujours | Rôle autorisé |
+
+**D — Boutons et actions**
+| ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Action au clic | Destination | Données transmises | Confirmation | Résultat attendu | Message succès | Message erreur | Modification données | Notification | Audit | Refus permission |
+|----|---------|-------|----------|------|-------|----------|------------|------------|--------------|-------------|-------------------|-------------|------------------|----------------|----------------|---------------------|------------|-------|------------------|
+| D1 | Exporter CSV | Download | Haut droite | Bouton secondaire | group_owner, group_director, group_administration, group_auditor | group.hr.export | Toujours | Données présentes | Téléchargement CSV | Téléchargement navigateur | Filtres appliqués | Non | Fichier CSV généré | « Export terminé » | « Échec de l'export » | Aucune | Non | audit_logs (GROUP_HR_EXPORTED) | Redirection avec erreur |
+
+**E — Formulaires**
+Aucun formulaire sur cette page.
+
+**F — Tableaux et listes**
+**Tableau : Personnel par établissement**
+| Attribut | Valeur |
+|----------|--------|
+| Source fonctionnelle | Table `school_hr_employees` jointe avec `schools` et `group_school_links` |
+| Colonnes | Établissement, Effectif, Contrats actifs, Congés en cours, Départs, Actions |
+| Ordre | Effectif décroissant |
+| Pagination | Oui, 20 lignes par page |
+| État vide | « Aucune donnée RH » |
+
+**G — Modales et panneaux latéraux**
+Aucune modale sur cette page.
+
+**H — Navigation et interactions**
+| Action utilisateur | Traitement | Résultat | Destination |
+|-------------------|------------|----------|-------------|
+| Clic sur « Exporter CSV » | Génération du CSV | Téléchargement du fichier | Téléchargement navigateur |
+| Clic sur une ligne | Ouverture du détail RH de l'école | Page détail RH | `/group/hr/[school_id]` |
+
+**I — États et erreurs**
+| État | Contenu affiché | Actions disponibles |
+|------|-----------------|---------------------|
+| Chargement initial | Squelette des cartes KPI et du tableau | Aucune |
+| Aucune donnée | « Aucune donnée RH » | Bouton « Exporter CSV » masqué |
+| Erreur réseau | « Erreur de connexion. Veuillez réessayer. » | Bouton « Réessayer » |
+| Permission insuffisante | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » |
+
+**J — Données, sécurité et permissions**
+| Attribut | Valeur |
+|----------|--------|
+| Entités manipulées | `school_hr_employees` |
+| Relations | `school_hr_employees.school_id` → `schools.id` |
+| Données visibles | Données RH des établissements rattachés au groupe |
+| Données modifiables | Aucune (consultation uniquement) |
+| Permissions de lecture | `group.hr.read` |
+| Permissions d'export | `group.hr.export` |
+| Règles de confidentialité | Données RH sensibles, accès réservé aux rôles autorisés |
+| Contrôles serveur attendus | Vérification de l'authentification, vérification de l'appartenance au groupe, vérification des permissions |
+| Traçabilité | Écriture dans `audit_logs` avec domaine 'group', action_code 'GROUP_HR_EXPORTED', entité 'group_hr' |
+
+**K — Tests d'acceptation**
+| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
+|------|----------|-------|------|------|------------------|-----------------|--------------|--------------|
+| K1 | Affichage normal | Utilisateur group_administration connecté | Accès à `/group/hr` | Tableau RH s'affiche | Tableau avec établissements, données RH | Capture d'écran du tableau | PASS si le tableau s'affiche | FAIL si erreur 403/404 |
+| K2 | Exporter CSV | Utilisateur group_administration connecté | Clic sur « Exporter CSV » | Fichier CSV téléchargé | Fichier CSV avec données RH | Fichier CSV téléchargé | PASS si le CSV contient les données | FAIL si fichier vide |
+| K3 | Accès interdit | Utilisateur group_finance | Accès direct à `/group/hr` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
+
+---
+
 #### Espace Établissement (`/school`)
 
 | ID | Écran | Route | Rôle | Module | Sous-module | Parcours |
