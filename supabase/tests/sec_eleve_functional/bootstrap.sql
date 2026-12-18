@@ -271,6 +271,29 @@ SELECT (SELECT id FROM sec_bootstrap_ids WHERE key = 'school'),
        (SELECT id FROM sec_bootstrap_ids WHERE key = 'parent'),
        'father', true, true;
 
+-- Ensure the opening gate fixture is effective for the synthetic student.
+DO $
+DECLARE
+  v_school uuid;
+  v_student uuid;
+  v_user uuid;
+  v_open boolean;
+BEGIN
+  SELECT id INTO v_school FROM public.schools WHERE code='SYNA';
+  SELECT id INTO v_student FROM public.students WHERE matricule='MAT-SYN-001';
+  SELECT id INTO v_user FROM auth.users WHERE email LIKE 'student_user@sec-test.local' LIMIT 1;
+  SELECT public.school_families_available(v_school) INTO v_open;
+  IF v_school IS NULL OR v_student IS NULL OR v_user IS NULL OR v_open IS DISTINCT FROM TRUE THEN
+    RAISE EXCEPTION 'opened family fixture invalid (school %, student %, user %, families_open %)',
+      v_school, v_student, v_user, v_open;
+  END IF;
+  PERFORM set_config('request.jwt.claim.sub', v_user::text, true);
+  PERFORM set_config('request.jwt.claims', jsonb_build_object('sub',v_user,'role','authenticated')::text, true);
+  IF NOT public.is_student_self(v_student) THEN
+    RAISE EXCEPTION 'synthetic student not recognized after family opening';
+  END IF;
+END $;
+
 -- 6. Contrôle de cohérence -----------------------------------------------------
 DO $$
 DECLARE missing int;
