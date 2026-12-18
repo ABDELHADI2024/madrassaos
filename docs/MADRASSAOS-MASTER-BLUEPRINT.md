@@ -7225,12 +7225,12 @@ Aucune modale sur cette page principale (les formulaires sont dans les sous-page
 |----|-------|-------|------|--------|-------------|----------|
 | BP-SA2-001 | Liste des établissements | `/platform/schools` | super_admin | GOV | GOV-EST-01 | Dashboard → Établissements |
 | BP-SA2-002 | Fiche établissement | `/platform/schools/[id]` | super_admin | GOV | GOV-EST-01 | Établissements → Fiche |
-| BP-SA2-003 | Onglet Vue d'ensemble | `/platform/schools/[id]?tab=overview` `/platform/schools/[id]?tab=overview` super_admin | GOV | GOV-EST-01 | Fiche → Onglet 1 |
-| BP-SA2-004 | Onglet Propriétaire et accès | `/platform/schools/[id]?tab=owner` `/platform/schools/[id]?tab=owner` super_admin | GOV | GOV-EST-01 | Fiche → Onglet 2 |
-| BP-SA2-005 | Onglet Préparation et ouverture | `/platform/schools/[id]?tab=opening` `/platform/schools/[id]?tab=opening` super_admin | GOV | GOV-EST-01 | Fiche → Onglet 3 |
-| BP-SA2-006 | Onglet Modules | `/platform/schools/[id]?tab=modules` `/platform/schools/[id]?tab=modules` super_admin | GOV | GOV-EST-01 | Fiche → Onglet 4 |
-| BP-SA2-007 | Onglet Abonnement et factures | `/platform/schools/[id]?tab=billing` `/platform/schools/[id]?tab=billing` super_admin | FIN | FIN-INV-01 | Fiche → Onglet 5 |
-| BP-SA2-008 | Onglet Support et historique | `/platform/schools/[id]?tab=support` `/platform/schools/[id]?tab=support` super_admin | SEC | SEC-AUD-01 | Fiche → Onglet 6 |
+| BP-SA2-003 | Onglet Vue d'ensemble | `/platform/schools/[id]?tab=overview` | super_admin | GOV | GOV-EST-01 | Fiche → Onglet 1 |
+| BP-SA2-004 | Onglet Propriétaire et accès | `/platform/schools/[id]?tab=owner` | super_admin | GOV | GOV-EST-01 | Fiche → Onglet 2 |
+| BP-SA2-005 | Onglet Préparation et ouverture | `/platform/schools/[id]?tab=opening` | super_admin | GOV | GOV-EST-01 | Fiche → Onglet 3 |
+| BP-SA2-006 | Onglet Modules | `/platform/schools/[id]?tab=modules` | super_admin | GOV | GOV-EST-01 | Fiche → Onglet 4 |
+| BP-SA2-007 | Onglet Abonnement et factures | `/platform/schools/[id]?tab=billing` | super_admin | FIN | FIN-INV-01 | Fiche → Onglet 5 |
+| BP-SA2-008 | Onglet Support et historique | `/platform/schools/[id]?tab=support` | super_admin | SEC | SEC-AUD-01 | Fiche → Onglet 6 |
 | BP-SA2-009 | Créer une école | `/platform/schools/create` | super_admin | GOV | GOV-EST-01 | Établissements → Créer |
 | BP-SA2-010 | Assistant création école | `/platform/schools/create/wizard` | super_admin | GOV | GOV-EST-01 | Créer → Assistant |
 | BP-SA2-011 | Invitation propriétaire | `/platform/schools/[id]/invite` | super_admin | SEC | SEC-IAM-01 | Fiche → Inviter |
