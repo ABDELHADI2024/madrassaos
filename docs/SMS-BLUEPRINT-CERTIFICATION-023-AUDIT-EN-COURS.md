@@ -26,22 +26,28 @@ Aucun contrôle applicatif, Supabase, Vercel, ni parcours navigateur n'a été e
 
 La liste canonique des rôles est R01–R27 dans §04. Le modèle des 40 sections est en §05. Les rôles sont distincts dans la table, mais leurs fiches restent à contrôler substantiellement.
 
-## Anomalies B05 relevées directement
+## B05 — Résultats du contrôle et corrections appliquées
 
-Les contrôles demandent des contenus spécifiques et un wireframe mobile (§05, sections 23–25). Les constats suivants sont des échecs de contenu, même si les titres correspondants existent :
+La matrice de contrôle contient 1 080 lignes uniques : 27 rôles × 40 sections. Le contrôle structurel confirme que les 40 titres sont présents dans chacune des fiches.
 
-| ID provisoire | Rôle | Section | Constat |
-|---|---|---:|---|
-| B05-R03-S23 à S30 | R03 Directeur du groupe | 23–30 | Huit sections du dashboard (résumé, wireframes desktop/mobile, KPI, graphiques, tableaux, calendrier, alertes) sont remplacées par « Même/Identique au propriétaire », sans contenu propre renseigné |
-| B05-Rxx-S25 | 26 autres rôles | 25 | Le wireframe mobile utilise un gabarit générique (« KPI 1 (métier) », « Action rapide principale », « Liste prioritaire du rôle ») au lieu d’un wireframe métier spécifique |
+Les 46 constats initiaux ciblés ont été corrigés dans le fichier maître, puis vérifiés dans le contenu publié :
 
-Les 26 autres fiches concernées par le dernier constat sont R01–R02 et R04–R27. Le constat touche donc 27/27 sections 25, dont une par référence croisée plutôt que par gabarit.
+| Groupe de constats | Nombre | Correction vérifiée |
+|---|---:|---|
+| R03, sections 23–30 | 8 | Les résumés, KPI, graphiques, tableaux, calendrier, alertes et wireframes sont renseignés pour le directeur du groupe avec son périmètre de lecture seule. |
+| Wireframes mobiles des 26 autres rôles | 26 | Gabarits remplacés par des wireframes mobiles alimentés par les KPI, actions et listes déjà définis dans les fiches correspondantes. |
+| Responsabilités supplémentaires, sections 10 de R11–R18 et R22–R25 | 12 | Formulation alignée sur la règle canonique §01.16 : attribution par le propriétaire de l’établissement. |
 
-**Décompte conservateur des contrôles de contenu B05 :**
-- 34 paires rôle × section en FAIL identifiées : R03 sections 23–30 (8 constats), plus les sections 25 des 26 autres rôles.
-- 1 046 paires rôle × section restent NOT TESTED pour la qualité du contenu.
-- Les 1 080 titres présents sont un contrôle structurel séparé et ne remplacent pas les contrôles de contenu.
-- Ces identifiants sont provisoires ; avant consolidation, vérifier qu’ils ne doublonnent pas un registre canonique.
+**État de la matrice après correction :** 1 080 titres structurels PASS ; parmi les contrôles de contenu, 46 PASS revérifiés, 1 034 NOT TESTED, 0 FAIL sur les 46 contrôles corrigés. Les 1 034 autres sections ne sont pas certifiées.
+
+**Preuves de version :**
+- Commit de correction du fichier maître : `bf719375b05b62e9d5dd1e9e8697b32ea28d6f82`.
+- Blob du fichier maître publié : `31f3987f48e858522f70a595ee95658d60b6b1ac`.
+- SHA-256 local du fichier maître après correction : `b71a59cf03afb666defe92b526116f4500aa12df192766f70f962b2b0d93efab`.
+- Validations documentaires exécutées : 27 fiches détectées ; 40 sections chacune ; 27 wireframes mobiles présents et distincts ; aucun gabarit « KPI 1 (métier) / Action rapide principale / Liste prioritaire du rôle » restant ; aucun renvoi « Identique/Même que le propriétaire » restant en R03 §§23–30 ; 12 formulations §10 vérifiées ; `git diff --check` PASS.
+- Matrice : `docs/lot-05/B05-MATRICE-AUDIT-ROLES-023.csv`, 1 080 lignes de données, 46 lignes PASS corrigées, 1 034 NOT TESTED.
+
+Ces contrôles documentaires ne remplacent pas une revue métier complète des 1 080 sections.
 
 ## Incohérences du rapport 022 confirmées
 
@@ -56,26 +62,35 @@ Le rapport 022, dans le contenu actuellement présent à la branche contrôlée,
 
 Le chiffre de 52 FAIL donné dans un résumé externe n’est pas confirmé par le rapport 022. Le rapport lui-même présente 123 FAIL dans son registre narratif. Le registre 35.7 du fichier maître doit être recalculé avant de certifier l’un ou l’autre nombre. À ce stade, **123 est une affirmation du rapport, pas un recalcul indépendant du registre source**.
 
-## Prochain travail
+## Travail restant
 
-1. Contrôler tout le contenu des 1 080 paires rôle × section, par micro-lots, en priorité les 29 échecs déjà relevés.
-2. Relever les références précises, permissions, menus, pages, périmètres, responsabilités, circuits, notifications et scénarios de recette de chaque rôle.
-3. Recalculer le registre 35.7 à partir de ses lignes sources et réconcilier les verdicts du rapport 022.
-4. Vérifier dans la source canonique si 10 ou 12 matrices sont requises et identifier les deux autres si elles sont effectivement spécifiées.
-5. Résoudre par preuve ou maintenir explicitement ouverts les arbitrages fondateur. Ne pas inventer de choix métier.
-6. Obtenir les contre-audits externes réellement requis. Une relecture par l’auteur du présent rapport ne constitue pas un contre-audit indépendant.
-7. Ne pas déclarer GO, certification à 100 % ou PR fusionnable avant clôture de toutes les conditions obligatoires et vérification des contrôles CI sur le SHA exact.
+1. Examiner le contenu métier et les références des 1 034 paires rôle × section encore NOT TESTED.
+2. Recalculer le registre 35.7 ligne par ligne à partir du fichier maître et corriger les contradictions B04 dans le rapport 022. Le nombre 123 reste une affirmation non recalculée.
+3. Vérifier dans la source canonique si 10 ou 12 matrices sont exigées ; la liste du rapport en énumère 10.
+4. Réconcilier la taxonomie « quatre espaces » avec les lignes séparées de §02 (interfaces Super Admin et portails), sans inventer de décision métier.
+5. Réaliser B06 : parcours métier, circuits, modules, pôles, espaces et matrices complètes.
+6. Obtenir les contre-audits réellement indépendants requis. Aucun expert externe n’est déclaré comme ayant validé ce travail.
+7. Maintenir le verdict NO GO tant qu’une condition obligatoire demeure ouverte. Ne pas fusionner la PR #40 sur la base de ce rapport intermédiaire.
 
 ## Verdict
 
 **NO GO — certification à 100 % non acquise.**
 
-Le contrôle confirme la présence structurelle de 27 × 40 titres, mais relève des contenus génériques ou remplacés par des renvois dans les wireframes mobiles et le dashboard du rôle R03. La qualité de 1 051 des 1 080 sections reste NOT TESTED. Les totaux B04, les matrices de traçabilité, les contre-audits et l’état complet de la CI restent à prouver.
+Les 46 corrections ciblées de B05 sont publiées et vérifiées. Le contrôle de contenu de 1 034 autres paires rôle × section reste NOT TESTED. B04 reste à recalculer ; B06 et les contre-audits indépendants restent ouverts ; des incohérences du rapport 022 sur les nombres de FAIL et de matrices subsistent. La CI du SHA courant doit être vérifiée à la fin de la mission.
 
 Aucun arbitrage métier n’a été pris. Aucun code applicatif, Supabase, Vercel ou palette Horizon n’a été modifié.
 
+## Contrôle complémentaire des responsabilités — clôturé
 
-## Contrôle complémentaire des responsabilités
+La règle canonique §01.16 stipule : « Le propriétaire attribue des responsabilités de base et supplémentaires à chaque utilisateur ». Les fiches R11–R18 et R22–R25 indiquaient « Configuration par le directeur » en section 10. Cette contradiction a été corrigée dans le fichier maître au commit `bf719375b05b62e9d5dd1e9e8697b32ea28d6f82`; la formulation des 12 fiches indique maintenant que ces responsabilités sont configurées et attribuées par le propriétaire conformément à §01.16, sans élévation automatique de privilèges.
+
+La matrice retient les IDs stables B05-R11-S10, B05-R12-S10, B05-R13-S10, B05-R14-S10, B05-R15-S10, B05-R16-S10, B05-R17-S10, B05-R18-S10, B05-R22-S10, B05-R23-S10, B05-R24-S10 et B05-R25-S10. Ils sont clos PASS après vérification du contenu publié.
+
+## Révision d'audit
+
+Le décompte 41 FAIL / 1 039 NOT TESTED était un état intermédiaire et a été remplacé après la revue complète des sections R03 §§23–30. Puis les 46 constats ciblés ont été corrigés. État actuel de cette matrice : **46 PASS, 1 034 NOT TESTED, 0 FAIL parmi les 46 contrôles corrigés**. B05 demeure incomplet, et ce rapport ne vaut pas certification à 100 %.
+
+
 
 La règle canonique §01.16 du fichier maître stipule : « Le propriétaire attribue des responsabilités de base et supplémentaires à chaque utilisateur ». En revanche, les fiches des rôles R11–R18 et R22–R25 indiquent en section 10 « Configuration par le directeur ». Ces 12 paires rôle × section sont donc consignées en FAIL (IDs B05-R11-S10, B05-R12-S10, B05-R13-S10, B05-R14-S10, B05-R15-S10, B05-R16-S10, B05-R17-S10, B05-R18-S10, B05-R22-S10, B05-R23-S10, B05-R24-S10, B05-R25-S10). Le rapport ne remplace pas le directeur par le propriétaire sans distinction : il documente le conflit contre la règle canonique, qui doit être corrigé dans les fiches et revérifié.
 
