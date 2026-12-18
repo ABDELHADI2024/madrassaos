@@ -18,7 +18,7 @@ jobs:
       DSN: postgresql://postgres:postgres@127.0.0.1:54322/postgres
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: supabase/setup-cli@v1
         with:
@@ -98,7 +98,7 @@ jobs:
 
       - name: Upload preflight evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: supabase-preflight-evidence
           path: preflight-results.txt
