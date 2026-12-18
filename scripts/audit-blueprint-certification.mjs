@@ -12,9 +12,25 @@ function parseCsv(s) {
   const h=out.shift();return out.filter(r=>r.some(Boolean)).map(r=>Object.fromEntries(h.map((x,i)=>[x,r[i]??""])));
 }
 function pipeTable(text, heading) {
-  const at=text.indexOf(heading);if(at<0)throw new Error("Missing heading: "+heading);
-  const lines=[];for(const l of text.slice(at).split(/\r?\n/)){if(l.startsWith("|"))lines.push(l.split("|").slice(1,-1).map(x=>x.trim()));else if(lines.length)break;}
-  return lines.length>2?lines.slice(2):[];
+  const at = text.indexOf(heading);
+  if (at < 0) throw new Error("Missing heading: " + heading);
+  const expected = heading.includes("35.7") ? 10 : 11;
+  const lines = text.slice(at).split(/\\r?\\n/);
+  const raw = [];
+  let current = "", started = false;
+  const countCells = line => line.split("|").length - 2;
+  const finish = () => { if (current) raw.push(current); current = ""; };
+  for (const line of lines) {
+    if (/^##\\s/.test(line) && raw.length) break;
+    if (!started) { if (line.startsWith("|")) { started = true; current = line; } continue; }
+    if (line.startsWith("|") && current && countCells(current) >= expected) {
+      finish(); current = line;
+    } else if (line.startsWith("|") && !current) current = line;
+    else if (current) current += " " + line.trim().replace(/^\\|/, "");
+  }
+  finish();
+  const parsed = raw.map(line => line.split("|").slice(1, -1).map(x => x.trim()));
+  return parsed.length >= 2 ? parsed.slice(2) : [];
 }
 const roleSections=new Map(), heads=[...md.matchAll(/^### (R\d{2}) — ([^\n]+)/gm)];
 for(let i=0;i<heads.length;i++){const chunk=md.slice(heads[i].index,heads[i+1]?.index??md.length);
