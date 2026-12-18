@@ -37506,11 +37506,169 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 **Tests d'isolation :** un parent accède à la réservation d'un autre enfant → refus RLS.
 
 #### 17.2.38 library_loans
-- **Libellé :** Bibliothèque (prêts et retours)- **Relations :** book_copy_id ; borrower student/teacher- **Cycle de vie :** prêté → retourné / en retard- **Permissions :** librarian (écriture), student/teacher (emprunts propres) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-053, BP-STU-012- **Règles métier :** Un exemplaire = un prêt actif au plus ; relances tracées ; réservation satisfiable seulement si aucun prêt actif incompatible.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || copy_id | UUID | Oui | FK exemplaire || borrower_id | UUID | Oui | FK || loaned_at | timestamptz | Oui | Prêt || due_at | timestamptz | Oui | Échéance || returned_at | timestamptz | Non | Retour || status | text | Oui | active/returned/overdue |
+
+**Objectif métier :** Bibliothèque (prêts et retours) ; un exemplaire = un prêt actif au plus ; relances tracées.
+
+**Table :** `library_loans` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
+| 3 | copy_id | UUID | Oui | — | exemplaire | FK → library_copies.id |
+| 4 | borrower_id | UUID | Oui | — | emprunteur | FK → profiles.id |
+| 5 | loaned_at | timestamptz | Oui | now() | prêt | — |
+| 6 | due_at | timestamptz | Oui | — | échéance | — |
+| 7 | returned_at | timestamptz | Non | — | retour | — |
+| 8 | status | text | Oui | 'active' | enum active/returned/overdue | — |
+| 9 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** school_id → schools.id (N:1) ; copy_id → library_copies.id (N:1) ; borrower_id → profiles.id (N:1). library_loans N:1 library_copies.
+
+**Règles d'unicité :** (copy_id, status=active) unique — un exemplaire = un prêt actif au plus.
+
+**Validations métier :** un exemplaire = un prêt actif au plus ; relances tracées ; réservation satisfiable seulement si aucun prêt actif incompatible.
+
+**Statuts autorisés :** active, returned, overdue.
+
+**Transitions autorisées :** active→returned, active→overdue, overdue→returned. **Transitions interdites :** returned→active.
+
+**Cycle de vie :** prêté → retourné / en retard.
+
+**Création et modification :** création par librarian ; retour par librarian ; relance tracée.
+
+**Archivage et suppression :** suppression interdite (traçabilité).
+
+**Isolation établissement et groupe :** RLS par school_id ; student/teacher voient leurs emprunts propres.
+
+**Rôles autorisés :** librarian (écriture), student/teacher (emprunts propres) — refus par défaut.
+
+**Permissions CRUD :** read (librarian ; student/teacher propre) ; create/update (librarian) ; delete (interdit).
+
+**Traçabilité :** audit_logs sur create/return/overdue.
+
+**Écrans consommateurs :** BP-SCH-053 (Bibliothèque et CDI), BP-STU-012 (Bibliothèque élève).
+
+**Circuits associés :** CIRC-18 (bibliothèque).
+
+**Tests positifs :** prêter un exemplaire à un élève ; le retourner ; tracer une relance si retard.
+
+**Tests négatifs :** prêter un exemplaire déjà actif → refus « Un exemplaire = un prêt actif au plus » ; dépasser l'échéance sans retour → statut overdue + relance.
+
+**Tests d'isolation :** un élève accède aux emprunts d'un autre → refus RLS.
+
 #### 17.2.39 health_records_pai
-- **Libellé :** Santé scolaire et PAI- **Relations :** student_id ; school_id- **Cycle de vie :** actif → expiré- **Permissions :** nurse (écriture), director (validation PAI), parent (lecture enfant) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-052, BP-PAR-013- **Règles métier :** Données de santé hautement confidentielles (RLS stricte infirmier/direction) ; PAI avec dates de validité ; accès audité.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || student_id | UUID | Oui | FK || kind | text | Oui | contact/passage/soin/pai || details | text | Non | Détail clinique minimal nécessaire || valid_from | date | Non | PAI début || valid_to | date | Non | PAI fin ≥ début || status | text | Oui | active/expired |
+
+**Objectif métier :** Santé scolaire et PAI (Projet d'Accueil Individualisé) ; données hautement confidentielles ; accès audité.
+
+**Table :** `health_records_pai` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
+| 3 | student_id | UUID | Oui | — | NOT NULL | FK → students.id |
+| 4 | kind | text | Oui | — | enum contact/passage/soin/pai | — |
+| 5 | details | text | Non | — | détail clinique minimal nécessaire | — |
+| 6 | valid_from | date | Non | — | PAI début | — |
+| 7 | valid_to | date | Non | — | PAI fin ≥ début | — |
+| 8 | status | text | Oui | 'active' | enum active/expired | — |
+| 9 | recorded_by | UUID | Oui | — | infirmier | FK → profiles.id |
+| 10 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** school_id → schools.id (N:1) ; student_id → students.id (N:1) ; recorded_by → profiles.id (N:1). health_records_pai N:1 students.
+
+**Règles d'unicité :** (student_id, kind, valid_from) unique pour PAI.
+
+**Validations métier :** données de santé hautement confidentielles (RLS stricte infirmier/direction) ; PAI avec dates de validité ; accès audité.
+
+**Statuts autorisés :** active, expired.
+
+**Transitions autorisées :** active→expired (à valid_to). **Transitions interdites :** modification d'un soin passé (correction = nouveau record).
+
+**Cycle de vie :** actif → expiré.
+
+**Création et modification :** création par nurse (infirmerie) ; validation PAI par director.
+
+**Archivage et suppression :** suppression interdite (traçabilité médicale) ; expiration automatique à valid_to.
+
+**Isolation établissement et groupe :** RLS stricte par school_id ; seul nurse/director (et parent pour son enfant en lecture) accèdent.
+
+**Rôles autorisés :** nurse (écriture), director (validation PAI), parent (lecture enfant) — refus par défaut.
+
+**Permissions CRUD :** read (nurse, director ; parent enfant) ; create/update (nurse) ; validate PAI (director) ; delete (interdit).
+
+**Traçabilité :** audit_logs sur create/validate/access (acteur, élève, date) — accès audité.
+
+**Écrans consommateurs :** BP-SCH-052 (Infirmerie et santé scolaire), BP-PAR-013 (Santé scolaire enfant).
+
+**Circuits associés :** CIRC-19 (santé).
+
+**Tests positifs :** enregistrer un PAI pour un élève avec dates de validité ; le director le valide ; le parent le consulte.
+
+**Tests négatifs :** enregistrer un soin avec PAI expiré → refus « PAI expiré : impossible d'enregistrer ce soin » ; un teacher accède aux données de santé → refus RLS stricte.
+
+**Tests d'isolation :** un parent accède aux données de santé d'un autre enfant → refus RLS ; un nurse d'une autre école → refus RLS.
+
 #### 17.2.40 hr_employees_contracts_leaves
-- **Libellé :** RH (employés, contrats, congés, paie)- **Relations :** school_id ; employee → profiles ; contract/leave/payroll lignes filles- **Cycle de vie :** actif/suspendu ; congé demandé→validé→soldé- **Permissions :** hr (dossiers/congés), director (validation), finance (paie), employé (propre) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-041..047, BP-GRP-005- **Règles métier :** Séparation dossier/contrat/congé/paie ; soldes de congés recalculés server-side ; bulletins et exports ne révèlent que le périmètre autorisé.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK employés || school_id | UUID | Oui | FK || profile_id | UUID | Non | FK si compte utilisateur || full_name | text | Oui | Identité || job_title | text | Oui | Fonction || contract_start | date | Oui | Début contrat || contract_end | date | Non | Fin contrat || leave_status | text | Non | Statut congé courant |
+
+**Objectif métier :** RH (employés, contrats, congés, paie) ; séparation dossier/contrat/congé/paie ; soldes de congés recalculés server-side.
+
+**Table :** `hr_employees_contracts_leaves` `[EXISTANT]` (entité composite ; sous-contrats hr_contracts, hr_leaves, hr_payroll `[CIBLE]`).
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | PK employés | PK |
+| 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
+| 3 | profile_id | UUID | Non | — | si compte utilisateur | FK → profiles.id |
+| 4 | full_name | text | Oui | — | identité | — |
+| 5 | job_title | text | Oui | — | fonction | — |
+| 6 | contract_start | date | Oui | — | début contrat | — |
+| 7 | contract_end | date | Non | — | fin contrat ≥ début | — |
+| 8 | leave_status | text | Non | — | statut congé courant | — |
+| 9 | status | text | Oui | 'active' | enum active/suspended | — |
+| 10 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** school_id → schools.id (N:1) ; profile_id → profiles.id (N:1, optionnel). hr_employees 1:N hr_contracts, 1:N hr_leaves, 1:N hr_payroll.
+
+**Règles d'unicité :** (school_id, full_name, contract_start) unique.
+
+**Validations métier :** séparation dossier/contrat/congé/paie ; soldes de congés recalculés server-side ; bulletins et exports ne révèlent que le périmètre autorisé.
+
+**Statuts autorisés :** active, suspended (employé) ; demandé/validé/soldé (congé).
+
+**Transitions autorisées :** active→suspended, suspended→active ; congé demandé→validé→soldé. **Transitions interdites :** modification d'un congé soldé.
+
+**Cycle de vie :** actif/suspendu ; congé demandé→validé→soldé.
+
+**Création et modification :** création par hr ; validation congé par director ; paie par finance.
+
+**Archivage et suppression :** suspension ; suppression interdite si historique paie.
+
+**Isolation établissement et groupe :** RLS par school_id ; employé voit son propre dossier.
+
+**Rôles autorisés :** hr (dossiers/congés), director (validation), finance (paie), employé (propre) — refus par défaut.
+
+**Permissions CRUD :** read (hr, director, finance ; employé propre) ; create/update (hr) ; validate leave (director) ; payroll (finance) ; delete (interdit si historique).
+
+**Traçabilité :** audit_logs sur create/validate/payroll (acteur, employé, date).
+
+**Écrans consommateurs :** BP-SCH-041..047 (RH), BP-GRP-005 (RH groupe).
+
+**Circuits associés :** CIRC-15 (RH congés).
+
+**Tests positifs :** créer un dossier employé ; enregistrer un contrat ; demander un congé ; le director le valide ; la finance paie.
+
+**Tests négatifs :** modifier un congé soldé → refus « Congé soldé : modification interdite » ; un employé accède au dossier d'un autre → refus RLS.
+
+**Tests d'isolation :** un employé accède à la paie d'un autre → refus RLS ; un hr d'une autre école → refus RLS.
+
 #### 17.2.41 school_documents
 - **Libellé :** Documents et pièces- **Relations :** school_id/groupe selon le document ; owner_user_id- **Cycle de vie :** brouillon → déposé → validé/archivé- **Permissions :** secretary, teacher (propres dépôts), school_admin, finance selon type — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-019, BP-PRT-009, BP-PAR-014- **Règles métier :** Type, taille et virus-scan selon politique de stockage ; document validé immuable (nouvelle version) ; accès par lien signé de courte durée.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || school_id | UUID | Non | FK nullable si document groupe || owner_user_id | UUID | Oui | FK || kind | text | Oui | Type documentaire || storage_path | text | Oui | Chemin objet || status | text | Oui | draft/filed/validated/archived |
 #### 17.2.42 saas_agreements_subscriptions_invoices
