@@ -37019,11 +37019,169 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 **Tests d'isolation :** un parent accède à l'assiduité d'un autre enfant → refus RLS.
 
 #### 17.2.29 discipline_incidents
-- **Libellé :** Incidents et sanctions- **Relations :** student_id, class_id ; reporter → profiles- **Cycle de vie :** ouvert → en instruction → clos- **Permissions :** surveillant, surveillant_general, director ; parent (lecture enfant, recours) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-018, BP-PAR-008, BP-STU-011- **Règles métier :** Sanction et recours tracés séparément ; aucune suppression destructive ; confidentialité renforcée.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || student_id | UUID | Oui | FK || incident_at | timestamptz | Oui | Horodatage || description | text | Oui | Faits || sanction | text | Non | Sanction éventuelle || status | text | Oui | open/investigating/closed || appeal | text | Non | Recours parent |
+
+**Objectif métier :** Incidents disciplinaires et sanctions ; suivi de la vie scolaire avec recours parent ; confidentialité renforcée.
+
+**Table :** `discipline_incidents` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
+| 3 | student_id | UUID | Oui | — | NOT NULL | FK → students.id |
+| 4 | incident_at | timestamptz | Oui | now() | horodatage | — |
+| 5 | description | text | Oui | — | 10-2000 caractères | — |
+| 6 | sanction | text | Non | — | sanction éventuelle | — |
+| 7 | status | text | Oui | 'open' | enum open/investigating/closed | — |
+| 8 | appeal | text | Non | — | recours parent | — |
+| 9 | reported_by | UUID | Oui | — | déclarant | FK → profiles.id |
+| 10 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** student_id → students.id (N:1) ; reported_by → profiles.id (N:1). discipline_incidents N:1 students.
+
+**Règles d'unicité :** (student_id, incident_at) unique.
+
+**Validations métier :** sanction et recours tracés séparément ; aucune suppression destructive ; confidentialité renforcée.
+
+**Statuts autorisés :** open, investigating, closed.
+
+**Transitions autorisées :** open→investigating, investigating→closed. **Transitions interdites :** closed→open (réouverture = nouvel incident).
+
+**Cycle de vie :** ouvert → en instruction → clos.
+
+**Création et modification :** création par surveillant/surveillant_general/director ; instruction ; clôture par surveillant_general.
+
+**Archivage et suppression :** aucune suppression destructive ; clôture avec motif.
+
+**Isolation établissement et groupe :** RLS par school_id ; parent voit les incidents de son enfant (recours).
+
+**Rôles autorisés :** surveillant, surveillant_general, director ; parent (lecture enfant, recours) — refus par défaut.
+
+**Permissions CRUD :** read (surveillant, surveillant_general, director ; parent enfant) ; create (surveillant, surveillant_general) ; update (surveillant_general) ; delete (interdit).
+
+**Traçabilité :** audit_logs sur create/update/close (acteur, élève, date).
+
+**Écrans consommateurs :** BP-SCH-018 (Discipline et vie scolaire), BP-PAR-008 (Discipline enfant), BP-STU-011 (Discipline élève).
+
+**Circuits associés :** CIRC-10 (discipline).
+
+**Tests positifs :** enregistrer un incident (indiscipline) ; l'instruire ; le clôturer avec sanction ; le parent exerce un recours.
+
+**Tests négatifs :** supprimer un incident clos → refus « Aucune suppression destructive » ; un parent modifie un incident → refus RLS.
+
+**Tests d'isolation :** un parent accède aux incidents d'un autre enfant → refus RLS.
+
 #### 17.2.30 fee_structures
-- **Libellé :** Grilles tarifaires et frais- **Relations :** school_id ; academic_year_id- **Cycle de vie :** brouillon → active → remplacée- **Permissions :** finance, director, owner, school_admin — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-020, BP-PAR-009- **Règles métier :** Montants en centimes dans les écritures ; grille active unique par périmètre tarifaire ; fratrie/remises tracées comme lignes de calcul, pas comme retouches de factures.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || school_id | UUID | Oui | FK || label | text | Oui | Grille || amount_cents | int | Oui | ≥ 0 || periodicity | text | Oui | annual/term/monthly || status | text | Oui | draft/active/replaced |
+
+**Objectif métier :** Grilles tarifaires et frais scolaires par niveau et catégorie ; socle de la facturation scolaire (montants en centimes).
+
+**Table :** `fee_structures` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
+| 3 | academic_year_id | UUID | Oui | — | NOT NULL | FK → academic_years.id |
+| 4 | label | text | Oui | — | 2-120 caractères | — |
+| 5 | category | text | Oui | — | enum Scolarité/Inscription/Transport/Cantine/Activités/Autre | — |
+| 6 | level_id | UUID | Non | — | niveau optionnel | FK → school_levels.id |
+| 7 | amount_cents | int | Oui | — | ≥ 0 | — |
+| 8 | periodicity | text | Oui | 'annual' | enum annual/term/monthly/unique | — |
+| 9 | status | text | Oui | 'draft' | enum draft/active/replaced | — |
+| 10 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** school_id → schools.id (N:1) ; academic_year_id → academic_years.id (N:1) ; level_id → school_levels.id (N:1, optionnel). fee_structures 1:N school_invoices.
+
+**Règles d'unicité :** (school_id, academic_year_id, category, level_id) unique.
+
+**Validations métier :** montants en centimes dans les écritures ; grille active unique par périmètre tarifaire ; fratrie/remises tracées comme lignes de calcul, pas comme retouches de factures.
+
+**Statuts autorisés :** draft, active, replaced.
+
+**Transitions autorisées :** draft→active, active→replaced. **Transitions interdites :** replaced→active.
+
+**Cycle de vie :** brouillon → active → remplacée.
+
+**Création et modification :** création par finance/director/owner/school_admin ; modification en draft.
+
+**Archivage et suppression :** remplacement (status=replaced) ; suppression interdite si factures associées.
+
+**Isolation établissement et groupe :** RLS par school_id.
+
+**Rôles autorisés :** finance, director, owner, school_admin — refus par défaut.
+
+**Permissions CRUD :** read (finance, director, owner, school_admin) ; create/update (finance, director, owner, school_admin) ; delete (interdit si factures).
+
+**Traçabilité :** audit_logs sur create/update/replace (acteur, grille, montant).
+
+**Écrans consommateurs :** BP-SCH-020 (Tarifs et frais scolaires), BP-PAR-009 (Finance et factures famille).
+
+**Circuits associés :** CIRC-11 (facturation).
+
+**Tests positifs :** créer une grille de frais de scolarité annuelle 150000 centimes ; l'activer ; l'utiliser dans une facture.
+
+**Tests négatifs :** créer une grille avec catégorie+nicveau+année en doublon → refus « Une grille existe déjà pour ce périmètre » ; montant < 0 → refus « Le montant doit être positif ».
+
+**Tests d'isolation :** accès aux grilles d'une autre école → refus RLS.
+
 #### 17.2.31 cash_sessions
-- **Libellé :** Sessions de caisse- **Relations :** school_id ; opened_by → profiles- **Cycle de vie :** ouverte → fermée → rapprochée- **Permissions :** finance (écriture), caissier affecté, director/owner (validation) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-023- **Règles métier :** Ouverture/fermeture tracées ; écart de clôture explicite ; aucune écriture sur session fermée non rapprochée sans régularisation.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || school_id | UUID | Oui | FK || opened_by | UUID | Oui | FK || opening_balance_cents | int | Oui | ≥ 0 || closing_balance_cents | int | Non | Solde déclaré || status | text | Oui | open/closed/reconciled |
+
+**Objectif métier :** Sessions de caisse ; ouverture/fermeture tracées, écart de clôture explicite ; rapprochement.
+
+**Table :** `cash_sessions` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
+| 3 | opened_by | UUID | Oui | — | opening | FK → profiles.id |
+| 4 | opening_balance_cents | int | Oui | — | ≥ 0 | — |
+| 5 | closing_balance_cents | int | Non | — | solde déclaré | — |
+| 6 | status | text | Oui | 'open' | enum open/closed/reconciled | — |
+| 7 | opened_at | timestamptz | Oui | now() | — | — |
+| 8 | closed_at | timestamptz | Non | — | fermeture | — |
+| 9 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** school_id → schools.id (N:1) ; opened_by → profiles.id (N:1). cash_sessions 1:N school_payments (encaissements de la session).
+
+**Règles d'unicité :** une seule session 'open' par caisse et par période.
+
+**Validations métier :** ouverture/fermeture tracées ; écart de clôture explicite ; aucune écriture sur session fermée non rapprochée sans régularisation.
+
+**Statuts autorisés :** open, closed, reconciled.
+
+**Transitions autorisées :** open→closed, closed→reconciled. **Transitions interdites :** reconciled→open.
+
+**Cycle de vie :** ouverte → fermée → rapprochée.
+
+**Création et modification :** ouverture par finance/caissier affecté ; fermeture par finance ; rapprochement par director/owner.
+
+**Archivage et suppression :** suppression interdite (traçabilité) ; rapprochement avec écart explicite.
+
+**Isolation établissement et groupe :** RLS par school_id.
+
+**Rôles autorisés :** finance (écriture), caissier affecté, director/owner (validation) — refus par défaut.
+
+**Permissions CRUD :** read (finance, caissier, director, owner) ; create/open (finance, caissier) ; close (finance) ; reconcile (director, owner) ; delete (interdit).
+
+**Traçabilité :** audit_logs sur open/close/reconcile (acteur, session, soldes).
+
+**Écrans consommateurs :** BP-SCH-023 (Caisses).
+
+**Circuits associés :** CIRC-11 (facturation, encaissements).
+
+**Tests positifs :** ouvrir une caisse avec solde 10000 centimes ; enregistrer des encaissements ; la fermer ; la rapprocher.
+
+**Tests négatifs :** enregistrer un encaissement sur session fermée non rapprochée → refus « Session fermée : régularisation requise » ; écart de clôture non explicité → refus « L'écart de clôture doit être explicité ».
+
+**Tests d'isolation :** accès aux caisses d'une autre école → refus RLS.
+
 #### 17.2.32 school_expenses
 - **Libellé :** Dépenses- **Relations :** school_id ; budget_id optionnel ; requested_by, validated_by- **Cycle de vie :** demandée → validée → payée / rejetée- **Permissions :** finance, director, owner (validation selon seuils section 14) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-024, BP-SCH-025- **Règles métier :** Séparation demandeur/validateur configurable ; justificatif obligatoire au-delà du seuil configuré.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || school_id | UUID | Oui | FK || label | text | Oui | Objet || amount_cents | int | Oui | > 0 || requested_by | UUID | Oui | FK || validated_by | UUID | Non | FK, ≠ demandeur si séparation active || status | text | Oui | requested/validated/paid/rejected |
 #### 17.2.33 admissions_applications
