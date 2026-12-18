@@ -3462,7 +3462,7 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 
 **18 Périmètre des données modifiables :** Présences, notes, devoirs, contenus pédagogiques des classes affectées.
 
-**19 Inventaire exhaustif des pages :** `/portal/teacher`, `/portal/teacher/agenda`, `/portal/teacher/agenda`, `/portal/teacher/attendance`, `/portal/teacher/homework`, `/portal/teacher/grades`, `/portal/teacher/messages`, `/portal/teacher/resources`, `/portal/teacher/documents`, `/portal/teacher/profile`.
+**19 Inventaire exhaustif des pages :** `/portal/teacher`, `/portal/teacher/agenda`, `/portal/teacher/attendance`, `/portal/teacher/homework`, `/portal/teacher/grades`, `/portal/teacher/messages`, `/portal/teacher/resources`, `/portal/teacher/documents`, `/portal/teacher/profile`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Agenda, présences, notes, devoirs, messages, ressources.
 
