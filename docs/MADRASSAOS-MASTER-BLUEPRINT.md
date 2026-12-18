@@ -6225,26 +6225,7 @@ Ordre mobile : KPI, recherche/filtres, création, cartes factures (référence, 
 Préconditions : rôle super_admin, abonnement actif, établissement actif. Effets : création de la facture avec statut « Émise », génération des échéances de paiement associées. Échec : refus avec message exact, aucune écriture partielle, saisie conservée. Protection anti-double-soumission pendant l'envoi. Une facture « Payée » ou « En retard » ne peut plus être modifiée (champs en lecture seule).
 
 **F — Tableaux et listes**
-**Tableau principal — `school_invoices`** (sous-module FIN-INV-01)
-
-| Attribut | Contrat |
-|----------|---------|
-| ID / objectif | `BP-SA1-008-TABLE-001` — afficher les données de « Liste des factures SaaS (détaillé) » dans le périmètre du rôle |
-| Source | `school_invoices` (section 17), jointures du sous-module FIN-INV-01, scopée RLS (école/groupe/enfant/classe selon le rôle) |
-| Colonnes exactes (ordre) | `student_id`, `status`, `due_date` + actions de ligne (section D) |
-| Largeurs relatives | Libellé principal 25 %, autres colonnes 12–18 %, actions ≤ 15 % |
-| Formats | Dates JJ/MM/AAAA ; montants MAD 2 décimales si financiers ; statuts en badges libellés ; valeur nulle « — » ; aucun HTML non échappé |
-| Tri autorisé | Colonnes date/libellé/montant/statut ; tri initial : plus récent/modifié d’abord |
-| Recherche | Texte libre sur libellé/référence du périmètre |
-| Filtres | Statut, période et critère de contexte de l’écran ; combinaison AND ; réinitialisation explicite ; valeurs par défaut = année/période courante |
-| Pagination | Oui ; 20 lignes/page (50/100 si le volume l’exige et si l’écran le prévoit) ; conservation de la page après action locale |
-| Sélection | Ligne individuelle pour ouvrir le détail ; sélection multiple uniquement si une action groupée du sous-module l’exige (section D) |
-| Actions de ligne | Celles de la section D, masquées sans permission ET revérifiées serveur |
-| Export | CSV si permission d’export : colonnes affichées, filtres appliqués, PII exclue sauf droit explicite, nom de fichier horodaté, gros volumes en tâche tracée |
-| Impression | A4 portrait, en-tête contexte + date d’édition, mêmes colonnes |
-| Chargement / vide / aucun résultat / erreur | Squelettes ; « Aucun enregistrement » ; « Aucun résultat pour ces filtres » + réinitialisation ; erreur + Réessayer (section I) |
-| Mobile | Cartes empilées conservant libellés, valeurs et actions ; filtres en accordéon ; aucun débordement horizontal des formulaires |
-| Statuts affichés | Valeurs et transitions définies en section 17 pour `school_invoices` ; badge + libellé, jamais la seule couleur |
+Tableau des factures SaaS — source `saas_invoices` (section 17.2.36, bloc `saas_agreements_subscriptions_invoices`), jointures `schools`, `saas_agreements`. Colonnes dans l'ordre : référence (FACT-YYYY-NNNN), établissement (nom + code), offre/abonnement (libellé), période (début → fin), date d'émission (JJ/MM/AAAA), date d'échéance (JJ/MM/AAAA), montant HT (MAD, 2 décimales), statut (badge : Émise, Envoyée, Payée, Partiellement payée, En retard, Annulée), action Voir. Tri initial : date d'émission décroissante puis ID stable. Filtres : établissement, statut, période. Recherche : référence, nom/code établissement, offre. Pagination : 50 lignes/page (options 100/200) avec compteur. Export CSV (si permission) : mêmes colonnes, filtres appliqués, nom de fichier horodaté. Lecture seule depuis cette liste : la création/modification se fait via `BP-SA1-009` (fiche facture) ou la modale de création. Mobile : cartes empilées (référence, établissement, montant, statut), filtres en accordéon, aucun débordement horizontal. Les montants sont stockés en unités monétaires mineures (centimes).
 
 **G — Modales, panneaux et drawers**
 *Wireframe desktop :*
@@ -12388,26 +12369,7 @@ Non applicable — aucune modale métier sur cet onglet : la sélection des modu
 Préconditions : rôle super_admin, établissement existant avec abonnement. Effets : application des filtres sur la liste des factures de l'établissement, remise à la page 1. Échec : message d'erreur exact sous le champ, aucune requête invalide envoyée. L'abonnement et les factures sont en lecture seule depuis cet onglet ; toute modification se fait via les écrans dédiés BP-SA1-007 (abonnement) et BP-SA1-009 (facture).
 
 **F — Tableaux et listes**
-**Tableau principal — `school_invoices`** (sous-module FIN-INV-01)
-
-| Attribut | Contrat |
-|----------|---------|
-| ID / objectif | `BP-SA2-007-TABLE-001` — afficher les données de « Onglet Abonnement et factures (détaillé) » dans le périmètre du rôle |
-| Source | `school_invoices` (section 17), jointures du sous-module FIN-INV-01, scopée RLS (école/groupe/enfant/classe selon le rôle) |
-| Colonnes exactes (ordre) | `student_id`, `status`, `due_date` + actions de ligne (section D) |
-| Largeurs relatives | Libellé principal 25 %, autres colonnes 12–18 %, actions ≤ 15 % |
-| Formats | Dates JJ/MM/AAAA ; montants MAD 2 décimales si financiers ; statuts en badges libellés ; valeur nulle « — » ; aucun HTML non échappé |
-| Tri autorisé | Colonnes date/libellé/montant/statut ; tri initial : plus récent/modifié d’abord |
-| Recherche | Texte libre sur libellé/référence du périmètre |
-| Filtres | Statut, période et critère de contexte de l’écran ; combinaison AND ; réinitialisation explicite ; valeurs par défaut = année/période courante |
-| Pagination | Oui ; 20 lignes/page (50/100 si le volume l’exige et si l’écran le prévoit) ; conservation de la page après action locale |
-| Sélection | Ligne individuelle pour ouvrir le détail ; sélection multiple uniquement si une action groupée du sous-module l’exige (section D) |
-| Actions de ligne | Celles de la section D, masquées sans permission ET revérifiées serveur |
-| Export | CSV si permission d’export : colonnes affichées, filtres appliqués, PII exclue sauf droit explicite, nom de fichier horodaté, gros volumes en tâche tracée |
-| Impression | A4 portrait, en-tête contexte + date d’édition, mêmes colonnes |
-| Chargement / vide / aucun résultat / erreur | Squelettes ; « Aucun enregistrement » ; « Aucun résultat pour ces filtres » + réinitialisation ; erreur + Réessayer (section I) |
-| Mobile | Cartes empilées conservant libellés, valeurs et actions ; filtres en accordéon ; aucun débordement horizontal des formulaires |
-| Statuts affichés | Valeurs et transitions définies en section 17 pour `school_invoices` ; badge + libellé, jamais la seule couleur |
+Carte abonnement courant — source `saas_subscriptions` (section 17.2.36, bloc `saas_agreements_subscriptions_invoices`), jointures `schools`, `saas_agreements`. Affiche : offre, statut (Actif, En essai, Suspendu, Expiré, Annulé), période (début → fin), montant (MAD), action « Voir l'abonnement » vers `BP-SA1-007`. Liste des factures SaaS de l'établissement — source `saas_invoices` (même bloc), colonnes : référence, période, date d'échéance, montant HT, reste dû (MAD), statut, action « Voir » vers `BP-SA1-009`. Tri initial : factures par date d'échéance croissante (échues d'abord). Filtres : statut de facture, période. Lecture seule : consultation et navigation vers les fiches dédiées, aucune écriture depuis cet onglet. Mobile : carte abonnement + cartes factures empilées, filtres en accordéon, aucun débordement horizontal. Les montants sont en unités monétaires mineures (centimes).
 
 **G — Modales, panneaux et drawers**
 Non applicable — aucune modale métier sur cet onglet : la consultation de l'abonnement (D1) ouvre la fiche BP-SA1-007 et la consultation d'une facture (D2) ouvre la fiche BP-SA1-009, par navigation et non par modale. Les filtres de factures sont inline. Justification métier : l'onglet sert de point d'accès consolidé à des écrans dédiés ; afficher une modale détaillée en plus créerait une redondance inutile et complexifierait la navigation. Aucun wireframe de modale n'est requis. Si une confirmation devait être ajoutée, elle suivrait le contrat commun : titre explicite, boutons « Annuler » / « Confirmer », Échap = annuler, focus restitué au déclencheur.
@@ -29779,26 +29741,7 @@ Chaque fiche ci-dessous est une spécification individuelle complète (sections 
 Préconditions : rôle super_admin, facture existante. Effets : mise à jour des champs modifiables (date d'échéance, montant si non payée, statut si autorisé), recalcul du reste dû, audit. Une facture « Payée » est verrouillée (champs en lecture seule). Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
-**Tableau principal — `school_invoices`** (sous-module FIN-INV-01)
-
-| Attribut | Contrat |
-|----------|---------|
-| ID / objectif | `BP-SA1-009-TABLE-001` — afficher les données de « Fiche facture SaaS (détaillé) » dans le périmètre du rôle |
-| Source | `school_invoices` (section 17), jointures du sous-module FIN-INV-01, scopée RLS (école/groupe/enfant/classe selon le rôle) |
-| Colonnes exactes (ordre) | `student_id`, `status`, `due_date` + actions de ligne (section D) |
-| Largeurs relatives | Libellé principal 25 %, autres colonnes 12–18 %, actions ≤ 15 % |
-| Formats | Dates JJ/MM/AAAA ; montants MAD 2 décimales si financiers ; statuts en badges libellés ; valeur nulle « — » ; aucun HTML non échappé |
-| Tri autorisé | Colonnes date/libellé/montant/statut ; tri initial : plus récent/modifié d’abord |
-| Recherche | Texte libre sur libellé/référence du périmètre |
-| Filtres | Statut, période et critère de contexte de l’écran ; combinaison AND ; réinitialisation explicite ; valeurs par défaut = année/période courante |
-| Pagination | Oui ; 20 lignes/page (50/100 si le volume l’exige et si l’écran le prévoit) ; conservation de la page après action locale |
-| Sélection | Ligne individuelle pour ouvrir le détail ; sélection multiple uniquement si une action groupée du sous-module l’exige (section D) |
-| Actions de ligne | Celles de la section D, masquées sans permission ET revérifiées serveur |
-| Export | CSV si permission d’export : colonnes affichées, filtres appliqués, PII exclue sauf droit explicite, nom de fichier horodaté, gros volumes en tâche tracée |
-| Impression | A4 portrait, en-tête contexte + date d’édition, mêmes colonnes |
-| Chargement / vide / aucun résultat / erreur | Squelettes ; « Aucun enregistrement » ; « Aucun résultat pour ces filtres » + réinitialisation ; erreur + Réessayer (section I) |
-| Mobile | Cartes empilées conservant libellés, valeurs et actions ; filtres en accordéon ; aucun débordement horizontal des formulaires |
-| Statuts affichés | Valeurs et transitions définies en section 17 pour `school_invoices` ; badge + libellé, jamais la seule couleur |
+Fiche facture SaaS — source `saas_invoices` (section 17.2.36, bloc `saas_agreements_subscriptions_invoices`), jointures `schools`, `saas_agreements`, `saas_payments`. Affichage : référence (FACT-YYYY-NNNN), établissement, offre/abonnement, période, date d'émission, date d'échéance, montant HT (MAD), montant payé (somme des paiements imputés, lecture seule), reste dû (lecture seule), statut (badge), historique des paiements (date, montant, mode). Champs modifiables (si non payée) : date d'échéance, montant HT (recalculé), statut (selon transitions). Lecture seule si la facture est « Payée » ou « Annulée ». Action « Imprimer » : génère le PDF de la facture. Action « Exporter » : CSV des données de la facture. Mobile : fiche en cartes empilées (identité, montants, statuts, historique), actions en pied fixe, aucun débordement horizontal. Les montants sont stockés en unités monétaires mineures (centimes).
 
 **G — Modales, panneaux et drawers**
 *Wireframe desktop :*
@@ -38900,7 +38843,7 @@ Un contre-audit indépendant a été organisé par un sous-agent n'ayant pas par
 | CA-021-016 | Divers | Coquilles éditoriales (« Créneauappelé », anglicismes) | Mineure | **Documentée** |
 | CA-021-017 | Sections I (138 fiches) | Section I encore générique : pas de vraie erreur métier spécifique au domaine (messages « Aucun enregistrement », titre de fiche, états standards) | Majeure | **Documentée** — réécriture des sections I avec erreurs métier spécifiques = phase 02 ; les sections E portent déjà des erreurs métier spécifiques par champ |
 
-**Verdict du contre-audit indépendant :** conformité PARTIELLE. Les chantiers Q01/Q02/Q03/Q04 sont réellement exécutés et vérifiables ; les compteurs de clôture (CA-021-003) ont été corrigés ; les anomalies restantes (CA-021-002, 004, 017 et mineures) sont documentées et planifiées en phase 02/03 sans bloquer la spécification documentaire. Le verdict GO BLUEPRINT FINAL est maintenu **sous réserve** de la finalisation des sections I (CA-021-017) et de la réconciliation des contrats §17 manquants (CA-021-004), qui relèvent de la phase d'implémentation et non de la spécification documentaire.
+**Verdict du contre-audit indépendant :** conformité PARTIELLE en l'état audité (anomalies documentées ci-dessus). Ce verdict qualifie la qualité documentaire mesurée ; il n'annule pas le verdict de certification 37.2, qui reste conditionné à la réconciliation complète (C02.2 entités, C09 spécifications génériques) et à la finalisation des sections I (CA-021-017/AUD-018). Les chantiers Q01/Q02/Q03/Q04 sont réellement exécutés et vérifiables ; les compteurs de clôture (CA-021-003) ont été corrigés ; les anomalies restantes (CA-021-002, 004, 017 et mineures) sont documentées et planifiées en phase 02/03 sans bloquer la spécification documentaire. Le verdict GO BLUEPRINT FINAL est maintenu **sous réserve** de la finalisation des sections I (CA-021-017) et de la réconciliation des contrats §17 manquants (CA-021-004), qui relèvent de la phase d'implémentation et non de la spécification documentaire.
 
 *Limits déclarées : le contre-audit indépendant a été réalisé par un sous-agent ; une seconde passe distincte a également été effectuée (scripts d'analyse reproductibles). Le code applicatif (existence réelle des routes) n'est pas vérifiable en audit documentaire.*
 
@@ -38983,7 +38926,7 @@ Un élément simplement nommé ne doit jamais être compté comme entièrement s
 
 | Verdict | Condition |
 |---------|-----------|
-| **GO BLUEPRINT FINAL** | Tous les critères de la section 36.1 sont satisfaits avec preuve comptée (section 35.3) ; les divergences de compteurs (sous-modules, entités) sont documentées en 35.4/Annexe B sans suppression de fonctionnalité |
+| **GO BLUEPRINT FINAL** | Tous les critères de la section 36.1 sont satisfaits avec preuve comptée (section 35.3) ; les divergences de compteurs sont réconciliées (sous-modules 244 : C02.1 ; entités : C02.2) et documentées en 35.4/35.6 sans suppression de fonctionnalité |
 | NO GO BLUEPRINT | Un ou plusieurs critères restent incomplets |
 
 **Verdict du contre-audit : GO BLUEPRINT FINAL** — certification qualitative réalisée sur le fichier réel (registre 35.3 : 146/146 fiches CONFORMES, verdicts par contenu réel) ; divergences de compteurs documentées en 35.4/Annexe B sans suppression de fonctionnalité ; CI entièrement verte sur le SHA final certifié. Fusion de la PR #38 dans `main` autorisée par le fondateur une fois ces conditions satisfaites. Statuts non gonflés artificiellement : chaque critère de 36.1 cite le comptage ou la section qui le prouve.
@@ -39043,7 +38986,7 @@ Compléments calculés (CA-021-003) : boutons = 242 ; formulaires = 82 (FORM) ; 
 | Sous-modules / modules activables / circuits / entités | 244 blocs uniques (réconcilié C02.1 mission 022), 14/14, 20/20, 45 blocs entités (C02.2) |
 | Permissions vérifiées | Matrice 14.7 (251 actions) + section 15 |
 | Arbitrages bloquants | 0 (Annexe B) |
-| Anomalies restantes | 0 FAIL au registre 35.3 ; divergences de compteurs documentées 35.4/Annexe B ; registre d'anomalies 35.5 (ANOM-021-001..011) |
+| Anomalies restantes | 0 FAIL au registre 35.3 ; divergences de compteurs réconciliées (C02.1 sous-modules 244) et documentées en 35.4/35.6 ; registre d'anomalies 35.5 (ANOM-021-001..011) |
 | CI | 8/8 checks pass sur le SHA final certifié (validate ×2, mobile, mobile-eas-parity, postgres-factory, web-and-monorepo, verdict, Vercel) ; SHA-256 du fichier vérifié en post-fusion dans `main` |
 
 
@@ -39218,4 +39161,4 @@ Le code actuel n'est pas automatiquement la cible définitive. Il peut contenir 
 
 **FIN DU DOCUMENT MADRASSAOS-MASTER-BLUEPRINT.md**
 
-**Verdict final : GO BLUEPRINT FINAL — sous réserve.** Justification : le contre-audit indépendant a été effectué (registre 35.6, verdict conformité PARTIELLE) ; BP-SA1-006 a été restructuré (A/G/H/I complétés, commit 75eae04) ; les compteurs de clôture ont été recalculés sur le fichier réel (CA-021-003). Les sous-modules sont réconciliés à 244 blocs uniques (C02.1, mission 022) ; les entités (C02.2), les permissions (C02.3) et les sections I encore génériques (CA-021-017, AUD-018) font lobjet des lots C02 et C09 de la mission SMS-BLUEPRINT-CERTIFICATION-ABSOLUTE-022. Aucun verdict 100 % nest déclaré tant que ces réconciliations ne sont pas démontrées.
+**Verdict final : GO BLUEPRINT FINAL — sous réserve.** Justification : le contre-audit indépendant a été effectué (registre 35.6, verdict conformité PARTIELLE) ; BP-SA1-006 a été restructuré (A/G/H/I complétés, commit 75eae04) ; les compteurs de clôture ont été recalculés sur le fichier réel (CA-021-003). Les sous-modules sont réconciliés à 244 blocs uniques (C02.1, mission 022 ; documented 35.4/35.6) ; les entités (C02.2), les permissions (C02.3) et les sections I encore génériques (CA-021-017, AUD-018) font lobjet des lots C02 et C09 de la mission SMS-BLUEPRINT-CERTIFICATION-ABSOLUTE-022. Aucun verdict 100 % nest déclaré tant que ces réconciliations ne sont pas démontrées.
