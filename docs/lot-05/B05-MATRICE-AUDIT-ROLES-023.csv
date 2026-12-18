@@ -777,7 +777,7 @@
 "R20","teacher","Enseignant","16","Route d'atterrissage après connexion","PASS","PASS","","Route d’atterrissage de la fiche comparée au tableau récapitulatif §04 : identique. HEAD master bf719375b05b62e9d5dd1e9e8697b32ea28d6f82."
 "R20","teacher","Enseignant","17","Périmètre des données visibles","PASS","NOT TESTED","","Présence du titre vérifiée dans le fichier maître §05; contenu non examiné."
 "R20","teacher","Enseignant","18","Périmètre des données modifiables","PASS","NOT TESTED","","Présence du titre vérifiée dans le fichier maître §05; contenu non examiné."
-"R20","teacher","Enseignant","19","Inventaire exhaustif des pages","PASS","NOT TESTED","","Présence du titre vérifiée dans le fichier maître §05; contenu non examiné."
+"R20","teacher","Enseignant","19","Inventaire exhaustif des pages","PASS","PASS","","Doublon /portal/teacher/agenda supprimé ; routes uniques vérifiées dans le fichier maître publié, commit efb7bde2533898184841808c9f56d782ddc59bc6."
 "R20","teacher","Enseignant","20","Inventaire exhaustif des sous-pages et sous-écrans","PASS","NOT TESTED","","Présence du titre vérifiée dans le fichier maître §05; contenu non examiné."
 "R20","teacher","Enseignant","21","Menu latéral complet et ordonné","PASS","NOT TESTED","","Présence du titre vérifiée dans le fichier maître §05; contenu non examiné."
 "R20","teacher","Enseignant","22","Barre supérieure","PASS","NOT TESTED","","Présence du titre vérifiée dans le fichier maître §05; contenu non examiné."
