@@ -494,7 +494,7 @@
 "R13","school_admin","Administrateur d'établissement","13","Conditions d'activation","PASS","NOT TESTED","","Présence du titre vérifiée dans le fichier maître §05; contenu non examiné."
 "R13","school_admin","Administrateur d'établissement","14","Conditions de suspension","PASS","NOT TESTED","","Présence du titre vérifiée dans le fichier maître §05; contenu non examiné."
 "R13","school_admin","Administrateur d'établissement","15","Conditions de révocation","PASS","NOT TESTED","","Présence du titre vérifiée dans le fichier maître §05; contenu non examiné."
-"R13","school_admin","Administrateur d'établissement","16","Route d'atterrissage après connexion","PASS","FAIL","B05-R13-S16","Route §04 = /school/workspace, fiche R13 §05.16 = /school/governance; arbitrage/clarification requis, aucune route choisie."
+"R13","school_admin","Administrateur d'établissement","16","Route d'atterrissage après connexion","PASS","PASS","B05-R13-S16","Résolu : section §04 et seed canonique public.school_roles (migration 20261207000001_lot03_rbac_roles_delegations.sql) fixent /school/workspace ; fiche R13 §05.16 alignée."
 "R13","school_admin","Administrateur d'établissement","17","Périmètre des données visibles","PASS","NOT TESTED","","Présence du titre vérifiée dans le fichier maître §05; contenu non examiné."
 "R13","school_admin","Administrateur d'établissement","18","Périmètre des données modifiables","PASS","NOT TESTED","","Présence du titre vérifiée dans le fichier maître §05; contenu non examiné."
 "R13","school_admin","Administrateur d'établissement","19","Inventaire exhaustif des pages","PASS","NOT TESTED","","Présence du titre vérifiée dans le fichier maître §05; contenu non examiné."
