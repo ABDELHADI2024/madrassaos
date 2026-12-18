@@ -36692,11 +36692,169 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 **Tests d'isolation :** un parent accède à l'emploi du temps d'un autre enfant → refus RLS.
 
 #### 17.2.23 evaluations
-- **Libellé :** Évaluations- **Relations :** class_id, subject_id, teacher_id ; academic_year_id- **Cycle de vie :** brouillon → ouverte → clôturée → publiée- **Permissions :** teacher (saisie propre), pedagogic_director/director (validation/publication) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-005, BP-PRT-006, BP-STU-007- **Règles métier :** Barème explicite ; période fermée = saisie impossible ; publication distincte de la saisie.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || school_id | UUID | Oui | FK || class_id | UUID | Oui | FK || subject_id | UUID | Oui | FK || teacher_id | UUID | Oui | FK || title | text | Oui | Libellé || evaluation_date | date | Oui | Date || max_score | numeric | Oui | > 0 || coefficient | numeric | Oui | > 0 || status | text | Oui | draft/open/closed/published |
+
+**Objectif métier :** Évaluations (contrôles continus, devoirs surveillés) par classe, matière et période ; planifie la saisie des notes et leur publication.
+
+**Table :** `evaluations` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
+| 3 | class_id | UUID | Oui | — | NOT NULL | FK → school_classes.id |
+| 4 | subject_id | UUID | Oui | — | NOT NULL | FK → school_subjects.id |
+| 5 | teacher_id | UUID | Oui | — | enseignant affecté | FK → profiles.id |
+| 6 | title | text | Oui | — | 4-160 caractères | — |
+| 7 | evaluation_date | date | Oui | — | ≤ aujourd'hui | — |
+| 8 | max_score | numeric | Oui | 20 | > 0 | — |
+| 9 | coefficient | numeric | Oui | 1.0 | > 0 | — |
+| 10 | status | text | Oui | 'draft' | enum draft/open/closed/published | — |
+| 11 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** class_id → school_classes.id (N:1) ; subject_id → school_subjects.id (N:1) ; teacher_id → profiles.id (N:1). evaluations 1:N grades.
+
+**Règles d'unicité :** (class_id, subject_id, evaluation_date) unique.
+
+**Validations métier :** barème explicite (max_score > 0) ; période fermée = saisie impossible ; publication distincte de la saisie.
+
+**Statuts autorisés :** draft, open, closed, published.
+
+**Transitions autorisées :** draft→open, open→closed, closed→published. **Transitions interdites :** published→open (rétrogradation).
+
+**Cycle de vie :** brouillon → ouverte → clôturée → publiée.
+
+**Création et modification :** création par teacher (ses classes) ou pedagogic_director/director ; modification en draft/open.
+
+**Archivage et suppression :** clôture (status=closed) puis publication ; suppression interdite si notes saisies.
+
+**Isolation établissement et groupe :** RLS par school_id ; teacher limité à ses affectations.
+
+**Rôles autorisés :** teacher (saisie propre), pedagogic_director/director (validation/publication) — refus par défaut.
+
+**Permissions CRUD :** read (teacher affecté, pedagogic_director, director) ; create (teacher, pedagogic_director, director) ; update (teacher en draft/open, pedagogic_director, director) ; delete (interdit si notes).
+
+**Traçabilité :** audit_logs sur create/update/close/publish.
+
+**Écrans consommateurs :** BP-SCH-005 (Évaluations), BP-PRT-006 (Évaluations et notes), BP-STU-007 (Évaluations élève).
+
+**Circuits associés :** CIRC-07 (notes).
+
+**Tests positifs :** créer une évaluation de Mathématiques pour 6e A ; l'ouvrir ; saisir des notes ; la clôturer et la publier.
+
+**Tests négatifs :** saisir une note après clôture → refus « Période fermée : saisie impossible » ; max_score ≤ 0 → refus « Le barème doit être supérieur à 0 ».
+
+**Tests d'isolation :** un teacher accède aux évaluations d'une autre classe non affectée → refus RLS.
+
 #### 17.2.24 grades
-- **Libellé :** Notes- **Relations :** evaluation_id → evaluations.id ; student_id → students.id- **Cycle de vie :** saisie → validée → publiée- **Permissions :** teacher (saisie affectation), pedagogic_director (validation), parent/student (lecture publiés uniquement) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-039, BP-PAR-005, BP-STU-008- **Règles métier :** Règle C05 : note absente ≠ 0 ; dispensé explicite ; formats/arrondis et classement 1224 appliqués au calcul, jamais à la saisie brute ; cliché versionné avec visa à la publication.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || evaluation_id | UUID | Oui | FK || student_id | UUID | Oui | FK || score | numeric | Non | NULL si absent/dispensé || is_exempt | boolean | Oui | Dispensé explicite || appreciation | text | Non | Appréciation || status | text | Oui | draft/validated/published || validated_by | UUID | Non | FK profiles || published_at | timestamptz | Non | Publication |
+
+**Objectif métier :** Notes des élèves par évaluation ; saisie, validation, publication ; socle des bulletins et moyennes.
+
+**Table :** `grades` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | evaluation_id | UUID | Oui | — | NOT NULL | FK → evaluations.id |
+| 3 | student_id | UUID | Oui | — | NOT NULL | FK → students.id |
+| 4 | score | numeric | Non | NULL | NULL si absent/dispensé ; ≤ max_score | — |
+| 5 | is_exempt | boolean | Oui | false | dispensé explicite | — |
+| 6 | appreciation | text | Non | — | ≤ 500 caractères | — |
+| 7 | status | text | Oui | 'draft' | enum draft/validated/published | — |
+| 8 | validated_by | UUID | Non | — | validateur | FK → profiles.id |
+| 9 | published_at | timestamptz | Non | — | horodatage publication | — |
+| 10 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** evaluation_id → evaluations.id (N:1) ; student_id → students.id (N:1). grades N:1 evaluations, N:1 students.
+
+**Règles d'unicité :** (evaluation_id, student_id) unique.
+
+**Validations métier :** règle C05 : note absente ≠ 0 (score=NULL si absent/dispensé) ; dispensé explicite (is_exempt=true) ; formats/arrondis et classement appliqués au calcul, jamais à la saisie brute ; bulletin versionné avec visa à la publication.
+
+**Statuts autorisés :** draft, validated, published.
+
+**Transitions autorisées :** draft→validated, validated→published. **Transitions interdites :** published→draft (rétrogradation).
+
+**Cycle de vie :** saisie → validée → publiée.
+
+**Création et modification :** saisie par teacher (affectation) ; validation par pedagogic_director ; publication par pedagogic_director/director.
+
+**Archivage et suppression :** suppression interdite si bulletin publié ; correction via nouvelle version tracée.
+
+**Isolation établissement et groupe :** RLS par school_id ; parent/student voient uniquement les notes publiées de leur enfant/eux-mêmes.
+
+**Rôles autorisés :** teacher (saisie affectation), pedagogic_director (validation), parent/student (lecture publiés uniquement) — refus par défaut.
+
+**Permissions CRUD :** read (teacher affecté, pedagogic_director, director ; parent/student publiées) ; create/update (teacher en draft) ; validate (pedagogic_director) ; publish (pedagogic_director, director) ; delete (interdit si publié).
+
+**Traçabilité :** audit_logs sur create/validate/publish (acteur, note, date).
+
+**Écrans consommateurs :** BP-SCH-039 (Notes et bulletins), BP-PAR-005 (Notes et résultats), BP-STU-008 (Notes et résultats élève).
+
+**Circuits associés :** CIRC-07 (notes), CIRC-08 (bulletins).
+
+**Tests positifs :** saisir une note de 15/20 pour un élève ; la valider ; la publier.
+
+**Tests négatifs :** saisir une note > max_score → refus « Note hors barème : maximum 20 » ; marquer absent avec score=0 → refus « Règle C05 : note absente ≠ 0 (utiliser score NULL) ».
+
+**Tests d'isolation :** un parent accède aux notes d'un autre enfant → refus RLS ; un student accède aux notes brouillon → refus (seules les publiées sont visibles).
+
 #### 17.2.25 competencies
-- **Libellé :** Compétences et grilles- **Relations :** subject_id optionnel ; school_id- **Cycle de vie :** actif → archivé- **Permissions :** pedagogic_director, teacher (propres classes) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-009- **Règles métier :** Référentiel par école/niveau ; bilans sans notes distincts des moyennes chiffrées.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || school_id | UUID | Oui | FK || subject_id | UUID | Non | FK nullable || code | text | Oui | Unique par école || label | text | Oui | Libellé || level_scale | jsonb | Oui | Échelle de maîtrise |
+
+**Objectif métier :** Référentiel des compétences et grilles d'évaluation par matière et niveau ; bilans qualitatifs distincts des moyennes chiffrées.
+
+**Table :** `competencies` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
+| 3 | subject_id | UUID | Non | — | matière optionnelle | FK → school_subjects.id |
+| 4 | code | text | Oui | — | unique(school_id, code) | — |
+| 5 | label | text | Oui | — | 4-160 caractères | — |
+| 6 | level_scale | jsonb | Oui | — | échelle de maîtrise | — |
+| 7 | status | text | Oui | 'active' | enum active/archived | — |
+| 8 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** school_id → schools.id (N:1) ; subject_id → school_subjects.id (N:1, optionnel). competencies N:1 school_subjects.
+
+**Règles d'unicité :** (school_id, code) unique.
+
+**Validations métier :** référentiel par école/niveau ; bilans sans notes distincts des moyennes chiffrées ; level_scale non vide.
+
+**Statuts autorisés :** active, archived.
+
+**Transitions autorisées :** active→archived. **Transitions interdites :** archived→active.
+
+**Cycle de vie :** actif → archivé.
+
+**Création et modification :** création par pedagogic_director (ou teacher pour ses classes) ; modification du libellé et de l'échelle.
+
+**Archivage et suppression :** archivage ; suppression interdite si utilisée dans un bilan.
+
+**Isolation établissement et groupe :** RLS par school_id.
+
+**Rôles autorisés :** pedagogic_director, teacher (propres classes) — refus par défaut.
+
+**Permissions CRUD :** read (rôles éducation + teacher) ; create/update (pedagogic_director, teacher) ; delete (interdit si utilisée — archivage).
+
+**Traçabilité :** audit_logs sur create/update/archive.
+
+**Écrans consommateurs :** BP-SCH-009 (Compétences).
+
+**Circuits associés :** CIRC-08 (bulletins, pour les bilans de compétences).
+
+**Tests positifs :** créer une compétence « Résoudre un problème » avec échelle de maîtrise ; l'afficher dans BP-SCH-009.
+
+**Tests négatifs :** créer une compétence avec code dupliqué → refus « Ce code de compétence existe déjà » ; level_scale vide → refus « L'échelle de maîtrise est requise ».
+
+**Tests d'isolation :** accès aux compétences d'une autre école → refus RLS.
+
 #### 17.2.26 homework
 - **Libellé :** Devoirs et cahier de texte- **Relations :** class_id, subject_id, teacher_id- **Cycle de vie :** brouillon → publié → clôturé- **Permissions :** teacher (propres classes), student/parent (lecture publiés) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-040, BP-PRT-005, BP-PAR-004, BP-STU-005/006- **Règles métier :** Échéance obligatoire ; pièces jointes contrôlées (type/taille) ; rendu = ligne distincte homework_submissions.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || class_id | UUID | Oui | FK || subject_id | UUID | Oui | FK || title | text | Oui | Titre || instructions | text | Non | Consigne || due_at | timestamptz | Oui | Échéance || status | text | Oui | draft/published/closed |
 #### 17.2.27 homework_submissions
