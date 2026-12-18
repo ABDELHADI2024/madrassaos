@@ -7339,8 +7339,7 @@ Aucune modale sur cette page principale (les formulaires sont dans les sous-page
 | D3 | Gérer mandats | Utilisateurs | Menu latéral | Navigation | group_owner | group.members.manage | Toujours | — | Ouverture de la gestion des mandats | `/group/members` | Aucune | Non | Page gestion mandats | — | — | Aucune | Non | audit_logs (GROUP_MEMBERS_VIEWED) | Redirection avec erreur |
 
 **E — Formulaires**
-**Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre group_owner, group_director, group_pedagogy, group_finance, group_administration, group_auditor, group_secretary ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-GRP-001-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PIL-DAS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Non applicable — aucun formulaire de création/modification métier sur cet écran : le tableau de bord groupe est un écran de consultation dans le périmètre des rôles groupe (`group_owner`, `group_director`, `group_pedagogy`, `group_finance`, `group_administration`, `group_auditor`, `group_secretary`). Le seul formulaire est le formulaire de filtres `BP-GRP-001-FORM-001` (inline) : sélecteur de période pour les KPI, sélecteur d'établissement pour la liste des établissements, recherche sur le nom des établissements. Ces filtres n'écrivent aucune donnée métier ; le bouton « Réinitialiser » restaure les valeurs par défaut (année scolaire courante, groupe courant). Les actions de la section D (Ouvrir école, Révoquer rattachement, Gérer mandats) sont des navigations ou des mutations explicitement contractualisées, pas des formulaires.
 
 **F — Tableaux et listes**
 Établissements : nom, statut, élèves, assiduité, facturé, encaissé, Ouvrir ; rattachements : école, statut, Révoquer si autorisé ; mandats : rôle, membre, statut.
@@ -7385,19 +7384,16 @@ Sources : school_groups, group_memberships, group_school_links, schools, enrollm
 - Aucune mutation de données depuis les cartes de synthèse ; seules les actions D explicitement autorisées peuvent déclencher une mutation. Les contrats physiques non confirmés sont [CIBLE].
 
 **K — Tests d’acceptation**
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|------|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Utilisateur group_owner connecté, école rattachée | Accès à `/group` | Dashboard groupe s'affiche avec les établissements | Tableau affiché avec écoles, KPI, mandats | Capture d'écran du dashboard | PASS si le dashboard s'affiche correctement | FAIL si erreur 403/404 |
-| K2 | Ouvrir une école | Utilisateur group_owner connecté | Clic sur « Ouvrir » sur une école | Dashboard de l'école s'affiche | Redirection vers `/school/dashboard` | Capture d'écran de la redirection | PASS si l'école s'ouvre | FAIL si erreur ou refus |
-| K3 | Révoquer un rattachement | Utilisateur group_owner connecté | Clic sur « Révoquer », puis « Confirmer » | Rattachement supprimé | École absent du tableau, message de succès | Capture d'écran de la suppression | PASS si l'école n'apparaît plus | FAIL si l'école est toujours présente |
-| K4 | Accès interdit (rôle non autorisé) | Utilisateur group_pedagogy | Clic sur « Révoquer » | Refus avec message d'erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
-| BP-GRP-001-K05 | Rôle autorisé (group_owner, group_director, group_pedagogy, group_finance, group_administration, group_auditor, group_secretary) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/group` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-GRP-001-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-GRP-001-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-GRP-001-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-GRP-001-K09 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
-
----
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-GRP-001-K01 | `group_owner` connecté, école rattachée | Accéder à `/group` | Dashboard groupe affiché avec les établissements, KPI (établissements, élèves, assiduité, recouvrement) et mandats |
+| BP-GRP-001-K02 | `group_owner` connecté | Clic sur « Ouvrir » sur une école | Redirection vers `/school/dashboard` de cette école |
+| BP-GRP-001-K03 | `group_owner` connecté | Clic sur « Révoquer » puis « Confirmer » | Rattachement supprimé, école absente du tableau, message « Rattachement révoqué » |
+| BP-GRP-001-K04 | `group_pedagogy` connecté | Clic sur « Révoquer » | Refus « Permissions insuffisantes » ; aucune mutation |
+| BP-GRP-001-K05 | `group_finance` connecté, KPI recouvrement non nul | Ouvrir `/group` | Le KPI recouvrement affiche la somme des paiements confirmés en MAD (période affichée visible) ; détail accessible via la liste finance |
+| BP-GRP-001-K06 | Écran 375 px | Ouvrir `/group` | Cartes KPI empilées, listes en cartes sans débordement horizontal |
+| BP-GRP-001-K07 | Aucun rattachement actif | Ouvrir `/group` | Liste « Rattachements » vide avec état vide « Aucun rattachement » ; aucune donnée d'une autre école |
+| BP-GRP-001-K08 | `group_owner` d'un autre groupe | Accès direct à `/group` | Refus serveur ; zéro donnée d'un autre groupe |
 
 #### BP-GRP-002 — Admissions groupe (détaillé)
 
@@ -9072,8 +9068,7 @@ Ordre mobile : contexte école/année, KPI empilées, classes, présences du jou
 | D2 | Gérer une alerte | Cloche | Carte alerte | Bouton | owner, director, surveillant_general | school.dashboard.read | Toujours | Alerte existe | Ouverture du détail de l'alerte | `/school/dashboard/alert/[id]` | ID de l'alerte | Non | Détail alerte affiché | — | — | Aucune | Non | audit_logs (SCHOOL_ALERT_VIEWED) | Redirection avec erreur |
 
 **E — Formulaires**
-**Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre owner, director, pedagogic_director, finance, school_admin, secretary, admissions, hr, communication, surveillant_general, surveillant, teacher, staff, transport_manager, canteen_manager, librarian, nurse ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-001-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PIL-DAS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Non applicable — aucun formulaire de création/modification métier sur cet écran : le tableau de bord établissement est un écran de consultation dans le périmètre des rôles d'établissement. Le seul formulaire est le formulaire de filtres `BP-SCH-001-FORM-001` (inline) : sélecteur d'année scolaire, sélecteur de classe pour la liste des classes, sélecteur de période pour les KPI présences. Ces filtres n'écrivent aucune donnée métier ; le bouton « Réinitialiser » restaure les valeurs par défaut (année scolaire active, école courante). Les actions de la section D (Voir détail classe, Gérer une alerte) sont des navigations, pas des écritures.
 
 **F — Tableaux et listes**
 Classes : nom, effectif, indicateur de réussite si autorisé, détail ; présences du jour et alertes métier autorisées.
@@ -9118,19 +9113,16 @@ Sources : schools, enrollments, hr_employees_contracts_leaves, grades, school_cl
 - Aucune mutation de données depuis les cartes de synthèse ; seules les actions D explicitement autorisées peuvent déclencher une mutation. Les contrats physiques non confirmés sont [CIBLE].
 
 **K — Tests d’acceptation**
-| ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
-|------|----------|-------|------|------|------------------|-----------------|--------------|--------------|
-| K1 | Affichage normal | Utilisateur établissement connecté | Accès à `/school/dashboard` | Dashboard s'affiche avec KPI et tableaux | Tableau avec KPI, classes, présences, finances | Capture d'écran du dashboard | PASS si le dashboard s'affiche | FAIL si erreur 403/404 |
-| K2 | Voir détail classe | Utilisateur avec accès classes | Clic sur « Voir détail » (ligne classe) | Détail classe s'affiche | Page détail classe affichée | Capture d'écran du détail | PASS si le détail s'affiche | FAIL si erreur ou refus |
-| K3 | Accès interdit | Utilisateur sans rôle établissement | Accès direct à `/school/dashboard` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
-| K4 | Isolation des données | Utilisateur de l'école A | Accès à `/school/dashboard` | Seules les données de l'école A s'affichent | Aucun donnée de l'école B visible | Capture d'écran du dashboard | PASS si isolation respectée | FAIL si données d'une autre école visibles |
-| BP-SCH-001-K05 | Rôle autorisé (owner, director, pedagogic_director, finance, school_admin, secretary, admissions, hr, communication, surveillant_general, surveillant, teacher, staff, transport_manager, canteen_manager, librarian, nurse) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/dashboard` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-001-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-001-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-001-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-001-K09 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
-
----
+| ID | Given | When | Then |
+|---|---|---|---|
+| BP-SCH-001-K01 | `director` connecté, école active | Accéder à `/school/dashboard` | Dashboard affiché avec les KPI (élèves, personnel, réussite, facturé, encaissé, présences) |
+| BP-SCH-001-K02 | `owner`, `director` ou `pedagogic_director` | Clic sur « Voir détail classe » (D1) | Redirection vers `/school/academics/classes/[id]` |
+| BP-SCH-001-K03 | `owner`, `director` ou `surveillant_general` | Clic sur une alerte (D2) | Redirection vers le détail de l'alerte |
+| BP-SCH-001-K04 | `teacher` connecté | Accès à `/school/dashboard` | Dashboard affiché avec les KPI autorisés pour `teacher` (périmètre de ses classes) ; KPI financiers masqués |
+| BP-SCH-001-K05 | `finance` connecté | Ouvrir `/school/dashboard` | KPI facturé et encaissé affichés en MAD (période visible) ; autres KPI pédagogiques masqués si non autorisés |
+| BP-SCH-001-K06 | Écran 375 px | Ouvrir `/school/dashboard` | KPI empilées, classes en cartes, présences du jour et alertes affichées, actions rapides en bas |
+| BP-SCH-001-K07 | Aucune classe avec élèves | Ouvrir `/school/dashboard` | Le KPI « réussite » affiche « — » (dénominateur nul) et non 0 % ; liste classes vide avec état vide |
+| BP-SCH-001-K08 | `school_admin` d'une autre école | Accès direct à `/school/dashboard` | Refus serveur ; zéro donnée d'une autre école |
 
 #### BP-SCH-002 — Classes (détaillé)
 
@@ -9730,8 +9722,7 @@ Chaque fiche ci-dessous est une spécification individuelle complète (sections 
 | BP-SA1-001-D05 | Précédent / Suivant | ChevronLeft/Right | Pagination tableau | Secondaire | `super_admin` | `platform.schools.read` | > 10 écoles | Page adjacente existante | Charge la page `page ± 1` | `/platform?page=...` | `page`, filtres actifs | Non | Page affichée | — | BP-SA1-001-K02 |
 
 **E — Formulaires**
-**Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `super_admin` (`is_platform_admin()`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SA1-001-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PIL-DAS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Non applicable — aucun formulaire de création/modification métier sur cet écran : le tableau de bord SaaS est un écran de consultation dans le périmètre `super_admin` (`is_platform_admin()`). Le seul formulaire est le formulaire de filtres `BP-SA1-001-FORM-001` (inline) : `schoolQuery` (recherche nom/code/ville), `schoolStatus` (statut de l'établissement), sélecteur de période pour les KPI encaissements. Ces filtres n'écrivent aucune donnée métier ; le bouton « Réinitialiser » restaure les valeurs par défaut. Chaque bouton de la section D (Actualiser, Filtrer, Ouvrir, Voir tous, Précédent/Suivant) déclenche une navigation ou un rechargement, pas une écriture.
 
 **F — Tableaux et listes**
 Établissements récents : code, nom, ville, statut, Ouvrir ; tickets ouverts : référence, école, objet, priorité, statut ; journal SaaS : date, acteur, action (lecture seule).
@@ -9782,15 +9773,12 @@ Sources : schools, saas_agreements_subscriptions_invoices ; encaissements SaaS e
 | BP-SA1-001-K02 | Plusieurs écoles présentes | Saisir `Alpha` dans `schoolQuery` et cliquer `Filtrer` | Seules les écoles correspondantes s'affichent, `page=1` |
 | BP-SA1-001-K03 | Ligne `École Alpha` visible | Cliquer `Ouvrir` | Redirection vers `/platform/schools/[id]` |
 | BP-SA1-001-K04 | 3 tickets ouverts | Cliquer `Voir tous` | Redirection vers `/platform/support` |
-| BP-SA1-001-K05 | Utilisateur `owner` ou `teacher` | Accès direct à `/platform` | Redirection serveur vers `/school/dashboard`, zéro donnée SaaS |
-| BP-SA1-001-K06 | Écran 375 px | Ouvrir `/platform` | 4 KPI en grille 2×2, tableau transformé en cartes sans débordement horizontal |
-| BP-SA1-001-K07 | Rôle autorisé (`super_admin` (`is_platform_admin()`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA1-001-K08 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA1-001-K09 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA1-001-K10 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SA1-001-K11 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
-
----
+| BP-SA1-001-K05 | `super_admin` authentifié | Cliquer `Actualiser` (D1) | Les 4 KPI et les 3 listes sont rechargés depuis le serveur sans doublon de requête ; message « Données actualisées » |
+| BP-SA1-001-K06 | Aucun abonnement en essai, 0 encaissement du mois | Ouvrir `/platform` | Les KPI « essais » et « encaissements » affichent `0` et `0,00 MAD` (jamais « — » pour une valeur réelle nulle) ; les listes affichent « Aucun enregistrement » |
+| BP-SA1-001-K07 | Écran 375 px | Ouvrir `/platform` | 4 KPI en grille 2×2, tableau transformé en cartes sans débordement horizontal |
+| BP-SA1-001-K08 | `super_admin` connecté mais session expirée | Ouvrir `/platform` | Redirection vers la page de connexion ; aucune donnée SaaS affichée |
+| BP-SA1-001-K09 | `owner`, `director` ou `teacher` connecté | Accès direct à `/platform` | Refus serveur explicite ; redirection vers l'espace autorisé ; zéro donnée SaaS affichée |
+| BP-SA1-001-K10 | `super_admin` authentifié | Exporter la liste des écoles (si export disponible) | Le CSV contient exactement les lignes filtrées, colonnes conformes à F, PII exclue sauf droit explicite |
 
 #### BP-SA1-006 — Liste des abonnements (détaillé)
 
@@ -23099,8 +23087,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-CLS-01 
 | BP-PRT-001-D01 | Faire l'appel | Check | Haut droite | Primaire | `teacher` | `teacher.dashboard.read` | Affectation active | Créneau affecté accessible | Ouvre la page d’appel sans écrire | `/portal/teacher/attendance` | Identifiant du créneau affecté | Non | Page d’appel affichée / « Créneau inaccessible » | `BP_PRT_001_ACTION` | BP-PRT-001-K02 |
 
 **E — Formulaires**
-**Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `teacher` (strictement limité à ses classes et matières affectées) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PRT-001-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PIL-DAS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Non applicable — aucun formulaire de création/modification métier sur cet écran : le tableau de bord enseignant est un écran de consultation dans le périmètre `teacher` (strictement limité à ses classes et matières affectées). Le seul formulaire est le formulaire de filtres `BP-PRT-001-FORM-001` (inline) : sélecteur de classe pour les cours du jour et les appels en attente. Ces filtres n'écrivent aucune donnée métier ; le bouton « Réinitialiser » restaure les valeurs par défaut (classes affectées, jour courant). L'action de la section D (Faire l'appel) est une navigation vers `/portal/teacher/attendance`, pas une écriture.
 
 **F — Tableaux et listes**
 Cours : heure, classe, matière, état de l’appel, Faire l’appel ; devoirs à corriger et évaluations à venir : titre, classe, échéance.
@@ -23147,15 +23134,13 @@ Sources : teaching_assignments, timetable_slots, attendance_records, homework, h
 **K — Tests d’acceptation**
 | ID | Given | When | Then |
 |---|---|---|---|
-| BP-PRT-001-K01 | `teacher` affecté à `6e A` | Ouvrir `/portal/teacher` | Uniquement les données de `6e A` visibles |
-| BP-PRT-001-K02 | Saisie valide sur `6e A` | Accéder à l'appel du jour | Enregistrement persisté, audit créé |
-| BP-PRT-001-K03 | Rôle autorisé (`teacher` (strictement limité à ses classes et matières affectées)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/teacher` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PRT-001-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PRT-001-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PRT-001-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PRT-001-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
-
----
+| BP-PRT-001-K01 | `teacher` affecté à `6e A` | Accéder à `/portal/teacher` | Uniquement les données de `6e A` visibles ; KPI classes, cours du jour, appels en attente, notes en attente |
+| BP-PRT-001-K02 | Créneau affecté du jour accessible | Clic sur « Faire l'appel » (D1) | Redirection vers `/portal/teacher/attendance` avec le créneau prérempli, sans écriture |
+| BP-PRT-001-K03 | `teacher` affecté à `6e A` | Ouvrir `/portal/teacher` | Les créneaux d'autres classes ne sont pas visibles ; KPI limitées au périmètre |
+| BP-PRT-001-K04 | Créneau du jour non fait | Ouvrir `/portal/teacher` | Le KPI « appels en attente » compte `1` ; liste « cours du jour » avec action « Faire l'appel » |
+| BP-PRT-001-K05 | Écran 375 px | Ouvrir `/portal/teacher` | KPI empilées, cours du jour en cartes avec action, sans débordement horizontal |
+| BP-PRT-001-K06 | Aucun affectation active | Ouvrir `/portal/teacher` | État vide « Aucune classe affectée » ; aucune donnée d'une autre classe |
+| BP-PRT-001-K07 | `teacher` d'une autre école | Accès direct à `/portal/teacher` | Refus serveur ; zéro donnée d'une autre école ou classe |
 
 #### BP-PRT-002 — Mes classes (détaillé)
 
@@ -24658,8 +24643,7 @@ Non applicable — aucune modale métier sur cet écran : le formulaire de profi
 | BP-PAR-001-D01 | Voir détails | Check | Haut droite | Primaire | `parent` | `parent.dashboard.read` | Lien actif | Toujours | Ouvre la fiche des enfants rattachés | `/portal/parent/children` | Enfant sélectionné, lien vérifié | Non | Fiche affichée / « Accès refusé » | `BP_PAR_001_ACTION` | BP-PAR-001-K02 |
 
 **E — Formulaires**
-**Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PAR-001-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PIL-DAS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Non applicable — aucun formulaire de création/modification métier sur cet écran : le tableau de bord parent est un écran de consultation dans le périmètre `parent` (strictement limité aux enfants rattachés). Le seul formulaire est le formulaire de filtres `BP-PAR-001-FORM-001` (inline) : sélecteur d'enfant, sélecteur de période pour les absences et les annonces. Ces filtres n'écrivent aucune donnée métier ; le bouton « Réinitialiser » restaure les valeurs par défaut (enfant sélectionné, période courante). L'action de la section D (Voir détails) est une navigation vers `/portal/parent/children`, pas une écriture.
 
 **F — Tableaux et listes**
 Absences : date, état ; notes : matière, note, barème ; factures : référence, échéance, reste dû ; annonces : titre, date.
@@ -24706,15 +24690,13 @@ Sources : students, enrollments, attendance_records, grades, school_invoices, sc
 **K — Tests d’acceptation**
 | ID | Given | When | Then |
 |---|---|---|---|
-| BP-PAR-001-K01 | `parent` connecté | Ouvrir `/portal/parent` | Uniquement les données autorisées affichées |
-| BP-PAR-001-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-PAR-001-K03 | Rôle autorisé (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/parent` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PAR-001-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PAR-001-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PAR-001-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PAR-001-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
-
----
+| BP-PAR-001-K01 | `parent` avec enfant `Yassine` rattaché | Accéder à `/portal/parent` | Tableau de bord de `Yassine` affiché (absences, notes, reste dû, annonces) |
+| BP-PAR-001-K02 | Enfant `Yassine` sélectionné | Clic sur « Voir détails » (D1) | Redirection vers `/portal/parent/children` |
+| BP-PAR-001-K03 | `parent` avec 2 enfants | Changer d'enfant dans le sélecteur | Les KPI et listes sont rechargées pour l'enfant sélectionné ; aucune donnée de l'autre enfant |
+| BP-PAR-001-K04 | Facture échue de l'enfant | Ouvrir `/portal/parent` | Le KPI « reste dû » affiche le montant dû en MAD ; liste factures avec échéance |
+| BP-PAR-001-K05 | Écran 375 px | Ouvrir `/portal/parent` | Sélecteur d'enfant, KPI empilées, listes en cartes, sans débordement horizontal |
+| BP-PAR-001-K06 | Aucun enfant rattaché | Ouvrir `/portal/parent` | État vide « Aucun enfant rattaché » ; aucune donnée scolaire |
+| BP-PAR-001-K07 | `parent` d'un autre enfant | Accès direct à `/portal/parent` | Refus serveur ; zéro donnée d'un autre enfant |
 
 #### BP-PAR-002 — Mes enfants (détaillé)
 
@@ -27309,8 +27291,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module SEC-IAM-01 
 | BP-STU-001-D01 | Voir devoirs | Check | Haut droite | Primaire | `student` | `student.dashboard.read` | Lien actif | Toujours | Ouvre la liste des devoirs publiés | `/portal/student/homework` | Inscription personnelle vérifiée | Non | Liste affichée / « Accès refusé » | `BP_STU_001_ACTION` | BP-STU-001-K02 |
 
 **E — Formulaires**
-**Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-001-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PIL-DAS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Non applicable — aucun formulaire de création/modification métier sur cet écran : le tableau de bord élève est un écran de consultation dans le périmètre `student` (strictement limité à ses données personnelles). Le seul formulaire est le formulaire de filtres `BP-STU-001-FORM-001` (inline) : sélecteur de période pour les devoirs et les notes. Ces filtres n'écrivent aucune donnée métier ; le bouton « Réinitialiser » restaure les valeurs par défaut (période courante). L'action de la section D (Voir devoirs) est une navigation vers `/portal/student/homework`, pas une écriture.
 
 **F — Tableaux et listes**
 Cours : heure, matière ; devoirs : titre, matière, échéance, état ; notes : matière, note, barème.
@@ -27357,15 +27338,13 @@ Sources : students, enrollments, timetable_slots, homework, homework_submissions
 **K — Tests d’acceptation**
 | ID | Given | When | Then |
 |---|---|---|---|
-| BP-STU-001-K01 | `student` connecté | Ouvrir `/portal/student` | Uniquement les données autorisées affichées |
-| BP-STU-001-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-001-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-STU-001-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-STU-001-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-STU-001-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-STU-001-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
-
----
+| BP-STU-001-K01 | `student` inscrit en `6e A` | Accéder à `/portal/student` | Tableau de bord personnel affiché (cours, devoirs, notes) |
+| BP-STU-001-K02 | Devoir publié non rendu | Clic sur « Voir devoirs » (D1) | Redirection vers `/portal/student/homework` |
+| BP-STU-001-K03 | `student` de `6e A` | Ouvrir `/portal/student` | Uniquement les données de `6e A` visibles ; aucune donnée d'une autre classe |
+| BP-STU-001-K04 | Aucune note publiée | Ouvrir `/portal/student` | Le KPI « notes » affiche « — » (aucune donnée) et non 0 ; liste vide avec état vide |
+| BP-STU-001-K05 | Écran 375 px | Ouvrir `/portal/student` | KPI empilées, cours en cartes, sans débordement horizontal |
+| BP-STU-001-K06 | Aucun cours aujourd'hui | Ouvrir `/portal/student` | État vide « Aucun cours aujourd'hui » ; aucune donnée d'un autre jour |
+| BP-STU-001-K07 | `student` d'un autre établissement | Accès direct à `/portal/student` | Refus serveur ; zéro donnée d'un autre établissement ou d'un autre élève |
 
 #### BP-STU-002 — Mes matières (détaillé)
 
