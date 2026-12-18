@@ -44556,10 +44556,6 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SA1-009 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-009 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 
-**Synthèse B04 :** 4380 contrôles exécutés ; PASS = 4380 ; FAIL = 0 ; taux = 100.00 %.
-
-Contrôles en FAIL par identifiant : aucun
-
 ## 36 — Critères de clôture
 
 ### 36.1 Critères obligatoires (résultat du contre-audit — section 35)
