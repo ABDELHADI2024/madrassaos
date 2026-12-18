@@ -5,7 +5,7 @@
 **PR de travail :** #40 — `docs/sms-blueprint-certification-022` vers `main`  
 **SHA de tête observé avant ce rapport :** `59a9e9e44f8f8a0e5cb2b501a6e145b74e277ff1`  
 **Fichier maître contrôlé :** `docs/MADRASSAOS-MASTER-BLUEPRINT.md`  
-**SHA du blob maître contrôlé :** `31f3987f48e858522f70a595ee95658d60b6b1ac`  
+**SHA du blob maître contrôlé :** `c154bb4692ebbeb911d2ca7194e6dcf715d85ed2`  
 **Rapport 022 contrôlé :** `docs/SMS-BLUEPRINT-CERTIFICATION-ABSOLUTE-022.md`, blob `fadf4f209612dc650a0a9ec73324937de880a36b`
 
 ## Portée et méthode
@@ -43,7 +43,7 @@ Les 46 corrections ciblées comprennent 8 sections R03 (23–30), 26 wireframes 
 Preuves du fichier maître et de la matrice :
 
 - Correction du fichier maître : commit `bf719375b05b62e9d5dd1e9e8697b32ea28d6f82`, blob `31f3987f48e858522f70a595ee95658d60b6b1ac`.
-- SHA-256 du contenu du fichier maître publié : `b8cdb25fc431ea2c7c2906038036d1a4f5ae681994a9a64f33cb036f3a933e8e`.
+- SHA-256 du contenu du fichier maître publié : `628cf9669b1b37b9bde2318e1cc9b375bf5dc12dd912826e14baa22e557d41db`.
 - Vérifications structurelles locales : 27 fiches, 40 titres par fiche, 27 wireframes mobiles distincts, aucun gabarit mobile générique signalé dans ce contrôle, aucun renvoi « Identique/Même que le propriétaire » en R03 §§23–30 ; `git diff --check` PASS.
 - La matrice indique explicitement le contrôle exécuté par ligne ; les états NOT TESTED ne sont pas assimilés à PASS.
 
@@ -59,6 +59,10 @@ Le rapport 022 affirme ailleurs 4 257 PASS et 123 FAIL ; ces nombres ne correspo
 
 Les preuves associées aux lignes sont génériques et aucun script reproductible correspondant n’a été trouvé parmi les fichiers suivis du dépôt lors de cet audit. Le verdict indépendant sur le fond est donc **NOT TESTED** : 4 380 est le nombre de verdicts inscrits, et non 4 380 contrôles exécutés de nouveau et certifiés ici.
 
+### Revue complémentaire de l’annexe dashboard
+
+Une recherche globale après correction des fiches a retrouvé un ancien bloc annexe §08.5 R03 (« Identique au propriétaire »), hors des 1 080 cellules de la matrice B05. Ce bloc a été remplacé par les KPI, graphiques, tableau, actions et restrictions déjà décrits dans la fiche R03 §§26–28, 31, 37–38. Commit publié : `a5dca44ad1bbdad8d843cab25584e3707a0ac695`. Relecture locale : `git diff --check` PASS et recherche des deux formulations génériques dans le fichier maître sans résultat.
+
 ## Autres points non résolus
 
 1. Le rapport 022 se contredit sur les nombres PASS/FAIL ; son statut final historique ne prouve pas B04.
@@ -71,7 +75,7 @@ Les preuves associées aux lignes sont génériques et aucun script reproductibl
 
 ## État de la PR et de la CI
 
-La PR #40 est ouverte et non fusionnée. Son HEAD observé pour cette révision est `59a9e9e44f8f8a0e5cb2b501a6e145b74e277ff1`. L’état CI doit être vérifié à nouveau sur le HEAD après publication de ce rapport ; aucun statut antérieur ne vaut preuve pour le nouveau commit.
+La PR #40 est ouverte et non fusionnée. Le dernier HEAD observé avant publication de cette révision était `a5dca44ad1bbdad8d843cab25584e3707a0ac695`. L’état CI doit être vérifié à nouveau sur le HEAD après publication de ce rapport ; aucun statut antérieur ne vaut preuve pour le nouveau commit.
 
 ## Travail restant
 
