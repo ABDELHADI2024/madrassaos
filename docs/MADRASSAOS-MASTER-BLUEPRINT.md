@@ -40077,6 +40077,4397 @@ Un contre-audit indépendant a été organisé par un sous-agent n'ayant pas par
 
 *Limits déclarées : le contre-audit indépendant a été réalisé par un sous-agent ; une seconde passe distincte a également été effectuée (scripts d'analyse reproductibles). Le code applicatif (existence réelle des routes) n'est pas vérifiable en audit documentaire.*
 
+### 35.7 Registre des 4 380 contrôles individuels des écrans (B04 — vérification réelle par script reproductible)
+
+Méthode : chaque contrôle est vérifié par un script (reproductible) sur le fichier réel ; le verdict reflète la présence d'une preuve spécifique dans la fiche (jamais un PASS automatique lié à la simple existence d'une section). Statuts : PASS (preuve présente), FAIL (preuve absente), N/A JUSTIFIÉ (non applicable avec justification dans la fiche).
+
+| ID écran | ID contrôle | Exigence | Attendu | Observé | Preuve précise | Verdict | Anomalie | Correction | Contre-validation |
+|---|---|---|---|---|---|---|---|---|---|
+| BP-SA1-004 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-SA1-004, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-SA1-004 | À compléter | Script reproductible §35.7 |
+| BP-SA1-004 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-004 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-SA1-005, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-SA1-005 | À compléter | Script reproductible §35.7 |
+| BP-SA1-005 | C09 | Permissions de consultation | Preuve spécifique présente | Absente | Fiche BP-SA1-005, contrôle C09 : preuve non détectée | FAIL | ANOM-022-C09-BP-SA1-005 | À compléter | Script reproductible §35.7 |
+| BP-SA1-005 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-SA1-007, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-SA1-007 | À compléter | Script reproductible §35.7 |
+| BP-SA1-007 | C09 | Permissions de consultation | Preuve spécifique présente | Absente | Fiche BP-SA1-007, contrôle C09 : preuve non détectée | FAIL | ANOM-022-C09-BP-SA1-007 | À compléter | Script reproductible §35.7 |
+| BP-SA1-007 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-SA1-008, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-SA1-008 | À compléter | Script reproductible §35.7 |
+| BP-SA1-008 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-008 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-SA1-002, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-SA1-002 | À compléter | Script reproductible §35.7 |
+| BP-SA1-002 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-002 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-SA1-003, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-SA1-003 | À compléter | Script reproductible §35.7 |
+| BP-SA1-003 | C09 | Permissions de consultation | Preuve spécifique présente | Absente | Fiche BP-SA1-003, contrôle C09 : preuve non détectée | FAIL | ANOM-022-C09-BP-SA1-003 | À compléter | Script reproductible §35.7 |
+| BP-SA1-003 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-001, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-001 | À compléter | Script reproductible §35.7 |
+| BP-GRP-001 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-GRP-001, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-GRP-001 | À compléter | Script reproductible §35.7 |
+| BP-GRP-001 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-001 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-002, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-002 | À compléter | Script reproductible §35.7 |
+| BP-GRP-002 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-GRP-002, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-GRP-002 | À compléter | Script reproductible §35.7 |
+| BP-GRP-002 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-002 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-003, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-003 | À compléter | Script reproductible §35.7 |
+| BP-GRP-003 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-003 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-004, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-004 | À compléter | Script reproductible §35.7 |
+| BP-GRP-004 | C09 | Permissions de consultation | Preuve spécifique présente | Absente | Fiche BP-GRP-004, contrôle C09 : preuve non détectée | FAIL | ANOM-022-C09-BP-GRP-004 | À compléter | Script reproductible §35.7 |
+| BP-GRP-004 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-GRP-004, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-GRP-004 | À compléter | Script reproductible §35.7 |
+| BP-GRP-004 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-005, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-005 | À compléter | Script reproductible §35.7 |
+| BP-GRP-005 | C09 | Permissions de consultation | Preuve spécifique présente | Absente | Fiche BP-GRP-005, contrôle C09 : preuve non détectée | FAIL | ANOM-022-C09-BP-GRP-005 | À compléter | Script reproductible §35.7 |
+| BP-GRP-005 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-GRP-005, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-GRP-005 | À compléter | Script reproductible §35.7 |
+| BP-GRP-005 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-006, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-006 | À compléter | Script reproductible §35.7 |
+| BP-GRP-006 | C09 | Permissions de consultation | Preuve spécifique présente | Absente | Fiche BP-GRP-006, contrôle C09 : preuve non détectée | FAIL | ANOM-022-C09-BP-GRP-006 | À compléter | Script reproductible §35.7 |
+| BP-GRP-006 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-GRP-006, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-GRP-006 | À compléter | Script reproductible §35.7 |
+| BP-GRP-006 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-007, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-007 | À compléter | Script reproductible §35.7 |
+| BP-GRP-007 | C09 | Permissions de consultation | Preuve spécifique présente | Absente | Fiche BP-GRP-007, contrôle C09 : preuve non détectée | FAIL | ANOM-022-C09-BP-GRP-007 | À compléter | Script reproductible §35.7 |
+| BP-GRP-007 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-GRP-007, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-GRP-007 | À compléter | Script reproductible §35.7 |
+| BP-GRP-007 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-008, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-008 | À compléter | Script reproductible §35.7 |
+| BP-GRP-008 | C09 | Permissions de consultation | Preuve spécifique présente | Absente | Fiche BP-GRP-008, contrôle C09 : preuve non détectée | FAIL | ANOM-022-C09-BP-GRP-008 | À compléter | Script reproductible §35.7 |
+| BP-GRP-008 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-GRP-008, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-GRP-008 | À compléter | Script reproductible §35.7 |
+| BP-GRP-008 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-009, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-009 | À compléter | Script reproductible §35.7 |
+| BP-GRP-009 | C09 | Permissions de consultation | Preuve spécifique présente | Absente | Fiche BP-GRP-009, contrôle C09 : preuve non détectée | FAIL | ANOM-022-C09-BP-GRP-009 | À compléter | Script reproductible §35.7 |
+| BP-GRP-009 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-GRP-009, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-GRP-009 | À compléter | Script reproductible §35.7 |
+| BP-GRP-009 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-010, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-010 | À compléter | Script reproductible §35.7 |
+| BP-GRP-010 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-GRP-010, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-GRP-010 | À compléter | Script reproductible §35.7 |
+| BP-GRP-010 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-010 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-011, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-011 | À compléter | Script reproductible §35.7 |
+| BP-GRP-011 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-GRP-011, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-GRP-011 | À compléter | Script reproductible §35.7 |
+| BP-GRP-011 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-011 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-SCH-001, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-SCH-001 | À compléter | Script reproductible §35.7 |
+| BP-SCH-001 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-SCH-001, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-SCH-001 | À compléter | Script reproductible §35.7 |
+| BP-SCH-001 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Absente | Fiche BP-SCH-001, contrôle C13 : preuve non détectée | FAIL | ANOM-022-C13-BP-SCH-001 | À compléter | Script reproductible §35.7 |
+| BP-SCH-001 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-001 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-SCH-002, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-SCH-002 | À compléter | Script reproductible §35.7 |
+| BP-SCH-002 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Absente | Fiche BP-SCH-002, contrôle C13 : preuve non détectée | FAIL | ANOM-022-C13-BP-SCH-002 | À compléter | Script reproductible §35.7 |
+| BP-SCH-002 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-002 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-SCH-003, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-SCH-003 | À compléter | Script reproductible §35.7 |
+| BP-SCH-003 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Absente | Fiche BP-SCH-003, contrôle C13 : preuve non détectée | FAIL | ANOM-022-C13-BP-SCH-003 | À compléter | Script reproductible §35.7 |
+| BP-SCH-003 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-003 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-001 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-001, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C12 | Isolation des données | Preuve spécifique présente | Absente | Fiche BP-SA1-006, contrôle C12 : preuve non détectée | FAIL | ANOM-022-C12-BP-SA1-006 | À compléter | Script reproductible §35.7 |
+| BP-SA1-006 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Absente | Fiche BP-SA1-006, contrôle C13 : preuve non détectée | FAIL | ANOM-022-C13-BP-SA1-006 | À compléter | Script reproductible §35.7 |
+| BP-SA1-006 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C19 | Champs et types | Preuve spécifique présente | Absente | Fiche BP-SA1-006, contrôle C19 : preuve non détectée | FAIL | ANOM-022-C19-BP-SA1-006 | À compléter | Script reproductible §35.7 |
+| BP-SA1-006 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Absente | Fiche BP-SA1-006, contrôle C20 : preuve non détectée | FAIL | ANOM-022-C20-BP-SA1-006 | À compléter | Script reproductible §35.7 |
+| BP-SA1-006 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-010 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-010, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-011 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-011, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-012 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-012, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-013 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-013, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-014 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-014, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-015 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-015, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-001 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-001, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-002 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-002, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SA2-003, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SA2-003 | À compléter | Script reproductible §35.7 |
+| BP-SA2-003 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-003 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-004 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-004, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SA2-005, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SA2-005 | À compléter | Script reproductible §35.7 |
+| BP-SA2-005 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-005 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SA2-006, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SA2-006 | À compléter | Script reproductible §35.7 |
+| BP-SA2-006 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-006 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-007 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-007, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SA2-008, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SA2-008 | À compléter | Script reproductible §35.7 |
+| BP-SA2-008 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-008 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-009 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-009, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SA2-010, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SA2-010 | À compléter | Script reproductible §35.7 |
+| BP-SA2-010 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-010 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-011 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-011, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SA2-012, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SA2-012 | À compléter | Script reproductible §35.7 |
+| BP-SA2-012 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA2-012 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-004, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-004 | À compléter | Script reproductible §35.7 |
+| BP-SCH-004 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-004 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-005 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-005, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-006 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-006, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-007 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-007, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-008 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-008, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-009 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-009, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-010 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-010, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-011 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-011, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-012 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-012, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-013, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-013 | À compléter | Script reproductible §35.7 |
+| BP-SCH-013 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-013 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-014, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-014 | À compléter | Script reproductible §35.7 |
+| BP-SCH-014 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-014 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-015, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-015 | À compléter | Script reproductible §35.7 |
+| BP-SCH-015 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-015 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-016, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-016 | À compléter | Script reproductible §35.7 |
+| BP-SCH-016 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-016 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-017 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-017, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-018 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-018, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-019, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-019 | À compléter | Script reproductible §35.7 |
+| BP-SCH-019 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-019 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-020 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-020, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-021 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-021, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-022 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-022, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-023, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-023 | À compléter | Script reproductible §35.7 |
+| BP-SCH-023 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-023 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-024 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-024, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-025 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-025, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-026, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-026 | À compléter | Script reproductible §35.7 |
+| BP-SCH-026 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-026 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-027, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-027 | À compléter | Script reproductible §35.7 |
+| BP-SCH-027 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-027 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-028, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-028 | À compléter | Script reproductible §35.7 |
+| BP-SCH-028 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-028 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-029, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-029 | À compléter | Script reproductible §35.7 |
+| BP-SCH-029 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-029 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-030 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-030, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-031, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-031 | À compléter | Script reproductible §35.7 |
+| BP-SCH-031 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-031 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-032 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-032, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-033 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-033, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-034, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-034 | À compléter | Script reproductible §35.7 |
+| BP-SCH-034 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-034 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-035, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-035 | À compléter | Script reproductible §35.7 |
+| BP-SCH-035 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-035 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-036, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-036 | À compléter | Script reproductible §35.7 |
+| BP-SCH-036 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-036 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-037 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-037, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-038 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-038, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-039 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-039, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-040 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-040, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-041, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-041 | À compléter | Script reproductible §35.7 |
+| BP-SCH-041 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-041 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-042 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-042, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-043 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-043, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-044, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-044 | À compléter | Script reproductible §35.7 |
+| BP-SCH-044 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-044 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-045, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-045 | À compléter | Script reproductible §35.7 |
+| BP-SCH-045 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-045 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-046 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-046, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-047, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-047 | À compléter | Script reproductible §35.7 |
+| BP-SCH-047 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-047 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-048, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-048 | À compléter | Script reproductible §35.7 |
+| BP-SCH-048 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-048 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-049, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-049 | À compléter | Script reproductible §35.7 |
+| BP-SCH-049 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-049 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-050, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-050 | À compléter | Script reproductible §35.7 |
+| BP-SCH-050 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-050 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-051, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-051 | À compléter | Script reproductible §35.7 |
+| BP-SCH-051 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-051 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-052 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-052, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-053, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-053 | À compléter | Script reproductible §35.7 |
+| BP-SCH-053 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-053 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-054, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-054 | À compléter | Script reproductible §35.7 |
+| BP-SCH-054 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-054 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-055, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-055 | À compléter | Script reproductible §35.7 |
+| BP-SCH-055 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-055 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-056 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-056, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-057 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-057, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-058 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-058, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-059 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-059, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SCH-060 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-060, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PRT-001, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PRT-001 | À compléter | Script reproductible §35.7 |
+| BP-PRT-001 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-001 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PRT-002, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PRT-002 | À compléter | Script reproductible §35.7 |
+| BP-PRT-002 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-002 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PRT-003, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PRT-003 | À compléter | Script reproductible §35.7 |
+| BP-PRT-003 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-003 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-004 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-004, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-005 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-005, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-006 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-006, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PRT-007, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PRT-007 | À compléter | Script reproductible §35.7 |
+| BP-PRT-007 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-007 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-008 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-008, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PRT-009, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PRT-009 | À compléter | Script reproductible §35.7 |
+| BP-PRT-009 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-009 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PRT-010 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-010, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-001, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-001 | À compléter | Script reproductible §35.7 |
+| BP-PAR-001 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-001 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-002, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-002 | À compléter | Script reproductible §35.7 |
+| BP-PAR-002 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-002 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-019, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-019 | À compléter | Script reproductible §35.7 |
+| BP-PAR-019 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-019 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-003, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-003 | À compléter | Script reproductible §35.7 |
+| BP-PAR-003 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-003 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-004, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-004 | À compléter | Script reproductible §35.7 |
+| BP-PAR-004 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-004 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-005, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-005 | À compléter | Script reproductible §35.7 |
+| BP-PAR-005 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-005 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-006, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-006 | À compléter | Script reproductible §35.7 |
+| BP-PAR-006 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-006 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-007, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-007 | À compléter | Script reproductible §35.7 |
+| BP-PAR-007 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-007 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-008, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-008 | À compléter | Script reproductible §35.7 |
+| BP-PAR-008 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-008 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-009, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-009 | À compléter | Script reproductible §35.7 |
+| BP-PAR-009 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-009 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-010, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-010 | À compléter | Script reproductible §35.7 |
+| BP-PAR-010 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-010 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-011, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-011 | À compléter | Script reproductible §35.7 |
+| BP-PAR-011 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-011 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-012, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-012 | À compléter | Script reproductible §35.7 |
+| BP-PAR-012 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-012 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-013, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-013 | À compléter | Script reproductible §35.7 |
+| BP-PAR-013 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-013 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-014, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-014 | À compléter | Script reproductible §35.7 |
+| BP-PAR-014 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-014 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-015, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-015 | À compléter | Script reproductible §35.7 |
+| BP-PAR-015 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-015 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-016, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-016 | À compléter | Script reproductible §35.7 |
+| BP-PAR-016 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-016 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-017, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-017 | À compléter | Script reproductible §35.7 |
+| BP-PAR-017 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-017 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-018, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-018 | À compléter | Script reproductible §35.7 |
+| BP-PAR-018 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-PAR-018 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-001, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-001 | À compléter | Script reproductible §35.7 |
+| BP-STU-001 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-001 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-002, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-002 | À compléter | Script reproductible §35.7 |
+| BP-STU-002 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-002 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-003, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-003 | À compléter | Script reproductible §35.7 |
+| BP-STU-003 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-003 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-004, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-004 | À compléter | Script reproductible §35.7 |
+| BP-STU-004 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-004 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-005, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-005 | À compléter | Script reproductible §35.7 |
+| BP-STU-005 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-005 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-006, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-006 | À compléter | Script reproductible §35.7 |
+| BP-STU-006 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-006 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-007, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-007 | À compléter | Script reproductible §35.7 |
+| BP-STU-007 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-007 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-008, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-008 | À compléter | Script reproductible §35.7 |
+| BP-STU-008 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-008 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-009, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-009 | À compléter | Script reproductible §35.7 |
+| BP-STU-009 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-009 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-010, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-010 | À compléter | Script reproductible §35.7 |
+| BP-STU-010 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-010 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-011, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-011 | À compléter | Script reproductible §35.7 |
+| BP-STU-011 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-011 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-012, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-012 | À compléter | Script reproductible §35.7 |
+| BP-STU-012 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-012 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-013, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-013 | À compléter | Script reproductible §35.7 |
+| BP-STU-013 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-013 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-014, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-014 | À compléter | Script reproductible §35.7 |
+| BP-STU-014 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-014 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-015, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-015 | À compléter | Script reproductible §35.7 |
+| BP-STU-015 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-015 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-016, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-016 | À compléter | Script reproductible §35.7 |
+| BP-STU-016 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-016 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-017, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-017 | À compléter | Script reproductible §35.7 |
+| BP-STU-017 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-017 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-018, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-018 | À compléter | Script reproductible §35.7 |
+| BP-STU-018 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-018 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-019, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-019 | À compléter | Script reproductible §35.7 |
+| BP-STU-019 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-STU-019 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C01 | Identifiant unique | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C01 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C02 | Nom métier précis | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C02 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C03 | Objectif fonctionnel | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C03 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C04 | Espace de rattachement | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C04 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Absente | Fiche BP-SA1-009, contrôle C24 : preuve non détectée | FAIL | ANOM-022-C24-BP-SA1-009 | À compléter | Script reproductible §35.7 |
+| BP-SA1-009 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-009 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+
+**Synthèse B04 :** 4380 contrôles exécutés ; PASS = 4257 ; FAIL = 123 ; taux = 97.19 %.
+
+Contrôles en FAIL par identifiant : C08=20, C09=9, C10=11, C12=1, C13=4, C19=1, C20=1, C24=1, C27=75
+
 ## 36 — Critères de clôture
 
 ### 36.1 Critères obligatoires (résultat du contre-audit — section 35)
