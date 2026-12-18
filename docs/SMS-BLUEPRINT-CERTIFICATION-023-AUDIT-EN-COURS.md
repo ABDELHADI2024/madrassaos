@@ -43,7 +43,7 @@ Les 46 constats initiaux ciblés ont été corrigés dans le fichier maître, pu
 **Preuves de version :**
 - Commit de correction du fichier maître : `bf719375b05b62e9d5dd1e9e8697b32ea28d6f82`.
 - Blob du fichier maître publié : `31f3987f48e858522f70a595ee95658d60b6b1ac`.
-- SHA-256 local du fichier maître après correction : `b71a59cf03afb666defe92b526116f4500aa12df192766f70f962b2b0d93efab`.
+- SHA-256 recalculé sur le checkout du blob GitHub publié : `b8cdb25fc431ea2c7c2906038036d1a4f5ae681994a9a64f33cb036f3a933e8e`. Le hash préliminaire calculé avant relecture du blob distant a été écarté.
 - Validations documentaires exécutées : 27 fiches détectées ; 40 sections chacune ; 27 wireframes mobiles présents et distincts ; aucun gabarit « KPI 1 (métier) / Action rapide principale / Liste prioritaire du rôle » restant ; aucun renvoi « Identique/Même que le propriétaire » restant en R03 §§23–30 ; 12 formulations §10 vérifiées ; `git diff --check` PASS.
 - Matrice : `docs/lot-05/B05-MATRICE-AUDIT-ROLES-023.csv`, 1 080 lignes de données, 46 lignes PASS corrigées, 1 034 NOT TESTED.
 
