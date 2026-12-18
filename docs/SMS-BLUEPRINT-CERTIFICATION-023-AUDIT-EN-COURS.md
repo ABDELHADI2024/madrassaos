@@ -32,16 +32,14 @@ Les contrôles demandent des contenus spécifiques et un wireframe mobile (§05,
 
 | ID provisoire | Rôle | Section | Constat |
 |---|---|---:|---|
-| B05-R03-S23 | R03 Directeur du groupe | 23 | Le dashboard est remplacé par « Même que le propriétaire (lecture seule...) », sans dashboard propre renseigné |
-| B05-R03-S24 | R03 Directeur du groupe | 24 | Le wireframe desktop est remplacé par « Identique au propriétaire... », sans wireframe fourni |
-| B05-R03-S25 | R03 Directeur du groupe | 25 | Le wireframe mobile est remplacé par « Identique au propriétaire... », sans wireframe fourni |
+| B05-R03-S23 à S30 | R03 Directeur du groupe | 23–30 | Huit sections du dashboard (résumé, wireframes desktop/mobile, KPI, graphiques, tableaux, calendrier, alertes) sont remplacées par « Même/Identique au propriétaire », sans contenu propre renseigné |
 | B05-Rxx-S25 | 26 autres rôles | 25 | Le wireframe mobile utilise un gabarit générique (« KPI 1 (métier) », « Action rapide principale », « Liste prioritaire du rôle ») au lieu d’un wireframe métier spécifique |
 
 Les 26 autres fiches concernées par le dernier constat sont R01–R02 et R04–R27. Le constat touche donc 27/27 sections 25, dont une par référence croisée plutôt que par gabarit.
 
 **Décompte conservateur des contrôles de contenu B05 :**
-- 29 paires rôle × section en FAIL identifiées : R03 sections 23, 24, 25, plus les sections 25 des 26 autres rôles.
-- 1 051 paires rôle × section restent NOT TESTED pour la qualité du contenu.
+- 34 paires rôle × section en FAIL identifiées : R03 sections 23–30 (8 constats), plus les sections 25 des 26 autres rôles.
+- 1 046 paires rôle × section restent NOT TESTED pour la qualité du contenu.
 - Les 1 080 titres présents sont un contrôle structurel séparé et ne remplacent pas les contrôles de contenu.
 - Ces identifiants sont provisoires ; avant consolidation, vérifier qu’ils ne doublonnent pas un registre canonique.
 
@@ -81,4 +79,8 @@ Aucun arbitrage métier n’a été pris. Aucun code applicatif, Supabase, Verce
 
 La règle canonique §01.16 du fichier maître stipule : « Le propriétaire attribue des responsabilités de base et supplémentaires à chaque utilisateur ». En revanche, les fiches des rôles R11–R18 et R22–R25 indiquent en section 10 « Configuration par le directeur ». Ces 12 paires rôle × section sont donc consignées en FAIL (IDs B05-R11-S10, B05-R12-S10, B05-R13-S10, B05-R14-S10, B05-R15-S10, B05-R16-S10, B05-R17-S10, B05-R18-S10, B05-R22-S10, B05-R23-S10, B05-R24-S10, B05-R25-S10). Le rapport ne remplace pas le directeur par le propriétaire sans distinction : il documente le conflit contre la règle canonique, qui doit être corrigé dans les fiches et revérifié.
 
-La matrice CSV a été mise à jour après ce constat : 41 paires rôle × section FAIL recensées (29 constats §§23–25 ci-dessus, plus ces 12 conflits), 1 039 paires NOT TESTED pour la qualité du contenu, et 1 080 titres structurellement présents. La séparation structure/contenu reste explicite. Fichier : `docs/lot-05/B05-MATRICE-AUDIT-ROLES-023.csv`.
+La matrice CSV a été mise à jour après ce constat : 46 paires rôle × section FAIL recensées (34 constats §§23–30 ci-dessus, plus ces 12 conflits), 1 034 paires NOT TESTED pour la qualité du contenu, et 1 080 titres structurellement présents. La séparation structure/contenu reste explicite. Fichier : `docs/lot-05/B05-MATRICE-AUDIT-ROLES-023.csv`.
+
+
+### Révision du décompte B05
+Une vérification plus large de R03 a trouvé des références au propriétaire aussi en sections 26–30. La matrice et les décomptes précédents ont été corrigés : 46 FAIL documentaires recensés au total (34 dans les sections 23–30 et wireframes mobiles, 12 conflits de configuration des responsabilités), 1 034 contenus NOT TESTED. Le total structurel reste 1 080/1 080 titres présents. Cette révision remplace le décompte intermédiaire 41/1 039 de la première version du rapport.
