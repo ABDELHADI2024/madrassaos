@@ -36246,7 +36246,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Objectif métier :** Portefeuille des années scolaires d'un établissement ; socle temporel de toutes les données pédagogiques et financières (inscriptions, évaluations, factures, bulletins).
 
-**Table :** `academic_years` `[EXISTANT]` (colonnes ci-dessous) ; toute colonne non listée est `[CIBLE]`.
+**Table :** `academic_years` `[EXISTANT]` (présent dans le catalogue TypeScript).
 
 **Attributs :**
 
@@ -36255,10 +36255,10 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 | 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
 | 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
 | 3 | label | text | Oui | — | unique(school_id, label), format AAAA-AAAA | — |
-| 4 | starts_on | date | Oui | — | ≤ ends_on | — |
+| 4 | starts_on | date | Oui | — | Date valide | — |
 | 5 | ends_on | date | Oui | — | ≥ starts_on | — |
 | 6 | status | text | Oui | 'draft' | enum draft/active/closed/archived | — |
-| 7 | is_current | boolean | Oui | false | une seule true par school_id | — |
+| 7 | is_current | boolean | Oui | false | une seule valeur true par school_id | — |
 | 8 | created_at | timestamptz | Oui | now() | — | — |
 | 9 | updated_at | timestamptz | Oui | now() | — | — |
 
@@ -36266,7 +36266,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Règles d'unicité :** (school_id, label) unique.
 
-**Validations métier :** label au format AAAA-AAAA ; starts_on < ends_on ; une seule année 'active' (is_current=true) par établissement.
+**Validations métier :** label au format AAAA-AAAA ; starts_on ≤ ends_on ; une seule année 'active' (is_current=true) par établissement.
 
 **Statuts autorisés :** draft, active, closed, archived.
 
@@ -36282,19 +36282,17 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Rôles autorisés :** owner, director, school_admin (écriture) ; teacher, secretary (lecture selon rôle) — refus par défaut.
 
-**Permissions CRUD :** read (owner, director, school_admin, teacher, secretary) ; create (owner, director, school_admin) ; update (owner, director, school_admin) ; delete (interdit — archivage uniquement).
+**Permissions CRUD :** read (owner, director, school_admin, teacher, secretary) ; create/update (owner, director, school_admin) ; delete (interdit — archivage uniquement).
 
 **Traçabilité :** audit_logs sur create/update/activate/close/archive (acteur, année, date).
 
 **Écrans consommateurs :** BP-SCH-008 (Années scolaires), BP-SCH-060 (Rentrée et passage d'année).
 
-**Circuits associés :** CIRC-20 (groupe — consolidation, transition N+1 au niveau groupe).
+**Circuits associés :** CIRC-20 (groupe — consolidation, transition année scolaire au niveau groupe).
 
 **Tests positifs :** créer une année 2026-2027 en draft ; l'activer (is_current=true, désactive l'année précédente) ; la clôturer.
 
-**Tests négatifs :** créer une année avec starts_on > ends_on → refus « La date de fin précède le début » ; activer une seconde année active → refus « Une seule année active par établissement ».
-
-**Tests d'isolation :** accès à l'année d'un autre établissement → refus RLS, aucune donnée.
+**Tests négatifs :** créer une année avec starts_on > ends_on → refus « La date de fin précède le début » ; activer une deuxième année active → refus « Une seule année active par établissement ».
 
 #### 17.2.18 school_levels
 
@@ -36310,8 +36308,8 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 | 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
 | 3 | academic_year_id | UUID | Oui | — | NOT NULL | FK → academic_years.id |
 | 4 | code | text | Oui | — | unique(school_id, academic_year_id, code) | — |
-| 5 | name | text | Oui | — | — | — |
-| 6 | sort_order | int | Oui | 0 | — | — |
+| 5 | name | text | Oui | — | Libellé | — |
+| 6 | sort_order | int | Oui | 0 | Ordre d'affichage | — |
 | 7 | status | text | Oui | 'active' | enum active/inactive | — |
 | 8 | created_at | timestamptz | Oui | now() | — | — |
 
@@ -36331,7 +36329,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Archivage et suppression :** inactivation (status=inactive) ; suppression interdite si classes affectées.
 
-**Isolation établissement et groupe :** RLS par school_id + academic_year_id.
+**Isolation établissement et groupe :** RLS par school_id.
 
 **Rôles autorisés :** owner, director, pedagogic_director, school_admin (écriture) ; teacher (lecture) — refus par défaut.
 
@@ -36339,15 +36337,13 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Traçabilité :** audit_logs sur create/update.
 
-**Écrans consommateurs :** BP-SCH-002 (Classes).
+**Écrans consommateurs :** BP-SCH-002 (Classes), BP-PRT-002 (Mes classes).
 
 **Circuits associés :** CIRC-03 (pédagogie).
 
 **Tests positifs :** créer un niveau 6e pour 2026-2027 ; l'afficher dans BP-SCH-002.
 
-**Tests négatifs :** créer un niveau avec code dupliqué → refus « Le code existe déjà pour cette école et cette année ».
-
-**Tests d'isolation :** accès aux niveaux d'une autre école → refus RLS.
+**Tests négatifs :** créer un niveau avec code dupliqué → refus « Ce code existe déjà pour cette école et cette année ».
 
 #### 17.2.19 school_classes
 
@@ -36362,10 +36358,10 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 | 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
 | 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
 | 3 | level_id | UUID | Oui | — | NOT NULL | FK → school_levels.id |
-| 4 | name | text | Oui | — | unique(school_id, level_id, name) | — |
-| 5 | capacity | int | Oui | 30 | 1..60 | — |
-| 6 | room | text | Non | — | — | — |
-| 7 | head_teacher_id | UUID | Non | — | enseignant affecté | FK → profiles.id |
+| 4 | name | text | Oui | — | Libellé classe | — |
+| 5 | capacity | int | Oui | 30 | 1..60 par défaut métier | — |
+| 6 | room | text | Non | — | Salle | — |
+| 7 | head_teacher_id | UUID | Non | — | FK profiles (enseignant) | — |
 | 8 | status | text | Oui | 'active' | enum active/closed | — |
 | 9 | created_at | timestamptz | Oui | now() | — | — |
 
@@ -36399,13 +36395,11 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Tests positifs :** créer une classe 6e A capacité 30 ; y affecter un professeur principal.
 
-**Tests négatifs :** créer une classe avec nom dupliqué → refus « Ce nom de classe existe déjà » ; affecter un élève au-delà de la capacité → refus « Classe complète : capacité maximale atteinte ».
-
-**Tests d'isolation :** accès aux classes d'une autre école → refus RLS.
+**Tests négatifs :** créer une classe avec nom dupliqué → refus « Ce nom de classe existe déjà pour cette année scolaire » ; affecter un élève au-delà de la capacité → refus « Classe complète : capacité maximale atteinte ».
 
 #### 17.2.20 school_subjects
 
-**Objectif métier :** Référentiel des matières enseignées d'un établissement avec coefficients de notation ; socle des programmes, évaluations et bulletins.
+**Objectif métier :** Matières enseignées d'un établissement avec coefficients de notation ; socle des programmes, évaluations et bulletins.
 
 **Table :** `school_subjects` `[EXISTANT]`.
 
@@ -36416,7 +36410,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 | 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
 | 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
 | 3 | code | text | Oui | — | unique(school_id, code) | — |
-| 4 | name | text | Oui | — | — | — |
+| 4 | name | text | Oui | — | Libellé | — |
 | 5 | category | text | Oui | — | enum Scientifique/Littéraire/Artistique/Sportive/Linguistique/Technique | — |
 | 6 | coefficient | numeric | Oui | 1.0 | > 0, ≤ 10.0 | — |
 | 7 | status | text | Oui | 'active' | enum active/archived | — |
@@ -36442,19 +36436,17 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Rôles autorisés :** owner, director, pedagogic_director, school_admin (écriture) ; teacher (lecture) — refus par défaut.
 
-**Permissions CRUD :** read (rôles éducation + teacher) ; create/update (owner, director, pedagogic_director, school_admin) ; delete (interdit si utilisée — archivage).
+**Permissions CRUD :** read (rôles éducation + teacher) ; create/update (owner, director, pedagogic_director, school_admin) ; delete (interdit si utilisée).
 
 **Traçabilité :** audit_logs sur create/update/archive.
 
-**Écrans consommateurs :** BP-SCH-003 (Matières), BP-SCH-004 (Programmes).
+**Écrans consommateurs :** BP-SCH-003 (Matières), BP-SCH-004 (Programmes et coefficients).
 
 **Circuits associés :** CIRC-03 (pédagogie).
 
 **Tests positifs :** créer une matière Mathématiques coefficient 3 ; l'utiliser dans un programme.
 
 **Tests négatifs :** créer une matière avec code dupliqué → refus « Ce code de matière existe déjà » ; coefficient ≤ 0 → refus « Le coefficient doit être supérieur à 0 ».
-
-**Tests d'isolation :** accès aux matières d'une autre école → refus RLS.
 
 #### 17.2.21 teaching_assignments
 
@@ -36476,7 +36468,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Relations et cardinalités :** teacher_id → profiles.id (N:1) ; class_id → school_classes.id (N:1) ; subject_id → school_subjects.id (N:1) ; academic_year_id → academic_years.id (N:1). teaching_assignments 1:N timetable_slots.
 
-**Règles d'unicité :** triplet (teacher_id, class_id, subject_id, academic_year_id) unique sur les périodes qui se recouvrent.
+**Règles d'unicité :** (teacher_id, class_id, subject_id, academic_year_id) unique sur les périodes qui se recouvrent.
 
 **Validations métier :** le triplet enseignant-classe-matière est unique sur les périodes qui se recouvrent ; l'enseignant doit être membre actif de l'établissement ; la matière doit être au programme de la classe.
 
@@ -36494,7 +36486,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Rôles autorisés :** director, pedagogic_director, school_admin (écriture) ; teacher concerné (lecture propre) — refus par défaut.
 
-**Permissions CRUD :** read (director, pedagogic_director, school_admin + teacher concerné) ; create/update (director, pedagogic_director, school_admin) ; delete (interdit si créneaux/devoirs).
+**Permissions CRUD :** read (director, pedagogic_director, school_admin ; teacher affecté) ; create/update (director, pedagogic_director, school_admin) ; delete (interdit si créneaux ou devoirs).
 
 **Traçabilité :** audit_logs sur create/update/ended.
 
@@ -36504,9 +36496,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Tests positifs :** affecter M. Dupont à 6e A en Mathématiques pour 2026-2027 ; l'enseignant voit 6e A dans son portail.
 
-**Tests négatifs :** affecter un enseignant non membre → refus « L'enseignant n'est pas membre de cet établissement » ; créer un triplet en doublon sur période recouverte → refus « Cet enseignant est déjà affecté à cette classe et cette matière ».
-
-**Tests d'isolation :** un enseignant accède aux affectations d'un autre → refus RLS.
+**Tests négatifs :** affecter un enseignant non membre de l'établissement → refus « L'enseignant n'est pas membre de cet établissement » ; créer un triplet en doublon sur période recouverte → refus « Cet enseignant est déjà affecté à cette classe et cette matière ».
 
 #### 17.2.22 timetable_slots
 
@@ -36524,9 +36514,9 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 | 4 | subject_id | UUID | Oui | — | NOT NULL | FK → school_subjects.id |
 | 5 | teacher_id | UUID | Non | — | enseignant affecté | FK → profiles.id |
 | 6 | weekday | int | Oui | — | 1..7 (lundi..dimanche) | — |
-| 7 | starts_at | time | Oui | — | < ends_at | — |
-| 8 | ends_at | time | Oui | — | > starts_at | — |
-| 9 | room | text | Non | — | salle disponible | — |
+| 7 | starts_at | time | Oui | — | Début | — |
+| 8 | ends_at | time | Oui | — | Fin > début | — |
+| 9 | room | text | Non | — | Salle | — |
 | 10 | status | text | Oui | 'draft' | enum draft/published/cancelled | — |
 | 11 | created_at | timestamptz | Oui | now() | — | — |
 
@@ -36544,7 +36534,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Création et modification :** création par pedagogic_director/director/school_admin ; modification en draft ; en published, annulation (cancelled) plutôt que modification.
 
-**Archivage et suppression :** annulation (status=cancelled) ; suppression interdite si historical.
+**Archivage et suppression :** annulation (status=cancelled) ; suppression interdite si historique.
 
 **Isolation établissement et groupe :** RLS par school_id ; teacher/parent/student voient uniquement leur périmètre.
 
@@ -36598,17 +36588,17 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Cycle de vie :** brouillon → ouverte → clôturée → publiée.
 
-**Création et modification :** création par teacher (ses classes) ou pedagogic_director/director ; modification en draft/open.
+**Création et modification :** création par teacher (ses classes) ou pedagogic_director ; modification en draft/open.
 
 **Archivage et suppression :** clôture (status=closed) puis publication ; suppression interdite si notes saisies.
 
 **Isolation établissement et groupe :** RLS par school_id ; teacher limité à ses affectations.
 
-**Rôles autorisés :** teacher (saisie propre), pedagogic_director/director (validation/publication) — refus par défaut.
+**Rôles autorisés :** teacher (saisie propre), pedagogic_director (validation), director (validation/publication) — refus par défaut.
 
-**Permissions CRUD :** read (teacher affecté, pedagogic_director, director) ; create (teacher, pedagogic_director, director) ; update (teacher en draft/open, pedagogic_director, director) ; delete (interdit si notes).
+**Permissions CRUD :** read (teacher affecté, pedagogic_director, director) ; create/update (teacher, pedagogic_director, director) ; delete (interdit si notes).
 
-**Traçabilité :** audit_logs sur create/update/close/publish.
+**Traçabilité :** audit_logs sur create/update/close/publish (acteur, évaluation, date).
 
 **Écrans consommateurs :** BP-SCH-005 (Évaluations), BP-PRT-006 (Évaluations et notes), BP-STU-007 (Évaluations élève).
 
@@ -36617,8 +36607,6 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 **Tests positifs :** créer une évaluation de Mathématiques pour 6e A ; l'ouvrir ; saisir des notes ; la clôturer et la publier.
 
 **Tests négatifs :** saisir une note après clôture → refus « Période fermée : saisie impossible » ; max_score ≤ 0 → refus « Le barème doit être supérieur à 0 ».
-
-**Tests d'isolation :** un teacher accède aux évaluations d'une autre classe non affectée → refus RLS.
 
 #### 17.2.24 grades
 
@@ -36633,8 +36621,8 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 | 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
 | 2 | evaluation_id | UUID | Oui | — | NOT NULL | FK → evaluations.id |
 | 3 | student_id | UUID | Oui | — | NOT NULL | FK → students.id |
-| 4 | score | numeric | Non | NULL | NULL si absent/dispensé ; ≤ max_score | — |
-| 5 | is_exempt | boolean | Oui | false | dispensé explicite | — |
+| 4 | score | numeric | Non | NULL | ≤ max_score de l'évaluation ; NULL si absent/dispensé | — |
+| 5 | is_exempt | boolean | Oui | false | dispense explicite | — |
 | 6 | appreciation | text | Non | — | ≤ 500 caractères | — |
 | 7 | status | text | Oui | 'draft' | enum draft/validated/published | — |
 | 8 | validated_by | UUID | Non | — | validateur | FK → profiles.id |
@@ -36645,7 +36633,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Règles d'unicité :** (evaluation_id, student_id) unique.
 
-**Validations métier :** règle C05 : note absente ≠ 0 (score=NULL si absent/dispensé) ; dispensé explicite (is_exempt=true) ; formats/arrondis et classement appliqués au calcul, jamais à la saisie brute ; bulletin versionné avec visa à la publication.
+**Validations métier :** règle C05 : note absente ≠ 0 (score=NULL si absent/dispensé) ; dispensé explicite (is_exempt=true) ; formats/arrondis et classement 12/20 appliqués au calcul, jamais à la saisie brute ; cliché versionné avec visa à la publication.
 
 **Statuts autorisés :** draft, validated, published.
 
@@ -36663,7 +36651,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Permissions CRUD :** read (teacher affecté, pedagogic_director, director ; parent/student publiées) ; create/update (teacher en draft) ; validate (pedagogic_director) ; publish (pedagogic_director, director) ; delete (interdit si publié).
 
-**Traçabilité :** audit_logs sur create/validate/publish (acteur, note, date).
+**Traçabilité :** audit_logs sur create/update/validate/publish (acteur, note, date).
 
 **Écrans consommateurs :** BP-SCH-039 (Notes et bulletins), BP-PAR-005 (Notes et résultats), BP-STU-008 (Notes et résultats élève).
 
@@ -36677,7 +36665,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 #### 17.2.25 competencies
 
-**Objectif métier :** Référentiel des compétences et grilles d'évaluation par matière et niveau ; bilans qualitatifs distincts des moyennes chiffrées.
+**Objectif métier :** Compétences et grilles d'évaluation par matière et niveau ; socle des livrets scolaires qualitatifs.
 
 **Table :** `competencies` `[EXISTANT]`.
 
@@ -36698,11 +36686,11 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Règles d'unicité :** (school_id, code) unique.
 
-**Validations métier :** référentiel par école/niveau ; bilans sans notes distincts des moyennes chiffrées ; level_scale non vide.
+**Validations métier :** référentiel par école/niveau ; bilans sans notes distinctes des moyennes chiffrées ; level_scale non vide.
 
 **Statuts autorisés :** active, archived.
 
-**Transitions autorisées :** active→archived. **Transitions interdites :** archived→active.
+**Transitions autorisées :** active→archived. **Transitions interdites :** archived→active (compétence archivée conservée en lecture seule).
 
 **Cycle de vie :** actif → archivé.
 
@@ -36714,7 +36702,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Rôles autorisés :** pedagogic_director, teacher (propres classes) — refus par défaut.
 
-**Permissions CRUD :** read (rôles éducation + teacher) ; create/update (pedagogic_director, teacher) ; delete (interdit si utilisée — archivage).
+**Permissions CRUD :** read (rôles éducation + teacher) ; create/update (pedagogic_director, teacher) ; delete (interdit si utilisée dans un bilan).
 
 **Traçabilité :** audit_logs sur create/update/archive.
 
@@ -36839,7 +36827,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 #### 17.2.28 attendance_records
 
-**Objectif métier :** Présences, absences et retards par élève et par séance ; justificatifs ; alertes absences répétées (CIRC-09).
+**Objectif métier :** Présences, absences et retards par élève et par séance ; suivi de l'assiduité scolaire et justification des absences.
 
 **Table :** `attendance_records` `[EXISTANT]`.
 
@@ -36853,7 +36841,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 | 4 | class_id | UUID | Oui | — | NOT NULL | FK → school_classes.id |
 | 5 | attendance_date | date | Oui | — | ≤ aujourd'hui | — |
 | 6 | status | text | Oui | — | enum present/absent/late | — |
-| 7 | justification_status | text | Non | 'pending' | enum justified/unjustified/pending | — |
+| 7 | justification_status | text | Non | — | enum justified/unjustified/pending | — |
 | 8 | recorded_by | UUID | Oui | — | auteur de l'appel | FK → profiles.id |
 | 9 | created_at | timestamptz | Oui | now() | — | — |
 
@@ -36869,7 +36857,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Cycle de vie :** présent/absent/retard → justifié/non justifié.
 
-**Création et modification :** enregistrement par teacher/surveillant (appel périmètre) ; validation par surveillant_general.
+**Création et modification :** enregistrement par surveillant/surveillant_general ; validation par surveillant_general.
 
 **Archivage et suppression :** suppression interdite (traçabilité) ; correction via justification.
 
@@ -36877,9 +36865,9 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Rôles autorisés :** teacher/surveillant (appel périmètre), surveillant_general (validation), parent/student (lecture propre) — refus par défaut.
 
-**Permissions CRUD :** read (teacher/surveillant périmètre, surveillant_general, parent/student propre) ; create (teacher/surveillant) ; update justification (surveillant_general) ; delete (interdit).
+**Permissions CRUD :** read (teacher/surveillant périmètre, surveillant_general, parent/student propre) ; create/update (teacher/surveillant) ; validation justification (surveillant_general) ; delete (interdit).
 
-**Traçabilité :** audit_logs sur create/validate (acteur, élève, date, statut).
+**Traçabilité :** audit_logs sur create/update (acteur, élève, date, statut).
 
 **Écrans consommateurs :** BP-SCH-012 (Présences et absences), BP-PAR-007 (Absences et retards), BP-STU-010 (Assiduité élève).
 
@@ -36924,15 +36912,15 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Cycle de vie :** ouvert → en instruction → clos.
 
-**Création et modification :** création par surveillant/surveillant_general/director ; instruction ; clôture par surveillant_general.
+**Création et modification :** création par surveillant/surveillant_general/director ; traitement par surveillant_general ; clôture par surveillant_general.
 
-**Archivage et suppression :** aucune suppression destructive ; clôture avec motif.
+**Archivage et suppression :** clôture avec motif ; suppression interdite (traçabilité).
 
 **Isolation établissement et groupe :** RLS par school_id ; parent voit les incidents de son enfant (recours).
 
 **Rôles autorisés :** surveillant, surveillant_general, director ; parent (lecture enfant, recours) — refus par défaut.
 
-**Permissions CRUD :** read (surveillant, surveillant_general, director ; parent enfant) ; create (surveillant, surveillant_general) ; update (surveillant_general) ; delete (interdit).
+**Permissions CRUD :** read (surveillant, surveillant_general, director ; parent enfant) ; create/update (surveillant, surveillant_general) ; close (surveillant_general) ; delete (interdit).
 
 **Traçabilité :** audit_logs sur create/update/close (acteur, élève, date).
 
@@ -36948,7 +36936,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 #### 17.2.30 fee_structures
 
-**Objectif métier :** Grilles tarifaires et frais scolaires par niveau et catégorie ; socle de la facturation scolaire (montants en centimes).
+**Objectif métier :** Grilles tarifaires et frais scolaires ; socle de la facturation scolaire ; montants en centimes.
 
 **Table :** `fee_structures` `[EXISTANT]`.
 
@@ -36958,20 +36946,19 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 |---|---|---|---|---|---|---|
 | 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
 | 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
-| 3 | academic_year_id | UUID | Oui | — | NOT NULL | FK → academic_years.id |
-| 4 | label | text | Oui | — | 2-120 caractères | — |
-| 5 | category | text | Oui | — | enum Scolarité/Inscription/Transport/Cantine/Activités/Autre | — |
-| 6 | level_id | UUID | Non | — | niveau optionnel | FK → school_levels.id |
-| 7 | amount_cents | int | Oui | — | ≥ 0 | — |
-| 8 | periodicity | text | Oui | 'annual' | enum annual/term/monthly/unique | — |
-| 9 | status | text | Oui | 'draft' | enum draft/active/replaced | — |
-| 10 | created_at | timestamptz | Oui | now() | — | — |
+| 3 | label | text | Oui | — | 2-120 caractères | — |
+| 4 | category | text | Oui | — | enum Scolarité/Inscription/Transport/Cantine/Activités/Autre | — |
+| 5 | level_id | UUID | Non | — | niveau optionnel | FK → school_levels.id |
+| 6 | amount_cents | int | Oui | — | ≥ 0 | — |
+| 7 | periodicity | text | Oui | — | enum annual/term/monthly/unique | — |
+| 8 | status | text | Oui | 'draft' | enum draft/active/replaced | — |
+| 9 | created_at | timestamptz | Oui | now() | — | — |
 
 **Relations et cardinalités :** school_id → schools.id (N:1) ; academic_year_id → academic_years.id (N:1) ; level_id → school_levels.id (N:1, optionnel). fee_structures 1:N school_invoices.
 
 **Règles d'unicité :** (school_id, academic_year_id, category, level_id) unique.
 
-**Validations métier :** montants en centimes dans les écritures ; grille active unique par périmètre tarifaire ; fratrie/remises tracées comme lignes de calcul, pas comme retouches de factures.
+**Validations métier :** montants en centimes ; grille active unique par périmètre tarifaire ; fratrie/remises tracées comme lignes de calcul, pas comme retouches de factures.
 
 **Statuts autorisés :** draft, active, replaced.
 
@@ -36987,7 +36974,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Rôles autorisés :** finance, director, owner, school_admin — refus par défaut.
 
-**Permissions CRUD :** read (finance, director, owner, school_admin) ; create/update (finance, director, owner, school_admin) ; delete (interdit si factures).
+**Permissions CRUD :** read (finance, director, owner, school_admin) ; create/update (finance, director, owner, school_admin) ; delete (interdit si factures associées).
 
 **Traçabilité :** audit_logs sur create/update/replace (acteur, grille, montant).
 
@@ -36997,7 +36984,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Tests positifs :** créer une grille de frais de scolarité annuelle 150000 centimes ; l'activer ; l'utiliser dans une facture.
 
-**Tests négatifs :** créer une grille avec catégorie+nicveau+année en doublon → refus « Une grille existe déjà pour ce périmètre » ; montant < 0 → refus « Le montant doit être positif ».
+**Tests négatifs :** créer une grille avec catégorie+niveau+année en doublon → refus « Une grille existe déjà pour ce périmètre » ; montant < 0 → refus « Le montant doit être positif ».
 
 **Tests d'isolation :** accès aux grilles d'une autre école → refus RLS.
 
@@ -37013,7 +37000,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 |---|---|---|---|---|---|---|
 | 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
 | 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
-| 3 | opened_by | UUID | Oui | — | opening | FK → profiles.id |
+| 3 | opened_by | UUID | Oui | — | NOT NULL | FK → profiles.id |
 | 4 | opening_balance_cents | int | Oui | — | ≥ 0 | — |
 | 5 | closing_balance_cents | int | Non | — | solde déclaré | — |
 | 6 | status | text | Oui | 'open' | enum open/closed/reconciled | — |
@@ -37021,7 +37008,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 | 8 | closed_at | timestamptz | Non | — | fermeture | — |
 | 9 | created_at | timestamptz | Oui | now() | — | — |
 
-**Relations et cardinalités :** school_id → schools.id (N:1) ; opened_by → profiles.id (N:1). cash_sessions 1:N school_payments (encaissements de la session).
+**Relations et cardinalités :** school_id → schools.id (N:1) ; opened_by → profiles.id (N:1). cash_sessions 1:N school_payments.
 
 **Règles d'unicité :** une seule session 'open' par caisse et par période.
 
@@ -37047,7 +37034,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Écrans consommateurs :** BP-SCH-023 (Caisses).
 
-**Circuits associés :** CIRC-11 (facturation, encaissements).
+**Circuits associés :** CIRC-11 (facturation), CIRC-12 (dépenses).
 
 **Tests positifs :** ouvrir une caisse avec solde 10000 centimes ; enregistrer des encaissements ; la fermer ; la rapprocher.
 
@@ -37068,7 +37055,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 | 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
 | 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
 | 3 | label | text | Oui | — | objet 2-120 caractères | — |
-| 4 | amount_cents | int | Oui | — | > 0 | — |
+| 4 | amount_cents | int | Oui | — | > 0, 2 décimales | — |
 | 5 | category | text | Oui | — | enum Fonctionnement/Investissement/Personnel/Pédagogie/Maintenance/Autre | — |
 | 6 | budget_id | UUID | Non | — | budget optionnel | FK → budgets.id |
 | 7 | requested_by | UUID | Oui | — | demandeur | FK → profiles.id |
@@ -37077,7 +37064,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 | 10 | justification_path | text | Non | — | justificatif obligatoire au-delà du seuil | — |
 | 11 | created_at | timestamptz | Oui | now() | — | — |
 
-**Relations et cardinalités :** school_id → schools.id (N:1) ; budget_id → budgets.id (N:1, optionnel) ; requested_by/validated_by → profiles.id (N:1). school_expenses N:1 budgets.
+**Relations et cardinalités :** school_id → schools.id (N:1) ; budget_id → budgets.id (N:1, optionnel) ; requested_by/validated_by → profiles.id (N:1). school_expenses N:1 school_groups (budgets).
 
 **Règles d'unicité :** (school_id, label, amount_cents, requested_by) unique par période.
 
@@ -37089,7 +37076,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Cycle de vie :** demandée → validée → payée / rejetée.
 
-**Création et modification :** création par finance/director/owner ; validation par director/owner selon seuils ; paiement par finance.
+**Création et modification :** création par finance/director/owner/school_admin ; validation par director/owner selon seuils ; paiement par finance.
 
 **Archivage et suppression :** suppression interdite si payée ; rejet tracé avec motif.
 
@@ -37097,9 +37084,9 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Rôles autorisés :** finance, director, owner (validation selon seuils section 14) — refus par défaut.
 
-**Permissions CRUD :** read (finance, director, owner) ; create (finance, director, owner) ; validate (director, owner) ; pay (finance) ; delete (interdit si payée).
+**Permissions CRUD :** read (finance, director, owner) ; create/update (finance, director, owner) ; validate (director, owner) ; pay (finance) ; delete (interdit si payée).
 
-**Traçabilité :** audit_logs sur create/validate/pay/reject (acteur, montant, seuil).
+**Traçabilité :** audit_logs sur create/update/approve/pay/reject (acteur, montant, seuil).
 
 **Écrans consommateurs :** BP-SCH-024 (Dépenses), BP-SCH-025 (Budgets).
 
@@ -37113,7 +37100,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 #### 17.2.33 admissions_applications
 
-**Objectif métier :** Candidatures et admissions ; parcours candidature → instruction → décision → inscription ; décision tracée avec auteur et motif.
+**Objectif métier :** Admissions et inscriptions ; parcours candidature → dossier → pièces justificatives → examen → décision (accep…
 
 **Table :** `admissions_applications` `[EXISTANT]`.
 
@@ -37145,7 +37132,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Création et modification :** création par admissions/secretary ; instruction ; décision par director.
 
-**Archivage et suppression :** suppression interdite (traçabilité) ; décision tracée.
+**Archivage et suppression :** suppression interdite (traçabilité) ; décision tracée avec auteur et motif.
 
 **Isolation établissement et groupe :** RLS par school_id ; parent voit sa propre candidature.
 
@@ -37167,7 +37154,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 #### 17.2.34 conversations_messages
 
-**Objectif métier :** Conversations et messages internes/familles ; participant = seule visibilité ; modération et signalement tracés.
+**Objectif métier :** Conversations et messages ; participant = seule visibilité ; modération et signalement tracés.
 
 **Table :** `conversations_messages` `[EXISTANT]`.
 
@@ -37180,7 +37167,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 | 3 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
 | 4 | sender_id | UUID | Oui | — | émetteur | FK → profiles.id |
 | 5 | body | text | Oui | — | contenu non vide | — |
-| 6 | attachment_path | text | Non | — | pièce jointe contrôlée | — |
+| 6 | attachment_path | text | Non | — | pièce jointe | — |
 | 7 | sent_at | timestamptz | Oui | now() | horodatage | — |
 | 8 | created_at | timestamptz | Oui | now() | — | — |
 
@@ -37190,7 +37177,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Validations métier :** participant = seule visibilité ; modération/signalement tracés ; pièces jointes contrôlées (type/taille).
 
-**Statuts autorisés :** (implicite) ouvert, archivé (au niveau conversation).
+**Statuts autorisés :** (implicite) ouvert, archivé (conversation).
 
 **Transitions autorisées :** conversation ouvert→archivé. **Transitions interdites :** modification d'un message envoyé (correction = nouveau message).
 
@@ -37210,9 +37197,9 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Écrans consommateurs :** BP-SCH-014 (Communication et annonces), BP-SCH-015 (Messagerie interne), BP-PRT-007 (Messagerie enseignant), BP-PAR-015 (Messagerie parent), BP-STU-016 (Messagerie élève).
 
-**Circuits associés :** CIRC-13 (documents/communication).
+**Circuits associés :** CIRC-13 (documents).
 
-**Tests positifs :** un parent envoie un message à l'enseignant de son enfant ; le fil est visible aux deux participants.
+**Tests positifs :** créer une conversation ; envoyer un message ; le destinataire le voit.
 
 **Tests négatifs :** un utilisateur non participant accède au fil → refus RLS ; pièce jointe > 10 Mo → refus « La pièce jointe doit être un fichier valide (≤ 10 Mo) ».
 
@@ -37220,7 +37207,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 #### 17.2.35 notifications_outbox
 
-**Objectif métier :** Notifications multicanales (email, SMS, push, in-app) ; consentement vérifié avant envoi ; journal d'envoi conservé.
+**Objectif métier :** Notifications multicanales ; consentement vérifié avant envoi ; journal d'envoi conservé.
 
 **Table :** `notifications_outbox` `[EXISTANT]`.
 
@@ -37240,7 +37227,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Relations et cardinalités :** user_id → profiles.id (N:1) ; school_id → schools.id (N:1, optionnel). notifications_outbox N:1 profiles.
 
-**Règles d'unicité :** (user_id, template_code, channel, période) unique pour éviter le doublon.
+**Règles d'unicité :** (user_id, template_code, channel, période) unique.
 
 **Validations métier :** consentement/préférences vérifiés avant envoi SMS/email/push ; journal d'envoi conservé ; aucune notification hors consentement.
 
@@ -37250,9 +37237,9 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Cycle de vie :** préférée → envoyée/échouée.
 
-**Création et modification :** création par le système (envoi) ou communication/secretary (campagnes autorisées) ; préférences par le destinataire.
+**Création et modification :** création par système (envoi) ou communication/secretary (campagnes autorisées) ; préférences par le destinataire.
 
-**Archivage et suppression :** journal conservé ; suppression interdite (traçabilité).
+**Archivage et suppression :** journal d'envoi conservé ; suppression interdite (traçabilité).
 
 **Isolation établissement et groupe :** RLS par school_id ; destinataire voit ses propres notifications.
 
@@ -37266,11 +37253,11 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Circuits associés :** CIRC-13 (communication).
 
-**Tests positifs :** envoyer une notification email à un parent avec consentement vérifié ; statut sent ; journal conservé.
+**Tests positifs :** créer une notification email à un parent avec consentement vérifié ; statut sent ; journal conservé.
 
 **Tests négatifs :** envoyer une notification sans consentement → refus « Aucune notification hors consentement » ; doublon même template/canal/période → refus « Notification déjà envoyée ».
 
-**Tests d'isolation :** un parent accède aux notifications d'un autre → refus RLS.
+**Tests d'isolation :** un parent accède aux notifications d'un autre enfant → refus RLS.
 
 #### 17.2.36 transport_lines
 
@@ -37311,7 +37298,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Rôles autorisés :** transport_manager, director, school_admin ; parent/student (lecture affectation propre) — refus par défaut.
 
-**Permissions CRUD :** read (transport_manager, director, school_admin ; parent/student propre) ; create/update (transport_manager, director, school_admin) ; delete (interdit si affectations).
+**Permissions CRUD :** read (transport_manager, director, school_admin ; parent/student propre) ; create/update (transport_manager, director, school_admin) ; delete (interdit si affectations actives).
 
 **Traçabilité :** audit_logs sur create/update/suspend (acteur, ligne).
 
@@ -37327,7 +37314,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 #### 17.2.37 canteen_menus_reservations
 
-**Objectif métier :** Cantine (menus, régimes, réservations, consommations) ; régime spécial prioritaire ; facturation séparée par période.
+**Objectif métier :** Cantine (menus, régimes, réservations, consommations) ; régime spécial prioritaire ; consommation pointée une seule fois ; facturation séparée par période.
 
 **Table :** `canteen_menus_reservations` `[EXISTANT]`.
 
@@ -37344,7 +37331,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 | 7 | status | text | Oui | 'reserved' | enum reserved/consumed/cancelled | — |
 | 8 | created_at | timestamptz | Oui | now() | — | — |
 
-**Relations et cardinalités :** school_id → schools.id (N:1) ; student_id → students.id (N:1). canteen_menus_reservations N:1 students ; 1:N school_invoices (facturation).
+**Relations et cardinalités :** school_id → schools.id (N:1) ; student_id → students.id (N:1). canteen_menus_reservations N:1 school_invoices (facturation).
 
 **Règles d'unicité :** (student_id, service_date) unique.
 
@@ -37356,7 +37343,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Cycle de vie :** réservé → consommé/annulé ; facture liée school_invoices.
 
-**Création et modification :** réservation par parent (enfant autorisé) ou canteen_manager ; pointage par canteen_manager.
+**Création et modification :** création par parent (enfant autorisé) ou cantine_manager ; pointage par cantine_manager.
 
 **Archivage et suppression :** annulation ; suppression interdite si consommé.
 
@@ -37366,13 +37353,13 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Permissions CRUD :** read (canteen_manager, finance ; parent enfant) ; create (parent, canteen_manager) ; update consumed (canteen_manager) ; delete (interdit si consommé).
 
-**Traçabilité :** audit_logs sur create/consume/cancel.
+**Traçabilité :** audit_logs sur create/consume/cancel (acteur, élève, date).
 
 **Écrans consommateurs :** BP-SCH-050 (Cantine scolaire), BP-PAR-012 (Cantine enfant), BP-STU-014 (Cantine élève).
 
 **Circuits associés :** CIRC-17 (cantine).
 
-**Tests positifs :** un parent réserve le menu du jour pour son enfant ; le canteen_manager pointe la consommation ; la facture est générée.
+**Tests positifs :** créer une réservation de cantine pour un enfant avec régime spécial ; pointer la consommation ; générer la facture.
 
 **Tests négatifs :** pointer deux fois la consommation → refus « Consommation déjà pointée » ; réserver un jour passé → refus « La date de service est invalide ».
 
@@ -37420,15 +37407,15 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Permissions CRUD :** read (librarian ; student/teacher propre) ; create/update (librarian) ; delete (interdit).
 
-**Traçabilité :** audit_logs sur create/return/overdue.
+**Traçabilité :** audit_logs sur create/return/overdue (acteur, livre, date).
 
 **Écrans consommateurs :** BP-SCH-053 (Bibliothèque et CDI), BP-STU-012 (Bibliothèque élève).
 
 **Circuits associés :** CIRC-18 (bibliothèque).
 
-**Tests positifs :** prêter un exemplaire à un élève ; le retourner ; tracer une relance si retard.
+**Tests positifs :** prêter un livre à un élève ; le retourner ; tracer une relance si retard.
 
-**Tests négatifs :** prêter un exemplaire déjà actif → refus « Un exemplaire = un prêt actif au plus » ; dépasser l'échéance sans retour → statut overdue + relance.
+**Tests négatifs :** prêter un livre déjà actif → refus « Un exemplaire = un prêt actif au plus » ; dépasser l'échéance sans retour → statut overdue + relance.
 
 **Tests d'isolation :** un élève accède aux emprunts d'un autre → refus RLS.
 
@@ -37461,7 +37448,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Statuts autorisés :** active, expired.
 
-**Transitions autorisées :** active→expired (à valid_to). **Transitions interdites :** modification d'un soin passé (correction = nouveau record).
+**Transitions autorisées :** active→expired (à valid_to). **Transitions interdites :** correction d'un soin passé (correction = nouveau record).
 
 **Cycle de vie :** actif → expiré.
 
@@ -37469,19 +37456,19 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Archivage et suppression :** suppression interdite (traçabilité médicale) ; expiration automatique à valid_to.
 
-**Isolation établissement et groupe :** RLS stricte par school_id ; seul nurse/director (et parent pour son enfant en lecture) accèdent.
+**Isolation établissement et groupe :** RLS stricte par school_id ; nurse/director et parent (enfant) uniquement.
 
 **Rôles autorisés :** nurse (écriture), director (validation PAI), parent (lecture enfant) — refus par défaut.
 
 **Permissions CRUD :** read (nurse, director ; parent enfant) ; create/update (nurse) ; validate PAI (director) ; delete (interdit).
 
-**Traçabilité :** audit_logs sur create/validate/access (acteur, élève, date) — accès audité.
+**Traçabilité :** audit_logs sur create/update/access (acteur, élève, date) — accès audité.
 
 **Écrans consommateurs :** BP-SCH-052 (Infirmerie et santé scolaire), BP-PAR-013 (Santé scolaire enfant).
 
 **Circuits associés :** CIRC-19 (santé).
 
-**Tests positifs :** enregistrer un PAI pour un élève avec dates de validité ; le director le valide ; le parent le consulte.
+**Tests positifs :** enregistrer un soin pour un élève avec PAI actif ; le director valide le PAI ; le parent le consulte.
 
 **Tests négatifs :** enregistrer un soin avec PAI expiré → refus « PAI expiré : impossible d'enregistrer ce soin » ; un teacher accède aux données de santé → refus RLS stricte.
 
@@ -37544,7 +37531,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 #### 17.2.41 school_documents
 
-**Objectif métier :** Documents et pièces ; type, taille et virus-scan selon politique de stockage ; document validé immuable ; accès par lien signé de courte durée.
+**Objectif métier :** Stockage et gestion des documents et attestations de l'établissement et des élèves (pièces justificatives, diplômes, contrats, attestations scolaires, etc.).
 
 **Table :** `school_documents` `[EXISTANT]`.
 
@@ -37553,73 +37540,78 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 | # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
 |---|---|---|---|---|---|---|
 | 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
-| 2 | school_id | UUID | Non | — | nullable si document groupe | FK → schools.id |
-| 3 | owner_user_id | UUID | Oui | — | propriétaire | FK → profiles.id |
-| 4 | kind | text | Oui | — | type documentaire | — |
-| 5 | storage_path | text | Oui | — | chemin objet | — |
-| 6 | status | text | Oui | 'draft' | enum draft/filed/validated/archived | — |
-| 7 | created_at | timestamptz | Oui | now() | — | — |
+| 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
+| 3 | owner_user_id | UUID | Oui | — | NOT NULL | FK → profiles.id |
+| 4 | student_id | UUID | Non | — | NULL si ce n'est pas un document élève | FK → students.id |
+| 5 | filename | text | Oui | — | Nom du fichier stocké | — |
+| 6 | storage_path | text | Oui | — | Chemin de stockage du fichier | — |
+| 7 | mime_type | text | Oui | — | Type MIME du fichier | — |
+| 8 | file_size | int | Oui | — | Taille en octets | — |
+| 9 | category | text | Oui | — | Catégorie du document | — |
+| 10 | status | text | Oui | 'draft' | enum draft/validated/archived | — |
+| 11 | created_at | timestamptz | Oui | now() | — | — |
+| 12 | updated_at | timestamptz | Oui | now() | — | — |
 
-**Relations et cardinalités :** school_id → schools.id (N:1, optionnel) ; owner_user_id → profiles.id (N:1). school_documents N:1 schools.
+**Relations et cardinalités :** school_id → schools.id (N:1) ; student_id → students.id (N:1, optionnel) ; owner_user_id → profiles.id (N:1).
 
-**Règles d'unicité :** (school_id, kind, storage_path) unique.
+**Règles d'unicité :** Aucune contrainte d'unicité particulière au-delà de l'identifiant unique.
 
-**Validations métier :** type, taille et virus-scan selon politique de stockage ; document validé immuable (nouvelle version) ; accès par lien signé de courte durée.
+**Validations métier :** Le fichier doit respecter les types et tailles autorisés par la politique de stockage ; l'accès est restreint aux utilisateurs autorisés selon le périmètre de l'école et le rôle.
 
-**Statuts autorisés :** draft, filed, validated, archived.
+**Statuts autorisés :** draft, validated, archived.
 
-**Transitions autorisées :** draft→filed, filed→validated, validated→archived. **Transitions interdites :** validated→draft (document validé immuable).
+**Transitions autorisées :** draft→validated, validated→archived. **Transitions interdites :** archived→active (rétrogradation).
 
-**Cycle de vie :** brouillon → déposé → validé/archivé.
+**Cycle de vie :** draft → validated → archived.
 
-**Création et modification :** création par secretary/teacher (propres dépôts) ; validation par school_admin/finance selon type.
+**Création et modification :** création par secrétaire, enseignant, ou administrateur selon le type de document ; modification des métadonnées en statut draft ou validated.
 
-**Archivage et suppression :** archivage ; suppression interdite si validé (nouvelle version).
+**Archivage et suppression :** archivage (status=archived) ; suppression physique interdite (traçabilité des documents légaux).
 
-**Isolation établissement et groupe :** RLS par school_id (ou groupe selon le document) ; accès par lien signé.
+**Isolation établissement et groupe :** RLS par school_id ; un enseignant ne voit que les documents de ses classes ; un parent ne voit que les documents de son enfant.
 
-**Rôles autorisés :** secretary, teacher (propres dépôts), school_admin, finance selon type — refus par défaut.
+**Rôles autorisés :** secretary, teacher (création/propres dépôts), school_admin, owner, director (écriture et validation) — refus par défaut.
 
-**Permissions CRUD :** read (propriétaire, school_admin, finance selon type) ; create (secretary, teacher) ; validate (school_admin, finance) ; delete (interdit si validé).
+**Permissions CRUD :** read (secrétaire, enseignant concerné, secrétaire, propriétaire, direction selon type) ; create (secretary, teacher) ; update (school_admin, finance selon type) ; delete (interdit si validé).
 
-**Traçabilité :** audit_logs sur create/validate/archive.
+**Traçabilité :** audit_logs sur create/update/archive (acteur, document, date).
 
 **Écrans consommateurs :** BP-SCH-019 (Documents et attestations), BP-PRT-009 (Mes documents enseignant), BP-PAR-014 (Documents famille).
 
 **Circuits associés :** CIRC-13 (documents).
 
-**Tests positifs :** déposer un document (PDF ≤ 10 Mo, virus-scan OK) ; le faire valider ; y accéder par lien signé.
+**Tests positifs :** déposer un document justificatif pour un élève ; le faire valider par un secrétaire ou directeur ; le parent le consulte.
 
-**Tests négatifs :** déposer un fichier > 10 Mo → refus « Le document doit être un fichier valide (≤ 10 Mo) » ; modifier un document validé → refus « Document validé immuable : nouvelle version requise ».
+**Tests négatifs :** télécharger un document sans autorisation → refus RLS ; supprimer un document validé → refus.
 
-**Tests d'isolation :** un teacher accède aux documents d'une autre école → refus RLS ; accès par lien signé expiré → refus.
+**Tests d'isolation :** un parent accède aux documents d'un autre enfant → refus RLS.
 
 #### 17.2.42 saas_agreements_subscriptions_invoices
 
-**Objectif métier :** SaaS (accords, abonnements, factures, prospects, paiements, offres) ; séparation stricte school_* vs saas_* ; jamais de mélange avec la finance scolaire.
+**Objectif métier :** Gestion des accords commerciaux, abonnements SaaS, factures et paiements SaaS pour les établissements ; facturation et suivi financier au niveau plateforme.
 
-**Table :** `saas_agreements_subscriptions_invoices` `[EXISTANT]` (entité composite ; sous-contrats saas_agreements, saas_subscriptions, saas_invoices, saas_payments, saas_prospects, saas_offers `[CIBLE]`).
+**Table :** `saas_agreements_subscriptions_invoices` `[EXISTANT]` (entité contractuelle regroupant abonnements, factures et paiements SaaS).
 
 **Attributs :**
 
 | # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
 |---|---|---|---|---|---|---|
-| 1 | id | UUID | Oui | gen_random_uuid() | PK | PK |
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
 | 2 | school_id | UUID | Non | — | FK schools après création | FK → schools.id |
 | 3 | kind | text | Oui | — | enum agreement/subscription/invoice/prospect/payment/offer | — |
 | 4 | amount_cents | int | Non | — | ≥ 0 si financier | — |
-| 5 | starts_on | date | Non | — | début | — |
-| 6 | ends_on | date | Non | — | fin ≥ début | — |
+| 5 | starts_on | date | Non | — | Début | — |
+| 6 | ends_on | date | Non | — | Fin ≥ début | — |
 | 7 | status | text | Oui | — | cycle de vie propre à chaque kind | — |
 | 8 | created_at | timestamptz | Oui | now() | — | — |
 
-**Relations et cardinalités :** school_id → schools.id (N:1, optionnel — prospect avant école). saas_* 1:N saas_invoices, 1:N saas_payments.
+**Relations et cardinalités :** school_id → schools.id (N:1, optionnel — prospect avant école). saas_agreements_subscriptions_invoices 1:N saas_invoices.
 
-**Règles d'unicité :** (kind, reference) unique ; numéro de facture unique.
+**Règles d'unicité :** (school_id, kind) unique par période.
 
 **Validations métier :** jamais de mélange avec la finance scolaire ; montants en centimes ; numéro de facture unique ; suspension d'abonnement ≠ suppression des données école.
 
-**Statuts autorisés :** propres à chaque kind (prospect : draft/contacted/converted/lost ; accord : draft/active/suspended/terminated ; abonnement : trial/active/suspended/expired/cancelled ; facture : issued/sent/paid/partially_paid/overdue/cancelled ; paiement : pending/validated/rejected/refunded ; offre : active/inactive).
+**Statuts autorisés :** prospect : draft/contacted/converted/lost ; accord : draft/active/suspended/terminated ; abonnement : trial/active/suspended/expired/cancelled ; facture : issued/sent/paid/partially_paid/overdue/cancelled ; paiement : pending/validated/rejected/refunded ; offre : active/inactive.
 
 **Transitions autorisées :** selon le cycle de vie de chaque kind. **Transitions interdites :** rétrogradation (ex. facture paid→issued).
 
@@ -37629,15 +37621,15 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Archivage et suppression :** suspension d'abonnement ≠ suppression des données école ; suppression interdite si historique financier.
 
-**Isolation établissement et groupe :** RLS plateforme (super_admin) ; owner école en lecture de son propre abonnement.
+**Isolation établissement et groupe :** RLS plateforme (super_admin) ; owner école en lecture de son propre abonnement via l'espace prévu.
 
-**Rôles autorisés :** super_admin uniquement (plateforme) ; owner école en lecture — refus par défaut.
+**Rôles autorisés :** super_admin uniquement (plateforme) ; owner école en lecture de son propre abonnement via l'espace prévu — refus par défaut.
 
-**Permissions CRUD :** read (super_admin ; owner lecture abonnement) ; create/update (super_admin) ; delete (interdit si historique).
+**Permissions CRUD :** read (super_admin ; owner lecture abonnement) ; create/update (super_admin) ; delete (interdit si historique financier).
 
-**Traçabilité :** audit_logs sur create/update/status (acteur, kind, montant).
+**Traçabilité :** audit_logs sur create/update/status (acteur, abonnement, date).
 
-**Écrans consommateurs :** BP-SA1-002..015 (Interface 1 plateforme).
+**Écrans consommateurs :** BP-SA1-002 (Liste des prospects), BP-SA1-003 (Fiche prospect), BP-SA1-004 (Liste des accords commerciaux), BP-SA1-005 (Fiche accord), BP-SA1-006 (Liste des abonnements), BP-SA1-007 (Fiche abonnement), BP-SA1-008 (Liste des factures SaaS), BP-SA1-009 (Fiche facture SaaS), BP-SA1-010 (Liste des encaissements SaaS), BP-SA1-011 (Catalogue des offres), BP-SA1-012 (Fiche offre), BP-SA1-013 (Tickets support), BP-SA1-014 (Fiche ticket), BP-SA1-015 (Paramètres plateforme).
 
 **Circuits associés :** CIRC-01 (création école).
 
@@ -37645,11 +37637,11 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Tests négatifs :** mélanger saas_invoices avec school_invoices → refus « Séparation stricte school_* vs saas_* » ; numéro de facture dupliqué → refus « Le numéro de facture doit être unique ».
 
-**Tests d'isolation :** un owner école accède aux abonnements d'une autre école → refus RLS ; un super_admin d'une autre plateforme → refus.
+**Tests d'isolation :** un super_admin d'une autre plateforme → refus RLS ; un owner école accède aux abonnements d'une autre école → refus RLS.
 
 #### 17.2.43 group_announcements
 
-**Objectif métier :** Annonces de groupe ; publication directe seulement si permission publish ; destinataires limités aux membres du groupe.
+**Objectif métier :** Annonces de groupe scolaire ; publication directe seulement si permission publish ; destinataires limités aux membres du groupe.
 
 **Table :** `group_announcements` `[EXISTANT]`.
 
@@ -37659,8 +37651,8 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 |---|---|---|---|---|---|---|
 | 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
 | 2 | group_id | UUID | Oui | — | NOT NULL | FK → school_groups.id |
-| 3 | title | text | Oui | — | 4-160 caractères | — |
-| 4 | body | text | Oui | — | 10-5000 caractères | — |
+| 3 | title | text | Oui | — | Titre 4-160 caractères | — |
+| 4 | body | text | Oui | — | Contenu 10-5000 caractères | — |
 | 5 | status | text | Oui | 'draft' | enum draft/published/archived | — |
 | 6 | published_at | timestamptz | Non | — | publication | — |
 | 7 | author_id | UUID | Oui | — | auteur | FK → profiles.id |
@@ -37688,7 +37680,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 
 **Permissions CRUD :** read (membres du groupe) ; create (group_owner/director/pedagogy/administration/secretary) ; publish (selon permission publish) ; delete (interdit si publiée).
 
-**Traçabilité :** audit_logs sur create/publish/archive.
+**Traçabilité :** audit_logs sur create/publish/archive (acteur, abonnement, date).
 
 **Écrans consommateurs :** BP-GRP-003 (Communication groupe).
 
