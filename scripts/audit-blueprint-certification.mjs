@@ -47,7 +47,7 @@ for(const r of pending){const key=r.role_id+"/"+r.section_no,body=roleSections.g
  const badRoutes=["19","20","21","22"].includes(r.section_no)?[...body.matchAll(/\x60(\/(?:platform|group|school|portal)[^\x60\s]*)\x60/g)].map(x=>x[1]).filter(x=>!routes.has(x)):[];
  if(!body||placeholder||badSections.length||badScreens.length||badRoutes.length||words<5)b05Findings.push({id:key,empty:!body,short:words<5,placeholder,badSections,badScreens,badRoutes});}
 const b04Rows=pipeTable(md,"### 35.7 Registre des 4 380 contrôles"),pairs=new Set(),screens=new Set(),controls=new Set();
-let duplicatePairs=0,genericEvidence=0,pass=0,fail=0;
+let duplicatePairs=0,genericEvidence=0,pass=0,fail=0;const b04Invalid=[],b04NonGeneric=[];
 for(const r of b04Rows){const [screen,control,,,,proof,verdict]=r;if(!/^BP-[A-Z0-9]+-\d{3}$/.test(screen)||!/^C\d{2}$/.test(control)){b04Invalid.push(r.slice(0,3));continue;}const key=screen+"/"+control;
  if(pairs.has(key))duplicatePairs++;pairs.add(key);screens.add(screen);controls.add(control);
  if(/Fiche BP-[^,]+, contrôle C\d+ vérifié par script/i.test(proof))genericEvidence++;else b04NonGeneric.push({screen,control,proof});
@@ -65,5 +65,5 @@ const unresolvedPermissionRows=b06Rows.filter(r=>/voir section J/i.test(r[11]||"
 const genericDataRows=b06Rows.filter(r=>/détail en 17\.2\.17\+/i.test(r[12]||"")).length;
 const h=md.slice(md.indexOf("## 31.5"),md.indexOf("\n|---",md.indexOf("## 31.5")));
 console.log(JSON.stringify({b05:{rows:b05.length,pendingExecuted:pending.length,matched:pending.filter(r=>roleSections.has(r.role_id+"/"+r.section_no)).length,findings:b05Findings,qualitativeStatus:"NOT TESTED until the §35.2 content rubric is independently reviewed"},
- b04:{rows:b04Rows.length,screens:screens.size,controls:controls.size,registeredPASS:pass,registeredFAIL:fail,duplicatePairs,missingPairs:missing.length,genericEvidence,scope:"structure only; not historical qualitative reproduction"},
+ b04:{rows:pass+fail,screens:screens.size,controls:controls.size,registeredPASS:pass,registeredFAIL:fail,duplicatePairs,missingPairs:missing.length,invalidRows:b04Invalid.length,nonGenericEvidence:b04NonGeneric,genericEvidence,scope:"structure only; not historical qualitative reproduction"},
  b06:{rows:b06Rows.length,uniqueSubmodules:new Set(b06Rows.map(r=>r[4])).size,canonicalSubmodules:canon.size,missingSchemaColumns:["Exigence","Espace(s)","Pôle","Module","Sous-module","Action(s)","Permission(s)","Donnée(s)","Circuit(s)"].filter(x=>!h.includes(x)),circuitMismatches,roleMismatches,unresolvedPermissionRows,genericDataRows}},null,2));
