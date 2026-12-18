@@ -58,10 +58,6 @@ jobs:
         with:
           node-version: '22'
           cache: 'pnpm'
-      - uses: expo/expo-github-action@9.0.2
-        with:
-          eas-version: latest
-          token: ${{ secrets.EXPO_TOKEN }}
       - run: pnpm install --frozen-lockfile
       - name: Build shared packages used by Metro
         run: |
@@ -74,9 +70,9 @@ jobs:
         working-directory: apps/mobile
         run: pnpm dlx expo-doctor@latest
       - name: Mobile JS bundle check
-        run: pnpm --filter @sms-pro/mobile exec expo export --platform android --output-dir .expo-export-check
+        run: pnpm --filter @sms-pro/mobile exec expo export --platform android --output-dir expo-export-check
       - uses: actions/upload-artifact@v7
         with:
           name: mobile-js-bundle
-          path: apps/mobile/.expo-export-check
+          path: apps/mobile/expo-export-check
           retention-days: 7
