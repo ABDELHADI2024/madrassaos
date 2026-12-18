@@ -35595,7 +35595,7 @@ Les droits effectifs d'un utilisateur se résolvent selon l'ordre de priorité s
 
 ### 15.3 Matrice des permissions par rôle (École Démonstration)
 
-| Rôle | Nombre de permissions | 472 codes distincts cités (backticks à points, hors chemins) ; matrice section 15 + 14.7 |
+| Rôle | Nombre de permissions | 335 codes distincts cités (méthode reproductible B02 : codes en backticks à points, hors chemins) ; matrice section 15 + 14.7 régénérée depuis les sections D |
 |------|----------------------|------------------------|
 | owner | 1 (`*`) | Toutes les permissions établissement |
 | director | 34 | Gestion complète établissement (hors Super Admin) |
@@ -39875,7 +39875,7 @@ La matrice complète ci-dessous est maintenue **dans ce document** (aucun fichie
 | Champs | — | 930 | — |
 | Tableaux | — | 150 définitions | — |
 | Modales | — | 103 (identifiants MODAL) | — |
-| Permissions | — | 691 codes distincts cités | — |
+| Permissions | — | 335 codes distincts cités | — |
 | Responsabilités | 27 rôles | 27 rôles (section 05 §09–11 + 14.3) | 0 |
 | Circuits | 20 | 20 | 0 |
 | Tests | — | 723 tests K des fiches | — |
@@ -40420,7 +40420,7 @@ Un élément simplement nommé ne doit jamais être compté comme entièrement s
 | Modifications interdites | 0 | 0 | PASS | Diff vs main : documentation uniquement (vérifié en 20.2) |
 | CI requise | Toutes vertes | voir 37.4 | PASS* | *CI vérifiée sur le SHA final publié (Étape 20.4) — PR #38, sans fusion |
 
-Compléments calculés (CA-021-003) : boutons = 242 ; formulaires = 82 (FORM) ; champs = 418 ; tableaux = 135 ; colonnes définies en section F ≈ 762 (comptage des listes « Colonnes exactes/Colonnes ») ; filtres ≈ 595 mentions contractuelles en section F ; modales = 66 ; wireframes (section 09) = 425 + 54 de dashboards ; permissions distinctes citées = 472 ; responsabilités de base énumérées en section 05 §09 = 114 items (27 rôles) ; relations d’entités documentées en section 17 = 30 (entités avec bloc Relations) ; transitions de circuits = 69 flèches « → » dans les fiches de circuits ; tests K = 1107.
+Compléments calculés (CA-021-003) : boutons = 242 ; formulaires = 82 (FORM) ; champs = 418 ; tableaux = 135 ; colonnes définies en section F ≈ 762 (comptage des listes « Colonnes exactes/Colonnes ») ; filtres ≈ 595 mentions contractuelles en section F ; modales = 66 ; wireframes (section 09) = 425 + 54 de dashboards ; permissions distinctes citées = 335 (méthode reproductible B02 : codes en backticks à points, hors chemins ; matrice 14.7 régénérée depuis les sections D) ; responsabilités de base énumérées en section 05 §09 = 114 items (27 rôles) ; relations d’entités documentées en section 17 = 30 (entités avec bloc Relations) ; transitions de circuits = 69 flèches « → » dans les fiches de circuits ; tests K = 1107.
 
 ### 37.4 Registre de reprise permanent (mission SMS-BLUEPRINT-CERTIFICATION-FINAL-021)
 
