@@ -15,18 +15,18 @@ function pipeTable(text, heading) {
   const at = text.indexOf(heading);
   if (at < 0) throw new Error("Missing heading: " + heading);
   const expected = heading.includes("35.7") ? 10 : 11;
-  const lines = text.slice(at).split(/\\r?\\n/);
+  const lines = text.slice(at).split(/\r?\n/);
   const raw = [];
   let current = "", started = false;
   const countCells = line => line.split("|").length - 2;
   const finish = () => { if (current) raw.push(current); current = ""; };
   for (const line of lines) {
-    if (/^##\\s/.test(line) && raw.length) break;
+    if (/^##\s/.test(line) && raw.length) break;
     if (!started) { if (line.startsWith("|")) { started = true; current = line; } continue; }
     if (line.startsWith("|") && current && countCells(current) >= expected) {
       finish(); current = line;
     } else if (line.startsWith("|") && !current) current = line;
-    else if (current) current += " " + line.trim().replace(/^\\|/, "");
+    else if (current) current += " " + line.trim().replace(/^\|/, "");
   }
   finish();
   const parsed = raw.map(line => line.split("|").slice(1, -1).map(x => x.trim()));
