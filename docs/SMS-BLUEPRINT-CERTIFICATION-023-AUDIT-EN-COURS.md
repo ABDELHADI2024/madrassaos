@@ -75,3 +75,10 @@ Le chiffre de 52 FAIL donné dans un résumé externe n’est pas confirmé par 
 Le contrôle confirme la présence structurelle de 27 × 40 titres, mais relève des contenus génériques ou remplacés par des renvois dans les wireframes mobiles et le dashboard du rôle R03. La qualité de 1 051 des 1 080 sections reste NOT TESTED. Les totaux B04, les matrices de traçabilité, les contre-audits et l’état complet de la CI restent à prouver.
 
 Aucun arbitrage métier n’a été pris. Aucun code applicatif, Supabase, Vercel ou palette Horizon n’a été modifié.
+
+
+## Contrôle complémentaire des responsabilités
+
+La règle canonique §01.16 du fichier maître stipule : « Le propriétaire attribue des responsabilités de base et supplémentaires à chaque utilisateur ». En revanche, les fiches des rôles R11–R18 et R22–R25 indiquent en section 10 « Configuration par le directeur ». Ces 12 paires rôle × section sont donc consignées en FAIL (IDs B05-R11-S10, B05-R12-S10, B05-R13-S10, B05-R14-S10, B05-R15-S10, B05-R16-S10, B05-R17-S10, B05-R18-S10, B05-R22-S10, B05-R23-S10, B05-R24-S10, B05-R25-S10). Le rapport ne remplace pas le directeur par le propriétaire sans distinction : il documente le conflit contre la règle canonique, qui doit être corrigé dans les fiches et revérifié.
+
+La matrice CSV a été mise à jour après ce constat : 41 paires rôle × section FAIL recensées (29 constats §§23–25 ci-dessus, plus ces 12 conflits), 1 039 paires NOT TESTED pour la qualité du contenu, et 1 080 titres structurellement présents. La séparation structure/contenu reste explicite. Fichier : `docs/lot-05/B05-MATRICE-AUDIT-ROLES-023.csv`.
