@@ -257,7 +257,7 @@ MadrassaOS repose sur quatre espaces canoniques, chacun avec ses propres routes,
 | Super Admin SaaS — Interface 2 | `/platform/schools` | super_admin | Gestion des établissements et ouverture |
 | Groupe | `/group` | group_owner, group_director, group_pedagogy, group_finance, group_administration, group_auditor, group_secretary | Pilotage et consolidation multi-établissements |
 | Établissement | `/school/dashboard`, `/school/governance`, `/school/academics/classes`, `/school/academics/subjects`, `/school/academics/programs`, `/school/academics/evaluations`, `/school/academics/exams`, `/school/academics/timetable`, `/school/academics/years`, `/school/academics/competencies`, `/school/grades`, `/school/homework` (classes, subjects, programs, evaluations, exams, timetable, years, competencies), `/school/admissions`, `/school/finance/fees`, `/school/finance/invoices`, `/school/finance/payments`, `/school/finance/cash`, `/school/finance/expenses`, `/school/finance/budgets`, `/school/finance/accounting` (fees, invoices, payments, cash, expenses, budgets, accounting), `/school/hr`, `/school/hr/career`, `/school/hr/employees`, `/school/hr/leaves`, `/school/hr/payroll`, `/school/hr/qualifications`, `/school/hr/recruitment`, `/school/communication`, `/school/communication/messages`, `/school/communication/notifications`, `/school/communication/tasks`, `/school/logistics/*`, `/school/students`, `/school/documents`, `/school/massar` | owner, director, pedagogic_director, finance, school_admin, secretary, admissions, hr, communication, surveillant_general, surveillant, teacher, staff, transport_manager, canteen_manager, librarian, nurse | Organisation interne complète |
-| Portail enseignant | `/portal/teacher`, `/portal/teacher/classes`, `/portal/teacher/agenda`, `/portal/teacher/attendance`, `/portal/teacher/homework`, `/portal/teacher/grades`, `/portal/teacher/messages`, `/portal/teacher/resources`, `/portal/teacher/documents`, `/portal/teacher/profile` | teacher | Accès par affectation (classes assignées) |
+| Portail enseignant | `/portal/teacher`, `/portal/teacher/agenda`, `/portal/teacher/agenda`, `/portal/teacher/attendance`, `/portal/teacher/homework`, `/portal/teacher/grades`, `/portal/teacher/messages`, `/portal/teacher/resources`, `/portal/teacher/documents`, `/portal/teacher/profile` | teacher | Accès par affectation (classes assignées) |
 | Portail parent | `/portal/parent`, `/portal/parent/children`, `/portal/parent/timetable`, `/portal/parent/resources`, `/portal/parent/homework`, `/portal/parent/grades`, `/portal/parent/bulletins`, `/portal/parent/attendance`, `/portal/parent/discipline`, `/portal/parent/finance`, `/portal/parent/authorizations`, `/portal/parent/transport`, `/portal/parent/cantine`, `/portal/parent/health`, `/portal/parent/documents`, `/portal/parent/messages`, `/portal/parent/agenda`, `/portal/parent/notifications`, `/portal/parent/profile` | parent | Accès borné aux enfants liés |
 | Portail élève | `/portal/student`, `/portal/student/subjects`, `/portal/student/timetable`, `/portal/student/resources`, `/portal/student/textbook`, `/portal/student/homework`, `/portal/student/evaluations`, `/portal/student/grades`, `/portal/student/bulletins`, `/portal/student/attendance`, `/portal/student/discipline`, `/portal/student/library`, `/portal/student/transport`, `/portal/student/canteen`, `/portal/student/requests`, `/portal/student/messages`, `/portal/student/agenda`, `/portal/student/notifications`, `/portal/student/profile` | student | Accès borné aux propres données |
 
@@ -367,7 +367,7 @@ MadrassaOS repose sur quatre espaces canoniques, chacun avec ses propres routes,
 - `/school/attendance` : Présences, absences, retards, justificatifs.
 - `/school/communication`, `/school/communication/messages`, `/school/communication/notifications`, `/school/communication/tasks` : Messages, annonces, notifications.
 - `/school/finance/fees`, `/school/finance/invoices`, `/school/finance/payments`, `/school/finance/cash`, `/school/finance/expenses`, `/school/finance/budgets`, `/school/finance/accounting` : Tarifs, factures, paiements, caisses, budgets.
-- `/school/governance`, `/school/governance/approvals`, `/school/governance/audit`, `/school/governance/delegations`, `/school/governance/features`, `/school/governance/memberships`, `/school/governance/organization`, `/school/governance/permissions`, `/school/governance/privacy`, `/school/governance/roles`, `/school/governance/security`, `/school/governance/workflows` : Rôles, permissions, délégations, responsabilités, audit.
+- `/school/governance`, `/school/governance/approvals`, `/school/governance/audit`, `/school/governance/delegations`, `/school/governance/features`, `/school/governance/memberships`, `/school/governance/org`, `/school/governance/permissions`, `/school/governance/privacy`, `/school/governance/roles`, `/school/governance/security`, `/school/governance/workflows` : Rôles, permissions, délégations, responsabilités, audit.
 - `/school/grades/*` : Notes, bulletins.
 - `/school/hr`, `/school/hr/career`, `/school/hr/employees`, `/school/hr/leaves`, `/school/hr/payroll`, `/school/hr/qualifications`, `/school/hr/recruitment` : Personnel, contrats, congés, paie.
 - `/school/logistics/*` : Cantine, transport, bibliothèque, infirmerie, activités, installations.
@@ -2574,7 +2574,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **18 Périmètre des données modifiables :** Utilisateurs, rôles, permissions, modules, délégations, approbations.
 
-**19 Inventaire exhaustif des pages :** `/school/governance`, `/school/governance/approvals`, `/school/governance/audit`, `/school/governance/delegations`, `/school/governance/features`, `/school/governance/memberships`, `/school/governance/organization`, `/school/governance/permissions`, `/school/governance/privacy`, `/school/governance/roles`, `/school/governance/security`, `/school/governance/workflows`, `/school/workspace`.
+**19 Inventaire exhaustif des pages :** `/school/governance`, `/school/governance/approvals`, `/school/governance/audit`, `/school/governance/delegations`, `/school/governance/features`, `/school/governance/memberships`, `/school/governance/org`, `/school/governance/permissions`, `/school/governance/privacy`, `/school/governance/roles`, `/school/governance/security`, `/school/governance/workflows`, `/school/workspace`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Gouvernance, approbations, audit, délégations, rôles, permissions, organisation, privacy, sécurité, workflows, workspace.
 
@@ -3406,7 +3406,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **18 Périmètre des données modifiables :** Présences, notes, devoirs, contenus pédagogiques des classes affectées.
 
-**19 Inventaire exhaustif des pages :** `/portal/teacher`, `/portal/teacher/classes`, `/portal/teacher/agenda`, `/portal/teacher/attendance`, `/portal/teacher/homework`, `/portal/teacher/grades`, `/portal/teacher/messages`, `/portal/teacher/resources`, `/portal/teacher/documents`, `/portal/teacher/profile`.
+**19 Inventaire exhaustif des pages :** `/portal/teacher`, `/portal/teacher/agenda`, `/portal/teacher/agenda`, `/portal/teacher/attendance`, `/portal/teacher/homework`, `/portal/teacher/grades`, `/portal/teacher/messages`, `/portal/teacher/resources`, `/portal/teacher/documents`, `/portal/teacher/profile`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Agenda, présences, notes, devoirs, messages, ressources.
 
@@ -4332,7 +4332,7 @@ Pour chaque rôle : liste exhaustive des écrans BP accessibles (déduite des fi
 | `admissions` | 4 | BP-SCH-001 (`/school/dashboard`), BP-SCH-010 (`/school/admissions`), BP-SCH-011 (`/school/admissions/enrollments`), BP-SCH-057 (`/school/students`) |
 | `canteen_manager` | 2 | BP-SCH-001 (`/school/dashboard`), BP-SCH-050 (`/school/logistics/canteen`) |
 | `communication` | 5 | BP-SCH-001 (`/school/dashboard`), BP-SCH-014 (`/school/communication`), BP-SCH-015 (`/school/communication/messages`), BP-SCH-016 (`/school/communication/notifications`), BP-SCH-017 (`/school/communication/tasks`) |
-| `director` | 58 | BP-SCH-001 (`/school/dashboard`), BP-SCH-002 (`/school/academics/classes`), BP-SCH-003 (`/school/academics/subjects`), BP-SCH-004 (`/school/academics/programs`), BP-SCH-005 (`/school/academics/evaluations`), BP-SCH-006 (`/school/academics/exams`), BP-SCH-007 (`/school/academics/timetable`), BP-SCH-008 (`/school/academics/years`), BP-SCH-009 (`/school/academics/competencies`), BP-SCH-010 (`/school/admissions`), BP-SCH-011 (`/school/admissions/enrollments`), BP-SCH-012 (`/school/attendance`), BP-SCH-013 (`/school/catalog`), BP-SCH-014 (`/school/communication`), BP-SCH-015 (`/school/communication/messages`), BP-SCH-016 (`/school/communication/notifications`), BP-SCH-017 (`/school/communication/tasks`), BP-SCH-018 (`/school/discipline`), BP-SCH-019 (`/school/documents`), BP-SCH-020 (`/school/finance/fees`), BP-SCH-021 (`/school/finance/invoices`), BP-SCH-022 (`/school/finance/payments`), BP-SCH-023 (`/school/finance/cash`), BP-SCH-024 (`/school/finance/expenses`), BP-SCH-025 (`/school/finance/budgets`), BP-SCH-026 (`/school/finance/accounting`), BP-SCH-027 (`/school/governance`), BP-SCH-028 (`/school/governance/approvals`), BP-SCH-029 (`/school/governance/audit`), BP-SCH-030 (`/school/governance/delegations`), BP-SCH-031 (`/school/governance/features`), BP-SCH-032 (`/school/governance/memberships`), BP-SCH-033 (`/school/governance/organization`), BP-SCH-035 (`/school/governance/privacy`), BP-SCH-036 (`/school/governance/roles`), BP-SCH-037 (`/school/governance/security`), BP-SCH-038 (`/school/governance/workflows`), BP-SCH-039 (`/school/grades`), BP-SCH-040 (`/school/homework`), BP-SCH-041 (`/school/hr`), BP-SCH-042 (`/school/hr/career`), BP-SCH-043 (`/school/hr/employees`), BP-SCH-044 (`/school/hr/leaves`), BP-SCH-046 (`/school/hr/qualifications`), BP-SCH-047 (`/school/hr/recruitment`), BP-SCH-048 (`/school/logistics`), BP-SCH-049 (`/school/logistics/activities`), BP-SCH-050 (`/school/logistics/canteen`), BP-SCH-051 (`/school/logistics/facilities`), BP-SCH-052 (`/school/logistics/health`), BP-SCH-053 (`/school/logistics/library`), BP-SCH-054 (`/school/logistics/transport`), BP-SCH-055 (`/school/massar`), BP-SCH-056 (`/school/settings/branding`), BP-SCH-057 (`/school/students`), BP-SCH-058 (`/school/tasks`), BP-SCH-059 (`/school/workspace`), BP-SCH-060 (`/school/year-transition`) |
+| `director` | 58 | BP-SCH-001 (`/school/dashboard`), BP-SCH-002 (`/school/academics/classes`), BP-SCH-003 (`/school/academics/subjects`), BP-SCH-004 (`/school/academics/programs`), BP-SCH-005 (`/school/academics/evaluations`), BP-SCH-006 (`/school/academics/exams`), BP-SCH-007 (`/school/academics/timetable`), BP-SCH-008 (`/school/academics/years`), BP-SCH-009 (`/school/academics/competencies`), BP-SCH-010 (`/school/admissions`), BP-SCH-011 (`/school/admissions/enrollments`), BP-SCH-012 (`/school/attendance`), BP-SCH-013 (`/school/catalog`), BP-SCH-014 (`/school/communication`), BP-SCH-015 (`/school/communication/messages`), BP-SCH-016 (`/school/communication/notifications`), BP-SCH-017 (`/school/communication/tasks`), BP-SCH-018 (`/school/discipline`), BP-SCH-019 (`/school/documents`), BP-SCH-020 (`/school/finance/fees`), BP-SCH-021 (`/school/finance/invoices`), BP-SCH-022 (`/school/finance/payments`), BP-SCH-023 (`/school/finance/cash`), BP-SCH-024 (`/school/finance/expenses`), BP-SCH-025 (`/school/finance/budgets`), BP-SCH-026 (`/school/finance/accounting`), BP-SCH-027 (`/school/governance`), BP-SCH-028 (`/school/governance/approvals`), BP-SCH-029 (`/school/governance/audit`), BP-SCH-030 (`/school/governance/delegations`), BP-SCH-031 (`/school/governance/features`), BP-SCH-032 (`/school/governance/memberships`), BP-SCH-033 (`/school/governance/org`), BP-SCH-035 (`/school/governance/privacy`), BP-SCH-036 (`/school/governance/roles`), BP-SCH-037 (`/school/governance/security`), BP-SCH-038 (`/school/governance/workflows`), BP-SCH-039 (`/school/grades`), BP-SCH-040 (`/school/homework`), BP-SCH-041 (`/school/hr`), BP-SCH-042 (`/school/hr/career`), BP-SCH-043 (`/school/hr/employees`), BP-SCH-044 (`/school/hr/leaves`), BP-SCH-046 (`/school/hr/qualifications`), BP-SCH-047 (`/school/hr/recruitment`), BP-SCH-048 (`/school/logistics`), BP-SCH-049 (`/school/logistics/activities`), BP-SCH-050 (`/school/logistics/canteen`), BP-SCH-051 (`/school/logistics/facilities`), BP-SCH-052 (`/school/logistics/infirmary`), BP-SCH-053 (`/school/logistics/library`), BP-SCH-054 (`/school/logistics/transport`), BP-SCH-055 (`/school/massar`), BP-SCH-056 (`/school/settings/branding`), BP-SCH-057 (`/school/students`), BP-SCH-058 (`/school/tasks`), BP-SCH-059 (`/school/workspace`), BP-SCH-060 (`/school/year-transition`) |
 | `et` | 1 | BP-SCH-028 (`/school/governance/approvals`) |
 | `finance` | 10 | BP-SCH-001 (`/school/dashboard`), BP-SCH-013 (`/school/catalog`), BP-SCH-020 (`/school/finance/fees`), BP-SCH-021 (`/school/finance/invoices`), BP-SCH-022 (`/school/finance/payments`), BP-SCH-023 (`/school/finance/cash`), BP-SCH-024 (`/school/finance/expenses`), BP-SCH-025 (`/school/finance/budgets`), BP-SCH-026 (`/school/finance/accounting`), BP-SCH-045 (`/school/hr/payroll`) |
 | `group_administration` | 6 | BP-GRP-001 (`/group`), BP-GRP-002 (`/group/admissions`), BP-GRP-003 (`/group/communication`), BP-GRP-005 (`/group/hr`), BP-GRP-007 (`/group/policies`), BP-GRP-011 (`/group/export`) |
@@ -4344,18 +4344,18 @@ Pour chaque rôle : liste exhaustive des écrans BP accessibles (déduite des fi
 | `group_secretary` | 5 | BP-GRP-001 (`/group`), BP-GRP-002 (`/group/admissions`), BP-GRP-003 (`/group/communication`), BP-GRP-007 (`/group/policies`), BP-GRP-011 (`/group/export`) |
 | `hr` | 8 | BP-SCH-001 (`/school/dashboard`), BP-SCH-041 (`/school/hr`), BP-SCH-042 (`/school/hr/career`), BP-SCH-043 (`/school/hr/employees`), BP-SCH-044 (`/school/hr/leaves`), BP-SCH-045 (`/school/hr/payroll`), BP-SCH-046 (`/school/hr/qualifications`), BP-SCH-047 (`/school/hr/recruitment`) |
 | `librarian` | 2 | BP-SCH-001 (`/school/dashboard`), BP-SCH-053 (`/school/logistics/library`) |
-| `nurse` | 2 | BP-SCH-001 (`/school/dashboard`), BP-SCH-052 (`/school/logistics/health`) |
-| `owner` | 60 | BP-SCH-001 (`/school/dashboard`), BP-SCH-002 (`/school/academics/classes`), BP-SCH-003 (`/school/academics/subjects`), BP-SCH-004 (`/school/academics/programs`), BP-SCH-005 (`/school/academics/evaluations`), BP-SCH-006 (`/school/academics/exams`), BP-SCH-007 (`/school/academics/timetable`), BP-SCH-008 (`/school/academics/years`), BP-SCH-009 (`/school/academics/competencies`), BP-SCH-010 (`/school/admissions`), BP-SCH-011 (`/school/admissions/enrollments`), BP-SCH-012 (`/school/attendance`), BP-SCH-013 (`/school/catalog`), BP-SCH-014 (`/school/communication`), BP-SCH-015 (`/school/communication/messages`), BP-SCH-016 (`/school/communication/notifications`), BP-SCH-017 (`/school/communication/tasks`), BP-SCH-018 (`/school/discipline`), BP-SCH-019 (`/school/documents`), BP-SCH-020 (`/school/finance/fees`), BP-SCH-021 (`/school/finance/invoices`), BP-SCH-022 (`/school/finance/payments`), BP-SCH-023 (`/school/finance/cash`), BP-SCH-024 (`/school/finance/expenses`), BP-SCH-025 (`/school/finance/budgets`), BP-SCH-026 (`/school/finance/accounting`), BP-SCH-027 (`/school/governance`), BP-SCH-028 (`/school/governance/approvals`), BP-SCH-029 (`/school/governance/audit`), BP-SCH-030 (`/school/governance/delegations`), BP-SCH-031 (`/school/governance/features`), BP-SCH-032 (`/school/governance/memberships`), BP-SCH-033 (`/school/governance/organization`), BP-SCH-034 (`/school/governance/permissions`), BP-SCH-035 (`/school/governance/privacy`), BP-SCH-036 (`/school/governance/roles`), BP-SCH-037 (`/school/governance/security`), BP-SCH-038 (`/school/governance/workflows`), BP-SCH-039 (`/school/grades`), BP-SCH-040 (`/school/homework`), BP-SCH-041 (`/school/hr`), BP-SCH-042 (`/school/hr/career`), BP-SCH-043 (`/school/hr/employees`), BP-SCH-044 (`/school/hr/leaves`), BP-SCH-045 (`/school/hr/payroll`), BP-SCH-046 (`/school/hr/qualifications`), BP-SCH-047 (`/school/hr/recruitment`), BP-SCH-048 (`/school/logistics`), BP-SCH-049 (`/school/logistics/activities`), BP-SCH-050 (`/school/logistics/canteen`), BP-SCH-051 (`/school/logistics/facilities`), BP-SCH-052 (`/school/logistics/health`), BP-SCH-053 (`/school/logistics/library`), BP-SCH-054 (`/school/logistics/transport`), BP-SCH-055 (`/school/massar`), BP-SCH-056 (`/school/settings/branding`), BP-SCH-057 (`/school/students`), BP-SCH-058 (`/school/tasks`), BP-SCH-059 (`/school/workspace`), BP-SCH-060 (`/school/year-transition`) |
+| `nurse` | 2 | BP-SCH-001 (`/school/dashboard`), BP-SCH-052 (`/school/logistics/infirmary`) |
+| `owner` | 60 | BP-SCH-001 (`/school/dashboard`), BP-SCH-002 (`/school/academics/classes`), BP-SCH-003 (`/school/academics/subjects`), BP-SCH-004 (`/school/academics/programs`), BP-SCH-005 (`/school/academics/evaluations`), BP-SCH-006 (`/school/academics/exams`), BP-SCH-007 (`/school/academics/timetable`), BP-SCH-008 (`/school/academics/years`), BP-SCH-009 (`/school/academics/competencies`), BP-SCH-010 (`/school/admissions`), BP-SCH-011 (`/school/admissions/enrollments`), BP-SCH-012 (`/school/attendance`), BP-SCH-013 (`/school/catalog`), BP-SCH-014 (`/school/communication`), BP-SCH-015 (`/school/communication/messages`), BP-SCH-016 (`/school/communication/notifications`), BP-SCH-017 (`/school/communication/tasks`), BP-SCH-018 (`/school/discipline`), BP-SCH-019 (`/school/documents`), BP-SCH-020 (`/school/finance/fees`), BP-SCH-021 (`/school/finance/invoices`), BP-SCH-022 (`/school/finance/payments`), BP-SCH-023 (`/school/finance/cash`), BP-SCH-024 (`/school/finance/expenses`), BP-SCH-025 (`/school/finance/budgets`), BP-SCH-026 (`/school/finance/accounting`), BP-SCH-027 (`/school/governance`), BP-SCH-028 (`/school/governance/approvals`), BP-SCH-029 (`/school/governance/audit`), BP-SCH-030 (`/school/governance/delegations`), BP-SCH-031 (`/school/governance/features`), BP-SCH-032 (`/school/governance/memberships`), BP-SCH-033 (`/school/governance/org`), BP-SCH-034 (`/school/governance/permissions`), BP-SCH-035 (`/school/governance/privacy`), BP-SCH-036 (`/school/governance/roles`), BP-SCH-037 (`/school/governance/security`), BP-SCH-038 (`/school/governance/workflows`), BP-SCH-039 (`/school/grades`), BP-SCH-040 (`/school/homework`), BP-SCH-041 (`/school/hr`), BP-SCH-042 (`/school/hr/career`), BP-SCH-043 (`/school/hr/employees`), BP-SCH-044 (`/school/hr/leaves`), BP-SCH-045 (`/school/hr/payroll`), BP-SCH-046 (`/school/hr/qualifications`), BP-SCH-047 (`/school/hr/recruitment`), BP-SCH-048 (`/school/logistics`), BP-SCH-049 (`/school/logistics/activities`), BP-SCH-050 (`/school/logistics/canteen`), BP-SCH-051 (`/school/logistics/facilities`), BP-SCH-052 (`/school/logistics/infirmary`), BP-SCH-053 (`/school/logistics/library`), BP-SCH-054 (`/school/logistics/transport`), BP-SCH-055 (`/school/massar`), BP-SCH-056 (`/school/settings/branding`), BP-SCH-057 (`/school/students`), BP-SCH-058 (`/school/tasks`), BP-SCH-059 (`/school/workspace`), BP-SCH-060 (`/school/year-transition`) |
 | `parent` | 19 | BP-PAR-001 (`/portal/parent`), BP-PAR-002 (`/portal/parent/children`), BP-PAR-003 (`/portal/parent/resources`), BP-PAR-004 (`/portal/parent/homework`), BP-PAR-005 (`/portal/parent/grades`), BP-PAR-006 (`/portal/parent/bulletins`), BP-PAR-007 (`/portal/parent/attendance`), BP-PAR-008 (`/portal/parent/discipline`), BP-PAR-009 (`/portal/parent/finance`), BP-PAR-010 (`/portal/parent/authorizations`), BP-PAR-011 (`/portal/parent/transport`), BP-PAR-012 (`/portal/parent/cantine`), BP-PAR-013 (`/portal/parent/health`), BP-PAR-014 (`/portal/parent/documents`), BP-PAR-015 (`/portal/parent/messages`), BP-PAR-016 (`/portal/parent/agenda`), BP-PAR-017 (`/portal/parent/notifications`), BP-PAR-018 (`/portal/parent/profile`), BP-PAR-019 (`/portal/parent/timetable`) |
 | `pedagogic_director` | 14 | BP-SCH-001 (`/school/dashboard`), BP-SCH-002 (`/school/academics/classes`), BP-SCH-003 (`/school/academics/subjects`), BP-SCH-004 (`/school/academics/programs`), BP-SCH-005 (`/school/academics/evaluations`), BP-SCH-006 (`/school/academics/exams`), BP-SCH-007 (`/school/academics/timetable`), BP-SCH-008 (`/school/academics/years`), BP-SCH-009 (`/school/academics/competencies`), BP-SCH-039 (`/school/grades`), BP-SCH-040 (`/school/homework`), BP-SCH-055 (`/school/massar`), BP-SCH-057 (`/school/students`), BP-SCH-060 (`/school/year-transition`) |
-| `school_admin` | 23 | BP-SCH-001 (`/school/dashboard`), BP-SCH-002 (`/school/academics/classes`), BP-SCH-003 (`/school/academics/subjects`), BP-SCH-007 (`/school/academics/timetable`), BP-SCH-010 (`/school/admissions`), BP-SCH-011 (`/school/admissions/enrollments`), BP-SCH-013 (`/school/catalog`), BP-SCH-019 (`/school/documents`), BP-SCH-027 (`/school/governance`), BP-SCH-029 (`/school/governance/audit`), BP-SCH-031 (`/school/governance/features`), BP-SCH-032 (`/school/governance/memberships`), BP-SCH-033 (`/school/governance/organization`), BP-SCH-035 (`/school/governance/privacy`), BP-SCH-036 (`/school/governance/roles`), BP-SCH-048 (`/school/logistics`), BP-SCH-049 (`/school/logistics/activities`), BP-SCH-051 (`/school/logistics/facilities`), BP-SCH-055 (`/school/massar`), BP-SCH-057 (`/school/students`), BP-SCH-058 (`/school/tasks`), BP-SCH-059 (`/school/workspace`), BP-SCH-060 (`/school/year-transition`) |
+| `school_admin` | 23 | BP-SCH-001 (`/school/dashboard`), BP-SCH-002 (`/school/academics/classes`), BP-SCH-003 (`/school/academics/subjects`), BP-SCH-007 (`/school/academics/timetable`), BP-SCH-010 (`/school/admissions`), BP-SCH-011 (`/school/admissions/enrollments`), BP-SCH-013 (`/school/catalog`), BP-SCH-019 (`/school/documents`), BP-SCH-027 (`/school/governance`), BP-SCH-029 (`/school/governance/audit`), BP-SCH-031 (`/school/governance/features`), BP-SCH-032 (`/school/governance/memberships`), BP-SCH-033 (`/school/governance/org`), BP-SCH-035 (`/school/governance/privacy`), BP-SCH-036 (`/school/governance/roles`), BP-SCH-048 (`/school/logistics`), BP-SCH-049 (`/school/logistics/activities`), BP-SCH-051 (`/school/logistics/facilities`), BP-SCH-055 (`/school/massar`), BP-SCH-057 (`/school/students`), BP-SCH-058 (`/school/tasks`), BP-SCH-059 (`/school/workspace`), BP-SCH-060 (`/school/year-transition`) |
 | `secretary` | 7 | BP-SCH-001 (`/school/dashboard`), BP-SCH-010 (`/school/admissions`), BP-SCH-011 (`/school/admissions/enrollments`), BP-SCH-015 (`/school/communication/messages`), BP-SCH-017 (`/school/communication/tasks`), BP-SCH-019 (`/school/documents`), BP-SCH-057 (`/school/students`) |
 | `staff` | 5 | BP-SCH-001 (`/school/dashboard`), BP-SCH-048 (`/school/logistics`), BP-SCH-049 (`/school/logistics/activities`), BP-SCH-058 (`/school/tasks`), BP-SCH-059 (`/school/workspace`) |
 | `student` | 19 | BP-STU-001 (`/portal/student`), BP-STU-002 (`/portal/student/subjects`), BP-STU-003 (`/portal/student/timetable`), BP-STU-004 (`/portal/student/resources`), BP-STU-005 (`/portal/student/textbook`), BP-STU-006 (`/portal/student/homework`), BP-STU-007 (`/portal/student/evaluations`), BP-STU-008 (`/portal/student/grades`), BP-STU-009 (`/portal/student/bulletins`), BP-STU-010 (`/portal/student/attendance`), BP-STU-011 (`/portal/student/discipline`), BP-STU-012 (`/portal/student/library`), BP-STU-013 (`/portal/student/transport`), BP-STU-014 (`/portal/student/canteen`), BP-STU-015 (`/portal/student/requests`), BP-STU-016 (`/portal/student/messages`), BP-STU-017 (`/portal/student/agenda`), BP-STU-018 (`/portal/student/notifications`), BP-STU-019 (`/portal/student/profile`) |
-| `super_admin` | 26 | BP-SA1-001 (`/platform`), BP-SA1-002 (`/platform/prospects`), BP-SA1-003 (`/platform/prospects/[id]`), BP-SA1-004 (`/platform/agreements`), BP-SA1-005 (`/platform/agreements/[id]`), BP-SA1-007 (`/platform/subscriptions/[id]`), BP-SA1-008 (`/platform/invoices`), BP-SA1-009 (`/platform/invoices/[id]`), BP-SA1-010 (`/platform/payments`), BP-SA1-011 (`/platform/plans`), BP-SA1-012 (`/platform/plans/[id]`), BP-SA1-013 (`/platform/support`), BP-SA1-014 (`/platform/support/[id]`), BP-SA1-015 (`/platform/settings`), BP-SA2-001 (`/platform/schools`), BP-SA2-002 (`/platform/schools/[id]`), BP-SA2-003 (`/platform/schools/[id]?tab=overview`), BP-SA2-004 (`/platform/schools/[id]?tab=owner`), BP-SA2-005 (`/platform/schools/[id]?tab=opening`), BP-SA2-006 (`/platform/schools/[id]?tab=modules`), BP-SA2-007 (`/platform/schools/[id]?tab=billing`), BP-SA2-008 (`/platform/schools/[id]?tab=support`), BP-SA2-009 (`/platform/schools/new`), BP-SA2-010 (`/platform/schools/wizard`), BP-SA2-011 (`/platform/schools/[id]/invite`), BP-SA2-012 (`/platform/schools/[id]/modules`) |
+| `super_admin` | 26 | BP-SA1-001 (`/platform`), BP-SA1-002 (`/platform/prospects`), BP-SA1-003 (`/platform/prospects/[id]`), BP-SA1-004 (`/platform/agreements`), BP-SA1-005 (`/platform/agreements/[id]`), BP-SA1-007 (`/platform/subscriptions/[id]`), BP-SA1-008 (`/platform/invoices`), BP-SA1-009 (`/platform/invoices/[id]`), BP-SA1-010 (`/platform/payments`), BP-SA1-011 (`/platform/plans`), BP-SA1-012 (`/platform/plans/[id]`), BP-SA1-013 (`/platform/support`), BP-SA1-014 (`/platform/support/[id]`), BP-SA1-015 (`/platform/settings`), BP-SA2-001 (`/platform/schools`), BP-SA2-002 (`/platform/schools/[id]`), BP-SA2-003 (`/platform/schools/[id]?tab=overview`), BP-SA2-004 (`/platform/schools/[id]?tab=owner`), BP-SA2-005 (`/platform/schools/[id]?tab=opening`), BP-SA2-006 (`/platform/schools/[id]?tab=modules`), BP-SA2-007 (`/platform/schools/[id]?tab=billing`), BP-SA2-008 (`/platform/schools/[id]?tab=support`), BP-SA2-009 (`/platform/schools/create`), BP-SA2-010 (`/platform/schools/create/wizard`), BP-SA2-011 (`/platform/schools/[id]/invite`), BP-SA2-012 (`/platform/schools/[id]/modules`) |
 | `surveillant` | 3 | BP-SCH-001 (`/school/dashboard`), BP-SCH-012 (`/school/attendance`), BP-SCH-018 (`/school/discipline`) |
 | `surveillant_general` | 3 | BP-SCH-001 (`/school/dashboard`), BP-SCH-012 (`/school/attendance`), BP-SCH-018 (`/school/discipline`) |
-| `teacher` | 18 | BP-PRT-001 (`/portal/teacher`), BP-PRT-002 (`/portal/teacher/classes`), BP-PRT-003 (`/portal/teacher/agenda`), BP-PRT-004 (`/portal/teacher/attendance`), BP-PRT-005 (`/portal/teacher/homework`), BP-PRT-006 (`/portal/teacher/grades`), BP-PRT-007 (`/portal/teacher/messages`), BP-PRT-008 (`/portal/teacher/resources`), BP-PRT-009 (`/portal/teacher/documents`), BP-PRT-010 (`/portal/teacher/profile`), BP-SCH-001 (`/school/dashboard`), BP-SCH-002 (`/school/academics/classes`), BP-SCH-003 (`/school/academics/subjects`), BP-SCH-005 (`/school/academics/evaluations`), BP-SCH-009 (`/school/academics/competencies`), BP-SCH-012 (`/school/attendance`), BP-SCH-039 (`/school/grades`), BP-SCH-040 (`/school/homework`) |
+| `teacher` | 18 | BP-PRT-001 (`/portal/teacher`), BP-PRT-002 (`/portal/teacher/agenda`), BP-PRT-003 (`/portal/teacher/agenda`), BP-PRT-004 (`/portal/teacher/attendance`), BP-PRT-005 (`/portal/teacher/homework`), BP-PRT-006 (`/portal/teacher/grades`), BP-PRT-007 (`/portal/teacher/messages`), BP-PRT-008 (`/portal/teacher/resources`), BP-PRT-009 (`/portal/teacher/documents`), BP-PRT-010 (`/portal/teacher/profile`), BP-SCH-001 (`/school/dashboard`), BP-SCH-002 (`/school/academics/classes`), BP-SCH-003 (`/school/academics/subjects`), BP-SCH-005 (`/school/academics/evaluations`), BP-SCH-009 (`/school/academics/competencies`), BP-SCH-012 (`/school/attendance`), BP-SCH-039 (`/school/grades`), BP-SCH-040 (`/school/homework`) |
 | `transport_manager` | 2 | BP-SCH-001 (`/school/dashboard`), BP-SCH-054 (`/school/logistics/transport`) |
 
 Rôles sans ligne ci-dessus : vérifier la section 05 du rôle (accès via les écrans des autres rôles de même espace selon permissions fines de la section 15).
@@ -5330,20 +5330,15 @@ Ordre mobile : KPI, recherche et filtres, création, cartes accords avec dates/m
 | D3 | Voir fiche accord | Voir | Ligne du tableau | Lien | super_admin | platform.agreements.read | Toujours | Abonnement actif | Ouverture de la fiche détaillée de l'accord | `/platform/agreements/[id]` | ID de l'accord | Non | Affichage des détails | — | — | Aucune | Non | audit_logs (SAAS_AGREEMENT_VIEWED) | Redirection avec erreur |
 
 **E — Formulaires**
-**Formulaire `BP-SA1-004-FORM-001`** — création/modification dans le périmètre de `schools` (sous-module GOV-EST-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Nom | `name` | Nom | Input texte | Texte | 1 | Saisir nom | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Nom : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.name` |
-| E2 | Commercial Name | `commercial_name` | Commercial Name | Texte | Texte | 2 | Saisir commercial Name | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Commercial Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.commercial_name` |
-| E3 | Slug | `slug` | Slug | Texte | Texte | 3 | Saisir slug | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Slug : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.slug` |
-| E4 | Code | `code` | Code | Texte court | Texte | 4 | Saisir code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.code` |
-| E5 | City | `city` | City | Texte | Texte | 5 | Saisir city | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « City : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.city` |
-| E6 | Address | `address` | Address | Texte | Texte | 6 | Saisir address | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Address : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.address` |
-| E7 | Country Code | `country_code` | Country Code | Texte court | Texte | 7 | Saisir country Code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Country Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.country_code` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-EST-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | nom_accord | Libellé de l'accord | Texte court | 2-120 caractères | Oui | Vide | — | Longueur min 2, max 120 | Toujours | Oui | — | L'accord n'existe pas déjà avec ce libellé pour l'établissement | Si le libellé change, vérifier doublon par établissement | Requis, longueur | Existence, doublon par établissement | « Le libellé de l'accord est requis (2 à 120 caractères) » / « Cet accord existe déjà pour cet établissement » | platform.agreements.create | Création de l'accord commercial | audit_logs (acteur, établissement, accord, date, montant) |
+| E2 | etablissement_id | Établissement | Sélecteur (recherchable) | UUID | Oui | Établissement du contexte courant | Établissements actifs du périmètre super_admin | — | Toujours | Non (verrouillé après création) | — | Un accord par établissement et par offre | L'établissement doit exister et être actif | Requis, existence | Existence, appartenance périmètre, actif | « Sélectionnez un établissement valide » / « L'établissement n'est pas actif » | platform.agreements.create | Rattachement de l'accord | audit_logs |
+| E3 | offre_id | Offre commerciale | Sélecteur | UUID | Oui | — | Offres disponibles (section 17, fee_structures) | — | Toujours | Oui | etablissement_id | Un accord par établissement et par offre | L'offre doit être disponible pour cet établissement | Requis, existence | Existence, disponibilité, cohérence établissement | « L'offre sélectionnée est indisponible » | platform.agreements.create | Liaison offre → accord | audit_logs |
+| E4 | date_debut | Date de début | Date | JJ/MM/AAAA | Oui | Date du jour | — | Date valide, ≥ aujourd'hui | Toujours | Oui | offre_id | — | La date de fin doit être ≥ date de début | Requis, format date, cohérence | Cohérence date de fin | « La date de début est invalide » / « La date de début ne peut pas être antérieure à aujourd'hui » | platform.agreements.create | Définition de la période | audit_logs |
+| E5 | date_fin | Date de fin | Date | JJ/MM/AAAA | Non | Vide | — | Date valide, ≥ date de début | Si offre avec échéance | Oui | date_debut | — | date_fin ≥ date_debut | Requis si renseigné, cohérence | Cohérence avec date de début | « La date de fin précède le début » | platform.agreements.create | Fin de période de l'accord | audit_logs |
+| E6 | montant | Montant annuel | Décimal | MAD, 2 décimales, ≥ 0 | Oui | Tarif de l'offre sélectionnée | — | ≥ 0, 2 décimales | Toujours | Oui | offre_id | — | Montant conforme au tarif de l'offre (tolérance selon accord) | Requis, format monétaire, bornes | Cohérence avec l'offre | « Montant incompatible avec l'accord » / « Le montant doit être positif » | platform.agreements.create | Engagement financier de l'accord | audit_logs (montant en centimes) |
+Préconditions : rôle super_admin, établissement et offre existants et actifs. Effets : création de l'accord avec statut « Brouillon » puis activation après validation. Échec : refus avec message exact, aucune écriture partielle, saisie conservée. Idempotence : même établissement + même offre = accord existant, pas de doublon. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `schools`** (sous-module GOV-EST-01)
@@ -5368,26 +5363,51 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-E
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `schools` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA1-004-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA1-004-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Liste des accords commerciaux (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Nom
-│ Commercial Name
-│ Slug
-│ Code
-│ City
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Créer un accord commercial                        [×]                           │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Libellé de l'accord *   [______________________________________________________]│
+│ Erreur : « Le libellé de l'accord est requis »                                   │
+│                                                                                 │
+│ Établissement *         [École Alpha                   v]                      │
+│ Offre commerciale *     [Standard annuel                v]                      │
+│ Date de début *         [01/09/2026]                                          │
+│ Date de fin             [01/09/2027]                                          │
+│ Montant annuel (MAD) *  [12 000,00]                                          │
+│                                                                                 │
+│ [Annuler]                    [Créer l'accord]                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Nom; Commercial Name; Slug; Code; City), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Créer un accord         [×] │
+├─────────────────────────────┤
+│ Libellé de l'accord *     │
+│ [__________________________]│
+│ « Ce libellé est requis »   │
+│                             │
+│ Établissement *           │
+│ [École Alpha             ▼] │
+│                             │
+│ Offre commerciale *       │
+│ [Standard annuel         ▼] │
+│                             │
+│ Date de début *           │
+│ [01/09/2026               ] │
+│ Date de fin               │
+│ [01/09/2027               ] │
+│                             │
+│ Montant annuel (MAD) *    │
+│ [12 000,00                ] │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Créer]       │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « Créer un accord » (D1). Focus sur « Libellé de l'accord ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de l'accord ? ». Validation réussie : fermeture, rechargement liste, nouvel accord en tête, message « Accord créé ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Créer l'accord » désactivé pendant l'envoi. Double soumission : refus de la seconde. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés aux champs, contraste, cibles ≥ 44 px, ordre Libellé → Établissement → Offre → Date début → Date fin → Montant → actions. Défilement si clavier mobile ouvert. Retour focus au bouton déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -5531,20 +5551,13 @@ Ordre mobile : retour, identité empilée, actions, puis historique des paiement
 | D2 | Supprimer | Corbeille | Haut droite | Bouton secondaire rouge | super_admin | platform.agreements.delete | Toujours | Accord existe | Supprime l'accord | Modal de confirmation | ID de l'accord | Oui | Accord supprimé | « Accord supprimé » | « Échec de la suppression » | DELETE sur saas_agreements | Notification au commercial | audit_logs (SAAS_AGREEMENT_DELETED) | Redirection avec erreur |
 
 **E — Formulaires**
-**Formulaire `BP-SA1-005-FORM-001`** — création/modification dans le périmètre de `schools` (sous-module GOV-EST-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Nom | `name` | Nom | Input texte | Texte | 1 | Saisir nom | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Nom : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.name` |
-| E2 | Commercial Name | `commercial_name` | Commercial Name | Texte | Texte | 2 | Saisir commercial Name | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Commercial Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.commercial_name` |
-| E3 | Slug | `slug` | Slug | Texte | Texte | 3 | Saisir slug | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Slug : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.slug` |
-| E4 | Code | `code` | Code | Texte court | Texte | 4 | Saisir code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.code` |
-| E5 | City | `city` | City | Texte | Texte | 5 | Saisir city | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « City : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.city` |
-| E6 | Address | `address` | Address | Texte | Texte | 6 | Saisir address | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Address : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.address` |
-| E7 | Country Code | `country_code` | Country Code | Texte court | Texte | 7 | Saisir country Code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Country Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.country_code` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-EST-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | libelle | Libellé de l'accord | Texte court | 2-120 caractères | Oui | Valeur actuelle de l'accord | — | Longueur min 2, max 120 | Toujours | Oui | — | L'accord n'existe pas déjà avec ce libellé pour un autre établissement | Vérifier doublon si modification | Requis, longueur | Existence, doublon par établissement | « Le libellé de l'accord est requis » / « Cet accord existe déjà » | platform.agreements.update | Modification du libellé | audit_logs |
+| E2 | statut | Statut de l'accord | Sélecteur | Enum | Oui | Statut courant | [Brouillon, Actif, Suspendu, Résilié, Expiré] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | Un accord « Résilié » ne peut pas repasser « Actif » sans réactivation manuelle | Requis, valeur autorisée | Règle de transition | « Ce changement de statut n'est pas autorisé » | platform.agreements.update | Changement de statut | audit_logs (ancien → nouveau statut) |
+| E3 | montant_annuel | Montant annuel (MAD) | Décimal | MAD, 2 décimales, ≥ 0 | Oui | Montant courant | — | ≥ 0, 2 décimales | Toujours | Oui | statut | — | Montant cohérent avec l'offre liée | Requis, format monétaire, bornes | Cohérence offre / montant | « Montant incompatible avec l'offre liée » | platform.agreements.update | Mise à jour de l'engagement | audit_logs (montant en centimes) |
+| E4 | date_fin | Date de fin | Date | JJ/MM/AAAA | Non | Date courante | — | Date valide, ≥ date de début | Oui | Oui | date_debut | — | date_fin ≥ date_debut | Requis si renseigné, cohérence | Cohérence avec date de début | « La date de fin précède le début » | platform.agreements.update | Prolongation ou réduction de période | audit_logs |
+Préconditions : rôle super_admin, accord existant, permission d'écriture sur l'accord. Effets : mise à jour des champs modifiables, recalcul des échéances si date_fin change, audit de la modification. Échec : refus avec message exact, aucune écriture partielle, saisie conservée. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `schools`** (sous-module GOV-EST-01)
@@ -5569,26 +5582,46 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-E
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `schools` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA1-005-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA1-005-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Fiche accord (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Nom
-│ Commercial Name
-│ Slug
-│ Code
-│ City
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Modifier l'accord SAA-2026-001                        [×]                       │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Libellé de l'accord *   [Accord Standard 2026_________________________________]│
+│                                                                                 │
+│ Établissement           École Alpha (lecture seule)                             │
+│ Statut *                ▼ Actif                                                 │
+│ Montant annuel (MAD) *  [12 000,00____________________________________________]│
+│ Date de fin             [01/09/2027____________________________________________]│
+│                                                                                 │
+│ [Annuler]                    [Enregistrer]                                      │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Nom; Commercial Name; Slug; Code; City), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Modifier l'accord     [×]   │
+├─────────────────────────────┤
+│ Libellé de l'accord *     │
+│ [Accord Standard 2026     ] │
+│                             │
+│ Établissement             │
+│ École Alpha (lecture seule) │
+│                             │
+│ Statut *                  │
+│ ▼ Actif                   │
+│                             │
+│ Montant annuel (MAD) *    │
+│ [12 000,00                ] │
+│                             │
+│ Date de fin               │
+│ [01/09/2027               ] │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Enregistrer] │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « Modifier » (D1) sur la ligne de l'accord. Focus sur « Libellé de l'accord ». Fermeture normale : [X] ou « Annuler » → retour à la fiche sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications ? ». Validation réussie : fermeture, retour à la fiche accord avec valeurs mises à jour, message « Accord mis à jour ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Enregistrer » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message sous le formulaire, modale ouverte. Accessibilité : libellés liés aux champs, contraste, cibles ≥ 44 px, ordre Libellé → Statut → Montant → Date de fin → actions. Défilement vertical si nécessaire. Retour focus au bouton « Modifier » de la ligne à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -5737,20 +5770,15 @@ Ordre mobile : retour, identité et plan empilés, actions principales puis reno
 | D3 | Supprimer | Corbeille | Haut droite | Bouton secondaire rouge | super_admin | platform.subscriptions.delete | Toujours | Abonnement existe | Supprime l'abonnement | Modal de confirmation | ID de l'abonnement | Oui | Abonnement supprimé | « Abonnement supprimé » | « Échec de la suppression » | DELETE sur saas_subscriptions | Notification au commercial | audit_logs (SAAS_SUBSCRIPTION_DELETED) | Redirection avec erreur |
 
 **E — Formulaires**
-**Formulaire `BP-SA1-007-FORM-001`** — création/modification dans le périmètre de `schools` (sous-module GOV-EST-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Nom | `name` | Nom | Input texte | Texte | 1 | Saisir nom | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Nom : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.name` |
-| E2 | Commercial Name | `commercial_name` | Commercial Name | Texte | Texte | 2 | Saisir commercial Name | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Commercial Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.commercial_name` |
-| E3 | Slug | `slug` | Slug | Texte | Texte | 3 | Saisir slug | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Slug : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.slug` |
-| E4 | Code | `code` | Code | Texte court | Texte | 4 | Saisir code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.code` |
-| E5 | City | `city` | City | Texte | Texte | 5 | Saisir city | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « City : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.city` |
-| E6 | Address | `address` | Address | Texte | Texte | 6 | Saisir address | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Address : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.address` |
-| E7 | Country Code | `country_code` | Country Code | Texte court | Texte | 7 | Saisir country Code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Country Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.country_code` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-EST-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | etablissement_id | Établissement | Sélecteur (recherchable) | UUID | Oui | Établissement de l'abonnement | Établissements actifs du périmètre | — | Toujours | Non (verrouillé après création) | — | Un abonnement actif par établissement | L'établissement doit exister et être actif | Requis, existence | Existence, appartenance périmètre, actif | « Sélectionnez un établissement valide » | platform.subscriptions.update | Rattachement de l'abonnement | audit_logs |
+| E2 | offre_id | Offre d'abonnement | Sélecteur | UUID | Oui | Offre de l'abonnement courant | Offres disponibles (section 17) | — | Toujours | Oui | etablissement_id | — | L'offre doit être compatible avec l'établissement | Requis, existence | Existence, compatibilité | « L'offre sélectionnée est indisponible pour cet établissement » | platform.subscriptions.update | Changement d'offre | audit_logs |
+| E3 | date_debut | Date de début | Date | JJ/MM/AAAA | Oui | Date de début de l'abonnement | — | Date valide | Toujours | Non (verrouillée après activation) | — | — | date_debut ≤ date_fin | Requis, format date | Existence, cohérence | « La date de début est invalide » | platform.subscriptions.update | Définition de la période | audit_logs |
+| E4 | date_fin | Date de fin | Date | JJ/MM/AAAA | Non | Date de fin de l'abonnement | — | Date valide, ≥ date de début | Toujours | Oui | date_debut | — | date_fin ≥ date_debut | Requis si renseigné, cohérence | Cohérence avec date de début | « La date de fin précède le début » | platform.subscriptions.update | Modification de l'échéance | audit_logs |
+| E5 | montant | Montant de l'abonnement (MAD) | Décimal | MAD, 2 décimales, ≥ 0 | Oui | Montant courant | — | ≥ 0, 2 décimales | Toujours | Oui | offre_id | — | Montant conforme au tarif de l'offre | Requis, format monétaire | Cohérence avec l'offre | « Montant incompatible avec l'offre » | platform.subscriptions.update | Mise à jour du montant | audit_logs (montant en centimes) |
+| E6 | statut | Statut de l'abonnement | Lecture seule | Enum | Oui | Calculé par le serveur | [Actif, En essai, Suspendu, Annulé, Expiré] | Valeurs de l'énumération | Toujours | Non (déterminé par le serveur) | — | — | — | Lecture seule | Règle de transition serveur | — | platform.subscriptions.read | Affichage uniquement | audit_logs (changement de statut) |
+Préconditions : rôle super_admin, abonnement existant, établissement et offre existants. Effets : mise à jour des champs modifiables, recalcul des échéances si date_fin change, audit. L'abonnement ne peut pas être supprimé depuis cet écran (pas de bouton suppression métiers, uniquement archivage côté serveur si nécessaire). Échec : refus avec message exact, aucune écriture partielle, saisie conservée. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `schools`** (sous-module GOV-EST-01)
@@ -5775,26 +5803,48 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-E
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `schools` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA1-007-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA1-007-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Fiche abonnement (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Nom
-│ Commercial Name
-│ Slug
-│ Code
-│ City
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Modifier l'abonnement SAA-2026-001                    [×]                       │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Établissement *         [École Alpha                   v]                      │
+│ Offre d'abonnement *    [Standard annuel                v]                      │
+│ Date de début *         [01/09/2026]                                          │
+│ Date de fin             [01/09/2027]                                          │
+│ Montant de l'abonnement * [12 000,00 MAD____________________________________]│
+│ Statut de l'abonnement    Actif (calculé par le serveur, lecture seule)        │
+│                                                                                 │
+│ [Annuler]                    [Enregistrer]                                      │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Nom; Commercial Name; Slug; Code; City), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Modifier l'abonnement [×]   │
+├─────────────────────────────┤
+│ Établissement *           │
+│ [École Alpha             ▼] │
+│                             │
+│ Offre d'abonnement *      │
+│ [Standard annuel         ▼] │
+│                             │
+│ Date de début *           │
+│ [01/09/2026               ] │
+│ Date de fin               │
+│ [01/09/2027               ] │
+│                             │
+│ Montant de l'abonnement * │
+│ [12 000,00 MAD            ] │
+│                             │
+│ Statut                    │
+│ Actif (serveur)           │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Enregistrer] │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « Modifier » (D1) sur la ligne de l'abonnement. Focus sur « Établissement ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de l'abonnement ? ». Validation réussie : fermeture, retour à la liste, abonnement mis à jour, message « Abonnement mis à jour ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Enregistrer » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Établissement → Offre → Date début → Date fin → Montant → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -6166,16 +6216,16 @@ Ordre mobile : KPI, recherche/filtres, création, cartes factures (référence, 
 | D3 | Voir fiche facture | Voir | Ligne du tableau | Lien | super_admin | platform.invoices.read | Toujours | Abonnement actif | Ouverture de la fiche détaillée de la facture | `/platform/invoices/[id]` | ID de la facture | Non | Affichage des détails | — | — | Aucune | Non | audit_logs (SAAS_INVOICE_VIEWED) | Redirection avec erreur |
 
 **E — Formulaires**
-**Formulaire `BP-SA1-008-FORM-001`** — création/modification dans le périmètre de `school_invoices` (sous-module FIN-INV-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Élève | `student_id` | Élève | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir élève | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_invoices (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-INV-01 et invariants de l’entité | « Élève : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_invoices.student_id` |
-| E2 | Statut | `status` | Statut | Select | Texte | 2 | Saisir statut | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_invoices (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-INV-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_invoices.status` |
-| E3 | Due Date | `due_date` | Due Date | Date | Texte | 3 | Saisir due Date | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_invoices (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-INV-01 et invariants de l’entité | « Due Date : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_invoices.due_date` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-INV-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | reference | Référence de la facture | Texte court | préfixe FACT + séquence | Oui | Générée automatiquement | — | Format FACT-YYYY-NNNN | Toujours | Non (générée par le serveur) | — | Référence unique par établissement | Vérifier unicité | Requis, format | Unicité, format | « Cette référence de facture existe déjà » | saas_invoices.create | Attribution de la référence | audit_logs (référence, établissement, date) |
+| E2 | etablissement_id | Établissement facturé | Sélecteur (recherchable) | UUID | Oui | Établissement du contexte | Établissements actifs du périmètre | — | Toujours | Non (verrouillé après création) | — | — | L'établissement doit exister et être actif | Requis, existence | Existence, appartenance périmètre | « Sélectionnez un établissement valide » | saas_invoices.create | Rattachement de la facture | audit_logs |
+| E3 | abonnement_id | Abonnement lié | Sélecteur | UUID | Oui | Abonnement actif de l'établissement | Abonnements actifs de l'établissement | — | Toujours | Oui | etablissement_id | — | L'abonnement doit appartenir à l'établissement | Requis, existence | Appartenance, actif | « L'abonnement n'appartient pas à cet établissement » | saas_invoices.create | Liaison facture → abonnement | audit_logs |
+| E4 | date_emission | Date d'émission | Date | JJ/MM/AAAA | Oui | Date du jour | — | Date valide, ≤ aujourd'hui | Toujours | Oui | — | — | date_emission ≤ date_echéance | Requis, format date | Cohérence | « La date d'émission est invalide » | saas_invoices.create | Datation de la facture | audit_logs |
+| E5 | date_echeance | Date d'échéance | Date | JJ/MM/AAAA | Oui | date_emission + délai de l'offre | — | Date valide, ≥ date_emission | Toujours | Oui | date_emission | — | date_echeance ≥ date_emission | Requis, format date, cohérence | Cohérence avec date d'émission | « La date d'échéance précède l'émission » | saas_invoices.create | Définition de l'échéance | audit_logs |
+| E6 | montant_ht | Montant HT | Décimal | MAD, 2 décimales, ≥ 0 | Oui | Tarif de l'abonnement | — | ≥ 0, 2 décimales | Toujours | Oui | abonnement_id | — | Montant cohérent avec l'abonnement | Requis, format monétaire | Cohérence abonnement | « Montant incompatible avec l'abonnement » | saas_invoices.create | Engagement de facturation | audit_logs (montant en centimes) |
+| E7 | statut | Statut de la facture | Sélecteur | Enum | Oui | « Émise » | [Émise, Envoyée, Payée, Partiellement payée, En retard, Annulée] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | Une facture « Payée » ne peut pas repasser « Émise » | Requis, valeur autorisée | Règle de transition de statut | « Ce changement de statut n'est pas autorisé » | saas_invoices.update | Changement de statut de facture | audit_logs (ancien → nouveau statut) |
+Préconditions : rôle super_admin, abonnement actif, établissement actif. Effets : création de la facture avec statut « Émise », génération des échéances de paiement associées. Échec : refus avec message exact, aucune écriture partielle, saisie conservée. Protection anti-double-soumission pendant l'envoi. Une facture « Payée » ou « En retard » ne peut plus être modifiée (champs en lecture seule).
 
 **F — Tableaux et listes**
 **Tableau principal — `school_invoices`** (sous-module FIN-INV-01)
@@ -6200,24 +6250,52 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-I
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `school_invoices` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA1-008-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA1-008-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Liste des factures SaaS (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Élève
-│ Statut
-│ Due Date
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Créer une facture SaaS                            [×]                           │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Référence               [FACT-2026-0001 (générée)       ] (lecture seule)      │
+│ Établissement *         [École Alpha                   v]                      │
+│ Abonnement lié *        [SAA-2026-001 — École Alpha    v]                      │
+│ Date d'émission *       [01/09/2026]                                          │
+│ Date d'échéance *       [01/10/2026]                                          │
+│ Montant HT (MAD) *      [1 000,00____________________________________________]│
+│ Statut *                ▼ Émise                                               │
+│                                                                                 │
+│ [Annuler]                    [Créer la facture]                                │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Élève; Statut; Due Date), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Créer une facture     [×]   │
+├─────────────────────────────┤
+│ Référence               │
+│ FACT-2026-0001 (générée)    │
+│                             │
+│ Établissement *           │
+│ [École Alpha             ▼] │
+│                             │
+│ Abonnement lié *          │
+│ [SAA-2026-001             ▼]│
+│                             │
+│ Date d'émission *         │
+│ [01/09/2026               ] │
+│ Date d'échéance *         │
+│ [01/10/2026               ] │
+│                             │
+│ Montant HT (MAD) *        │
+│ [1 000,00                 ] │
+│                             │
+│ Statut *                  │
+│ ▼ Émise                   │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Créer]       │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « Créer une facture » (D1). Focus sur « Établissement ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de la facture ? ». Validation réussie : fermeture, rechargement liste, nouvelle facture en tête, message « Facture créée ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Créer la facture » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Référence → Établissement → Abonnement → Date émission → Date échéance → Montant → Statut → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -6494,8 +6572,8 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 
 #### Espace Super Admin Interface 2 (`/platform/schools`)
 | BP-SA1-010 | Liste des encaissements SaaS | `/platform/payments` | super_admin | FIN | FIN-PAY-01 | Dashboard → Encaissements |
-| BP-SA1-011 | Catalogue des offres | `/platform/offers` | super_admin | GOV | GOV-EST-01 | Dashboard → Offres |
-| BP-SA1-012 | Fiche offre | `/platform/offers/[id]` | super_admin | GOV | GOV-EST-01 | Offres → Fiche |
+| BP-SA1-011 | Catalogue des offres | `/platform/plans` | super_admin | GOV | GOV-EST-01 | Dashboard → Offres |
+| BP-SA1-012 | Fiche offre | `/platform/plans/[id]` | super_admin | GOV | GOV-EST-01 | Offres → Fiche |
 | BP-SA1-013 | Tickets support | `/platform/support` | super_admin | COM | COM-MSG-01 | Dashboard → Support |
 | BP-SA1-014 | Fiche ticket | `/platform/support/[id]` | super_admin | COM | COM-MSG-01 | Support → Fiche |
 | BP-SA1-015 | Paramètres plateforme | `/platform/settings` | super_admin | GOV | GOV-EST-01 | Dashboard → Paramètres |
@@ -6586,20 +6664,14 @@ Ordre mobile : titre, KPI empilées, recherche, filtres en accordéon, cartes pr
 | D3 | Voir fiche prospect | Voir | Ligne du tableau | Lien | super_admin | platform.prospects.read | Toujours | Abonnement actif | Ouverture de la fiche détaillée du prospect | `/platform/prospects/[id]` | ID du prospect | Non | Affichage des détails | — | — | Aucune | Non | audit_logs (PROSPECT_VIEWED) | Redirection avec erreur |
 
 **E — Formulaires**
-**Formulaire `BP-SA1-002-FORM-001`** — création/modification dans le périmètre de `schools` (sous-module GOV-EST-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Nom | `name` | Nom | Input texte | Texte | 1 | Saisir nom | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Nom : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.name` |
-| E2 | Commercial Name | `commercial_name` | Commercial Name | Texte | Texte | 2 | Saisir commercial Name | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Commercial Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.commercial_name` |
-| E3 | Slug | `slug` | Slug | Texte | Texte | 3 | Saisir slug | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Slug : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.slug` |
-| E4 | Code | `code` | Code | Texte court | Texte | 4 | Saisir code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.code` |
-| E5 | City | `city` | City | Texte | Texte | 5 | Saisir city | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « City : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.city` |
-| E6 | Address | `address` | Address | Texte | Texte | 6 | Saisir address | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Address : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.address` |
-| E7 | Country Code | `country_code` | Country Code | Texte court | Texte | 7 | Saisir country Code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Country Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.country_code` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-EST-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | nom_ecole | Nom de l'établissement | Texte court | 2-120 caractères | Oui | Vide | Établissements autorisés au super_admin | Longueur min 2, max 120 | Toujours | Oui | — | L'établissement n'existe pas déjà avec ce nom | Si le nom change, vérifier doublon | Requis, longueur | Existence du nom, doublon, slug dérivé | « Le nom de l'établissement est requis (2 à 120 caractères) » / « Cet établissement existe déjà » | platform.prospects.create | Création de la fiche prospect | audit_logs (acteur, établissement, date, résultat) |
+| E2 | email_contact | Email du contact principal | Email | format email | Oui | Vide | — | Format email, max 254 | Toujours | Oui | nom_ecole renseigné | Unicité par établissement | Si l'email existe déjà pour un autre prospect | Format email requis | Existence, unicité, appartenance périmètre | « L'email de contact est invalide » / « Cet email est déjà utilisé par un autre prospect » | platform.prospects.create | Mise à jour du contact | audit_logs |
+| E3 | telephone | Téléphone de l'établissement | Téléphone | format E.164 (+33...) | Non | Vide | — | Format E.164, max 20 | Toujours | Oui | — | — | — | Format téléphone | Format, appartenance périmètre | « Le numéro de téléphone est invalide » | platform.prospects.create | Mise à jour du contact | audit_logs |
+| E4 | ville | Ville | Texte court | 2-80 caractères | Non | Vide | — | Longueur max 80 | Toujours | Oui | — | — | — | Requis si renseigné, longueur | Longueur, caractères autorisés | « La ville est invalide » | platform.prospects.create | Mise à jour de l'adresse | audit_logs |
+| E5 | statut | Statut du prospect | Sélecteur | Enum | Oui | « En cours » | [En cours, Qualifié, Converti, Perdu] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | Un statut « Perdu » ne peut pas revenir à « En cours » sans motif | Requis, valeur autorisée | Règle de transition de statut | « Le statut sélectionné n'est pas autorisé » | platform.prospects.create | Changement de statut du prospect | audit_logs (ancien statut → nouveau statut) |
+Préconditions : rôle super_admin, module GOV-EST accessible, établissement non déjà converti en école active. Effets : création d'une fiche prospect avec statut « En cours » ; si « Converti », création de l'école associée (BP-SA2-009) et génération du contrat d'accueil. Échec : refus avec message exact, aucune écriture partielle, saisie conservée. Idempotence : même nom + même email = même prospect, pas de doublon. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `schools`** (sous-module GOV-EST-01)
@@ -6624,26 +6696,44 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-E
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `schools` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA1-002-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA1-002-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Liste des prospects (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Nom
-│ Commercial Name
-│ Slug
-│ Code
-│ City
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Liste des prospects                               [×]                           │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Nom de l'établissement * [______________________________________________________]│
+│ Erreur : « Le nom de l'établissement est requis (2 à 120 caractères) »           │
+│                                                                                 │
+│ Email du contact *     [______________________________________________________]│
+│ Téléphone              [________________________________]                      │
+│ Ville                  [________________________________]                      │
+│ Statut ▼ [En cours]                                                            │
+│                                                                                 │
+│ [Annuler]                    [Créer le prospect]                               │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Nom; Commercial Name; Slug; Code; City), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Créer un prospect       [×] │
+├─────────────────────────────┤
+│ Nom de l'établissement *    │
+│ [__________________________]│
+│ « Le nom est requis »       │
+│                             │
+│ Email du contact *          │
+│ [__________________________]│
+│ Téléphone                   │
+│ [__________________________]│
+│ Ville                       │
+│ [__________________________]│
+│ Statut ▼ En cours           │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Créer]       │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « Créer un prospect » (D1) ouvre la modale plein écran mobile, focus sur « Nom de l'établissement ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture, filtres conservés. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications ? » avant fermeture. Validation réussie : fermeture automatique, rechargement de la liste, nouveau prospect en tête, message « Prospect créé ». Validation échouée : modale reste ouverte, erreurs sous les champs concernés, saisie conservée. Chargement : bouton « Créer » désactivé pendant l'envoi. Double soumission : seule la première est prise en compte. Erreur serveur : message sous le formulaire, modale ouverte, saisie conservée. Accessibilité : libellés associés aux champs (aria-label), contraste, cibles tactiles ≥ 44 px, ordre de lecture Nom → Email → Téléphone → Ville → Statut → actions. Navigation tactile : défilement vertical si clavier ouvert, focus restitué au déclencheur à la fermeture. Retour à l'écran précédent : liste des propositions avec le nouveau prospect si succès.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -7140,12 +7230,12 @@ Aucune modale sur cette page principale (les formulaires sont dans les sous-page
 |----|-------|-------|------|--------|-------------|----------|
 | BP-SA2-001 | Liste des établissements | `/platform/schools` | super_admin | GOV | GOV-EST-01 | Dashboard → Établissements |
 | BP-SA2-002 | Fiche établissement | `/platform/schools/[id]` | super_admin | GOV | GOV-EST-01 | Établissements → Fiche |
-| BP-SA2-003 | Onglet Vue d'ensemble | `/platform/schools/[id]` | super_admin | GOV | GOV-EST-01 | Fiche → Onglet 1 |
-| BP-SA2-004 | Onglet Propriétaire et accès | `/platform/schools/[id]` | super_admin | GOV | GOV-EST-01 | Fiche → Onglet 2 |
-| BP-SA2-005 | Onglet Préparation et ouverture | `/platform/schools/[id]` | super_admin | GOV | GOV-EST-01 | Fiche → Onglet 3 |
-| BP-SA2-006 | Onglet Modules | `/platform/schools/[id]` | super_admin | GOV | GOV-EST-01 | Fiche → Onglet 4 |
-| BP-SA2-007 | Onglet Abonnement et factures | `/platform/schools/[id]` | super_admin | FIN | FIN-INV-01 | Fiche → Onglet 5 |
-| BP-SA2-008 | Onglet Support et historique | `/platform/schools/[id]` | super_admin | SEC | SEC-AUD-01 | Fiche → Onglet 6 |
+| BP-SA2-003 | Onglet Vue d'ensemble | `/platform/schools/[id]?tab=overview` `/platform/schools/[id]?tab=overview` super_admin | GOV | GOV-EST-01 | Fiche → Onglet 1 |
+| BP-SA2-004 | Onglet Propriétaire et accès | `/platform/schools/[id]?tab=owner` `/platform/schools/[id]?tab=owner` super_admin | GOV | GOV-EST-01 | Fiche → Onglet 2 |
+| BP-SA2-005 | Onglet Préparation et ouverture | `/platform/schools/[id]?tab=opening` `/platform/schools/[id]?tab=opening` super_admin | GOV | GOV-EST-01 | Fiche → Onglet 3 |
+| BP-SA2-006 | Onglet Modules | `/platform/schools/[id]?tab=modules` `/platform/schools/[id]?tab=modules` super_admin | GOV | GOV-EST-01 | Fiche → Onglet 4 |
+| BP-SA2-007 | Onglet Abonnement et factures | `/platform/schools/[id]?tab=billing` `/platform/schools/[id]?tab=billing` super_admin | FIN | FIN-INV-01 | Fiche → Onglet 5 |
+| BP-SA2-008 | Onglet Support et historique | `/platform/schools/[id]?tab=support` `/platform/schools/[id]?tab=support` super_admin | SEC | SEC-AUD-01 | Fiche → Onglet 6 |
 | BP-SA2-009 | Créer une école | `/platform/schools/create` | super_admin | GOV | GOV-EST-01 | Établissements → Créer |
 | BP-SA2-010 | Assistant création école | `/platform/schools/create/wizard` | super_admin | GOV | GOV-EST-01 | Créer → Assistant |
 | BP-SA2-011 | Invitation propriétaire | `/platform/schools/[id]/invite` | super_admin | SEC | SEC-IAM-01 | Fiche → Inviter |
@@ -7549,18 +7639,14 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-ADM-01 
 | BP-GRP-003-D02 | Archiver | — | Zone actions / ligne | Secondaire | group_owner | `grp.delete` | Si permission | Si enregistrement administrable | Exécute l’action avec contrôle serveur | Même page / modale liée | ID de l’enregistrement | Oui si action sensible | Résultat confirmé serveur | « Action effectuée » | « Échec de l’action » | Écriture tracée sur `conversations_messages` si action d’écriture | Selon action | `audit_logs` | Bouton masqué + refus serveur |
 
 **E — Formulaires**
-**Formulaire `BP-GRP-003-FORM-001`** — création/modification dans le périmètre de `conversations_messages` (sous-module COM-MSG-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Conversation Id | `conversation_id` | Conversation Id | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir conversation Id | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité conversations_messages (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module COM-MSG-01 et invariants de l’entité | « Conversation Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `conversations_messages.conversation_id` |
-| E2 | Sender Id | `sender_id` | Sender Id | Select (référentiel du périmètre) | UUID/référentiel | 2 | Saisir sender Id | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité conversations_messages (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module COM-MSG-01 et invariants de l’entité | « Sender Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `conversations_messages.sender_id` |
-| E3 | Body | `body` | Body | Texte | Texte | 3 | Saisir body | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité conversations_messages (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module COM-MSG-01 et invariants de l’entité | « Body : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `conversations_messages.body` |
-| E4 | Attachment Path | `attachment_path` | Attachment Path | Texte | Texte | 4 | Saisir attachment Path | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité conversations_messages (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module COM-MSG-01 et invariants de l’entité | « Attachment Path : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `conversations_messages.attachment_path` |
-| E5 | Sent At | `sent_at` | Sent At | Date-heure | Texte | 5 | Saisir sent At | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité conversations_messages (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module COM-MSG-01 et invariants de l’entité | « Sent At : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `conversations_messages.sent_at` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module COM-MSG-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | titre_annonce | Titre de l'annonce | Texte court | 4-160 caractères | Oui | Vide | — | Longueur min 4, max 160 | Toujours | Oui | — | — | — | Requis, longueur | Existence, longueur | « Le titre de l'annonce est requis (4 à 160 caractères) » | group.communication.create | Création de l'annonce | audit_logs (group_id, titre, acteur, date) |
+| E2 | contenu_annonce | Contenu de l'annonce | Zone de texte | 10-5000 caractères | Oui | Vide | — | Longueur min 10, max 5000 | Toujours | Oui | titre_annonce | — | — | Requis, longueur | Existence, longueur | « Le contenu de l'annonce est requis (10 à 5000 caractères) » | group.communication.create | Corps de l'annonce | audit_logs |
+| E3 | etablissements_cibles | Établissements cibles | Multi-sélection | Liste d'UUID | Oui | Tous les établissements du groupe | Établissements rattachés au groupe (group_school_links) | Au moins 1 établissement | Toujours | Oui | — | — | Les établissements doivent appartenir au groupe | Requis, existence | Appartenance au groupe | « Sélectionnez au moins un établissement du groupe » | group.communication.create | Destinataires de l'annonce | audit_logs |
+| E4 | priorite | Priorité de l'annonce | Sélecteur | Enum | Oui | « Normale » | [Basse, Normale, Haute, Urgente] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Requis, valeur autorisée | Valeur autorisée | « La priorité sélectionnée n'est pas valide » | group.communication.create | Classification de l'annonce | audit_logs |
+| E5 | date_publication | Date de publication | Date | JJ/MM/AAAA | Non | Date du jour | — | Date valide, ≥ aujourd'hui | Toujours | Oui | — | — | La date de publication doit être ≥ aujourd'hui | Requis si renseigné, cohérence | Cohérence avec date du jour | « La date de publication est antérieure à aujourd'hui » | group.communication.create | Programmation de l'annonce | audit_logs |
+Préconditions : rôle group_owner, group_director, group_pedagogy, group_administration ou group_secretary, membre actif du groupe. Effets : création de l'annonce avec statut « Brouillon » ou « Publiée » selon la date de publication, notification aux établissements cibles, archivage possible par group_owner. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `conversations_messages`** (sous-module COM-MSG-01)
@@ -7585,26 +7671,55 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module COM-M
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `conversations_messages` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-GRP-003-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-GRP-003-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Communication groupe (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Conversation Id
-│ Sender Id
-│ Body
-│ Attachment Path
-│ Sent At
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Nouvelle annonce groupe                             [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Titre de l'annonce *    [____________________________________________________]  │
+│ Erreur : « Le titre de l'annonce est requis (4 à 160 caractères) »              │
+│                                                                                 │
+│ Contenu de l'annonce *  [____________________________________________________]│
+│                         [____________________________________________________]│
+│                         [____________________________________________________]│
+│                                                                                 │
+│ Établissements cibles * [x] École Alpha  [x] École Beta  [x] École Gamma      │
+│ Priorité *              ▼ Normale                                              │
+│ Date de publication     [17/12/2026__________________________________________]│
+│                                                                                 │
+│ [Annuler]                    [Publier l'annonce]                               │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Conversation Id; Sender Id; Body; Attachment Path; Sent At), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Nouvelle annonce      [×]   │
+├─────────────────────────────┤
+│ Titre de l'annonce *      │
+│ [_______________________]   │
+│ « Le titre est requis »   │
+│                             │
+│ Contenu de l'annonce *    │
+│ [_______________________]   │
+│ [_______________________]   │
+│ [_______________________]   │
+│                             │
+│ Établissements cibles *   │
+│ [x] École Alpha           │
+│ [x] École Beta            │
+│ [x] École Gamma           │
+│                             │
+│ Priorité *                │
+│ ▼ Normale                │
+│                             │
+│ Date de publication       │
+│ [17/12/2026               ] │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Publier]     │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « Nouvelle annonce » (D1). Focus sur « Titre de l'annonce ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de l'annonce ? ». Validation réussie : fermeture, rechargement liste, nouvelle annonce en tête, message « Annonce publiée ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Publier l'annonce » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Titre → Contenu → Établissements → Priorité → Date → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -8628,26 +8743,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module GOV-GRP-01 
 Action propre éventuelle (« filtre » uniquement si le sous-module SEC-AUD-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
 
 **F — Tableaux et listes**
-**Tableau principal — `audit_logs`** (sous-module SEC-AUD-01)
-
-| Attribut | Contrat |
-|----------|---------|
-| ID / objectif | `BP-GRP-010-TABLE-001` — afficher les données de « Journal d'audit groupe (détaillé) » dans le périmètre du rôle |
-| Source | `audit_logs` (section 17), jointures du sous-module SEC-AUD-01, scopée RLS (école/groupe/enfant/classe selon le rôle) |
-| Colonnes exactes (ordre) | `domain`, `actor_user_id`, `action_code`, `entity_type`, `entity_id`, `metadata` + actions de ligne (section D) |
-| Largeurs relatives | Libellé principal 25 %, autres colonnes 12–18 %, actions ≤ 15 % |
-| Formats | Dates JJ/MM/AAAA ; montants MAD 2 décimales si financiers ; statuts en badges libellés ; valeur nulle « — » ; aucun HTML non échappé |
-| Tri autorisé | Colonnes date/libellé/montant/statut ; tri initial : plus récent/modifié d’abord |
-| Recherche | Texte libre sur libellé/référence du périmètre |
-| Filtres | Statut, période et critère de contexte de l’écran ; combinaison AND ; réinitialisation explicite ; valeurs par défaut = année/période courante |
-| Pagination | Oui ; 20 lignes/page (50/100 si le volume l’exige et si l’écran le prévoit) ; conservation de la page après action locale |
-| Sélection | Ligne individuelle pour ouvrir le détail ; sélection multiple uniquement si une action groupée du sous-module l’exige (section D) |
-| Actions de ligne | Celles de la section D, masquées sans permission ET revérifiées serveur |
-| Export | CSV si permission d’export : colonnes affichées, filtres appliqués, PII exclue sauf droit explicite, nom de fichier horodaté, gros volumes en tâche tracée |
-| Impression | A4 portrait, en-tête contexte + date d’édition, mêmes colonnes |
-| Chargement / vide / aucun résultat / erreur | Squelettes ; « Aucun enregistrement » ; « Aucun résultat pour ces filtres » + réinitialisation ; erreur + Réessayer (section I) |
-| Mobile | Cartes empilées conservant libellés, valeurs et actions ; filtres en accordéon ; aucun débordement horizontal des formulaires |
-| Statuts affichés | Valeurs et transitions définies en section 17 pour `audit_logs` ; badge + libellé, jamais la seule couleur |
+Tableau d'audit groupe — source `audit_logs` (section 17.2.11), jointures `group_memberships`, `schools`, `profiles`. Colonnes dans l'ordre : date/heure (JJ/MM/AAAA HH:MM, fuseau du groupe), acteur (nom + rôle), action (code d'action lisible, ex. `GROUP_SCHOOL_LINK_REVOKED`), entité ciblée (type + identifiant), détail (JSON `metadata` tronqué à l'affichage), IP (masquée pour la confidentialité). Tri initial : date décroissante. Filtres : période (début/fin), acteur, action, entité, établissement du rattachement. Recherche : texte libre sur acteur, action, entité. Pagination : 50 lignes/page (options 100/200) avec compteur de résultats. Export CSV (D1) : mêmes colonnes, filtres appliqués, PII exclue sauf droit explicite, nom de fichier horodaté, gros volumes en tâche tracée. Aucune action de modification depuis ce tableau : consultation et export uniquement, chaque entrée d'audit est en lecture seule. Mobile : cartes empilées (date, acteur, action, entité) sans débordement horizontal, filtres en accordéon.
 
 **G — Modales, panneaux et drawers**
 **Non applicable — aucune interaction ne nécessite de modale** (justification métier : écran de consultation ou d’action inline dans le périmètre group_owner, group_auditor pour le sous-module SEC-AUD-01 ; les filtres et l’action propre éventuelle sont inline, sans superposition). Si une confirmation ponctuelle est exigée par l’action propre du sous-module, elle suit le contrat commun : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur — sans créer de modale métier supplémentaire.
@@ -9098,19 +9194,15 @@ Ordre mobile : création, recherche et filtres, cartes classes (nom, niveau, eff
 | D4 | Voir détail | Voir | Ligne du tableau | Lien | owner, director, pedagogic_director, school_admin, teacher | school.classes.read | Toujours | Classe existe | Ouverture du détail de la classe | `/school/academics/classes/[id]` | ID de la classe | Non | Détail classe affiché | — | — | Aucune | Non | audit_logs (SCHOOL_CLASS_VIEWED) | Redirection avec erreur |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-002-FORM-001`** — création/modification dans le périmètre de `school_classes` (sous-module PED-CLS-02). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Niveau | `level_id` | Niveau | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir niveau | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_classes (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CLS-02 et invariants de l’entité | « Niveau : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_classes.level_id` |
-| E2 | Nom | `name` | Nom | Input texte | Texte | 2 | Saisir nom | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_classes (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CLS-02 et invariants de l’entité | « Nom : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `school_classes.name` |
-| E3 | Capacité | `capacity` | Capacité | Texte | Texte | 3 | Saisir capacité | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_classes (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CLS-02 et invariants de l’entité | « Capacité : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_classes.capacity` |
-| E4 | Salle | `room` | Salle | Texte | Texte | 4 | Saisir salle | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_classes (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CLS-02 et invariants de l’entité | « Salle : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_classes.room` |
-| E5 | Professeur principal | `head_teacher_id` | Professeur principal | Select (référentiel du périmètre) | UUID/référentiel | 5 | Saisir professeur principal | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_classes (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CLS-02 et invariants de l’entité | « Professeur principal : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_classes.head_teacher_id` |
-| E6 | Statut | `status` | Statut | Select | Texte | 6 | Saisir statut | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_classes (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CLS-02 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_classes.status` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module PED-CLS-02 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | nom_classe | Nom de la classe | Texte court | 2-60 caractères | Oui | Vide | — | Longueur min 2, max 60 | Toujours | Oui | — | Nom unique par établissement et année scolaire | Vérifier unicité | Requis, longueur | Existence, unicité par établissement et année | « Ce nom de classe existe déjà pour cette année scolaire » / « Le nom de la classe est requis (2 à 60 caractères) » | school.classes.create | Création de la classe | audit_logs (school_id, classe, acteur, date) |
+| E2 | niveau_id | Niveau | Sélecteur | UUID | Oui | — | Niveaux de l'établissement (school_levels) | — | Toujours | Oui | — | — | Le niveau doit exister et être actif | Requis, existence | Existence, appartenance périmètre | « Sélectionnez un niveau valide » | school.classes.create | Rattachement au niveau | audit_logs |
+| E3 | annee_scolaire_id | Année scolaire | Sélecteur | UUID | Oui | Année courante | Années scolaires de l'établissement (academic_years) | — | Toujours | Non (verrouillée après création) | niveau_id | — | L'année scolaire doit exister | Requis, existence | Existence, appartenance périmètre | « Sélectionnez une année scolaire valide » | school.classes.create | Rattachement à l'année | audit_logs |
+| E4 | capacite_max | Capacité maximale | Entier | 1-100 | Oui | 30 | — | Entier 1-100 | Toujours | Oui | — | — | La capacité doit être ≥ effectif actuel | Requis, entier, bornes | Cohérence avec effectif | « La capacité maximale doit être comprise entre 1 et 100 » / « La capacité est inférieure à l'effectif actuel » | school.classes.update | Capacité de la classe | audit_logs |
+| E5 | salle | Salle | Texte court | 0-30 caractères | Non | Vide | — | Longueur max 30 | Toujours | Oui | — | — | — | Longueur | Longueur | « La salle est invalide » | school.classes.update | Affectation de la salle | audit_logs |
+| E6 | professeur_principal_id | Professeur principal | Sélecteur | UUID | Non | — | Enseignants de l'établissement (teaching_assignments) | — | Toujours | Oui | — | — | L'enseignant doit être affecté à l'établissement | Requis si renseigné | Appartenance, actif | « Cet enseignant n'est pas affecté à cet établissement » | school.classes.update | Affectation du professeur principal | audit_logs |
+Préconditions : rôle owner, director, pedagogic_director ou school_admin. Effets : création ou modification de la classe, affectation du professeur principal, rechargement de la liste. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi. La suppression (D3) est impossible si la classe contient des élèves.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_classes`** (sous-module PED-CLS-02)
@@ -9135,26 +9227,52 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module PED-C
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `school_classes` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-002-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-002-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Classes (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Niveau
-│ Nom
-│ Capacité
-│ Salle
-│ Professeur principal
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Créer une classe                                    [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Nom de la classe *      [____________________________________________________]  │
+│ Erreur : « Ce nom de classe existe déjà pour cette année scolaire »             │
+│                                                                                 │
+│ Niveau *                ▼ 6e                                                    │
+│ Année scolaire *        ▼ 2026-2027                                             │
+│ Capacité maximale *     [30]                                                   │
+│ Salle                   [________________________________]                      │
+│ Professeur principal    ▼ Mme Durand                                            │
+│                                                                                 │
+│ [Annuler]                    [Créer la classe]                                 │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Niveau; Nom; Capacité; Salle; Professeur principal), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Créer une classe      [×]   │
+├─────────────────────────────┤
+│ Nom de la classe *        │
+│ [_______________________]   │
+│ « Ce nom existe déjà »    │
+│                             │
+│ Niveau *                  │
+│ ▼ 6e                      │
+│                             │
+│ Année scolaire *          │
+│ ▼ 2026-2027               │
+│                             │
+│ Capacité maximale *       │
+│ [30]                      │
+│                             │
+│ Salle                     │
+│ [_______________________]   │
+│                             │
+│ Professeur principal      │
+│ ▼ Mme Durand              │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Créer]       │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « Créer une classe » (D1) ou « Modifier une classe » (D2). Focus sur « Nom de la classe ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de la classe ? ». Validation réussie : fermeture, rechargement liste, nouvelle classe en tête ou classe mise à jour, message « Classe créée » ou « Classe mise à jour ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Créer la classe » ou « Enregistrer » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Nom → Niveau → Année → Capacité → Salle → Professeur → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -9275,18 +9393,15 @@ Ordre mobile : création, recherche, filtre catégorie, cartes matières (nom, c
 | D4 | Voir détail | Voir | Ligne du tableau | Lien | owner, director, pedagogic_director, school_admin, teacher | school.subjects.read | Toujours | Matière existe | Ouverture du détail de la matière | `/school/academics/subjects/[id]` | ID de la matière | Non | Détail matière affiché | — | — | Aucune | Non | audit_logs (SCHOOL_SUBJECT_VIEWED) | Redirection avec erreur |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-003-FORM-001`** — création/modification dans le périmètre de `school_subjects` (sous-module PED-CUR-02). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Code | `code` | Code | Texte court | Texte | 1 | Saisir code | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_subjects (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CUR-02 et invariants de l’entité | « Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `school_subjects.code` |
-| E2 | Nom | `name` | Nom | Input texte | Texte | 2 | Saisir nom | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_subjects (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CUR-02 et invariants de l’entité | « Nom : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `school_subjects.name` |
-| E3 | Catégorie | `category` | Catégorie | Texte | Texte | 3 | Saisir catégorie | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_subjects (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CUR-02 et invariants de l’entité | « Catégorie : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_subjects.category` |
-| E4 | Coefficient | `coefficient` | Coefficient | Décimal | Texte | 4 | Saisir coefficient | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_subjects (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CUR-02 et invariants de l’entité | « Coefficient : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_subjects.coefficient` |
-| E5 | Statut | `status` | Statut | Select | Texte | 5 | Saisir statut | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_subjects (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CUR-02 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_subjects.status` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module PED-CUR-02 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | nom_matiere | Nom de la matière | Texte court | 2-80 caractères | Oui | Vide | — | Longueur min 2, max 80 | Toujours | Oui | — | Nom unique par établissement | Vérifier unicité | Requis, longueur | Existence, unicité par établissement | « Ce nom de matière existe déjà » / « Le nom de la matière est requis (2 à 80 caractères) » | school.subjects.create | Création de la matière | audit_logs (school_id, matière, acteur, date) |
+| E2 | code_matiere | Code de la matière | Texte court | 2-10 caractères alphanumériques | Oui | Généré depuis le nom (modifiable) | — | Majuscules, chiffres, 2-10 | Toujours | Oui | nom_matiere | Code unique par établissement | Vérifier unicité | Requis, format, unicité | Unicité, format | « Ce code de matière existe déjà » / « Le code doit contenir 2 à 10 caractères alphanumériques » | school.subjects.create | Identifiant de la matière | audit_logs |
+| E3 | categorie | Catégorie de la matière | Sélecteur | Enum | Oui | « Scientifique » | [Scientifique, Littéraire, Artistique, Sportive, Linguistique, Technique] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Requis, valeur autorisée | Valeur autorisée | « La catégorie sélectionnée n'est pas valide » | school.subjects.create | Classification de la matière | audit_logs |
+| E4 | coefficient | Coefficient | Décimal | 0.5-10.0, 1 décimale | Oui | 1.0 | — | 0.5-10.0, 1 décimale | Toujours | Oui | — | — | Le coefficient doit être positif et raisonnable | Requis, format décimal, bornes | Cohérence bornes | « Le coefficient doit être compris entre 0,5 et 10,0 » | school.subjects.update | Pondération de la matière | audit_logs |
+| E5 | description | Description de la matière | Zone de texte | 0-500 caractères | Non | Vide | — | Longueur max 500 | Toujours | Oui | — | — | — | Longueur | Longueur | « La description dépasse 500 caractères » | school.subjects.update | Enrichissement de la matière | audit_logs |
+| E6 | actif | Matière active | Case à cocher | Booléen | Oui | true | [true, false] | — | Toujours | Oui | — | — | — | Requis | Valeur booléenne | — | school.subjects.update | Activation/désactivation de la matière | audit_logs (changement d'état) |
+Préconditions : rôle owner, director, pedagogic_director ou school_admin. Effets : création ou modification de la matière avec coefficient, rechargement de la liste. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi. La suppression (D3) est impossible si la matière est utilisée dans des évaluations ou des emplois du temps.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_subjects`** (sous-module PED-CUR-02)
@@ -9311,26 +9426,52 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module PED-C
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `school_subjects` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-003-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-003-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Matières (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Code
-│ Nom
-│ Catégorie
-│ Coefficient
-│ Statut
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Créer une matière                                   [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Nom de la matière *     [____________________________________________________]  │
+│ Erreur : « Ce nom de matière existe déjà »                                      │
+│                                                                                 │
+│ Code de la matière *    [MATH________________________________________________]│
+│ Catégorie *             ▼ Scientifique                                          │
+│ Coefficient *           [3,0]                                                  │
+│ Description             [____________________________________________________]│
+│ Matière active          [x] Oui                                               │
+│                                                                                 │
+│ [Annuler]                    [Créer la matière]                                │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Code; Nom; Catégorie; Coefficient; Statut), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Créer une matière     [×]   │
+├─────────────────────────────┤
+│ Nom de la matière *       │
+│ [_______________________]   │
+│ « Ce nom existe déjà »    │
+│                             │
+│ Code de la matière *      │
+│ [MATH                     ] │
+│                             │
+│ Catégorie *               │
+│ ▼ Scientifique           │
+│                             │
+│ Coefficient *             │
+│ [3,0]                     │
+│                             │
+│ Description               │
+│ [_______________________]   │
+│                             │
+│ Matière active            │
+│ [x] Oui                   │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Créer]       │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « Créer une matière » (D1) ou « Modifier une matière » (D2). Focus sur « Nom de la matière ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de la matière ? ». Validation réussie : fermeture, rechargement liste, nouvelle matière en tête ou matière mise à jour, message « Matière créée » ou « Matière mise à jour ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Créer la matière » ou « Enregistrer » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Nom → Code → Catégorie → Coefficient → Description → Actif → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -9420,7 +9561,7 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-PAR-009 | Finance | `/portal/parent/finance` | parent | FIN | FIN-INV-01 | Mes enfants → Finance |
 | BP-PAR-010 | Autorisations | `/portal/parent/authorizations` | parent | SEC | SEC-PRV-02 | Mes enfants → Autorisations |
 | BP-PAR-011 | Transport | `/portal/parent/transport` | parent | LOG | LOG-TRN-01 | Mes enfants → Transport |
-| BP-PAR-012 | Cantine | `/portal/parent/canteen` | parent | LOG | LOG-CAN-01 | Mes enfants → Cantine |
+| BP-PAR-012 | Cantine | `/portal/parent/cantine` | parent | LOG | LOG-CAN-01 | Mes enfants → Cantine |
 | BP-PAR-013 | Santé scolaire | `/portal/parent/health` | parent | LOG | LOG-HLT-01 | Mes enfants → Santé |
 | BP-PAR-014 | Documents | `/portal/parent/documents` | parent | DOC | DOC-DMS-01 | Mes enfants → Documents |
 | BP-PAR-015 | Messagerie | `/portal/parent/messages` | parent | COM | COM-MSG-01 | Mes enfants → Messagerie |
@@ -9654,6 +9795,8 @@ Sources : schools, saas_agreements_subscriptions_invoices ; encaissements SaaS e
 #### BP-SA1-006 — Liste des abonnements (détaillé)
 
 **A — Identité et mission**
+- Route cible : `/platform/subscriptions`
+- Route existante : `/platform/subscriptions` `[CIBLE]` — route dédiée à créer ; Actions `createSubscription`/`toggleSubscriptionStatus` déjà présentes dans `/platform` `[EXISTANT]`
 - Cible : `/platform/subscriptions`, Interface 1, super_admin uniquement, GOV-EST-01. Consulter les contrats SaaS par établissement et accéder à leur gestion. Les codes platform.subscriptions.read/create/export sont des contrats cibles à réconcilier avec les contrôles serveur existants.
 - Entrée : menu Abonnements. Sortie : fiche BP-SA1-007 ou retour au tableau de bord. Aucun contexte d'année scolaire requis.
 - Les décisions de présentation ci-dessous sont des propositions de conception ; le catalogue, les états et les règles contractuelles canoniques priment.
@@ -9858,17 +10001,16 @@ Entités : saas_subscriptions, établissement, offre, accord commercial et audit
 | BP-SA1-010-D05 | Annuler | X | Modale G1 bas gauche | Secondaire | `super_admin` | `platform.payments.create` | Modale ouverte | Toujours | Ferme G1 sans écriture (confirmation si modifié) | `/platform/payments` | Aucune | Si modifié | — | — | BP-SA1-010-K05 |
 
 **E — Formulaires**
-**Formulaire `BP-SA1-010-FORM-001`** — création/modification dans le périmètre de `school_payments` (sous-module FIN-PAY-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Invoice Id | `invoice_id` | Invoice Id | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir invoice Id | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_payments (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-PAY-01 et invariants de l’entité | « Invoice Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_payments.invoice_id` |
-| E2 | Payment Mode | `payment_mode` | Payment Mode | Texte | Texte | 2 | Saisir payment Mode | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_payments (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-PAY-01 et invariants de l’entité | « Payment Mode : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_payments.payment_mode` |
-| E3 | Payment Date | `payment_date` | Payment Date | Date | Texte | 3 | Saisir payment Date | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_payments (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-PAY-01 et invariants de l’entité | « Payment Date : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_payments.payment_date` |
-| E4 | Reference | `reference` | Reference | Texte | Texte | 4 | Saisir reference | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_payments (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-PAY-01 et invariants de l’entité | « Reference : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_payments.reference` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-PAY-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | reference_paiement | Référence de l'encaissement | Texte court | préfixe PAY + séquence | Oui | Générée automatiquement | — | Format PAY-YYYY-NNNN | Toujours | Non (générée par le serveur) | — | Référence unique par établissement | Vérifier unicité | Requis, format | Unicité, format | « Cette référence d'encaissement existe déjà » | saas_payments.create | Attribution de la référence | audit_logs (référence, établissement, date, montant) |
+| E2 | etablissement_id | Établissement payeur | Sélecteur (recherchable) | UUID | Oui | Établissement du contexte | Établissements actifs du périmètre | — | Toujours | Non (verrouillé après création) | — | — | L'établissement doit exister et être actif | Requis, existence | Existence, appartenance périmètre | « Sélectionnez un établissement valide » | saas_payments.create | Rattachement de l'encaissement | audit_logs |
+| E3 | facture_id | Facture concernée | Sélecteur | UUID | Non | — | Factures émises de l'établissement, non soldées | — | Si paiement lié à une facture | Oui | etablissement_id | — | La facture doit appartenir à l'établissement | Requis si renseigné, existence | Appartenance, non soldée | « La facture n'appartient pas à cet établissement ou est déjà soldée » | saas_payments.create | Liaison encaissement → facture | audit_logs |
+| E4 | date_paiement | Date de l'encaissement | Date | JJ/MM/AAAA | Oui | Date du jour | — | Date valide, ≤ aujourd'hui | Toujours | Oui | — | — | date_paiement ≤ aujourd'hui | Requis, format date | Cohérence | « La date de l'encaissement est invalide » | saas_payments.create | Datation de l'encaissement | audit_logs |
+| E5 | montant | Montant encaissé | Décimal | MAD, 2 décimales, > 0 | Oui | — | — | > 0, 2 décimales | Toujours | Oui | facture_id | — | Si facture liée : montant ≤ reste dû | Requis, format monétaire, bornes | Cohérence avec le reste dû de la facture | « Le montant dépasse le reste dû de la facture » / « Le montant doit être positif » | saas_payments.create | Enregistrement de l'encaissement | audit_logs (montant en centimes) |
+| E6 | mode_paiement | Mode de paiement | Sélecteur | Enum | Oui | « Virement » | [Virement, Chèque, Espèces, Carte bancaire, Prélèvement] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Requis, valeur autorisée | Valeur autorisée | « Le mode de paiement sélectionné n'est pas valide » | saas_payments.create | Précision du mode de règlement | audit_logs |
+| E7 | statut | Statut de l'encaissement | Sélecteur | Enum | Oui | « Validé » | [En attente, Validé, Rejeté, Remboursé] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | Un encaissement « Remboursé » ne peut pas repasser « Validé » | Requis, valeur autorisée | Règle de transition | « Ce changement de statut n'est pas autorisé » | saas_payments.update | Changement de statut d'encaissement | audit_logs (ancien → nouveau statut) |
+Préconditions : rôle super_admin, établissement actif, facture (si liée) non soldée. Effets : création de l'encaissement, imputation sur le reste dû de la facture concernée, passage de la facture en « Payée » si le reste dû atteint 0. Échec : refus avec message exact, aucune écriture partielle, saisie conservée. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_payments`** (sous-module FIN-PAY-01)
@@ -9893,25 +10035,54 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-P
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `school_payments` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA1-010-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA1-010-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Liste des encaissements SaaS (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Invoice Id
-│ Payment Mode
-│ Payment Date
-│ Reference
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Créer un encaissement SaaS                        [×]                           │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Référence               [PAY-2026-0001 (générée)       ] (lecture seule)      │
+│ Établissement payeur *  [École Alpha                   v]                      │
+│ Facture concernée       [FACT-2026-001 — 600,00 MAD reste dû v]               │
+│ Date de l'encaissement * [01/09/2026]                                        │
+│ Montant encaissé (MAD) * [____________________________________________________]│
+│ Erreur : « Le montant dépasse le reste dû de la facture »                      │
+│ Mode de paiement *      ▼ Virement                                            │
+│ Statut *                ▼ Validé                                              │
+│                                                                                 │
+│ [Annuler]                    [Enregistrer l'encaissement]                      │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Invoice Id; Payment Mode; Payment Date; Reference), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Créer un encaissement [×]   │
+├─────────────────────────────┤
+│ Référence                 │
+│ PAY-2026-0001 (générée)     │
+│                             │
+│ Établissement payeur *    │
+│ [École Alpha             ▼] │
+│                             │
+│ Facture concernée         │
+│ [FACT-2026-001            ▼]│
+│                             │
+│ Date de l'encaissement *  │
+│ [01/09/2026               ] │
+│                             │
+│ Montant encaissé (MAD) *  │
+│ [_______________________]   │
+│                             │
+│ Mode de paiement *        │
+│ ▼ Virement                │
+│                             │
+│ Statut *                  │
+│ ▼ Validé                  │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Enregistrer] │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « Créer un encaissement » (D1). Focus sur « Établissement payeur ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de l'encaissement ? ». Validation réussie : fermeture, rechargement liste, nouvel encaissement en tête, message « Encaissement enregistré ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Enregistrer l'encaissement » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Référence → Établissement → Facture → Date → Montant → Mode → Statut → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -10057,17 +10228,15 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SA1-011-D04 | Enregistrer | Check | Modale G1 | Primaire | `super_admin` | `platform.plans.create` | Modale ouverte | Formulaire valide | Exécute `createSaasPlan` | Ferme G1, recharge liste | Champs FORM-001 | Non | « Offre créée » / « Code déjà utilisé » | `SAAS_PLAN_CREATED` | BP-SA1-011-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-SA1-011-FORM-001`** — création/modification dans le périmètre de `fee_structures` (sous-module FIN-FEE-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Libellé | `label` | Libellé | Input texte | Texte | 1 | Saisir libellé | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité fee_structures (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-FEE-01 et invariants de l’entité | « Libellé : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `fee_structures.label` |
-| E2 | Montant (centimes, MAD) | `amount_cents` | Montant (centimes, MAD) | Décimal | Texte | 2 | Saisir montant (centimes, MAD) | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité fee_structures (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-FEE-01 et invariants de l’entité | « Montant (centimes, MAD) : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `fee_structures.amount_cents` |
-| E3 | Périodicité | `periodicity` | Périodicité | Texte | Texte | 3 | Saisir périodicité | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité fee_structures (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-FEE-01 et invariants de l’entité | « Périodicité : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `fee_structures.periodicity` |
-| E4 | Statut | `status` | Statut | Select | Texte | 4 | Saisir statut | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité fee_structures (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-FEE-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `fee_structures.status` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-FEE-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | code_plan | Code de l'offre | Texte court | 3-20 caractères alphanumériques | Oui | Vide | — | Majuscules, chiffres, tirets, 3-20 | Toujours | Non (verrouillé après création) | — | Code unique dans le catalogue | Vérifier unicité du code | Requis, format, unicité | Unicité, format | « Ce code d'offre existe déjà » / « Le code doit contenir 3 à 20 caractères alphanumériques » | platform.plans.create | Création de l'offre | audit_logs (code, établissement, date) |
+| E2 | libelle_plan | Libellé de l'offre | Texte court | 2-120 caractères | Oui | Vide | — | Longueur min 2, max 120 | Toujours | Oui | — | — | — | Requis, longueur | Existence, cohérence | « Le libellé de l'offre est requis » | platform.plans.update | Modification du libellé | audit_logs |
+| E3 | montant_annuel | Montant annuel (MAD) | Décimal | MAD, 2 décimales, ≥ 0 | Oui | — | — | ≥ 0, 2 décimales | Toujours | Oui | — | — | Montant cohérent avec la catégorie | Requis, format monétaire, bornes | Cohérence catégorie / montant | « Montant incompatible avec la catégorie de l'offre » | platform.plans.update | Mise à jour du tarif | audit_logs (montant en centimes) |
+| E4 | categorie | Catégorie de l'offre | Sélecteur | Enum | Oui | « Standard » | [Découverte, Standard, Premium, Entreprise] | Valeurs de l'énumération | Toujours | Oui | — | — | Montant et modules liés à la catégorie | Requis, valeur autorisée | Cohérence catégorie | « La catégorie sélectionnée n'est pas valide » | platform.plans.update | Classification de l'offre | audit_logs |
+| E5 | modules_inclus | Modules inclus | Liste à cocher | Multi-sélection | Non | [] | Modules M01-M14 du catalogue | Au moins 1 module si offre payante | Toujours | Oui | categorie | — | Les modules doivent être compatibles avec la catégorie | Requis si offre payante | Cohérence modules / catégorie | « Sélectionnez au moins un module » | platform.plans.update | Composition de l'offre | audit_logs (modules ajoutés/retirés) |
+| E6 | actif | Offre active | Case à cocher | Booléen | Oui | true | [true, false] | — | Toujours | Oui | — | — | — | Requis | Valeur booléenne | — | platform.plans.update | Activation/désactivation de l'offre | audit_logs (changement d'état) |
+Préconditions : rôle super_admin. Effets : création ou mise à jour de l'offre commerciale, publication vers les établissements si activée. Échec : refus avec message exact, aucune écriture partielle, saisie conservée. Protection anti-double-soumission pendant l'envoi. Une offre déjà souscrite par un établissement ne peut pas voir son code modifié.
 
 **F — Tableaux et listes**
 **Tableau principal — `fee_structures`** (sous-module FIN-FEE-01)
@@ -10092,25 +10261,54 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-F
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `fee_structures` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA1-011-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA1-011-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Catalogue des offres (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Libellé
-│ Montant (centimes, MAD)
-│ Périodicité
-│ Statut
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Créer une offre commerciale                       [×]                           │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Code de l'offre *       [STD-AN________________________________________________]│
+│ Erreur : « Ce code d'offre existe déjà »                                        │
+│                                                                                 │
+│ Libellé de l'offre *    [Offre Standard Annuelle______________________________]│
+│ Montant annuel (MAD) *  [12 000,00____________________________________________]│
+│ Catégorie *             ▼ Standard                                              │
+│ Modules inclus          [x] M01 Pilote   [x] M03 Pédagogie                     │
+│                         [x] M05 Paiement   [ ] M08 Finance                     │
+│ Offre active            [x] Oui                                               │
+│                                                                                 │
+│ [Annuler]                    [Créer l'offre]                                   │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Libellé; Montant (centimes, MAD); Périodicité; Statut), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Créer une offre       [×]   │
+├─────────────────────────────┤
+│ Code de l'offre *         │
+│ [STD-AN                   ] │
+│ « Ce code existe déjà »   │
+│                             │
+│ Libellé de l'offre *      │
+│ [Offre Standard Annuelle  ] │
+│                             │
+│ Montant annuel (MAD) *    │
+│ [12 000,00                ] │
+│                             │
+│ Catégorie *               │
+│ ▼ Standard                │
+│                             │
+│ Modules inclus            │
+│ [x] M01 Pilote  [x] M03 Pédago│
+│ [x] M05 Paiement [ ] M08 Fin  │
+│                             │
+│ Offre active              │
+│ [x] Oui                   │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Créer]       │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « Nouvelle offre » (D1). Focus sur « Code de l'offre ». Fermeture normale : [X] ou « Annuler » → retour au catalogue sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de l'offre ? ». Validation réussie : fermeture, rechargement catalogue, nouvelle offre en tête, message « Offre créée ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Créer l'offre » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Code → Libellé → Montant → Catégorie → Modules → Actif → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -10252,17 +10450,16 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SA1-012-D03 | Voir | Eye | Ligne abonnement | Lien | `super_admin` | `platform.subscriptions.read` | Ligne présente | Abonnement existant | Ouvre fiche abonnement | `/platform/subscriptions/[id]` | `subscription_id` | Non | Fiche affichée | — | BP-SA1-012-K04 |
 
 **E — Formulaires**
-**Formulaire `BP-SA1-012-FORM-001`** — création/modification dans le périmètre de `fee_structures` (sous-module FIN-FEE-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Libellé | `label` | Libellé | Input texte | Texte | 1 | Saisir libellé | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité fee_structures (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-FEE-01 et invariants de l’entité | « Libellé : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `fee_structures.label` |
-| E2 | Montant (centimes, MAD) | `amount_cents` | Montant (centimes, MAD) | Décimal | Texte | 2 | Saisir montant (centimes, MAD) | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité fee_structures (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-FEE-01 et invariants de l’entité | « Montant (centimes, MAD) : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `fee_structures.amount_cents` |
-| E3 | Périodicité | `periodicity` | Périodicité | Texte | Texte | 3 | Saisir périodicité | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité fee_structures (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-FEE-01 et invariants de l’entité | « Périodicité : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `fee_structures.periodicity` |
-| E4 | Statut | `status` | Statut | Select | Texte | 4 | Saisir statut | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité fee_structures (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-FEE-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `fee_structures.status` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-FEE-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | code_plan | Code de l'offre | Texte court | 3-20 caractères alphanumériques | Oui | Code de l'offre consultée | — | Majuscules, chiffres, tirets, 3-20 | Toujours | Non (verrouillé après création) | — | Code unique dans le catalogue | Vérifier unicité | Requis, format, unicité | Unicité, format | « Ce code d'offre existe déjà » / « Le code doit contenir 3 à 20 caractères alphanumériques » | platform.plans.read | Affichage du code | audit_logs |
+| E2 | libelle_plan | Libellé de l'offre | Texte court | 2-120 caractères | Oui | Libellé courant | — | Longueur min 2, max 120 | Toujours | Oui | — | — | — | Requis, longueur | Existence, cohérence | « Le libellé de l'offre est requis » | platform.plans.update | Modification du libellé | audit_logs |
+| E3 | montant_annuel | Montant annuel (MAD) | Décimal | MAD, 2 décimales, ≥ 0 | Oui | Montant courant | — | ≥ 0, 2 décimales | Toujours | Oui | — | — | Montant cohérent avec la catégorie | Requis, format monétaire, bornes | Cohérence catégorie / montant | « Montant incompatible avec la catégorie de l'offre » | platform.plans.update | Mise à jour du tarif | audit_logs (montant en centimes) |
+| E4 | categorie | Catégorie de l'offre | Sélecteur | Enum | Oui | Catégorie courante | [Découverte, Standard, Premium, Entreprise] | Valeurs de l'énumération | Toujours | Oui | — | — | Montant et modules liés à la catégorie | Requis, valeur autorisée | Cohérence catégorie | « La catégorie sélectionnée n'est pas valide » | platform.plans.update | Classification de l'offre | audit_logs |
+| E5 | modules_inclus | Modules inclus | Liste à cocher | Multi-sélection | Non | Modules actuels | Modules M01-M14 du catalogue | Au moins 1 module si offre payante | Toujours | Oui | categorie | — | Les modules doivent être compatibles avec la catégorie | Requis si offre payante | Cohérence modules / catégorie | « Sélectionnez au moins un module » | platform.plans.update | Composition de l'offre | audit_logs (modules ajoutés/retirés) |
+| E6 | actif | Offre active | Case à cocher | Booléen | Oui | État courant | [true, false] | — | Toujours | Oui | — | — | — | Requis | Valeur booléenne | — | platform.plans.update | Activation/désactivation de l'offre | audit_logs (changement d'état) |
+| E7 | description | Description de l'offre | Zone de texte | 0-500 caractères | Non | Description courante | — | Longueur max 500 | Toujours | Oui | — | — | — | Longueur max 500 | Longueur, caractères autorisés | « La description dépasse 500 caractères » | platform.plans.update | Enrichissement de l'offre | audit_logs |
+Préconditions : rôle super_admin, offre existante. Effets : mise à jour de l'offre, publication des changements si l'offre est utilisée par des abonnements actifs (les abonnements en cours conservent leurs conditions contractuelles jusqu'à renouvellement). Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `fee_structures`** (sous-module FIN-FEE-01)
@@ -10287,25 +10484,58 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-F
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `fee_structures` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA1-012-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA1-012-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Fiche offre (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Libellé
-│ Montant (centimes, MAD)
-│ Périodicité
-│ Statut
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Offre Standard Annuelle (STD-AN)                       [×]                      │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Code de l'offre *       [STD-AN________________________________________________]│
+│ Erreur : « Ce code d'offre existe déjà »                                        │
+│                                                                                 │
+│ Libellé de l'offre *    [Offre Standard Annuelle______________________________]│
+│ Montant annuel (MAD) *  [12 000,00____________________________________________]│
+│ Catégorie *             ▼ Standard                                              │
+│ Description             [____________________________________________________]│
+│ Modules inclus          [x] M01 Pilote   [x] M03 Pédagogie                     │
+│                         [x] M05 Paiement   [ ] M08 Finance                     │
+│ Offre active            [x] Oui                                               │
+│                                                                                 │
+│ [Annuler]                    [Enregistrer]                                     │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Libellé; Montant (centimes, MAD); Périodicité; Statut), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Offre Standard       [×]    │
+├─────────────────────────────┤
+│ Code de l'offre *         │
+│ [STD-AN                   ] │
+│ « Ce code existe déjà »   │
+│                             │
+│ Libellé de l'offre *      │
+│ [Offre Standard Annuelle  ] │
+│                             │
+│ Montant annuel (MAD) *    │
+│ [12 000,00                ] │
+│                             │
+│ Catégorie *               │
+│ ▼ Standard                │
+│                             │
+│ Description               │
+│ [_______________________]   │
+│                             │
+│ Modules inclus            │
+│ [x] M01  [x] M03  [x] M05   │
+│ [ ] M08                   │
+│                             │
+│ Offre active              │
+│ [x] Oui                   │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Enregistrer] │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « Modifier » (D1) sur la fiche offre. Focus sur « Libellé de l'offre ». Fermeture normale : [X] ou « Annuler » → retour à la fiche sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de l'offre ? ». Validation réussie : fermeture, retour à la fiche offre avec valeurs mises à jour, message « Offre mise à jour ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Enregistrer » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message sous le formulaire, modale ouverte. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Code → Libellé → Montant → Catégorie → Description → Modules → Actif → actions. Défilement vertical si nécessaire. Retour focus au bouton « Modifier » à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -10446,18 +10676,15 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SA1-013-D03 | Exporter CSV | Download | Haut droite | Secondaire | `super_admin` | `platform.support.export` | >= 1 ligne | >= 1 ligne | Télécharge CSV filtré | Téléchargement | Filtres actifs | Non | « Export terminé » | `SAAS_TICKETS_EXPORTED` | BP-SA1-013-K04 |
 
 **E — Formulaires**
-**Formulaire `BP-SA1-013-FORM-001`** — création/modification dans le périmètre de `conversations_messages` (sous-module COM-MSG-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Conversation Id | `conversation_id` | Conversation Id | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir conversation Id | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité conversations_messages (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module COM-MSG-01 et invariants de l’entité | « Conversation Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `conversations_messages.conversation_id` |
-| E2 | Sender Id | `sender_id` | Sender Id | Select (référentiel du périmètre) | UUID/référentiel | 2 | Saisir sender Id | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité conversations_messages (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module COM-MSG-01 et invariants de l’entité | « Sender Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `conversations_messages.sender_id` |
-| E3 | Body | `body` | Body | Texte | Texte | 3 | Saisir body | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité conversations_messages (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module COM-MSG-01 et invariants de l’entité | « Body : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `conversations_messages.body` |
-| E4 | Attachment Path | `attachment_path` | Attachment Path | Texte | Texte | 4 | Saisir attachment Path | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité conversations_messages (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module COM-MSG-01 et invariants de l’entité | « Attachment Path : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `conversations_messages.attachment_path` |
-| E5 | Sent At | `sent_at` | Sent At | Date-heure | Texte | 5 | Saisir sent At | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité conversations_messages (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module COM-MSG-01 et invariants de l’entité | « Sent At : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `conversations_messages.sent_at` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module COM-MSG-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | etablissement_id | Établissement émetteur | Sélecteur (recherchable) | UUID | Oui | Établissement du contexte | Établissements actifs du périmètre | — | Toujours | Non (verrouillé après création) | Dépendances | — | L'établissement doit exister et être actif | Requis, existence | Existence, appartenance périmètre | « Sélectionnez un établissement valide » | platform.support.create | Rattachement du ticket | audit_logs (référence, établissement, date) |
+| E2 | objet | Objet du ticket | Texte court | 4-160 caractères | Oui | Vide | — | Longueur min 4, max 160 | Toujours | Non (après création) | etablissement_id | — | — | Requis, longueur | Existence, longueur | « L'objet du ticket est requis (4 à 160 caractères) » | platform.support.create | Identification du ticket | audit_logs |
+| E3 | description | Description du problème | Zone de texte | 10-4000 caractères | Oui | Vide | — | Longueur min 10, max 4000 | Toujours | Oui | etablissement_id | — | — | Requis, longueur | Existence, longueur | « La description est requise (10 à 4000 caractères) » | platform.support.create | Précision du problème | audit_logs |
+| E4 | priorite | Priorité | Sélecteur | Enum | Oui | « Normale » | [Basse, Normale, Haute, Urgente] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Requis, valeur autorisée | Valeur autorisée | « La priorité sélectionnée n'est pas valide » | platform.support.update | Classification du ticket | audit_logs |
+| E5 | categorie | Catégorie du ticket | Sélecteur | Enum | Oui | « Question » | [Question, Incident, Demande d'évolution, Facturation, Autre] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Requis, valeur autorisée | Valeur autorisée | « La catégorie sélectionnée n'est pas valide » | platform.support.update | Typage du ticket | audit_logs |
+| E6 | statut | Statut du ticket | Sélecteur | Enum | Oui | « Ouvert » | [Ouvert, En cours, En attente client, Résolu, Fermé] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | Un ticket « Fermé » ne peut pas repasser « Ouvert » (nouveau ticket requis) | Requis, valeur autorisée | Règle de transition | « Ce changement de statut n'est pas autorisé » | platform.support.update | Suivi du ticket | audit_logs (ancien → nouveau statut) |
+Préconditions : rôle super_admin. Effets : création du ticket avec statut « Ouvert », notification au support plateforme, ouverture du suivi. Échec : refus avec message exact, aucune écriture partielle, saisie conservée. Protection anti-double-soumission pendant l'envoi. Un ticket « Fermé » ou « Résolu » n'est pas modifiable (sauf réouverture explicite via nouveau ticket).
 
 **F — Tableaux et listes**
 **Tableau principal — `conversations_messages`** (sous-module COM-MSG-01)
@@ -10482,26 +10709,54 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module COM-M
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `conversations_messages` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA1-013-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA1-013-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Tickets support (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Conversation Id
-│ Sender Id
-│ Body
-│ Attachment Path
-│ Sent At
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Créer un ticket support                           [×]                           │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Établissement émetteur * [École Alpha                   v]                      │
+│ Objet du ticket *        [[____________________________________________________]│
+│ Erreur : « L'objet du ticket est requis (4 à 160 caractères) »                  │
+│ Description du problème * [____________________________________________________]│
+│                           [____________________________________________________]│
+│ Priorité *               ▼ Normale                                              │
+│ Catégorie *              ▼ Question                                            │
+│ Statut *                 ▼ Ouvert                                               │
+│                                                                                 │
+│ [Annuler]                    [Créer le ticket]                                 │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Conversation Id; Sender Id; Body; Attachment Path; Sent At), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Créer un ticket       [×]   │
+├─────────────────────────────┤
+│ Établissement émetteur *  │
+│ [École Alpha             ▼] │
+│                             │
+│ Objet du ticket *         │
+│ [_______________________]   │
+│ « L'objet est requis »      │
+│                             │
+│ Description du problème * │
+│ [_______________________]   │
+│ [_______________________]   │
+│ [_______________________]   │
+│                             │
+│ Priorité *                │
+│ ▼ Normale                │
+│                             │
+│ Catégorie *               │
+│ ▼ Question               │
+│                             │
+│ Statut *                  │
+│ ▼ Ouvert                 │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Créer le ticket]│
+└─────────────────────────────┘
+```
+Ouverture : clic sur « Créer un ticket » (D1). Focus sur « Objet du ticket ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications du ticket ? ». Validation réussie : fermeture, rechargement liste, nouveau ticket en tête, message « Ticket créé ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Créer le ticket » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Établissement → Objet → Description → Priorité → Catégorie → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -10640,18 +10895,16 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SA1-014-D03 | Envoyer la réponse | Send | Bas formulaire | Primaire | `super_admin` | `platform.support.update` | Toujours | Message non vide | Enregistre la réponse et notifie l'école | Recharge fiche | `ticket_id`, `message` | Non | « Réponse envoyée » | `SAAS_TICKET_REPLIED` | BP-SA1-014-K04 |
 
 **E — Formulaires**
-**Formulaire `BP-SA1-014-FORM-001`** — création/modification dans le périmètre de `conversations_messages` (sous-module COM-MSG-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Conversation Id | `conversation_id` | Conversation Id | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir conversation Id | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité conversations_messages (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module COM-MSG-01 et invariants de l’entité | « Conversation Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `conversations_messages.conversation_id` |
-| E2 | Sender Id | `sender_id` | Sender Id | Select (référentiel du périmètre) | UUID/référentiel | 2 | Saisir sender Id | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité conversations_messages (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module COM-MSG-01 et invariants de l’entité | « Sender Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `conversations_messages.sender_id` |
-| E3 | Body | `body` | Body | Texte | Texte | 3 | Saisir body | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité conversations_messages (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module COM-MSG-01 et invariants de l’entité | « Body : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `conversations_messages.body` |
-| E4 | Attachment Path | `attachment_path` | Attachment Path | Texte | Texte | 4 | Saisir attachment Path | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité conversations_messages (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module COM-MSG-01 et invariants de l’entité | « Attachment Path : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `conversations_messages.attachment_path` |
-| E5 | Sent At | `sent_at` | Sent At | Date-heure | Texte | 5 | Saisir sent At | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité conversations_messages (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module COM-MSG-01 et invariants de l’entité | « Sent At : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `conversations_messages.sent_at` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module COM-MSG-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | reference | Référence du ticket | Texte court | préfixe SUP + séquence | Oui | Référence du ticket consulté | — | Format SUP-YYYY-NNNN | Toujours | Non (générée par le serveur) | — | Référence unique | Vérifier unicité | Requis, format | Unicité, format | « Cette référence de ticket existe déjà » | platform.support.read | Affichage de la référence | audit_logs |
+| E2 | etablissement_id | Établissement émetteur | Sélecteur | UUID | Oui | Établissement du ticket | Établissements actifs du périmètre | — | Toujours | Non (verrouillé après création) | — | — | L'établissement doit exister et être actif | Requis, existence | Existence, appartenance périmètre | « Sélectionnez un établissement valide » | platform.support.read | Affichage de l'établissement | audit_logs |
+| E3 | objet | Objet du ticket | Texte court | 4-160 caractères | Oui | Objet courant | — | Longueur min 4, max 160 | Toujours | Non (après création) | etablissement_id | — | — | Requis, longueur | Existence, longueur | « L'objet du ticket est requis (4 à 160 caractères) » | platform.support.update | Modification de l'objet | audit_logs |
+| E4 | description | Description du problème | Zone de texte | 10-4000 caractères | Oui | Description courante | — | Longueur min 10, max 4000 | Toujours | Oui | etablissement_id | — | — | Requis, longueur | Existence, longueur | « La description est requise (10 à 4000 caractères) » | platform.support.update | Mise à jour de la description | audit_logs |
+| E5 | priorite | Priorité | Sélecteur | Enum | Oui | Priorité courante | [Basse, Normale, Haute, Urgente] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Requis, valeur autorisée | Valeur autorisée | « La priorité sélectionnée n'est pas valide » | platform.support.update | Reclassification du ticket | audit_logs |
+| E6 | categorie | Catégorie du ticket | Sélecteur | Enum | Oui | Catégorie courante | [Question, Incident, Demande d'évolution, Facturation, Autre] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Requis, valeur autorisée | Valeur autorisée | « La catégorie sélectionnée n'est pas valide » | platform.support.update | Typage du ticket | audit_logs |
+| E7 | statut | Statut du ticket | Sélecteur | Enum | Oui | Statut courant | [Ouvert, En cours, En attente client, Résolu, Fermé] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | Un ticket « Fermé » ne peut pas repasser « Ouvert » (nouveau ticket requis) | Requis, valeur autorisée | Règle de transition | « Ce changement de statut n'est pas autorisé » | platform.support.update | Suivi du ticket | audit_logs (ancien → nouveau statut) |
+Préconditions : rôle super_admin, ticket existant. Effets : mise à jour des champs modifiables, historique des échanges conservé, notification à l'établissement si changement de statut. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `conversations_messages`** (sous-module COM-MSG-01)
@@ -10676,26 +10929,55 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module COM-M
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `conversations_messages` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA1-014-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA1-014-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Fiche ticket (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Conversation Id
-│ Sender Id
-│ Body
-│ Attachment Path
-│ Sent At
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Ticket SUP-2026-0001                               [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Référence               SUP-2026-0001                                           │
+│ Établissement émetteur  École Alpha                                             │
+│ Objet du ticket *       [Problème de facturation________________________________]│
+│ Description *           [____________________________________________________]│
+│                         [____________________________________________________]│
+│ Priorité *              ▼ Haute                                                │
+│ Catégorie *             ▼ Facturation                                          │
+│ Statut *                ▼ En cours                                             │
+│                                                                                 │
+│ [Annuler]                    [Enregistrer]                                     │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Conversation Id; Sender Id; Body; Attachment Path; Sent At), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Ticket SUP-2026-0001  [×]   │
+├─────────────────────────────┤
+│ Référence                 │
+│ SUP-2026-0001             │
+│                             │
+│ Établissement émetteur    │
+│ École Alpha               │
+│                             │
+│ Objet du ticket *         │
+│ [Problème de facturation  ] │
+│                             │
+│ Description *             │
+│ [_______________________]   │
+│ [_______________________]   │
+│                             │
+│ Priorité *                │
+│ ▼ Haute                  │
+│                             │
+│ Catégorie *               │
+│ ▼ Facturation             │
+│                             │
+│ Statut *                  │
+│ ▼ En cours               │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Enregistrer] │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « Modifier » (D1) sur la fiche ticket. Focus sur « Priorité ». Fermeture normale : [X] ou « Annuler » → retour à la fiche sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications du ticket ? ». Validation réussie : fermeture, retour à la fiche avec valeurs mises à jour, message « Ticket mis à jour ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Enregistrer » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message sous le formulaire, modale ouverte. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Référence → Établissement → Objet → Description → Priorité → Catégorie → Statut → actions. Défilement vertical si nécessaire. Retour focus au bouton « Modifier » à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -10833,17 +11115,16 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SA1-015-D01 | Enregistrer paramètres | Save | Bas formulaire | Primaire | `super_admin` | `platform.settings.update` | Toujours | Formulaire valide, AAL2 vérifié | Enregistre les paramètres globaux | Recharge `/platform/settings` | `invitation_ttl_days`, `require_mfa_sensitive` | Non | « Paramètres enregistrés » / « Échec » | `PLATFORM_SETTINGS_UPDATED` | BP-SA1-015-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-SA1-015-FORM-001`** — création/modification dans le périmètre de `profiles` (sous-module SEC-IAM-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Full Name | `full_name` | Full Name | Texte | Texte | 1 | Saisir full Name | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-IAM-01 et invariants de l’entité | « Full Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.full_name` |
-| E2 | Email | `email` | Email | Texte | Texte | 2 | Saisir email | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-IAM-01 et invariants de l’entité | « Email : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.email` |
-| E3 | Role | `role` | Role | Texte | Texte | 3 | Saisir role | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-IAM-01 et invariants de l’entité | « Role : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.role` |
-| E4 | Preferred Locale | `preferred_locale` | Preferred Locale | Texte | Texte | 4 | Saisir preferred Locale | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-IAM-01 et invariants de l’entité | « Preferred Locale : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.preferred_locale` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module SEC-IAM-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | nom_plateforme | Nom de la plateforme | Texte court | 2-120 caractères | Oui | Valeur actuelle | — | Longueur min 2, max 120 | Toujours | Non (réservé au owner plateforme) | — | — | — | Requis, longueur | Existence, cohérence | « Le nom de la plateforme est requis » | platform.platform.update | Affichage du nom | audit_logs (paramètre modifié) |
+| E2 | email_contact | Email de contact plateforme | Email | format email | Oui | Valeur actuelle | — | Format email, max 254 | Toujours | Oui | — | — | — | Requis, format email | Existence, format | « L'email de contact est invalide » | platform.platform.update | Contact plateforme | audit_logs (paramètre modifié) |
+| E3 | telephone_contact | Téléphone de contact plateforme | Téléphone | format E.164 | Non | Valeur actuelle | — | Format E.164, max 20 | Toujours | Oui | — | — | — | Format téléphone | Format | « Le numéro de téléphone est invalide » | platform.platform.update | Contact plateforme | audit_logs (paramètre modifié) |
+| E4 | locale_defaut | Locale par défaut | Sélecteur | Enum | Oui | « fr » | [fr, ar, en] | Valeurs de l'énumération | Toujours | Oui | — | — | La locale doit être disponible dans l'application | Requis, valeur autorisée | Disponibilité | « La locale sélectionnée n'est pas disponible » | platform.platform.update | Langue de l'interface | audit_logs (paramètre modifié) |
+| E5 | devise_defaut | Devise par défaut | Sélecteur | Enum | Oui | « MAD » | [MAD, EUR, USD] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Requis, valeur autorisée | Valeur autorisée | « La devise sélectionnée n'est pas valide » | platform.platform.update | Devise d'affichage | audit_logs (paramètre modifié) |
+| E6 | modules_par_defaut | Modules activés par défaut | Liste à cocher | Multi-sélection | Non | Modules actuels par défaut | Modules M01-M14 du catalogue | Au moins 1 module | Toujours | Oui | — | — | Les modules doivent exister dans le catalogue | Requis si offre par défaut | Cohérence catalogue | « Sélectionnez au moins un module » | platform.platform.update | Modules initiaux des nouveaux établissements | audit_logs (paramètre modifié) |
+| E7 | trial_duree_jours | Durée d'essai (jours) | Entier | 0-365 | Oui | 30 | — | Entier 0-365 | Toujours | Oui | — | — | 0 = aucun essai, 365 maximum | Requis, entier, bornes | Cohérence bornes | « La durée d'essai doit être comprise entre 0 et 365 jours » | platform.platform.update | Durée d'essai des nouveaux établissements | audit_logs (paramètre modifié) |
+Préconditions : rôle super_admin. Effets : mise à jour des paramètres de la plateforme, application immédiate aux nouveaux établissements (les établissements existants conservent leurs paramètres propres). Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `profiles`** (sous-module SEC-IAM-01)
@@ -10868,25 +11149,54 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module SEC-I
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `profiles` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA1-015-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA1-015-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Paramètres plateforme (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Full Name
-│ Email
-│ Role
-│ Preferred Locale
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Paramètres de la plateforme                         [×]                        │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Nom de la plateforme *     [MadrassaOS SMS PRO________________________________]│
+│ Email de contact *         [contact@madrassaos.app__________________________]│
+│ Téléphone de contact       [+212____________________________]                  │
+│ Locale par défaut *        ▼ français                                          │
+│ Devise par défaut *        ▼ MAD                                              │
+│ Modules activés par défaut [x] M01 Pilote  [x] M03 Pédagogie                    │
+│                           [x] M05 Paiement [ ] M08 Finance                    │
+│ Durée d'essai (jours) *    [30]                                              │
+│                                                                                 │
+│ [Annuler]                    [Enregistrer]                                     │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Full Name; Email; Role; Preferred Locale), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Paramètres plateforme  [×]  │
+├─────────────────────────────┤
+│ Nom de la plateforme *    │
+│ [MadrassaOS SMS PRO       ] │
+│                             │
+│ Email de contact *        │
+│ [contact@madrassaos.app   ] │
+│                             │
+│ Téléphone de contact      │
+│ [+212___________________]   │
+│                             │
+│ Locale par défaut *       │
+│ ▼ français               │
+│                             │
+│ Devise par défaut *       │
+│ ▼ MAD                    │
+│                             │
+│ Modules par défaut        │
+│ [x] M01  [x] M03  [x] M05   │
+│                             │
+│ Durée d'essai (jours) *   │
+│ [30]                      │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Enregistrer] │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « Enregistrer les paramètres » (D1). Focus sur « Nom de la plateforme ». Fermeture normale : [X] ou « Annuler » → retour à l'écran sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications des paramètres ? ». Validation réussie : fermeture, rechargement page, valeurs mises à jour, message « Paramètres enregistrés ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Enregistrer » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message sous le formulaire, modale ouverte. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Nom → Email → Téléphone → Locale → Devise → Modules → Durée → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -10962,7 +11272,7 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 - Objectif métier : Lister tous les établissements de la plateforme avec leurs quatre familles de statuts distinctes (statut établissement, statut invitation propriétaire, statut ouverture, statut abonnement), filtrer par statut/groupe/ville, créer un nouvel établissement en brouillon et accéder à la fiche complète à 6 onglets.
 - Prérequis : `super_admin` authentifié.
 - Point d'entrée : Bascule `Interface 2 — Gestion des établissements` ou menu `Établissements`.
-- Points de sortie : `BP-SA2-002` (`/platform/schools/[id]`), `BP-SA2-009` (`/platform/schools/new`).
+- Points de sortie : `BP-SA2-002` (`/platform/schools/[id]`), `BP-SA2-009` (`/platform/schools/create`).
 
 **B — Wireframes**
 
@@ -11023,25 +11333,21 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 **D — Boutons et actions**
 | ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| BP-SA2-001-D01 | + Créer une école | Plus | Haut droite | Primaire | `super_admin` | `platform.schools.create` | Toujours | Toujours | Ouvre création école | `/platform/schools/new` | Aucune | Non | Formulaire affiché | — | BP-SA2-001-K02 |
+| BP-SA2-001-D01 | + Créer une école | Plus | Haut droite | Primaire | `super_admin` | `platform.schools.create` | Toujours | Toujours | Ouvre création école | `/platform/schools/create` | Aucune | Non | Formulaire affiché | — | BP-SA2-001-K02 |
 | BP-SA2-001-D02 | Ouvrir | ExternalLink | Fin de ligne | Lien | `super_admin` | `platform.schools.read` | Ligne présente | École existante | Ouvre fiche 6 onglets | `/platform/schools/[id]` | `school_id` | Non | Fiche affichée | `SCHOOL_VIEWED` | BP-SA2-001-K03 |
 | BP-SA2-001-D03 | Exporter CSV | Download | Barre filtres | Secondaire | `super_admin` | `platform.schools.export` | >= 1 ligne | >= 1 ligne | Télécharge CSV filtré | Téléchargement | Filtres actifs | Non | « Export terminé » | `SCHOOLS_EXPORTED` | BP-SA2-001-K04 |
 
 **E — Formulaires**
-**Formulaire `BP-SA2-001-FORM-001`** — création/modification dans le périmètre de `schools` (sous-module GOV-EST-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Nom | `name` | Nom | Input texte | Texte | 1 | Saisir nom | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Nom : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.name` |
-| E2 | Commercial Name | `commercial_name` | Commercial Name | Texte | Texte | 2 | Saisir commercial Name | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Commercial Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.commercial_name` |
-| E3 | Slug | `slug` | Slug | Texte | Texte | 3 | Saisir slug | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Slug : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.slug` |
-| E4 | Code | `code` | Code | Texte court | Texte | 4 | Saisir code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.code` |
-| E5 | City | `city` | City | Texte | Texte | 5 | Saisir city | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « City : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.city` |
-| E6 | Address | `address` | Address | Texte | Texte | 6 | Saisir address | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Address : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.address` |
-| E7 | Country Code | `country_code` | Country Code | Texte court | Texte | 7 | Saisir country Code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Country Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.country_code` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-EST-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | recherche | Recherche (nom, code, ville) | Texte court | 2-120 caractères | Non | Vide | — | Longueur max 120 | Toujours | Oui | — | — | — | Longueur, caractères autorisés | Échappement SQL, longueur | « La recherche doit contenir entre 2 et 120 caractères » | platform.schools.read | Filtrage de la liste | audit_logs (filtre appliqué) |
+| E2 | statut_ecole | Statut établissement | Sélecteur | Enum | Non | « Tous » | [Tous, draft, active, suspended, closed] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Valeur autorisée | Valeur autorisée | « Ce statut n'est pas valide » | platform.schools.read | Filtrage par statut | audit_logs |
+| E3 | statut_invitation | Statut invitation propriétaire | Sélecteur | Enum | Non | « Tous » | [Tous, En attente, Invité, Acceptée, Expirée, Révoquée] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Valeur autorisée | Valeur autorisée | « Ce statut d'invitation n'est pas valide » | platform.schools.read | Filtrage par invitation | audit_logs |
+| E4 | statut_ouverture | Statut ouverture | Sélecteur | Enum | Non | « Tous » | [Tous, Non préparée, En préparation, Ouverte, Fermée] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Valeur autorisée | Valeur autorisée | « Ce statut d'ouverture n'est pas valide » | platform.schools.read | Filtrage par ouverture | audit_logs |
+| E5 | statut_abonnement | Statut abonnement | Sélecteur | Enum | Non | « Tous » | [Tous, En essai, Actif, Suspendu, Expiré, Annulé] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Valeur autorisée | Valeur autorisée | « Ce statut d'abonnement n'est pas valide » | platform.schools.read | Filtrage par abonnement | audit_logs |
+| E6 | groupe_id | Groupe | Sélecteur | UUID | Non | Vide | Groupes existants (school_groups) | — | Toujours | Oui | — | — | Le groupe doit exister | Requis si renseigné | Existence | « Ce groupe n'existe pas » | platform.schools.read | Filtrage par groupe | audit_logs |
+| E7 | ville | Ville | Texte court | 2-80 caractères | Non | Vide | — | Longueur max 80 | Toujours | Oui | — | — | — | Longueur | Échappement SQL | « La ville est invalide » | platform.schools.read | Filtrage par ville | audit_logs |
+Préconditions : rôle super_admin. Effets : application des filtres sur la liste des établissements, remise à la page 1. Échec : message d'erreur exact sous le champ, aucune requête invalide envoyée. La création d'école se fait via l'écran dédié BP-SA2-009 (`/platform/schools/create`), pas via une modale sur cette liste.
 
 **F — Tableaux et listes**
 **Tableau principal — `schools`** (sous-module GOV-EST-01)
@@ -11066,26 +11372,7 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-E
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `schools` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA2-001-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA2-001-FORM-001`)
-
-*Wireframe desktop :*
-```text
-┌──────────────────────────────────────────┐
-│ Liste des établissements (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Nom
-│ Commercial Name
-│ Slug
-│ Code
-│ City
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
-```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Nom; Commercial Name; Slug; Code; City), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+Non applicable — aucune modale métier sur cet écran : la création d'un établissement (D1) ouvre l'écran dédié BP-SA2-009 (`/platform/schools/create`) et non une modale ; l'export (D3) produit un fichier sans interface superposée ; l'ouverture de fiche (D2) est une navigation vers BP-SA2-002. Justification métier : séparer la liste filtrable de la création complexe d'école (qui comporte plusieurs étapes) évite une modale surchargée et permet un parcours guidé. Aucun wireframe de modale n'est donc requis pour cette fiche. Si une confirmation ponctuelle devait être ajoutée (par exemple réinitialisation des filtres), elle suivrait le contrat commun : titre explicite, boutons « Annuler » / « Confirmer », Échap = annuler, focus restitué au déclencheur.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -11132,7 +11419,7 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SA2-001-K01 | `super_admin` connecté | Ouvrir `/platform/schools` | 4 KPI et 4 colonnes de statuts distinctes affichées |
-| BP-SA2-001-K02 | `super_admin` | Cliquer `+ Créer une école` | Redirection vers `/platform/schools/new` |
+| BP-SA2-001-K02 | `super_admin` | Cliquer `+ Créer une école` | Redirection vers `/platform/schools/create` |
 | BP-SA2-001-K03 | Ligne `École Alpha` | Cliquer `Ouvrir` | Redirection vers `/platform/schools/[id]` |
 | BP-SA2-001-K04 | Filtre `status=active` | Cliquer `Exporter CSV` | CSV contient uniquement les écoles actives |
 | BP-SA2-001-K05 | Rôle autorisé (`super_admin` (`is_platform_admin()`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/schools` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
@@ -11216,20 +11503,13 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SA2-002-D02 | Réactiver l'école | PlayCircle | Haut droite | Primaire | `super_admin` | `platform.schools.activate` | `status = 'suspended'` | AAL2 vérifié | Exécute `togglePlatformSchoolStatus` | Recharge fiche | `school_id`, `status='active'` | Oui | « Établissement réactivé » | `SCHOOL_REACTIVATED` | BP-SA2-002-K03 |
 
 **E — Formulaires**
-**Formulaire `BP-SA2-002-FORM-001`** — création/modification dans le périmètre de `schools` (sous-module GOV-EST-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Nom | `name` | Nom | Input texte | Texte | 1 | Saisir nom | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Nom : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.name` |
-| E2 | Commercial Name | `commercial_name` | Commercial Name | Texte | Texte | 2 | Saisir commercial Name | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Commercial Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.commercial_name` |
-| E3 | Slug | `slug` | Slug | Texte | Texte | 3 | Saisir slug | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Slug : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.slug` |
-| E4 | Code | `code` | Code | Texte court | Texte | 4 | Saisir code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.code` |
-| E5 | City | `city` | City | Texte | Texte | 5 | Saisir city | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « City : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.city` |
-| E6 | Address | `address` | Address | Texte | Texte | 6 | Saisir address | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Address : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.address` |
-| E7 | Country Code | `country_code` | Country Code | Texte court | Texte | 7 | Saisir country Code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Country Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.country_code` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-EST-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | motif_suspension | Motif de suspension | Zone de texte | 10-2000 caractères | Oui | Vide | — | Longueur min 10, max 2000 | Si action « Suspendre » | Oui | statut = active | — | Le motif doit être renseigné et traçable | Requis, longueur | Existence, longueur | « Le motif de suspension est requis (10 à 2000 caractères) » | platform.schools.suspend | Suspension de l'établissement | audit_logs (school_id, motif, acteur, date) |
+| E2 | motif_reactivation | Motif de réactivation | Zone de texte | 10-2000 caractères | Oui | Vide | — | Longueur min 10, max 2000 | Si action « Réactiver » | Oui | statut = suspended | — | Le motif doit être renseigné et traçable | Requis, longueur | Existence, longueur | « Le motif de réactivation est requis (10 à 2000 caractères) » | platform.schools.activate | Réactivation de l'établissement | audit_logs (school_id, motif, acteur, date) |
+| E3 | confirmation_suspension | Confirmation de suspension | Case à cocher | Booléen | Oui | false | [true, false] | — | Si action « Suspendre » | Oui | motif_suspension renseigné | — | Doit être coché pour valider la suspension | Requis (doit être true) | Cohérence | « Vous devez confirmer la suspension de l'établissement » | platform.schools.suspend | Validation de la suspension | audit_logs |
+| E4 | confirmation_reactivation | Confirmation de réactivation | Case à cocher | Booléen | Oui | false | [true, false] | — | Si action « Réactiver » | Oui | motif_reactivation renseigné | — | Doit être coché pour valider la réactivation | Requis (doit être true) | Cohérence | « Vous devez confirmer la réactivation de l'établissement » | platform.schools.activate | Validation de la réactivation | audit_logs |
+Préconditions : rôle super_admin, AAL2 vérifié, établissement dans le bon statut (active pour suspendre, suspended pour réactiver). Effets : suspension = statut de l'établissement passe à « suspended », les accès sont révoqués côté serveur, l'abonnement associé est suspendu ; réactivation = statut passe à « active », les accès sont rétablis. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi. Les actions sont impossibles sur l'établissement de démonstration.
 
 **F — Tableaux et listes**
 **Tableau principal — `schools`** (sous-module GOV-EST-01)
@@ -11254,26 +11534,64 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-E
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `schools` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA2-002-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA2-002-FORM-001`)
-
-*Wireframe desktop :*
+*Wireframe desktop (modale de suspension) :*
 ```text
-┌──────────────────────────────────────────┐
-│ Fiche établissement (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Nom
-│ Commercial Name
-│ Slug
-│ Code
-│ City
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Suspendre l'établissement « École Alpha »                  [×]                  │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Cette action suspendra l'établissement et révoquera les accès.                  │
+│                                                                                 │
+│ Motif de suspension *                                                           │
+│ [___________________________________________________________________________]   │
+│ [___________________________________________________________________________]   │
+│ « Le motif de suspension est requis (10 à 2000 caractères) »                    │
+│                                                                                 │
+│ [ ] Je confirme la suspension de cet établissement *                            │
+│                                                                                 │
+│ [Annuler]                    [Suspendre l'établissement]                       │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Nom; Commercial Name; Slug; Code; City), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) — suspension :*
+```text
+┌─────────────────────────────┐
+│ Suspendre École Alpha  [×]  │
+├─────────────────────────────┤
+│ Cette action révoquera    │
+│ les accès de l'établissement│
+│                             │
+│ Motif de suspension *     │
+│ [_______________________]   │
+│ [_______________________]   │
+│ [_______________________]   │
+│ « Le motif est requis »   │
+│                             │
+│ [ ] Je confirme la        │
+│     suspension *          │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Suspendre]   │
+└─────────────────────────────┘
+```
+*Wireframe mobile (375–390 px) — réactivation :*
+```text
+┌─────────────────────────────┐
+│ Réactiver École Alpha  [×]  │
+├─────────────────────────────┤
+│ Cette action rétablira    │
+│ les accès de l'établissement│
+│                             │
+│ Motif de réactivation *   │
+│ [_______________________]   │
+│ [_______________________]   │
+│                             │
+│ [ ] Je confirme la        │
+│     réactivation *        │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Réactiver]   │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « Suspendre l'école » (D1) ou « Réactiver l'école » (D2). Focus sur « Motif ». Fermeture normale : [X] ou « Annuler » → retour à la fiche sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner la saisie du motif ? ». Validation réussie : fermeture, rechargement de la fiche avec le nouveau statut, message « Établissement suspendu » ou « Établissement réactivé ». Validation échouée : modale ouverte, erreur sous le champ motif, saisie conservée. Chargement : bouton de confirmation désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Motif → Confirmation → actions. Défilement vertical si clavier ouvert. Retour focus au bouton déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -11399,20 +11717,18 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SA2-003-D02 | Rattacher au groupe | Link | Ligne groupe | Secondaire | `super_admin` | `platform.schools.update` | Toujours | Groupe sélectionné | Exécute `assignSchoolToGroup` | Recharge onglet | `school_id`, `group_id` | Oui | « École rattachée au groupe » | `SCHOOL_GROUP_ASSIGNED` | BP-SA2-003-K03 |
 
 **E — Formulaires**
-**Formulaire `BP-SA2-003-FORM-001`** — création/modification dans le périmètre de `schools` (sous-module GOV-EST-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Nom | `name` | Nom | Input texte | Texte | 1 | Saisir nom | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Nom : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.name` |
-| E2 | Commercial Name | `commercial_name` | Commercial Name | Texte | Texte | 2 | Saisir commercial Name | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Commercial Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.commercial_name` |
-| E3 | Slug | `slug` | Slug | Texte | Texte | 3 | Saisir slug | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Slug : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.slug` |
-| E4 | Code | `code` | Code | Texte court | Texte | 4 | Saisir code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.code` |
-| E5 | City | `city` | City | Texte | Texte | 5 | Saisir city | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « City : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.city` |
-| E6 | Address | `address` | Address | Texte | Texte | 6 | Saisir address | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Address : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.address` |
-| E7 | Country Code | `country_code` | Country Code | Texte court | Texte | 7 | Saisir country Code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Country Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.country_code` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-EST-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | nom_etablissement | Nom officiel de l'établissement | Texte court | 2-120 caractères | Oui | Valeur actuelle (schools.name) | — | Longueur min 2, max 120 | Toujours | Oui | — | — | — | Requis, longueur | Existence, cohérence | « Le nom officiel de l'établissement est requis (2 à 120 caractères) » | platform.schools.update | Mise à jour de l'identité | audit_logs (school_id, champ modifié) |
+| E2 | nom_commercial | Nom commercial | Texte court | 2-120 caractères | Non | Valeur actuelle (schools.commercial_name) | — | Longueur max 120 | Toujours | Oui | — | — | — | Longueur | Longueur | « Le nom commercial est invalide » | platform.schools.update | Mise à jour de l'identité | audit_logs |
+| E3 | code | Code établissement | Texte court | Majuscules, chiffres, tirets, 3-20 | Oui | Valeur actuelle (schools.code) | — | Majuscules, chiffres, tirets, 3-20 | Toujours | Non (verrouillé après création) | — | Code unique dans la plateforme | Vérifier unicité | Requis, format, unicité | Unicité, format | « Ce code établissement existe déjà » / « Le code doit contenir 3 à 20 caractères alphanumériques » | platform.schools.update | Identifiant unique | audit_logs |
+| E4 | slug | Slug URL | Texte court | minuscules, chiffres, tirets, 3-60 | Oui | Valeur actuelle (schools.slug) | — | minuscules, chiffres, tirets, 3-60 | Toujours | Non (verrouillé après création) | — | Slug unique | Vérifier unicité | Requis, format, unicité | Unicité, format | « Ce slug est déjà utilisé » / « Le slug doit contenir 3 à 60 caractères alphanumériques et tirets » | platform.schools.update | Identifiant URL | audit_logs |
+| E5 | ville | Ville | Texte court | 2-80 caractères | Non | Valeur actuelle (schools.city) | — | Longueur max 80 | Toujours | Oui | — | — | — | Longueur | Longueur | « La ville est invalide » | platform.schools.update | Mise à jour de l'adresse | audit_logs |
+| E6 | adresse | Adresse | Zone de texte | 0-200 caractères | Non | Valeur actuelle (schools.address) | — | Longueur max 200 | Toujours | Oui | — | — | — | Longueur | Longueur | « L'adresse est invalide » | platform.schools.update | Mise à jour de l'adresse | audit_logs |
+| E7 | email | Email de contact | Email | format email | Non | Valeur actuelle (schools.email) | — | Format email, max 254 | Toujours | Oui | — | — | — | Format email | Format | « L'email de contact est invalide » | platform.schools.update | Contact établissement | audit_logs |
+| E8 | telephone | Téléphone | Téléphone | format E.164 | Non | Valeur actuelle (schools.phone) | — | Format E.164, max 20 | Toujours | Oui | — | — | — | Format téléphone | Format | « Le numéro de téléphone est invalide » | platform.schools.update | Contact établissement | audit_logs |
+| E9 | groupe_id | Rattachement au groupe | Sélecteur | UUID | Non | Valeur actuelle (schools.group_id) | Groupes existants (school_groups) | — | Toujours | Oui | — | Un établissement ne peut être rattaché qu'à un seul groupe | Vérifier existence du groupe | Requis si renseigné | Existence, unicité du rattachement | « Ce groupe n'existe pas » / « L'établissement est déjà rattaché à ce groupe » | platform.schools.update | Rattachement à un groupe scolaire | audit_logs (assignSchoolToGroup) |
+Préconditions : rôle super_admin, établissement existant. Effets : mise à jour des champs administratifs de l'établissement, rattachement à un groupe si demandé, rechargement de l'onglet avec les valeurs à jour. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `schools`** (sous-module GOV-EST-01)
@@ -11437,26 +11753,7 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-E
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `schools` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA2-003-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA2-003-FORM-001`)
-
-*Wireframe desktop :*
-```text
-┌──────────────────────────────────────────┐
-│ Onglet Vue d'ensemble (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Nom
-│ Commercial Name
-│ Slug
-│ Code
-│ City
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
-```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Nom; Commercial Name; Slug; Code; City), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+Non applicable — aucune modale métier sur cet onglet : le formulaire d'identité (D1 Enregistrer) et le rattachement au groupe (D2) sont des formulaires inline dans l'onglet, sans superposition. Justification métier : l'édition des informations administratives de l'établissement se fait directement dans la page pour permettre une validation en contexte, sans perdre le fil de lecture. Aucun wireframe de modale n'est requis. Si une confirmation devait être ajoutée (par exemple avant un rattachement à un autre groupe), elle suivrait le contrat commun : titre explicite, boutons « Annuler » / « Confirmer », Échap = annuler, focus restitué au déclencheur.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -11582,17 +11879,13 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SA2-004-D03 | Révoquer l'invitation | Ban | Bas formulaire | Danger | `super_admin` | `platform.invitations.revoke` | Statut `draft` ou `sent` | Invitation non acceptée | Exécute `revokeOwnerInvitation` | Recharge onglet | `invitation_id` | Oui | « Invitation révoquée » | `OWNER_INVITATION_REVOKED` | BP-SA2-004-K03 |
 
 **E — Formulaires**
-**Formulaire `BP-SA2-004-FORM-001`** — création/modification dans le périmètre de `profiles` (sous-module SEC-IAM-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Full Name | `full_name` | Full Name | Texte | Texte | 1 | Saisir full Name | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-IAM-01 et invariants de l’entité | « Full Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.full_name` |
-| E2 | Email | `email` | Email | Texte | Texte | 2 | Saisir email | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-IAM-01 et invariants de l’entité | « Email : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.email` |
-| E3 | Role | `role` | Role | Texte | Texte | 3 | Saisir role | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-IAM-01 et invariants de l’entité | « Role : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.role` |
-| E4 | Preferred Locale | `preferred_locale` | Preferred Locale | Texte | Texte | 4 | Saisir preferred Locale | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-IAM-01 et invariants de l’entité | « Preferred Locale : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.preferred_locale` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module SEC-IAM-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | email_owner | Email du propriétaire | Email | format email | Oui | Vide ou valeur de l'invitation existante | — | Format email, max 254 | Toujours | Oui | — | Unicité de l'email propriétaire par établissement | Vérifier unicité | Requis, format email | Existence, unicité, format | « L'email du propriétaire est requis et doit être valide » / « Cet email est déjà utilisé pour une autre invitation » | platform.invitations.create | Préparation de l'invitation | audit_logs (saas_owner_invitations, email, date) |
+| E2 | nom_owner | Nom du propriétaire | Texte court | 2-120 caractères | Oui | Vide ou valeur de l'invitation existante | — | Longueur min 2, max 120 | Toujours | Oui | — | — | — | Requis, longueur | Existence, cohérence | « Le nom du propriétaire est requis (2 à 120 caractères) » | platform.invitations.create | Identification du propriétaire | audit_logs |
+| E3 | statut_invitation | Statut de l'invitation | Lecture seule | Enum | Oui | Calculé par le serveur | [draft, sent, accepted, expired, revoked] | Valeurs de l'énumération | Toujours | Non (déterminé par le serveur) | — | — | — | Lecture seule | Règle de transition serveur | — | platform.invitations.read | Affichage du statut | audit_logs (changement de statut) |
+| E4 | date_expiration | Date d'expiration de l'invitation | Date | JJ/MM/AAAA | Non | date_envoi + 7 jours | — | Date valide, > aujourd'hui | Toujours | Oui | statut_invitation | — | La date d'expiration doit être postérieure à la date d'envoi | Requis si renseigné, cohérence | Cohérence avec date d'envoi | « La date d'expiration est antérieure à la date d'envoi » | platform.invitations.update | Définition de la validité | audit_logs |
+Préconditions : rôle super_admin, aucune invitation active pour cet établissement (sauf renvoi d'une invitation existante). Effets : préparation = création de l'invitation en statut « draft » ; envoi/renvoi = envoi de l'email d'invitation avec lien sécurisé, statut « sent » ; révocation = statut « revoked », lien d'invitation invalidé. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `profiles`** (sous-module SEC-IAM-01)
@@ -11617,25 +11910,38 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module SEC-I
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `profiles` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA2-004-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA2-004-FORM-001`)
-
-*Wireframe desktop :*
+*Wireframe desktop (modale de révocation) :*
 ```text
-┌──────────────────────────────────────────┐
-│ Onglet Propriétaire et accès (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Full Name
-│ Email
-│ Role
-│ Preferred Locale
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Révoquer l'invitation du propriétaire                    [×]                    │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Cette action invalidera le lien d'invitation envoyé à :                        │
+│ proprietaire@ecole-alpha.fr                                                     │
+│                                                                                 │
+│ [ ] Je confirme la révocation de l'invitation *                                │
+│ « Vous devez confirmer la révocation de l'invitation »                         │
+│                                                                                 │
+│ [Annuler]                    [Révoquer l'invitation]                            │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Full Name; Email; Role; Preferred Locale), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) — révocation :*
+```text
+┌─────────────────────────────┐
+│ Révoquer l'invitation  [×]  │
+├─────────────────────────────┤
+│ Cette action invalidera   │
+│ le lien d'invitation de :   │
+│ proprietaire@ecole-alpha.fr │
+│                             │
+│ [ ] Je confirme la        │
+│     révocation *          │
+│ « Vous devez confirmer »  │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Révoquer]    │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « Révoquer l'invitation » (D3). Focus sur la case de confirmation. Fermeture normale : [X] ou « Annuler » → retour à l'onglet sans écriture. Fermeture avec saisie modifiée : pas applicable (simple case à cocher). Validation réussie : fermeture, rechargement de l'onglet avec statut « revoked », message « Invitation révoquée ». Validation échouée : modale ouverte, message d'erreur sous la case, case non cochée. Chargement : bouton « Révoquer » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Confirmation → actions. Retour focus au bouton « Révoquer » à la fermeture. Pour les actions « Préparer » (D1) et « Envoyer » (D2), pas de modale : formulaire inline dans l'onglet.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -11922,20 +12228,11 @@ Action propre éventuelle (« filtre » uniquement si le sous-module GOV-EST-01 
 | BP-SA2-006-D01 | Enregistrer modules | Save | Haut droite | Primaire | `super_admin` | `platform.modules.update` | Toujours | Sélection valide | Exécute `updateSchoolEnabledModules` | Recharge onglet | `school_id`, `enabled_modules[]` | Oui si désactivation | « Modules mis à jour » | `SCHOOL_MODULES_UPDATED` | BP-SA2-006-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-SA2-006-FORM-001`** — création/modification dans le périmètre de `schools` (sous-module GOV-EST-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Nom | `name` | Nom | Input texte | Texte | 1 | Saisir nom | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Nom : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.name` |
-| E2 | Commercial Name | `commercial_name` | Commercial Name | Texte | Texte | 2 | Saisir commercial Name | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Commercial Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.commercial_name` |
-| E3 | Slug | `slug` | Slug | Texte | Texte | 3 | Saisir slug | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Slug : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.slug` |
-| E4 | Code | `code` | Code | Texte court | Texte | 4 | Saisir code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.code` |
-| E5 | City | `city` | City | Texte | Texte | 5 | Saisir city | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « City : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.city` |
-| E6 | Address | `address` | Address | Texte | Texte | 6 | Saisir address | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Address : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.address` |
-| E7 | Country Code | `country_code` | Country Code | Texte court | Texte | 7 | Saisir country Code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Country Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.country_code` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-EST-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | modules_actives | Modules activés (M01-M14) | Liste à cocher | Multi-sélection | Non | Modules actuels (schools.enabled_modules) | [M01, M02, M03, M04, M05, M06, M07, M08, M09, M10, M11, M12, M13, M14] | Au moins 1 module | Toujours | Oui | — | — | Dépendances : M02 nécessite M01 ; M03 nécessite M01 et M02 ; les modules désactivés ne doivent pas être requis par un module actif | Requis si au moins 1 | Cohérence des dépendances entre modules | « Le module M02 nécessite le module M01 » / « Sélectionnez au moins un module » | platform.modules.update | Activation/désactivation des modules | audit_logs (school_id, modules ajoutés/retirés, acteur, date) |
+| E2 | confirmation_modules | Confirmation de la sélection | Case à cocher | Booléen | Oui | false | [true, false] | — | Si modification des modules | Oui | modules_actives modifiés | — | Doit être coché pour valider la sélection | Requis (doit être true) | Cohérence | « Vous devez confirmer la sélection des modules » | platform.modules.update | Validation de la sélection | audit_logs |
+Préconditions : rôle super_admin, établissement existant. Effets : mise à jour de `schools.enabled_modules` avec la sélection validée, application immédiate des accès aux modules activés pour les utilisateurs de l'établissement, rechargement de l'onglet. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi. La désactivation d'un module ne supprime pas les données existantes du module (elles restent stockées et réapparaissent si réactivé).
 
 **F — Tableaux et listes**
 **Tableau principal — `schools`** (sous-module GOV-EST-01)
@@ -11960,26 +12257,7 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-E
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `schools` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA2-006-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA2-006-FORM-001`)
-
-*Wireframe desktop :*
-```text
-┌──────────────────────────────────────────┐
-│ Onglet Modules (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Nom
-│ Commercial Name
-│ Slug
-│ Code
-│ City
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
-```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Nom; Commercial Name; Slug; Code; City), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+Non applicable — aucune modale métier sur cet onglet : la sélection des modules (cases à cocher M01–M14) et l'enregistrement (D1) sont des formulaires inline dans l'onglet. Justification métier : la liste des 14 modules avec leurs dépendances doit rester visible pendant la sélection pour permettre une validation en contexte, sans superposition. Aucun wireframe de modale n'est requis. Si une confirmation devait être ajoutée (par exemple avant désactivation d'un module contenant des données), elle suivrait le contrat commun : titre explicite, conséquence annoncée, boutons « Annuler » / « Confirmer », Échap = annuler, focus restitué au déclencheur.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -12108,16 +12386,13 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SA2-007-D02 | Voir | Eye | Ligne facture | Lien | `super_admin` | `platform.invoices.read` | Ligne présente | Facture existante | Ouvre fiche facture | `/platform/invoices/[id]` | `invoice_id` | Non | Fiche affichée | — | BP-SA2-007-K03 |
 
 **E — Formulaires**
-**Formulaire `BP-SA2-007-FORM-001`** — création/modification dans le périmètre de `school_invoices` (sous-module FIN-INV-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Élève | `student_id` | Élève | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir élève | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_invoices (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-INV-01 et invariants de l’entité | « Élève : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_invoices.student_id` |
-| E2 | Statut | `status` | Statut | Select | Texte | 2 | Saisir statut | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_invoices (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-INV-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_invoices.status` |
-| E3 | Due Date | `due_date` | Due Date | Date | Texte | 3 | Saisir due Date | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_invoices (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-INV-01 et invariants de l’entité | « Due Date : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_invoices.due_date` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-INV-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | statut_facture | Statut de la facture | Sélecteur | Enum | Non | « Tous » | [Tous, Émise, Envoyée, Payée, Partiellement payée, En retard, Annulée] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Valeur autorisée | Valeur autorisée | « Ce statut de facture n'est pas valide » | platform.invoices.read | Filtrage des factures | audit_logs (filtre appliqué) |
+| E2 | periode | Période de facturation | Sélecteur | Enum | Non | « Toutes » | [Toutes, Mois courant, Trimestre courant, Année courante, Personnalisée] | Valeurs de l'énumération | Toujours | Oui | — | — | Si « Personnalisée », les bornes doivent être cohérentes | Valeur autorisée | Valeur autorisée | « Cette période n'est pas valide » | platform.invoices.read | Filtrage des factures | audit_logs |
+| E3 | date_debut_periode | Début de période personnalisée | Date | JJ/MM/AAAA | Non | Vide | — | Date valide | Si période = Personnalisée | Oui | periode | — | date_debut_periode ≤ date_fin_periode | Requis si période personnalisée | Cohérence avec date de fin | « La date de début de période est invalide » | platform.invoices.read | Filtrage des factures | audit_logs |
+| E4 | date_fin_periode | Fin de période personnalisée | Date | JJ/MM/AAAA | Non | Vide | — | Date valide, ≥ date_debut_periode | Si période = Personnalisée | Oui | periode | — | date_fin_periode ≥ date_debut_periode | Requis si période personnalisée | Cohérence avec date de début | « La date de fin précède le début de période » | platform.invoices.read | Filtrage des factures | audit_logs |
+Préconditions : rôle super_admin, établissement existant avec abonnement. Effets : application des filtres sur la liste des factures de l'établissement, remise à la page 1. Échec : message d'erreur exact sous le champ, aucune requête invalide envoyée. L'abonnement et les factures sont en lecture seule depuis cet onglet ; toute modification se fait via les écrans dédiés BP-SA1-007 (abonnement) et BP-SA1-009 (facture).
 
 **F — Tableaux et listes**
 **Tableau principal — `school_invoices`** (sous-module FIN-INV-01)
@@ -12142,24 +12417,7 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-I
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `school_invoices` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA2-007-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA2-007-FORM-001`)
-
-*Wireframe desktop :*
-```text
-┌──────────────────────────────────────────┐
-│ Onglet Abonnement et factures (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Élève
-│ Statut
-│ Due Date
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
-```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Élève; Statut; Due Date), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+Non applicable — aucune modale métier sur cet onglet : la consultation de l'abonnement (D1) ouvre la fiche BP-SA1-007 et la consultation d'une facture (D2) ouvre la fiche BP-SA1-009, par navigation et non par modale. Les filtres de factures sont inline. Justification métier : l'onglet sert de point d'accès consolidé à des écrans dédiés ; afficher une modale détaillée en plus créerait une redondance inutile et complexifierait la navigation. Aucun wireframe de modale n'est requis. Si une confirmation devait être ajoutée, elle suivrait le contrat commun : titre explicite, boutons « Annuler » / « Confirmer », Échap = annuler, focus restitué au déclencheur.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -12290,26 +12548,7 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 Action propre éventuelle (« filtre » uniquement si le sous-module SEC-AUD-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
 
 **F — Tableaux et listes**
-**Tableau principal — `audit_logs`** (sous-module SEC-AUD-01)
-
-| Attribut | Contrat |
-|----------|---------|
-| ID / objectif | `BP-SA2-008-TABLE-001` — afficher les données de « Onglet Support et historique (détaillé) » dans le périmètre du rôle |
-| Source | `audit_logs` (section 17), jointures du sous-module SEC-AUD-01, scopée RLS (école/groupe/enfant/classe selon le rôle) |
-| Colonnes exactes (ordre) | `domain`, `actor_user_id`, `action_code`, `entity_type`, `entity_id`, `metadata` + actions de ligne (section D) |
-| Largeurs relatives | Libellé principal 25 %, autres colonnes 12–18 %, actions ≤ 15 % |
-| Formats | Dates JJ/MM/AAAA ; montants MAD 2 décimales si financiers ; statuts en badges libellés ; valeur nulle « — » ; aucun HTML non échappé |
-| Tri autorisé | Colonnes date/libellé/montant/statut ; tri initial : plus récent/modifié d’abord |
-| Recherche | Texte libre sur libellé/référence du périmètre |
-| Filtres | Statut, période et critère de contexte de l’écran ; combinaison AND ; réinitialisation explicite ; valeurs par défaut = année/période courante |
-| Pagination | Oui ; 20 lignes/page (50/100 si le volume l’exige et si l’écran le prévoit) ; conservation de la page après action locale |
-| Sélection | Ligne individuelle pour ouvrir le détail ; sélection multiple uniquement si une action groupée du sous-module l’exige (section D) |
-| Actions de ligne | Celles de la section D, masquées sans permission ET revérifiées serveur |
-| Export | CSV si permission d’export : colonnes affichées, filtres appliqués, PII exclue sauf droit explicite, nom de fichier horodaté, gros volumes en tâche tracée |
-| Impression | A4 portrait, en-tête contexte + date d’édition, mêmes colonnes |
-| Chargement / vide / aucun résultat / erreur | Squelettes ; « Aucun enregistrement » ; « Aucun résultat pour ces filtres » + réinitialisation ; erreur + Réessayer (section I) |
-| Mobile | Cartes empilées conservant libellés, valeurs et actions ; filtres en accordéon ; aucun débordement horizontal des formulaires |
-| Statuts affichés | Valeurs et transitions définies en section 17 pour `audit_logs` ; badge + libellé, jamais la seule couleur |
+Tableau d'historique de l'établissement — source `audit_logs` (section 17.2.11) filtrée sur `school_id`, jointures `profiles`, `schools`. Colonnes dans l'ordre : date/heure (JJ/MM/AAAA HH:MM), acteur (nom + rôle), action (code lisible, ex. `SCHOOL_SUSPENDED`, `SCHOOL_MODULE_UPDATED`), entité ciblée (type + identifiant), résultat (succès / échec). Tri initial : date décroissante. Filtres : période, acteur, action, résultat. Recherche : texte libre sur acteur, action, entité. Pagination : 50 lignes/page (options 100/200) avec compteur. Cet onglet combine aussi la liste des tickets support (source `support_tickets` [CIBLE]) : colonne référence, école, objet, priorité, statut, avec action « Voir » (D1) vers `BP-SA1-014` (`/platform/support/[id]`). Le tableau est en lecture seule : consultation et export uniquement, aucune écriture. Mobile : cartes empilées (date, acteur, action) et tickets (référence, objet, statut), filtres en accordéon, aucun débordement horizontal.
 
 **G — Modales, panneaux et drawers**
 **Non applicable — aucune interaction ne nécessite de modale** (justification métier : écran de consultation ou d’action inline dans le périmètre `super_admin` pour le sous-module SEC-AUD-01 ; les filtres et l’action propre éventuelle sont inline, sans superposition). Si une confirmation ponctuelle est exigée par l’action propre du sous-module, elle suit le contrat commun : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur — sans créer de modale métier supplémentaire.
@@ -12374,8 +12613,8 @@ Action propre éventuelle (« filtre » uniquement si le sous-module SEC-AUD-01 
 - Identifiant : BP-SA2-009
 - Nom exact : Créer une école (brouillon)
 - Titre de navigation : Créer une école
-- Route cible : `/platform/schools/new`
-- Route existante : Action `createPlatformSchool` dans `/platform` `[EXISTANT]` ; route dédiée `/platform/schools/new` `[CIBLE]`
+- Route cible : `/platform/schools/create`
+- Route existante : Action `createPlatformSchool` dans `/platform` `[EXISTANT]` ; route dédiée `/platform/schools/create` `[CIBLE]`
 - Espace : Super Admin Interface 2
 - Pôle : GOV (Gouvernance et administration)
 - Module : GOV-EST (Structure établissement)
@@ -12444,20 +12683,15 @@ Action propre éventuelle (« filtre » uniquement si le sous-module SEC-AUD-01 
 | BP-SA2-009-D02 | Annuler | X | Bas gauche | Secondaire | `super_admin` | `platform.schools.create` | Toujours | Toujours | Retourne à la liste sans créer | `/platform/schools` | Aucune | Si modifié | — | — | BP-SA2-009-K03 |
 
 **E — Formulaires**
-**Formulaire `BP-SA2-009-FORM-001`** — création/modification dans le périmètre de `schools` (sous-module GOV-EST-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Nom | `name` | Nom | Input texte | Texte | 1 | Saisir nom | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Nom : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.name` |
-| E2 | Commercial Name | `commercial_name` | Commercial Name | Texte | Texte | 2 | Saisir commercial Name | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Commercial Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.commercial_name` |
-| E3 | Slug | `slug` | Slug | Texte | Texte | 3 | Saisir slug | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Slug : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.slug` |
-| E4 | Code | `code` | Code | Texte court | Texte | 4 | Saisir code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.code` |
-| E5 | City | `city` | City | Texte | Texte | 5 | Saisir city | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « City : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.city` |
-| E6 | Address | `address` | Address | Texte | Texte | 6 | Saisir address | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Address : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.address` |
-| E7 | Country Code | `country_code` | Country Code | Texte court | Texte | 7 | Saisir country Code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Country Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.country_code` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-EST-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | nom_ecole | Nom officiel de l'école | Texte court | 2-120 caractères | Oui | Vide | — | Longueur min 2, max 120 | Toujours | Oui | — | — | — | Requis, longueur | Existence, cohérence | « Le nom officiel de l'école est requis (2 à 120 caractères) » | platform.schools.create | Création de l'école en brouillon | audit_logs (school_id, nom, acteur, date) |
+| E2 | code | Code établissement | Texte court | Majuscules, chiffres, tirets, 3-20 | Oui | Généré depuis le nom (modifiable) | — | Majuscules, chiffres, tirets, 3-20 | Toujours | Oui | nom_ecole | Code unique dans la plateforme | Vérifier unicité | Requis, format, unicité | Unicité, format | « Ce code établissement existe déjà » / « Le code doit contenir 3 à 20 caractères alphanumériques » | platform.schools.create | Identifiant unique de l'école | audit_logs |
+| E3 | slug | Slug URL | Texte court | minuscules, chiffres, tirets, 3-60 | Oui | Généré depuis le nom (modifiable) | — | minuscules, chiffres, tirets, 3-60 | Toujours | Oui | nom_ecole | Slug unique | Vérifier unicité | Requis, format, unicité | Unicité, format | « Ce slug est déjà utilisé » / « Le slug doit contenir 3 à 60 caractères alphanumériques et tirets » | platform.schools.create | Identifiant URL de l'école | audit_logs |
+| E4 | ville | Ville | Texte court | 2-80 caractères | Non | Vide | — | Longueur max 80 | Toujours | Oui | — | — | — | Longueur | Longueur | « La ville est invalide » | platform.schools.create | Adresse de l'école | audit_logs |
+| E5 | email | Email de contact | Email | format email | Non | Vide | — | Format email, max 254 | Toujours | Oui | — | — | — | Format email | Format | « L'email de contact est invalide » | platform.schools.create | Contact établissement | audit_logs |
+| E6 | groupe_id | Rattachement au groupe | Sélecteur | UUID | Non | Vide | Groupes existants (school_groups) | — | Toujours | Oui | — | Un établissement ne peut être rattaché qu'à un seul groupe | Vérifier existence du groupe | Requis si renseigné | Existence | « Ce groupe n'existe pas » | platform.schools.create | Rattachement à un groupe scolaire | audit_logs (assignSchoolToGroup) |
+Préconditions : rôle super_admin. Effets : création de l'école avec statut « draft », génération du code et du slug si non fournis, redirection vers la fiche établissement créée (BP-SA2-002) pour lancer l'invitation du propriétaire. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `schools`** (sous-module GOV-EST-01)
@@ -12482,32 +12716,13 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-E
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `schools` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA2-009-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA2-009-FORM-001`)
-
-*Wireframe desktop :*
-```text
-┌──────────────────────────────────────────┐
-│ Créer une école (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Nom
-│ Commercial Name
-│ Slug
-│ Code
-│ City
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
-```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Nom; Commercial Name; Slug; Code; City), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+Non applicable — aucune modale métier sur cet écran : la création d'école se fait sur une page dédiée (D1) pour permettre une validation en contexte et un parcours clair, sans superposition. Le bouton « Annuler » (D2) retourne à la liste des établissements sans créer d'école. Justification métier : la création d'un établissement est une opération importante qui mérite une page dédiée plutôt qu'une modale, pour afficher les validations et les dépendances (code, slug, groupe) de manière lisible. Aucun wireframe de modale n'est requis. Si une confirmation devait être ajoutée avant création, elle suivrait le contrat commun : titre explicite, boutons « Annuler » / « Créer l'école », Échap = annuler, focus restitué au déclencheur.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
 |---|---|---|---|
-| Menu du rôle / dashboard → entrée de menu → `/platform/schools/new` | Contexte courant (école/groupe/enfant) | Contrôle permission + module | Écran chargé dans le périmètre |
-| Notification / lien profond → accès direct → `/platform/schools/new` | Lien signé ou contexte | Même contrôles ; refus explicite si hors périmètre | Écran ou page de refus, aucune donnée étrangère |
+| Menu du rôle / dashboard → entrée de menu → `/platform/schools/create` | Contexte courant (école/groupe/enfant) | Contrôle permission + module | Écran chargé dans le périmètre |
+| Notification / lien profond → accès direct → `/platform/schools/create` | Lien signé ou contexte | Même contrôles ; refus explicite si hors périmètre | Écran ou page de refus, aucune donnée étrangère |
 | Tableau/liste → action de ligne (section D) → détail ou modale | ID de l’enregistrement | Revérification serveur | Détail/modale ou refus |
 | Après création/modification/validation | ID créé ou inchangé | Rechargement ciblé, filtres conservés si valides | Liste/fiche à jour, message confirmé serveur |
 | Après annulation | Aucun | Fermeture sans écriture (confirmation si saisie) | Retour à l’écran d’origine, focus restitué |
@@ -12550,7 +12765,7 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SA2-009-K01 | `super_admin` connecté, code `ecole-test` libre | Remplir le formulaire et cliquer `Créer l'école` | École créée en `draft`, redirection vers `/platform/schools/[id]` |
 | BP-SA2-009-K02 | Code `ecole-demonstration` déjà pris | Cliquer `Créer l'école` | Erreur d'unicité, zéro écriture |
 | BP-SA2-009-K03 | Saisie en cours | Cliquer `Annuler` et confirmer | Retour `/platform/schools`, zéro création |
-| BP-SA2-009-K04 | Rôle autorisé (`super_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/schools/new` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA2-009-K04 | Rôle autorisé (`super_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/schools/create` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
 | BP-SA2-009-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
 | BP-SA2-009-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
 | BP-SA2-009-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
@@ -12564,7 +12779,7 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 - Identifiant : BP-SA2-010
 - Nom exact : Assistant création école (multi-étapes)
 - Titre de navigation : Assistant création
-- Route cible : `/platform/schools/wizard`
+- Route cible : `/platform/schools/create/wizard`
 - Route existante : `[CIBLE]`
 - Espace : Super Admin Interface 2
 - Pôle : GOV (Gouvernance et administration)
@@ -12576,7 +12791,7 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 - Permissions d'action : `platform.schools.create`, `platform.modules.update`, `platform.invitations.create` `[CIBLE]`
 - Objectif métier : Guider le Super Admin en 4 étapes ordonnées : (1) Identité de l'école, (2) Modules activables `M01`–`M14`, (3) Invitation du propriétaire, (4) Récapitulatif et création en brouillon.
 - Prérequis : `super_admin` authentifié.
-- Point d'entrée : Lien depuis `/platform/schools/new` ou `/platform/schools`.
+- Point d'entrée : Lien depuis `/platform/schools/create` ou `/platform/schools`.
 - Points de sortie : Fiche établissement `/platform/schools/[id]`.
 
 **B — Wireframes**
@@ -12631,20 +12846,17 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SA2-010-D03 | Finaliser la création | Check | Bas droite | Primaire | `super_admin` | `platform.schools.create` | Étape 4 | Toutes étapes valides | Crée école + modules + invitation | `/platform/schools/[id]` | Payload complet | Non | « Établissement créé » | `SCHOOL_WIZARD_COMPLETED` | BP-SA2-010-K03 |
 
 **E — Formulaires**
-**Formulaire `BP-SA2-010-FORM-001`** — création/modification dans le périmètre de `schools` (sous-module GOV-EST-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Nom | `name` | Nom | Input texte | Texte | 1 | Saisir nom | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Nom : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.name` |
-| E2 | Commercial Name | `commercial_name` | Commercial Name | Texte | Texte | 2 | Saisir commercial Name | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Commercial Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.commercial_name` |
-| E3 | Slug | `slug` | Slug | Texte | Texte | 3 | Saisir slug | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Slug : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.slug` |
-| E4 | Code | `code` | Code | Texte court | Texte | 4 | Saisir code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.code` |
-| E5 | City | `city` | City | Texte | Texte | 5 | Saisir city | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « City : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.city` |
-| E6 | Address | `address` | Address | Texte | Texte | 6 | Saisir address | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Address : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.address` |
-| E7 | Country Code | `country_code` | Country Code | Texte court | Texte | 7 | Saisir country Code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Country Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.country_code` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-EST-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | nom_ecole | Nom officiel de l'école (étape 1) | Texte court | 2-120 caractères | Oui | Vide | — | Longueur min 2, max 120 | Étape 1 | Oui | — | — | — | Requis, longueur | Existence, cohérence | « Le nom officiel de l'école est requis (2 à 120 caractères) » | platform.schools.create | Identité de l'école | audit_logs |
+| E2 | code | Code établissement (étape 1) | Texte court | Majuscules, chiffres, tirets, 3-20 | Oui | Généré depuis le nom | — | Majuscules, chiffres, tirets, 3-20 | Étape 1 | Oui | nom_ecole | Code unique | Vérifier unicité | Requis, format, unicité | Unicité, format | « Ce code établissement existe déjà » / « Le code doit contenir 3 à 20 caractères alphanumériques » | platform.schools.create | Identifiant unique | audit_logs |
+| E3 | slug | Slug URL (étape 1) | Texte court | minuscules, chiffres, tirets, 3-60 | Oui | Généré depuis le nom | — | minuscules, chiffres, tirets, 3-60 | Étape 1 | Oui | nom_ecole | Slug unique | Vérifier unicité | Requis, format, unicité | Unicité, format | « Ce slug est déjà utilisé » | platform.schools.create | Identifiant URL | audit_logs |
+| E4 | ville | Ville (étape 1) | Texte court | 2-80 caractères | Non | Vide | — | Longueur max 80 | Étape 1 | Oui | — | — | — | Longueur | Longueur | « La ville est invalide » | platform.schools.create | Adresse de l'école | audit_logs |
+| E5 | modules_actives | Modules activés (étape 2) | Liste à cocher | Multi-sélection | Non | Modules par défaut | [M01, M02, M03, M04, M05, M06, M07, M08, M09, M10, M11, M12, M13, M14] | Au moins 1 module | Étape 2 | Oui | — | — | Dépendances : M02 nécessite M01 ; M03 nécessite M01 et M02 | Requis si au moins 1 | Cohérence des dépendances | « Le module M02 nécessite le module M01 » / « Sélectionnez au moins un module » | platform.modules.update | Composition de l'offre | audit_logs |
+| E6 | email_owner | Email du propriétaire (étape 3) | Email | format email | Oui | Vide | — | Format email, max 254 | Étape 3 | Oui | — | Unicité de l'email propriétaire par établissement | Vérifier unicité | Requis, format email | Existence, unicité, format | « L'email du propriétaire est requis et doit être valide » / « Cet email est déjà utilisé pour une autre invitation » | platform.invitations.create | Invitation du propriétaire | audit_logs |
+| E7 | nom_owner | Nom du propriétaire (étape 3) | Texte court | 2-120 caractères | Oui | Vide | — | Longueur min 2, max 120 | Étape 3 | Oui | — | — | — | Requis, longueur | Existence, cohérence | « Le nom du propriétaire est requis (2 à 120 caractères) » | platform.invitations.create | Identification du propriétaire | audit_logs |
+| E8 | confirmation_creation | Confirmation de la création (étape 4) | Case à cocher | Booléen | Oui | false | [true, false] | — | Étape 4 | Oui | Toutes les étapes validées | — | Doit être coché pour finaliser la création | Requis (doit être true) | Cohérence | « Vous devez confirmer la création de l'école » | platform.schools.create | Finalisation de la création | audit_logs |
+Préconditions : rôle super_admin, toutes les étapes validées dans l'ordre (1 identité, 2 modules, 3 invitation, 4 récapitulatif). Effets : création de l'école en brouillon, activation des modules sélectionnés, préparation de l'invitation du propriétaire, redirection vers la fiche établissement. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `schools`** (sous-module GOV-EST-01)
@@ -12669,32 +12881,13 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-E
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `schools` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA2-010-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA2-010-FORM-001`)
-
-*Wireframe desktop :*
-```text
-┌──────────────────────────────────────────┐
-│ Assistant création école (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Nom
-│ Commercial Name
-│ Slug
-│ Code
-│ City
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
-```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Nom; Commercial Name; Slug; Code; City), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+Non applicable — aucune modale métier sur cet écran : l'assistant de création est un parcours multi-étapes sur page dédiée (4 étapes ordonnées avec navigation Suivant/Précédent), sans superposition. Justification métier : un assistant de création d'école avec validation par étape ne peut pas être contenu dans une modale sans perdre en lisibilité et en accessibilité ; la page dédiée permet d'afficher l'avancement et les validations de chaque étape. Aucun wireframe de modale n'est requis. Si une confirmation devait être ajoutée avant finalisation, elle suivrait le contrat commun : titre explicite, boutons « Annuler » / « Créer l'école », Échap = annuler, focus restitué au déclencheur.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
 |---|---|---|---|
-| Menu du rôle / dashboard → entrée de menu → `/platform/schools/wizard` | Contexte courant (école/groupe/enfant) | Contrôle permission + module | Écran chargé dans le périmètre |
-| Notification / lien profond → accès direct → `/platform/schools/wizard` | Lien signé ou contexte | Même contrôles ; refus explicite si hors périmètre | Écran ou page de refus, aucune donnée étrangère |
+| Menu du rôle / dashboard → entrée de menu → `/platform/schools/create/wizard` | Contexte courant (école/groupe/enfant) | Contrôle permission + module | Écran chargé dans le périmètre |
+| Notification / lien profond → accès direct → `/platform/schools/create/wizard` | Lien signé ou contexte | Même contrôles ; refus explicite si hors périmètre | Écran ou page de refus, aucune donnée étrangère |
 | Tableau/liste → action de ligne (section D) → détail ou modale | ID de l’enregistrement | Revérification serveur | Détail/modale ou refus |
 | Après création/modification/validation | ID créé ou inchangé | Rechargement ciblé, filtres conservés si valides | Liste/fiche à jour, message confirmé serveur |
 | Après annulation | Aucun | Fermeture sans écriture (confirmation si saisie) | Retour à l’écran d’origine, focus restitué |
@@ -12737,7 +12930,7 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SA2-010-K01 | Étape 1 valide | Cliquer `Suivant →` | Passage à l'étape 2 (Modules) |
 | BP-SA2-010-K02 | Étape 2 | Cliquer `← Précédent` | Retour étape 1 avec saisie conservée |
 | BP-SA2-010-K03 | Étapes 1–3 valides | Cliquer `Finaliser la création` à l'étape 4 | École, modules et invitation créés atomiquement |
-| BP-SA2-010-K04 | Rôle autorisé (`super_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/schools/wizard` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA2-010-K04 | Rôle autorisé (`super_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/schools/create/wizard` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
 | BP-SA2-010-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
 | BP-SA2-010-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
 | BP-SA2-010-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
@@ -12809,17 +13002,13 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SA2-011-D01 | Envoyer l'invitation | Send | Bas droite | Primaire | `super_admin` | `platform.invitations.send` | Toujours | Formulaire valide | Prépare et envoie l'invitation | `/platform/schools/[id]?tab=owner` | `school_id`, `first_name`, `last_name`, `email` | Non | « Invitation envoyée » | `OWNER_INVITATION_SENT` | BP-SA2-011-K01 |
 
 **E — Formulaires**
-**Formulaire `BP-SA2-011-FORM-001`** — création/modification dans le périmètre de `profiles` (sous-module SEC-IAM-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Full Name | `full_name` | Full Name | Texte | Texte | 1 | Saisir full Name | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-IAM-01 et invariants de l’entité | « Full Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.full_name` |
-| E2 | Email | `email` | Email | Texte | Texte | 2 | Saisir email | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-IAM-01 et invariants de l’entité | « Email : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.email` |
-| E3 | Role | `role` | Role | Texte | Texte | 3 | Saisir role | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-IAM-01 et invariants de l’entité | « Role : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.role` |
-| E4 | Preferred Locale | `preferred_locale` | Preferred Locale | Texte | Texte | 4 | Saisir preferred Locale | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-IAM-01 et invariants de l’entité | « Preferred Locale : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.preferred_locale` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module SEC-IAM-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | email_owner | Email du propriétaire | Email | format email | Oui | Valeur de l'invitation existante ou vide | — | Format email, max 254 | Toujours | Oui | — | Unicité de l'email propriétaire par établissement | Vérifier unicité | Requis, format email | Existence, unicité, format | « L'email du propriétaire est requis et doit être valide » / « Cet email est déjà utilisé pour une autre invitation » | platform.invitations.create | Préparation de l'invitation | audit_logs (saas_owner_invitations, email, date) |
+| E2 | nom_owner | Nom du propriétaire | Texte court | 2-120 caractères | Oui | Valeur de l'invitation existante ou vide | — | Longueur min 2, max 120 | Toujours | Oui | — | — | — | Requis, longueur | Existence, cohérence | « Le nom du propriétaire est requis (2 à 120 caractères) » | platform.invitations.create | Identification du propriétaire | audit_logs |
+| E3 | duree_expiration_jours | Durée d'expiration (jours) | Entier | 1-90 | Oui | 7 | — | Entier 1-90 | Toujours | Oui | — | — | La date d'expiration = date d'envoi + durée | Requis, entier, bornes | Cohérence bornes | « La durée d'expiration doit être comprise entre 1 et 90 jours » | platform.invitations.send | Définition de la validité | audit_logs |
+| E4 | lien_invitation | Lien sécurisé de l'invitation | Lecture seule | URL | Non | Généré par le serveur | — | URL HTTPS signée | Toujours | Non (généré par le serveur) | email_owner | — | Le lien doit être unique et signé | Lecture seule | Génération serveur | — | platform.invitations.read | Prévisualisation du lien | audit_logs |
+Préconditions : rôle super_admin, aucune invitation active pour cet établissement (sauf renvoi). Effets : préparation et envoi de l'invitation avec lien sécurisé, statut « sent », notification email au propriétaire. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `profiles`** (sous-module SEC-IAM-01)
@@ -12844,25 +13033,7 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module SEC-I
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `profiles` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA2-011-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA2-011-FORM-001`)
-
-*Wireframe desktop :*
-```text
-┌──────────────────────────────────────────┐
-│ Invitation propriétaire (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Full Name
-│ Email
-│ Role
-│ Preferred Locale
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
-```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Full Name; Email; Role; Preferred Locale), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+Non applicable — aucune modale métier sur cet écran : l'envoi d'invitation se fait via un formulaire inline sur page dédiée avec prévisualisation du lien sécurisé, sans superposition. Justification métier : la prévisualisation du lien d'invitation et le choix de la durée d'expiration nécessitent un affichage permanent pendant la saisie, ce qu'une modale ne permettrait pas de manière confortable. Aucun wireframe de modale n'est requis. Si une confirmation devait être ajoutée avant envoi, elle suivrait le contrat commun : titre explicite, boutons « Annuler » / « Envoyer l'invitation », Échap = annuler, focus restitué au déclencheur.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -12978,20 +13149,11 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SA2-012-D01 | Enregistrer | Save | Haut droite | Primaire | `super_admin` | `platform.modules.update` | Toujours | Sélection valide | Exécute `updateSchoolEnabledModules` | `/platform/schools/[id]?tab=modules` | `school_id`, `enabled_modules[]` | Oui si désactivation | « Modules mis à jour » | `SCHOOL_MODULES_UPDATED` | BP-SA2-012-K01 |
 
 **E — Formulaires**
-**Formulaire `BP-SA2-012-FORM-001`** — création/modification dans le périmètre de `schools` (sous-module GOV-EST-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Nom | `name` | Nom | Input texte | Texte | 1 | Saisir nom | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Nom : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.name` |
-| E2 | Commercial Name | `commercial_name` | Commercial Name | Texte | Texte | 2 | Saisir commercial Name | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Commercial Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.commercial_name` |
-| E3 | Slug | `slug` | Slug | Texte | Texte | 3 | Saisir slug | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Slug : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.slug` |
-| E4 | Code | `code` | Code | Texte court | Texte | 4 | Saisir code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.code` |
-| E5 | City | `city` | City | Texte | Texte | 5 | Saisir city | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « City : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.city` |
-| E6 | Address | `address` | Address | Texte | Texte | 6 | Saisir address | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Address : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.address` |
-| E7 | Country Code | `country_code` | Country Code | Texte court | Texte | 7 | Saisir country Code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Country Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.country_code` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-EST-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | modules_actives | Modules activés (M01-M14) | Liste à cocher | Multi-sélection | Non | Modules actuels (schools.enabled_modules) | [M01, M02, M03, M04, M05, M06, M07, M08, M09, M10, M11, M12, M13, M14] | Au moins 1 module | Toujours | Oui | — | — | Dépendances : M02 nécessite M01 ; M03 nécessite M01 et M02 ; les modules désactivés ne doivent pas être requis par un module actif | Requis si au moins 1 | Cohérence des dépendances entre modules | « Le module M02 nécessite le module M01 » / « Sélectionnez au moins un module » | platform.modules.update | Activation/désactivation des modules | audit_logs (school_id, modules ajoutés/retirés, acteur, date) |
+| E2 | confirmation_modules | Confirmation de la sélection | Case à cocher | Booléen | Oui | false | [true, false] | — | Si modification des modules | Oui | modules_actives modifiés | — | Doit être coché pour valider la sélection | Requis (doit être true) | Cohérence | « Vous devez confirmer la sélection des modules » | platform.modules.update | Validation de la sélection | audit_logs |
+Préconditions : rôle super_admin, établissement existant. Effets : mise à jour de `schools.enabled_modules` avec la sélection validée, application immédiate des accès aux modules activés pour les utilisateurs de l'établissement, rechargement de la page. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi. La désactivation d'un module ne supprime pas les données existantes du module (elles restent stockées et réapparaissent si réactivé).
 
 **F — Tableaux et listes**
 **Tableau principal — `schools`** (sous-module GOV-EST-01)
@@ -13016,26 +13178,7 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-E
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `schools` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA2-012-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA2-012-FORM-001`)
-
-*Wireframe desktop :*
-```text
-┌──────────────────────────────────────────┐
-│ Gestion modules (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Nom
-│ Commercial Name
-│ Slug
-│ Code
-│ City
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
-```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Nom; Commercial Name; Slug; Code; City), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+Non applicable — aucune modale métier sur cet écran : la sélection des modules (cases à cocher M01–M14) et l'enregistrement (D1) sont des formulaires inline sur page dédiée. Justification métier : la liste des 14 modules avec leurs dépendances doit rester visible pendant la sélection pour permettre une validation en contexte, sans superposition. Aucun wireframe de modale n'est requis. Si une confirmation devait être ajoutée (par exemple avant désactivation d'un module contenant des données), elle suivrait le contrat commun : titre explicite, conséquence annoncée, boutons « Annuler » / « Confirmer », Échap = annuler, focus restitué au déclencheur.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -13159,18 +13302,15 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SCH-004-D04 | Modifier | — | Zone actions / ligne | Secondaire | `owner` | `school.programs.update` | Si permission | Si administrable | Exécute l’action avec contrôle serveur | Même page / modale | ID | Oui si sensible | « Action effectuée » | `audit_logs` | BP-SCH-004-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-004-FORM-001`** — création/modification dans le périmètre de `school_subjects` (sous-module PED-CUR-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Code | `code` | Code | Texte court | Texte | 1 | Saisir code | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_subjects (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CUR-01 et invariants de l’entité | « Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `school_subjects.code` |
-| E2 | Nom | `name` | Nom | Input texte | Texte | 2 | Saisir nom | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_subjects (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CUR-01 et invariants de l’entité | « Nom : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `school_subjects.name` |
-| E3 | Catégorie | `category` | Catégorie | Texte | Texte | 3 | Saisir catégorie | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_subjects (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CUR-01 et invariants de l’entité | « Catégorie : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_subjects.category` |
-| E4 | Coefficient | `coefficient` | Coefficient | Décimal | Texte | 4 | Saisir coefficient | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_subjects (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CUR-01 et invariants de l’entité | « Coefficient : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_subjects.coefficient` |
-| E5 | Statut | `status` | Statut | Select | Texte | 5 | Saisir statut | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_subjects (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CUR-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_subjects.status` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module PED-CUR-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | niveau_id | Niveau | Sélecteur | UUID | Oui | — | Niveaux de l'établissement (school_levels) | — | Toujours | Oui | — | Un programme par niveau et année scolaire | Vérifier unicité | Requis, existence | Existence, appartenance périmètre | « Sélectionnez un niveau valide » | school.programs.create | Rattachement du programme au niveau | audit_logs (school_id, programme, acteur, date) |
+| E2 | annee_scolaire_id | Année scolaire | Sélecteur | UUID | Oui | Année courante | Années scolaires de l'établissement (academic_years) | — | Toujours | Non (verrouillée après création) | niveau_id | — | L'année scolaire doit exister | Requis, existence | Existence, appartenance périmètre | « Sélectionnez une année scolaire valide » | school.programs.create | Rattachement à l'année | audit_logs |
+| E3 | matiere_id | Matière | Sélecteur | UUID | Oui | — | Matières de l'établissement (school_subjects) | — | Toujours | Oui | niveau_id | Une matière ne peut pas être ajoutée deux fois au même programme | Vérifier unicité dans le programme | Requis, existence | Existence, non-doublon dans le programme | « Cette matière est déjà dans le programme » / « Sélectionnez une matière valide » | school.programs.create | Composition du programme | audit_logs |
+| E4 | volume_horaire | Volume horaire hebdomadaire | Décimal | 0.5-20.0, 1 décimale | Oui | 3.0 | — | 0.5-20.0, 1 décimale | Toujours | Oui | matiere_id | — | Le volume horaire doit être cohérent avec le coefficient | Requis, format décimal, bornes | Cohérence avec coefficient | « Le volume horaire doit être compris entre 0,5 et 20,0 » | school.programs.update | Volume horaire de la matière | audit_logs |
+| E5 | coefficient | Coefficient de notation | Décimal | 0.5-10.0, 1 décimale | Oui | 1.0 | — | 0.5-10.0, 1 décimale | Toujours | Oui | matiere_id | — | Le coefficient doit être positif et cohérent avec la matière | Requis, format décimal, bornes | Cohérence avec matière | « Le coefficient doit être compris entre 0,5 et 10,0 » | school.programs.update | Pondération de la matière | audit_logs |
+| E6 | note_maximale | Note maximale | Décimal | 1-100, 0 décimales | Oui | 20 | — | 1-100, entier | Toujours | Oui | coefficient | — | La note maximale doit être cohérente avec le barème de l'établissement | Requis, format entier, bornes | Cohérence avec barème | « La note maximale doit être comprise entre 1 et 100 » | school.programs.update | Barème de la matière | audit_logs |
+Préconditions : rôle owner, director ou pedagogic_director, module M03 actif, année scolaire et matières existantes. Effets : ajout ou modification d'une matière dans le programme du niveau pour l'année scolaire, rechargement de la liste. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_subjects`** (sous-module PED-CUR-01)
@@ -13195,26 +13335,49 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module PED-C
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `school_subjects` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-004-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-004-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Programmes scolaires (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Code
-│ Nom
-│ Catégorie
-│ Coefficient
-│ Statut
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Ajouter une matière au programme                      [×]                       │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Niveau *                ▼ 6e                                                    │
+│ Année scolaire *        ▼ 2026-2027                                             │
+│ Matière *               ▼ Mathématiques                                        │
+│ Volume horaire (h) *    [3,0]                                                  │
+│ Coefficient *           [3,0]                                                  │
+│ Note maximale *         [20]                                                   │
+│                                                                                 │
+│ [Annuler]                    [Ajouter au programme]                            │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Code; Nom; Catégorie; Coefficient; Statut), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Ajouter au programme  [×]   │
+├─────────────────────────────┤
+│ Niveau *                  │
+│ ▼ 6e                      │
+│                             │
+│ Année scolaire *          │
+│ ▼ 2026-2027               │
+│                             │
+│ Matière *                 │
+│ ▼ Mathématiques           │
+│                             │
+│ Volume horaire (h) *      │
+│ [3,0]                     │
+│                             │
+│ Coefficient *             │
+│ [3,0]                     │
+│                             │
+│ Note maximale *           │
+│ [20]                      │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Ajouter]     │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Ajouter au programme » (D1) ou « Éditer » (D2). Focus sur « Matière ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications du programme ? ». Validation réussie : fermeture, rechargement liste, nouvelle matière ajoutée au programme, message « Matière ajoutée au programme ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Ajouter au programme » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Niveau → Année → Matière → Volume → Coefficient → Note maximale → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -13339,20 +13502,17 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SCH-005-D03 | Verrouiller | Lock | Ligne | Secondaire | `pedagogic_director`, `director` | `school.evaluations.lock` | Statut != `locked` | Notes saisies | Verrouille toute modification | Recharge liste | `evaluation_id` | Oui | « Évaluation verrouillée » | `EVALUATION_LOCKED` | BP-SCH-005-K04 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-005-FORM-001`** — création/modification dans le périmètre de `evaluations` (sous-module PED-GRD-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Classe | `class_id` | Classe | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir classe | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité evaluations (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-GRD-01 et invariants de l’entité | « Classe : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `evaluations.class_id` |
-| E2 | Matière | `subject_id` | Matière | Select (référentiel du périmètre) | UUID/référentiel | 2 | Saisir matière | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité evaluations (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-GRD-01 et invariants de l’entité | « Matière : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `evaluations.subject_id` |
-| E3 | Enseignant | `teacher_id` | Enseignant | Select (référentiel du périmètre) | UUID/référentiel | 3 | Saisir enseignant | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité evaluations (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-GRD-01 et invariants de l’entité | « Enseignant : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `evaluations.teacher_id` |
-| E4 | Titre | `title` | Titre | Input texte | Texte | 4 | Saisir titre | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité evaluations (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-GRD-01 et invariants de l’entité | « Titre : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `evaluations.title` |
-| E5 | Evaluation Date | `evaluation_date` | Evaluation Date | Date | Texte | 5 | Saisir evaluation Date | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité evaluations (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-GRD-01 et invariants de l’entité | « Evaluation Date : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `evaluations.evaluation_date` |
-| E6 | Barème (note maximale) | `max_score` | Barème (note maximale) | Texte | Texte | 6 | Saisir barème (note maximale) | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité evaluations (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-GRD-01 et invariants de l’entité | « Barème (note maximale) : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `evaluations.max_score` |
-| E7 | Coefficient | `coefficient` | Coefficient | Décimal | Texte | 7 | Saisir coefficient | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité evaluations (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-GRD-01 et invariants de l’entité | « Coefficient : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `evaluations.coefficient` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module PED-GRD-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | titre | Titre de l'évaluation | Texte court | 4-160 caractères | Oui | Vide | — | Longueur min 4, max 160 | Toujours | Oui | — | — | — | Requis, longueur | Existence, longueur | « Le titre de l'évaluation est requis (4 à 160 caractères) » | school.evaluations.create | Création de l'évaluation | audit_logs (school_id, évaluation, acteur, date) |
+| E2 | classe_id | Classe | Sélecteur | UUID | Oui | — | Classes de l'établissement (school_classes) | — | Toujours | Oui | — | — | La classe doit exister et être active | Requis, existence | Existence, appartenance périmètre | « Sélectionnez une classe valide » | school.evaluations.create | Rattachement à la classe | audit_logs |
+| E3 | matiere_id | Matière | Sélecteur | UUID | Oui | — | Matières du programme de la classe (school_subjects) | — | Toujours | Oui | classe_id | — | La matière doit être dans le programme de la classe | Requis, existence | Existence, appartenance au programme | « La matière n'est pas dans le programme de cette classe » | school.evaluations.create | Rattachement à la matière | audit_logs |
+| E4 | type_evaluation | Type d'évaluation | Sélecteur | Enum | Oui | « Contrôle continu » | [Contrôle continu, Devoir surveillé, Examen blanc, Évaluation de compétences] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Requis, valeur autorisée | Valeur autorisée | « Le type d'évaluation n'est pas valide » | school.evaluations.create | Typage de l'évaluation | audit_logs |
+| E5 | date_evaluation | Date de l'évaluation | Date | JJ/MM/AAAA | Oui | Date du jour | — | Date valide, ≥ aujourd'hui | Toujours | Oui | — | — | La date doit être dans une période ouverte | Requis, format date, cohérence | Période ouverte | « La date de l'évaluation est invalide ou hors période » | school.evaluations.create | Planification de l'évaluation | audit_logs |
+| E6 | bareme | Barème (note maximale) | Décimal | 1-100, entier | Oui | 20 | — | 1-100, entier | Toujours | Oui | — | — | La note maximale doit être cohérente avec le programme | Requis, format entier, bornes | Cohérence avec programme | « Le barème doit être compris entre 1 et 100 » | school.evaluations.create | Barème de l'évaluation | audit_logs |
+| E7 | coefficient | Coefficient | Décimal | 0.5-10.0, 1 décimale | Oui | 1.0 | — | 0.5-10.0, 1 décimale | Toujours | Oui | matiere_id | — | Le coefficient doit être cohérent avec le programme de la classe | Requis, format décimal, bornes | Cohérence avec programme | « Le coefficient doit être compris entre 0,5 et 10,0 » | school.evaluations.create | Pondération de l'évaluation | audit_logs |
+| E8 | statut | Statut de l'évaluation | Lecture seule | Enum | Oui | « Brouillon » | [Brouillon, Planifiée, En cours, Verrouillée, Publiée] | Valeurs de l'énumération | Toujours | Non (déterminé par le serveur) | — | — | — | Lecture seule | Règle de transition serveur | — | school.evaluations.read | Affichage du statut | audit_logs (changement de statut) |
+Préconditions : rôle owner, director, pedagogic_director ou teacher (ses classes), module M03 actif, classe et matière existantes, période ouverte. Effets : création de l'évaluation en statut « Brouillon » ou « Planifiée », saisie des notes possible, verrouillage et publication possibles après saisie complète. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `evaluations`** (sous-module PED-GRD-01)
@@ -13377,26 +13537,60 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module PED-G
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `evaluations` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-005-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-005-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Évaluations (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Classe
-│ Matière
-│ Enseignant
-│ Titre
-│ Evaluation Date
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Nouvelle évaluation                                 [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Titre de l'évaluation * [____________________________________________________]  │
+│ Erreur : « Le titre de l'évaluation est requis (4 à 160 caractères) »           │
+│                                                                                 │
+│ Classe *                ▼ 6e A                                                  │
+│ Matière *               ▼ Mathématiques                                        │
+│ Type d'évaluation *     ▼ Contrôle continu                                     │
+│ Date de l'évaluation *  [01/09/2026]                                          │
+│ Barème *                [20]                                                   │
+│ Coefficient *           [3,0]                                                  │
+│ Statut                  Brouillon (calculé par le serveur)                    │
+│                                                                                 │
+│ [Annuler]                    [Créer l'évaluation]                              │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Classe; Matière; Enseignant; Titre; Evaluation Date), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Nouvelle évaluation   [×]   │
+├─────────────────────────────┤
+│ Titre de l'évaluation *   │
+│ [_______________________]   │
+│ « Le titre est requis »   │
+│                             │
+│ Classe *                  │
+│ ▼ 6e A                    │
+│                             │
+│ Matière *                 │
+│ ▼ Mathématiques           │
+│                             │
+│ Type d'évaluation *       │
+│ ▼ Contrôle continu       │
+│                             │
+│ Date de l'évaluation *    │
+│ [01/09/2026               ] │
+│                             │
+│ Barème *                  │
+│ [20]                      │
+│                             │
+│ Coefficient *             │
+│ [3,0]                     │
+│                             │
+│ Statut                    │
+│ Brouillon (serveur)       │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Créer]       │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Nouvelle évaluation » (D1). Focus sur « Titre de l'évaluation ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de l'évaluation ? ». Validation réussie : fermeture, rechargement liste, nouvelle évaluation en tête, message « Évaluation créée ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Créer l'évaluation » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Titre → Classe → Matière → Type → Date → Barème → Coefficient → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -13519,20 +13713,18 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SCH-006-D01 | + Nouvel examen | Plus | Haut droite | Primaire | `pedagogic_director`, `director` | `school.exams.create` | Permission création | Session ouverte | Ouvre modale G1 | Modale `BP-SCH-006-MODAL-001` | Aucune | Non | « Examen planifié » / « Conflit de salle » | `EXAM_CREATED` | BP-SCH-006-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-006-FORM-001`** — création/modification dans le périmètre de `evaluations` (sous-module PED-EXM-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Classe | `class_id` | Classe | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir classe | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité evaluations (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-EXM-01 et invariants de l’entité | « Classe : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `evaluations.class_id` |
-| E2 | Matière | `subject_id` | Matière | Select (référentiel du périmètre) | UUID/référentiel | 2 | Saisir matière | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité evaluations (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-EXM-01 et invariants de l’entité | « Matière : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `evaluations.subject_id` |
-| E3 | Enseignant | `teacher_id` | Enseignant | Select (référentiel du périmètre) | UUID/référentiel | 3 | Saisir enseignant | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité evaluations (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-EXM-01 et invariants de l’entité | « Enseignant : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `evaluations.teacher_id` |
-| E4 | Titre | `title` | Titre | Input texte | Texte | 4 | Saisir titre | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité evaluations (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-EXM-01 et invariants de l’entité | « Titre : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `evaluations.title` |
-| E5 | Evaluation Date | `evaluation_date` | Evaluation Date | Date | Texte | 5 | Saisir evaluation Date | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité evaluations (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-EXM-01 et invariants de l’entité | « Evaluation Date : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `evaluations.evaluation_date` |
-| E6 | Barème (note maximale) | `max_score` | Barème (note maximale) | Texte | Texte | 6 | Saisir barème (note maximale) | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité evaluations (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-EXM-01 et invariants de l’entité | « Barème (note maximale) : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `evaluations.max_score` |
-| E7 | Coefficient | `coefficient` | Coefficient | Décimal | Texte | 7 | Saisir coefficient | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité evaluations (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-EXM-01 et invariants de l’entité | « Coefficient : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `evaluations.coefficient` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module PED-EXM-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | titre | Titre de l'examen | Texte court | 4-160 caractères | Oui | Vide | — | Longueur min 4, max 160 | Toujours | Oui | — | — | — | Requis, longueur | Existence, longueur | « Le titre de l'examen est requis (4 à 160 caractères) » | school.exams.create | Création de l'examen | audit_logs (school_id, examen, acteur, date) |
+| E2 | session | Session d'examen | Sélecteur | Enum | Oui | « Session 1 » | [Session 1, Session 2, Rattrapage] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Requis, valeur autorisée | Valeur autorisée | « La session d'examen n'est pas valide » | school.exams.create | Session de l'examen | audit_logs |
+| E3 | classe_id | Classe | Sélecteur | UUID | Oui | — | Classes de l'établissement (school_classes) | — | Toujours | Oui | — | — | La classe doit exister et être active | Requis, existence | Existence, appartenance périmètre | « Sélectionnez une classe valide » | school.exams.create | Rattachement à la classe | audit_logs |
+| E4 | matiere_id | Matière | Sélecteur | UUID | Oui | — | Matières du programme de la classe (school_subjects) | — | Toujours | Oui | classe_id | — | La matière doit être dans le programme de la classe | Requis, existence | Existence, appartenance au programme | « La matière n'est pas dans le programme de cette classe » | school.exams.create | Rattachement à la matière | audit_logs |
+| E5 | date_examen | Date de l'examen | Date | JJ/MM/AAAA | Oui | — | — | Date valide, ≥ aujourd'hui | Toujours | Oui | session | — | La date doit être dans la session | Requis, format date, cohérence | Session ouverte | « La date de l'examen est invalide ou hors session » | school.exams.create | Planification de l'examen | audit_logs |
+| E6 | heure_debut | Heure de début | Heure | HH:MM | Oui | 08:00 | — | Format HH:MM, 00:00-23:59 | Toujours | Oui | date_examen | — | L'heure de début doit précéder l'heure de fin | Requis, format heure | Cohérence avec heure de fin | « L'heure de début est invalide » | school.exams.create | Horaire de l'examen | audit_logs |
+| E7 | heure_fin | Heure de fin | Heure | HH:MM | Oui | 10:00 | — | Format HH:MM, 00:00-23:59 | Toujours | Oui | heure_debut | — | L'heure de fin doit suivre l'heure de début | Requis, format heure, cohérence | Cohérence avec heure de début | « L'heure de fin précède l'heure de début » | school.exams.create | Durée de l'examen | audit_logs |
+| E8 | salle_id | Salle | Sélecteur | UUID | Non | — | Salles de l'établissement (school_assets_facilities) | — | Toujours | Oui | date_examen | — | La salle doit être disponible à cet horaire | Requis si renseigné | Disponibilité salle | « Cette salle est déjà occupée à cet horaire » | school.exams.create | Affectation de la salle | audit_logs |
+| E9 | surveillants | Surveillants | Multi-sélection | Liste d'UUID | Non | — | Enseignants de l'établissement (teaching_assignments) | — | Toujours | Oui | — | — | Les surveillants doivent être disponibles à cet horaire | Requis si renseigné | Disponibilité surveillants | « Un surveillant est déjà affecté à un autre examen à cet horaire » | school.exams.create | Affectation des surveillants | audit_logs |
+Préconditions : rôle owner, director ou pedagogic_director, module M03 actif, session ouverte. Effets : création de l'examen, affectation de la salle et des surveillants, vérification des conflits (salle occupée, surveillant occupé, classe occupée). Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `evaluations`** (sous-module PED-EXM-01)
@@ -13557,26 +13749,65 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module PED-E
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `evaluations` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-006-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-006-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Examens (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Classe
-│ Matière
-│ Enseignant
-│ Titre
-│ Evaluation Date
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Nouvel examen                                       [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Titre de l'examen *     [____________________________________________________]  │
+│ Erreur : « Le titre de l'examen est requis (4 à 160 caractères) »               │
+│                                                                                 │
+│ Session *               ▼ Session 1                                             │
+│ Classe *                ▼ 6e A                                                  │
+│ Matière *               ▼ Mathématiques                                        │
+│ Date de l'examen *      [01/09/2026]                                          │
+│ Heure de début *        [08:00]                                                │
+│ Heure de fin *          [10:00]                                                │
+│ Salle                   ▼ Salle 12                                              │
+│ Surveillants            [x] M. Dupont  [x] Mme Durand                          │
+│                                                                                 │
+│ [Annuler]                    [Créer l'examen]                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Classe; Matière; Enseignant; Titre; Evaluation Date), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Nouvel examen         [×]   │
+├─────────────────────────────┤
+│ Titre de l'examen *       │
+│ [_______________________]   │
+│ « Le titre est requis »   │
+│                             │
+│ Session *                 │
+│ ▼ Session 1               │
+│                             │
+│ Classe *                  │
+│ ▼ 6e A                    │
+│                             │
+│ Matière *                 │
+│ ▼ Mathématiques           │
+│                             │
+│ Date de l'examen *        │
+│ [01/09/2026               ] │
+│                             │
+│ Heure de début *          │
+│ [08:00]                   │
+│                             │
+│ Heure de fin *            │
+│ [10:00]                   │
+│                             │
+│ Salle                     │
+│ ▼ Salle 12                │
+│                             │
+│ Surveillants              │
+│ [x] M. Dupont             │
+│ [x] Mme Durand            │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Créer]       │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Nouvel examen » (D1). Focus sur « Titre de l'examen ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de l'examen ? ». Validation réussie : fermeture, rechargement liste, nouvel examen en tête, message « Examen créé ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Créer l'examen » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Titre → Session → Classe → Matière → Date → Heures → Salle → Surveillants → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -13700,20 +13931,17 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SCH-007-D02 | Publier l'emploi | Send | Haut droite | Secondaire | `pedagogic_director`, `director` | `school.timetable.publish` | Brouillon non publié | >= 1 créneau | Rend visible aux enseignants/parents/élèves | Recharge grille | `class_id` | Oui | « Emploi du temps publié » | `TIMETABLE_PUBLISHED` | BP-SCH-007-K03 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-007-FORM-001`** — création/modification dans le périmètre de `timetable_slots` (sous-module PED-TIM-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Classe | `class_id` | Classe | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir classe | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité timetable_slots (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-TIM-01 et invariants de l’entité | « Classe : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `timetable_slots.class_id` |
-| E2 | Matière | `subject_id` | Matière | Select (référentiel du périmètre) | UUID/référentiel | 2 | Saisir matière | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité timetable_slots (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-TIM-01 et invariants de l’entité | « Matière : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `timetable_slots.subject_id` |
-| E3 | Enseignant | `teacher_id` | Enseignant | Select (référentiel du périmètre) | UUID/référentiel | 3 | Saisir enseignant | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité timetable_slots (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-TIM-01 et invariants de l’entité | « Enseignant : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `timetable_slots.teacher_id` |
-| E4 | Jour de semaine | `weekday` | Jour de semaine | Texte | Texte | 4 | Saisir jour de semaine | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité timetable_slots (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-TIM-01 et invariants de l’entité | « Jour de semaine : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `timetable_slots.weekday` |
-| E5 | Heure de début | `starts_at` | Heure de début | Date-heure | Texte | 5 | Saisir heure de début | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité timetable_slots (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-TIM-01 et invariants de l’entité | « Heure de début : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `timetable_slots.starts_at` |
-| E6 | Heure de fin | `ends_at` | Heure de fin | Date-heure | Texte | 6 | Saisir heure de fin | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité timetable_slots (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-TIM-01 et invariants de l’entité | « Heure de fin : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `timetable_slots.ends_at` |
-| E7 | Salle | `room` | Salle | Texte | Texte | 7 | Saisir salle | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité timetable_slots (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-TIM-01 et invariants de l’entité | « Salle : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `timetable_slots.room` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module PED-TIM-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | classe_id | Classe | Sélecteur | UUID | Oui | Classe du contexte | Classes de l'établissement (school_classes) | — | Toujours | Oui | — | — | La classe doit exister et être active | Requis, existence | Existence, appartenance périmètre | « Sélectionnez une classe valide » | school.timetable.create | Rattachement du créneau à la classe | audit_logs (school_id, créneau, acteur, date) |
+| E2 | matiere_id | Matière | Sélecteur | UUID | Oui | — | Matières du programme de la classe (school_subjects) | — | Toujours | Oui | classe_id | — | La matière doit être dans le programme de la classe | Requis, existence | Existence, appartenance au programme | « La matière n'est pas dans le programme de cette classe » | school.timetable.create | Rattachement à la matière | audit_logs |
+| E3 | enseignant_id | Enseignant | Sélecteur | UUID | Oui | — | Enseignants affectés à la matière (teaching_assignments) | — | Toujours | Oui | matiere_id | — | L'enseignant doit être affecté à cette matière | Requis, existence | Appartenance à la matière | « Cet enseignant n'est pas affecté à cette matière » | school.timetable.create | Affectation de l'enseignant | audit_logs |
+| E4 | salle_id | Salle | Sélecteur | UUID | Non | — | Salles de l'établissement (school_assets_facilities) | — | Toujours | Oui | — | — | La salle doit être disponible à ce créneau | Requis si renseigné | Disponibilité salle | « Cette salle est déjà occupée à ce créneau » | school.timetable.create | Affectation de la salle | audit_logs |
+| E5 | jour | Jour de la semaine | Sélecteur | Enum | Oui | « Lundi » | [Lundi, Mardi, Mercredi, Jeudi, Vendredi, Samedi] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Requis, valeur autorisée | Valeur autorisée | « Le jour sélectionné n'est pas valide » | school.timetable.create | Jour du créneau | audit_logs |
+| E6 | heure_debut | Heure de début | Heure | HH:MM | Oui | 08:00 | — | Format HH:MM, 08:00-18:00 | Toujours | Oui | jour | — | L'heure de début doit précéder l'heure de fin | Requis, format heure | Cohérence avec heure de fin | « L'heure de début est invalide » | school.timetable.create | Horaire du créneau | audit_logs |
+| E7 | heure_fin | Heure de fin | Heure | HH:MM | Oui | 09:00 | — | Format HH:MM, 08:00-18:00 | Toujours | Oui | heure_debut | — | L'heure de fin doit suivre l'heure de début | Requis, format heure, cohérence | Cohérence avec heure de début | « L'heure de fin précède l'heure de début » | school.timetable.create | Durée du créneau | audit_logs |
+| E8 | statut | Statut du créneau | Lecture seule | Enum | Oui | « Brouillon » | [Brouillon, Publié, Archivé] | Valeurs de l'énumération | Toujours | Non (déterminé par le serveur) | — | — | — | Lecture seule | Règle de transition serveur | — | school.timetable.read | Affichage du statut | audit_logs (changement de statut) |
+Préconditions : rôle owner, director, pedagogic_director ou school_admin, module M03 actif, classe et matière existantes. Effets : création du créneau en statut « Brouillon », vérification des conflits (enseignant occupé, salle occupée, classe occupée), publication possible après vérification. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `timetable_slots`** (sous-module PED-TIM-01)
@@ -13738,26 +13966,60 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module PED-T
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `timetable_slots` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-007-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-007-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Emplois du temps (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Classe
-│ Matière
-│ Enseignant
-│ Jour de semaine
-│ Heure de début
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Ajouter un créneau                                  [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Classe *                ▼ 6e A                                                  │
+│ Matière *               ▼ Mathématiques                                        │
+│ Enseignant *            ▼ M. Dupont                                            │
+│ Salle                   ▼ Salle 12                                              │
+│ Jour *                  ▼ Lundi                                                 │
+│ Heure de début *        [08:00]                                                │
+│ Heure de fin *          [09:00]                                                │
+│ Erreur : « Conflit d'emploi du temps avec la classe 6e A »                     │
+│ Statut                  Brouillon (calculé par le serveur)                    │
+│                                                                                 │
+│ [Annuler]                    [Ajouter le créneau]                              │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Classe; Matière; Enseignant; Jour de semaine; Heure de début), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Ajouter un créneau    [×]   │
+├─────────────────────────────┤
+│ Classe *                  │
+│ ▼ 6e A                    │
+│                             │
+│ Matière *                 │
+│ ▼ Mathématiques           │
+│                             │
+│ Enseignant *              │
+│ ▼ M. Dupont               │
+│                             │
+│ Salle                     │
+│ ▼ Salle 12                │
+│                             │
+│ Jour *                    │
+│ ▼ Lundi                   │
+│                             │
+│ Heure de début *          │
+│ [08:00]                   │
+│                             │
+│ Heure de fin *            │
+│ [09:00]                   │
+│                             │
+│ « Conflit d'emploi du temps avec la classe 6e A » │
+│                             │
+│ Statut                    │
+│ Brouillon (serveur)       │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Ajouter]     │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Ajouter créneau » (D1). Focus sur « Matière ». Fermeture normale : [X] ou « Annuler » → retour à la grille sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications du créneau ? ». Validation réussie : fermeture, rechargement grille, nouveau créneau affiché, message « Créneau ajouté ». Validation échouée : modale ouverte, erreurs sous champs (dont conflit d'emploi du temps), saisie conservée. Chargement : « Ajouter le créneau » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Classe → Matière → Enseignant → Salle → Jour → Heures → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -13881,18 +14143,14 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SCH-008-D02 | Clôturer | Lock | Ligne | Danger | `owner`, `director` | `school.years.close` | Statut `active` | Année active | Verrouille l'année en lecture seule | Recharge liste | `year_id` | Oui | « Année clôturée » | `SCHOOL_YEAR_CLOSED` | BP-SCH-008-K03 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-008-FORM-001`** — création/modification dans le périmètre de `academic_years` (sous-module PED-CLS-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Libellé | `label` | Libellé | Input texte | Texte | 1 | Saisir libellé | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité academic_years (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CLS-01 et invariants de l’entité | « Libellé : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `academic_years.label` |
-| E2 | Date de début | `starts_on` | Date de début | Texte | Texte | 2 | Saisir date de début | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité academic_years (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CLS-01 et invariants de l’entité | « Date de début : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `academic_years.starts_on` |
-| E3 | Date de fin | `ends_on` | Date de fin | Texte | Texte | 3 | Saisir date de fin | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité academic_years (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CLS-01 et invariants de l’entité | « Date de fin : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `academic_years.ends_on` |
-| E4 | Statut | `status` | Statut | Select | Texte | 4 | Saisir statut | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité academic_years (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CLS-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `academic_years.status` |
-| E5 | Is Current | `is_current` | Is Current | Texte | Texte | 5 | Saisir is Current | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité academic_years (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CLS-01 et invariants de l’entité | « Is Current : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `academic_years.is_current` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module PED-CLS-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | libelle | Libellé de l'année scolaire | Texte court | format AAAA-AAAA | Oui | Vide | — | Format AAAA-AAAA (ex. 2026-2027) | Toujours | Oui | — | Libellé unique par établissement | Vérifier unicité et cohérence des années | Requis, format | Existence, unicité, cohérence années | « Le libellé doit être au format AAAA-AAAA (ex. 2026-2027) » / « Cette année scolaire existe déjà » | school.years.create | Création de l'année scolaire | audit_logs (school_id, année, acteur, date) |
+| E2 | date_debut | Date de début | Date | JJ/MM/AAAA | Oui | 01/09 de l'année de début | — | Date valide | Toujours | Oui | libelle | — | date_debut < date_fin | Requis, format date, cohérence | Cohérence avec date de fin | « La date de début est invalide » / « La date de début doit précéder la date de fin » | school.years.create | Définition de la période | audit_logs |
+| E3 | date_fin | Date de fin | Date | JJ/MM/AAAA | Oui | 31/08 de l'année de fin | — | Date valide, > date_debut | Toujours | Oui | date_debut | — | date_fin > date_debut | Requis, format date, cohérence | Cohérence avec date de début | « La date de fin précède le début » | school.years.create | Fin de période | audit_logs |
+| E4 | statut | Statut de l'année | Sélecteur | Enum | Oui | « Brouillon » | [Brouillon, Active, Clôturée, Archivée] | Valeurs de l'énumération | Toujours | Oui | — | Une seule année « Active » par établissement | Vérifier unicité du statut actif | Requis, valeur autorisée | Règle de transition, unicité active | « Ce changement de statut n'est pas autorisé » / « Une autre année est déjà active » | school.years.activate | Activation de l'année | audit_logs (ancien → nouveau statut) |
+| E5 | periodes | Périodes (semestres/trimestres) | Multi-champs | Liste de périodes | Non | 2 semestres par défaut | [Semestre 1, Semestre 2, Trimestre 1, Trimestre 2, Trimestre 3] | Au moins 1 période | Toujours | Oui | date_debut, date_fin | — | Les périodes doivent couvrir l'année sans chevauchement | Requis si au moins 1 | Cohérence des dates de périodes | « Les périodes ne couvrent pas l'année scolaire complète » | school.years.update | Configuration des périodes | audit_logs |
+Préconditions : rôle owner ou director, module M03 actif. Effets : création de l'année scolaire avec ses périodes, activation possible (désactive automatiquement l'année précédente), clôture possible (verrouille en lecture seule). Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `academic_years`** (sous-module PED-CLS-01)
@@ -13917,26 +14175,49 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module PED-C
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `academic_years` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-008-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-008-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Années scolaires (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Libellé
-│ Date de début
-│ Date de fin
-│ Statut
-│ Is Current
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Nouvelle année scolaire                             [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Libellé de l'année *    [2026-2027____________________________________________]│
+│ Erreur : « Le libellé doit être au format AAAA-AAAA »                           │
+│                                                                                 │
+│ Date de début *         [01/09/2026]                                          │
+│ Date de fin *           [31/08/2027]                                          │
+│ Statut *                ▼ Brouillon                                            │
+│ Périodes                [x] Semestre 1  [x] Semestre 2                          │
+│                                                                                 │
+│ [Annuler]                    [Créer l'année scolaire]                          │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Libellé; Date de début; Date de fin; Statut; Is Current), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Nouvelle année        [×]   │
+├─────────────────────────────┤
+│ Libellé de l'année *      │
+│ [2026-2027                ] │
+│ « Le format est invalide »│
+│                             │
+│ Date de début *           │
+│ [01/09/2026               ] │
+│                             │
+│ Date de fin *             │
+│ [31/08/2027               ] │
+│                             │
+│ Statut *                  │
+│ ▼ Brouillon               │
+│                             │
+│ Périodes                  │
+│ [x] Semestre 1            │
+│ [x] Semestre 2            │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Créer]       │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Nouvelle année » (D1). Focus sur « Libellé de l'année ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de l'année scolaire ? ». Validation réussie : fermeture, rechargement liste, nouvelle année en tête, message « Année scolaire créée ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Créer l'année scolaire » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Libellé → Dates → Statut → Périodes → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -14058,17 +14339,15 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SCH-009-D01 | + Nouvelle compétence | Plus | Haut droite | Primaire | `pedagogic_director`, `director` | `school.competencies.create` | Permission création | Toujours | Ouvre modale G1 | Modale `BP-SCH-009-MODAL-001` | Aucune | Non | « Compétence créée » | `COMPETENCY_CREATED` | BP-SCH-009-K01 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-009-FORM-001`** — création/modification dans le périmètre de `competencies` (sous-module PED-CMP-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Matière | `subject_id` | Matière | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir matière | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité competencies (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CMP-01 et invariants de l’entité | « Matière : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `competencies.subject_id` |
-| E2 | Code | `code` | Code | Texte court | Texte | 2 | Saisir code | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité competencies (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CMP-01 et invariants de l’entité | « Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `competencies.code` |
-| E3 | Libellé | `label` | Libellé | Input texte | Texte | 3 | Saisir libellé | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité competencies (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CMP-01 et invariants de l’entité | « Libellé : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `competencies.label` |
-| E4 | Level Scale | `level_scale` | Level Scale | Texte | Texte | 4 | Saisir level Scale | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité competencies (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-CMP-01 et invariants de l’entité | « Level Scale : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `competencies.level_scale` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module PED-CMP-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | nom_competence | Nom de la compétence | Texte court | 4-160 caractères | Oui | Vide | — | Longueur min 4, max 160 | Toujours | Oui | — | Nom unique par matière et niveau | Vérifier unicité | Requis, longueur | Existence, unicité par matière et niveau | « Ce nom de compétence existe déjà pour cette matière et ce niveau » / « Le nom de la compétence est requis (4 à 160 caractères) » | school.competencies.create | Création de la compétence | audit_logs (school_id, compétence, acteur, date) |
+| E2 | matiere_id | Matière | Sélecteur | UUID | Oui | — | Matières de l'établissement (school_subjects) | — | Toujours | Oui | — | — | La matière doit exister | Requis, existence | Existence, appartenance périmètre | « Sélectionnez une matière valide » | school.competencies.create | Rattachement à la matière | audit_logs |
+| E3 | niveau_id | Niveau | Sélecteur | UUID | Oui | — | Niveaux de l'établissement (school_levels) | — | Toujours | Oui | matiere_id | — | Le niveau doit exister | Requis, existence | Existence, appartenance périmètre | « Sélectionnez un niveau valide » | school.competencies.create | Rattachement au niveau | audit_logs |
+| E4 | categorie | Catégorie de la compétence | Sélecteur | Enum | Oui | « Savoir-faire » | [Savoir, Savoir-faire, Savoir-être] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Requis, valeur autorisée | Valeur autorisée | « La catégorie sélectionnée n'est pas valide » | school.competencies.create | Classification de la compétence | audit_logs |
+| E5 | description | Description de la compétence | Zone de texte | 0-1000 caractères | Non | Vide | — | Longueur max 1000 | Toujours | Oui | — | — | — | Longueur | Longueur | « La description dépasse 1000 caractères » | school.competencies.update | Enrichissement de la compétence | audit_logs |
+| E6 | actif | Compétence active | Case à cocher | Booléen | Oui | true | [true, false] | — | Toujours | Oui | — | — | — | Requis | Valeur booléenne | — | school.competencies.update | Activation/désactivation | audit_logs (changement d'état) |
+Préconditions : rôle owner, director, pedagogic_director ou teacher, module M03 actif, matière et niveau existants. Effets : création ou modification de la compétence, utilisation possible dans les livrets scolaires. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `competencies`** (sous-module PED-CMP-01)
@@ -14093,25 +14372,52 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module PED-C
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `competencies` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-009-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-009-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Compétences (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Matière
-│ Code
-│ Libellé
-│ Level Scale
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Nouvelle compétence                                 [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Nom de la compétence *  [____________________________________________________]  │
+│ Erreur : « Ce nom de compétence existe déjà pour cette matière et ce niveau »   │
+│                                                                                 │
+│ Matière *               ▼ Mathématiques                                        │
+│ Niveau *                ▼ 6e                                                    │
+│ Catégorie *             ▼ Savoir-faire                                         │
+│ Description             [____________________________________________________]│
+│ Compétence active       [x] Oui                                               │
+│                                                                                 │
+│ [Annuler]                    [Créer la compétence]                             │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Matière; Code; Libellé; Level Scale), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Nouvelle compétence   [×]   │
+├─────────────────────────────┤
+│ Nom de la compétence *    │
+│ [_______________________]   │
+│ « Ce nom existe déjà »    │
+│                             │
+│ Matière *                 │
+│ ▼ Mathématiques           │
+│                             │
+│ Niveau *                  │
+│ ▼ 6e                      │
+│                             │
+│ Catégorie *               │
+│ ▼ Savoir-faire           │
+│                             │
+│ Description               │
+│ [_______________________]   │
+│                             │
+│ Compétence active         │
+│ [x] Oui                   │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Créer]       │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Nouvelle compétence » (D1). Focus sur « Nom de la compétence ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de la compétence ? ». Validation réussie : fermeture, rechargement liste, nouvelle compétence en tête, message « Compétence créée ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Créer la compétence » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Nom → Matière → Niveau → Catégorie → Description → Actif → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -14235,18 +14541,18 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SCH-010-D02 | Convertir | UserCheck | Ligne | Primaire | `admissions`, `director`, `owner` | `school.admissions.convert` | Statut `accepted` | Non déjà converti | Exécute RPC `convert_admission` | `/school/students` | `admission_id` | Oui | « Élève inscrit » | `ADMISSION_CONVERTED` | BP-SCH-010-K03 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-010-FORM-001`** — création/modification dans le périmètre de `admissions_applications` (sous-module PED-ADM-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Élève | `student_id` | Élève | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir élève | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité admissions_applications (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ADM-01 et invariants de l’entité | « Élève : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `admissions_applications.student_id` |
-| E2 | Requested Class Id | `requested_class_id` | Requested Class Id | Select (référentiel du périmètre) | UUID/référentiel | 2 | Saisir requested Class Id | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité admissions_applications (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ADM-01 et invariants de l’entité | « Requested Class Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `admissions_applications.requested_class_id` |
-| E3 | Statut | `status` | Statut | Select | Texte | 3 | Saisir statut | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité admissions_applications (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ADM-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `admissions_applications.status` |
-| E4 | Decision By | `decision_by` | Decision By | Texte | Texte | 4 | Saisir decision By | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité admissions_applications (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ADM-01 et invariants de l’entité | « Decision By : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `admissions_applications.decision_by` |
-| E5 | Decision Reason | `decision_reason` | Decision Reason | Texte | Texte | 5 | Saisir decision Reason | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité admissions_applications (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ADM-01 et invariants de l’entité | « Decision Reason : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `admissions_applications.decision_reason` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module PED-ADM-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | nom_eleve | Nom de l'élève | Texte court | 2-120 caractères | Oui | Vide | — | Longueur min 2, max 120 | Toujours | Oui | — | — | — | Requis, longueur | Existence, cohérence | « Le nom de l'élève est requis (2 à 120 caractères) » | school.admissions.create | Identification du candidat | audit_logs (school_id, candidature, acteur, date) |
+| E2 | prenom_eleve | Prénom de l'élève | Texte court | 2-120 caractères | Oui | Vide | — | Longueur min 2, max 120 | Toujours | Oui | nom_eleve | — | — | Requis, longueur | Existence, cohérence | « Le prénom de l'élève est requis (2 à 120 caractères) » | school.admissions.create | Identification du candidat | audit_logs |
+| E3 | date_naissance | Date de naissance | Date | JJ/MM/AAAA | Oui | — | — | Date valide, < aujourd'hui | Toujours | Oui | — | — | L'élève doit avoir l'âge requis pour le niveau demandé | Requis, format date, cohérence | Cohérence avec niveau | « La date de naissance est invalide » / « L'âge de l'élève ne correspond pas au niveau demandé » | school.admissions.create | Vérification de l'éligibilité | audit_logs |
+| E4 | niveau_demande_id | Niveau demandé | Sélecteur | UUID | Oui | — | Niveaux de l'établissement (school_levels) | — | Toujours | Oui | — | — | Le niveau doit exister | Requis, existence | Existence, appartenance périmètre | « Sélectionnez un niveau valide » | school.admissions.create | Niveau demandé | audit_logs |
+| E5 | annee_scolaire_id | Année scolaire | Sélecteur | UUID | Oui | Année courante | Années scolaires ouvertes (academic_years) | — | Toujours | Non (verrouillée après création) | niveau_demande_id | — | L'année scolaire doit être ouverte | Requis, existence | Existence, ouverte | « Sélectionnez une année scolaire ouverte » | school.admissions.create | Rattachement à l'année | audit_logs |
+| E6 | nom_parent | Nom du parent/tuteur | Texte court | 2-120 caractères | Oui | Vide | — | Longueur min 2, max 120 | Toujours | Oui | — | — | — | Requis, longueur | Existence, cohérence | « Le nom du parent est requis (2 à 120 caractères) » | school.admissions.create | Identification du tuteur | audit_logs |
+| E7 | email_parent | Email du parent | Email | format email | Oui | Vide | — | Format email, max 254 | Toujours | Oui | — | — | — | Requis, format email | Existence, format | « L'email du parent est invalide » | school.admissions.create | Contact du tuteur | audit_logs |
+| E8 | telephone_parent | Téléphone du parent | Téléphone | format E.164 | Non | Vide | — | Format E.164, max 20 | Toujours | Oui | — | — | — | Format téléphone | Format | « Le numéro de téléphone est invalide » | school.admissions.create | Contact du tuteur | audit_logs |
+| E9 | statut | Statut du dossier | Lecture seule | Enum | Oui | « Candidat » | [Candidat, Dossier complet, Examen, Accepté, Refusé, Converti] | Valeurs de l'énumération | Toujours | Non (déterminé par le serveur) | — | — | — | Lecture seule | Règle de transition serveur | — | school.admissions.read | Affichage du statut | audit_logs (changement de statut) |
+Préconditions : rôle owner, director, school_admin, admissions ou secretary, module M02 actif, année scolaire ouverte. Effets : création du dossier de candidature avec statut « Candidat », téléversement de pièces justificatives possible, passage à l'examen puis décision (accepté/refusé), conversion en élève si accepté. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `admissions_applications`** (sous-module PED-ADM-01)
@@ -14271,26 +14577,63 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module PED-A
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `admissions_applications` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-010-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-010-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Admissions (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Élève
-│ Requested Class Id
-│ Statut
-│ Decision By
-│ Decision Reason
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Nouveau dossier d'admission                         [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Nom de l'élève *        [____________________________________________________]  │
+│ Erreur : « Le nom de l'élève est requis (2 à 120 caractères) »                  │
+│ Prénom de l'élève *     [____________________________________________________]│
+│ Date de naissance *     [01/01/2015]                                          │
+│ Niveau demandé *        ▼ 6e                                                    │
+│ Année scolaire *        ▼ 2026-2027                                             │
+│ Nom du parent *         [____________________________________________________]│
+│ Email du parent *       [____________________________________________________]│
+│ Téléphone du parent     [+212____________________________]                      │
+│ Statut                  Candidat (calculé par le serveur)                      │
+│                                                                                 │
+│ [Annuler]                    [Créer le dossier]                                │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Élève; Requested Class Id; Statut; Decision By; Decision Reason), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Nouveau dossier       [×]   │
+├─────────────────────────────┤
+│ Nom de l'élève *          │
+│ [_______________________]   │
+│ « Le nom est requis »     │
+│                             │
+│ Prénom de l'élève *       │
+│ [_______________________]   │
+│                             │
+│ Date de naissance *       │
+│ [01/01/2015               ] │
+│                             │
+│ Niveau demandé *          │
+│ ▼ 6e                      │
+│                             │
+│ Année scolaire *          │
+│ ▼ 2026-2027               │
+│                             │
+│ Nom du parent *           │
+│ [_______________________]   │
+│                             │
+│ Email du parent *         │
+│ [_______________________]   │
+│                             │
+│ Téléphone du parent       │
+│ [+212___________________]   │
+│                             │
+│ Statut                    │
+│ Candidat (serveur)        │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Créer]       │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Nouveau dossier » (D1). Focus sur « Nom de l'élève ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications du dossier ? ». Validation réussie : fermeture, rechargement liste, nouveau dossier en tête, message « Dossier d'admission créé ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Créer le dossier » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Nom → Prénom → Date naissance → Niveau → Année → Parent → Email → Téléphone → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -14411,18 +14754,14 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SCH-011-D01 | + Réinscrire | Plus | Haut droite | Primaire | `admissions`, `secretary` | `school.enrollments.create` | Permission création | Année cible ouverte | Ouvre modale G1 | Modale `BP-SCH-011-MODAL-001` | Aucune | Non | « Réinscription enregistrée » | `ENROLLMENT_CREATED` | BP-SCH-011-K01 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-011-FORM-001`** — création/modification dans le périmètre de `admissions_applications` (sous-module PED-ADM-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Élève | `student_id` | Élève | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir élève | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité admissions_applications (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ADM-01 et invariants de l’entité | « Élève : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `admissions_applications.student_id` |
-| E2 | Requested Class Id | `requested_class_id` | Requested Class Id | Select (référentiel du périmètre) | UUID/référentiel | 2 | Saisir requested Class Id | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité admissions_applications (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ADM-01 et invariants de l’entité | « Requested Class Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `admissions_applications.requested_class_id` |
-| E3 | Statut | `status` | Statut | Select | Texte | 3 | Saisir statut | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité admissions_applications (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ADM-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `admissions_applications.status` |
-| E4 | Decision By | `decision_by` | Decision By | Texte | Texte | 4 | Saisir decision By | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité admissions_applications (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ADM-01 et invariants de l’entité | « Decision By : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `admissions_applications.decision_by` |
-| E5 | Decision Reason | `decision_reason` | Decision Reason | Texte | Texte | 5 | Saisir decision Reason | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité admissions_applications (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ADM-01 et invariants de l’entité | « Decision Reason : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `admissions_applications.decision_reason` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module PED-ADM-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | eleve_id | Élève à réinscrire | Sélecteur (recherchable) | UUID | Oui | — | Élèves de l'établissement (students) avec inscription antérieure | — | Toujours | Non (verrouillé après sélection) | — | Un élève ne peut pas être réinscrit deux fois pour la même année | Vérifier non-doublon | Requis, existence | Existence, non-doublon par année | « Cet élève est déjà réinscrit pour cette année scolaire » / « Sélectionnez un élève valide » | school.enrollments.create | Rattachement de l'élève | audit_logs (school_id, élève, année, acteur, date) |
+| E2 | annee_scolaire_id | Année scolaire | Sélecteur | UUID | Oui | Année cible (nouvelle année) | Années scolaires ouvertes (academic_years) | — | Toujours | Non (verrouillée après création) | eleve_id | — | L'année scolaire doit être ouverte et différente de l'année précédente | Requis, existence | Existence, ouverte | « Sélectionnez une année scolaire ouverte » | school.enrollments.create | Rattachement à l'année | audit_logs |
+| E3 | classe_id | Classe d'affectation | Sélecteur | UUID | Oui | — | Classes de l'établissement pour l'année (school_classes) | — | Toujours | Oui | annee_scolaire_id | — | La classe doit exister et avoir de la capacité disponible | Requis, existence | Existence, capacité disponible | « La classe est complète : capacité maximale atteinte » / « Sélectionnez une classe valide » | school.enrollments.create | Affectation à la classe | audit_logs |
+| E4 | date_inscription | Date de réinscription | Date | JJ/MM/AAAA | Oui | Date du jour | — | Date valide, ≤ aujourd'hui | Toujours | Oui | annee_scolaire_id | — | La date doit être dans la période d'inscription de l'année | Requis, format date, cohérence | Période d'inscription | « La date de réinscription est invalide ou hors période » | school.enrollments.create | Datation de la réinscription | audit_logs |
+| E5 | statut | Statut de l'inscription | Lecture seule | Enum | Oui | « Active » | [Active, Suspendue, Terminée, Annulée] | Valeurs de l'énumération | Toujours | Non (déterminé par le serveur) | — | — | — | Lecture seule | Règle de transition serveur | — | school.enrollments.read | Affichage du statut | audit_logs (changement de statut) |
+Préconditions : rôle owner, director, school_admin, admissions ou secretary, module M02 actif, année cible créée et ouverte. Effets : création de la réinscription pour la nouvelle année scolaire, affectation à la classe, rechargement de la liste. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `admissions_applications`** (sous-module PED-ADM-01)
@@ -14447,26 +14786,51 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module PED-A
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `admissions_applications` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-011-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-011-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Réinscriptions (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Élève
-│ Requested Class Id
-│ Statut
-│ Decision By
-│ Decision Reason
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Réinscrire un élève                                 [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Élève à réinscrire *    [Yassine Benali                   v]                  │
+│ Erreur : « Cet élève est déjà réinscrit pour cette année scolaire »             │
+│                                                                                 │
+│ Année scolaire *        ▼ 2027-2028                                             │
+│ Classe d'affectation *  ▼ 5e A                                                  │
+│ Erreur : « La classe est complète : capacité maximale atteinte »                │
+│ Date de réinscription * [17/12/2026]                                          │
+│ Statut                  Active (calculé par le serveur)                        │
+│                                                                                 │
+│ [Annuler]                    [Réinscrire]                                      │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Élève; Requested Class Id; Statut; Decision By; Decision Reason), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Réinscrire un élève   [×]   │
+├─────────────────────────────┤
+│ Élève à réinscrire *      │
+│ [Yassine Benali          ▼] │
+│ « Cet élève est déjà      │
+│   réinscrit »             │
+│                             │
+│ Année scolaire *          │
+│ ▼ 2027-2028               │
+│                             │
+│ Classe d'affectation *    │
+│ ▼ 5e A                    │
+│ « La classe est complète »│
+│                             │
+│ Date de réinscription *   │
+│ [17/12/2026               ] │
+│                             │
+│ Statut                    │
+│ Active (serveur)          │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Réinscrire]  │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Réinscrire » (D1). Focus sur « Élève à réinscrire ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de la réinscription ? ». Validation réussie : fermeture, rechargement liste, nouvelle inscription en tête, message « Élève réinscrit ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Réinscrire » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Élève → Année → Classe → Date → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -14581,19 +14945,17 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SCH-012-D01 | + Enregistrer appel | Plus | Haut droite | Primaire | `owner`, `director`, `surveillant_general`, `surveillant`, `teacher` | `school.attendance.write` | Permission écriture | Toujours | Ouvre saisie appel du jour | Modale G1 | Saisie formulaire | Non | « Enregistrement effectué » | `BP_SCH_012_ACTION` | BP-SCH-012-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-012-FORM-001`** — création/modification dans le périmètre de `attendance_records` (sous-module PED-ATT-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Élève | `student_id` | Élève | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir élève | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité attendance_records (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ATT-01 et invariants de l’entité | « Élève : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `attendance_records.student_id` |
-| E2 | Classe | `class_id` | Classe | Select (référentiel du périmètre) | UUID/référentiel | 2 | Saisir classe | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité attendance_records (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ATT-01 et invariants de l’entité | « Classe : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `attendance_records.class_id` |
-| E3 | Date de présence | `attendance_date` | Date de présence | Date | Texte | 3 | Saisir date de présence | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité attendance_records (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ATT-01 et invariants de l’entité | « Date de présence : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `attendance_records.attendance_date` |
-| E4 | Statut | `status` | Statut | Select | Texte | 4 | Saisir statut | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité attendance_records (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ATT-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `attendance_records.status` |
-| E5 | Statut du justificatif | `justification_status` | Statut du justificatif | Select | Texte | 5 | Saisir statut du justificatif | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité attendance_records (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ATT-01 et invariants de l’entité | « Statut du justificatif : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `attendance_records.justification_status` |
-| E6 | Recorded By | `recorded_by` | Recorded By | Texte | Texte | 6 | Saisir recorded By | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité attendance_records (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ATT-01 et invariants de l’entité | « Recorded By : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `attendance_records.recorded_by` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module PED-ATT-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | classe_id | Classe | Sélecteur | UUID | Oui | Classe du contexte | Classes de l'établissement (school_classes) | — | Toujours | Oui | — | Un appel par classe et séance | Vérifier non-doublon | Requis, existence | Existence, non-doublon par séance | « Un appel a déjà été enregistré pour cette classe et cette séance » / « Sélectionnez une classe valide » | school.attendance.write | Rattachement de l'appel | audit_logs (school_id, classe, séance, acteur, date) |
+| E2 | date_seance | Date de la séance | Date | JJ/MM/AAAA | Oui | — | — | Date valide, ≤ aujourd'hui | Toujours | Oui | classe_id | Un appel par classe et séance | Vérifier non-doublon | Requis, format date, non-doublon | Existence, non-doublon, cohérence | « La date de séance est invalide » / « Un appel a déjà été enregistré pour cette date » | school.attendance.write | Datation de la séance | audit_logs |
+| E3 | type_seance | Type de séance | Sélecteur | Enum | Oui | « Matin » | [Matin, Après-midi, Cours] | Valeurs de l'énumération | Toujours | Oui | classe_id | Un appel par classe et séance | Vérifier non-doublon | Requis, valeur autorisée | Existence, non-doublon, valeur | « Le type de séance n'est pas valide » | school.attendance.write | Type de la séance | audit_logs |
+| E4 | eleves_presents | Élèves présents | Multi-sélection | Liste d'UUID | Oui | Tous les élèves de la classe | Élèves inscrits dans la classe pour l'année scolaire (enrollments) | Au moins 1 élève | Toujours | Oui | classe_id | — | Les élèves doivent être inscrits dans la classe | Requis, existence | Existence, appartenance classe | « Sélectionnez au moins un élève inscrit dans la classe » | school.attendance.write | Statut de présence par élève | audit_logs |
+| E5 | eleves_absents | Élèves absents | Multi-sélection | Liste d'UUID | Non | — | Élèves inscrits dans la classe (enrollments) | — | Toujours | Oui | classe_id | — | Les élèves absents ne doivent pas être dans la liste des présents | Requis si renseigné | Cohérence avec présents | « Un élève ne peut pas être à la fois présent et absent » | school.attendance.write | Statut d'absence | audit_logs |
+| E6 | eleves_retards | Élèves en retard | Multi-sélection | Liste d'UUID | Non | — | Élèves inscrits dans la classe (enrollments) | — | Toujours | Oui | classe_id | — | Les élèves en retard ne doivent pas être dans la liste des absents | Requis si renseigné | Cohérence avec absents | « Un élève ne peut pas être à la fois absent et en retard » | school.attendance.write | Statut de retard | audit_logs |
+| E7 | justificatif_absent | Justificatif d'absence | Sélecteur (par élève) | Enum | Non | « Non fourni » | [Non fourni, Fourni, Validé, Refusé] | Valeurs de l'énumération | Si élève absent | Oui | eleves_absents | — | — | Requis si renseigné | Valeur autorisée | « Le justificatif sélectionné n'est pas valide » | school.attendance.write | Suivi des justificatifs | audit_logs |
+| E8 | statut_appel | Statut de l'appel | Lecture seule | Enum | Oui | « Enregistré » | [Enregistré, Justifié, Clôturé] | Valeurs de l'énumération | Toujours | Non (déterminé par le serveur) | — | — | — | Lecture seule | Règle de transition serveur | — | school.attendance.read | Affichage du statut | audit_logs (changement de statut) |
+Préconditions : rôle owner, director, surveillant_general, surveillant ou teacher, module activable correspondant actif. Effets : enregistrement de l'appel avec statut de présence par élève, notification des parents pour les absences, justification possible, clôture possible (CIRC-09). Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `attendance_records`** (sous-module PED-ATT-01)
@@ -14618,26 +14980,50 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module PED-A
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `attendance_records` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-012-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-012-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Présences et absences (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Élève
-│ Classe
-│ Date de présence
-│ Statut
-│ Statut du justificatif
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Enregistrer un appel                               [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Classe *                ▼ 6e A                                                  │
+│ Date de la séance *     [17/12/2026]                                          │
+│ Type de séance *        ▼ Matin                                                 │
+│                                                                                 │
+│ Élèves                                                                          │
+│ [ ] Yassine Benali      Présent ✓                                              │
+│ [ ] Sarah Idrissi       Absente ✗  Justificatif ▼ Non fourni                    │
+│ [ ] Omar Tazi           Retard ⏱  (!: règle métier CIRC-09)                     │
+│                                                                                 │
+│ [Annuler]                    [Enregistrer l'appel]                             │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Élève; Classe; Date de présence; Statut; Statut du justificatif), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Enregistrer appel     [×]   │
+├─────────────────────────────┤
+│ Classe *                  │
+│ ▼ 6e A                    │
+│                             │
+│ Date de la séance *       │
+│ [17/12/2026               ] │
+│                             │
+│ Type de séance *          │
+│ ▼ Matin                   │
+│                             │
+│ Élèves de la classe       │
+│ [ ] Yassine Benali   [P]  │
+│ [ ] Sarah Idrissi    [A]  │
+│ [ ] Omar Tazi        [R]  │
+│                             │
+│ Statut                    │
+│ Enregistré (serveur)      │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Enregistrer] │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Enregistrer appel » (D1). Focus sur « Classe ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de l'appel ? ». Validation réussie : fermeture, rechargement liste, nouvel appel en tête, message « Appel enregistré ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Enregistrer l'appel » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Classe → Date → Type → Élèves → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -15316,16 +15702,16 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-NTF-01 
 | BP-SCH-017-D01 | + Nouvelle tâche | Plus | Haut droite | Primaire | `owner`, `director`, `communication`, `secretary` | `school.tasks.create` | Permission écriture | Toujours | Ouvre modale création tâche | Modale G1 | Saisie formulaire | Non | « Enregistrement effectué » | `BP_SCH_017_ACTION` | BP-SCH-017-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-017-FORM-001`** — création/modification dans le périmètre de `v4_school_responsibilities` (sous-module GOV-TSK-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Responsibility Code | `responsibility_code` | Responsibility Code | Texte court | Texte | 1 | Saisir responsibility Code | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité v4_school_responsibilities (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-TSK-01 et invariants de l’entité | « Responsibility Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `v4_school_responsibilities.responsibility_code` |
-| E2 | Role Code | `role_code` | Role Code | Texte court | Texte | 2 | Saisir role Code | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité v4_school_responsibilities (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-TSK-01 et invariants de l’entité | « Role Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `v4_school_responsibilities.role_code` |
-| E3 | Created By | `created_by` | Created By | Texte | Texte | 3 | Saisir created By | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité v4_school_responsibilities (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-TSK-01 et invariants de l’entité | « Created By : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `v4_school_responsibilities.created_by` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-TSK-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | titre | Titre de la tâche | Texte court | 4-160 caractères | Oui | Vide | — | Longueur min 4, max 160 | Toujours | Oui | — | — | — | Requis, longueur | Existence, longueur | « Le titre de la tâche est requis (4 à 160 caractères) » | school.tasks.create | Création de la tâche | audit_logs (school_id, tâche, acteur, date) |
+| E2 | description | Description de la tâche | Zone de texte | 0-2000 caractères | Non | Vide | — | Longueur max 2000 | Toujours | Oui | — | — | — | Longueur | Longueur | « La description dépasse 2000 caractères » | school.tasks.create | Précision de la tâche | audit_logs |
+| E3 | assigne_a | Assigné à | Sélecteur | UUID | Oui | — | Membres de l'établissement (memberships) | — | Toujours | Oui | — | — | L'assigné doit être membre actif de l'établissement | Requis, existence | Existence, appartenance périmètre | « Sélectionnez un membre valide » | school.tasks.create | Responsable de la tâche | audit_logs |
+| E4 | echeance | Date d'échéance | Date | JJ/MM/AAAA | Non | Vide | — | Date valide, ≥ aujourd'hui | Toujours | Oui | — | — | — | Requis si renseigné, cohérence | Cohérence avec date du jour | « La date d'échéance est antérieure à aujourd'hui » | school.tasks.create | Échéance de la tâche | audit_logs |
+| E5 | priorite | Priorité | Sélecteur | Enum | Oui | « Normale » | [Basse, Normale, Haute, Urgente] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Requis, valeur autorisée | Valeur autorisée | « La priorité sélectionnée n'est pas valide » | school.tasks.create | Classification de la tâche | audit_logs |
+| E6 | statut | Statut de la tâche | Sélecteur | Enum | Oui | « À faire » | [À faire, En cours, Terminée, Annulée] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | Une tâche « Terminée » ne peut pas repasser « À faire » | Requis, valeur autorisée | Règle de transition | « Ce changement de statut n'est pas autorisé » | school.tasks.create | Suivi de la tâche | audit_logs (ancien → nouveau statut) |
+| E7 | type_tache | Type de tâche | Sélecteur | Enum | Oui | « Communication » | [Communication, Relance administrative, Justificatif, Convocation, Autre] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Requis, valeur autorisée | Valeur autorisée | « Le type de tâche n'est pas valide » | school.tasks.create | Typage de la tâche | audit_logs |
+Préconditions : rôle owner, director, communication ou secretary, module activable correspondant actif. Effets : création de la tâche avec assignation, suivi du statut, notification à l'assigné. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `v4_school_responsibilities`** (sous-module GOV-TSK-01)
@@ -15350,24 +15736,56 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-T
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `v4_school_responsibilities` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-017-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-017-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Tâches de communication (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Responsibility Code
-│ Role Code
-│ Created By
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Nouvelle tâche                                       [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Titre de la tâche *     [____________________________________________________]  │
+│ Erreur : « Le titre de la tâche est requis (4 à 160 caractères) »               │
+│                                                                                 │
+│ Description             [____________________________________________________]│
+│ Assigné à *             ▼ Mme Fatima (secretary)                                │
+│ Date d'échéance         [31/12/2026__________________________________________]│
+│ Priorité *              ▼ Normale                                              │
+│ Type de tâche *         ▼ Communication                                        │
+│ Statut *                ▼ À faire                                              │
+│                                                                                 │
+│ [Annuler]                    [Créer la tâche]                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Responsibility Code; Role Code; Created By), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Nouvelle tâche        [×]   │
+├─────────────────────────────┤
+│ Titre de la tâche *       │
+│ [_______________________]   │
+│ « Le titre est requis »   │
+│                             │
+│ Description               │
+│ [_______________________]   │
+│                             │
+│ Assigné à *               │
+│ ▼ Mme Fatima              │
+│                             │
+│ Date d'échéance           │
+│ [31/12/2026               ] │
+│                             │
+│ Priorité *                │
+│ ▼ Normale                │
+│                             │
+│ Type de tâche *           │
+│ ▼ Communication           │
+│                             │
+│ Statut *                  │
+│ ▼ À faire                │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Créer]       │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Nouvelle tâche » (D1). Focus sur « Titre de la tâche ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de la tâche ? ». Validation réussie : fermeture, rechargement liste, nouvelle tâche en tête, message « Tâche créée ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Créer la tâche » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Titre → Description → Assigné → Date → Priorité → Type → Statut → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -15482,19 +15900,16 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SCH-018-D01 | + Nouvel incident | Plus | Haut droite | Primaire | `owner`, `director`, `surveillant_general`, `surveillant` | `school.discipline.create` | Permission écriture | Toujours | Ouvre modale signalement incident | Modale G1 | Saisie formulaire | Non | « Enregistrement effectué » | `BP_SCH_018_ACTION` | BP-SCH-018-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-018-FORM-001`** — création/modification dans le périmètre de `discipline_incidents` (sous-module PED-DIS-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Élève | `student_id` | Élève | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir élève | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité discipline_incidents (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-DIS-01 et invariants de l’entité | « Élève : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `discipline_incidents.student_id` |
-| E2 | Incident At | `incident_at` | Incident At | Date-heure | UUID/référentiel | 2 | Saisir incident At | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité discipline_incidents (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-DIS-01 et invariants de l’entité | « Incident At : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `discipline_incidents.incident_at` |
-| E3 | Description | `description` | Description | Texte | Texte | 3 | Saisir description | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité discipline_incidents (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-DIS-01 et invariants de l’entité | « Description : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `discipline_incidents.description` |
-| E4 | Sanction | `sanction` | Sanction | Texte | Texte | 4 | Saisir sanction | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité discipline_incidents (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-DIS-01 et invariants de l’entité | « Sanction : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `discipline_incidents.sanction` |
-| E5 | Statut | `status` | Statut | Select | Texte | 5 | Saisir statut | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité discipline_incidents (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-DIS-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `discipline_incidents.status` |
-| E6 | Appeal | `appeal` | Appeal | Texte | Texte | 6 | Saisir appeal | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité discipline_incidents (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-DIS-01 et invariants de l’entité | « Appeal : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `discipline_incidents.appeal` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module PED-DIS-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | eleve_id | Élève concerné | Sélecteur (recherchable) | UUID | Oui | — | Élèves de l'établissement (students, enrollments) | — | Toujours | Oui | — | — | L'élève doit être inscrit dans une classe active | Requis, existence | Existence, inscription active | « Sélectionnez un élève inscrit dans une classe active » | school.discipline.create | Élève concerné | audit_logs (school_id, incident, élève, acteur, date) |
+| E2 | date_incident | Date de l'incident | Date | JJ/MM/AAAA | Oui | — | — | Date valide, ≤ aujourd'hui | Toujours | Oui | eleve_id | — | La date doit être dans l'année scolaire courante | Requis, format date, cohérence | Cohérence avec année scolaire | « La date de l'incident est invalide ou hors année scolaire » | school.discipline.create | Datation de l'incident | audit_logs |
+| E3 | type_incident | Type d'incident | Sélecteur | Enum | Oui | « Indiscipline » | [Indiscipline, Absence injustifiée, Retard répété, Violence verbale, Violence physique, Triche, Autre] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Requis, valeur autorisée | Valeur autorisée | « Le type d'incident n'est pas valide » | school.discipline.create | Typage de l'incident | audit_logs |
+| E4 | description | Description de l'incident | Zone de texte | 10-2000 caractères | Oui | Vide | — | Longueur min 10, max 2000 | Toujours | Oui | — | — | — | Requis, longueur | Existence, longueur | « La description de l'incident est requise (10 à 2000 caractères) » | school.discipline.create | Description factuelle | audit_logs |
+| E5 | gravite | Gravité | Sélecteur | Enum | Oui | « Mineure » | [Mineure, Modérée, Grave, Très grave] | Valeurs de l'énumération | Toujours | Oui | type_incident | — | La gravité doit être cohérente avec le type d'incident | Requis, valeur autorisée | Cohérence avec type | « La gravité sélectionnée n'est pas cohérente » | school.discipline.create | Qualification de l'incident | audit_logs |
+| E6 | sanction_proposee | Sanction proposée | Zone de texte | 0-500 caractères | Non | Vide | — | Longueur max 500 | Toujours | Oui | gravite | — | — | Requis si renseigné | Longueur | « La sanction proposée dépasse 500 caractères » | school.discipline.create | Sanction associée | audit_logs |
+| E7 | statut | Statut de l'incident | Sélecteur | Enum | Oui | « En attente » | [En attente, En cours de traitement, Sanctionné, Clôturé, Annulé] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | La clôture est réservée au surveillant général | Requis, valeur autorisée | Règle de transition, rôle | « Ce changement de statut n'est pas autorisé pour votre rôle » | school.discipline.create | Suivi de l'incident | audit_logs (ancien → nouveau statut) |
+Préconditions : rôle owner, director, surveillant_general ou surveillant (sans pouvoir de clôture), module activable correspondant actif. Effets : création de l'incident avec statut « En attente », traitement possible selon le rôle, clôture réservée au surveillant général (CIRC-10). Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `discipline_incidents`** (sous-module PED-DIS-01)
@@ -15519,26 +15934,59 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module PED-D
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `discipline_incidents` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-018-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-018-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Discipline et vie scolaire (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Élève
-│ Incident At
-│ Description
-│ Sanction
-│ Statut
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Nouvel incident disciplinaire                        [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Élève concerné *        [Yassine Benali                   v]                  │
+│ Erreur : « Sélectionnez un élève inscrit dans une classe active »               │
+│                                                                                 │
+│ Date de l'incident *    [17/12/2026]                                          │
+│ Type d'incident *       ▼ Indiscipline                                          │
+│ Description *           [____________________________________________________]│
+│                         [____________________________________________________]│
+│ Gravité *               ▼ Mineure                                               │
+│ Sanction proposée       [____________________________________________________]│
+│ Statut *                ▼ En attente                                            │
+│                                                                                 │
+│ [Annuler]                    [Créer l'incident]                                │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Élève; Incident At; Description; Sanction; Statut), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Nouvel incident       [×]   │
+├─────────────────────────────┤
+│ Élève concerné *          │
+│ [Yassine Benali          ▼] │
+│ « Sélectionnez un élève   │
+│   inscrit actif »         │
+│                             │
+│ Date de l'incident *       │
+│ [17/12/2026               ] │
+│                             │
+│ Type d'incident *          │
+│ ▼ Indiscipline           │
+│                             │
+│ Description *             │
+│ [_______________________]   │
+│ [_______________________]   │
+│                             │
+│ Gravité *                 │
+│ ▼ Mineure                │
+│                             │
+│ Sanction proposée         │
+│ [_______________________]   │
+│                             │
+│ Statut *                  │
+│ ▼ En attente             │
+│                             │
+├─────────────────────────────┤
+│  [Annuler] [Créer l'incident]│
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Nouvel incident » (D1). Focus sur « Élève concerné ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de l'incident ? ». Validation réussie : fermeture, rechargement liste, nouvel incident en tête, message « Incident enregistré ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Créer l'incident » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Élève → Date → Type → Description → Gravité → Sanction → Statut → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -15807,20 +16255,16 @@ Action propre éventuelle (« filtre » uniquement si le sous-module DOC-DMS-01 
 | BP-SCH-020-D03 | Modifier | — | Zone actions / ligne | Secondaire | `owner` | `school.fees.update` | Si permission | Si administrable | Exécute l’action avec contrôle serveur | BP-SCH-020-MODAL-001 en mode modification, préremplie | ID du tarif | Non à l’ouverture | « Tarif modifié » après enregistrement | `audit_logs` | BP-SCH-020-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-020-FORM-001`** — création/modification dans le périmètre de `fee_structures` (sous-module FIN-FEE-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Libellé | `label` | Libellé | Input texte | Texte | 1 | Saisir libellé | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité fee_structures (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-FEE-01 et invariants de l’entité | « Libellé : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `fee_structures.label` |
-| E2 | Montant (centimes, MAD) | `amount_cents` | Montant (centimes, MAD) | Décimal | Texte | 2 | Saisir montant (centimes, MAD) | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité fee_structures (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-FEE-01 et invariants de l’entité | « Montant (centimes, MAD) : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `fee_structures.amount_cents` |
-| E4 | Statut | `status` | Statut | Select | Texte | 4 | Saisir statut | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité fee_structures (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-FEE-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `fee_structures.status` |
-| E5 | Catégorie | `category` | Catégorie | Select | Énuméré | 5 | Sélectionner une catégorie | `tuition` | Oui | Oui | Valeurs fermées | `tuition`, `registration`, `transport`, `canteen`, `other` | Libellés de la grille | — | Toujours visible ; activée si création autorisée | Sélection requise | Valeur dans la liste fermée, revérifiée serveur | « Catégorie invalide » | Minuscules, aucune transformation | — | `school.fees.create` / `school.fees.update` `[CIBLE]` | `fee_structures.category` (extension cible de l’entité, section 17) |
-| E6 | Niveau | `level_id` | Niveau | Select | UUID | 6 | Tous les niveaux | Vide (= tous niveaux) | Non | Oui | Référence valide | Niveaux de l’année scolaire | Table `school_levels` du périmètre | Dépend de l’année scolaire filtrée | Visible si la grille est par niveau | Si renseigné : niveau existant dans l’année | « Niveau invalide » | Aucune | — | `school.fees.create` / `school.fees.update` `[CIBLE]` | `fee_structures.level_id` (extension cible) |
-| E7 | Année scolaire | `academic_year_id` | Année scolaire | Select | UUID | 7 | Année courante | Année active | Oui | Oui avant clôture de l’année | Référence valide | Années de l’établissement | Table `academic_years` | Dépend du périmètre école | Toujours visible | Année existante et non clôturée pour une création | « Année scolaire invalide ou clôturée » | Aucune | — | `school.fees.create` `[CIBLE]` | `fee_structures.academic_year_id` |
-| E8 | Périodicité | `periodicity` | Périodicité | Select | Énuméré | 8 | Mensuelle | `monthly` | Oui | Oui | Valeurs fermées | `monthly`, `trimester`, `annual`, `one_time` | Libellés de la grille | — | Visible si la catégorie l’exige | Cohérence catégorie/fréquence revérifiée serveur | « Fréquence invalide » | Minuscules | — | `school.fees.create` / `school.fees.update` `[CIBLE]` | `fee_structures.periodicity` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-FEE-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | libelle | Libellé du tarif | Texte court | 2-120 caractères | Oui | Vide | — | Longueur min 2, max 120 | Toujours | Oui | — | Libellé unique par catégorie et niveau | Vérifier unicité | Requis, longueur | Existence, unicité | « Ce libellé de tarif existe déjà pour cette catégorie et ce niveau » / « Le libellé du tarif est requis (2 à 120 caractères) » | school.fees.create | Création du tarif | audit_logs (school_id, tarif, acteur, date) |
+| E2 | categorie | Catégorie de frais | Sélecteur | Enum | Oui | « Scolarité » | [Scolarité, Inscription, Transport, Cantine, Activités, Autre] | Valeurs de l'énumération | Toujours | Oui | — | — | La catégorie doit être applicable | Requis, valeur autorisée | Valeur autorisée | « La catégorie sélectionnée n'est pas valide » | school.fees.create | Classification du tarif | audit_logs |
+| E3 | niveau_id | Niveau | Sélecteur | UUID | Non | Vide | Niveaux de l'établissement (school_levels) | — | Toujours | Oui | — | Un tarif par niveau, catégorie et année | Vérifier unicité | Requis si renseigné | Existence, appartenance périmètre | « Sélectionnez un niveau valide » | school.fees.create | Application au niveau | audit_logs |
+| E4 | annee_scolaire_id | Année scolaire | Sélecteur | UUID | Oui | Année active | Années scolaires de l'établissement (academic_years) | — | Toujours | Non (verrouillé après création) | — | — | L'année scolaire doit exister et être ouverte | Requis, existence | Existence, ouverte | « Sélectionnez une année scolaire ouverte » | school.fees.create | Rattachement à l'année | audit_logs |
+| E5 | montant | Montant (MAD) | Décimal | MAD, 2 décimales, > 0 | Oui | — | — | > 0, 2 décimales | Toujours | Oui | categorie | — | Le montant doit être positif et cohérent avec la catégorie | Requis, format monétaire, bornes | Cohérence avec catégorie | « Le montant doit être positif et cohérent avec la catégorie » | school.fees.create | Engagement financier | audit_logs (montant en centimes) |
+| E6 | periodicite | Périodicité | Sélecteur | Enum | Oui | « Annuel » | [Unique, Mensuel, Annuel] | Valeurs de l'énumération | Toujours | Oui | — | — | La périodicité doit être cohérente avec la catégorie (ex. transport mensuel) | Requis, valeur autorisée | Cohérence avec catégorie | « La périodicité sélectionnée n'est pas compatible avec cette catégorie » | school.fees.create | Rythme de facturation | audit_logs |
+| E7 | statut | Statut du tarif | Sélecteur | Enum | Oui | « Actif » | [Actif, Inactif] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Requis, valeur autorisée | Valeur autorisée | « Le statut sélectionné n'est pas valide » | school.fees.update | Activation/désactivation | audit_logs (changement d'état) |
+Préconditions : rôle owner, director ou finance, module M05 actif, année scolaire ouverte. Effets : création ou modification du tarif, application aux factures de l'année, rechargement de la grille. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `fee_structures`** (sous-module FIN-FEE-01)
@@ -16006,16 +16450,16 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SCH-021-D04 | Exporter CSV | — | Zone actions / ligne | Secondaire | `owner` | `sch.read` | Si permission | Si administrable | Exécute l’action avec contrôle serveur | Même page / modale | ID | Oui si sensible | « Action effectuée » | `audit_logs` | BP-SCH-021-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-021-FORM-001`** — création/modification dans le périmètre de `school_invoices` (sous-module FIN-INV-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Élève | `student_id` | Élève | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir élève | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_invoices (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-INV-01 et invariants de l’entité | « Élève : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_invoices.student_id` |
-| E2 | Statut | `status` | Statut | Select | Texte | 2 | Saisir statut | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_invoices (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-INV-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_invoices.status` |
-| E3 | Due Date | `due_date` | Due Date | Date | Texte | 3 | Saisir due Date | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_invoices (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-INV-01 et invariants de l’entité | « Due Date : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_invoices.due_date` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-INV-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | reference | Référence de la facture | Texte court | préfixe FAC + séquence | Oui | Générée automatiquement | — | Format FAC-YYYY-NNNN | Toujours | Non (générée par le serveur) | — | Référence unique par établissement | Vérifier unicité | Requis, format | Unicité, format | « Cette référence de facture existe déjà » | school.invoices.create | Attribution de la référence | audit_logs (school_id, facture, acteur, date) |
+| E2 | eleve_id | Élève facturé | Sélecteur (recherchable) | UUID | Oui | — | Élèves de l'établissement avec inscription active (students, enrollments) | — | Toujours | Non (verrouillé après création) | — | Une facture par élève par période | Vérifier non-doublon | Requis, existence | Existence, inscription active | « Cet élève est déjà facturé pour cette période » / « Sélectionnez un élève valide » | school.invoices.create | Rattachement de la facture à l'élève | audit_logs |
+| E3 | annee_scolaire_id | Année scolaire | Sélecteur | UUID | Oui | Année active | Années scolaires de l'établissement (academic_years) | — | Toujours | Non (verrouillé après création) | eleve_id | — | L'année scolaire doit exister | Requis, existence | Existence, appartenance périmètre | « Sélectionnez une année scolaire valide » | school.invoices.create | Rattachement à l'année | audit_logs |
+| E4 | date_emission | Date d'émission | Date | JJ/MM/AAAA | Oui | Date du jour | — | Date valide, ≤ aujourd'hui | Toujours | Oui | — | — | date_emission ≤ date_echéance | Requis, format date, cohérence | Cohérence avec date d'échéance | « La date d'émission est invalide » / « La date d'émission précède la date d'échéance » | school.invoices.create | Datation de la facture | audit_logs |
+| E5 | date_echeance | Date d'échéance | Date | JJ/MM/AAAA | Oui | date_emission + 30 jours | — | Date valide, ≥ date_emission | Toujours | Oui | date_emission | — | date_echeance ≥ date_emission | Requis, format date, cohérence | Cohérence avec date d'émission | « La date d'échéance précède la date d'émission » | school.invoices.create | Définition de l'échéance | audit_logs |
+| E6 | montant_ht | Montant HT (MAD) | Décimal | MAD, 2 décimales, > 0 | Oui | — | — | > 0, 2 décimales | Toujours | Oui | — | — | Le montant doit être cohérent avec la grille tarifaire de l'élève | Requis, format monétaire, bornes | Cohérence avec grille tarifaire | « Le montant est incompatible avec la grille tarifaire de l'élève » / « Le montant doit être positif » | school.invoices.create | Engagement de facturation | audit_logs (montant en centimes) |
+| E7 | statut | Statut de la facture | Sélecteur | Enum | Oui | « Émise » | [Émise, Envoyée, Payée, Partiellement payée, En retard, Annulée] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | Une facture « Payée » ne peut pas être annulée (créer un avoir) | Requis, valeur autorisée | Règle de transition | « Ce changement de statut n'est pas autorisé » | school.invoices.update | Suivi de la facture | audit_logs (ancien → nouveau statut) |
+Préconditions : rôle owner, director ou finance, module M05 actif, élève inscrit, année scolaire active. Effets : création de la facture avec statut « Émise », génération du PDF, notification à la famille, imputation sur le reste dû de l'élève. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi. L'annulation (D3) n'est possible que si montant encaissé = 0 (création d'un avoir sinon).
 
 **F — Tableaux et listes**
 **Tableau principal — `school_invoices`** (sous-module FIN-INV-01)
@@ -16040,24 +16484,59 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-I
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `school_invoices` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-021-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-021-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Factures scolaires (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Élève
-│ Statut
-│ Due Date
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Nouvelle facture scolaire                           [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Référence               [FAC-2026-0001 (générée)       ] (lecture seule)      │
+│ Élève facturé *         [Yassine Benali                   v]                  │
+│ Erreur : « Cet élève est déjà facturé pour cette période »                      │
+│                                                                                 │
+│ Année scolaire *        ▼ 2026-2027                                             │
+│ Date d'émission *       [17/12/2026]                                          │
+│ Date d'échéance *       [16/01/2027]                                          │
+│ Montant HT (MAD) *      [1 500,00____________________________________________]│
+│ Erreur : « Le montant est incompatible avec la grille tarifaire de l'élève »    │
+│ Statut *                ▼ Émise                                               │
+│                                                                                 │
+│ [Annuler]                    [Créer la facture]                                │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Élève; Statut; Due Date), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Nouvelle facture      [×]   │
+├─────────────────────────────┤
+│ Référence                 │
+│ FAC-2026-0001 (générée)     │
+│                             │
+│ Élève facturé *           │
+│ [Yassine Benali          ▼] │
+│ « Cet élève est déjà      │
+│   facturé »               │
+│                             │
+│ Année scolaire *          │
+│ ▼ 2026-2027               │
+│                             │
+│ Date d'émission *         │
+│ [17/12/2026               ] │
+│                             │
+│ Date d'échéance *         │
+│ [16/01/2027               ] │
+│                             │
+│ Montant HT (MAD) *        │
+│ [1 500,00                 ] │
+│ « Montant incompatible »  │
+│                             │
+│ Statut *                  │
+│ ▼ Émise                   │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Créer]       │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Nouvelle facture » (D1). Focus sur « Élève facturé ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de la facture ? ». Validation réussie : fermeture, rechargement liste, nouvelle facture en tête, message « Facture créée ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Créer la facture » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Référence → Élève → Année → Dates → Montant → Statut → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -16184,17 +16663,16 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SCH-022-D04 | Exporter CSV | — | Zone actions / ligne | Secondaire | `owner` | `sch.read` | Si permission | Si administrable | Exécute l’action avec contrôle serveur | Même page / modale | ID | Oui si sensible | « Action effectuée » | `audit_logs` | BP-SCH-022-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-022-FORM-001`** — création/modification dans le périmètre de `school_payments` (sous-module FIN-PAY-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Invoice Id | `invoice_id` | Invoice Id | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir invoice Id | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_payments (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-PAY-01 et invariants de l’entité | « Invoice Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_payments.invoice_id` |
-| E2 | Payment Mode | `payment_mode` | Payment Mode | Texte | Texte | 2 | Saisir payment Mode | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_payments (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-PAY-01 et invariants de l’entité | « Payment Mode : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_payments.payment_mode` |
-| E3 | Payment Date | `payment_date` | Payment Date | Date | Texte | 3 | Saisir payment Date | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_payments (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-PAY-01 et invariants de l’entité | « Payment Date : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_payments.payment_date` |
-| E4 | Reference | `reference` | Reference | Texte | Texte | 4 | Saisir reference | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_payments (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-PAY-01 et invariants de l’entité | « Reference : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_payments.reference` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-PAY-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | reference_paiement | Référence de l'encaissement | Texte court | préfixe REC + séquence | Oui | Générée automatiquement | — | Format REC-YYYY-NNNN | Toujours | Non (générée par le serveur) | — | Référence unique par établissement | Vérifier unicité | Requis, format | Unicité, format | « Cette référence d'encaissement existe déjà » | school.payments.create | Attribution de la référence | audit_logs (school_id, encaissement, acteur, date) |
+| E2 | facture_id | Facture concernée | Sélecteur | UUID | Oui | — | Factures émises de l'établissement avec reste dû > 0 (school_invoices) | — | Toujours | Non (verrouillé après création) | — | — | La facture doit appartenir à l'établissement et avoir un reste dû | Requis, existence | Appartenance, reste dû > 0 | « La facture n'appartient pas à cet établissement ou est déjà soldée » | school.payments.create | Rattachement à la facture | audit_logs |
+| E3 | date_paiement | Date de l'encaissement | Date | JJ/MM/AAAA | Oui | Date du jour | — | Date valide, ≤ aujourd'hui | Toujours | Oui | facture_id | — | date_paiement ≤ aujourd'hui | Requis, format date, cohérence | Cohérence avec date du jour | « La date de l'encaissement est invalide » | school.payments.create | Datation de l'encaissement | audit_logs (montant en centimes) |
+| E4 | montant | Montant encaissé | Décimal | MAD, 2 décimales, > 0 | Oui | — | — | > 0, 2 décimales | Toujours | Oui | facture_id | — | Si facture liée : montant ≤ reste dû | Requis, format monétaire, bornes | Cohérence avec le reste dû | « Le montant dépasse le reste dû de la facture » / « Le montant doit être positif » | school.payments.create | Enregistrement de l'encaissement | audit_logs |
+| E5 | mode_paiement | Mode de paiement | Sélecteur | Enum | Oui | « Espèces » | [Espèces, Chèque, Virement, Carte bancaire, Prélèvement] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Requis, valeur autorisée | Valeur autorisée | « Le mode de paiement sélectionné n'est pas valide » | school.payments.create | Précision du mode de règlement | audit_logs |
+| E6 | reference_banque | Référence bancaire / numéro de chèque | Texte court | 0-50 caractères | Non | Vide | — | Longueur max 50 | Si mode_paiement ≠ Espèces | Oui | mode_paiement | — | — | Longueur | Longueur | « La référence bancaire est invalide » | school.payments.create | Traçabilité bancaire | audit_logs |
+| E7 | statut | Statut de l'encaissement | Sélecteur | Enum | Oui | « Validé » | [Validé, Rejeté, Remboursé] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | Un encaissement « Remboursé » ne peut pas repasser « Validé » | Requis, valeur autorisée | Règle de transition | « Ce changement de statut n'est pas autorisé » | school.payments.update | Suivi de l'encaissement | audit_logs (ancien → nouveau statut) |
+Préconditions : rôle owner, director ou finance, module M05 actif, facture impayée existante. Effets : enregistrement de l'encaissement, imputation sur le reste dû de la facture, passage automatique de la facture en « Payée » si reste dû = 0, génération du reçu PDF numéroté, alimentation de la caisse. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_payments`** (sous-module FIN-PAY-01)
@@ -16219,25 +16697,55 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-P
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `school_payments` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-022-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-022-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Paiements et encaissements (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Invoice Id
-│ Payment Mode
-│ Payment Date
-│ Reference
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Nouvel encaissement scolaire                        [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Référence               [REC-2026-0001 (générée)       ] (lecture seule)      │
+│ Facture concernée *     [FAC-2026-001 — 600,00 MAD reste dû v]               │
+│ Date de l'encaissement * [17/12/2026]                                        │
+│ Montant encaissé (MAD) * [____________________________________________________]│
+│ Erreur : « Le montant dépasse le reste dû de la facture »                      │
+│ Mode de paiement *      ▼ Espèces                                              │
+│ Référence bancaire      [________________________________]                     │
+│ Statut *                ▼ Validé                                               │
+│                                                                                 │
+│ [Annuler]                    [Enregistrer l'encaissement]                      │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Invoice Id; Payment Mode; Payment Date; Reference), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Nouvel encaissement   [×]   │
+├─────────────────────────────┤
+│ Référence                 │
+│ REC-2026-0001 (générée)     │
+│                             │
+│ Facture concernée *       │
+│ [FAC-2026-001            ▼] │
+│                             │
+│ Date de l'encaissement *  │
+│ [17/12/2026               ] │
+│                             │
+│ Montant encaissé (MAD) *  │
+│ [_______________________]   │
+│ « Montant dépasse le reste dû »│
+│                             │
+│ Mode de paiement *        │
+│ ▼ Espèces                 │
+│                             │
+│ Référence bancaire        │
+│ [_______________________]   │
+│                             │
+│ Statut *                  │
+│ ▼ Validé                  │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Enregistrer] │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Nouvel encaissement » (D1). Focus sur « Facture concernée ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de l'encaissement ? ». Validation réussie : fermeture, rechargement liste, nouvel encaissement en tête, message « Encaissement enregistré », reçu généré. Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Enregistrer l'encaissement » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Référence → Facture → Date → Montant → Mode → Référence bancaire → Statut → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -16505,18 +17013,16 @@ Action propre éventuelle (« paiement » uniquement si le sous-module FIN-CSH-0
 | BP-SCH-024-D01 | + Nouvelle dépense | Plus | Haut droite | Primaire | `finance`, `owner` | `school.expenses.create` | Permission création | Toujours | Ouvre modale G1 | Modale `BP-SCH-024-MODAL-001` | Aucune | Non | « Dépense enregistrée » | `EXPENSE_CREATED` | BP-SCH-024-K01 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-024-FORM-001`** — création/modification dans le périmètre de `school_expenses` (sous-module FIN-BUD-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Libellé | `label` | Libellé | Input texte | Texte | 1 | Saisir libellé | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_expenses (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-BUD-01 et invariants de l’entité | « Libellé : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `school_expenses.label` |
-| E2 | Montant (centimes, MAD) | `amount_cents` | Montant (centimes, MAD) | Décimal | Texte | 2 | Saisir montant (centimes, MAD) | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_expenses (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-BUD-01 et invariants de l’entité | « Montant (centimes, MAD) : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_expenses.amount_cents` |
-| E3 | Requested By | `requested_by` | Requested By | Texte | Texte | 3 | Saisir requested By | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_expenses (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-BUD-01 et invariants de l’entité | « Requested By : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_expenses.requested_by` |
-| E4 | Validated By | `validated_by` | Validated By | Texte | UUID/référentiel | 4 | Saisir validated By | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_expenses (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-BUD-01 et invariants de l’entité | « Validated By : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_expenses.validated_by` |
-| E5 | Statut | `status` | Statut | Select | Texte | 5 | Saisir statut | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_expenses (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-BUD-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_expenses.status` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-BUD-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | reference | Référence de la dépense | Texte court | préfixe DEP + séquence | Oui | Générée automatiquement | — | Format DEP-YYYY-NNNN | Toujours | Non (générée par le serveur) | — | Référence unique par établissement | Vérifier unicité | Requis, format | Unicité, format | « Cette référence de dépense existe déjà » | school.expenses.create | Attribution de la référence | audit_logs (school_id, dépense, acteur, date) |
+| E2 | fournisseur | Fournisseur | Texte court | 2-120 caractères | Oui | Vide | — | Longueur min 2, max 120 | Toujours | Oui | — | — | — | Requis, longueur | Existence, cohérence | « Le fournisseur est requis (2 à 120 caractères) » | school.expenses.create | Identification du fournisseur | audit_logs |
+| E3 | montant_ht | Montant HT (MAD) | Décimal | MAD, 2 décimales, > 0 | Oui | — | — | > 0, 2 décimales | Toujours | Oui | — | — | Le montant doit être cohérent avec le budget disponible | Requis, format monétaire, bornes | Cohérence avec budget | « Le montant dépasse le budget disponible » / « Le montant doit être positif » | school.expenses.create | Engagement de la dépense | audit_logs (montant en centimes) |
+| E4 | date_depense | Date de la dépense | Date | JJ/MM/AAAA | Oui | Date du jour | — | Date valide, ≤ aujourd'hui | Toujours | Oui | — | — | date_depense ≤ aujourd'hui | Requis, format date, cohérence | Cohérence avec date du jour | « La date de la dépense est invalide » | school.expenses.create | Datation de la dépense | audit_logs |
+| E5 | categorie | Catégorie de dépense | Sélecteur | Enum | Oui | « Fonctionnement » | [Fonctionnement, Investissement, Personnel, Pédagogie, Maintenance, Autre] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Requis, valeur autorisée | Valeur autorisée | « La catégorie sélectionnée n'est pas valide » | school.expenses.create | Classification de la dépense | audit_logs |
+| E6 | justificatif | Justificatif (facture, bon de commande) | Fichier | PDF, JPG, PNG, max 10 Mo | Oui | — | — | PDF/JPG/PNG, ≤ 10 Mo | Toujours | Non (après validation) | — | — | Le fichier doit être un document valide | Requis, type/taille | Validation type/taille | « Le justificatif est requis et doit être un fichier valide (PDF, JPG, PNG ≤ 10 Mo) » | school.expenses.create | Pièce justificative | audit_logs (pièce jointe) |
+| E7 | statut | Statut de la dépense | Sélecteur | Enum | Oui | « Brouillon » | [Brouillon, En validation, Validée, Refusée, Payée] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant (CIRC-12) | Une dépense « Payée » ne peut pas être modifiée | Requis, valeur autorisée | Règle de transition (CIRC-12) | « Ce changement de statut n'est pas autorisé » | school.expenses.approve | Validation de la dépense | audit_logs (ancien → nouveau statut) |
+Préconditions : rôle owner, director ou finance, module M05 actif. Effets : création de la dépense en « Brouillon », validation possible selon CIRC-12 (seuil, double validation), paiement possible après validation, génération du PDF. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_expenses`** (sous-module FIN-BUD-01)
@@ -16541,26 +17047,59 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-B
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `school_expenses` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-024-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-024-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Dépenses (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Libellé
-│ Montant (centimes, MAD)
-│ Requested By
-│ Validated By
-│ Statut
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Nouvelle dépense scolaire                           [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Référence               [DEP-2026-0001 (générée)       ] (lecture seule)      │
+│ Fournisseur *           [____________________________________________________]│
+│ Erreur : « Le fournisseur est requis (2 à 120 caractères) »                    │
+│                                                                                 │
+│ Montant HT (MAD) *      [____________________________________________________]│
+│ Erreur : « Le montant dépasse le budget disponible »                            │
+│ Date de la dépense *    [17/12/2026]                                          │
+│ Catégorie *             ▼ Fonctionnement                                        │
+│ Justificatif *          [Choisir un fichier...] .pdf, .jpg, .png ≤ 10 Mo      │
+│ Erreur : « Le justificatif est requis et doit être un fichier valide »          │
+│ Statut *                ▼ Brouillon                                            │
+│                                                                                 │
+│ [Annuler]                    [Créer la dépense]                                │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Libellé; Montant (centimes, MAD); Requested By; Validated By; Statut), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Nouvelle dépense      [×]   │
+├─────────────────────────────┤
+│ Référence                 │
+│ DEP-2026-0001 (générée)     │
+│                             │
+│ Fournisseur *             │
+│ [_______________________]   │
+│ « Le fournisseur est requis »│
+│                             │
+│ Montant HT (MAD) *        │
+│ [_______________________]   │
+│ « Montant dépasse le budget »│
+│                             │
+│ Date de la dépense *      │
+│ [17/12/2026               ] │
+│                             │
+│ Catégorie *               │
+│ ▼ Fonctionnement          │
+│                             │
+│ Justificatif *            │
+│ [Choisir un fichier...]     │
+│                             │
+│ Statut *                  │
+│ ▼ Brouillon               │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Créer]       │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Nouvelle dépense » (D1). Focus sur « Fournisseur ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de la dépense ? ». Validation réussie : fermeture, rechargement liste, nouvelle dépense en tête, message « Dépense créée ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Créer la dépense » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Référence → Fournisseur → Montant → Date → Catégorie → Justificatif → Statut → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -16679,18 +17218,15 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SCH-025-D01 | + Nouveau budget | Plus | Haut droite | Primaire | `finance`, `owner` | `school.budgets.create` | Permission création | Toujours | Ouvre modale G1 | Modale `BP-SCH-025-MODAL-001` | Aucune | Non | « Budget créé » | `BUDGET_CREATED` | BP-SCH-025-K01 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-025-FORM-001`** — création/modification dans le périmètre de `school_expenses` (sous-module FIN-BUD-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Libellé | `label` | Libellé | Input texte | Texte | 1 | Saisir libellé | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_expenses (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-BUD-01 et invariants de l’entité | « Libellé : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `school_expenses.label` |
-| E2 | Montant (centimes, MAD) | `amount_cents` | Montant (centimes, MAD) | Décimal | Texte | 2 | Saisir montant (centimes, MAD) | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_expenses (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-BUD-01 et invariants de l’entité | « Montant (centimes, MAD) : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_expenses.amount_cents` |
-| E3 | Requested By | `requested_by` | Requested By | Texte | Texte | 3 | Saisir requested By | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_expenses (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-BUD-01 et invariants de l’entité | « Requested By : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_expenses.requested_by` |
-| E4 | Validated By | `validated_by` | Validated By | Texte | UUID/référentiel | 4 | Saisir validated By | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_expenses (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-BUD-01 et invariants de l’entité | « Validated By : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_expenses.validated_by` |
-| E5 | Statut | `status` | Statut | Select | Texte | 5 | Saisir statut | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_expenses (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-BUD-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_expenses.status` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-BUD-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | annee_scolaire_id | Année scolaire | Sélecteur | UUID | Oui | Année active | Années scolaires de l'établissement (academic_years) | — | Toujours | Non (verrouillé après création) | — | Un budget par année scolaire et par poste | Vérifier unicité | Requis, existence | Existence, non-doublon par poste | « Un budget existe déjà pour cette année et ce poste » | school.budgets.create | Rattachement du budget | audit_logs (school_id, budget, acteur, date) |
+| E2 | poste_depense | Poste de dépense | Sélecteur | Enum/UUID | Oui | — | Postes budgétaires de l'établissement (rubriques) | — | Toujours | Oui | annee_scolaire_id | — | Le poste doit exister | Requis, existence | Existence | « Sélectionnez un poste de dépense valide » | school.budgets.create | Objet du budget | audit_logs |
+| E3 | montant_previsionnel | Montant prévisionnel (MAD) | Décimal | MAD, 2 décimales, > 0 | Oui | — | — | > 0, 2 décimales | Toujours | Oui | annee_scolaire_id | — | Le montant doit être cohérent avec les budgets existants | Requis, format monétaire, bornes | Cohérence | « Le montant prévisionnel doit être positif » | school.budgets.create | Enveloppe budgétaire | audit_logs (montant en centimes) |
+| E4 | periode | Période de validité | Sélecteur | Enum | Oui | « Année » | [Année, Semestre, Trimestre] | Valeurs de l'énumération | Toujours | Oui | annee_scolaire_id | — | La période doit couvrir l'année scolaire | Requis, valeur autorisée | Cohérence | « La période sélectionnée n'est pas valide » | school.budgets.create | Période du budget | audit_logs |
+| E5 | plafond_alerte | Seuil d'alerte (%) | Entier | 1-100 | Non | 80 | — | Entier 1-100 | Toujours | Oui | montant_previsionnel | — | Le seuil doit être entre 1 et 100 | Requis si renseigné, bornes | Cohérence bornes | « Le seuil d'alerte doit être compris entre 1 et 100 » | school.budgets.update | Avertissement de consommation | audit_logs |
+| E6 | statut | Statut du budget | Sélecteur | Enum | Oui | « Actif » | [Actif, Clôturé] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | Un budget « Clôturé » ne peut plus recevoir de dépenses | Requis, valeur autorisée | Règle de transition | « Ce changement de statut n'est pas autorisé » | school.budgets.update | Suivi du budget | audit_logs (ancien → nouveau statut) |
+Préconditions : rôle owner, director ou finance, module M05 actif, année scolaire active. Effets : création du budget avec montant prévisionnel, calcul du taux de consommation en temps réel (dépenses réelles / prévisionnel), alerte au seuil, rechargement de la liste. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_expenses`** (sous-module FIN-BUD-01)
@@ -16715,26 +17251,49 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-B
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `school_expenses` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-025-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-025-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Budgets (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Libellé
-│ Montant (centimes, MAD)
-│ Requested By
-│ Validated By
-│ Statut
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Nouveau budget                                    [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Année scolaire *        ▼ 2026-2027                                             │
+│ Poste de dépense *      ▼ Fonctionnement                                        │
+│ Montant prévisionnel *  [50 000,00____________________________________________]│
+│ Période *             ▼ Année                                                 │
+│ Seuil d'alerte (%)      [80]                                                  │
+│ Statut *                ▼ Actif                                               │
+│                                                                                 │
+│ [Annuler]                    [Créer le budget]                                │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Libellé; Montant (centimes, MAD); Requested By; Validated By; Statut), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Nouveau budget        [×]   │
+├─────────────────────────────┤
+│ Année scolaire *          │
+│ ▼ 2026-2027               │
+│                             │
+│ Poste de dépense *        │
+│ ▼ Fonctionnement          │
+│                             │
+│ Montant prévisionnel *    │
+│ [50 000,00               ] │
+│                             │
+│ Période *               │
+│ ▼ Année                 │
+│                             │
+│ Seuil d'alerte (%)       │
+│ [80]                      │
+│                             │
+│ Statut *                  │
+│ ▼ Actif                  │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Créer]       │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Nouveau budget » (D1). Focus sur « Poste de dépense ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications du budget ? ». Validation réussie : fermeture, rechargement liste, nouveau budget en tête, message « Budget créé ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Créer le budget » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Année → Poste → Montant → Période → Seuil → Statut → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -17012,16 +17571,15 @@ Action propre éventuelle (« paiement » uniquement si le sous-module FIN-ACC-0
 | BP-SCH-027-D02 | Ouvrir (Membres) | Users | Carte Membres | Secondaire | `owner`, `director`, `school_admin` | `school.members.read` | Permission lecture | Toujours | Ouvre liste membres | `/school/governance/memberships` | Aucune | Non | Liste affichée | — | BP-SCH-027-K01 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-027-FORM-001`** — création/modification dans le périmètre de `memberships` (sous-module GOV-ORG-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | User Id | `user_id` | User Id | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir user Id | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité memberships (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-ORG-01 et invariants de l’entité | « User Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `memberships.user_id` |
-| E2 | Role Id | `role_id` | Role Id | Select (référentiel du périmètre) | UUID/référentiel | 2 | Saisir role Id | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité memberships (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-ORG-01 et invariants de l’entité | « Role Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `memberships.role_id` |
-| E3 | Statut | `status` | Statut | Select | Texte | 3 | Saisir statut | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité memberships (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-ORG-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `memberships.status` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-ORG-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | ecole_id | Établissement | Sélecteur | UUID | Oui | Établissement du contexte | Établissements du périmètre (schools) | — | Toujours | Non (verrouillé) | — | — | L'établissement doit exister et être actif | Requis, existence | Existence, appartenance périmètre | « Sélectionnez un établissement valide » | school.governance.read | Contexte de gouvernance | audit_logs |
+| E2 | role_id | Rôle de la gouvernance | Sélecteur | UUID | Oui | — | Rôles de l'établissement (school_roles) | — | Toujours | Oui | ecole_id | — | Le rôle doit exister | Requis, existence | Existence | « Sélectionnez un rôle valide » | school.governance.update | Rôle de gouvernance | audit_logs |
+| E3 | responsable_id | Responsable | Sélecteur | UUID | Oui | — | Membres de l'établissement (memberships) | — | Toujours | Oui | role_id | — | Le responsable doit être membre actif | Requis, existence | Existence, actif | « Sélectionnez un responsable valide » | school.governance.update | Responsable du rôle | audit_logs |
+| E4 | delegable | Délégable | Case à cocher | Booléen | Oui | false | [true, false] | — | Toujours | Oui | — | — | — | Requis | Valeur booléenne | — | school.governance.update | Capacité de délégation | audit_logs (changement d'état) |
+| E5 | approbation_requise | Approbation requise | Case à cocher | Booléen | Oui | true | [true, false] | — | Toujours | Oui | — | — | — | Requis | Valeur booléenne | — | school.governance.update | Configuration de l'approbation | audit_logs (changement d'état) |
+| E6 | seuil_montant | Seuil de montant pour approbation (MAD) | Décimal | MAD, 2 décimales, ≥ 0 | Non | Vide | — | ≥ 0, 2 décimales | Si approbation_requise | Oui | approbation_requise | — | Le seuil doit être positif | Requis si renseigné, bornes | Cohérence | « Le seuil de montant doit être positif » | school.governance.update | Seuil d'approbation | audit_logs (montant en centimes) |
+Préconditions : rôle owner, director ou school_admin, établissement actif. Effets : mise à jour des paramètres de gouvernance, application aux rôles et délégations, rechargement de la page. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `memberships`** (sous-module GOV-ORG-01)
@@ -17046,24 +17604,7 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-O
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `memberships` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-027-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-027-FORM-001`)
-
-*Wireframe desktop :*
-```text
-┌──────────────────────────────────────────┐
-│ Gouvernance (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ User Id
-│ Role Id
-│ Statut
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
-```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (User Id; Role Id; Statut), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+Non applicable — aucune modale métier sur cet écran : la gouvernance est un écran de consultation centralisée avec accès aux écrans dédiés (membres BP-SCH-032, rôles BP-SCH-036, permissions BP-SCH-034, délégations BP-SCH-030, approbations BP-SCH-028, modules BP-SCH-031, sécurité BP-SCH-037). Les cartes de gouvernance sont des liens de navigation, pas des actions avec modale. Justification métier : centraliser le pilotage sans dupliquer les formulaires des écrans dédiés. Aucun wireframe de modale n'est requis. Si une confirmation ponctuelle était nécessaire, elle suivrait le contrat commun : titre explicite, boutons « Annuler » / « Confirmer », Échap = annuler, focus restitué au déclencheur.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -17341,26 +17882,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module GOV-APR-01 
 Action propre éventuelle (« filtre » uniquement si le sous-module SEC-AUD-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
 
 **F — Tableaux et listes**
-**Tableau principal — `audit_logs`** (sous-module SEC-AUD-01)
-
-| Attribut | Contrat |
-|----------|---------|
-| ID / objectif | `BP-SCH-029-TABLE-001` — afficher les données de « Audit établissement (détaillé) » dans le périmètre du rôle |
-| Source | `audit_logs` (section 17), jointures du sous-module SEC-AUD-01, scopée RLS (école/groupe/enfant/classe selon le rôle) |
-| Colonnes exactes (ordre) | `domain`, `actor_user_id`, `action_code`, `entity_type`, `entity_id`, `metadata` + actions de ligne (section D) |
-| Largeurs relatives | Libellé principal 25 %, autres colonnes 12–18 %, actions ≤ 15 % |
-| Formats | Dates JJ/MM/AAAA ; montants MAD 2 décimales si financiers ; statuts en badges libellés ; valeur nulle « — » ; aucun HTML non échappé |
-| Tri autorisé | Colonnes date/libellé/montant/statut ; tri initial : plus récent/modifié d’abord |
-| Recherche | Texte libre sur libellé/référence du périmètre |
-| Filtres | Statut, période et critère de contexte de l’écran ; combinaison AND ; réinitialisation explicite ; valeurs par défaut = année/période courante |
-| Pagination | Oui ; 20 lignes/page (50/100 si le volume l’exige et si l’écran le prévoit) ; conservation de la page après action locale |
-| Sélection | Ligne individuelle pour ouvrir le détail ; sélection multiple uniquement si une action groupée du sous-module l’exige (section D) |
-| Actions de ligne | Celles de la section D, masquées sans permission ET revérifiées serveur |
-| Export | CSV si permission d’export : colonnes affichées, filtres appliqués, PII exclue sauf droit explicite, nom de fichier horodaté, gros volumes en tâche tracée |
-| Impression | A4 portrait, en-tête contexte + date d’édition, mêmes colonnes |
-| Chargement / vide / aucun résultat / erreur | Squelettes ; « Aucun enregistrement » ; « Aucun résultat pour ces filtres » + réinitialisation ; erreur + Réessayer (section I) |
-| Mobile | Cartes empilées conservant libellés, valeurs et actions ; filtres en accordéon ; aucun débordement horizontal des formulaires |
-| Statuts affichés | Valeurs et transitions définies en section 17 pour `audit_logs` ; badge + libellé, jamais la seule couleur |
+Tableau d'audit établissement — source `audit_logs` (section 17.2.11) filtrée sur `school_id`, jointures `profiles`, `memberships`. Colonnes dans l'ordre : date/heure (JJ/MM/AAAA HH:MM, fuseau de l'établissement), acteur (nom + rôle), action (code lisible, ex. `GRADE_PUBLISHED`, `INVOICE_CREATED`), entité ciblée (type + identifiant), résultat (succès / échec). Tri initial : date décroissante. Filtres : période (début/fin), acteur, action, entité, module concerné. Recherche : texte libre sur acteur, action, entité. Pagination : 50 lignes/page (options 100/200) avec compteur de résultats. Export CSV (D1) : mêmes colonnes, filtres appliqués, PII exclue sauf droit explicite, nom de fichier horodaté, gros volumes en tâche tracée. Aucune action de modification : consultation et export uniquement. Les données médicales (infirmerie) ne sont jamais exposées dans ce journal, conformément à la confidentialité médicale stricte. Mobile : cartes empilées (date, acteur, action, entité), filtres en accordéon, aucun débordement horizontal.
 
 **G — Modales, panneaux et drawers**
 **Non applicable — aucune interaction ne nécessite de modale** (justification métier : écran de consultation ou d’action inline dans le périmètre `owner`, `director`, `school_admin` pour le sous-module SEC-AUD-01 ; les filtres et l’action propre éventuelle sont inline, sans superposition). Si une confirmation ponctuelle est exigée par l’action propre du sous-module, elle suit le contrat commun : titre explicite, conséquence annoncée, boutons « Annuler » / confirmation, Échap = annuler, focus restitué au déclencheur — sans créer de modale métier supplémentaire.
@@ -17485,19 +18007,16 @@ Action propre éventuelle (« filtre » uniquement si le sous-module SEC-AUD-01 
 | BP-SCH-030-D02 | Révoquer | Ban | Ligne tableau | Danger | `owner`, `director` | `school.delegations.revoke` | Statut `active` | Délégation active | Révoque immédiatement | Recharge liste | `delegation_id` | Oui | « Délégation révoquée » | `DELEGATION_REVOKED` | BP-SCH-030-K03 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-030-FORM-001`** — création/modification dans le périmètre de `delegations` (sous-module GOV-NOM-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Delegator User Id | `delegator_user_id` | Delegator User Id | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir delegator User Id | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité delegations (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-NOM-01 et invariants de l’entité | « Delegator User Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `delegations.delegator_user_id` |
-| E2 | Delegate User Id | `delegate_user_id` | Delegate User Id | Select (référentiel du périmètre) | UUID/référentiel | 2 | Saisir delegate User Id | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité delegations (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-NOM-01 et invariants de l’entité | « Delegate User Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `delegations.delegate_user_id` |
-| E3 | Heure de début | `starts_at` | Heure de début | Date-heure | Texte | 3 | Saisir heure de début | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité delegations (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-NOM-01 et invariants de l’entité | « Heure de début : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `delegations.starts_at` |
-| E4 | Heure de fin | `ends_at` | Heure de fin | Date-heure | Texte | 4 | Saisir heure de fin | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité delegations (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-NOM-01 et invariants de l’entité | « Heure de fin : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `delegations.ends_at` |
-| E5 | Statut | `status` | Statut | Select | Texte | 5 | Saisir statut | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité delegations (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-NOM-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `delegations.status` |
-| E6 | Reason | `reason` | Reason | Texte | Texte | 6 | Saisir reason | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité delegations (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-NOM-01 et invariants de l’entité | « Reason : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `delegations.reason` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-NOM-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | delegataire_id | Délégué | Sélecteur (recherchable) | UUID | Oui | — | Membres de l'établissement (memberships) | — | Toujours | Non (verrouillé après création) | — | Un délégué ne peut pas avoir 2 délégations actives en parallèle | Vérifier non-doublon | Requis, existence | Existence, non-doublon actif | « Ce membre a déjà une délégation active » | school.delegations.create | Rattachement de la délégation | audit_logs (school_id, délégation, acteur, date) |
+| E2 | delegant_id | Déléguant | Sélecteur | UUID | Oui | Utilisateur courant | Membres de l'établissement (memberships) | — | Toujours | Oui | delegataire_id | — | Le déléguant doit être membre actif et ne pas être le délégué | Requis, existence | Appartenance, non-soi-même | « Vous ne pouvez pas vous déléguer à vous-même » | school.delegations.create | Origine de la délégation | audit_logs |
+| E3 | responsibilities | Responsabilités déléguées | Multi-sélection | Liste de responsabilités | Oui | — | Responsabilités configurées (role_permissions, school_roles) | Au moins 1 | Toujours | Oui | — | — | Les responsabilités doivent exister et être activables | Requis, existence | Existence, activable | « Sélectionnez au moins une responsabilité valide » | school.delegations.create | Périmètre de la délégation | audit_logs |
+| E4 | date_debut | Date de début | Date | JJ/MM/AAAA | Oui | Date du jour | — | Date valide, ≤ aujourd'hui | Toujours | Oui | — | — | date_debut ≤ date_fin | Requis, format date, cohérence | Cohérence avec date de fin | « La date de début est invalide » / « La date de début est postérieure à la date de fin » | school.delegations.create | Période de la délégation | audit_logs |
+| E5 | date_fin | Date de fin | Date | JJ/MM/AAAA | Oui | — | — | Date valide, > date_debut | Toujours | Oui | date_debut | — | date_fin > date_debut, durée maximale configurable | Requis, format date, cohérence | Cohérence avec date de début, durée max | « La date de fin doit être postérieure à la date de début » / « La durée de délégation dépasse le maximum autorisé » | school.delegations.create | Fin de la délégation | audit_logs |
+| E6 | motif | Motif de la délégation | Texte court | 0-200 caractères | Non | Vide | — | Longueur max 200 | Toujours | Oui | — | — | — | Longueur | Longueur | « Le motif dépasse 200 caractères » | school.delegations.create | Traçabilité du motif | audit_logs |
+| E7 | statut | Statut de la délégation | Lecture seule | Enum | Oui | « Active » | [Active, Révoquée, Expirée, Terminée] | Valeurs de l'énumération | Toujours | Non (déterminé par le serveur) | — | — | — | Lecture seule | Règle de transition serveur | — | school.delegations.read | Affichage du statut | audit_logs (changement de statut) |
+Préconditions : rôle owner ou director, ≥ 2 membres dans l'établissement. Effets : création de la délégation avec statut « Active », application des responsabilités déléguées au délégué pendant la période, révocation immédiate possible (D2), expiration automatique à date_fin. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `delegations`** (sous-module GOV-NOM-01)
@@ -17522,26 +18041,60 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-N
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `delegations` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-030-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-030-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Délégations (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Delegator User Id
-│ Delegate User Id
-│ Heure de début
-│ Heure de fin
-│ Statut
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Nouvelle délégation                                 [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Délégué *               [Mme Fatima (secretary)             v]                │
+│ Erreur : « Ce membre a déjà une délégation active »                            │
+│                                                                                 │
+│ Déléguant *             ▼ M. Director                                           │
+│ Responsabilités *      [x] Gestion des présences  [x] Gestion des communications│
+│ Date de début *         [17/12/2026]                                          │
+│ Date de fin *           [31/12/2026]                                          │
+│ Erreur : « La durée de délégation dépasse le maximum autorisé »                 │
+│ Motif                   [Remplacement congé                                     ]│
+│ Statut                  Active (calculé par le serveur)                        │
+│                                                                                 │
+│ [Annuler]                    [Créer la délégation]                            │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Delegator User Id; Delegate User Id; Heure de début; Heure de fin; Statut), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Nouvelle délégation   [×]   │
+├─────────────────────────────┤
+│ Délégué *                 │
+│ [Mme Fatima (secretary)  ▼] │
+│ « Ce membre a déjà       │
+│   une délégation active »│
+│                             │
+│ Déléguant *               │
+│ ▼ M. Director             │
+│                             │
+│ Responsabilités *         │
+│ [x] Gestion des présences │
+│ [x] Gestion des comm.     │
+│                             │
+│ Date de début *           │
+│ [17/12/2026               ] │
+│                             │
+│ Date de fin *             │
+│ [31/12/2026               ] │
+│ « Durée dépasse le max »  │
+│                             │
+│ Motif                     │
+│ [Remplacement congé       ] │
+│                             │
+│ Statut                    │
+│ Active (serveur)          │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Créer]       │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Nouvelle délégation » (D1). Focus sur « Délégué ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de la délégation ? ». Validation réussie : fermeture, rechargement liste, nouvelle délégation en tête, message « Délégation créée ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Créer la délégation » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Délégué → Déléguant → Responsabilités → Dates → Motif → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -17817,16 +18370,14 @@ Action propre éventuelle (« filtre » uniquement si le sous-module GOV-EST-01 
 | BP-SCH-032-D03 | Suspendre / Activer | Power | Ligne tableau | Danger/Sec. | `owner`, `director` | `school.members.suspend` | Membre != soi-même et != `owner` | Membre existant | Bascule `is_active` | Recharge liste | `membership_id` | Oui | « Statut mis à jour » | `MEMBER_STATUS_UPDATED` | BP-SCH-032-K04 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-032-FORM-001`** — création/modification dans le périmètre de `memberships` (sous-module GOV-ORG-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | User Id | `user_id` | User Id | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir user Id | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité memberships (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-ORG-01 et invariants de l’entité | « User Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `memberships.user_id` |
-| E2 | Role Id | `role_id` | Role Id | Select (référentiel du périmètre) | UUID/référentiel | 2 | Saisir role Id | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité memberships (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-ORG-01 et invariants de l’entité | « Role Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `memberships.role_id` |
-| E3 | Statut | `status` | Statut | Select | Texte | 3 | Saisir statut | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité memberships (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-ORG-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `memberships.status` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-ORG-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | user_id | Utilisateur à inviter | Sélecteur (recherchable) | UUID | Oui | — | Utilisateurs de la plateforme (profiles) | — | Toujours | Non (verrouillé après création) | — | Un utilisateur ne peut pas être membre deux fois du même établissement | Vérifier unicité | Requis, existence | Existence, unicité par établissement | « Cet utilisateur est déjà membre de cet établissement » | school.members.create | Invitation du membre | audit_logs (school_id, membre, acteur, date) |
+| E2 | role_id | Rôle de base | Sélecteur | UUID | Oui | — | Rôles de l'établissement (school_roles) | — | Toujours | Oui | — | — | Le rôle doit exister et être applicable | Requis, existence | Existence, applicable | « Sélectionnez un rôle valide » | school.members.create | Rôle de base | audit_logs |
+| E3 | email | Email d'invitation | Email | format email | Oui | Email du profil sélectionné | — | Format email, max 254 | Toujours | Oui | user_id | — | L'email doit correspondre au profil | Requis, format email | Existence, format | « L'email d'invitation est invalide » | school.members.create | Contact du membre | audit_logs |
+| E4 | statut | Statut de l'affectation | Lecture seule | Enum | Oui | « Actif » | [Actif, Suspendu, Révoqué] | Valeurs de l'énumération | Toujours | Non (déterminé par le serveur) | — | — | — | Lecture seule | Règle de transition serveur | — | school.members.read | Affichage du statut | audit_logs (changement de statut) |
+| E5 | date_effet | Date d'effet | Date | JJ/MM/AAAA | Non | Date du jour | — | Date valide | Toujours | Oui | — | — | La date d'effet doit être ≤ aujourd'hui | Requis si renseigné, cohérence | Cohérence avec date du jour | « La date d'effet est postérieure à aujourd'hui » | school.members.create | Prise d'effet du rôle | audit_logs |
+Préconditions : rôle owner, director ou school_admin, établissement actif. Effets : invitation du membre avec rôle de base, notification email, activation/suspension possibles (D3, impossible sur soi-même et sur le owner), accès à la configuration des responsabilités supplémentaires (D2, réservé au owner). Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `memberships`** (sous-module GOV-ORG-01)
@@ -17851,24 +18402,49 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-O
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `memberships` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-032-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-032-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Membres (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ User Id
-│ Role Id
-│ Statut
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Inviter un membre                                   [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Utilisateur à inviter *  [Mme Fatima Benali                   v]              │
+│ Erreur : « Cet utilisateur est déjà membre de cet établissement »               │
+│                                                                                 │
+│ Rôle de base *          ▼ Secretary                                             │
+│ Email d'invitation *    [fatima.benali@ecole-alpha.fr______________________]│
+│ Date d'effet            [17/12/2026__________________________________________]│
+│ Statut                  Actif (calculé par le serveur)                         │
+│                                                                                 │
+│ [Annuler]                    [Envoyer l'invitation]                           │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (User Id; Role Id; Statut), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Inviter un membre     [×]   │
+├─────────────────────────────┤
+│ Utilisateur à inviter *   │
+│ [Mme Fatima Benali       ▼] │
+│ « Cet utilisateur est déjà  │
+│   membre »                 │
+│                             │
+│ Rôle de base *            │
+│ ▼ Secretary               │
+│                             │
+│ Email d'invitation *      │
+│ [fatima.benali@ecole-     ] │
+│                             │
+│ Date d'effet              │
+│ [17/12/2026               ] │
+│                             │
+│ Statut                    │
+│ Actif (serveur)           │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Inviter]     │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Inviter membre » (D1). Focus sur « Utilisateur à inviter ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de l'invitation ? ». Validation réussie : fermeture, rechargement liste, nouveau membre en tête, message « Invitation envoyée ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Envoyer l'invitation » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Utilisateur → Rôle → Email → Date → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -17932,8 +18508,8 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 - Identifiant : BP-SCH-033
 - Nom exact : Organisation et identité de l'établissement
 - Titre de navigation : Organisation
-- Route cible : `/school/governance/organization`
-- Route existante : `/school/governance/organization` `[EXISTANT]`
+- Route cible : `/school/governance/org`
+- Route existante : `/school/governance/org` `[EXISTANT]`
 - Espace : Établissement
 - Pôle : GOV (Gouvernance et administration)
 - Module : GOV-ORG (Organigramme et fonctions)
@@ -17990,16 +18566,16 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SCH-033-D01 | Enregistrer | Save | Haut droite | Primaire | `owner`, `director` | `school.organization.update` | Permission écriture | Formulaire valide | Met à jour `schools` | Recharge page | Champs identité | Non | « Organisation mise à jour » | `SCHOOL_ORG_UPDATED` | BP-SCH-033-K01 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-033-FORM-001`** — création/modification dans le périmètre de `memberships` (sous-module GOV-ORG-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | User Id | `user_id` | User Id | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir user Id | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité memberships (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-ORG-01 et invariants de l’entité | « User Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `memberships.user_id` |
-| E2 | Role Id | `role_id` | Role Id | Select (référentiel du périmètre) | UUID/référentiel | 2 | Saisir role Id | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité memberships (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-ORG-01 et invariants de l’entité | « Role Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `memberships.role_id` |
-| E3 | Statut | `status` | Statut | Select | Texte | 3 | Saisir statut | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité memberships (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-ORG-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `memberships.status` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-ORG-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | nom_commercial | Nom commercial | Texte court | 2-120 caractères | Non | Valeur actuelle | — | Longueur max 120 | Toujours | Oui | — | — | — | Longueur | Longueur | « Le nom commercial est invalide » | school.organization.update | Mise à jour de l'identité | audit_logs (school_id, champ modifié) |
+| E2 | adresse | Adresse | Zone de texte | 0-200 caractères | Non | Valeur actuelle | — | Longueur max 200 | Toujours | Oui | — | — | — | Longueur | Longueur | « L'adresse est invalide » | school.organization.update | Mise à jour de l'adresse | audit_logs |
+| E3 | telephone | Téléphone | Téléphone | format E.164 | Non | Valeur actuelle | — | Format E.164, max 20 | Toujours | Oui | — | — | — | Format téléphone | Format | « Le numéro de téléphone est invalide » | school.organization.update | Contact établissement | audit_logs |
+| E4 | email | Email de contact | Email | format email | Non | Valeur actuelle | — | Format email, max 254 | Toujours | Oui | — | — | — | Format email | Format | « L'email de contact est invalide » | school.organization.update | Contact établissement | audit_logs |
+| E5 | logo | Logo de l'établissement | Fichier | PNG/JPG, max 2 Mo | Non | Logo actuel | — | PNG/JPG, ≤ 2 Mo, ratio 1:1 recommandé | Toujours | Oui | — | — | Le fichier doit être une image valide | Requis si renseigné, type/taille | Validation type/taille | « Le logo est requis et doit être une image valide (PNG/JPG ≤ 2 Mo) » | school.organization.update | Identité visuelle | audit_logs (logo modifié) |
+| E6 | devise | Devise | Sélecteur | Enum | Oui | « MAD » | [MAD, EUR, USD] | Valeurs de l'énumération | Toujours | Non (devise verrouillée par la plateforme) | — | — | La devise doit être disponible | Requis, valeur autorisée | Valeur autorisée | « La devise sélectionnée n'est pas disponible » | school.organization.read | Affichage des montants | audit_logs |
+| E7 | fuseau_horaire | Fuseau horaire | Sélecteur | Enum | Oui | Valeur actuelle | Fuseaux horaires supportés | Valeurs de l'énumération | Toujours | Oui | — | — | Le fuseau doit être supporté | Requis, valeur autorisée | Disponibilité | « Le fuseau horaire sélectionné n'est pas supporté » | school.organization.update | Horodatage des opérations | audit_logs |
+Préconditions : rôle owner, director ou school_admin, établissement actif. Effets : mise à jour de l'identité opérationnelle, rechargement de la page avec les nouvelles valeurs, organigramme inchangé. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `memberships`** (sous-module GOV-ORG-01)
@@ -18024,30 +18600,13 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-O
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `memberships` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-033-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-033-FORM-001`)
-
-*Wireframe desktop :*
-```text
-┌──────────────────────────────────────────┐
-│ Organisation (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ User Id
-│ Role Id
-│ Statut
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
-```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (User Id; Role Id; Statut), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+Non applicable — aucune modale métier sur cet écran : le formulaire d'identité (D1 Enregistrer) est un formulaire inline dans la page, avec organigramme en consultation. Justification métier : l'édition de l'identité opérationnelle se fait directement dans la page pour permettre une validation en contexte. Aucun wireframe de modale n'est requis. Si une confirmation était nécessaire (par exemple avant changement de logo), elle suivrait le contrat commun : titre explicite, boutons « Annuler » / « Confirmer », Échap = annuler, focus restitué au déclencheur.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
 |---|---|---|---|
-| Menu du rôle / dashboard → entrée de menu → `/school/governance/organization` | Contexte courant (école/groupe/enfant) | Contrôle permission + module | Écran chargé dans le périmètre |
-| Notification / lien profond → accès direct → `/school/governance/organization` | Lien signé ou contexte | Même contrôles ; refus explicite si hors périmètre | Écran ou page de refus, aucune donnée étrangère |
+| Menu du rôle / dashboard → entrée de menu → `/school/governance/org` | Contexte courant (école/groupe/enfant) | Contrôle permission + module | Écran chargé dans le périmètre |
+| Notification / lien profond → accès direct → `/school/governance/org` | Lien signé ou contexte | Même contrôles ; refus explicite si hors périmètre | Écran ou page de refus, aucune donnée étrangère |
 | Tableau/liste → action de ligne (section D) → détail ou modale | ID de l’enregistrement | Revérification serveur | Détail/modale ou refus |
 | Après création/modification/validation | ID créé ou inchangé | Rechargement ciblé, filtres conservés si valides | Liste/fiche à jour, message confirmé serveur |
 | Après annulation | Aucun | Fermeture sans écriture (confirmation si saisie) | Retour à l’écran d’origine, focus restitué |
@@ -18088,7 +18647,7 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SCH-033-K01 | `owner` connecté | Modifier téléphone et cliquer `Enregistrer` | Téléphone persisté, audit enregistré |
-| BP-SCH-033-K02 | Rôle autorisé (`owner`, `director`, `school_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/governance/organization` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-033-K02 | Rôle autorisé (`owner`, `director`, `school_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/governance/org` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
 | BP-SCH-033-K03 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
 | BP-SCH-033-K04 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
 | BP-SCH-033-K05 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
@@ -18322,17 +18881,14 @@ Action propre éventuelle (« filtre » uniquement si le sous-module GOV-NOM-01 
 | BP-SCH-035-D01 | Enregistrer | Save | Haut droite | Primaire | `owner`, `director` | `school.privacy.update` | Permission écriture | Formulaire valide | Sauvegarde paramètres | Recharge page | Paramètres privacy | Non | « Paramètres enregistrés » | `PRIVACY_SETTINGS_UPDATED` | BP-SCH-035-K01 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-035-FORM-001`** — création/modification dans le périmètre de `profiles` (sous-module SEC-PRV-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Full Name | `full_name` | Full Name | Texte | Texte | 1 | Saisir full Name | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-PRV-01 et invariants de l’entité | « Full Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.full_name` |
-| E2 | Email | `email` | Email | Texte | Texte | 2 | Saisir email | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-PRV-01 et invariants de l’entité | « Email : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.email` |
-| E3 | Role | `role` | Role | Texte | Texte | 3 | Saisir role | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-PRV-01 et invariants de l’entité | « Role : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.role` |
-| E4 | Preferred Locale | `preferred_locale` | Preferred Locale | Texte | Texte | 4 | Saisir preferred Locale | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-PRV-01 et invariants de l’entité | « Preferred Locale : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.preferred_locale` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module SEC-PRV-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | masquage_pii_export | Masquage des PII à l'export | Case à cocher | Booléen | Oui | true | [true, false] | — | Toujours | Oui | — | — | Le masquage doit rester activé par défaut (défaut de sécurité) | Requis | Valeur booléenne | — | school.privacy.update | Confidentialité des exports | audit_logs (changement d'état) |
+| E2 | retention_journaux | Rétention des journaux (jours) | Entier | 1-3650 | Oui | 365 | — | Entier 1-3650 | Toujours | Oui | — | — | La rétention doit être entre 1 et 3650 jours | Requis, entier, bornes | Cohérence bornes | « La rétention des journaux doit être comprise entre 1 et 3650 jours » | school.privacy.update | Conformité conservation | audit_logs (changement d'état) |
+| E3 | consentement_photos | Consentement parental pour photos | Case à cocher | Booléen | Oui | false | [true, false] | — | Toujours | Oui | — | — | Le consentement doit être recueilli avant toute publication de photos | Requis | Valeur booléenne | — | school.privacy.update | Protection de l'image des élèves | audit_logs (changement d'état) |
+| E4 | partage_donnees_groupe | Partage des données au groupe | Case à cocher | Booléen | Oui | false | [true, false] | — | Toujours | Oui | — | — | Le partage ne doit être activé que sur décision explicite | Requis | Valeur booléenne | — | school.privacy.update | Isolation inter-établissements | audit_logs (changement d'état) |
+| E5 | duree_conservation_anomalies | Conservation des anomalies (jours) | Entier | 1-365 | Non | 90 | — | Entier 1-365 | Toujours | Oui | — | — | La durée doit être entre 1 et 365 jours | Requis si renseigné, bornes | Cohérence bornes | « La conservation des anomalies doit être comprise entre 1 et 365 jours » | school.privacy.update | Suivi des anomalies | audit_logs (changement d'état) |
+Préconditions : rôle owner, director ou school_admin. Effets : mise à jour des règles de confidentialité, application immédiate aux exports, journaux et publications, rechargement de la page. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `profiles`** (sous-module SEC-PRV-01)
@@ -18357,25 +18913,7 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module SEC-P
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `profiles` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-035-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-035-FORM-001`)
-
-*Wireframe desktop :*
-```text
-┌──────────────────────────────────────────┐
-│ Privacy et confidentialité (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Full Name
-│ Email
-│ Role
-│ Preferred Locale
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
-```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Full Name; Email; Role; Preferred Locale), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+Non applicable — aucune modale métier sur cet écran : le formulaire de confidentialité (D1 Enregistrer) est un formulaire inline dans la page, avec activation des règles par case à cocher. Justification métier : la configuration des règles de confidentialité doit rester visible et modifiable directement dans la page, sans superposition. Aucun wireframe de modale n'est requis. Si une confirmation était nécessaire (par exemple avant désactivation du masquage PII), elle suivrait le contrat commun : titre explicite, conséquence annoncée, boutons « Annuler » / « Confirmer », Échap = annuler, focus restitué au déclencheur.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -18641,17 +19179,14 @@ Action propre éventuelle (« filtre » uniquement si le sous-module GOV-ORG-01 
 | BP-SCH-037-D01 | Enregistrer | Save | Haut droite | Primaire | `owner` | `school.security.update` | Rôle `owner` | AAL2 vérifié | Met à jour politique MFA | Recharge page | `require_mfa_sensitive` | Non | « Politique mise à jour » | `SECURITY_POLICY_UPDATED` | BP-SCH-037-K01 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-037-FORM-001`** — création/modification dans le périmètre de `profiles` (sous-module SEC-IAM-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Full Name | `full_name` | Full Name | Texte | Texte | 1 | Saisir full Name | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-IAM-01 et invariants de l’entité | « Full Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.full_name` |
-| E2 | Email | `email` | Email | Texte | Texte | 2 | Saisir email | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-IAM-01 et invariants de l’entité | « Email : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.email` |
-| E3 | Role | `role` | Role | Texte | Texte | 3 | Saisir role | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-IAM-01 et invariants de l’entité | « Role : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.role` |
-| E4 | Preferred Locale | `preferred_locale` | Preferred Locale | Texte | Texte | 4 | Saisir preferred Locale | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-IAM-01 et invariants de l’entité | « Preferred Locale : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.preferred_locale` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module SEC-IAM-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | mfa_obligatoire | MFA obligatoire pour les rôles sensibles | Case à cocher | Booléen | Oui | true | [true, false] | — | Toujours | Oui | — | — | Le MFA doit rester activé pour les rôles sensibles (owner, director, finance) | Requis | Valeur booléenne | — | school.security.update | Exigence MFA AAL2 | audit_logs (changement d'état) |
+| E2 | sessions_actives_max | Nombre maximum de sessions actives | Entier | 1-10 | Oui | 3 | — | Entier 1-10 | Toujours | Oui | — | — | Le nombre doit être entre 1 et 10 | Requis, entier, bornes | Cohérence bornes | « Le nombre de sessions actives doit être compris entre 1 et 10 » | school.security.update | Contrôle des sessions | audit_logs (changement d'état) |
+| E3 | alerte_connexion_refusee | Alerte lors des connexions refusées | Case à cocher | Booléen | Oui | true | [true, false] | — | Toujours | Oui | — | — | L'alerte doit rester activée par défaut | Requis | Valeur booléenne | — | school.security.update | Surveillance des tentatives | audit_logs (changement d'état) |
+| E4 | delai_verrouillage | Délai de verrouillage après échecs (minutes) | Entier | 1-60 | Non | 15 | — | Entier 1-60 | Toujours | Oui | — | — | Le délai doit être entre 1 et 60 minutes | Requis si renseigné, bornes | Cohérence bornes | « Le délai de verrouillage doit être compris entre 1 et 60 minutes » | school.security.update | Protection contre les attaques | audit_logs (changement d'état) |
+| E5 | complexite_mot_de_passe | Exigence de complexité des mots de passe | Sélecteur | Enum | Oui | « Forte » | [Faible, Moyenne, Forte] | Valeurs de l'énumération | Toujours | Oui | — | — | La complexité doit être au minimum « Moyenne » | Requis, valeur autorisée | Cohérence | « Le niveau de complexité sélectionné n'est pas valide » | school.security.update | Politique des mots de passe | audit_logs (changement d'état) |
+Préconditions : rôle owner ou director avec AAL2 vérifié. Effets : mise à jour des politiques de sécurité, application immédiate aux rôles sensibles, rechargement de la page. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `profiles`** (sous-module SEC-IAM-01)
@@ -18676,25 +19211,7 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module SEC-I
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `profiles` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-037-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-037-FORM-001`)
-
-*Wireframe desktop :*
-```text
-┌──────────────────────────────────────────┐
-│ Sécurité (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Full Name
-│ Email
-│ Role
-│ Preferred Locale
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
-```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Full Name; Email; Role; Preferred Locale), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+Non applicable — aucune modale métier sur cet écran : le formulaire de sécurité (D1 Enregistrer) est un formulaire inline dans la page, avec activation des politiques par case à cocher. Justification métier : la consultation et la configuration des politiques de sécurité doivent rester visibles en permanence pour le owner/director, sans superposition. Aucun wireframe de modale n'est requis. Si une confirmation était nécessaire (par exemple avant désactivation du MFA), elle suivrait le contrat commun : titre explicite, conséquence annoncée, boutons « Annuler » / « Confirmer », Échap = annuler, focus restitué au déclencheur.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -18814,16 +19331,15 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SCH-038-D01 | Enregistrer | Save | Haut droite | Primaire | `owner` | `school.workflows.update` | Rôle `owner` | Formulaire valide | Sauvegarde les valideurs | Recharge page | Config workflows | Non | « Workflows enregistrés » | `WORKFLOWS_UPDATED` | BP-SCH-038-K01 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-038-FORM-001`** — création/modification dans le périmètre de `role_permissions` (sous-module GOV-APR-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Role Id | `role_id` | Role Id | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir role Id | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité role_permissions (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-APR-01 et invariants de l’entité | « Role Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `role_permissions.role_id` |
-| E2 | Permission Code | `permission_code` | Permission Code | Texte court | Texte | 2 | Saisir permission Code | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité role_permissions (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-APR-01 et invariants de l’entité | « Permission Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `role_permissions.permission_code` |
-| E3 | Effect | `effect` | Effect | Texte | Texte | 3 | Saisir effect | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité role_permissions (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-APR-01 et invariants de l’entité | « Effect : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `role_permissions.effect` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-APR-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | circuit_type | Type de circuit | Sélecteur | Enum | Oui | « Dépenses » | [Dépenses, Congés RH, Bulletins, Admissions, Autre] | Valeurs de l'énumération | Toujours | Oui | — | — | Le type de circuit doit exister | Requis, valeur autorisée | Valeur autorisée | « Le type de circuit sélectionné n'est pas valide » | school.workflows.update | Choix du circuit configuré | audit_logs (school_id, circuit, acteur, date) |
+| E2 | validateur_id | Valideur désigné | Sélecteur (recherchable) | UUID | Oui | — | Membres de l'établissement (memberships) | — | Toujours | Oui | circuit_type | — | Le valideur doit être membre actif et ne pas être l'initiateur | Requis, existence | Existence, actif, non-soi-même | « Le valideur doit être un membre actif différent de l'initiateur » | school.workflows.update | Désignation du valideur | audit_logs |
+| E3 | seuil_montant | Seuil de montant (MAD) | Décimal | MAD, 2 décimales, ≥ 0 | Non | Vide | — | ≥ 0, 2 décimales | Si circuit = Dépenses | Oui | circuit_type | — | Le seuil doit être positif et cohérent avec les budgets | Requis si renseigné, bornes | Cohérence | « Le seuil de montant doit être positif » | school.workflows.update | Seuil d'approbation | audit_logs (montant en centimes) |
+| E4 | niveau_validation | Nombre de niveaux de validation | Entier | 1-3 | Oui | 1 | — | Entier 1-3 | Toujours | Oui | — | — | Le nombre de niveaux doit être entre 1 et 3 | Requis, entier, bornes | Cohérence bornes | « Le nombre de niveaux de validation doit être compris entre 1 et 3 » | school.workflows.update | Profondeur du circuit | audit_logs |
+| E5 | validateur_secondaire | Valideur secondaire | Sélecteur (recherchable) | UUID | Non | — | Membres de l'établissement (memberships) | — | Si niveau_validation > 1 | Oui | niveau_validation | — | Le valideur secondaire doit être membre actif et différent du valideur principal | Requis si niveau > 1 | Existence, actif, non-doublon | « Le valideur secondaire doit être un membre actif différent du valideur principal » | school.workflows.update | Complément de validation | audit_logs |
+| E6 | actif | Circuit actif | Case à cocher | Booléen | Oui | true | [true, false] | — | Toujours | Oui | — | — | — | Requis | Valeur booléenne | — | school.workflows.update | Activation du circuit | audit_logs (changement d'état) |
+Préconditions : rôle owner, établissement actif. Effets : mise à jour de la configuration du circuit, application aux prochaines demandes, rechargement de la page. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi. Aucun rôle n'est codé en dur comme valideur : seule la configuration de cet écran s'applique.
 
 **F — Tableaux et listes**
 **Tableau principal — `role_permissions`** (sous-module GOV-APR-01)
@@ -18848,24 +19364,7 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-A
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `role_permissions` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-038-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-038-FORM-001`)
-
-*Wireframe desktop :*
-```text
-┌──────────────────────────────────────────┐
-│ Workflows de validation (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Role Id
-│ Permission Code
-│ Effect
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
-```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Role Id; Permission Code; Effect), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+Non applicable — aucune modale métier sur cet écran : le formulaire de configuration des circuits (D1 Enregistrer) est un formulaire inline dans la page, avec sélection des valideurs par liste déroulante. Justification métier : la configuration des circuits doit rester visible en permanence pour le owner, sans superposition. Aucun wireframe de modale n'est requis. Si une confirmation était nécessaire (par exemple avant changement de valideur), elle suivrait le contrat commun : titre explicite, conséquence annoncée, boutons « Annuler » / « Confirmer », Échap = annuler, focus restitué au déclencheur.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -18989,20 +19488,15 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SCH-039-D02 | Publier bulletins | Send | Haut droite | Primaire | `pedagogic_director`, `director` | `school.report_cards.publish` | Rôle autorisé | Période complète | Exécute RPC `report_card_publish` | Recharge page | `class_id`, `period_id` | Oui | « Bulletins publiés » | `REPORT_CARDS_PUBLISHED` | BP-SCH-039-K03 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-039-FORM-001`** — création/modification dans le périmètre de `grades` (sous-module PED-GRD-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Évaluation | `evaluation_id` | Évaluation | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir évaluation | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité grades (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-GRD-01 et invariants de l’entité | « Évaluation : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `grades.evaluation_id` |
-| E2 | Élève | `student_id` | Élève | Select (référentiel du périmètre) | UUID/référentiel | 2 | Saisir élève | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité grades (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-GRD-01 et invariants de l’entité | « Élève : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `grades.student_id` |
-| E3 | Note | `score` | Note | Décimal | Texte | 3 | Saisir note | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité grades (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-GRD-01 et invariants de l’entité | « Note : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `grades.score` |
-| E4 | Dispensé (exempté) | `is_exempt` | Dispensé (exempté) | Texte | Texte | 4 | Saisir dispensé (exempté) | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité grades (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-GRD-01 et invariants de l’entité | « Dispensé (exempté) : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `grades.is_exempt` |
-| E5 | Appréciation | `appreciation` | Appréciation | Texte | Texte | 5 | Saisir appréciation | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité grades (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-GRD-01 et invariants de l’entité | « Appréciation : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `grades.appreciation` |
-| E6 | Statut | `status` | Statut | Select | Texte | 6 | Saisir statut | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité grades (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-GRD-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `grades.status` |
-| E7 | Validated By | `validated_by` | Validated By | Texte | UUID/référentiel | 7 | Saisir validated By | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité grades (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-GRD-01 et invariants de l’entité | « Validated By : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `grades.validated_by` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module PED-GRD-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | evaluation_id | Évaluation | Sélecteur | UUID | Oui | Évaluation du contexte | Évaluations de la classe/matière (evaluations) | — | Toujours | Non (verrouillé après création) | — | — | L'évaluation doit exister et ne pas être verrouillée | Requis, existence | Existence, non verrouillée | « Sélectionnez une évaluation valide ou non verrouillée » | school.grades.write | Rattachement de la note | audit_logs (school_id, note, acteur, date) |
+| E2 | eleve_id | Élève | Sélecteur | UUID | Oui | — | Élèves de la classe (enrollments) | — | Toujours | Non (verrouillé après création) | evaluation_id | Une note unique par élève et évaluation | Vérifier unicité | Requis, existence | Existence, appartenance classe, unicité | « Cet élève a déjà une note pour cette évaluation » / « Sélectionnez un élève de la classe » | school.grades.write | Élève noté | audit_logs |
+| E3 | note | Note | Décimal | 0-20, 2 décimales | Oui | Vide | — | 0-20, 2 décimales | Toujours | Oui | evaluation_id | — | La note doit être comprise dans le barème de l'évaluation | Requis, format décimal, bornes | Cohérence avec barème | « Note hors barème : maximum 20 » / « La note doit être comprise entre 0 et le barème » | school.grades.write | Valeur de la note | audit_logs (note en centièmes) |
+| E4 | appreciation | Appréciation | Zone de texte | 0-500 caractères | Non | Vide | — | Longueur max 500 | Toujours | Oui | — | — | — | Longueur | Longueur | « L'appréciation dépasse 500 caractères » | school.grades.write | Retour pédagogique | audit_logs |
+| E5 | coefficient_note | Coefficient | Décimal | 0.5-10.0, 1 décimale | Non | Coefficient de la matière | Coefficient du programme (school_subjects) | 0.5-10.0 | Toujours | Oui | evaluation_id | — | Le coefficient doit être cohérent avec le programme de la classe | Requis si renseigné, bornes | Cohérence avec programme | « Le coefficient doit être compris entre 0,5 et 10,0 » | school.grades.write | Pondération de la note | audit_logs |
+| E6 | statut | Statut de la note | Lecture seule | Enum | Oui | « Brouillon » | [Brouillon, Saisie, Publiée] | Valeurs de l'énumération | Toujours | Non (déterminé par le serveur) | — | — | — | Lecture seule | Règle de transition serveur | — | school.grades.read | Affichage du statut | audit_logs (changement de statut) |
+Préconditions : rôle teacher (ses classes/matières) ou pedagogic_director, module M03 actif, évaluation non verrouillée. Effets : enregistrement de la note, calcul automatique de la moyenne de la classe, publication possible après verrouillage (D2), rechargement de la grille. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `grades`** (sous-module PED-GRD-01)
@@ -19027,26 +19521,7 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module PED-G
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `grades` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-039-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-039-FORM-001`)
-
-*Wireframe desktop :*
-```text
-┌──────────────────────────────────────────┐
-│ Notes et bulletins (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Évaluation
-│ Élève
-│ Note
-│ Dispensé (exempté)
-│ Appréciation
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
-```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Évaluation; Élève; Note; Dispensé (exempté); Appréciation), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+Non applicable — aucune modale métier sur cet écran : la saisie des notes se fait dans une grille de saisie collective en ligne (D1 Enregistrer les notes), sans superposition. Justification métier : la saisie collective des notes d'une classe doit rester dans la grille pour permettre la comparaison visuelle et la validation en contexte. Aucun wireframe de modale n'est requis. Si une confirmation était nécessaire (par exemple avant verrouillage d'une évaluation), elle suivrait le contrat commun : titre explicite, conséquence annoncée, boutons « Annuler » / « Confirmer », Échap = annuler, focus restitué au déclencheur.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -19168,19 +19643,16 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SCH-040-D01 | + Nouveau devoir | Plus | Haut droite | Primaire | `teacher`, `pedagogic_director` | `school.homework.create` | Permission création | Toujours | Ouvre modale G1 | Modale `BP-SCH-040-MODAL-001` | Aucune | Non | « Devoir publié » | `HOMEWORK_CREATED` | BP-SCH-040-K01 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-040-FORM-001`** — création/modification dans le périmètre de `homework` (sous-module PED-HOM-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Classe | `class_id` | Classe | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir classe | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité homework (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-HOM-01 et invariants de l’entité | « Classe : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `homework.class_id` |
-| E2 | Matière | `subject_id` | Matière | Select (référentiel du périmètre) | UUID/référentiel | 2 | Saisir matière | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité homework (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-HOM-01 et invariants de l’entité | « Matière : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `homework.subject_id` |
-| E3 | Titre | `title` | Titre | Input texte | Texte | 3 | Saisir titre | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité homework (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-HOM-01 et invariants de l’entité | « Titre : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `homework.title` |
-| E4 | Instructions | `instructions` | Instructions | Texte | Texte | 4 | Saisir instructions | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité homework (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-HOM-01 et invariants de l’entité | « Instructions : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `homework.instructions` |
-| E5 | Date d’échéance | `due_at` | Date d’échéance | Date-heure | Texte | 5 | Saisir date d’échéance | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité homework (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-HOM-01 et invariants de l’entité | « Date d’échéance : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `homework.due_at` |
-| E6 | Statut | `status` | Statut | Select | Texte | 6 | Saisir statut | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité homework (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-HOM-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `homework.status` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module PED-HOM-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | titre | Titre du devoir | Texte court | 4-160 caractères | Oui | Vide | — | Longueur min 4, max 160 | Toujours | Oui | — | — | — | Requis, longueur | Existence, longueur | « Le titre du devoir est requis (4 à 160 caractères) » | school.homework.create | Création du devoir | audit_logs (school_id, devoir, acteur, date) |
+| E2 | classe_id | Classe | Sélecteur | UUID | Oui | — | Classes de l'établissement (school_classes) | — | Toujours | Oui | — | — | La classe doit exister et être active | Requis, existence | Existence, appartenance périmètre | « Sélectionnez une classe valide » | school.homework.create | Rattachement à la classe | audit_logs |
+| E3 | matiere_id | Matière | Sélecteur | UUID | Oui | — | Matières du programme de la classe (school_subjects) | — | Toujours | Oui | classe_id | — | La matière doit être dans le programme de la classe | Requis, existence | Existence, appartenance au programme | « La matière n'est pas dans le programme de cette classe » | school.homework.create | Rattachement à la matière | audit_logs |
+| E4 | date_remise | Date de remise | Date | JJ/MM/AAAA | Oui | — | — | Date valide, ≥ aujourd'hui | Toujours | Oui | classe_id | — | La date de remise doit être postérieure à la date du jour | Requis, format date, cohérence | Cohérence avec date du jour | « La date de remise est antérieure à aujourd'hui » | school.homework.create | Échéance du devoir | audit_logs |
+| E5 | description | Description du devoir | Zone de texte | 0-2000 caractères | Non | Vide | — | Longueur max 2000 | Toujours | Oui | — | — | — | Longueur | Longueur | « La description dépasse 2000 caractères » | school.homework.create | Consignes du devoir | audit_logs |
+| E6 | piece_jointe | Document joint | Fichier | PDF, DOCX, max 10 Mo | Non | Vide | — | PDF/DOCX, ≤ 10 Mo | Toujours | Oui | — | — | Le fichier doit être un document valide | Requis si renseigné, type/taille | Validation type/taille | « Le document joint doit être un fichier valide (PDF, DOCX ≤ 10 Mo) » | school.homework.create | Support pédagogique | audit_logs (pièce jointe) |
+| E7 | statut | Statut du devoir | Sélecteur | Enum | Oui | « Publié » | [Brouillon, Publié, En retard, Terminé] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | — | Requis, valeur autorisée | Règle de transition | « Ce changement de statut n'est pas autorisé » | school.homework.update | Suivi du devoir | audit_logs (ancien → nouveau statut) |
+Préconditions : rôle teacher (ses classes) ou pedagogic_director, module M03 actif. Effets : création du devoir, notification aux élèves concernés, suivi des taux de remise, rechargement de la liste. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `homework`** (sous-module PED-HOM-01)
@@ -19205,26 +19677,56 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module PED-H
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `homework` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-040-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-040-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Devoirs (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Classe
-│ Matière
-│ Titre
-│ Instructions
-│ Date d’échéance
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Nouveau devoir                                      [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Titre du devoir *      [____________________________________________________]  │
+│ Erreur : « Le titre du devoir est requis (4 à 160 caractères) »                 │
+│                                                                                 │
+│ Classe *                ▼ 6e A                                                  │
+│ Matière *               ▼ Mathématiques                                        │
+│ Date de remise *        [17/12/2026]                                          │
+│ Description             [____________________________________________________]│
+│ Document joint          [Choisir un fichier...] .pdf, .docx ≤ 10 Mo            │
+│ Statut *                ▼ Publié                                               │
+│                                                                                 │
+│ [Annuler]                    [Créer le devoir]                                 │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Classe; Matière; Titre; Instructions; Date d’échéance), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Nouveau devoir        [×]   │
+├─────────────────────────────┤
+│ Titre du devoir *         │
+│ [_______________________]   │
+│ « Le titre est requis »   │
+│                             │
+│ Classe *                  │
+│ ▼ 6e A                    │
+│                             │
+│ Matière *                 │
+│ ▼ Mathématiques           │
+│                             │
+│ Date de remise *          │
+│ [17/12/2026               ] │
+│                             │
+│ Description               │
+│ [_______________________]   │
+│                             │
+│ Document joint            │
+│ [Choisir un fichier...]     │
+│                             │
+│ Statut *                  │
+│ ▼ Publié                  │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Créer]       │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Nouveau devoir » (D1). Focus sur « Titre du devoir ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications du devoir ? ». Validation réussie : fermeture, rechargement liste, nouveau devoir en tête, message « Devoir créé ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Créer le devoir » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Titre → Classe → Matière → Date → Description → Document → Statut → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -19481,19 +19983,15 @@ Action propre éventuelle (« filtre » uniquement si le sous-module HR-EMP-01 l
 | BP-SCH-042-D01 | + Nouvelle évaluation | Plus | Haut droite | Primaire | `owner`, `director`, `hr` | `school.hr.update` | Permission écriture | Toujours | Ouvre modale évaluation carrière | Modale G1 | Saisie formulaire | Non | « Enregistrement effectué » | `BP_SCH_042_ACTION` | BP-SCH-042-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-042-FORM-001`** — création/modification dans le périmètre de `hr_employees_contracts_leaves` (sous-module HR-HRD-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Profile Id | `profile_id` | Profile Id | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir profile Id | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité hr_employees_contracts_leaves (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module HR-HRD-01 et invariants de l’entité | « Profile Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `hr_employees_contracts_leaves.profile_id` |
-| E2 | Full Name | `full_name` | Full Name | Texte | Texte | 2 | Saisir full Name | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité hr_employees_contracts_leaves (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module HR-HRD-01 et invariants de l’entité | « Full Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `hr_employees_contracts_leaves.full_name` |
-| E3 | Job Title | `job_title` | Job Title | Texte | Texte | 3 | Saisir job Title | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité hr_employees_contracts_leaves (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module HR-HRD-01 et invariants de l’entité | « Job Title : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `hr_employees_contracts_leaves.job_title` |
-| E4 | Contract Start | `contract_start` | Contract Start | Texte | Texte | 4 | Saisir contract Start | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité hr_employees_contracts_leaves (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module HR-HRD-01 et invariants de l’entité | « Contract Start : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `hr_employees_contracts_leaves.contract_start` |
-| E5 | Contract End | `contract_end` | Contract End | Texte | Texte | 5 | Saisir contract End | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité hr_employees_contracts_leaves (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module HR-HRD-01 et invariants de l’entité | « Contract End : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `hr_employees_contracts_leaves.contract_end` |
-| E6 | Leave Status | `leave_status` | Leave Status | Select | Texte | 6 | Saisir leave Status | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité hr_employees_contracts_leaves (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module HR-HRD-01 et invariants de l’entité | « Leave Status : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `hr_employees_contracts_leaves.leave_status` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module HR-HRD-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | employe_id | Employé évalué | Sélecteur (recherchable) | UUID | Oui | — | Employés actifs de l'établissement (hr_employees_contracts_leaves) | — | Toujours | Non (verrouillé après création) | — | Une évaluation par employé et par année | Vérifier unicité | Requis, existence | Existence, actif, unicité | « Cet employé a déjà une évaluation pour cette année » | school.hr.update | Rattachement de l'évaluation | audit_logs (school_id, évaluation, acteur, date) |
+| E2 | annee_scolaire_id | Année scolaire | Sélecteur | UUID | Oui | Année courante | Années scolaires de l'établissement (academic_years) | — | Toujours | Oui | employe_id | — | L'année scolaire doit exister | Requis, existence | Existence | « Sélectionnez une année scolaire valide » | school.hr.update | Rattachement à l'année | audit_logs |
+| E3 | note_generale | Note générale | Décimal | 0-20, 1 décimale | Oui | — | — | 0-20, 1 décimale | Toujours | Oui | employe_id | — | La note doit être comprise entre 0 et 20 | Requis, format décimal, bornes | Cohérence bornes | « La note générale doit être comprise entre 0 et 20 » | school.hr.update | Évaluation annuelle | audit_logs |
+| E4 | evaluation_textuelle | Évaluation textuelle | Zone de texte | 0-2000 caractères | Non | Vide | — | Longueur max 2000 | Toujours | Oui | — | — | — | Longueur | Longueur | « L'évaluation dépasse 2000 caractères » | school.hr.update | Retour de l'évaluation | audit_logs |
+| E5 | proposition_promotion | Proposition de promotion | Sélecteur | Enum | Oui | — | [Aucune, Promotion, Avancement, Mutation] | Valeurs de l'énumération | Toujours | Oui | note_generale | — | La promotion doit être cohérente avec la note générale | Requis, valeur autorisée | Cohérence avec note | « La proposition de promotion est incompatible avec la note générale » | school.hr.update | Évolution de carrière | audit_logs |
+| E6 | statut | Statut de l'évaluation | Sélecteur | Enum | Oui | « Brouillon » | [Brouillon, Validée, Validée et notifiée] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | Une évaluation « Validée » ne peut pas être modifiée | Requis, valeur autorisée | Règle de transition | « Ce changement de statut n'est pas autorisé » | school.hr.update | Validation de l'évaluation | audit_logs (ancien → nouveau statut) |
+Préconditions : rôle owner, director ou hr, module activable correspondant actif, employé actif. Effets : création de l'évaluation, proposition de promotion, validation possible, notification à l'employé, rechargement de la liste. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `hr_employees_contracts_leaves`** (sous-module HR-HRD-01)
@@ -19518,26 +20016,53 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module HR-HR
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `hr_employees_contracts_leaves` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-042-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-042-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Carrière et évolutions (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Profile Id
-│ Full Name
-│ Job Title
-│ Contract Start
-│ Contract End
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Nouvelle évaluation annuelle                        [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Employé évalué *       [Mme Fatima Benali                   v]                │
+│ Erreur : « Cet employé a déjà une évaluation pour cette année »                 │
+│                                                                                 │
+│ Année scolaire *        ▼ 2026-2027                                             │
+│ Note générale *         [15,0]                                                  │
+│ Évaluation textuelle    [____________________________________________________]│
+│ Proposition promotion * ▼ Promotion                                            │
+│ Statut *                ▼ Brouillon                                             │
+│                                                                                 │
+│ [Annuler]                    [Enregistrer l'évaluation]                        │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Profile Id; Full Name; Job Title; Contract Start; Contract End), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Évaluation annuelle   [×]   │
+├─────────────────────────────┤
+│ Employé évalué *          │
+│ [Mme Fatima Benali       ▼] │
+│ « Cet employé a déjà une  │
+│   évaluation »            │
+│                             │
+│ Année scolaire *          │
+│ ▼ 2026-2027               │
+│                             │
+│ Note générale *           │
+│ [15,0]                     │
+│                             │
+│ Évaluation textuelle      │
+│ [_______________________]   │
+│                             │
+│ Proposition promotion *   │
+│ ▼ Promotion               │
+│                             │
+│ Statut *                  │
+│ ▼ Brouillon               │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Enregistrer] │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Nouvelle évaluation » (D1). Focus sur « Employé évalué ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de l'évaluation ? ». Validation réussie : fermeture, rechargement liste, nouvelle évaluation en tête, message « Évaluation enregistrée ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Enregistrer l'évaluation » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Employé → Année → Note → Évaluation → Promotion → Statut → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -19652,19 +20177,16 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SCH-043-D01 | + Nouvel employé | Plus | Haut droite | Primaire | `owner`, `director`, `hr` | `school.employees.create` | Permission écriture | Toujours | Ouvre modale création employé | Modale G1 | Saisie formulaire | Non | « Enregistrement effectué » | `BP_SCH_043_ACTION` | BP-SCH-043-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-043-FORM-001`** — création/modification dans le périmètre de `hr_employees_contracts_leaves` (sous-module HR-EMP-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Profile Id | `profile_id` | Profile Id | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir profile Id | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité hr_employees_contracts_leaves (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module HR-EMP-01 et invariants de l’entité | « Profile Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `hr_employees_contracts_leaves.profile_id` |
-| E2 | Full Name | `full_name` | Full Name | Texte | Texte | 2 | Saisir full Name | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité hr_employees_contracts_leaves (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module HR-EMP-01 et invariants de l’entité | « Full Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `hr_employees_contracts_leaves.full_name` |
-| E3 | Job Title | `job_title` | Job Title | Texte | Texte | 3 | Saisir job Title | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité hr_employees_contracts_leaves (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module HR-EMP-01 et invariants de l’entité | « Job Title : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `hr_employees_contracts_leaves.job_title` |
-| E4 | Contract Start | `contract_start` | Contract Start | Texte | Texte | 4 | Saisir contract Start | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité hr_employees_contracts_leaves (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module HR-EMP-01 et invariants de l’entité | « Contract Start : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `hr_employees_contracts_leaves.contract_start` |
-| E5 | Contract End | `contract_end` | Contract End | Texte | Texte | 5 | Saisir contract End | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité hr_employees_contracts_leaves (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module HR-EMP-01 et invariants de l’entité | « Contract End : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `hr_employees_contracts_leaves.contract_end` |
-| E6 | Leave Status | `leave_status` | Leave Status | Select | Texte | 6 | Saisir leave Status | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité hr_employees_contracts_leaves (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module HR-EMP-01 et invariants de l’entité | « Leave Status : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `hr_employees_contracts_leaves.leave_status` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module HR-EMP-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | nom | Nom de famille | Texte court | 2-120 caractères | Oui | Vide | — | Longueur min 2, max 120 | Toujours | Oui | — | — | — | Requis, longueur | Existence, cohérence | « Le nom de famille est requis (2 à 120 caractères) » | school.employees.create | Création du dossier | audit_logs (school_id, employé, acteur, date) |
+| E2 | prenom | Prénom | Texte court | 2-120 caractères | Oui | Vide | — | Longueur min 2, max 120 | Toujours | Oui | nom | — | — | Requis, longueur | Existence, cohérence | « Le prénom est requis (2 à 120 caractères) » | school.employees.create | Création du dossier | audit_logs |
+| E3 | date_embauche | Date d'embauche | Date | JJ/MM/AAAA | Oui | — | — | Date valide, ≤ aujourd'hui | Toujours | Oui | — | — | La date d'embauche ne peut pas être future | Requis, format date, cohérence | Cohérence avec date du jour | « La date d'embauche est invalide ou postérieure à aujourd'hui » | school.employees.create | Contratement de l'employé | audit_logs |
+| E4 | salaire_base | Salaire de base (MAD) | Décimal | MAD, 2 décimales, ≥ 0 | Oui | — | — | ≥ 0, 2 décimales | Toujours | Oui | — | — | Le salaire doit être positif et cohérent avec la convention | Requis, format monétaire, bornes | Cohérence | « Le salaire de base doit être positif » | school.employees.create | Rémunération de l'employé | audit_logs (montant en centimes, confidentiel) |
+| E5 | contrat | Type de contrat | Sélecteur | Enum | Oui | « CDI » | [CDI, CDD, Stage, Vacation] | Valeurs de l'énumération | Toujours | Oui | — | — | Le type de contrat doit être cohérent avec la date d'embauche | Requis, valeur autorisée | Cohérence | « Le type de contrat sélectionné n'est pas valide » | school.employees.create | Qualification du contrat | audit_logs |
+| E6 | poste | Poste | Sélecteur | UUID | Oui | — | Postes de l'établissement (school_posts) | — | Toujours | Oui | — | — | Le poste doit exister | Requis, existence | Existence | « Sélectionnez un poste valide » | school.employees.create | Affectation du poste | audit_logs |
+| E7 | statut | Statut du dossier | Sélecteur | Enum | Oui | « Actif » | [Actif, Suspendu, Démissionnaire, Licencié] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | Un employé « Démissionnaire » ne peut pas être réactivé | Requis, valeur autorisée | Règle de transition | « Ce changement de statut n'est pas autorisé » | school.employees.update | Suivi du dossier | audit_logs (ancien → nouveau statut) |
+Préconditions : rôle owner, director ou hr, module activable correspondant actif. Effets : création du dossier du personnel avec contrat, affectation du poste, rechargement de la liste. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi. Les données du dossier sont confidentielles (confidentialité médicale stricte non applicable ici mais PII protégées).
 
 **F — Tableaux et listes**
 **Tableau principal — `hr_employees_contracts_leaves`** (sous-module HR-EMP-01)
@@ -19689,26 +20211,55 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module HR-EM
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `hr_employees_contracts_leaves` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-043-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-043-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Dossiers du personnel (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Profile Id
-│ Full Name
-│ Job Title
-│ Contract Start
-│ Contract End
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Nouvel employé                                      [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Nom de famille *        [____________________________________________________]  │
+│ Erreur : « Le nom de famille est requis (2 à 120 caractères) »                  │
+│ Prénom *                [____________________________________________________]│
+│ Date d'embauche *       [01/09/2026]                                          │
+│ Salaire de base (MAD) * [12 000,00__________________________________________]│
+│ Type de contrat *       ▼ CDI                                                  │
+│ Poste *                 ▼ Enseignant                                           │
+│ Statut *                ▼ Actif                                               │
+│                                                                                 │
+│ [Annuler]                    [Créer le dossier]                                │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Profile Id; Full Name; Job Title; Contract Start; Contract End), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Nouvel employé        [×]   │
+├─────────────────────────────┤
+│ Nom de famille *          │
+│ [_______________________]   │
+│ « Le nom est requis »    │
+│                             │
+│ Prénom *                 │
+│ [_______________________]   │
+│                             │
+│ Date d'embauche *        │
+│ [01/09/2026               ] │
+│                             │
+│ Salaire de base (MAD) *  │
+│ [12 000,00               ] │
+│                             │
+│ Type de contrat *        │
+│ ▼ CDI                     │
+│                             │
+│ Poste *                  │
+│ ▼ Enseignant             │
+│                             │
+│ Statut *                 │
+│ ▼ Actif                  │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Créer]       │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Nouvel employé » (D1). Focus sur « Nom de famille ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications du dossier ? ». Validation réussie : fermeture, rechargement liste, nouvel employé en tête, message « Dossier employé créé ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Créer le dossier » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Nom → Prénom → Date → Salaire → Contrat → Poste → Statut → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -20104,19 +20655,16 @@ Action propre éventuelle (« filtre » uniquement si le sous-module HR-PAYR-01 
 | BP-SCH-046-D01 | + Ajouter diplôme | Plus | Haut droite | Primaire | `owner`, `director`, `hr` | `school.hr.update` | Permission écriture | Toujours | Ouvre modale ajout qualification | Modale G1 | Saisie formulaire | Non | « Enregistrement effectué » | `BP_SCH_046_ACTION` | BP-SCH-046-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-046-FORM-001`** — création/modification dans le périmètre de `hr_employees_contracts_leaves` (sous-module HR-HRD-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Profile Id | `profile_id` | Profile Id | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir profile Id | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité hr_employees_contracts_leaves (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module HR-HRD-01 et invariants de l’entité | « Profile Id : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `hr_employees_contracts_leaves.profile_id` |
-| E2 | Full Name | `full_name` | Full Name | Texte | Texte | 2 | Saisir full Name | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité hr_employees_contracts_leaves (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module HR-HRD-01 et invariants de l’entité | « Full Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `hr_employees_contracts_leaves.full_name` |
-| E3 | Job Title | `job_title` | Job Title | Texte | Texte | 3 | Saisir job Title | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité hr_employees_contracts_leaves (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module HR-HRD-01 et invariants de l’entité | « Job Title : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `hr_employees_contracts_leaves.job_title` |
-| E4 | Contract Start | `contract_start` | Contract Start | Texte | Texte | 4 | Saisir contract Start | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité hr_employees_contracts_leaves (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module HR-HRD-01 et invariants de l’entité | « Contract Start : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `hr_employees_contracts_leaves.contract_start` |
-| E5 | Contract End | `contract_end` | Contract End | Texte | Texte | 5 | Saisir contract End | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité hr_employees_contracts_leaves (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module HR-HRD-01 et invariants de l’entité | « Contract End : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `hr_employees_contracts_leaves.contract_end` |
-| E6 | Leave Status | `leave_status` | Leave Status | Select | Texte | 6 | Saisir leave Status | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité hr_employees_contracts_leaves (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module HR-HRD-01 et invariants de l’entité | « Leave Status : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `hr_employees_contracts_leaves.leave_status` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module HR-HRD-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | employe_id | Employé | Sélecteur (recherchable) | UUID | Oui | — | Employés actifs de l'établissement (hr_employees_contracts_leaves) | — | Toujours | Non (verrouillé après création) | — | — | L'employé doit exister et être actif | Requis, existence | Existence, actif | « Sélectionnez un employé valide » | school.hr.update | Rattachement de la qualification | audit_logs (school_id, qualification, acteur, date) |
+| E2 | type_diplome | Type de diplôme | Sélecteur | Enum | Oui | « Diplôme » | [Diplôme, Certification, Habilitation] | Valeurs de l'énumération | Toujours | Oui | employe_id | — | Le type de diplôme doit être applicable | Requis, valeur autorisée | Valeur autorisée | « Le type de diplôme sélectionné n'est pas valide » | school.hr.update | Qualification de l'employé | audit_logs |
+| E3 | intitule | Intitulé du diplôme | Texte court | 2-160 caractères | Oui | Vide | — | Longueur min 2, max 160 | Toujours | Oui | — | — | — | Requis, longueur | Existence, cohérence | « L'intitulé du diplôme est requis (2 à 160 caractères) » | school.hr.update | Identification du diplôme | audit_logs |
+| E4 | etablissement_diplome | Établissement delivrant | Texte court | 0-160 caractères | Non | Vide | — | Longueur max 160 | Toujours | Oui | — | — | — | Longueur | Longueur | « L'établissement delivrant est invalide » | school.hr.update | Traçabilité du diplôme | audit_logs |
+| E5 | annee_obtention | Année d'obtention | Entier | 1950-2100 | Oui | — | — | Entier 1950-2100 | Toujours | Oui | — | — | L'année d'obtention ne peut pas être future | Requis, entier, bornes | Cohérence avec date du jour | « L'année d'obtention doit être comprise entre 1950 et 2100 » | school.hr.update | Datation du diplôme | audit_logs |
+| E6 | justificatif | Justificatif (diplôme, attestation) | Fichier | PDF, JPG, max 5 Mo | Non | Vide | — | PDF/JPG, ≤ 5 Mo | Toujours | Oui | — | — | Le fichier doit être un document valide | Requis si renseigné, type/taille | Validation type/taille | « Le justificatif doit être un fichier valide (PDF, JPG ≤ 5 Mo) » | school.hr.update | Preuve de la qualification | audit_logs (pièce jointe) |
+| E7 | statut | Statut de la qualification | Sélecteur | Enum | Oui | « Validée » | [Validée, En attente de vérification, Rejetée] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | Une qualification « Rejetée » ne peut pas être validée sans nouveau justificatif | Requis, valeur autorisée | Règle de transition | « Ce changement de statut n'est pas autorisé » | school.hr.update | Vérification de la qualification | audit_logs (ancien → nouveau statut) |
+Préconditions : rôle owner, director ou hr, module activable correspondant actif, employé actif. Effets : ajout de la qualification au dossier de l'employé, vérification possible, rechargement de la liste. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `hr_employees_contracts_leaves`** (sous-module HR-HRD-01)
@@ -20141,26 +20689,56 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module HR-HR
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `hr_employees_contracts_leaves` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-046-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-046-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Qualifications et diplômes (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Profile Id
-│ Full Name
-│ Job Title
-│ Contract Start
-│ Contract End
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Ajouter un diplôme                                  [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Employé *              [Mme Fatima Benali                   v]                │
+│ Erreur : « Sélectionnez un employé valide »                                     │
+│                                                                                 │
+│ Type de diplôme *       ▼ Diplôme                                                │
+│ Intitulé *              [Licence de Mathématiques_____________________________]│
+│ Établissement delivrant [Université Ibn Zohr________________________________]│
+│ Année d'obtention *     [2018]                                                  │
+│ Justificatif            [Choisir un fichier...] .pdf, .jpg ≤ 5 Mo              │
+│ Statut *                ▼ Validée                                              │
+│                                                                                 │
+│ [Annuler]                    [Ajouter le diplôme]                              │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Profile Id; Full Name; Job Title; Contract Start; Contract End), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Ajouter un diplôme    [×]   │
+├─────────────────────────────┤
+│ Employé *                 │
+│ [Mme Fatima Benali       ▼] │
+│ « Sélectionnez un employé »│
+│                             │
+│ Type de diplôme *          │
+│ ▼ Diplôme                 │
+│                             │
+│ Intitulé *                │
+│ [Licence de Mathématiques] │
+│                             │
+│ Établissement delivrant   │
+│ [Université Ibn Zohr     ] │
+│                             │
+│ Année d'obtention *       │
+│ [2018]                    │
+│                             │
+│ Justificatif              │
+│ [Choisir un fichier...]     │
+│                             │
+│ Statut *                  │
+│ ▼ Validée                 │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Ajouter]     │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Ajouter diplôme » (D1). Focus sur « Employé ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications du diplôme ? ». Validation réussie : fermeture, rechargement liste, nouveau diplôme en tête, message « Diplôme ajouté ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Ajouter le diplôme » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Employé → Type → Intitulé → Établissement → Année → Justificatif → Statut → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -20923,8 +21501,8 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-FAC-01 
 - Identifiant : BP-SCH-052
 - Nom exact : Infirmerie et santé scolaire
 - Titre de navigation : Infirmerie
-- Route cible : `/school/logistics/health`
-- Route existante : `/school/logistics/health` `[EXISTANT]`
+- Route cible : `/school/logistics/infirmary`
+- Route existante : `/school/logistics/infirmary` `[EXISTANT]`
 - Espace : Établissement
 - Pôle : LOG
 - Module : LOG-HLT
@@ -20976,19 +21554,16 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-FAC-01 
 | BP-SCH-052-D01 | + Nouvelle visite | Plus | Haut droite | Primaire | `owner`, `director`, `nurse` | `school.health.write` | Permission écriture | Toujours | Ouvre modale saisie visite infirmerie | Modale G1 | Saisie formulaire | Non | « Enregistrement effectué » | `BP_SCH_052_ACTION` | BP-SCH-052-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-052-FORM-001`** — création/modification dans le périmètre de `health_records_pai` (sous-module LOG-HLT-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Élève | `student_id` | Élève | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir élève | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité health_records_pai (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module LOG-HLT-01 et invariants de l’entité | « Élève : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `health_records_pai.student_id` |
-| E2 | Kind | `kind` | Kind | Texte | Texte | 2 | Saisir kind | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité health_records_pai (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module LOG-HLT-01 et invariants de l’entité | « Kind : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `health_records_pai.kind` |
-| E3 | Details | `details` | Details | Texte | Texte | 3 | Saisir details | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité health_records_pai (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module LOG-HLT-01 et invariants de l’entité | « Details : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `health_records_pai.details` |
-| E4 | Valid From | `valid_from` | Valid From | Texte | UUID/référentiel | 4 | Saisir valid From | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité health_records_pai (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module LOG-HLT-01 et invariants de l’entité | « Valid From : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `health_records_pai.valid_from` |
-| E5 | Valid To | `valid_to` | Valid To | Texte | UUID/référentiel | 5 | Saisir valid To | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité health_records_pai (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module LOG-HLT-01 et invariants de l’entité | « Valid To : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `health_records_pai.valid_to` |
-| E6 | Statut | `status` | Statut | Select | Texte | 6 | Saisir statut | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité health_records_pai (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module LOG-HLT-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `health_records_pai.status` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module LOG-HLT-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | eleve_id | Élève concerné | Sélecteur (recherchable) | UUID | Oui | — | Élèves inscrits (enrollments) | — | Toujours | Oui | — | — | L'élève doit être inscrit dans une classe active | Requis, existence | Existence, inscription active | « Sélectionnez un élève inscrit dans une classe active » | school.health.write | Élève soigné | audit_logs (school_id, visite, acteur, date) — secret médical |
+| E2 | date_visite | Date de la visite | Date | JJ/MM/AAAA | Oui | — | — | Date valide, ≤ aujourd'hui | Toujours | Oui | eleve_id | — | La date doit être dans l'année scolaire courante | Requis, format date, cohérence | Cohérence avec année scolaire | « La date de la visite est invalide ou hors année scolaire » | school.health.write | Datation de la visite | audit_logs |
+| E3 | motif | Motif de la visite | Texte court | 2-200 caractères | Oui | Vide | — | Longueur min 2, max 200 | Toujours | Oui | — | — | — | Requis, longueur | Existence, cohérence | « Le motif de la visite est requis (2 à 200 caractères) » | school.health.write | Motif de la visite | audit_logs |
+| E4 | soins | Soins prodigués | Zone de texte | 0-2000 caractères | Non | Vide | — | Longueur max 2000 | Toujours | Oui | — | — | — | Longueur | Longueur | « Les soins dépassent 2000 caractères » | school.health.write | Description des soins | audit_logs |
+| E5 | pai | PAI (Projet d'Accueil Individualisé) | Sélecteur | Enum | Non | Vide | [Aucun, PAI actif, PAI expiré] | Valeurs de l'énumération | Toujours | Oui | — | — | Le PAI doit être actif pour les soins concernés | Requis si renseigné | Valeur autorisée | « PAI expiré : impossible d'enregistrer ce soin » | school.health.write | Suivi des élèves à besoins spécifiques | audit_logs |
+| E6 | allergies | Allergies | Zone de texte | 0-500 caractères | Non | Vide | — | Longueur max 500 | Toujours | Oui | — | — | — | Longueur | Longueur | « Les allergies dépassent 500 caractères » | school.health.write | Confidentialité médicale | audit_logs |
+| E7 | statut | Statut de la visite | Sélecteur | Enum | Oui | « Enregistrée » | [Enregistrée, Transmise aux parents, Clôturée] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | La clôture est réservée au personnel soignant | Requis, valeur autorisée | Règle de transition | « Ce changement de statut n'est pas autorisé » | school.health.write | Suivi de la visite | audit_logs (ancien → nouveau statut) |
+Préconditions : rôle nurse, owner ou director, module activable correspondant actif, élève inscrit. Effets : enregistrement de la visite, transmission aux parents selon CIRC-19, suivi du PAI et des allergies, rechargement de la liste. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi. Confidentialité médicale stricte : les données de santé ne sont visibles que par le personnel autorisé.
 
 **F — Tableaux et listes**
 **Tableau principal — `health_records_pai`** (sous-module LOG-HLT-01)
@@ -21013,32 +21588,63 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module LOG-H
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `health_records_pai` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-052-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-052-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Infirmerie et santé scolaire (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Élève
-│ Kind
-│ Details
-│ Valid From
-│ Valid To
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Nouvelle visite à l'infirmerie                      [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Élève concerné *        [Yassine Benali                   v]                  │
+│ Erreur : « Sélectionnez un élève inscrit dans une classe active »               │
+│                                                                                 │
+│ Date de la visite *     [17/12/2026]                                          │
+│ Motif *                 [Maux de tête________________________________________]│
+│ Soins prodigués         [____________________________________________________]│
+│ PAI                     ▼ PAI actif                                              │
+│ Allergies               [Arachides__________________________________________]│
+│ Statut *                ▼ Enregistrée                                           │
+│                                                                                 │
+│ [Annuler]                    [Enregistrer la visite]                           │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Élève; Kind; Details; Valid From; Valid To), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Nouvelle visite       [×]   │
+├─────────────────────────────┤
+│ Élève concerné *          │
+│ [Yassine Benali          ▼] │
+│ « Sélectionnez un élève   │
+│   inscrit actif »         │
+│                             │
+│ Date de la visite *       │
+│ [17/12/2026               ] │
+│                             │
+│ Motif *                   │
+│ [Maux de tête             ] │
+│                             │
+│ Soins prodigués           │
+│ [_______________________]   │
+│                             │
+│ PAI                       │
+│ ▼ PAI actif               │
+│                             │
+│ Allergies                 │
+│ [Arachides               ] │
+│                             │
+│ Statut *                  │
+│ ▼ Enregistrée             │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Enregistrer] │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Nouvelle visite » (D1). Focus sur « Élève concerné ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de la visite ? ». Validation réussie : fermeture, rechargement liste, nouvelle visite en tête, message « Visite enregistrée ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Enregistrer la visite » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Élève → Date → Motif → Soins → PAI → Allergies → Statut → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
 |---|---|---|---|
-| Menu du rôle / dashboard → entrée de menu → `/school/logistics/health` | Contexte courant (école/groupe/enfant) | Contrôle permission + module | Écran chargé dans le périmètre |
-| Notification / lien profond → accès direct → `/school/logistics/health` | Lien signé ou contexte | Même contrôles ; refus explicite si hors périmètre | Écran ou page de refus, aucune donnée étrangère |
+| Menu du rôle / dashboard → entrée de menu → `/school/logistics/infirmary` | Contexte courant (école/groupe/enfant) | Contrôle permission + module | Écran chargé dans le périmètre |
+| Notification / lien profond → accès direct → `/school/logistics/infirmary` | Lien signé ou contexte | Même contrôles ; refus explicite si hors périmètre | Écran ou page de refus, aucune donnée étrangère |
 | Tableau/liste → action de ligne (section D) → détail ou modale | ID de l’enregistrement | Revérification serveur | Détail/modale ou refus |
 | Après création/modification/validation | ID créé ou inchangé | Rechargement ciblé, filtres conservés si valides | Liste/fiche à jour, message confirmé serveur |
 | Après annulation | Aucun | Fermeture sans écriture (confirmation si saisie) | Retour à l’écran d’origine, focus restitué |
@@ -21078,9 +21684,9 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 **K — Tests d’acceptation**
 | ID | Given | When | Then |
 |---|---|---|---|
-| BP-SCH-052-K01 | Rôle autorisé connecté | Ouvrir `/school/logistics/health` | Données de l'établissement affichées |
+| BP-SCH-052-K01 | Rôle autorisé connecté | Ouvrir `/school/logistics/infirmary` | Données de l'établissement affichées |
 | BP-SCH-052-K02 | Saisie valide | Enregistrer une visite | Enregistrement persisté, audit créé |
-| BP-SCH-052-K03 | Rôle autorisé (`owner`, `director`, `nurse`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/logistics/health` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-052-K03 | Rôle autorisé (`owner`, `director`, `nurse`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/logistics/infirmary` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
 | BP-SCH-052-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
 | BP-SCH-052-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
 | BP-SCH-052-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
@@ -21571,20 +22177,14 @@ Action propre éventuelle (« filtre » uniquement si le sous-module DOC-MSS-01 
 | BP-SCH-056-D01 | Enregistrer | Plus | Haut droite | Primaire | `owner`, `director` | `school.branding.update` | Permission écriture | Toujours | Sauvegarde le logo et l'en-tête | Modale G1 | Saisie formulaire | Non | « Enregistrement effectué » | `BP_SCH_056_ACTION` | BP-SCH-056-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-056-FORM-001`** — création/modification dans le périmètre de `schools` (sous-module GOV-EST-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Nom | `name` | Nom | Input texte | Texte | 1 | Saisir nom | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Nom : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.name` |
-| E2 | Commercial Name | `commercial_name` | Commercial Name | Texte | Texte | 2 | Saisir commercial Name | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Commercial Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.commercial_name` |
-| E3 | Slug | `slug` | Slug | Texte | Texte | 3 | Saisir slug | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Slug : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.slug` |
-| E4 | Code | `code` | Code | Texte court | Texte | 4 | Saisir code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | Unicité selon section 17 | Permission de l’action (section D) | `schools.code` |
-| E5 | City | `city` | City | Texte | Texte | 5 | Saisir city | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « City : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.city` |
-| E6 | Address | `address` | Address | Texte | Texte | 6 | Saisir address | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Address : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.address` |
-| E7 | Country Code | `country_code` | Country Code | Texte court | Texte | 7 | Saisir country Code | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité schools (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-EST-01 et invariants de l’entité | « Country Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `schools.country_code` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-EST-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | logo | Logo de l'établissement | Fichier | PNG/JPG, max 2 Mo | Oui | Logo actuel | — | PNG/JPG, ≤ 2 Mo, ratio 1:1 recommandé | Toujours | Oui | — | — | Le fichier doit être une image valide et respecter la charte Horizon | Requis, type/taille | Validation type/taille | « Le logo est requis et doit être une image valide (PNG/JPG ≤ 2 Mo) » | school.branding.update | Identité visuelle | audit_logs (logo modifié) |
+| E2 | entete_document | En-tête des documents officiels | Zone de texte | 0-200 caractères | Non | En-tête actuel | — | Longueur max 200 | Toujours | Oui | — | — | — | Longueur | Longueur | « L'en-tête dépasse 200 caractères » | school.branding.update | En-tête des documents | audit_logs |
+| E3 | police_document | Police des documents | Sélecteur | Enum | Oui | Valeur actuelle | Polices supportées par la charte Horizon | Valeurs de l'énumération | Toujours | Oui | — | — | La police doit être supportée par la charte | Requis, valeur autorisée | Disponibilité | « La police sélectionnée n'est pas supportée par la charte Horizon » | school.branding.update | Typographie des documents | audit_logs |
+| E4 | couleur_primaire | Couleur primaire des documents | Sélecteur | Enum | Oui | Valeur actuelle | Couleurs de la charte Horizon | Valeurs de l'énumération | Toujours | Oui | — | — | La couleur doit être conforme à la charte Horizon | Requis, valeur autorisée | Disponibilité | « La couleur sélectionnée n'est pas conforme à la charte Horizon » | school.branding.update | Charte graphique | audit_logs |
+| E5 | pied_document | Pied de page des documents | Zone de texte | 0-200 caractères | Non | Pied actuel | — | Longueur max 200 | Toujours | Oui | — | — | — | Longueur | Longueur | « Le pied de page dépasse 200 caractères » | school.branding.update | Pied de page | audit_logs |
+Préconditions : rôle owner ou director. Effets : mise à jour de l'identité visuelle, application aux documents officiels générés (bulletins, attestations), rechargement de la page. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi. La charte Horizon est stricte : la couleur et la police ne peuvent pas être arbitraires.
 
 **F — Tableaux et listes**
 **Tableau principal — `schools`** (sous-module GOV-EST-01)
@@ -21609,26 +22209,47 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-E
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `schools` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-056-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-056-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Identité visuelle (Branding) (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Nom
-│ Commercial Name
-│ Slug
-│ Code
-│ City
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Identité visuelle (Branding)                        [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Logo de l'établissement *                                                        │
+│ [Logo actuel] [Choisir un fichier...] PNG/JPG ≤ 2 Mo                           │
+│                                                                                 │
+│ En-tête des documents    [École Alpha — Éducation________________________________]│
+│ Police des documents *   ▼ Inter                                                │
+│ Couleur primaire *       ▼ Bleu Horizon                                         │
+│ Pied de page             [© 2026 École Alpha__________________________________]│
+│                                                                                 │
+│ [Annuler]                    [Enregistrer]                                      │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Nom; Commercial Name; Slug; Code; City), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Branding              [×]   │
+├─────────────────────────────┤
+│ Logo de l'établissement *  │
+│ [Logo actuel] [Choisir]     │
+│                             │
+│ En-tête des documents      │
+│ [École Alpha — Éducation  ] │
+│                             │
+│ Police des documents *     │
+│ ▼ Inter                   │
+│                             │
+│ Couleur primaire *         │
+│ ▼ Bleu Horizon            │
+│                             │
+│ Pied de page               │
+│ [© 2026 École Alpha       ] │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Enregistrer] │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « Enregistrer » (D1). Focus sur « Logo de l'établissement ». Fermeture normale : [X] ou « Annuler » → retour à la page sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications du branding ? ». Validation réussie : fermeture, rechargement page, valeurs mises à jour, message « Identité visuelle mise à jour ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Enregistrer » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message sous le formulaire, modale ouverte. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Logo → En-tête → Police → Couleur → Pied → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -21750,18 +22371,15 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SCH-057-D02 | Exporter CSV | Download | Haut droite | Secondaire | `owner`, `director`, `school_admin` | `school.students.export` | >= 1 ligne | >= 1 ligne | Télécharge CSV filtré | Téléchargement | Filtres actifs | Non | « Export terminé » | `STUDENTS_EXPORTED` | BP-SCH-057-K03 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-057-FORM-001`** — création/modification dans le périmètre de `students` (sous-module PED-STU-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Classe | `class_id` | Classe | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir classe | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité students (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-STU-01 et invariants de l’entité | « Classe : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `students.class_id` |
-| E2 | First Name | `first_name` | First Name | Texte | Texte | 2 | Saisir first Name | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité students (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-STU-01 et invariants de l’entité | « First Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `students.first_name` |
-| E3 | Last Name | `last_name` | Last Name | Texte | Texte | 3 | Saisir last Name | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité students (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-STU-01 et invariants de l’entité | « Last Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `students.last_name` |
-| E4 | Birth Date | `birth_date` | Birth Date | Date | Texte | 4 | Saisir birth Date | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité students (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-STU-01 et invariants de l’entité | « Birth Date : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `students.birth_date` |
-| E5 | Gender | `gender` | Gender | Texte | Texte | 5 | Saisir gender | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité students (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-STU-01 et invariants de l’entité | « Gender : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `students.gender` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module PED-STU-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | nom | Nom de famille | Texte court | 2-120 caractères | Oui | Vide | — | Longueur min 2, max 120 | Toujours | Oui | — | — | — | Requis, longueur | Existence, cohérence | « Le nom de famille est requis (2 à 120 caractères) » | school.students.create | Création du dossier | audit_logs (school_id, élève, acteur, date) |
+| E2 | prenom | Prénom | Texte court | 2-120 caractères | Oui | Vide | — | Longueur min 2, max 120 | Toujours | Oui | nom | — | — | Requis, longueur | Existence, cohérence | « Le prénom est requis (2 à 120 caractères) » | school.students.create | Création du dossier | audit_logs |
+| E3 | date_naissance | Date de naissance | Date | JJ/MM/AAAA | Oui | — | — | Date valide, ≤ aujourd'hui | Toujours | Oui | — | — | L'élève doit avoir l'âge requis pour le niveau | Requis, format date, cohérence | Cohérence avec niveau | « La date de naissance est invalide » | school.students.create | Vérification de l'âge | audit_logs |
+| E4 | classe_id | Classe | Sélecteur | UUID | Oui | — | Classes de l'établissement (school_classes) | — | Toujours | Oui | — | — | La classe doit exister, être active et avoir de la capacité | Requis, existence | Existence, capacité disponible | « La classe est complète : capacité maximale atteinte » / « Sélectionnez une classe valide » | school.students.create | Affectation à la classe | audit_logs |
+| E5 | responsable_legal | Responsable légal | Sélecteur (recherchable) | UUID | Oui | — | Responsables légaux existants (student_guardians) | — | Toujours | Oui | — | — | Le responsable légal doit exister et être rattaché à l'élève | Requis, existence | Existence, rattachement | « Sélectionnez un responsable légal valide » | school.students.create | Rattachement du responsable légal | audit_logs |
+| E6 | statut | Statut du dossier | Sélecteur | Enum | Oui | « Actif » | [Actif, Suspendu, Diplomé, Transféré] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | Un élève « Transféré » ne peut pas être réactivé dans la même école | Requis, valeur autorisée | Règle de transition | « Ce changement de statut n'est pas autorisé » | school.students.update | Suivi du dossier | audit_logs (ancien → nouveau statut) |
+Préconditions : rôle school_admin, secretary, admissions, owner, director, pedagogic_director, module M01 actif. Effets : création du dossier élève, rattachement du responsable légal, affectation à la classe, rechargement de la liste. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `students`** (sous-module PED-STU-01)
@@ -21786,26 +22404,51 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module PED-S
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `students` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-057-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-057-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Élèves (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Classe
-│ First Name
-│ Last Name
-│ Birth Date
-│ Gender
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Nouvel élève                                      [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Nom de famille *        [____________________________________________________]  │
+│ Erreur : « Le nom de famille est requis (2 à 120 caractères) »                  │
+│ Prénom *                [____________________________________________________]│
+│ Date de naissance *     [01/01/2015]                                          │
+│ Classe *                ▼ 6e A                                                  │
+│ Responsable légal *     ▼ Mme Fatima Benali (mère)                              │
+│ Statut *                ▼ Actif                                               │
+│                                                                                 │
+│ [Annuler]                    [Créer le dossier]                                │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Classe; First Name; Last Name; Birth Date; Gender), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Nouvel élève          [×]   │
+├─────────────────────────────┤
+│ Nom de famille *          │
+│ [_______________________]   │
+│ « Le nom est requis »    │
+│                             │
+│ Prénom *                 │
+│ [_______________________]   │
+│                             │
+│ Date de naissance *       │
+│ [01/01/2015               ] │
+│                             │
+│ Classe *                  │
+│ ▼ 6e A                    │
+│                             │
+│ Responsable légal *       │
+│ ▼ Mme Fatima Benali       │
+│                             │
+│ Statut *                  │
+│ ▼ Actif                  │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Créer]       │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Nouvel élève » (D1). Focus sur « Nom de famille ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications du dossier ? ». Validation réussie : fermeture, rechargement liste, nouvel élève en tête, message « Dossier élève créé ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Créer le dossier » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Nom → Prénom → Date → Classe → Responsable → Statut → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -21920,16 +22563,16 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SCH-058-D01 | + Nouvelle tâche | Plus | Haut droite | Primaire | `owner`, `director`, `school_admin`, `staff` | `school.tasks.create` | Permission écriture | Toujours | Ouvre modale création tâche | Modale G1 | Saisie formulaire | Non | « Enregistrement effectué » | `BP_SCH_058_ACTION` | BP-SCH-058-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-058-FORM-001`** — création/modification dans le périmètre de `v4_school_responsibilities` (sous-module GOV-TSK-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Responsibility Code | `responsibility_code` | Responsibility Code | Texte court | Texte | 1 | Saisir responsibility Code | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité v4_school_responsibilities (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-TSK-01 et invariants de l’entité | « Responsibility Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `v4_school_responsibilities.responsibility_code` |
-| E2 | Role Code | `role_code` | Role Code | Texte court | Texte | 2 | Saisir role Code | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité v4_school_responsibilities (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-TSK-01 et invariants de l’entité | « Role Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `v4_school_responsibilities.role_code` |
-| E3 | Created By | `created_by` | Created By | Texte | Texte | 3 | Saisir created By | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité v4_school_responsibilities (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-TSK-01 et invariants de l’entité | « Created By : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `v4_school_responsibilities.created_by` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-TSK-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | titre | Titre de la tâche | Texte court | 4-160 caractères | Oui | Vide | — | Longueur min 4, max 160 | Toujours | Oui | — | — | — | Requis, longueur | Existence, longueur | « Le titre de la tâche est requis (4 à 160 caractères) » | school.tasks.create | Création de la tâche | audit_logs (school_id, tâche, acteur, date) |
+| E2 | description | Description de la tâche | Zone de texte | 0-2000 caractères | Non | Vide | — | Longueur max 2000 | Toujours | Oui | — | — | — | Longueur | Longueur | « La description dépasse 2000 caractères » | school.tasks.create | Précision de la tâche | audit_logs |
+| E3 | assigne_a | Assigné à | Sélecteur | UUID | Oui | — | Membres de l'établissement (memberships) | — | Toujours | Oui | — | — | L'assigné doit être membre actif de l'établissement | Requis, existence | Existence, appartenance périmètre | « Sélectionnez un membre valide » | school.tasks.create | Responsable de la tâche | audit_logs |
+| E4 | echeance | Date d'échéance | Date | JJ/MM/AAAA | Non | Vide | — | Date valide, ≥ aujourd'hui | Toujours | Oui | — | — | — | Requis si renseigné, cohérence | Cohérence avec date du jour | « La date d'échéance est antérieure à aujourd'hui » | school.tasks.create | Échéance de la tâche | audit_logs |
+| E5 | priorite | Priorité | Sélecteur | Enum | Oui | « Normale » | [Basse, Normale, Haute, Urgente] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Requis, valeur autorisée | Valeur autorisée | « La priorité sélectionnée n'est pas valide » | school.tasks.create | Classification de la tâche | audit_logs |
+| E6 | statut | Statut de la tâche | Sélecteur | Enum | Oui | « À faire » | [À faire, En cours, Terminée, Annulée] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | Une tâche « Terminée » ne peut pas repasser « À faire » | Requis, valeur autorisée | Règle de transition | « Ce changement de statut n'est pas autorisé » | school.tasks.create | Suivi de la tâche | audit_logs (ancien → nouveau statut) |
+| E7 | categorie | Catégorie de tâche | Sélecteur | Enum | Oui | « Interne » | [Interne, Communication, RH, Logistique, Pédagogie, Autre] | Valeurs de l'énumération | Toujours | Oui | — | — | — | Requis, valeur autorisée | Valeur autorisée | « La catégorie sélectionnée n'est pas valide » | school.tasks.create | Typage de la tâche | audit_logs |
+Préconditions : rôle owner, director, school_admin ou staff, module activable correspondant actif. Effets : création de la tâche avec assignation, suivi du statut, notification à l'assigné, rechargement de la liste. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `v4_school_responsibilities`** (sous-module GOV-TSK-01)
@@ -21954,24 +22597,56 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-T
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `v4_school_responsibilities` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-058-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-058-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Tâches de l'établissement (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Responsibility Code
-│ Role Code
-│ Created By
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Nouvelle tâche interne                              [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Titre de la tâche *     [____________________________________________________]  │
+│ Erreur : « Le titre de la tâche est requis (4 à 160 caractères) »               │
+│                                                                                 │
+│ Description             [____________________________________________________]│
+│ Assigné à *             ▼ Mme Fatima (secretary)                                │
+│ Date d'échéance         [31/12/2026__________________________________________]│
+│ Priorité *              ▼ Normale                                              │
+│ Catégorie *             ▼ Interne                                               │
+│ Statut *                ▼ À faire                                              │
+│                                                                                 │
+│ [Annuler]                    [Créer la tâche]                                  │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Responsibility Code; Role Code; Created By), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Nouvelle tâche        [×]   │
+├─────────────────────────────┤
+│ Titre de la tâche *       │
+│ [_______________________]   │
+│ « Le titre est requis »   │
+│                             │
+│ Description               │
+│ [_______________________]   │
+│                             │
+│ Assigné à *               │
+│ ▼ Mme Fatima              │
+│                             │
+│ Date d'échéance           │
+│ [31/12/2026               ] │
+│                             │
+│ Priorité *                │
+│ ▼ Normale                │
+│                             │
+│ Catégorie *               │
+│ ▼ Interne               │
+│                             │
+│ Statut *                  │
+│ ▼ À faire                │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Créer]       │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Nouvelle tâche » (D1). Focus sur « Titre de la tâche ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de la tâche ? ». Validation réussie : fermeture, rechargement liste, nouvelle tâche en tête, message « Tâche créée ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Créer la tâche » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale, saisie conservée. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Titre → Description → Assigné → Date → Priorité → Catégorie → Statut → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -22084,16 +22759,16 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-SCH-059-D01 | + Ajouter rappel | Plus | Haut droite | Primaire | `owner`, `director`, `school_admin`, `staff` | `school.workspace.update` | Permission écriture | Toujours | Ouvre modale ajout rappel | Modale G1 | Saisie formulaire | Non | « Enregistrement effectué » | `BP_SCH_059_ACTION` | BP-SCH-059-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-SCH-059-FORM-001`** — création/modification dans le périmètre de `v4_school_responsibilities` (sous-module GOV-TSK-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Responsibility Code | `responsibility_code` | Responsibility Code | Texte court | Texte | 1 | Saisir responsibility Code | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité v4_school_responsibilities (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-TSK-01 et invariants de l’entité | « Responsibility Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `v4_school_responsibilities.responsibility_code` |
-| E2 | Role Code | `role_code` | Role Code | Texte court | Texte | 2 | Saisir role Code | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité v4_school_responsibilities (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-TSK-01 et invariants de l’entité | « Role Code : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `v4_school_responsibilities.role_code` |
-| E3 | Created By | `created_by` | Created By | Texte | Texte | 3 | Saisir created By | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité v4_school_responsibilities (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module GOV-TSK-01 et invariants de l’entité | « Created By : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `v4_school_responsibilities.created_by` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-TSK-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | type_rappel | Type de rappel | Sélecteur | Enum | Oui | « Tâche » | [Tâche, Réunion, Échéance, Rappels divers] | Valeurs de l'énumération | Toujours | Oui | — | — | Le type de rappel doit être applicable | Requis, valeur autorisée | Valeur autorisée | « Le type de rappel sélectionné n'est pas valide » | school.workspace.update | Classification du rappel | audit_logs (school_id, rappel, acteur, date) |
+| E2 | titre | Titre du rappel | Texte court | 4-160 caractères | Oui | Vide | — | Longueur min 4, max 160 | Toujours | Oui | — | — | — | Requis, longueur | Existence, longueur | « Le titre du rappel est requis (4 à 160 caractères) » | school.workspace.update | Identification du rappel | audit_logs |
+| E3 | date_rappel | Date du rappel | Date | JJ/MM/AAAA | Oui | — | — | Date valide, ≥ aujourd'hui | Toujours | Oui | type_rappel | — | La date du rappel doit être postérieure ou égale à aujourd'hui | Requis, format date, cohérence | Cohérence avec date du jour | « La date du rappel est antérieure à aujourd'hui » | school.workspace.update | Programmation du rappel | audit_logs |
+| E4 | heure_rappel | Heure du rappel | Heure | HH:MM | Non | Vide | — | Format HH:MM, 00:00-23:59 | Toujours | Oui | date_rappel | — | L'heure du rappel doit être dans la journée | Requis si renseigné | Format heure | « L'heure du rappel est invalide » | school.workspace.update | Horaire du rappel | audit_logs |
+| E5 | note | Note du rappel | Zone de texte | 0-500 caractères | Non | Vide | — | Longueur max 500 | Toujours | Oui | — | — | — | Longueur | Longueur | « La note dépasse 500 caractères » | school.workspace.update | Précision du rappel | audit_logs |
+| E6 | recurrence | Récurrence | Sélecteur | Enum | Non | Vide | [Aucune, Quotidienne, Hebdomadaire, Mensuelle] | Valeurs de l'énumération | Toujours | Oui | — | — | La récurrence doit être cohérente avec la date | Requis si renseignée | Cohérence | « La récurrence sélectionnée n'est pas valide » | school.workspace.update | Programmation récurrente | audit_logs |
+| E7 | statut | Statut du rappel | Sélecteur | Enum | Oui | « Actif » | [Actif, Terminé, Annulé] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | Un rappel « Terminé » ne peut pas être réactivé | Requis, valeur autorisée | Règle de transition | « Ce changement de statut n'est pas autorisé » | school.workspace.update | Suivi du rappel | audit_logs (ancien → nouveau statut) |
+Préconditions : rôle owner, director, school_admin ou staff, module activable correspondant actif. Effets : création du rappel dans l'espace de travail personnel, notification à la date prévue, rechargement de la page. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `v4_school_responsibilities`** (sous-module GOV-TSK-01)
@@ -22118,24 +22793,56 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module GOV-T
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `v4_school_responsibilities` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SCH-059-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SCH-059-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Espace de travail (Workspace) (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Responsibility Code
-│ Role Code
-│ Created By
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Ajouter un rappel                                   [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Type de rappel *       ▼ Tâche                                                 │
+│ Titre du rappel *      [____________________________________________________]  │
+│ Erreur : « Le titre du rappel est requis (4 à 160 caractères) »                 │
+│                                                                                 │
+│ Date du rappel *       [17/12/2026]                                          │
+│ Heure du rappel         [09:00]                                                │
+│ Note                    [____________________________________________________]│
+│ Récurrence             ▼ Aucune                                               │
+│ Statut *                ▼ Actif                                               │
+│                                                                                 │
+│ [Annuler]                    [Ajouter le rappel]                              │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Responsibility Code; Role Code; Created By), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Ajouter un rappel     [×]   │
+├─────────────────────────────┤
+│ Type de rappel *          │
+│ ▼ Tâche                  │
+│                             │
+│ Titre du rappel *        │
+│ [_______________________]   │
+│ « Le titre est requis »   │
+│                             │
+│ Date du rappel *         │
+│ [17/12/2026               ] │
+│                             │
+│ Heure du rappel          │
+│ [09:00]                   │
+│                             │
+│ Note                      │
+│ [_______________________]   │
+│                             │
+│ Récurrence               │
+│ ▼ Aucune                 │
+│                             │
+│ Statut *                  │
+│ ▼ Actif                  │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Ajouter]     │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Ajouter rappel » (D1). Focus sur « Titre du rappel ». Fermeture normale : [X] ou « Annuler » → retour à la page sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications du rappel ? ». Validation réussie : fermeture, rechargement page, nouveau rappel affiché, message « Rappel ajouté ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Ajouter le rappel » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message sous le formulaire, modale ouverte. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Type → Titre → Date → Heure → Note → Récurrence → Statut → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -22456,8 +23163,8 @@ Sources : teaching_assignments, timetable_slots, attendance_records, homework, h
 - Identifiant : BP-PRT-002
 - Nom exact : Mes classes
 - Titre de navigation : Mes classes
-- Route cible : `/portal/teacher/classes`
-- Route existante : `/portal/teacher/classes` `[EXISTANT]`
+- Route cible : `/portal/teacher/agenda`
+- Route existante : `/portal/teacher/agenda` `[EXISTANT]` (`apps/web/src/app/portal/teacher/agenda/page.tsx`) — agenda hebdomadaire des créneaux affectés, hébergeant « Mes classes » (§12 PED-CLS-02)
 - Espace : Portail Enseignant
 - Pôle : PED
 - Module : PED-CLS
@@ -22539,8 +23246,8 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-CLS-01 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
 |---|---|---|---|
-| Menu du rôle / dashboard → entrée de menu → `/portal/teacher/classes` | Contexte courant (école/groupe/enfant) | Contrôle permission + module | Écran chargé dans le périmètre |
-| Notification / lien profond → accès direct → `/portal/teacher/classes` | Lien signé ou contexte | Même contrôles ; refus explicite si hors périmètre | Écran ou page de refus, aucune donnée étrangère |
+| Menu du rôle / dashboard → entrée de menu → `/portal/teacher/agenda` | Contexte courant (école/groupe/enfant) | Contrôle permission + module | Écran chargé dans le périmètre |
+| Notification / lien profond → accès direct → `/portal/teacher/agenda` | Lien signé ou contexte | Même contrôles ; refus explicite si hors périmètre | Écran ou page de refus, aucune donnée étrangère |
 | Tableau/liste → action de ligne (section D) → détail ou modale | ID de l’enregistrement | Revérification serveur | Détail/modale ou refus |
 | Après création/modification/validation | ID créé ou inchangé | Rechargement ciblé, filtres conservés si valides | Liste/fiche à jour, message confirmé serveur |
 | Après annulation | Aucun | Fermeture sans écriture (confirmation si saisie) | Retour à l’écran d’origine, focus restitué |
@@ -22580,9 +23287,9 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-CLS-01 
 **K — Tests d’acceptation**
 | ID | Given | When | Then |
 |---|---|---|---|
-| BP-PRT-002-K01 | `teacher` affecté à `6e A` | Ouvrir `/portal/teacher/classes` | Uniquement les données de `6e A` visibles |
+| BP-PRT-002-K01 | `teacher` affecté à `6e A` | Ouvrir `/portal/teacher/agenda` | Uniquement les données de `6e A` visibles |
 | BP-PRT-002-K02 | Saisie valide sur `6e A` | Consulter une classe affectée | Enregistrement persisté, audit créé |
-| BP-PRT-002-K03 | Rôle autorisé (`teacher` (strictement limité à ses classes et matières affectées)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/teacher/classes` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PRT-002-K03 | Rôle autorisé (`teacher` (strictement limité à ses classes et matières affectées)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/teacher/agenda` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
 | BP-PRT-002-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
 | BP-PRT-002-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
 | BP-PRT-002-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
@@ -22596,8 +23303,8 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-CLS-01 
 - Identifiant : BP-PRT-003
 - Nom exact : Emploi du temps enseignant
 - Titre de navigation : Emploi du temps
-- Route cible : `/portal/teacher/agenda`
-- Route existante : `/portal/teacher/agenda` `[EXISTANT]`
+- Route cible : `/portal/teacher/timetable`
+- Route existante : `/portal/teacher/timetable` `[CIBLE]` — route dédiée à créer ; le créneau `/portal/teacher/agenda` appartient à BP-PRT-002 (§12 PED-TIM-01)
 - Espace : Portail Enseignant
 - Pôle : PED
 - Module : PED-TIM
@@ -22679,8 +23386,8 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-TIM-01 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
 |---|---|---|---|
-| Menu du rôle / dashboard → entrée de menu → `/portal/teacher/agenda` | Contexte courant (école/groupe/enfant) | Contrôle permission + module | Écran chargé dans le périmètre |
-| Notification / lien profond → accès direct → `/portal/teacher/agenda` | Lien signé ou contexte | Même contrôles ; refus explicite si hors périmètre | Écran ou page de refus, aucune donnée étrangère |
+| Menu du rôle / dashboard → entrée de menu → `/portal/teacher/timetable` | Contexte courant (école/groupe/enfant) | Contrôle permission + module | Écran chargé dans le périmètre |
+| Notification / lien profond → accès direct → `/portal/teacher/timetable` | Lien signé ou contexte | Même contrôles ; refus explicite si hors périmètre | Écran ou page de refus, aucune donnée étrangère |
 | Tableau/liste → action de ligne (section D) → détail ou modale | ID de l’enregistrement | Revérification serveur | Détail/modale ou refus |
 | Après création/modification/validation | ID créé ou inchangé | Rechargement ciblé, filtres conservés si valides | Liste/fiche à jour, message confirmé serveur |
 | Après annulation | Aucun | Fermeture sans écriture (confirmation si saisie) | Retour à l’écran d’origine, focus restitué |
@@ -22720,9 +23427,9 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-TIM-01 
 **K — Tests d’acceptation**
 | ID | Given | When | Then |
 |---|---|---|---|
-| BP-PRT-003-K01 | `teacher` affecté à `6e A` | Ouvrir `/portal/teacher/agenda` | Uniquement les données de `6e A` visibles |
+| BP-PRT-003-K01 | `teacher` affecté à `6e A` | Ouvrir `/portal/teacher/timetable` | Uniquement les données de `6e A` visibles |
 | BP-PRT-003-K02 | Saisie valide sur `6e A` | Exporter l'emploi du temps | Enregistrement persisté, audit créé |
-| BP-PRT-003-K03 | Rôle autorisé (`teacher` (strictement limité à ses classes et matières affectées)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/teacher/agenda` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PRT-003-K03 | Rôle autorisé (`teacher` (strictement limité à ses classes et matières affectées)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/teacher/timetable` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
 | BP-PRT-003-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
 | BP-PRT-003-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
 | BP-PRT-003-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
@@ -22790,19 +23497,14 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-TIM-01 
 | BP-PRT-004-D01 | Valider l'appel | Check | Haut droite | Primaire | `teacher` | `teacher.attendance.write` | Affectation active | Formulaire valide | Enregistre les présences de la séance | Recharge page | Données affectées | Non | « Enregistrement effectué » | `BP_PRT_004_ACTION` | BP-PRT-004-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-PRT-004-FORM-001`** — création/modification dans le périmètre de `attendance_records` (sous-module PED-ATT-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Élève | `student_id` | Élève | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir élève | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité attendance_records (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ATT-01 et invariants de l’entité | « Élève : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `attendance_records.student_id` |
-| E2 | Classe | `class_id` | Classe | Select (référentiel du périmètre) | UUID/référentiel | 2 | Saisir classe | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité attendance_records (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ATT-01 et invariants de l’entité | « Classe : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `attendance_records.class_id` |
-| E3 | Date de présence | `attendance_date` | Date de présence | Date | Texte | 3 | Saisir date de présence | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité attendance_records (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ATT-01 et invariants de l’entité | « Date de présence : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `attendance_records.attendance_date` |
-| E4 | Statut | `status` | Statut | Select | Texte | 4 | Saisir statut | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité attendance_records (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ATT-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `attendance_records.status` |
-| E5 | Statut du justificatif | `justification_status` | Statut du justificatif | Select | Texte | 5 | Saisir statut du justificatif | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité attendance_records (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ATT-01 et invariants de l’entité | « Statut du justificatif : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `attendance_records.justification_status` |
-| E6 | Recorded By | `recorded_by` | Recorded By | Texte | Texte | 6 | Saisir recorded By | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité attendance_records (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-ATT-01 et invariants de l’entité | « Recorded By : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `attendance_records.recorded_by` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module PED-ATT-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | classe_id | Classe | Sélecteur | UUID | Oui | Classe du créneau affecté | Classes affectées à l'enseignant (teaching_assignments) | — | Toujours | Non (verrouillé) | — | Un appel par créneau et séance | Vérifier non-doublon | Requis, existence | Affectation active, appartenance | « Cette classe ne vous est pas affectée » | teacher.attendance.write | Appel de la classe | audit_logs (enseignant, classe, créneau, date) |
+| E2 | creneau_id | Créneau | Sélecteur | UUID | Oui | Créneau du jour | Créneaux affectés (timetable_slots) | — | Toujours | Non (verrouillé) | classe_id | Un appel par créneau et séance | Vérifier non-doublon | Requis, existence | Affectation active | « Ce créneau ne vous est pas affecté » | teacher.attendance.write | Créneauappelé | audit_logs |
+| E3 | date_seance | Date de la séance | Date | JJ/MM/AAAA | Oui | Date du jour | — | Date valide, = aujourd'hui | Toujours | Non (verrouillée) | creneau_id | Un appel par créneau et séance | date = aujourd'hui | Requis, format date | Créneau du jour | « L'appel ne peut être réalisé que pour la séance du jour » | teacher.attendance.write | Datation de l'appel | audit_logs |
+| E4 | statuts | Statut de chaque élève | Liste (radio) | Enum | Oui | Vide | [Présent, Absent, Retard] | Un statut par élève | Toujours | Oui | classe_id | — | Chaque élève doit avoir un statut | Requis, valeur autorisée | Valeur autorisée | « Chaque élève doit avoir un statut (Présent, Absent ou Retard) » | teacher.attendance.write | Appel individuel | audit_logs (élève, statut) |
+| E5 | observation | Observation de séance | Zone de texte | 0-500 caractères | Non | Vide | — | Longueur max 500 | Toujours | Oui | — | — | — | Longueur | Longueur | « L'observation dépasse 500 caractères » | teacher.attendance.write | Note de séance | audit_logs |
+Préconditions : enseignant authentifié, affectation active, module M03 actif. Effets : enregistrement de l'appel, notification des parents pour les absences, mise à jour du taux de présence de la classe, rechargement de la page. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `attendance_records`** (sous-module PED-ATT-01)
@@ -22827,26 +23529,55 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module PED-A
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `attendance_records` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-PRT-004-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-PRT-004-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Appel et présences (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Élève
-│ Classe
-│ Date de présence
-│ Statut
-│ Statut du justificatif
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Appel et présences                                 [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Classe *                ▼ 6e A                                                  │
+│ Créneau *               ▼ 08:00 – 09:00                                         │
+│ Date de la séance *     [17/12/2026]                                          │
+│                                                                                 │
+│ Élèves                                                                          │
+│ Yassine Benali     (•) Présent   ( ) Absent   ( ) Retard                        │
+│ Sarah Idrissi      ( ) Présent   (•) Absent   ( ) Retard                        │
+│ Omar Tazi          ( ) Présent   ( ) Absent   (•) Retard                        │
+│                                                                                 │
+│ Observation de séance  [____________________________________________________]  │
+│                                                                                 │
+│ [Annuler]                    [Valider l'appel]                                 │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Élève; Classe; Date de présence; Statut; Statut du justificatif), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Appel 6e A            [×]   │
+├─────────────────────────────┤
+│ Classe *                  │
+│ ▼ 6e A                    │
+│                             │
+│ Créneau *                 │
+│ ▼ 08:00 – 09:00           │
+│                             │
+│ Date *                    │
+│ [17/12/2026               ] │
+│                             │
+│ Élèves                     │
+│ Yassine Benali             │
+│ (•) P  ( ) A  ( ) R        │
+│ Sarah Idrissi              │
+│ ( ) P  (•) A  ( ) R        │
+│ Omar Tazi                  │
+│ ( ) P  ( ) A  (•) R        │
+│                             │
+│ Observation               │
+│ [_______________________]   │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Valider]     │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « Appel » (menu) ou sur un créneau du jour. Focus sur « Classe ». Fermeture normale : [X] ou « Annuler » → retour au portail sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner l'appel en cours ? ». Validation réussie : fermeture, rechargement, message « Appel validé ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Valider l'appel » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Classe → Créneau → Date → Élèves → Observation → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -22961,19 +23692,16 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-PRT-005-D01 | + Nouveau devoir | Check | Haut droite | Primaire | `teacher` | `teacher.homework.create` | Affectation active | Formulaire valide | Ouvre modale création devoir | Recharge page | Données affectées | Non | « Enregistrement effectué » | `BP_PRT_005_ACTION` | BP-PRT-005-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-PRT-005-FORM-001`** — création/modification dans le périmètre de `homework` (sous-module PED-HOM-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Classe | `class_id` | Classe | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir classe | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité homework (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-HOM-01 et invariants de l’entité | « Classe : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `homework.class_id` |
-| E2 | Matière | `subject_id` | Matière | Select (référentiel du périmètre) | UUID/référentiel | 2 | Saisir matière | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité homework (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-HOM-01 et invariants de l’entité | « Matière : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `homework.subject_id` |
-| E3 | Titre | `title` | Titre | Input texte | Texte | 3 | Saisir titre | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité homework (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-HOM-01 et invariants de l’entité | « Titre : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `homework.title` |
-| E4 | Instructions | `instructions` | Instructions | Texte | Texte | 4 | Saisir instructions | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité homework (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-HOM-01 et invariants de l’entité | « Instructions : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `homework.instructions` |
-| E5 | Date d’échéance | `due_at` | Date d’échéance | Date-heure | Texte | 5 | Saisir date d’échéance | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité homework (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-HOM-01 et invariants de l’entité | « Date d’échéance : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `homework.due_at` |
-| E6 | Statut | `status` | Statut | Select | Texte | 6 | Saisir statut | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité homework (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-HOM-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `homework.status` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module PED-HOM-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | classe_id | Classe | Sélecteur | UUID | Oui | — | Classes affectées à l'enseignant (teaching_assignments) | — | Toujours | Oui | — | — | La classe doit être affectée à l'enseignant | Requis, existence | Affectation active | « Cette classe ne vous est pas affectée » | teacher.homework.create | Rattachement à la classe | audit_logs (enseignant, devoir, date) |
+| E2 | matiere_id | Matière | Sélecteur | UUID | Oui | — | Matières affectées à l'enseignant (teaching_assignments) | — | Toujours | Oui | classe_id | — | La matière doit être affectée et enseignée dans la classe | Requis, existence | Affectation active, cohérence | « Cette matière n'est pas enseignée dans cette classe » | teacher.homework.create | Rattachement à la matière | audit_logs |
+| E3 | titre | Titre du devoir | Texte court | 4-160 caractères | Oui | Vide | — | Longueur min 4, max 160 | Toujours | Oui | — | — | — | Requis, longueur | Existence, longueur | « Le titre du devoir est requis (4 à 160 caractères) » | teacher.homework.create | Création du devoir | audit_logs |
+| E4 | instructions | Instructions | Zone de texte | 0-2000 caractères | Non | Vide | — | Longueur max 2000 | Toujours | Oui | — | — | — | Longueur | Longueur | « Les instructions dépassent 2000 caractères » | teacher.homework.create | Consignes | audit_logs |
+| E5 | date_echeance | Date d'échéance | Date | JJ/MM/AAAA | Oui | — | — | Date valide, ≥ aujourd'hui | Toujours | Oui | classe_id | — | La date d'échéance doit être postérieure ou égale à aujourd'hui | Requis, format date, cohérence | Cohérence avec date du jour | « La date d'échéance est antérieure à aujourd'hui » | teacher.homework.create | Échéance du devoir | audit_logs |
+| E6 | piece_jointe | Document joint | Fichier | PDF, DOCX, max 10 Mo | Non | Vide | — | PDF/DOCX, ≤ 10 Mo | Toujours | Oui | — | — | Le fichier doit être un document valide | Requis si renseigné, type/taille | Validation type/taille | « Le document joint doit être un fichier valide (PDF, DOCX ≤ 10 Mo) » | teacher.homework.create | Support pédagogique | audit_logs (pièce jointe) |
+| E7 | statut | Statut du devoir | Sélecteur | Enum | Oui | « Publié » | [Brouillon, Publié, En retard, Terminé] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | — | Requis, valeur autorisée | Règle de transition | « Ce changement de statut n'est pas autorisé » | teacher.homework.create | Suivi du devoir | audit_logs (ancien → nouveau statut) |
+Préconditions : enseignant authentifié, affectation active, module M03 actif. Effets : publication du devoir, notification aux élèves concernés, suivi des remises, rechargement de la liste. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `homework`** (sous-module PED-HOM-01)
@@ -22998,26 +23726,56 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module PED-H
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `homework` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-PRT-005-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-PRT-005-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Devoirs et contenus (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Classe
-│ Matière
-│ Titre
-│ Instructions
-│ Date d’échéance
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Nouveau devoir                                     [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Classe *                ▼ 6e A                                                  │
+│ Matière *               ▼ Mathématiques                                        │
+│ Titre du devoir *       [____________________________________________________]  │
+│ Erreur : « Le titre du devoir est requis (4 à 160 caractères) »                 │
+│                                                                                 │
+│ Instructions            [____________________________________________________]│
+│ Date d'échéance *       [17/12/2026]                                          │
+│ Document joint          [Choisir un fichier...] .pdf, .docx ≤ 10 Mo            │
+│ Statut *                ▼ Publié                                               │
+│                                                                                 │
+│ [Annuler]                    [Publier le devoir]                               │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Classe; Matière; Titre; Instructions; Date d’échéance), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Nouveau devoir        [×]   │
+├─────────────────────────────┤
+│ Classe *                  │
+│ ▼ 6e A                    │
+│                             │
+│ Matière *                 │
+│ ▼ Mathématiques           │
+│                             │
+│ Titre du devoir *         │
+│ [_______________________]   │
+│ « Le titre est requis »   │
+│                             │
+│ Instructions              │
+│ [_______________________]   │
+│                             │
+│ Date d'échéance *         │
+│ [17/12/2026               ] │
+│                             │
+│ Document joint            │
+│ [Choisir un fichier...]     │
+│                             │
+│ Statut *                  │
+│ ▼ Publié                  │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Publier]     │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Nouveau devoir » (D1). Focus sur « Classe ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications du devoir ? ». Validation réussie : fermeture, rechargement liste, nouveau devoir en tête, message « Devoir publié ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Publier le devoir » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Classe → Matière → Titre → Instructions → Date → Document → Statut → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -23133,20 +23891,15 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 | BP-PRT-006-D01 | Enregistrer les notes | Check | Haut droite | Primaire | `teacher` | `teacher.grades.write` | Affectation active | Formulaire valide | Enregistre les notes saisies | Recharge page | Données affectées | Non | « Enregistrement effectué » | `BP_PRT_006_ACTION` | BP-PRT-006-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-PRT-006-FORM-001`** — création/modification dans le périmètre de `grades` (sous-module PED-GRD-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Évaluation | `evaluation_id` | Évaluation | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir évaluation | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité grades (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-GRD-01 et invariants de l’entité | « Évaluation : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `grades.evaluation_id` |
-| E2 | Élève | `student_id` | Élève | Select (référentiel du périmètre) | UUID/référentiel | 2 | Saisir élève | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité grades (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-GRD-01 et invariants de l’entité | « Élève : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `grades.student_id` |
-| E3 | Note | `score` | Note | Décimal | Texte | 3 | Saisir note | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité grades (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-GRD-01 et invariants de l’entité | « Note : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `grades.score` |
-| E4 | Dispensé (exempté) | `is_exempt` | Dispensé (exempté) | Texte | Texte | 4 | Saisir dispensé (exempté) | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité grades (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-GRD-01 et invariants de l’entité | « Dispensé (exempté) : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `grades.is_exempt` |
-| E5 | Appréciation | `appreciation` | Appréciation | Texte | Texte | 5 | Saisir appréciation | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité grades (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-GRD-01 et invariants de l’entité | « Appréciation : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `grades.appreciation` |
-| E6 | Statut | `status` | Statut | Select | Texte | 6 | Saisir statut | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité grades (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-GRD-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `grades.status` |
-| E7 | Validated By | `validated_by` | Validated By | Texte | UUID/référentiel | 7 | Saisir validated By | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité grades (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-GRD-01 et invariants de l’entité | « Validated By : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `grades.validated_by` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module PED-GRD-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | evaluation_id | Évaluation | Sélecteur | UUID | Oui | Évaluation du contexte | Évaluations des classes/matières affectées (evaluations) | — | Toujours | Non (verrouillé après création) | — | — | L'évaluation doit exister, être affectée et non verrouillée | Requis, existence | Affectation active, non verrouillée | « Sélectionnez une évaluation valide, affectée et non verrouillée » | teacher.grades.write | Rattachement de la note | audit_logs (enseignant, note, date) |
+| E2 | eleve_id | Élève | Sélecteur | UUID | Oui | — | Élèves de la classe (enrollments) | — | Toujours | Non (verrouillé après création) | evaluation_id | Une note unique par élève et évaluation | Vérifier unicité | Requis, existence | Appartenance classe, unicité | « Cet élève a déjà une note pour cette évaluation » | teacher.grades.write | Élève noté | audit_logs |
+| E3 | note | Note | Décimal | 0-20, 2 décimales | Oui | Vide | — | 0-20, 2 décimales | Toujours | Oui | evaluation_id | — | La note doit être comprise dans le barème de l'évaluation | Requis, format décimal, bornes | Cohérence avec barème | « Note hors barème : maximum 20 » | teacher.grades.write | Valeur de la note | audit_logs (note en centièmes) |
+| E4 | dispense | Dispensé (exempté) | Case à cocher | Booléen | Non | false | [true, false] | — | Toujours | Oui | — | — | Un élève dispensé ne peut pas avoir de note chiffrée | Requis | Cohérence note/dispense | « Un élève dispensé ne peut pas avoir de note » | teacher.grades.write | Gestion des dispenses | audit_logs |
+| E5 | commentaire | Commentaire | Zone de texte | 0-500 caractères | Non | Vide | — | Longueur max 500 | Toujours | Oui | — | — | — | Longueur | Longueur | « Le commentaire dépasse 500 caractères » | teacher.grades.write | Retour pédagogique | audit_logs |
+| E6 | statut | Statut de la note | Lecture seule | Enum | Oui | « Brouillon » | [Brouillon, Saisie, Publiée] | Valeurs de l'énumération | Toujours | Non (déterminé par le serveur) | — | — | — | Lecture seule | Règle de transition serveur | — | teacher.grades.read | Affichage du statut | audit_logs (changement de statut) |
+Préconditions : enseignant authentifié, affectation active, module M03 actif, évaluation non verrouillée. Effets : enregistrement de la note, calcul automatique de la moyenne de la classe, publication possible après verrouillage, rechargement de la grille. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `grades`** (sous-module PED-GRD-01)
@@ -23171,26 +23924,7 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module PED-G
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `grades` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-PRT-006-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-PRT-006-FORM-001`)
-
-*Wireframe desktop :*
-```text
-┌──────────────────────────────────────────┐
-│ Évaluations et notes (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Évaluation
-│ Élève
-│ Note
-│ Dispensé (exempté)
-│ Appréciation
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
-```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Évaluation; Élève; Note; Dispensé (exempté); Appréciation), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+Non applicable — aucune modale métier sur cet écran : la saisie des notes se fait dans une grille de saisie collective en ligne (D1 Enregistrer les notes), sans superposition. Justification métier : la saisie collective des notes doit rester dans la grille pour permettre la comparaison visuelle et la validation en contexte. Aucun wireframe de modale n'est requis. Si une confirmation était nécessaire (par exemple avant publication), elle suivrait le contrat commun : titre explicite, conséquence annoncée, boutons « Annuler » / « Confirmer », Échap = annuler, focus restitué au déclencheur.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -23444,19 +24178,16 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-MSG-01 
 | BP-PRT-008-D01 | + Nouvelle séance | Check | Haut droite | Primaire | `teacher` | `teacher.textbook.write` | Affectation active | Formulaire valide | Ouvre modale saisie séance | Recharge page | Données affectées | Non | « Enregistrement effectué » | `BP_PRT_008_ACTION` | BP-PRT-008-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-PRT-008-FORM-001`** — création/modification dans le périmètre de `homework` (sous-module PED-HOM-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Classe | `class_id` | Classe | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir classe | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité homework (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-HOM-01 et invariants de l’entité | « Classe : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `homework.class_id` |
-| E2 | Matière | `subject_id` | Matière | Select (référentiel du périmètre) | UUID/référentiel | 2 | Saisir matière | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité homework (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-HOM-01 et invariants de l’entité | « Matière : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `homework.subject_id` |
-| E3 | Titre | `title` | Titre | Input texte | Texte | 3 | Saisir titre | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité homework (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-HOM-01 et invariants de l’entité | « Titre : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `homework.title` |
-| E4 | Instructions | `instructions` | Instructions | Texte | Texte | 4 | Saisir instructions | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité homework (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-HOM-01 et invariants de l’entité | « Instructions : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `homework.instructions` |
-| E5 | Date d’échéance | `due_at` | Date d’échéance | Date-heure | Texte | 5 | Saisir date d’échéance | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité homework (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-HOM-01 et invariants de l’entité | « Date d’échéance : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `homework.due_at` |
-| E6 | Statut | `status` | Statut | Select | Texte | 6 | Saisir statut | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité homework (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module PED-HOM-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `homework.status` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module PED-HOM-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | classe_id | Classe | Sélecteur | UUID | Oui | — | Classes affectées à l'enseignant (teaching_assignments) | — | Toujours | Oui | — | — | La classe doit être affectée à l'enseignant | Requis, existence | Affectation active | « Cette classe ne vous est pas affectée » | teacher.textbook.write | Rattachement à la classe | audit_logs (enseignant, séance, date) |
+| E2 | matiere_id | Matière | Sélecteur | UUID | Oui | — | Matières affectées à l'enseignant (teaching_assignments) | — | Toujours | Oui | classe_id | — | La matière doit être affectée et enseignée dans la classe | Requis, existence | Affectation active, cohérence | « Cette matière n'est pas enseignée dans cette classe » | teacher.textbook.write | Rattachement à la matière | audit_logs |
+| E3 | titre | Titre de la séance | Texte court | 4-160 caractères | Oui | Vide | — | Longueur min 4, max 160 | Toujours | Oui | — | — | — | Requis, longueur | Existence, longueur | « Le titre de la séance est requis (4 à 160 caractères) » | teacher.textbook.write | Identification de la séance | audit_logs |
+| E4 | date_seance | Date de la séance | Date | JJ/MM/AAAA | Oui | — | — | Date valide | Toujours | Oui | classe_id | — | La date de séance doit être cohérente avec le calendrier | Requis, format date | Cohérence calendrier | « La date de séance est invalide » | teacher.textbook.write | Datation de la séance | audit_logs |
+| E5 | contenu | Contenu de la séance | Zone de texte | 0-4000 caractères | Oui | Vide | — | Longueur min 1, max 4000 | Toujours | Oui | — | — | — | Requis, longueur | Existence, longueur | « Le contenu de la séance est requis » | teacher.textbook.write | Description de la séance | audit_logs |
+| E6 | support | Support de cours | Fichier | PDF, PPTX, DOCX, max 20 Mo | Non | Vide | — | PDF/PPTX/DOCX, ≤ 20 Mo | Toujours | Oui | — | — | Le fichier doit être un document valide | Requis si renseigné, type/taille | Validation type/taille | « Le support doit être un fichier valide (PDF, PPTX, DOCX ≤ 20 Mo) » | teacher.textbook.write | Ressource pédagogique | audit_logs (pièce jointe) |
+| E7 | statut | Statut de la séance | Sélecteur | Enum | Oui | « Réalisée » | [Planifiée, Réalisée, Annulée] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | — | Requis, valeur autorisée | Règle de transition | « Ce changement de statut n'est pas autorisé » | teacher.textbook.write | Suivi de la séance | audit_logs (ancien → nouveau statut) |
+Préconditions : enseignant authentifié, affectation active, module M03 actif. Effets : enregistrement de la séance dans le cahier de texte, mise à disposition du support, rechargement de la liste. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `homework`** (sous-module PED-HOM-01)
@@ -23481,26 +24212,56 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module PED-H
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `homework` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-PRT-008-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-PRT-008-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Cahier de texte (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Classe
-│ Matière
-│ Titre
-│ Instructions
-│ Date d’échéance
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Nouvelle séance                                    [×]                         │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Classe *                ▼ 6e A                                                  │
+│ Matière *               ▼ Mathématiques                                        │
+│ Titre de la séance *    [____________________________________________________]  │
+│ Erreur : « Le titre de la séance est requis (4 à 160 caractères) »              │
+│                                                                                 │
+│ Date de la séance *    [17/12/2026]                                          │
+│ Contenu de la séance * [____________________________________________________]│
+│ Support de cours        [Choisir un fichier...] .pdf, .pptx ≤ 20 Mo            │
+│ Statut *                ▼ Réalisée                                             │
+│                                                                                 │
+│ [Annuler]                    [Enregistrer la séance]                           │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Classe; Matière; Titre; Instructions; Date d’échéance), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Nouvelle séance       [×]   │
+├─────────────────────────────┤
+│ Classe *                  │
+│ ▼ 6e A                    │
+│                             │
+│ Matière *                 │
+│ ▼ Mathématiques           │
+│                             │
+│ Titre de la séance *      │
+│ [_______________________]   │
+│ « Le titre est requis »   │
+│                             │
+│ Date de la séance *       │
+│ [17/12/2026               ] │
+│                             │
+│ Contenu de la séance *    │
+│ [_______________________]   │
+│                             │
+│ Support de cours          │
+│ [Choisir un fichier...]     │
+│                             │
+│ Statut *                  │
+│ ▼ Réalisée               │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Enregistrer] │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « + Nouvelle séance » (D1). Focus sur « Classe ». Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de la séance ? ». Validation réussie : fermeture, rechargement liste, nouvelle séance en tête, message « Séance enregistrée ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Enregistrer la séance » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message en haut de modale. Accessibilité : libellés liés, contraste, cibles ≥ 44 px, ordre Classe → Matière → Titre → Date → Contenu → Support → Statut → actions. Défilement si clavier ouvert. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -23753,17 +24514,15 @@ Action propre éventuelle (« filtre » uniquement si le sous-module DOC-DMS-01 
 | BP-PRT-010-D01 | Enregistrer | Check | Haut droite | Primaire | `teacher` | `teacher.profile.update` | Affectation active | Formulaire valide | Met à jour les coordonnées | Recharge page | Données affectées | Non | « Enregistrement effectué » | `BP_PRT_010_ACTION` | BP-PRT-010-K02 |
 
 **E — Formulaires**
-**Formulaire `BP-PRT-010-FORM-001`** — création/modification dans le périmètre de `profiles` (sous-module SEC-IAM-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Full Name | `full_name` | Full Name | Texte | Texte | 1 | Saisir full Name | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-IAM-01 et invariants de l’entité | « Full Name : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.full_name` |
-| E2 | Email | `email` | Email | Texte | Texte | 2 | Saisir email | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-IAM-01 et invariants de l’entité | « Email : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.email` |
-| E3 | Role | `role` | Role | Texte | Texte | 3 | Saisir role | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-IAM-01 et invariants de l’entité | « Role : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.role` |
-| E4 | Preferred Locale | `preferred_locale` | Preferred Locale | Texte | Texte | 4 | Saisir preferred Locale | Valeur du périmètre à l’ouverture | Non | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité profiles (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module SEC-IAM-01 et invariants de l’entité | « Preferred Locale : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `profiles.preferred_locale` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module SEC-IAM-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | full_name | Nom complet | Texte court | 2-120 caractères | Oui | Valeur actuelle (profiles.full_name) | — | Longueur min 2, max 120 | Toujours | Oui | — | — | — | Requis, longueur | Existence, cohérence | « Le nom complet est requis (2 à 120 caractères) » | teacher.profile.update | Mise à jour du profil | audit_logs (champs modifiés) |
+| E2 | email | Adresse email | Email | format email | Oui | Valeur actuelle (profiles.email) | — | Format email, max 254 | Toujours | Non (email de connexion verrouillé) | — | Unicité de l'email de connexion | Vérifier unicité | Requis, format email | Existence, unicité | « L'email est requis et doit être valide » | teacher.profile.read | Affichage de l'email | audit_logs |
+| E3 | preferred_locale | Langue préférée | Sélecteur | Enum | Oui | Valeur actuelle (profiles.preferred_locale) | [fr, ar, en] | Valeurs de l'énumération | Toujours | Oui | — | — | La langue doit être disponible | Requis, valeur autorisée | Disponibilité | « La langue sélectionnée n'est pas disponible » | teacher.profile.update | Langue de l'interface | audit_logs |
+| E4 | mot_de_passe_actuel | Mot de passe actuel | Mot de passe | — | Oui | Vide | — | — | Si changement de mot de passe | Oui | — | — | Le mot de passe actuel doit être correct | Requis, format | Vérification | « Le mot de passe actuel est incorrect » | teacher.profile.update | Vérification d'identité | audit_logs (tentative) |
+| E5 | nouveau_mot_de_passe | Nouveau mot de passe | Mot de passe | 8-128 caractères, complexité | Oui | Vide | — | 8-128, complexité suffisante | Si changement de mot de passe | Oui | mot_de_passe_actuel | — | Le nouveau mot de passe doit respecter la complexité et différer de l'actuel | Requis, format, complexité | Complexité, différence | « Le nouveau mot de passe ne respecte pas les exigences de complexité » | teacher.profile.update | Renouvellement | audit_logs |
+| E6 | mfa_active | MFA activé | Case à cocher | Booléen | Oui | true | [true, false] | — | Toujours | Oui | — | — | Le MFA ne peut pas être désactivé par l'utilisateur (politique plateforme) | Requis | Politique plateforme | « Le MFA ne peut pas être désactivé par l'utilisateur » | teacher.profile.read | État de la sécurité | audit_logs |
+Préconditions : enseignant authentifié, affectation active, module M03 actif. Effets : mise à jour du profil, changement de mot de passe (si demandé), rechargement de la page. Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `profiles`** (sous-module SEC-IAM-01)
@@ -23788,25 +24547,7 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module SEC-I
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `profiles` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-PRT-010-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-PRT-010-FORM-001`)
-
-*Wireframe desktop :*
-```text
-┌──────────────────────────────────────────┐
-│ Mon profil enseignant (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Full Name
-│ Email
-│ Role
-│ Preferred Locale
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
-```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Full Name; Email; Role; Preferred Locale), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+Non applicable — aucune modale métier sur cet écran : le formulaire de profil (D1 Enregistrer) est un formulaire inline dans la page, avec changement de mot de passe dans une section dédiée. Justification métier : la gestion du profil personnel doit rester accessible directement dans la page, sans superposition. Le changement de mot de passe nécessite la vérification du mot de passe actuel (inline). Aucun wireframe de modale n'est requis. Si une confirmation était nécessaire (par exemple avant désactivation d'une option), elle suivrait le contrat commun : titre explicite, conséquence annoncée, boutons « Annuler » / « Confirmer », Échap = annuler, focus restitué au déclencheur.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -26097,8 +26838,8 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-MSG-01 
 - Identifiant : BP-PAR-016
 - Nom exact : Agenda et événements
 - Titre de navigation : Agenda
-- Route cible : `/portal/parent/agenda`
-- Route existante : `/portal/parent/agenda` `[EXISTANT]` / `[CIBLE]`
+- Route cible : `/portal/parent/calendar`
+- Route existante : `/portal/parent/calendar` `[CIBLE]` — route dédiée à créer (§12 COM-CAL-01)
 - Espace : Portail Parent
 - Pôle : COM
 - Module : COM-CAL
@@ -26147,7 +26888,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-MSG-01 
 **D — Boutons et actions**
 | ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| BP-PAR-016-D01 | Ajouter calendrier | Check | Haut droite | Primaire | `parent` | `parent.agenda.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent/agenda` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_016_ACTION` | BP-PAR-016-K02 |
+| BP-PAR-016-D01 | Ajouter calendrier | Check | Haut droite | Primaire | `parent` | `parent.agenda.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/parent/calendar` | Périmètre `parent` | Non | « Action effectuée » | `BP_PAR_016_ACTION` | BP-PAR-016-K02 |
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PAR-016-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
@@ -26181,8 +26922,8 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-CAL-01 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
 |---|---|---|---|
-| Menu du rôle / dashboard → entrée de menu → `/portal/parent/agenda` | Contexte courant (école/groupe/enfant) | Contrôle permission + module | Écran chargé dans le périmètre |
-| Notification / lien profond → accès direct → `/portal/parent/agenda` | Lien signé ou contexte | Même contrôles ; refus explicite si hors périmètre | Écran ou page de refus, aucune donnée étrangère |
+| Menu du rôle / dashboard → entrée de menu → `/portal/parent/calendar` | Contexte courant (école/groupe/enfant) | Contrôle permission + module | Écran chargé dans le périmètre |
+| Notification / lien profond → accès direct → `/portal/parent/calendar` | Lien signé ou contexte | Même contrôles ; refus explicite si hors périmètre | Écran ou page de refus, aucune donnée étrangère |
 | Tableau/liste → action de ligne (section D) → détail ou modale | ID de l’enregistrement | Revérification serveur | Détail/modale ou refus |
 | Après création/modification/validation | ID créé ou inchangé | Rechargement ciblé, filtres conservés si valides | Liste/fiche à jour, message confirmé serveur |
 | Après annulation | Aucun | Fermeture sans écriture (confirmation si saisie) | Retour à l’écran d’origine, focus restitué |
@@ -26222,9 +26963,9 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-CAL-01 
 **K — Tests d’acceptation**
 | ID | Given | When | Then |
 |---|---|---|---|
-| BP-PAR-016-K01 | `parent` connecté | Ouvrir `/portal/parent/agenda` | Uniquement les données autorisées affichées |
+| BP-PAR-016-K01 | `parent` connecté | Ouvrir `/portal/parent/calendar` | Uniquement les données autorisées affichées |
 | BP-PAR-016-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-PAR-016-K03 | Rôle autorisé (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/parent/agenda` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PAR-016-K03 | Rôle autorisé (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/parent/calendar` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
 | BP-PAR-016-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
 | BP-PAR-016-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
 | BP-PAR-016-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
@@ -27053,8 +27794,8 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-LMS-01 
 - Identifiant : BP-STU-005
 - Nom exact : Cahier de texte élève
 - Titre de navigation : Cahier de texte
-- Route cible : `/portal/student/textbook`
-- Route existante : `/portal/student/textbook` `[EXISTANT]` / `[CIBLE]`
+- Route cible : `/portal/student/homework`
+- Route existante : `/portal/student/homework` `[CIBLE]` — route dédiée à créer ; BP-STU-006 « Devoirs élève » occupe `/portal/student/assignments` (§12 PED-HOM-01)
 - Espace : Portail Élève
 - Pôle : PED
 - Module : PED-HOM
@@ -27102,7 +27843,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-LMS-01 
 **D — Boutons et actions**
 | ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| BP-STU-005-D01 | Filtrer matière | Check | Haut droite | Primaire | `student` | `student.textbook.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/textbook` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_005_ACTION` | BP-STU-005-K02 |
+| BP-STU-005-D01 | Filtrer matière | Check | Haut droite | Primaire | `student` | `student.textbook.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/homework` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_005_ACTION` | BP-STU-005-K02 |
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-005-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
@@ -27136,8 +27877,8 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-HOM-01 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
 |---|---|---|---|
-| Menu du rôle / dashboard → entrée de menu → `/portal/student/textbook` | Contexte courant (école/groupe/enfant) | Contrôle permission + module | Écran chargé dans le périmètre |
-| Notification / lien profond → accès direct → `/portal/student/textbook` | Lien signé ou contexte | Même contrôles ; refus explicite si hors périmètre | Écran ou page de refus, aucune donnée étrangère |
+| Menu du rôle / dashboard → entrée de menu → `/portal/student/homework` | Contexte courant (école/groupe/enfant) | Contrôle permission + module | Écran chargé dans le périmètre |
+| Notification / lien profond → accès direct → `/portal/student/homework` | Lien signé ou contexte | Même contrôles ; refus explicite si hors périmètre | Écran ou page de refus, aucune donnée étrangère |
 | Tableau/liste → action de ligne (section D) → détail ou modale | ID de l’enregistrement | Revérification serveur | Détail/modale ou refus |
 | Après création/modification/validation | ID créé ou inchangé | Rechargement ciblé, filtres conservés si valides | Liste/fiche à jour, message confirmé serveur |
 | Après annulation | Aucun | Fermeture sans écriture (confirmation si saisie) | Retour à l’écran d’origine, focus restitué |
@@ -27177,9 +27918,9 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-HOM-01 
 **K — Tests d’acceptation**
 | ID | Given | When | Then |
 |---|---|---|---|
-| BP-STU-005-K01 | `student` connecté | Ouvrir `/portal/student/textbook` | Uniquement les données autorisées affichées |
+| BP-STU-005-K01 | `student` connecté | Ouvrir `/portal/student/homework` | Uniquement les données autorisées affichées |
 | BP-STU-005-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-005-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/textbook` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-STU-005-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/homework` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
 | BP-STU-005-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
 | BP-STU-005-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
 | BP-STU-005-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
@@ -27193,8 +27934,8 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-HOM-01 
 - Identifiant : BP-STU-006
 - Nom exact : Devoirs élève
 - Titre de navigation : Devoirs
-- Route cible : `/portal/student/homework`
-- Route existante : `/portal/student/homework` `[EXISTANT]` / `[CIBLE]`
+- Route cible : `/portal/student/assignments`
+- Route existante : `/portal/student/assignments` `[CIBLE]` — route dédiée à créer ; BP-STU-005 « Cahier de texte » occupe `/portal/student/assignments` (§12 PED-HOM-01)
 - Espace : Portail Élève
 - Pôle : PED
 - Module : PED-HOM
@@ -27242,7 +27983,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-HOM-01 
 **D — Boutons et actions**
 | ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| BP-STU-006-D01 | Déposer devoir | Check | Haut droite | Primaire | `student` | `student.homework.submit` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/homework` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_006_ACTION` | BP-STU-006-K02 |
+| BP-STU-006-D01 | Déposer devoir | Check | Haut droite | Primaire | `student` | `student.homework.submit` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/assignments` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_006_ACTION` | BP-STU-006-K02 |
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-006-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
@@ -27276,8 +28017,8 @@ Action propre éventuelle (« rendu de devoir » uniquement si le sous-module PE
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
 |---|---|---|---|
-| Menu du rôle / dashboard → entrée de menu → `/portal/student/homework` | Contexte courant (école/groupe/enfant) | Contrôle permission + module | Écran chargé dans le périmètre |
-| Notification / lien profond → accès direct → `/portal/student/homework` | Lien signé ou contexte | Même contrôles ; refus explicite si hors périmètre | Écran ou page de refus, aucune donnée étrangère |
+| Menu du rôle / dashboard → entrée de menu → `/portal/student/assignments` | Contexte courant (école/groupe/enfant) | Contrôle permission + module | Écran chargé dans le périmètre |
+| Notification / lien profond → accès direct → `/portal/student/assignments` | Lien signé ou contexte | Même contrôles ; refus explicite si hors périmètre | Écran ou page de refus, aucune donnée étrangère |
 | Tableau/liste → action de ligne (section D) → détail ou modale | ID de l’enregistrement | Revérification serveur | Détail/modale ou refus |
 | Après création/modification/validation | ID créé ou inchangé | Rechargement ciblé, filtres conservés si valides | Liste/fiche à jour, message confirmé serveur |
 | Après annulation | Aucun | Fermeture sans écriture (confirmation si saisie) | Retour à l’écran d’origine, focus restitué |
@@ -27317,9 +28058,9 @@ Action propre éventuelle (« rendu de devoir » uniquement si le sous-module PE
 **K — Tests d’acceptation**
 | ID | Given | When | Then |
 |---|---|---|---|
-| BP-STU-006-K01 | `student` connecté | Ouvrir `/portal/student/homework` | Uniquement les données autorisées affichées |
+| BP-STU-006-K01 | `student` connecté | Ouvrir `/portal/student/assignments` | Uniquement les données autorisées affichées |
 | BP-STU-006-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-006-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/homework` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-STU-006-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/assignments` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
 | BP-STU-006-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
 | BP-STU-006-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
 | BP-STU-006-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
@@ -28733,8 +29474,8 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-MSG-01 
 - Identifiant : BP-STU-017
 - Nom exact : Agenda élève
 - Titre de navigation : Agenda
-- Route cible : `/portal/student/agenda`
-- Route existante : `/portal/student/agenda` `[EXISTANT]` / `[CIBLE]`
+- Route cible : `/portal/student/calendar`
+- Route existante : `/portal/student/calendar` `[CIBLE]` — route dédiée à créer (§12 COM-CAL-01)
 - Espace : Portail Élève
 - Pôle : COM
 - Module : COM-CAL
@@ -28782,7 +29523,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-MSG-01 
 **D — Boutons et actions**
 | ID | Libellé | Icône | Position | Type | Rôles | Permission | Visible si | Activé si | Déclenchement | Destination | Données transmises | Confirmation | Succès / Échec | Audit | Test |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| BP-STU-017-D01 | Voir événement | Check | Haut droite | Primaire | `student` | `student.agenda.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/agenda` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_017_ACTION` | BP-STU-017-K02 |
+| BP-STU-017-D01 | Voir événement | Check | Haut droite | Primaire | `student` | `student.agenda.read` | Lien actif | Toujours | Exécute l'action métier | `/portal/student/calendar` | Périmètre `student` | Non | « Action effectuée » | `BP_STU_017_ACTION` | BP-STU-017-K02 |
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-017-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
@@ -28816,8 +29557,8 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-CAL-01 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
 |---|---|---|---|
-| Menu du rôle / dashboard → entrée de menu → `/portal/student/agenda` | Contexte courant (école/groupe/enfant) | Contrôle permission + module | Écran chargé dans le périmètre |
-| Notification / lien profond → accès direct → `/portal/student/agenda` | Lien signé ou contexte | Même contrôles ; refus explicite si hors périmètre | Écran ou page de refus, aucune donnée étrangère |
+| Menu du rôle / dashboard → entrée de menu → `/portal/student/calendar` | Contexte courant (école/groupe/enfant) | Contrôle permission + module | Écran chargé dans le périmètre |
+| Notification / lien profond → accès direct → `/portal/student/calendar` | Lien signé ou contexte | Même contrôles ; refus explicite si hors périmètre | Écran ou page de refus, aucune donnée étrangère |
 | Tableau/liste → action de ligne (section D) → détail ou modale | ID de l’enregistrement | Revérification serveur | Détail/modale ou refus |
 | Après création/modification/validation | ID créé ou inchangé | Rechargement ciblé, filtres conservés si valides | Liste/fiche à jour, message confirmé serveur |
 | Après annulation | Aucun | Fermeture sans écriture (confirmation si saisie) | Retour à l’écran d’origine, focus restitué |
@@ -28857,9 +29598,9 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-CAL-01 
 **K — Tests d’acceptation**
 | ID | Given | When | Then |
 |---|---|---|---|
-| BP-STU-017-K01 | `student` connecté | Ouvrir `/portal/student/agenda` | Uniquement les données autorisées affichées |
+| BP-STU-017-K01 | `student` connecté | Ouvrir `/portal/student/calendar` | Uniquement les données autorisées affichées |
 | BP-STU-017-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-017-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/agenda` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-STU-017-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/calendar` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
 | BP-STU-017-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
 | BP-STU-017-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
 | BP-STU-017-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
@@ -29234,16 +29975,17 @@ Chaque fiche ci-dessous est une spécification individuelle complète (sections 
 | BP-SA1-009-D02 | PDF | FileDown | Haut droite | Secondaire | `super_admin` | `platform.invoices.export` | Toujours | Facture existante | Génère et télécharge le PDF | Téléchargement navigateur | `invoice_id` | Non | « PDF généré » | `SAAS_INVOICE_PDF_EXPORTED` | BP-SA1-009-K03 |
 
 **E — Formulaires**
-**Formulaire `BP-SA1-009-FORM-001`** — création/modification dans le périmètre de `school_invoices` (sous-module FIN-INV-01). Déclencheur : bouton de création/modification de la section D. Permission : celle du bouton déclencheur. Soumission : validation client puis serveur, protection anti-double-soumission ; succès uniquement après confirmation serveur, puis rechargement de la liste/fiche. Annulation : fermeture sans écriture, confirmation si saisie modifiée. Erreur : messages sous chaque champ + résumé, saisie conservée.
-
-| ID | Nom fonctionnel | Nom technique | Libellé | Contrôle | Type de donnée | Ordre | Placeholder / valeur initiale / défaut | Obligatoire | Modifiable | Format, longueur, min/max | Options / source | Dépendances | Visibilité / activation | Validation client | Validation serveur | Erreur exacte | Normalisation | Unicité | Permission | Persistance |
-|----|---------------|---------------|---------|----------|---------------|-------|---------------|-------------|------------|--------------------------|------------------|-------------|-------------------------|---------------------|-------------------|-------------|-------------|---------|------------|-------------|
-| E1 | Élève | `student_id` | Élève | Select (référentiel du périmètre) | UUID/référentiel | 1 | Saisir élève | Vide | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_invoices (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-INV-01 et invariants de l’entité | « Élève : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_invoices.student_id` |
-| E2 | Statut | `status` | Statut | Select | Texte | 2 | Saisir statut | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_invoices (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-INV-01 et invariants de l’entité | « Statut : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_invoices.status` |
-| E3 | Due Date | `due_date` | Due Date | Date | Texte | 3 | Saisir due Date | Valeur du périmètre à l’ouverture | Oui | Oui sauf verrouillage métier | Format selon le type ; limites en section 17 | Valeurs du référentiel de l’entité school_invoices (section 17) | Entité du périmètre | Hors dépendance sauf dates/statuts | Toujours visible ; activé si l’action est autorisée | Requis/format | Règles métier du sous-module FIN-INV-01 et invariants de l’entité | « Due Date : valeur invalide » | Trim ; montants en centimes, arrondis à 2 décimales | — | Permission de l’action (section D) | `school_invoices.due_date` |
-
-Champs calculés éventuels : toute valeur dérivée (total, reste dû, moyenne, taux) est calculée côté serveur depuis les sources de l’entité, arrondie selon la règle du domaine (montants en centimes, 2 décimales), affichée en lecture seule, recalculée à chaque écriture source ; si une source manque, la valeur est « — » et l’action qui en dépend est refusée avec message explicite (section I), jamais remplacée par zéro sauf règle métier contraire écrite en section 17.
-Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-INV-01 ; téléversement contrôlé côté serveur, prévisualisation si type sûr, suppression de la pièce non enregistrée avant validation, accès par le périmètre du document parent, erreurs affichées sous le champ (type/taille refusés).
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | reference | Référence de la facture | Texte court | FACT-YYYY-NNNN | Oui | Valeur actuelle | — | Format FACT-YYYY-NNNN | Toujours | Non (verrouillée) | — | Référence unique | Vérifier unicité | Requis, format | Unicité, format | « Cette référence de facture existe déjà » | saas_invoices.read | Affichage uniquement | audit_logs |
+| E2 | etablissement_id | Établissement facturé | Sélecteur | UUID | Oui | Établissement de la facture | Établissements actifs du périmètre | — | Toujours | Non (verrouillé) | — | — | L'établissement doit exister et être actif | Requis, existence | Existence, appartenance périmètre | « Sélectionnez un établissement valide » | saas_invoices.read | Affichage uniquement | audit_logs |
+| E3 | abonnement_id | Abonnement lié | Sélecteur | UUID | Oui | Abonnement de la facture | Abonnements de l'établissement | — | Toujours | Non (verrouillé) | etablissement_id | — | L'abonnement appartient à l'établissement | Requis, existence | Appartenance | « L'abonnement n'appartient pas à cet établissement » | saas_invoices.read | Affichage uniquement | audit_logs |
+| E4 | date_emission | Date d'émission | Date | JJ/MM/AAAA | Oui | Date de la facture | — | Date valide | Toujours | Non (verrouillée après émission) | — | — | date_emission ≤ date_echéance | Requis, format date | Cohérence | « La date d'émission est invalide » | saas_invoices.read | Affichage uniquement | audit_logs |
+| E5 | date_echeance | Date d'échéance | Date | JJ/MM/AAAA | Oui | Date d'échéance | — | Date valide, ≥ date_emission | Toujours | Oui | date_emission | — | date_echeance ≥ date_emission | Requis, format date, cohérence | Cohérence avec date d'émission | « La date d'échéance précède l'émission » | saas_invoices.update | Modification de l'échéance | audit_logs |
+| E6 | montant_ht | Montant HT (MAD) | Décimal | MAD, 2 décimales, ≥ 0 | Oui | Montant de la facture | — | ≥ 0, 2 décimales | Toujours | Oui (si non payée) | abonnement_id | — | Montant cohérent avec l'abonnement | Requis, format monétaire | Cohérence abonnement | « Montant incompatible avec l'abonnement » | saas_invoices.update | Mise à jour du montant | audit_logs (montant en centimes) |
+| E7 | statut | Statut de la facture | Sélecteur | Enum | Oui | Statut courant | [Émise, Envoyée, Payée, Partiellement payée, En retard, Annulée] | Valeurs de l'énumération | Toujours | Oui | — | Transition autorisée selon statut courant | Une facture « Payée » ne peut pas repasser « Émise » | Requis, valeur autorisée | Règle de transition | « Ce changement de statut n'est pas autorisé » | saas_invoices.update | Changement de statut | audit_logs (ancien → nouveau statut) |
+| E8 | montant_paye | Montant déjà payé | Décimal (lecture seule) | MAD, 2 décimales, ≥ 0 | Oui | Somme des paiements imputés | — | ≥ 0, 2 décimales | Toujours | Non (calculé par le serveur) | — | — | montant_paye ≤ montant_ht | Lecture seule | Règle de cohérence | — | saas_invoices.read | Affichage du reste dû | audit_logs |
+Préconditions : rôle super_admin, facture existante. Effets : mise à jour des champs modifiables (date d'échéance, montant si non payée, statut si autorisé), recalcul du reste dû, audit. Une facture « Payée » est verrouillée (champs en lecture seule). Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_invoices`** (sous-module FIN-INV-01)
@@ -29268,24 +30010,61 @@ Fichiers éventuels : types et taille maximale imposés par le sous-module FIN-I
 | Statuts affichés | Valeurs et transitions définies en section 17 pour `school_invoices` ; badge + libellé, jamais la seule couleur |
 
 **G — Modales, panneaux et drawers**
-**Modale `BP-SA1-009-MODAL-001` — création/modification** (déclencheur : section D ; contenu = formulaire `BP-SA1-009-FORM-001`)
-
 *Wireframe desktop :*
 ```text
-┌──────────────────────────────────────────┐
-│ Fiche facture SaaS (détaillé)                              [X] │
-├──────────────────────────────────────────┤
-│ Élève
-│ Statut
-│ Due Date
-│ [__________]                             │
-│ Zone de validation et messages d’erreur  │
-├──────────────────────────────────────────┤
-│              [Annuler] [Enregistrer]     │
-└──────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────────────────────────┐
+│ Fiche facture FACT-2026-001                             [×]                     │
+├─────────────────────────────────────────────────────────────────────────────────┤
+│ Référence               FACT-2026-001                                           │
+│ Établissement           École Alpha                                             │
+│ Abonnement lié          SAA-2026-001 — École Alpha                              │
+│ Date d'émission         01/09/2026                                              │
+│ Date d'échéance *       [01/10/2026____________________________________________]│
+│ Montant HT (MAD) *      [1 000,00____________________________________________]  │
+│ Montant payé            400,00 MAD (lecture seule, calculé serveur)            │
+│ Reste dû                600,00 MAD (lecture seule)                             │
+│ Statut *                ▼ Émise                                                 │
+│                                                                                 │
+│ [Annuler]                    [Enregistrer]                                      │
+└─────────────────────────────────────────────────────────────────────────────────┘
 ```
-*Wireframe mobile :* même modale plein écran, champs empilés dans le même ordre (Élève; Statut; Due Date), boutons « Annuler » puis « Enregistrer » en bas, fixation de la barre d’actions hors zone de défilement.
-Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annuler (avec confirmation si saisie modifiée) ; clic extérieur = Annuler avec la même confirmation ; fermeture par [X] idem ; navigation clavier complète (Tab/Shift+Tab, ordre visuel) ; pendant le traitement, fermeture et double soumission désactivées ; succès = fermeture + rechargement après confirmation serveur ; erreur = messages sous les champs, modale ouverte, saisie conservée ; retour du focus au déclencheur et retour à l’écran d’origine sans perte des filtres valides.
+*Wireframe mobile (375–390 px) :*
+```text
+┌─────────────────────────────┐
+│ Fiche FACT-2026-001   [×]   │
+├─────────────────────────────┤
+│ Référence                 │
+│ FACT-2026-001             │
+│                             │
+│ Établissement             │
+│ École Alpha               │
+│                             │
+│ Abonnement lié            │
+│ SAA-2026-001 — École Alpha│
+│                             │
+│ Date d'émission           │
+│ 01/09/2026                │
+│                             │
+│ Date d'échéance *         │
+│ [01/10/2026               ] │
+│                             │
+│ Montant HT (MAD) *        │
+│ [1 000,00                 ] │
+│                             │
+│ Montant payé              │
+│ 400,00 MAD (serveur)      │
+│                             │
+│ Reste dû                  │
+│ 600,00 MAD                │
+│                             │
+│ Statut *                  │
+│ ▼ Émise                   │
+│                             │
+├─────────────────────────────┤
+│     [Annuler] [Enregistrer] │
+└─────────────────────────────┘
+```
+Ouverture : clic sur « Voir la facture » (D2) ou « Modifier » (si disponible) depuis la liste. Focus sur « Date d'échéance » (premier champ modifiable). Fermeture normale : [X] ou « Annuler » → retour à la liste sans écriture. Fermeture avec saisie modifiée : confirmation « Abandonner les modifications de la facture ? ». Validation réussie : fermeture, retour à la fiche avec valeurs mises à jour, message « Facture mise à jour ». Validation échouée : modale ouverte, erreurs sous champs, saisie conservée. Chargement : « Enregistrer » désactivé pendant l'envoi. Double soumission : seule la première prise en compte. Erreur serveur : message sous le formulaire, modale ouverte. Accessibilité : libellés liés aux champs, contraste, cibles ≥ 44 px, ordre Référence → Établissement → Abonnement → Dates → Montants → Statut → actions. Défilement vertical si nécessaire. Retour focus au déclencheur à la fermeture.
 
 **H — Navigation et enchaînements**
 | Origine → action → destination | Paramètres | Traitement | Résultat |
@@ -30850,7 +31629,7 @@ Chaque entrée ci-dessous complète la section 12 pour les sous-modules qui n'av
 - Rôles lecteurs : director, owner, school_admin, super_admin
 - Rôles modificateurs : director, owner, school_admin, super_admin (uniquement via les permissions d'écriture de la fiche BP-SA1-002)
 - Rôles validateurs : selon la fiche BP-SA1-002, section D/J (validateur = rôle disposant de la permission de validation dans le circuit CIRC-01)
-- Écran principal : `/platform/prospects`, `/platform/prospects/[id]`, `/platform/agreements`, `/platform/agreements/[id]`, `/platform/subscriptions`, `/platform/subscriptions/[id]`, `/platform/offers`, `/platform/offers/[id]`, `/platform/settings`, `/platform/schools`, `/platform/schools/[id]`, `/platform/schools/[id]`, `/platform/schools/[id]`, `/platform/schools/[id]`, `/platform/schools/[id]`, `/platform/schools/create`, `/platform/schools/create/wizard`, `/platform/schools/[id]/modules`, `/school/catalog`, `/school/settings/branding` — fiche(s) A–K : BP-SA1-002, BP-SA1-003, BP-SA1-004, BP-SA1-005, BP-SA1-006, BP-SA1-007, BP-SA1-011, BP-SA1-012, BP-SA1-015, BP-SA2-001, BP-SA2-002, BP-SA2-003, BP-SA2-004, BP-SA2-005, BP-SA2-006, BP-SA2-009, BP-SA2-010, BP-SA2-012, BP-SCH-013, BP-SCH-056
+- Écran principal : `/platform/prospects`, `/platform/prospects/[id]`, `/platform/agreements`, `/platform/agreements/[id]`, `/platform/subscriptions`, `/platform/subscriptions/[id]`, `/platform/plans`, `/platform/plans/[id]`, `/platform/settings`, `/platform/schools`, `/platform/schools/[id]`, `/platform/schools/[id]`, `/platform/schools/[id]`, `/platform/schools/[id]`, `/platform/schools/[id]`, `/platform/schools/create`, `/platform/schools/create/wizard`, `/platform/schools/[id]/modules`, `/school/catalog`, `/school/settings/branding` — fiche(s) A–K : BP-SA1-002, BP-SA1-003, BP-SA1-004, BP-SA1-005, BP-SA1-006, BP-SA1-007, BP-SA1-011, BP-SA1-012, BP-SA1-015, BP-SA2-001, BP-SA2-002, BP-SA2-003, BP-SA2-004, BP-SA2-005, BP-SA2-006, BP-SA2-009, BP-SA2-010, BP-SA2-012, BP-SCH-013, BP-SCH-056
 - Actions : consulter, rechercher/filtrer, créer/modifier si autorisé, valider si prévu au circuit CIRC-01, exporter si autorisé — détail obligatoire par bouton en section D de la fiche BP-SA1-002 ; aucune action hors fiche n'est autorisée.
 - Permissions : voir section J de la fiche BP-SA1-002 (lecture, création, modification, suppression, validation, export selon le rôle) ; refus serveur si permission absente.
 - Données : `memberships / school_roles` — attributs, relations, contraintes et cycle de vie en section 17.
@@ -34919,11 +35698,11 @@ Matrice complète générée depuis la section D de chaque fiche A–K (source d
 | BP-SA2-007-D01 | BP-SA2-007 (`/platform/schools/[id]?tab=billing`) | Voir l'abonnement | `super_admin` | `super_admin` | FIN-INV | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SA2-007 §D |
 | BP-SA2-007-D02 | BP-SA2-007 (`/platform/schools/[id]?tab=billing`) | Voir | `super_admin` | `super_admin` | FIN-INV | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SA2-007 §D |
 | BP-SA2-008-D01 | BP-SA2-008 (`/platform/schools/[id]?tab=support`) | Voir | `super_admin` | `super_admin` | SEC-AUD | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SA2-008 §D |
-| BP-SA2-009-D01 | BP-SA2-009 (`/platform/schools/new`) | Créer l'école | `super_admin` | `super_admin` | GOV-EST | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SA2-009 §D |
-| BP-SA2-009-D02 | BP-SA2-009 (`/platform/schools/new`) | Annuler | `super_admin` | `super_admin` | GOV-EST | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SA2-009 §D |
-| BP-SA2-010-D01 | BP-SA2-010 (`/platform/schools/wizard`) | Suivant → | `super_admin` | `super_admin` | GOV-EST | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SA2-010 §D |
-| BP-SA2-010-D02 | BP-SA2-010 (`/platform/schools/wizard`) | ← Précédent | `super_admin` | `super_admin` | GOV-EST | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SA2-010 §D |
-| BP-SA2-010-D03 | BP-SA2-010 (`/platform/schools/wizard`) | Finaliser la création | `super_admin` | `super_admin` | GOV-EST | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SA2-010 §D |
+| BP-SA2-009-D01 | BP-SA2-009 (`/platform/schools/create`) | Créer l'école | `super_admin` | `super_admin` | GOV-EST | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SA2-009 §D |
+| BP-SA2-009-D02 | BP-SA2-009 (`/platform/schools/create`) | Annuler | `super_admin` | `super_admin` | GOV-EST | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SA2-009 §D |
+| BP-SA2-010-D01 | BP-SA2-010 (`/platform/schools/create/wizard`) | Suivant → | `super_admin` | `super_admin` | GOV-EST | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SA2-010 §D |
+| BP-SA2-010-D02 | BP-SA2-010 (`/platform/schools/create/wizard`) | ← Précédent | `super_admin` | `super_admin` | GOV-EST | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SA2-010 §D |
+| BP-SA2-010-D03 | BP-SA2-010 (`/platform/schools/create/wizard`) | Finaliser la création | `super_admin` | `super_admin` | GOV-EST | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SA2-010 §D |
 | BP-SA2-011-D01 | BP-SA2-011 (`/platform/schools/[id]/invite`) | Envoyer l'invitation | `super_admin` | `super_admin` | SEC-IAM | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SA2-011 §D |
 | BP-SA2-012-D01 | BP-SA2-012 (`/platform/schools/[id]/modules`) | Enregistrer | `super_admin` | `super_admin` | GOV-EST | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SA2-012 §D |
 | BP-SCH-004-D01 | BP-SCH-004 (`/school/academics/programs`) | + Ajouter au programme | `pedagogic_director`, `director`, `owner` | `pedagogic_director` | PED-CUR | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SCH-004 §D |
@@ -34974,7 +35753,7 @@ Matrice complète générée depuis la section D de chaque fiche A–K (source d
 | BP-SCH-032-D01 | BP-SCH-032 (`/school/governance/memberships`) | + Inviter membre | `owner`, `director` | `owner` | GOV-ORG | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SCH-032 §D |
 | BP-SCH-032-D02 | BP-SCH-032 (`/school/governance/memberships`) | Responsab. | `owner` | `owner` | GOV-ORG | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SCH-032 §D |
 | BP-SCH-032-D03 | BP-SCH-032 (`/school/governance/memberships`) | Suspendre / Activer | `owner`, `director` | `owner` | GOV-ORG | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SCH-032 §D |
-| BP-SCH-033-D01 | BP-SCH-033 (`/school/governance/organization`) | Enregistrer | `owner`, `director` | `owner` | GOV-ORG | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SCH-033 §D |
+| BP-SCH-033-D01 | BP-SCH-033 (`/school/governance/org`) | Enregistrer | `owner`, `director` | `owner` | GOV-ORG | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SCH-033 §D |
 | BP-SCH-034-D01 | BP-SCH-034 (`/school/governance/permissions`) | Enregistrer | `owner` | `owner` | GOV-NOM | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SCH-034 §D |
 | BP-SCH-034-D02 | BP-SCH-034 (`/school/governance/permissions`) | Révoquer tout | `owner` | `owner` | GOV-NOM | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SCH-034 §D |
 | BP-SCH-035-D01 | BP-SCH-035 (`/school/governance/privacy`) | Enregistrer | `owner`, `director` | `owner` | SEC-PRV | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SCH-035 §D |
@@ -34995,7 +35774,7 @@ Matrice complète générée depuis la section D de chaque fiche A–K (source d
 | BP-SCH-049-D01 | BP-SCH-049 (`/school/logistics/activities`) | + Nouvelle activité | `owner`, `director`, `school_admin`, `staff` | `owner` | LOG-ACT | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SCH-049 §D |
 | BP-SCH-050-D01 | BP-SCH-050 (`/school/logistics/canteen`) | + Nouveau menu | `owner`, `director`, `canteen_manager` | `owner` | LOG-CAN | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SCH-050 §D |
 | BP-SCH-051-D01 | BP-SCH-051 (`/school/logistics/facilities`) | + Nouvelle salle | `owner`, `director`, `school_admin` | `owner` | LOG-FAC | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SCH-051 §D |
-| BP-SCH-052-D01 | BP-SCH-052 (`/school/logistics/health`) | + Nouvelle visite | `owner`, `director`, `nurse` | `owner` | LOG-HLT | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SCH-052 §D |
+| BP-SCH-052-D01 | BP-SCH-052 (`/school/logistics/infirmary`) | + Nouvelle visite | `owner`, `director`, `nurse` | `owner` | LOG-HLT | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SCH-052 §D |
 | BP-SCH-053-D01 | BP-SCH-053 (`/school/logistics/library`) | + Nouvel emprunt | `owner`, `director`, `librarian` | `owner` | LOG-LIB | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SCH-053 §D |
 | BP-SCH-054-D01 | BP-SCH-054 (`/school/logistics/transport`) | + Nouveau circuit | `owner`, `director`, `transport_manager` | `owner` | LOG-TRN | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SCH-054 §D |
 | BP-SCH-055-D01 | BP-SCH-055 (`/school/massar`) | Importer | `school_admin`, `director` | `school_admin` | DOC-MSS | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SCH-055 §D |
@@ -35008,7 +35787,7 @@ Matrice complète générée depuis la section D de chaque fiche A–K (source d
 | BP-SCH-059-D01 | BP-SCH-059 (`/school/workspace`) | + Ajouter rappel | `owner`, `director`, `school_admin`, `staff` | `owner` | GOV-TSK | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SCH-059 §D |
 | BP-SCH-060-D01 | BP-SCH-060 (`/school/year-transition`) | Exécuter la transition | `director`, `owner` | `director` | PED-CLS | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-SCH-060 §D |
 | BP-PRT-001-D01 | BP-PRT-001 (`/portal/teacher`) | Faire l'appel | `teacher` | `teacher` | PIL-DAS | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-PRT-001 §D |
-| BP-PRT-002-D01 | BP-PRT-002 (`/portal/teacher/classes`) | Voir élèves | `teacher` | `teacher` | PED-CLS | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-PRT-002 §D |
+| BP-PRT-002-D01 | BP-PRT-002 (`/portal/teacher/agenda`) | Voir élèves | `teacher` | `teacher` | PED-CLS | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-PRT-002 §D |
 | BP-PRT-003-D01 | BP-PRT-003 (`/portal/teacher/agenda`) | Exporter PDF | `teacher` | `teacher` | PED-TIM | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-PRT-003 §D |
 | BP-PRT-004-D01 | BP-PRT-004 (`/portal/teacher/attendance`) | Valider l'appel | `teacher` | `teacher` | PED-ATT | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-PRT-004 §D |
 | BP-PRT-005-D01 | BP-PRT-005 (`/portal/teacher/homework`) | + Nouveau devoir | `teacher` | `teacher` | PED-HOM | RLS du périmètre (école/groupe/enfant/classe) | Refus serveur explicite, aucune écriture | Fiche BP-PRT-005 §D |
@@ -36294,7 +37073,7 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 | Étape | Acteur | Page | Action | Donnée | Résultat |
 |-------|--------|------|--------|--------|----------|
 | 1 | Owner/Director | `/school/logistics/canteen` | Créer menu | Date, plats, régimes | Menu créé |
-| 2 | Parent | `/portal/parent/canteen` | Réserver repas | Enfant, menu, date | Réservation créée |
+| 2 | Parent | `/portal/parent/cantine` | Réserver repas | Enfant, menu, date | Réservation créée |
 | 3 | Canteen Manager | `/school/logistics/canteen` | Pointer consommation | Enfant, menu, date | Consommation pointée |
 | 4 | Canteen Manager | `/school/logistics/canteen` | Facturer | Consommation, montants | Facture générée |
 
@@ -37725,7 +38504,7 @@ La matrice complète ci-dessous est maintenue **dans ce document** (aucun fichie
 | GOV-APR-03 | Séparation des tâches | BP-SCH-034 | /school/governance/permissions | director, owner, school_admin | BP-SCH-034-FORM-001 | BP-SCH-034 §D | Fiche §J de BP-SCH-034 | memberships / school_roles | CIRC-20 | BP-SCH-034 K1–K5 |
 | GOV-APR-04 | Seuils et exceptions | BP-SCH-028 | /school/governance/approvals | director, owner, school_admin | BP-SCH-028-FORM-001 | BP-SCH-028 §D | Fiche §J de BP-SCH-028 | memberships / school_roles | CIRC-20 | BP-SCH-028 K1–K5 |
 | GOV-APR-05 | Demandes en attente | BP-SCH-028 | /school/governance/approvals | director, owner, school_admin | BP-SCH-028-FORM-001 | BP-SCH-028 §D | Fiche §J de BP-SCH-028 | memberships / school_roles | CIRC-20 | BP-SCH-028 K1–K5 |
-| GOV-EST-01 | Fiche école et identité visuelle | BP-SA1-002, BP-SA1-003, BP-SA1-004, BP-SA1-005, BP-SA1-006, BP-SA1-007, BP-SA1-011, BP-SA1-012, BP-SA1-015, BP-SA2-001, BP-SA2-002, BP-SA2-003, BP-SA2-004, BP-SA2-005, BP-SA2-006, BP-SA2-009, BP-SA2-010, BP-SA2-012, BP-SCH-013, BP-SCH-056 | /platform/prospects, /platform/prospects/[id], /platform/agreements, /platform/agreements/[id], /platform/subscriptions, /platform/subscriptions/[id], /platform/offers, /platform/offers/[id], /platform/settings, /platform/schools, /platform/schools/[id], /platform/schools/[id], /platform/schools/[id], /platform/schools/[id], /platform/schools/[id], /platform/schools/create, /platform/schools/create/wizard, /platform/schools/[id]/modules, /school/catalog, /school/settings/branding | director, owner, school_admin, super_admin | BP-SA1-002-FORM-001, BP-SA1-003-FORM-001, BP-SA1-004-FORM-001, BP-SA1-005-FORM-001, BP-SA1-006-FORM-001, BP-SA1-007-FORM-001, BP-SA1-011-FORM-001, BP-SA1-012-FORM-001, BP-SA1-015-FORM-001, BP-SA2-001-FORM-001, BP-SA2-002-FORM-001, BP-SA2-003-FORM-001, BP-SA2-004-FORM-001, BP-SA2-005-FORM-001, BP-SA2-006-FORM-001, BP-SA2-009-FORM-001, BP-SA2-010-FORM-001, BP-SA2-012-FORM-001, BP-SCH-013-FORM-001, BP-SCH-056-FORM-001 | BP-SA1-002 §D, BP-SA1-003 §D, BP-SA1-004 §D, BP-SA1-005 §D, BP-SA1-006 §D, BP-SA1-007 §D, BP-SA1-011 §D, BP-SA1-012 §D, BP-SA1-015 §D, BP-SA2-001 §D, BP-SA2-002 §D, BP-SA2-003 §D, BP-SA2-004 §D, BP-SA2-005 §D, BP-SA2-006 §D, BP-SA2-009 §D, BP-SA2-010 §D, BP-SA2-012 §D, BP-SCH-013 §D, BP-SCH-056 §D | Fiche §J de BP-SA1-002, BP-SA1-003, BP-SA1-004, BP-SA1-005, BP-SA1-006, BP-SA1-007, BP-SA1-011, BP-SA1-012, BP-SA1-015, BP-SA2-001, BP-SA2-002, BP-SA2-003, BP-SA2-004, BP-SA2-005, BP-SA2-006, BP-SA2-009, BP-SA2-010, BP-SA2-012, BP-SCH-013, BP-SCH-056 | memberships / school_roles | CIRC-01 | BP-SA1-002 K1–K5, BP-SA1-003 K1–K5, BP-SA1-004 K1–K5, BP-SA1-005 K1–K5, BP-SA1-006 K1–K5, BP-SA1-007 K1–K5, BP-SA1-011 K1–K5, BP-SA1-012 K1–K5, BP-SA1-015 K1–K5, BP-SA2-001 K1–K5, BP-SA2-002 K1–K5, BP-SA2-003 K1–K5, BP-SA2-004 K1–K5, BP-SA2-005 K1–K5, BP-SA2-006 K1–K5, BP-SA2-009 K1–K5, BP-SA2-010 K1–K5, BP-SA2-012 K1–K5, BP-SCH-013 K1–K5, BP-SCH-056 K1–K5 |
+| GOV-EST-01 | Fiche école et identité visuelle | BP-SA1-002, BP-SA1-003, BP-SA1-004, BP-SA1-005, BP-SA1-006, BP-SA1-007, BP-SA1-011, BP-SA1-012, BP-SA1-015, BP-SA2-001, BP-SA2-002, BP-SA2-003, BP-SA2-004, BP-SA2-005, BP-SA2-006, BP-SA2-009, BP-SA2-010, BP-SA2-012, BP-SCH-013, BP-SCH-056 | /platform/prospects, /platform/prospects/[id], /platform/agreements, /platform/agreements/[id], /platform/subscriptions, /platform/subscriptions/[id], /platform/plans, /platform/plans/[id], /platform/settings, /platform/schools, /platform/schools/[id], /platform/schools/[id], /platform/schools/[id], /platform/schools/[id], /platform/schools/[id], /platform/schools/create, /platform/schools/create/wizard, /platform/schools/[id]/modules, /school/catalog, /school/settings/branding | director, owner, school_admin, super_admin | BP-SA1-002-FORM-001, BP-SA1-003-FORM-001, BP-SA1-004-FORM-001, BP-SA1-005-FORM-001, BP-SA1-006-FORM-001, BP-SA1-007-FORM-001, BP-SA1-011-FORM-001, BP-SA1-012-FORM-001, BP-SA1-015-FORM-001, BP-SA2-001-FORM-001, BP-SA2-002-FORM-001, BP-SA2-003-FORM-001, BP-SA2-004-FORM-001, BP-SA2-005-FORM-001, BP-SA2-006-FORM-001, BP-SA2-009-FORM-001, BP-SA2-010-FORM-001, BP-SA2-012-FORM-001, BP-SCH-013-FORM-001, BP-SCH-056-FORM-001 | BP-SA1-002 §D, BP-SA1-003 §D, BP-SA1-004 §D, BP-SA1-005 §D, BP-SA1-006 §D, BP-SA1-007 §D, BP-SA1-011 §D, BP-SA1-012 §D, BP-SA1-015 §D, BP-SA2-001 §D, BP-SA2-002 §D, BP-SA2-003 §D, BP-SA2-004 §D, BP-SA2-005 §D, BP-SA2-006 §D, BP-SA2-009 §D, BP-SA2-010 §D, BP-SA2-012 §D, BP-SCH-013 §D, BP-SCH-056 §D | Fiche §J de BP-SA1-002, BP-SA1-003, BP-SA1-004, BP-SA1-005, BP-SA1-006, BP-SA1-007, BP-SA1-011, BP-SA1-012, BP-SA1-015, BP-SA2-001, BP-SA2-002, BP-SA2-003, BP-SA2-004, BP-SA2-005, BP-SA2-006, BP-SA2-009, BP-SA2-010, BP-SA2-012, BP-SCH-013, BP-SCH-056 | memberships / school_roles | CIRC-01 | BP-SA1-002 K1–K5, BP-SA1-003 K1–K5, BP-SA1-004 K1–K5, BP-SA1-005 K1–K5, BP-SA1-006 K1–K5, BP-SA1-007 K1–K5, BP-SA1-011 K1–K5, BP-SA1-012 K1–K5, BP-SA1-015 K1–K5, BP-SA2-001 K1–K5, BP-SA2-002 K1–K5, BP-SA2-003 K1–K5, BP-SA2-004 K1–K5, BP-SA2-005 K1–K5, BP-SA2-006 K1–K5, BP-SA2-009 K1–K5, BP-SA2-010 K1–K5, BP-SA2-012 K1–K5, BP-SCH-013 K1–K5, BP-SCH-056 K1–K5 |
 | GOV-EST-02 | Sites et bâtiments | BP-SCH-051 | /school/logistics/facilities | director, owner, school_admin | BP-SCH-051-FORM-001 | BP-SCH-051 §D | Fiche §J de BP-SCH-051 | memberships / school_roles | CIRC-01 | BP-SCH-051 K1–K5 |
 | GOV-EST-03 | Cycles et niveaux | BP-SCH-008 | /school/academics/years | director, owner, pedagogic_director, school_admin | BP-SCH-008-FORM-001 | BP-SCH-008 §D | Fiche §J de BP-SCH-008 | memberships / school_roles | CIRC-01 | BP-SCH-008 K1–K5 |
 | GOV-EST-04 | Calendrier et années scolaires | BP-SCH-060 | /school/year-transition | director, owner, school_admin | BP-SCH-060-FORM-001 | BP-SCH-060 §D | Fiche §J de BP-SCH-060 | memberships / school_roles | CIRC-01 | BP-SCH-060 K1–K5 |
@@ -37858,7 +38637,7 @@ La matrice complète ci-dessous est maintenue **dans ce document** (aucun fichie
 | COM-SRV-02 | Campagnes et ciblage | BP-SCH-014 (hôte provisoire — écran dédié à créer en phase 02) | /school/communication | `owner`, `director`, `communication` | BP-SCH-014-FORM-001 | BP-SCH-014 §D | Fiche §J de BP-SCH-014 | messages / notifications | CIRC-13 | BP-SCH-014 K1–K5 |
 | COM-SRV-03 | Résultats agrégés | BP-SCH-014 | /school/communication | admissions, communication, director, hr, owner, school_admin, secretary, teacher | BP-SCH-014-FORM-001 | BP-SCH-014 §D | Fiche §J de BP-SCH-014 | messages / notifications | CIRC-13 | BP-SCH-014 K1–K5 |
 | COM-SRV-04 | Anonymisation | BP-SCH-014 (hôte provisoire — écran dédié à créer en phase 02) | /school/communication | `owner`, `director`, `communication` | BP-SCH-014-FORM-001 | BP-SCH-014 §D | Fiche §J de BP-SCH-014 | messages / notifications | CIRC-13 | BP-SCH-014 K1–K5 |
-| LOG-CAN-01 | Menus et régimes | BP-SCH-050, BP-PAR-012, BP-STU-014 | /school/logistics/canteen, /portal/parent/canteen, /portal/student/canteen | canteen_manager, director, owner, parent, school_admin, student | BP-SCH-050-FORM-001, BP-PAR-012-FORM-001, BP-STU-014-FORM-001 | BP-SCH-050 §D, BP-PAR-012 §D, BP-STU-014 §D | Fiche §J de BP-SCH-050, BP-PAR-012, BP-STU-014 | logistics (détail en 17.2.17+) | CIRC-17 | BP-SCH-050 K1–K5, BP-PAR-012 K1–K5, BP-STU-014 K1–K5 |
+| LOG-CAN-01 | Menus et régimes | BP-SCH-050, BP-PAR-012, BP-STU-014 | /school/logistics/canteen, /portal/parent/cantine, /portal/student/canteen | canteen_manager, director, owner, parent, school_admin, student | BP-SCH-050-FORM-001, BP-PAR-012-FORM-001, BP-STU-014-FORM-001 | BP-SCH-050 §D, BP-PAR-012 §D, BP-STU-014 §D | Fiche §J de BP-SCH-050, BP-PAR-012, BP-STU-014 | logistics (détail en 17.2.17+) | CIRC-17 | BP-SCH-050 K1–K5, BP-PAR-012 K1–K5, BP-STU-014 K1–K5 |
 | LOG-CAN-02 | Réservations de repas | BP-SCH-050 | /school/logistics/canteen | canteen_manager, director, owner, school_admin | BP-SCH-050-FORM-001 | BP-SCH-050 §D | Fiche §J de BP-SCH-050 | logistics (détail en 17.2.17+) | CIRC-17 | BP-SCH-050 K1–K5 |
 | LOG-CAN-03 | Pointage de consommation | BP-SCH-050 | /school/logistics/canteen | canteen_manager, director, owner, school_admin | BP-SCH-050-FORM-001 | BP-SCH-050 §D | Fiche §J de BP-SCH-050 | logistics (détail en 17.2.17+) | CIRC-17 | BP-SCH-050 K1–K5 |
 | LOG-CAN-04 | Facturation cantine | BP-SCH-050 | /school/logistics/canteen | canteen_manager, director, owner, school_admin | BP-SCH-050-FORM-001 | BP-SCH-050 §D | Fiche §J de BP-SCH-050 | logistics (détail en 17.2.17+) | CIRC-17 | BP-SCH-050 K1–K5 |
