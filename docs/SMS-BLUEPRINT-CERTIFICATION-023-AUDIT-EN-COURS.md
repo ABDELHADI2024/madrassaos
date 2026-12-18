@@ -3,9 +3,9 @@
 **État :** audit documentaire intermédiaire, non certificat  
 **Dépôt :** `ABDELHADI2024/madrassaos`  
 **PR de travail :** #40 — `docs/sms-blueprint-certification-022` vers `main`  
-**SHA de tête observé avant ce rapport :** `fcf7318c05d769163413e2a0431453119ca6903f`  
+**SHA de tête observé avant ce rapport :** `59a9e9e44f8f8a0e5cb2b501a6e145b74e277ff1`  
 **Fichier maître contrôlé :** `docs/MADRASSAOS-MASTER-BLUEPRINT.md`  
-**SHA du blob maître contrôlé :** `39e434ce4d377ddfa1c48211cc87ccfbc3744077`  
+**SHA du blob maître contrôlé :** `31f3987f48e858522f70a595ee95658d60b6b1ac`  
 **Rapport 022 contrôlé :** `docs/SMS-BLUEPRINT-CERTIFICATION-ABSOLUTE-022.md`, blob `fadf4f209612dc650a0a9ec73324937de880a36b`
 
 ## Portée et méthode
@@ -28,86 +28,63 @@ La liste canonique des rôles est R01–R27 dans §04. Le modèle des 40 section
 
 ## B05 — Résultats du contrôle et corrections appliquées
 
-La matrice de contrôle contient 1 080 lignes uniques : 27 rôles × 40 sections. Le contrôle structurel confirme que les 40 titres sont présents dans chacune des fiches.
+La matrice CSV contient 1 080 lignes uniques (27 rôles × 40 sections). Les 1 080 titres de section existent dans le fichier maître : **PASS structurel**. Le contrôle du contenu donne l’état suivant :
 
-Les 46 constats initiaux ciblés ont été corrigés dans le fichier maître, puis vérifiés dans le contenu publié :
-
-| Groupe de constats | Nombre | Correction vérifiée |
+| Statut du contenu | Nombre | Détail |
 |---|---:|---|
-| R03, sections 23–30 | 8 | Les résumés, KPI, graphiques, tableaux, calendrier, alertes et wireframes sont renseignés pour le directeur du groupe avec son périmètre de lecture seule. |
-| Wireframes mobiles des 26 autres rôles | 26 | Gabarits remplacés par des wireframes mobiles alimentés par les KPI, actions et listes déjà définis dans les fiches correspondantes. |
-| Responsabilités supplémentaires, sections 10 de R11–R18 et R22–R25 | 12 | Formulation alignée sur la règle canonique §01.16 : attribution par le propriétaire de l’établissement. |
+| PASS | 153 | 46 corrections ciblées revérifiées, 81 comparaisons d’identité/nom/espace et 26 routes conformes au résumé §04 |
+| FAIL | 1 | R13 §16 : deux routes d’atterrissage différentes dans le résumé §04 et la fiche du rôle |
+| NOT TESTED | 926 | Contenu non examiné, donc non certifié |
 
-**État de la matrice après correction :** 1 080 titres structurels PASS ; parmi les contrôles de contenu, 46 PASS revérifiés, 1 034 NOT TESTED, 0 FAIL sur les 46 contrôles corrigés. Les 1 034 autres sections ne sont pas certifiées.
+Les 46 corrections ciblées comprennent 8 sections R03 (23–30), 26 wireframes mobiles et 12 sections de responsabilités supplémentaires. Elles ont été revérifiées sur la version publiée du fichier maître. Aucun changement métier n’a été inventé.
 
-**Preuves de version :**
-- Commit de correction du fichier maître : `bf719375b05b62e9d5dd1e9e8697b32ea28d6f82`.
-- Blob du fichier maître publié : `31f3987f48e858522f70a595ee95658d60b6b1ac`.
-- SHA-256 recalculé sur le checkout du blob GitHub publié : `b8cdb25fc431ea2c7c2906038036d1a4f5ae681994a9a64f33cb036f3a933e8e`. Le hash préliminaire calculé avant relecture du blob distant a été écarté.
-- Validations documentaires exécutées : 27 fiches détectées ; 40 sections chacune ; 27 wireframes mobiles présents et distincts ; aucun gabarit « KPI 1 (métier) / Action rapide principale / Liste prioritaire du rôle » restant ; aucun renvoi « Identique/Même que le propriétaire » restant en R03 §§23–30 ; 12 formulations §10 vérifiées ; `git diff --check` PASS.
-- Matrice : `docs/lot-05/B05-MATRICE-AUDIT-ROLES-023.csv`, 1 080 lignes de données, 46 lignes PASS corrigées, 1 034 NOT TESTED.
+**Anomalie R13 à arbitrer :** le tableau résumé §04 indique `/school/workspace`, tandis que la fiche R13 §16 indique `/school/governance`. Les deux valeurs sont conservées en l’état. La route correcte n’a pas été choisie par l’audit. L’ID de constat est `B05-R13-S16`.
 
-Ces contrôles documentaires ne remplacent pas une revue métier complète des 1 080 sections.
+Preuves du fichier maître et de la matrice :
 
-### Point ouvert de traçabilité des permissions B05
+- Correction du fichier maître : commit `bf719375b05b62e9d5dd1e9e8697b32ea28d6f82`, blob `31f3987f48e858522f70a595ee95658d60b6b1ac`.
+- SHA-256 du contenu du fichier maître publié : `b8cdb25fc431ea2c7c2906038036d1a4f5ae681994a9a64f33cb036f3a933e8e`.
+- Vérifications structurelles locales : 27 fiches, 40 titres par fiche, 27 wireframes mobiles distincts, aucun gabarit mobile générique signalé dans ce contrôle, aucun renvoi « Identique/Même que le propriétaire » en R03 §§23–30 ; `git diff --check` PASS.
+- La matrice indique explicitement le contrôle exécuté par ligne ; les états NOT TESTED ne sont pas assimilés à PASS.
 
-Le §38 de chacune des 27 fiches a été comparé mécaniquement au tableau d’actions §14.7. Cette comparaison ne permet pas encore de conclure à une erreur d’autorisation, car §14.7 ne couvre que les actions de ses écrans et §38 peut inclure des permissions plus larges ou des jokers. Elle révèle néanmoins un point à examiner avant PASS : 17 fiches utilisent une notation regroupée telle que `school.classes.read/write`, tandis que les codes de §14.7 sont énumérés action par action. Après expansion mécanique des suffixes slash, seuls 87 des 288 jetons de permission de §38 correspondaient textuellement aux codes de la matrice §14.7 ; les autres nécessitent une réconciliation de couverture, de portée ou de nomenclature. Ce résultat est classé **NOT TESTED / traçabilité à réconcilier**, pas FAIL automatique. Aucun code n’a été renommé par supposition.
+### Traçabilité des permissions
 
-## B04 — Recalcul indépendant du registre source
+La comparaison mécanique du §38 des rôles avec la matrice d’actions §14.7 reste **NOT TESTED**. Dix-sept fiches emploient des notations groupées avec slash. Après expansion mécanique, 87 des 288 jetons comparés correspondent textuellement à un code §14.7 ; les 201 autres nécessitent une réconciliation de portée, de couverture ou de nomenclature. Ce résultat n’établit pas à lui seul une erreur d’autorisation. Aucun code de permission n’a été renommé par supposition.
 
-Le registre 35.7 du fichier maître a été recalculé directement, en comptant ses lignes de données entre le titre 35.7 et la section 36 :
+## B04 — Contrôle du registre 35.7
 
-- 4 380 lignes de contrôle ;
-- 146 identifiants d’écran distincts ;
-- 30 identifiants de contrôle distincts ;
-- verdicts enregistrés dans la colonne du registre : 4 380 PASS, 0 FAIL.
+Le comptage indépendant du tableau publié §35.7 donne 4 380 lignes, 146 identifiants d’écran et 30 identifiants de contrôle. La colonne de verdict contient **4 380 PASS et 0 FAIL enregistrés**. §37.3 reprend également ces nombres.
 
-La section 37.3 du même fichier déclare également 4 380 contrôles PASS et 0 FAIL applicables. Le rapport 022, lui, annonce 4 257 PASS et 123 FAIL dans son résumé B04/final : cette affirmation ne correspond pas au registre 35.7 publié. Le chiffre 123 FAIL n’est donc pas soutenu par les lignes du registre source.
+Le rapport 022 affirme ailleurs 4 257 PASS et 123 FAIL ; ces nombres ne correspondent pas aux lignes du registre publié. Ils ne doivent pas être présentés comme un résultat recalculé.
 
-La colonne de preuve de §35.7 contient toutefois des formulations génériques telles que « contrôle C01 vérifié par script » et « Script reproductible §35.7 ». Aucun script de certification B04 correspondant n’a été trouvé dans les fichiers suivis du dépôt lors de cette vérification. Les lignes déclarent PASS, mais le script, les sorties d’exécution et les éléments probants par contrôle ne sont pas fournis. **Verdict indépendant B04 : NOT TESTED sur le fond.** Les 4 380 PASS sont des valeurs enregistrées, pas des réussites reproduites ou certifiées par cet audit.
+Les preuves associées aux lignes sont génériques et aucun script reproductible correspondant n’a été trouvé parmi les fichiers suivis du dépôt lors de cet audit. Le verdict indépendant sur le fond est donc **NOT TESTED** : 4 380 est le nombre de verdicts inscrits, et non 4 380 contrôles exécutés de nouveau et certifiés ici.
 
-### Autres incohérences documentaires confirmées
+## Autres points non résolus
 
-1. Le rapport 022 affirme dans Q05 « 4 257 PASS et 0 FAIL », mais son B04 et son verdict final disent « 4 257 PASS, 123 FAIL ».
-2. La table des chantiers du rapport 022 marque B04 « 0 FAIL / CLOS », en contradiction avec son propre verdict final.
-3. Le rapport 022 parle de 12 matrices de traçabilité, mais n’en énumère que 10 dans cette liste.
-4. Les métadonnées du fichier maître le rattachent à `docs/sms-blueprint-001` / PR #38, alors qu’il est contrôlé ici à la branche de la PR #40. Le décalage de métadonnées reste à clarifier.
-5. §02 décrit quatre espaces canoniques tout en énumérant séparément deux interfaces Super Admin et trois portails. La taxonomie exacte espaces/interfaces/portails reste à réconcilier sans décision inventée.
+1. Le rapport 022 se contredit sur les nombres PASS/FAIL ; son statut final historique ne prouve pas B04.
+2. Il annonce 12 matrices de traçabilité, mais sa liste n’en énumère que 10.
+3. Les métadonnées du fichier maître renvoient encore à la mission/PR #38, tandis que la présente revue concerne la PR #40.
+4. §02 présente quatre espaces canoniques et énumère aussi deux interfaces Super Admin et trois portails. Cette taxonomie doit être clarifiée sans décision inventée.
+5. La matrice des permissions §14.7 et les permissions de §38 restent à réconcilier.
+6. B06 (parcours métier, circuits, modules, pôles, espaces et matrices) n’est pas certifié par le présent audit.
+7. Aucun contre-audit indépendant par un expert métier et un architecte logiciel n’est établi par les preuves examinées.
+
+## État de la PR et de la CI
+
+La PR #40 est ouverte et non fusionnée. Son HEAD observé pour cette révision est `59a9e9e44f8f8a0e5cb2b501a6e145b74e277ff1`. L’état CI doit être vérifié à nouveau sur le HEAD après publication de ce rapport ; aucun statut antérieur ne vaut preuve pour le nouveau commit.
 
 ## Travail restant
 
-1. Examiner le contenu métier et les références des 1 034 paires rôle × section encore NOT TESTED.
-2. Produire ou retrouver le script B04, le rendre vérifiable, l’exécuter sur le fichier maître et joindre les preuves spécifiques. Le registre actuellement publié inscrit 4 380 PASS, mais son fond n’est pas vérifié. Corriger le rapport 022 : ses 123 FAIL contredisent les lignes source.
-3. Vérifier dans la source canonique si 10 ou 12 matrices sont exigées ; la liste du rapport en énumère 10.
-4. Réconcilier la taxonomie « quatre espaces » avec les lignes séparées de §02 (interfaces Super Admin et portails), sans inventer de décision métier.
-5. Réaliser B06 : parcours métier, circuits, modules, pôles, espaces et matrices complètes.
-6. Obtenir les contre-audits réellement indépendants requis. Aucun expert externe n’est déclaré comme ayant validé ce travail.
-7. Maintenir le verdict NO GO tant qu’une condition obligatoire demeure ouverte. Ne pas fusionner la PR #40 sur la base de ce rapport intermédiaire.
+- Examiner les 926 sections rôle × section encore NOT TESTED.
+- Arbitrer la route R13 §16 avec la source métier compétente, puis corriger et revérifier la source retenue.
+- Fournir et exécuter le script B04 avec ses preuves reproductibles par contrôle.
+- Réconcilier la couverture et la nomenclature des permissions.
+- Clarifier le nombre de matrices exigées et la taxonomie des espaces/interfaces/portails.
+- Réaliser et documenter B06 et les deux contre-audits indépendants.
+- Vérifier tous les contrôles CI sur le nouveau HEAD avant toute décision de clôture.
 
 ## Verdict
 
-**NO GO — certification à 100 % non acquise.**
+**NO GO — certification à 100 % non acquise.** B05 reste incomplet (153 PASS, 1 FAIL, 926 NOT TESTED au niveau contenu). B04 est NOT TESTED sur le fond malgré 4 380 PASS inscrits. B06, les arbitrages documentaires et les contre-audits restent ouverts. La PR #40 demeure non fusionnée.
 
-Les 46 corrections ciblées de B05 sont publiées et vérifiées. Le contrôle de contenu de 1 034 autres paires rôle × section reste NOT TESTED. B04 reste à recalculer ; B06 et les contre-audits indépendants restent ouverts ; des incohérences du rapport 022 sur les nombres de FAIL et de matrices subsistent. La CI du SHA courant doit être vérifiée à la fin de la mission.
-
-Aucun arbitrage métier n’a été pris. Aucun code applicatif, Supabase, Vercel ou palette Horizon n’a été modifié.
-
-## Contrôle complémentaire des responsabilités — clôturé
-
-La règle canonique §01.16 stipule : « Le propriétaire attribue des responsabilités de base et supplémentaires à chaque utilisateur ». Les fiches R11–R18 et R22–R25 indiquaient « Configuration par le directeur » en section 10. Cette contradiction a été corrigée dans le fichier maître au commit `bf719375b05b62e9d5dd1e9e8697b32ea28d6f82`; la formulation des 12 fiches indique maintenant que ces responsabilités sont configurées et attribuées par le propriétaire conformément à §01.16, sans élévation automatique de privilèges.
-
-La matrice retient les IDs stables B05-R11-S10, B05-R12-S10, B05-R13-S10, B05-R14-S10, B05-R15-S10, B05-R16-S10, B05-R17-S10, B05-R18-S10, B05-R22-S10, B05-R23-S10, B05-R24-S10 et B05-R25-S10. Ils sont clos PASS après vérification du contenu publié.
-
-## Révision d'audit
-
-Le décompte 41 FAIL / 1 039 NOT TESTED était un état intermédiaire et a été remplacé après la revue complète des sections R03 §§23–30. Puis les 46 constats ciblés ont été corrigés. État actuel de cette matrice : **46 PASS, 1 034 NOT TESTED, 0 FAIL parmi les 46 contrôles corrigés**. B05 demeure incomplet, et ce rapport ne vaut pas certification à 100 %.
-
-
-
-La règle canonique §01.16 du fichier maître stipule : « Le propriétaire attribue des responsabilités de base et supplémentaires à chaque utilisateur ». En revanche, les fiches des rôles R11–R18 et R22–R25 indiquent en section 10 « Configuration par le directeur ». Ces 12 paires rôle × section sont donc consignées en FAIL (IDs B05-R11-S10, B05-R12-S10, B05-R13-S10, B05-R14-S10, B05-R15-S10, B05-R16-S10, B05-R17-S10, B05-R18-S10, B05-R22-S10, B05-R23-S10, B05-R24-S10, B05-R25-S10). Le rapport ne remplace pas le directeur par le propriétaire sans distinction : il documente le conflit contre la règle canonique, qui doit être corrigé dans les fiches et revérifié.
-
-La matrice CSV a été mise à jour après ce constat : 46 paires rôle × section FAIL recensées (34 constats §§23–30 ci-dessus, plus ces 12 conflits), 1 034 paires NOT TESTED pour la qualité du contenu, et 1 080 titres structurellement présents. La séparation structure/contenu reste explicite. Fichier : `docs/lot-05/B05-MATRICE-AUDIT-ROLES-023.csv`.
-
-
-### Révision du décompte B05
-Une vérification plus large de R03 a trouvé des références au propriétaire aussi en sections 26–30. La matrice et les décomptes précédents ont été corrigés : 46 FAIL documentaires recensés au total (34 dans les sections 23–30 et wireframes mobiles, 12 conflits de configuration des responsabilités), 1 034 contenus NOT TESTED. Le total structurel reste 1 080/1 080 titres présents. Cette révision remplace le décompte intermédiaire 41/1 039 de la première version du rapport.
+Aucun code applicatif, aucune base Supabase, aucun déploiement Vercel et aucune couleur Horizon n’ont été modifiés.
