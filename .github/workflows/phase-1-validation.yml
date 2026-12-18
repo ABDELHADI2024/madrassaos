@@ -52,9 +52,11 @@ jobs:
           from collections import Counter
           files = sorted(Path('supabase/migrations').glob('*.sql'))
           counts = Counter(p.name.split('_',1)[0] for p in files)
-          for version, count in counts.items():
-              if count > 1:
-                  print(f'::warning::Historical collision {version}: {count} files')
+          collisions = {version: count for version, count in counts.items() if count > 1}
+          if collisions:
+              details = ', '.join(f'{version}: {count} files' for version, count in sorted(collisions.items()))
+              raise SystemExit(f'Duplicate Supabase migration versions: {details}')
+          print(f'Unique migration versions verified: {len(files)} files')
           required = [
             'supabase/baseline/00_missing_tables_stub.sql',
             'supabase/migrations/20261208120000_p0_webhook_secret_column_acl.sql',
