@@ -5457,14 +5457,13 @@ Ouverture : clic sur « Créer un accord » (D1). Focus sur « Libellé de l'acc
 | K2 | Création d'accord | Super Admin connecté | Clic sur « Créer un accord », remplissage, clic « Créer » | Accord créé, apparaît dans le tableau | Nouvelle ligne dans le tableau, message « Accord créé » | Capture d'écran de la création | PASS si l'accord apparaît dans le tableau | FAIL si erreur de validation |
 | K3 | Export CSV | Super Admin connecté | Clic sur « Exporter CSV » | Fichier CSV téléchargé | Fichier CSV avec les colonnes et données filtrées | Fichier CSV téléchargé | PASS si le fichier contient les données filtrées | FAIL si fichier vide ou mauvaises données |
 | K4 | Accès interdit (non-Super Admin) | Utilisateur avec rôle owner | Accès direct à `/platform/agreements` | Redirection avec message d'erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
-| BP-SA1-004-K05 | Rôle autorisé (super_admin) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/agreements` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA1-004-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA1-004-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA1-004-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA1-004-K5 | Liste des accords commerciaux (détaillé) : action « Créer un accord » disponible pour le rôle autorisé | Déclencher « Créer un accord » (destination ``/platform/agreements/create``) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA1-004-K6 | Liste des accords commerciaux (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA1-004-K7 | Liste des accords commerciaux (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/agreements` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA1-004-K8 | Liste des accords commerciaux (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA1-004-K09 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SA1-005 — Fiche accord (détaillé)
 
 **A — Identité et mission**
@@ -5671,14 +5670,13 @@ Ouverture : clic sur « Modifier » (D1) sur la ligne de l'accord. Focus sur « 
 | K2 | Modification de l'accord | Super Admin connecté | Clic sur « Modifier », changement de statut, clic « Enregistrer » | Accord modifié, fiche rechargée | Statut modifié dans la fiche, message « Accord modifié » | Capture d'écran de la modification | PASS si le statut est modifié | FAIL si erreur de validation |
 | K3 | Suppression de l'accord | Super Admin connecté | Clic sur « Supprimer », clic sur « Confirmer suppression » | Accord supprimé, retour à la liste | Accord absent de la liste, message « Accord supprimé » | Capture d'écran de la suppression | PASS si l'accord n'apparaît plus dans la liste | FAIL si l'accord est toujours présent |
 | K4 | Accès interdit (non-Super Admin) | Utilisateur avec rôle owner | Accès direct à `/platform/agreements/[id]` | Redirection avec message d'erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
-| BP-SA1-005-K05 | Rôle autorisé (super_admin) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/agreements/[id]` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA1-005-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA1-005-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA1-005-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA1-005-K5 | Fiche accord (détaillé) : action « Modifier » disponible pour le rôle autorisé | Déclencher « Modifier » | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA1-005-K6 | Fiche accord (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA1-005-K7 | Fiche accord (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/agreements/[id]` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA1-005-K8 | Fiche accord (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA1-005-K09 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### Espace Super Admin Interface 2 (`/platform/schools`)
 | BP-SA1-006 | Liste des abonnements | `/platform/subscriptions` | super_admin | GOV | GOV-EST-01 | Dashboard → Abonnements |
 | BP-SA1-007 | Fiche abonnement | `/platform/subscriptions/[id]` | super_admin | GOV | GOV-EST-01 | Abonnements → Fiche |
@@ -5894,14 +5892,13 @@ Ouverture : clic sur « Modifier » (D1) sur la ligne de l'abonnement. Focus sur
 | K2 | Modification de l'abonnement | Super Admin connecté | Clic sur « Modifier », changement de statut, clic « Enregistrer » | Abonnement modifié, fiche rechargée | Statut modifié dans la fiche, message « Abonnement modifié » | Capture d'écran de la modification | PASS si le statut est modifié | FAIL si erreur de validation |
 | K3 | Suppression de l'abonnement | Super Admin connecté | Clic sur « Supprimer », clic sur « Confirmer suppression » | Abonnement supprimé, retour à la liste | Abonnement absent de la liste, message « Abonnement supprimé » | Capture d'écran de la suppression | PASS si l'abonnement n'apparaît plus dans la liste | FAIL si l'abonnement est toujours présent |
 | K4 | Accès interdit (non-Super Admin) | Utilisateur avec rôle owner | Accès direct à `/platform/subscriptions/[id]` | Redirection avec message d'erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
-| BP-SA1-007-K05 | Rôle autorisé (super_admin) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/subscriptions/[id]` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA1-007-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA1-007-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA1-007-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA1-007-K5 | Fiche abonnement (détaillé) : action « Modifier » disponible pour le rôle autorisé | Déclencher « Modifier » | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA1-007-K6 | Fiche abonnement (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA1-007-K7 | Fiche abonnement (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/subscriptions/[id]` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA1-007-K8 | Fiche abonnement (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA1-007-K09 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### Espace Super Admin Interface 2 (`/platform/schools`)
 
 **A — Identité et mission**
@@ -6345,14 +6342,13 @@ Ouverture : clic sur « Créer une facture » (D1). Focus sur « Établissement 
 | K2 | Création de facture | Super Admin connecté | Clic sur « Créer une facture », remplissage, clic « Créer » | Facture créée, apparaît dans le tableau | Nouvelle ligne dans le tableau, message « Facture créée » | Capture d'écran de la création | PASS si la facture apparaît dans le tableau | FAIL si erreur de validation |
 | K3 | Export CSV | Super Admin connecté | Clic sur « Exporter CSV » | Fichier CSV téléchargé | Fichier CSV avec les colonnes et données filtrées | Fichier CSV téléchargé | PASS si le fichier contient les données filtrées | FAIL si fichier vide ou mauvaises données |
 | K4 | Accès interdit (non-Super Admin) | Utilisateur avec rôle owner | Accès direct à `/platform/invoices` | Redirection avec message d'erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
-| BP-SA1-008-K05 | Rôle autorisé (super_admin) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/invoices` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA1-008-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA1-008-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA1-008-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA1-008-K5 | Liste des factures SaaS (détaillé) : action « Créer une facture » disponible pour le rôle autorisé | Déclencher « Créer une facture » (destination ``/platform/invoices/create``) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA1-008-K6 | Liste des factures SaaS (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA1-008-K7 | Liste des factures SaaS (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/invoices` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA1-008-K8 | Liste des factures SaaS (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA1-008-K09 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### Espace Super Admin Interface 2 (`/platform/schools`)
 
 **A — Identité et mission**
@@ -6783,14 +6779,13 @@ Ouverture : clic sur « Créer un prospect » (D1) ouvre la modale plein écran 
 | K2 | Création de prospect | Super Admin connecté | Clic sur « Créer un prospect », remplissage, clic « Créer » | Prospect créé, apparaît dans le tableau | Nouvelle ligne dans le tableau, message « Prospect créé » | Capture d'écran de la création | PASS si le prospect apparaît dans le tableau | FAIL si erreur de validation |
 | K3 | Export CSV | Super Admin connecté | Clic sur « Exporter CSV » | Fichier CSV téléchargé | Fichier CSV avec les colonnes et données filtrées | Fichier CSV téléchargé | PASS si le fichier contient les données filtrées | FAIL si fichier vide ou mauvaises données |
 | K4 | Accès interdit (non-Super Admin) | Utilisateur avec rôle owner | Accès direct à `/platform/prospects` | Redirection avec message d'erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
-| BP-SA1-002-K05 | Rôle autorisé (super_admin) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/prospects` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA1-002-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA1-002-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA1-002-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA1-002-K5 | Liste des prospects (détaillé) : action « Créer un prospect » disponible pour le rôle autorisé | Déclencher « Créer un prospect » (destination ``/platform/prospects/create``) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA1-002-K6 | Liste des prospects (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA1-002-K7 | Liste des prospects (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/prospects` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA1-002-K8 | Liste des prospects (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA1-002-K09 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SA1-003 — Fiche prospect (détaillé)
 
 **A — Identité et mission**
@@ -7483,7 +7478,7 @@ Sources : school_groups, group_memberships, group_school_links, schools, enrollm
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre group_owner, group_director, group_pedagogy, group_administration, group_secretary, group_auditor ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-GRP-002-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PED-ADM-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `admissions_applications`** (sous-module PED-ADM-01)
@@ -7558,14 +7553,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-ADM-01 
 | K2 | Voir détail | Utilisateur groupe connecté | Clic sur « Voir détail » (ligne école) | Détail admissions de l'école | Page détail admissions affichée | Capture d'écran du détail | PASS si le détail s'affiche | FAIL si erreur ou refus |
 | K3 | Exporter CSV | Utilisateur groupe connecté | Clic sur « Exporter CSV » | Fichier CSV téléchargé | Fichier CSV avec données filtrées | Fichier CSV téléchargé | PASS si le CSV contient les données | FAIL si fichier vide |
 | K4 | Accès interdit | Utilisateur sans rôle groupe | Accès direct à `/group/admissions` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
-| BP-GRP-002-K05 | Rôle autorisé (group_owner, group_director, group_pedagogy, group_administration, group_secretary, group_auditor) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/group/admissions` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-GRP-002-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-GRP-002-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-GRP-002-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-GRP-002-K09 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-GRP-002-K5 | Admissions groupe (détaillé) : action « Voir détail » disponible pour le rôle autorisé | Déclencher « Voir détail » (destination ``/group/admissions/[school_id]``) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-GRP-002-K6 | Admissions groupe (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-GRP-002-K7 | Admissions groupe (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/group/admissions` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-GRP-002-K8 | Admissions groupe (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-GRP-003 — Communication groupe (détaillé)
 
 **A — Identité et mission**
@@ -7765,14 +7758,13 @@ Ouverture : clic sur « Nouvelle annonce » (D1). Focus sur « Titre de l'annonc
 | K2 | Créer une annonce | Utilisateur avec permission create | Clic sur « Nouvelle annonce », remplissage, « Publier » | Annonce créée, apparaît dans la liste | Nouvelle ligne dans le tableau | Capture d'écran de la création | PASS si l'annonce apparaît | FAIL si erreur de validation |
 | K3 | Voir une annonce | Utilisateur groupe connecté | Clic sur « Voir annonce » | Détail de l'annonce s'affiche | Page détail avec contenu complet | Capture d'écran du détail | PASS si le détail s'affiche | FAIL si erreur 403/404 |
 | K4 | Accès interdit | Utilisateur sans rôle groupe | Accès direct à `/group/communication` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
-| BP-GRP-003-K05 | Rôle autorisé (group_owner, group_director, group_pedagogy, group_administration, group_secretary, group_auditor) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/group/communication` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-GRP-003-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-GRP-003-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-GRP-003-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-GRP-003-K5 | Communication groupe (détaillé) : action « Nouvelle annonce » disponible pour le rôle autorisé | Déclencher « Nouvelle annonce » | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-GRP-003-K6 | Communication groupe (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-GRP-003-K7 | Communication groupe (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/group/communication` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-GRP-003-K8 | Communication groupe (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-GRP-003-K09 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-GRP-004 — Finance groupe (détaillé)
 
 **A — Identité et mission**
@@ -7841,7 +7833,7 @@ Ouverture : clic sur « Nouvelle annonce » (D1). Focus sur « Titre de l'annonc
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre group_owner, group_director, group_finance, group_auditor ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-GRP-004-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« paiement » uniquement si le sous-module FIN-INV-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_invoices`** (sous-module FIN-INV-01)
@@ -7916,14 +7908,12 @@ Action propre éventuelle (« paiement » uniquement si le sous-module FIN-INV-0
 | K2 | Valider écriture | Utilisateur group_finance connecté | Clic sur « Valider », « Confirmer » | Écriture validée, tableau rechargé | Statut de l'écriture passé en validé | Capture d'écran de la validation | PASS si l'écriture est validée | FAIL si erreur de validation |
 | K3 | Exporter CSV | Utilisateur group_finance connecté | Clic sur « Exporter CSV » | Fichier CSV téléchargé | Fichier CSV avec données financières | Fichier CSV téléchargé | PASS si le CSV contient les données | FAIL si fichier vide |
 | K4 | Accès interdit | Utilisateur group_pedagogy | Accès direct à `/group/finance` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
-| BP-GRP-004-K05 | Rôle autorisé (group_owner, group_director, group_finance, group_auditor) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/group/finance` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-GRP-004-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-GRP-004-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-GRP-004-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-GRP-004-K09 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-GRP-004-K5 | Finance groupe (détaillé) : action « Exporter CSV » disponible pour le rôle autorisé | Déclencher « Exporter CSV » | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-GRP-004-K6 | Finance groupe (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-GRP-004-K7 | Finance groupe (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/group/finance` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-GRP-004-K8 | Finance groupe (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-GRP-005 — RH groupe (détaillé)
 
 **A — Identité et mission**
@@ -7990,7 +7980,7 @@ Action propre éventuelle (« paiement » uniquement si le sous-module FIN-INV-0
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre group_owner, group_director, group_administration, group_auditor ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-GRP-005-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module HR-EMP-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `hr_employees_contracts_leaves`** (sous-module HR-EMP-01)
@@ -8064,14 +8054,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module HR-EMP-01 l
 | K1 | Affichage normal | Utilisateur group_administration connecté | Accès à `/group/hr` | Tableau RH s'affiche | Tableau avec établissements, données RH | Capture d'écran du tableau | PASS si le tableau s'affiche | FAIL si erreur 403/404 |
 | K2 | Exporter CSV | Utilisateur group_administration connecté | Clic sur « Exporter CSV » | Fichier CSV téléchargé | Fichier CSV avec données RH | Fichier CSV téléchargé | PASS si le CSV contient les données | FAIL si fichier vide |
 | K3 | Accès interdit | Utilisateur group_finance | Accès direct à `/group/hr` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
-| BP-GRP-005-K04 | Rôle autorisé (group_owner, group_director, group_administration, group_auditor) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/group/hr` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-GRP-005-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-GRP-005-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-GRP-005-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-GRP-005-K08 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-GRP-005-K5 | RH groupe (détaillé) : action « Exporter CSV » disponible pour le rôle autorisé | Déclencher « Exporter CSV » | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-GRP-005-K6 | RH groupe (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-GRP-005-K7 | RH groupe (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/group/hr` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-GRP-005-K8 | RH groupe (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-GRP-006 — Pédagogie groupe (détaillé)
 
 **A — Identité et mission**
@@ -8137,7 +8125,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module HR-EMP-01 l
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre group_owner, group_director, group_pedagogy, group_auditor ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-GRP-006-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PED-GRD-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `grades`** (sous-module PED-GRD-01)
@@ -8211,14 +8199,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-GRD-01 
 | K1 | Affichage normal | Utilisateur group_pedagogy connecté | Accès à `/group/pedagogy` | Tableau pédagogie s'affiche | Tableau avec établissements, données pédagogiques | Capture d'écran du tableau | PASS si le tableau s'affiche | FAIL si erreur 403/404 |
 | K2 | Exporter CSV | Utilisateur group_pedagogy connecté | Clic sur « Exporter CSV » | Fichier CSV téléchargé | Fichier CSV avec données pédagogiques | Fichier CSV téléchargé | PASS si le CSV contient les données | FAIL si fichier vide |
 | K3 | Accès interdit | Utilisateur group_finance | Accès direct à `/group/pedagogy` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
-| BP-GRP-006-K04 | Rôle autorisé (group_owner, group_director, group_pedagogy, group_auditor) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/group/pedagogy` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-GRP-006-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-GRP-006-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-GRP-006-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-GRP-006-K08 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-GRP-006-K5 | Pédagogie groupe (détaillé) : action « Exporter CSV » disponible pour le rôle autorisé | Déclencher « Exporter CSV » | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-GRP-006-K6 | Pédagogie groupe (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-GRP-006-K7 | Pédagogie groupe (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/group/pedagogy` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-GRP-006-K8 | Pédagogie groupe (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-GRP-007 — Politiques communes (détaillé)
 
 **A — Identité et mission**
@@ -8285,7 +8271,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-GRD-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre group_owner, group_director, group_pedagogy, group_finance, group_administration, group_secretary, group_auditor ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-GRP-007-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module GOV-APR-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `role_permissions`** (sous-module GOV-APR-01)
@@ -8360,14 +8346,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module GOV-APR-01 
 | K2 | Gérer les politiques | Utilisateur group_owner connecté | Clic sur « Gérer les politiques », modification, « Enregistrer » | Politiques mises à jour | Liste rechargée avec nouvelles politiques | Capture d'écran de la modification | PASS si les politiques sont mises à jour | FAIL si erreur de validation |
 | K3 | Créer dérogation | Utilisateur avec permission override | Clic sur « Gérer dérogation », remplissage, « Créer » | Dérogation créée | Nouvelle dérogation dans la liste | Capture d'écran de la création | PASS si la dérogation apparaît | FAIL si erreur de validation |
 | K4 | Accès interdit | Utilisateur sans rôle groupe | Accès direct à `/group/policies` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
-| BP-GRP-007-K05 | Rôle autorisé (group_owner, group_director, group_pedagogy, group_finance, group_administration, group_secretary, group_auditor) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/group/policies` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-GRP-007-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-GRP-007-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-GRP-007-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-GRP-007-K09 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-GRP-007-K5 | Politiques communes (détaillé) : action « Gérer les politiques » disponible pour le rôle autorisé | Déclencher « Gérer les politiques » | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-GRP-007-K6 | Politiques communes (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-GRP-007-K7 | Politiques communes (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/group/policies` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-GRP-007-K8 | Politiques communes (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-GRP-008 — Gestion mandats (détaillé)
 
 **A — Identité et mission**
@@ -8436,7 +8420,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module GOV-APR-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre group_owner ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-GRP-008-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module GOV-NOM-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `delegations`** (sous-module GOV-NOM-01)
@@ -8511,14 +8495,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module GOV-NOM-01 
 | K2 | Inviter un membre | Utilisateur group_owner connecté | Clic sur « Inviter un membre », remplissage, « Inviter » | Invitation envoyée, membre ajouté | Nouvelle ligne dans le tableau | Capture d'écran de l'invitation | PASS si le membre apparaît | FAIL si erreur de validation |
 | K3 | Révoquer un mandat | Utilisateur group_owner connecté | Clic sur « Révoquer », « Confirmer » | Mandat révoqué, membre retiré | Membre absent du tableau | Capture d'écran de la révocation | PASS si le membre n'apparaît plus | FAIL si le membre est toujours présent |
 | K4 | Accès interdit | Utilisateur group_director | Accès direct à `/group/members` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
-| BP-GRP-008-K05 | Rôle autorisé (group_owner) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/group/members` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-GRP-008-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-GRP-008-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-GRP-008-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-GRP-008-K09 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-GRP-008-K5 | Gestion mandats (détaillé) : action « Inviter un membre » disponible pour le rôle autorisé | Déclencher « Inviter un membre » | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-GRP-008-K6 | Gestion mandats (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-GRP-008-K7 | Gestion mandats (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/group/members` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-GRP-008-K8 | Gestion mandats (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-GRP-009 — Rattachements écoles (détaillé)
 
 **A — Identité et mission**
@@ -8586,7 +8568,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module GOV-NOM-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre group_owner, group_director, group_auditor ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-GRP-009-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module GOV-GRP-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `group_school_links`** (sous-module GOV-GRP-01)
@@ -8661,14 +8643,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module GOV-GRP-01 
 | K2 | Demander rattachement | Utilisateur group_owner connecté | Clic sur « Demander rattachement », remplissage, « Demander » | Demande créée, apparaît dans le tableau | Nouvelle ligne avec statut en_attente | Capture d'écran de la demande | PASS si la demande apparaît | FAIL si erreur de validation |
 | K3 | Accepter rattachement | Utilisateur group_owner connecté | Clic sur « Accepter », « Confirmer » | Rattachement accepté, école active | Statut passé en actif, école dans le groupe | Capture d'écran de l'acceptation | PASS si l'école est rattachée | FAIL si erreur ou refus |
 | K4 | Accès interdit | Utilisateur group_pedagogy | Accès direct à `/group/links` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
-| BP-GRP-009-K05 | Rôle autorisé (group_owner, group_director, group_auditor) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/group/links` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-GRP-009-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-GRP-009-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-GRP-009-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-GRP-009-K09 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-GRP-009-K5 | Rattachements écoles (détaillé) : action « Demander rattachement » disponible pour le rôle autorisé | Déclencher « Demander rattachement » | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-GRP-009-K6 | Rattachements écoles (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-GRP-009-K7 | Rattachements écoles (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/group/links` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-GRP-009-K8 | Rattachements écoles (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-GRP-010 — Journal d'audit groupe (détaillé)
 
 **A — Identité et mission**
@@ -8736,7 +8716,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module GOV-GRP-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre group_owner, group_auditor ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-GRP-010-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module SEC-AUD-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 Tableau d'audit groupe — source `audit_logs` (section 17.2.11), jointures `group_memberships`, `schools`, `profiles`. Colonnes dans l'ordre : date/heure (JJ/MM/AAAA HH:MM, fuseau du groupe), acteur (nom + rôle), action (code d'action lisible, ex. `GROUP_SCHOOL_LINK_REVOKED`), entité ciblée (type + identifiant), détail (JSON `metadata` tronqué à l'affichage), IP (masquée pour la confidentialité). Tri initial : date décroissante. Filtres : période (début/fin), acteur, action, entité, établissement du rattachement. Recherche : texte libre sur acteur, action, entité. Pagination : 50 lignes/page (options 100/200) avec compteur de résultats. Export CSV (D1) : mêmes colonnes, filtres appliqués, PII exclue sauf droit explicite, nom de fichier horodaté, gros volumes en tâche tracée. Aucune action de modification depuis ce tableau : consultation et export uniquement, chaque entrée d'audit est en lecture seule. Mobile : cartes empilées (date, acteur, action, entité) sans débordement horizontal, filtres en accordéon.
@@ -8773,17 +8753,7 @@ Tableau d'audit groupe — source `audit_logs` (section 17.2.11), jointures `gro
 | Succès / échec partiel | Réponse serveur | Succès seulement si confirmé ; échec partiel listé par élément | OK / réessayer les seuls échecs | Reprise ciblée | Écritures confirmées uniquement |
 
 **J — Données, permissions et sécurité**
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `audit_logs` ; entités liées du sous-module SEC-AUD-01 (section 12) ; `audit_logs` |
-| Relations | Définies en section 17 pour `audit_logs` |
-| Périmètre | group_owner, group_auditor — isolation RLS par école/groupe/enfant/classe selon le rôle ; changement de contexte recharge tout le périmètre |
-| Données visibles / modifiables | Celles des actions de la section D uniquement ; aucune écriture hors fiche |
-| Permissions | Lecture, création, modification, suppression, validation, export : voir section A et chaque bouton de la section D (permission cible marquée `[CIBLE]` quand elle n’est pas encore implémentée — jamais présentée comme existante) |
-| Responsabilités | Base du rôle (section 05 §09) + supplémentaires éventuelles (§10) attribuées par le propriétaire/directeur compétent ; jamais au-delà des modules autorisés à l’établissement |
-| Contrôles serveur | Authentification, permission de l’action, appartenance au périmètre, validation des entrées, unicité/cohérence, anti-double-soumission — le masquage d’un bouton ne suffit jamais |
-| Confidentialité | PII minimisée à l’écran et à l’export ; données d’enfants/santé/finances selon les rôles explicites uniquement |
-| Traçabilité | `audit_logs` : accès refusés répétés, écritures, validations, exports (codes en section D) |
+Sources métier : `audit_logs` (section 17.2.11) filtré sur le périmètre du groupe, jointures `group_memberships`, `schools`, `profiles`. `audit_logs` est ici la source du journal, pas une entité métier manipulée : aucune écriture n'est possible depuis cet écran (consultation et export uniquement). Périmètre : groupe actif et rattachements consentis ; `group_owner` et `group_auditor` uniquement. Contrôle serveur du rôle actif, de la permission `group.audit.read`/`group.audit.export`, du module et du périmètre à chaque lecture et navigation ; aucune confiance dans un identifiant transmis par le client. Confidentialité : adresses IP masquées, PII minimisée à l'export sauf droit explicite. Traçabilité : chaque consultation d'entrée d'audit est elle-même tracée dans `audit_logs` (action `GROUP_AUDIT_VIEWED`). Les contrats physiques non confirmés sont `[CIBLE]`.
 
 **K — Tests d’acceptation**
 | ID | Scénario | Given | When | Then | Résultat attendu | Preuve attendue | Critère PASS | Critère FAIL |
@@ -8792,14 +8762,12 @@ Tableau d'audit groupe — source `audit_logs` (section 17.2.11), jointures `gro
 | K2 | Exporter audit | Utilisateur group_auditor connecté | Clic sur « Exporter audit » | Fichier CSV téléchargé | Fichier CSV avec données d'audit filtrées | Fichier CSV téléchargé | PASS si le CSV contient les données | FAIL si fichier vide |
 | K3 | Voir détail | Utilisateur group_owner connecté | Clic sur « Voir détail » (ligne d'audit) | Détail de l'action s'affiche | Page détail avec toutes les informations | Capture d'écran du détail | PASS si le détail s'affiche | FAIL si erreur ou refus |
 | K4 | Accès interdit | Utilisateur group_pedagogy | Accès direct à `/group/audit` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
-| BP-GRP-010-K05 | Rôle autorisé (group_owner, group_auditor) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/group/audit` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-GRP-010-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-GRP-010-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-GRP-010-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-GRP-010-K09 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-GRP-010-K5 | Journal d'audit groupe (détaillé) : action « Exporter audit » disponible pour le rôle autorisé | Déclencher « Exporter audit » | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-GRP-010-K6 | Journal d'audit groupe (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-GRP-010-K7 | Journal d'audit groupe (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/group/audit` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-GRP-010-K8 | Journal d'audit groupe (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-GRP-011 — Export CSV groupe (détaillé)
 
 **A — Identité et mission**
@@ -8863,7 +8831,7 @@ Tableau d'audit groupe — source `audit_logs` (section 17.2.11), jointures `gro
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre group_owner, group_director, group_finance, group_pedagogy, group_administration, group_secretary, group_auditor ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-GRP-011-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module DOC-MSS-02 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_documents`** (sous-module DOC-MSS-02)
@@ -8938,14 +8906,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module DOC-MSS-02 
 | K2 | Exporter CSV | Utilisateur groupe connecté | Sélection du domaine, « Exporter CSV » | Fichier CSV téléchargé | Fichier CSV avec données du domaine | Fichier CSV téléchargé | PASS si le CSV contient les données | FAIL si fichier vide |
 | K3 | Aperçu données | Utilisateur groupe connecté | Sélection du domaine, « Aperçu données » | Tableau aperçu affiché | Tableau avec un échantillon de données | Capture d'écran de l'aperçu | PASS si l'aperçu s'affiche | FAIL si erreur |
 | K4 | Accès interdit | Utilisateur sans rôle groupe | Accès direct à `/group/export` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
-| BP-GRP-011-K05 | Rôle autorisé (group_owner, group_director, group_finance, group_pedagogy, group_administration, group_secretary, group_auditor) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/group/export` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-GRP-011-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-GRP-011-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-GRP-011-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-GRP-011-K09 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-GRP-011-K5 | Export CSV groupe (détaillé) : action « Exporter CSV » disponible pour le rôle autorisé | Déclencher « Exporter CSV » | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-GRP-011-K6 | Export CSV groupe (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-GRP-011-K7 | Export CSV groupe (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/group/export` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-GRP-011-K8 | Export CSV groupe (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### Espace Établissement (`/school`)
 
 | ID | Écran | Route | Rôle | Module | Sous-module | Parcours |
@@ -9315,14 +9281,13 @@ Ouverture : clic sur « Créer une classe » (D1) ou « Modifier une classe » (
 | K3 | Modifier une classe | Utilisateur avec permission update | Clic sur « Modifier », changement, « Enregistrer » | Classe modifiée, tableau rechargé | Données modifiées dans le tableau | Capture d'écran de la modification | PASS si la classe est modifiée | FAIL si erreur de validation |
 | K4 | Supprimer une classe | Utilisateur avec permission delete | Clic sur « Supprimer », « Confirmer » | Classe supprimée, retirée du tableau | Classe absente du tableau | Capture d'écran de la suppression | PASS si la classe n'apparaît plus | FAIL si la classe est toujours présente |
 | K5 | Accès interdit | Utilisateur sans rôle établissement | Accès direct à `/school/academics/classes` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
-| BP-SCH-002-K06 | Rôle autorisé (owner, director, pedagogic_director, school_admin, teacher) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/academics/classes` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-002-K07 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-002-K08 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-002-K09 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-002-K5 | Classes (détaillé) : action « Créer une classe » disponible pour le rôle autorisé | Déclencher « Créer une classe » | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-002-K6 | Classes (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-002-K7 | Classes (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/academics/classes` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-002-K8 | Classes (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-002-K10 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-003 — Matières (détaillé)
 
 **A — Identité et mission**
@@ -9514,14 +9479,13 @@ Ouverture : clic sur « Créer une matière » (D1) ou « Modifier une matière 
 | K3 | Modifier une matière | Utilisateur avec permission update | Clic sur « Modifier », changement, « Enregistrer » | Matière modifiée, tableau rechargé | Données modifiées dans le tableau | Capture d'écran de la modification | PASS si la matière est modifiée | FAIL si erreur de validation |
 | K4 | Supprimer une matière | Utilisateur avec permission delete | Clic sur « Supprimer », « Confirmer » | Matière supprimée, retirée du tableau | Matière absente du tableau | Capture d'écran de la suppression | PASS si la matière n'apparaît plus | FAIL si la matière est toujours présente |
 | K5 | Accès interdit | Utilisateur sans rôle établissement | Accès direct à `/school/academics/subjects` | Redirection avec erreur | Page d'erreur « Permissions insuffisantes » | Capture d'écran de l'erreur | PASS si redirection avec erreur | FAIL si accès autorisé |
-| BP-SCH-003-K06 | Rôle autorisé (owner, director, pedagogic_director, school_admin, teacher) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/academics/subjects` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-003-K07 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-003-K08 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-003-K09 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-003-K5 | Matières (détaillé) : action « Créer une matière » disponible pour le rôle autorisé | Déclencher « Créer une matière » | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-003-K6 | Matières (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-003-K7 | Matières (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/academics/subjects` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-003-K8 | Matières (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-003-K10 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### Espace Portail Enseignant (`/portal/teacher`)
 
 | ID | Écran | Route | Rôle | Module | Sous-module | Parcours |
@@ -9783,11 +9747,23 @@ Sources : schools, saas_agreements_subscriptions_invoices ; encaissements SaaS e
 #### BP-SA1-006 — Liste des abonnements (détaillé)
 
 **A — Identité et mission**
+- Identifiant : BP-SA1-006
+- Nom exact : Liste des abonnements
 - Route cible : `/platform/subscriptions`
 - Route existante : `/platform/subscriptions` `[CIBLE]` — route dédiée à créer ; Actions `createSubscription`/`toggleSubscriptionStatus` déjà présentes dans `/platform` `[EXISTANT]`
-- Cible : `/platform/subscriptions`, Interface 1, super_admin uniquement, GOV-EST-01. Consulter les contrats SaaS par établissement et accéder à leur gestion. Les codes platform.subscriptions.read/create/export sont des contrats cibles à réconcilier avec les contrôles serveur existants.
-- Entrée : menu Abonnements. Sortie : fiche BP-SA1-007 ou retour au tableau de bord. Aucun contexte d'année scolaire requis.
-- Les décisions de présentation ci-dessous sont des propositions de conception ; le catalogue, les états et les règles contractuelles canoniques priment.
+- Espace : Super Admin Interface 1
+- Pôle : GOV (Gouvernance et administration)
+- Module : GOV-EST (Structure établissement)
+- Sous-modules : GOV-EST-01 (Fiche école et identité visuelle)
+- Rôles autorisés : `super_admin` (`is_platform_admin()`)
+- Rôles interdits : tous les rôles groupe (`group_*`), établissement (`owner`..`nurse`) et portails (`teacher`, `parent`, `student`)
+- Permission de lecture : `platform.subscriptions.read` `[CIBLE]`
+- Permissions d'action : `platform.subscriptions.create`, `platform.subscriptions.update`, `platform.subscriptions.export` `[CIBLE]`
+- Objectif métier : Consulter les contrats SaaS par établissement, suivre leurs statuts (actif, en essai, suspendu, expiré, annulé), accéder à leur gestion (création, modification, renouvellement) et exporter la liste filtrée. Les codes `platform.subscriptions.*` sont des contrats cibles à réconcilier avec les contrôles serveur existants.
+- Prérequis : `super_admin` authentifié, rôle actif dans `platform_admins`.
+- Point d'entrée : Menu latéral Interface 1 → `Abonnements`.
+- Points de sortie : Fiche abonnement `BP-SA1-007` (`/platform/subscriptions/[id]`) ou retour au tableau de bord `/platform`. Aucun contexte d'année scolaire requis.
+- Statut de spécification : DÉTAILLÉ.
 
 **B — Wireframes**
 Desktop :
@@ -9854,7 +9830,10 @@ Les options proviennent des établissements et offres autorisés. Le montant ne 
 Colonnes dans l'ordre : établissement (nom + code), offre (libellé), début (JJ/MM/AAAA), fin (date ou « Sans échéance » si contrat le permet), montant (MAD, 2 décimales), statut (badge), action Voir. Tri initial début décroissant puis ID stable ; 20 lignes/page, options 50/100. Filtres établissement et statut (valeurs canoniques de l'entité), recherche nom/code/offre ; changement de filtre remet page 1. Export mêmes colonnes sans action, UTF-8. Pas de suppression ni d'action groupée depuis la liste.
 
 **G — Modale G1**
-```
+**Modale `BP-SA1-006-MODAL-001` — Créer un abonnement** (déclencheur : bouton D1 « Créer un abonnement » ; contenu = formulaire `BP-SA1-006-FORM-001`).
+
+*Wireframe desktop :*
+```text
 +------------------------------------------+
 | Créer un abonnement                  [X] |
 | Établissement * [____________________ v] |
@@ -9866,13 +9845,52 @@ Colonnes dans l'ordre : établissement (nom + code), offre (libellé), début (J
 |                 [Annuler] [Enregistrer]  |
 +------------------------------------------+
 ```
-Mobile : plein écran, titre et X en haut, mêmes six champs empilés dans cet ordre, pied fixe Annuler / Enregistrer. Focus établissement à l'ouverture, retour au déclencheur à la fermeture. X et Échap équivalent à Annuler. Confirmation « Abandonner les modifications ? » si saisie modifiée. Erreurs sous les champs ; échec serveur conserve la saisie.
+*Wireframe mobile :*
+```text
++------------------------------------+
+| Créer un abonnement            [X] |
+| Établissement *                 ▼  |
+| [______________________________]   |
+| Offre *                         ▼  |
+| [______________________________]   |
+| Début *         [JJ/MM/AAAA]       |
+| Fin             [JJ/MM/AAAA]       |
+| Montant MAD *   [________________] |
+| Statut initial  Calculé serveur    |
+|                                    |
+| [Annuler]        [Enregistrer]     |
++------------------------------------+
+```
+Mobile : plein écran, titre et [X] en haut, mêmes six champs empilés dans cet ordre, pied fixe Annuler / Enregistrer. Focus sur « Établissement » à l'ouverture, retour au déclencheur à la fermeture. [X] et Échap équivalent à Annuler. Confirmation « Abandonner les modifications ? » si saisie modifiée. Erreurs sous les champs ; échec serveur conserve la saisie. Ouverture, fermeture normale, fermeture avec modifications non enregistrées, validation réussie, validation échouée, chargement, double soumission, erreur serveur, accessibilité, navigation tactile, défilement sur petit écran, gestion du focus et retour à l'écran précédent sont contractualisés dans la section I.
 
 **H — Navigation**
-Liste → Voir → BP-SA1-007 ; retour conserve filtres et page. Créer → G1 → succès → BP-SA1-007. Annuler → liste inchangée. Les changements de filtre sont reflétés dans les paramètres URL sans données sensibles.
+| Origine → action → destination | Paramètres | Traitement | Résultat |
+|---|---|---|---|
+| Menu du rôle / dashboard → entrée « Abonnements » → `/platform/subscriptions` | Aucun | Contrôle permission + module | Écran chargé dans le périmètre plateforme |
+| Liste → bouton D2 « Voir » → `BP-SA1-007` (`/platform/subscriptions/[id]`) | `subscription_id` | Revérification serveur | Fiche abonnement affichée |
+| Liste → bouton D1 « Créer un abonnement » → modale `BP-SA1-006-MODAL-001` | Aucun | Contrôle permission + module | Modale de création ouverte |
+| Modale → « Enregistrer » → succès → `BP-SA1-007` | `subscription_id` créé | Création transactionnelle | Redirection vers la fiche du nouvel abonnement |
+| Modale → « Annuler » → retour à la liste | Aucun | Fermeture sans écriture | Liste inchangée, filtres conservés |
+| Liste → bouton D3 « Exporter CSV » → téléchargement | Filtres actifs | Export filtré | CSV téléchargé, nom horodaté |
+| Changement de contexte (école) | `school_id` | Rechargement complet scopé | Données de l'ancien contexte jamais conservées |
+| Session expirée / accès refusé | URL demandée | Redirection login ou erreur explicite | Reprise après reconnexion si autorisée |
 
 **I — États et erreurs**
-Chargement : squelettes des trois compteurs et du tableau. Vide : « Aucun abonnement » ; création si autorisée. Filtre vide : « Aucun abonnement ne correspond aux filtres » + Réinitialiser. Erreur lecture : « Impossible de charger les abonnements » + Réessayer. Échec création : « Impossible de créer l'abonnement » et détail métier, aucune écriture partielle. Conflit contrat : « Un abonnement incompatible existe déjà ». Session expirée : login ; refus : aucune donnée. Pendant soumission, Enregistrer désactivé ; succès uniquement après confirmation serveur.
+| État | Déclencheur | Contenu visible / message exact | Actions possibles | Récupération | Effet sur les données |
+|---|---|---|---|---|---|
+| Chargement initial | Ouverture de l'écran | Squelettes des trois compteurs et du tableau | Aucune pendant le chargement | Attente automatique | Aucun |
+| Données disponibles | Requête réussie | Tableau des abonnements du périmètre | Actions de la section D | — | Lecture |
+| Aucun enregistrement | Périmètre vide | « Aucun abonnement » | Création si autorisée | Créer via D1 | Aucun |
+| Aucun résultat | Filtres sans correspondance | « Aucun abonnement ne correspond aux filtres » + Réinitialiser | Réinitialiser les filtres | Réinitialisation | Aucun |
+| Échec lecture | Requête en échec | « Impossible de charger les abonnements » + Réessayer | Réessayer | Nouvel essel | Aucun |
+| Échec création | Création en échec | « Impossible de créer l'abonnement » et détail métier | Corriger / réessayer | Resoumission unique | Aucune écriture partielle |
+| Conflit contrat | Abonnement incompatible existe déjà | « Un abonnement incompatible existe déjà » | Corriger la saisie | Resoumission | Aucune écriture partielle |
+| Permission insuffisante | Rôle/permission absente | « Permissions insuffisantes » (sans exposer la donnée) | Retour | Demande à l'administrateur | Aucun |
+| Session expirée | JWT expiré | « Session expirée » | Reconnexion | Reprise sans double écriture | Aucune |
+| Double soumission | Envoi en cours | Bouton « Enregistrer » désactivé | Aucune | Attente confirmation serveur | Une seule écriture |
+| Succès | Réponse serveur | Fermeture modale + redirection `BP-SA1-007` | — | — | Écriture confirmée |
+
+Pendant la soumission, « Enregistrer » est désactivé ; le succès n'est affiché qu'après confirmation serveur.
 
 **J — Données et permissions**
 Entités : saas_subscriptions, établissement, offre, accord commercial et audit (section 17). Contrôle super_admin et permission par action côté serveur. Vérifier existence et cohérence des références, dates, montant, unicité métier et préconditions d'ouverture. Aucune activation d'établissement ou de modules implicite. Création transactionnelle et idempotente ; audit acteur, abonnement, établissement, date et résultat. Pas de suppression depuis cet écran. Les permissions sont des cibles fonctionnelles, pas une affirmation sur les grants actuels.
@@ -10122,14 +10140,13 @@ Ouverture : clic sur « Créer un encaissement » (D1). Focus sur « Établissem
 | BP-SA1-010-K04 | Filtre mode `Virement` actif | Cliquer `Exporter CSV` | CSV téléchargé contenant uniquement les virements |
 | BP-SA1-010-K05 | Montant saisi > reste dû | Cliquer `Enregistrer` | Erreur de validation affichée, zéro écriture en base |
 | BP-SA1-010-K06 | Utilisateur `finance` d'une école | Accès direct `/platform/payments` | Refus serveur, redirection `/school/dashboard` |
-| BP-SA1-010-K07 | Rôle autorisé (`super_admin` (`is_platform_admin()`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/payments` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA1-010-K08 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA1-010-K09 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA1-010-K10 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA1-010-K5 | Liste des encaissements SaaS (détaillé) : action « + Enregistrer un paiement » disponible pour le rôle autorisé | Déclencher « + Enregistrer un paiement » (destination `BP-SA1-010-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA1-010-K6 | Liste des encaissements SaaS (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA1-010-K7 | Liste des encaissements SaaS (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/payments` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA1-010-K8 | Liste des encaissements SaaS (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA1-010-K11 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SA1-011 — Catalogue des offres (détaillé)
 
 **A — Identité et mission**
@@ -10346,14 +10363,13 @@ Ouverture : clic sur « Nouvelle offre » (D1). Focus sur « Code de l'offre ».
 | BP-SA1-011-K02 | Code `PRO-AN` inexistant | Créer offre `PRO-AN` à 24 000 MAD / 12 mois | Offre créée, visible dans le tableau, audit enregistré |
 | BP-SA1-011-K03 | Ligne `STD-AN` | Cliquer `Voir` | Redirection vers `/platform/plans/[id]` |
 | BP-SA1-011-K04 | Offre `STD-AN` active | Cliquer `Désactiver` et confirmer | Statut passe à `Inactif`, abonnements existants inchangés |
-| BP-SA1-011-K05 | Rôle autorisé (`super_admin` (`is_platform_admin()`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/plans` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA1-011-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA1-011-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA1-011-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA1-011-K5 | Catalogue des offres (détaillé) : action « + Nouvelle offre » disponible pour le rôle autorisé | Déclencher « + Nouvelle offre » (destination `BP-SA1-011-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA1-011-K6 | Catalogue des offres (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA1-011-K7 | Catalogue des offres (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/plans` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA1-011-K8 | Catalogue des offres (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA1-011-K09 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SA1-012 — Fiche offre (détaillé)
 
 **A — Identité et mission**
@@ -10573,14 +10589,13 @@ Ouverture : clic sur « Modifier » (D1) sur la fiche offre. Focus sur « Libell
 | BP-SA1-012-K02 | Offre `STD-AN` | Modifier le plafond à 600 élèves et enregistrer | Valeur persistée, audit enregistré |
 | BP-SA1-012-K03 | Offre active | Cliquer `Désactiver` et confirmer | Statut passe à `Inactif` |
 | BP-SA1-012-K04 | Abonnement listé | Cliquer `Voir` | Redirection vers `/platform/subscriptions/[id]` |
-| BP-SA1-012-K05 | Rôle autorisé (`super_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/plans/[id]` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA1-012-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA1-012-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA1-012-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA1-012-K5 | Fiche offre (détaillé) : action « Modifier » disponible pour le rôle autorisé | Déclencher « Modifier » (destination `BP-SA1-012-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA1-012-K6 | Fiche offre (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA1-012-K7 | Fiche offre (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/plans/[id]` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA1-012-K8 | Fiche offre (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA1-012-K09 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SA1-013 — Tickets support (détaillé)
 
 **A — Identité et mission**
@@ -10794,14 +10809,13 @@ Ouverture : clic sur « Créer un ticket » (D1). Focus sur « Objet du ticket �
 | BP-SA1-013-K02 | Ticket `#T-104` | Cliquer `Voir` | Redirection vers `/platform/support/[id]` |
 | BP-SA1-013-K03 | Ticket `#T-104` en statut `open` | Cliquer `Traiter` | Statut passe à `in_progress`, audit enregistré |
 | BP-SA1-013-K04 | Filtre `urgent` actif | Cliquer `Exporter CSV` | CSV contient uniquement les tickets urgents |
-| BP-SA1-013-K05 | Rôle autorisé (`super_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/support` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA1-013-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA1-013-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA1-013-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA1-013-K5 | Tickets support (détaillé) : action « Voir » disponible pour le rôle autorisé | Déclencher « Voir » (destination `BP-SA1-013-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA1-013-K6 | Tickets support (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA1-013-K7 | Tickets support (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/support` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA1-013-K8 | Tickets support (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA1-013-K09 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SA1-014 — Fiche ticket (détaillé)
 
 **A — Identité et mission**
@@ -11015,14 +11029,13 @@ Ouverture : clic sur « Modifier » (D1) sur la fiche ticket. Focus sur « Prior
 | BP-SA1-014-K02 | Ticket en `open` | Sélectionner `in_progress` et cliquer `Mettre à jour` | Statut persisté à `in_progress`, audit enregistré |
 | BP-SA1-014-K03 | Ticket en `in_progress` | Cliquer `Marquer résolu` | Statut passe à `resolved`, bouton masqué |
 | BP-SA1-014-K04 | Réponse saisie | Cliquer `Envoyer la réponse` | Réponse enregistrée et visible dans le fil |
-| BP-SA1-014-K05 | Rôle autorisé (`super_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/support/[id]` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA1-014-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA1-014-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA1-014-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA1-014-K5 | Fiche ticket (détaillé) : action « Mettre à jour » disponible pour le rôle autorisé | Déclencher « Mettre à jour » (destination `BP-SA1-014-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA1-014-K6 | Fiche ticket (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA1-014-K7 | Fiche ticket (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/support/[id]` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA1-014-K8 | Fiche ticket (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA1-014-K09 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SA1-015 — Paramètres plateforme (détaillé)
 
 **A — Identité et mission**
@@ -11233,14 +11246,13 @@ Ouverture : clic sur « Enregistrer les paramètres » (D1). Focus sur « Nom de
 | BP-SA1-015-K01 | `super_admin` connecté | Ouvrir `/platform/settings` | Paramètres et liste `platform_admins` affichés |
 | BP-SA1-015-K02 | `super_admin` AAL2, durée modifiée à 14 jours | Cliquer `Enregistrer paramètres` | Valeur 14 persistée, audit enregistré |
 | BP-SA1-015-K03 | Durée saisie = 0 | Cliquer `Enregistrer paramètres` | Erreur de validation, zéro écriture |
-| BP-SA1-015-K04 | Rôle autorisé (`super_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/settings` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA1-015-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA1-015-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA1-015-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA1-015-K5 | Paramètres plateforme (détaillé) : action « Enregistrer paramètres » disponible pour le rôle autorisé | Déclencher « Enregistrer paramètres » (destination `BP-SA1-015-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA1-015-K6 | Paramètres plateforme (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA1-015-K7 | Paramètres plateforme (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/settings` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA1-015-K8 | Paramètres plateforme (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA1-015-K08 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SA2-001 — Liste des établissements (détaillé)
 
 **A — Identité et mission**
@@ -11410,14 +11422,13 @@ Non applicable — aucune modale métier sur cet écran : la création d'un éta
 | BP-SA2-001-K02 | `super_admin` | Cliquer `+ Créer une école` | Redirection vers `/platform/schools/create` |
 | BP-SA2-001-K03 | Ligne `École Alpha` | Cliquer `Ouvrir` | Redirection vers `/platform/schools/[id]` |
 | BP-SA2-001-K04 | Filtre `status=active` | Cliquer `Exporter CSV` | CSV contient uniquement les écoles actives |
-| BP-SA2-001-K05 | Rôle autorisé (`super_admin` (`is_platform_admin()`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/schools` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA2-001-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA2-001-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA2-001-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA2-001-K5 | Liste des établissements (détaillé) : action « + Créer une école » disponible pour le rôle autorisé | Déclencher « + Créer une école » (destination `BP-SA2-001-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA2-001-K6 | Liste des établissements (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA2-001-K7 | Liste des établissements (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/schools` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA2-001-K8 | Liste des établissements (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA2-001-K09 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SA2-002 — Fiche établissement (détaillé)
 
 **A — Identité et mission**
@@ -11628,14 +11639,13 @@ Ouverture : clic sur « Suspendre l'école » (D1) ou « Réactiver l'école » 
 | BP-SA2-002-K01 | `super_admin` connecté | Ouvrir `/platform/schools/[id]` | En-tête avec 4 statuts et 6 onglets affichés |
 | BP-SA2-002-K02 | École active (non démo), AAL2 | Cliquer `Suspendre l'école`, saisir motif, confirmer | Statut passe à `suspended`, audit enregistré |
 | BP-SA2-002-K03 | École suspendue, AAL2 | Cliquer `Réactiver l'école` et confirmer | Statut repasse à `active` |
-| BP-SA2-002-K04 | Rôle autorisé (`super_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/schools/[id]` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA2-002-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA2-002-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA2-002-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA2-002-K5 | Fiche établissement (détaillé) : action « Suspendre l'école » disponible pour le rôle autorisé | Déclencher « Suspendre l'école » (destination `BP-SA2-002-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA2-002-K6 | Fiche établissement (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA2-002-K7 | Fiche établissement (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/schools/[id]` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA2-002-K8 | Fiche établissement (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA2-002-K08 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SA2-003 — Onglet Vue d'ensemble (détaillé)
 
 **A — Identité et mission**
@@ -11790,14 +11800,13 @@ Non applicable — aucune modale métier sur cet onglet : le formulaire d'identi
 | BP-SA2-003-K01 | Fiche `École Alpha` | Ouvrir onglet Vue d'ensemble | Champs pré-remplis avec les données de `schools` |
 | BP-SA2-003-K02 | Ville modifiée en `Casablanca` | Cliquer `Enregistrer` | Ville persistée, audit enregistré |
 | BP-SA2-003-K03 | Groupe `Réseau Al Amal` sélectionné | Cliquer `Rattacher au groupe` et confirmer | `group_id` mis à jour sur `schools` |
-| BP-SA2-003-K04 | Rôle autorisé (`super_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/schools/[id]?tab=overview` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA2-003-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA2-003-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA2-003-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA2-003-K5 | Onglet Vue d'ensemble (détaillé) : action « Enregistrer » disponible pour le rôle autorisé | Déclencher « Enregistrer » (destination `BP-SA2-003-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA2-003-K6 | Onglet Vue d'ensemble (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA2-003-K7 | Onglet Vue d'ensemble (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/schools/[id]?tab=overview` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA2-003-K8 | Onglet Vue d'ensemble (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA2-003-K08 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SA2-004 — Onglet Propriétaire et accès (détaillé)
 
 **A — Identité et mission**
@@ -11978,14 +11987,13 @@ Ouverture : clic sur « Révoquer l'invitation » (D3). Focus sur la case de con
 | BP-SA2-004-K01 | École en brouillon sans invitation | Saisir prénom, nom, email et cliquer `Préparer l'invitation` | Invitation créée en statut `draft` |
 | BP-SA2-004-K02 | Invitation en `draft` | Cliquer `Envoyer / Renvoyer` | Statut passe à `sent`, email envoyé, `resend_count` incrémenté |
 | BP-SA2-004-K03 | Invitation en `sent` | Cliquer `Révoquer l'invitation` et confirmer | Statut passe à `revoked`, lien invalidé |
-| BP-SA2-004-K04 | Rôle autorisé (`super_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/schools/[id]?tab=owner` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA2-004-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA2-004-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA2-004-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA2-004-K5 | Onglet Propriétaire et accès (détaillé) : action « Préparer l'invitation » disponible pour le rôle autorisé | Déclencher « Préparer l'invitation » (destination `BP-SA2-004-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA2-004-K6 | Onglet Propriétaire et accès (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA2-004-K7 | Onglet Propriétaire et accès (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/schools/[id]?tab=owner` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA2-004-K8 | Onglet Propriétaire et accès (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA2-004-K08 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SA2-005 — Onglet Préparation et ouverture (détaillé)
 
 **A — Identité et mission**
@@ -12063,7 +12071,7 @@ Ouverture : clic sur « Révoquer l'invitation » (D3). Focus sur la case de con
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `super_admin` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SA2-005-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module GOV-EST-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `schools`** (sous-module GOV-EST-01)
@@ -12138,14 +12146,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module GOV-EST-01 
 | BP-SA2-005-K02 | AAL2 vérifié, motif saisi | Cliquer `Demander un complément` | Statut passe à `changes_requested`, notification propriétaire |
 | BP-SA2-005-K03 | Checklist complète, AAL2 | Cliquer `Approuver et activer l'école` | `schools.status` passe à `active`, `opening` à `approved` |
 | BP-SA2-005-K04 | École active, `families_open=false` | Cliquer `Ouvrir aux familles` | `families_open` passe à `true` |
-| BP-SA2-005-K05 | Rôle autorisé (`super_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/schools/[id]?tab=opening` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA2-005-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA2-005-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA2-005-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SA2-005-K09 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SA2-005-K5 | Onglet Préparation et ouverture (détaillé) : action « Demander un complément » disponible pour le rôle autorisé | Déclencher « Demander un complément » (destination `BP-SA2-005-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA2-005-K6 | Onglet Préparation et ouverture (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA2-005-K7 | Onglet Préparation et ouverture (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/schools/[id]?tab=opening` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA2-005-K8 | Onglet Préparation et ouverture (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SA2-006 — Onglet Modules (détaillé)
 
 **A — Identité et mission**
@@ -12294,14 +12300,13 @@ Non applicable — aucune modale métier sur cet onglet : la sélection des modu
 | BP-SA2-006-K01 | École avec M01–M05 | Ouvrir onglet Modules | M01–M05 cochés, M06–M14 décochés |
 | BP-SA2-006-K02 | Cocher `M06` | Cliquer `Enregistrer modules` | `M06` persisté dans `enabled_modules`, audit enregistré |
 | BP-SA2-006-K03 | Cocher `M03` sans `M02` | Cliquer `Enregistrer modules` | Erreur de dépendance affichée, zéro écriture |
-| BP-SA2-006-K04 | Rôle autorisé (`super_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/schools/[id]?tab=modules` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA2-006-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA2-006-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA2-006-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA2-006-K5 | Onglet Modules (détaillé) : action « Enregistrer modules » disponible pour le rôle autorisé | Déclencher « Enregistrer modules » (destination `BP-SA2-006-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA2-006-K6 | Onglet Modules (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA2-006-K7 | Onglet Modules (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/schools/[id]?tab=modules` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA2-006-K8 | Onglet Modules (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA2-006-K08 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SA2-007 — Onglet Abonnement et factures (détaillé)
 
 **A — Identité et mission**
@@ -12454,14 +12459,13 @@ Non applicable — aucune modale métier sur cet onglet : la consultation de l'a
 | BP-SA2-007-K01 | École avec 1 abonnement et 1 facture | Ouvrir onglet Abonnement & factures | Abonnement et facture affichés |
 | BP-SA2-007-K02 | Abonnement affiché | Cliquer `Voir l'abonnement` | Redirection vers `/platform/subscriptions/[id]` |
 | BP-SA2-007-K03 | Facture `INV-2026-042` | Cliquer `Voir` | Redirection vers `/platform/invoices/[id]` |
-| BP-SA2-007-K04 | Rôle autorisé (`super_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/schools/[id]?tab=billing` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA2-007-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA2-007-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA2-007-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA2-007-K5 | Onglet Abonnement et factures (détaillé) : action « Voir l'abonnement » disponible pour le rôle autorisé | Déclencher « Voir l'abonnement » (destination `BP-SA2-007-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA2-007-K6 | Onglet Abonnement et factures (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA2-007-K7 | Onglet Abonnement et factures (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/schools/[id]?tab=billing` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA2-007-K8 | Onglet Abonnement et factures (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA2-007-K08 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SA2-008 — Onglet Support et historique (détaillé)
 
 **A — Identité et mission**
@@ -12533,7 +12537,7 @@ Non applicable — aucune modale métier sur cet onglet : la consultation de l'a
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `super_admin` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SA2-008-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module SEC-AUD-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 Tableau d'historique de l'établissement — source `audit_logs` (section 17.2.11) filtrée sur `school_id`, jointures `profiles`, `schools`. Colonnes dans l'ordre : date/heure (JJ/MM/AAAA HH:MM), acteur (nom + rôle), action (code lisible, ex. `SCHOOL_SUSPENDED`, `SCHOOL_MODULE_UPDATED`), entité ciblée (type + identifiant), résultat (succès / échec). Tri initial : date décroissante. Filtres : période, acteur, action, résultat. Recherche : texte libre sur acteur, action, entité. Pagination : 50 lignes/page (options 100/200) avec compteur. Cet onglet combine aussi la liste des tickets support (source `support_tickets` [CIBLE]) : colonne référence, école, objet, priorité, statut, avec action « Voir » (D1) vers `BP-SA1-014` (`/platform/support/[id]`). Le tableau est en lecture seule : consultation et export uniquement, aucune écriture. Mobile : cartes empilées (date, acteur, action) et tickets (référence, objet, statut), filtres en accordéon, aucun débordement horizontal.
@@ -12570,31 +12574,19 @@ Tableau d'historique de l'établissement — source `audit_logs` (section 17.2.1
 | Succès / échec partiel | Réponse serveur | Succès seulement si confirmé ; échec partiel listé par élément | OK / réessayer les seuls échecs | Reprise ciblée | Écritures confirmées uniquement |
 
 **J — Données, permissions et sécurité**
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `audit_logs` ; entités liées du sous-module SEC-AUD-01 (section 12) ; `audit_logs` |
-| Relations | Définies en section 17 pour `audit_logs` |
-| Périmètre | `super_admin` — isolation RLS par école/groupe/enfant/classe selon le rôle ; changement de contexte recharge tout le périmètre |
-| Données visibles / modifiables | Celles des actions de la section D uniquement ; aucune écriture hors fiche |
-| Permissions | Lecture, création, modification, suppression, validation, export : voir section A et chaque bouton de la section D (permission cible marquée `[CIBLE]` quand elle n’est pas encore implémentée — jamais présentée comme existante) |
-| Responsabilités | Base du rôle (section 05 §09) + supplémentaires éventuelles (§10) attribuées par le propriétaire/directeur compétent ; jamais au-delà des modules autorisés à l’établissement |
-| Contrôles serveur | Authentification, permission de l’action, appartenance au périmètre, validation des entrées, unicité/cohérence, anti-double-soumission — le masquage d’un bouton ne suffit jamais |
-| Confidentialité | PII minimisée à l’écran et à l’export ; données d’enfants/santé/finances selon les rôles explicites uniquement |
-| Traçabilité | `audit_logs` : accès refusés répétés, écritures, validations, exports (codes en section D) |
+Sources métier : `audit_logs` (section 17.2.11) filtré sur `school_id`, jointures `profiles`, `schools` ; et `support_tickets` `[CIBLE]` pour la liste des tickets. `audit_logs` est la source du journal, pas une entité métier manipulée : consultation et export uniquement, aucune écriture. Périmètre : établissement du contexte, rôles `super_admin` uniquement. Contrôle serveur du rôle actif, des permissions `platform.support.read` et de la consultation du journal, du module et du périmètre à chaque lecture ; aucune confiance dans un identifiant transmis par le client. Confidentialité : PII minimisée, données médicales jamais exposées. Traçabilité : chaque consultation du journal est tracée (`SCHOOL_AUDIT_VIEWED`). Les contrats physiques non confirmés sont `[CIBLE]`.
 
 **K — Tests d’acceptation**
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SA2-008-K01 | École avec 1 ticket et 3 logs | Ouvrir onglet Support & historique | Ticket et 3 logs affichés |
 | BP-SA2-008-K02 | Ticket `#T-104` | Cliquer `Voir` | Redirection vers `/platform/support/[id]` |
-| BP-SA2-008-K03 | Rôle autorisé (`super_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/schools/[id]?tab=support` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA2-008-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA2-008-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA2-008-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SA2-008-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SA2-008-K5 | Onglet Support et historique (détaillé) : action « Voir » disponible pour le rôle autorisé | Déclencher « Voir » (destination `BP-SA2-008-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA2-008-K6 | Onglet Support et historique (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA2-008-K7 | Onglet Support et historique (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/schools/[id]?tab=support` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA2-008-K8 | Onglet Support et historique (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SA2-009 — Créer une école (détaillé)
 
 **A — Identité et mission**
@@ -12753,14 +12745,13 @@ Non applicable — aucune modale métier sur cet écran : la création d'école 
 | BP-SA2-009-K01 | `super_admin` connecté, code `ecole-test` libre | Remplir le formulaire et cliquer `Créer l'école` | École créée en `draft`, redirection vers `/platform/schools/[id]` |
 | BP-SA2-009-K02 | Code `ecole-demonstration` déjà pris | Cliquer `Créer l'école` | Erreur d'unicité, zéro écriture |
 | BP-SA2-009-K03 | Saisie en cours | Cliquer `Annuler` et confirmer | Retour `/platform/schools`, zéro création |
-| BP-SA2-009-K04 | Rôle autorisé (`super_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/schools/create` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA2-009-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA2-009-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA2-009-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA2-009-K5 | Créer une école (détaillé) : action « Créer l'école » disponible pour le rôle autorisé | Déclencher « Créer l'école » (destination `BP-SA2-009-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA2-009-K6 | Créer une école (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA2-009-K7 | Créer une école (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/schools/create` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA2-009-K8 | Créer une école (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA2-009-K08 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SA2-010 — Assistant création école (détaillé)
 
 **A — Identité et mission**
@@ -12918,14 +12909,13 @@ Non applicable — aucune modale métier sur cet écran : l'assistant de créati
 | BP-SA2-010-K01 | Étape 1 valide | Cliquer `Suivant →` | Passage à l'étape 2 (Modules) |
 | BP-SA2-010-K02 | Étape 2 | Cliquer `← Précédent` | Retour étape 1 avec saisie conservée |
 | BP-SA2-010-K03 | Étapes 1–3 valides | Cliquer `Finaliser la création` à l'étape 4 | École, modules et invitation créés atomiquement |
-| BP-SA2-010-K04 | Rôle autorisé (`super_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/schools/create/wizard` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA2-010-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA2-010-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA2-010-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA2-010-K5 | Assistant création école (détaillé) : action « Suivant → » disponible pour le rôle autorisé | Déclencher « Suivant → » (destination `BP-SA2-010-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA2-010-K6 | Assistant création école (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA2-010-K7 | Assistant création école (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/schools/create/wizard` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA2-010-K8 | Assistant création école (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA2-010-K08 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SA2-011 — Invitation propriétaire (détaillé)
 
 **A — Identité et mission**
@@ -13068,14 +13058,13 @@ Non applicable — aucune modale métier sur cet écran : l'envoi d'invitation s
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SA2-011-K01 | Formulaire valide | Cliquer `Envoyer l'invitation` | Invitation créée, email envoyé, retour à la fiche école |
-| BP-SA2-011-K02 | Rôle autorisé (`super_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/schools/[id]/invite` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA2-011-K03 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA2-011-K04 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA2-011-K05 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA2-011-K5 | Invitation propriétaire (détaillé) : action « Envoyer l'invitation » disponible pour le rôle autorisé | Déclencher « Envoyer l'invitation » (destination `BP-SA2-011-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA2-011-K6 | Invitation propriétaire (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA2-011-K7 | Invitation propriétaire (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/schools/[id]/invite` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA2-011-K8 | Invitation propriétaire (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA2-011-K06 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SA2-012 — Gestion modules (détaillé)
 
 **A — Identité et mission**
@@ -13213,14 +13202,13 @@ Non applicable — aucune modale métier sur cet écran : la sélection des modu
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SA2-012-K01 | Sélection valide M01–M06 | Cliquer `Enregistrer` | `enabled_modules` mis à jour, audit enregistré |
-| BP-SA2-012-K02 | Rôle autorisé (`super_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/schools/[id]/modules` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA2-012-K03 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA2-012-K04 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA2-012-K05 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA2-012-K5 | Gestion modules (détaillé) : action « Enregistrer » disponible pour le rôle autorisé | Déclencher « Enregistrer » (destination `BP-SA2-012-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA2-012-K6 | Gestion modules (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA2-012-K7 | Gestion modules (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/schools/[id]/modules` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA2-012-K8 | Gestion modules (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA2-012-K06 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-004 — Programmes scolaires (détaillé)
 
 **A — Identité et mission**
@@ -13414,14 +13402,13 @@ Ouverture : clic sur « + Ajouter au programme » (D1) ou « Éditer » (D2). Fo
 | BP-SCH-004-K01 | `pedagogic_director` connecté | Ouvrir `/school/academics/programs` | Programme du niveau sélectionné affiché |
 | BP-SCH-004-K02 | Niveau 6e, matière Physique non liée | Ajouter avec coeff 3,0 | Ligne créée, audit enregistré |
 | BP-SCH-004-K03 | Matière existante | Modifier coeff à 5,0 | Coeff persisté |
-| BP-SCH-004-K04 | Rôle autorisé (`owner`, `director`, `pedagogic_director`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/academics/programs` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-004-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-004-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-004-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-004-K5 | Programmes scolaires (détaillé) : action « + Ajouter au programme » disponible pour le rôle autorisé | Déclencher « + Ajouter au programme » (destination `BP-SCH-004-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-004-K6 | Programmes scolaires (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-004-K7 | Programmes scolaires (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/academics/programs` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-004-K8 | Programmes scolaires (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-004-K08 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-005 — Évaluations (détaillé)
 
 **A — Identité et mission**
@@ -13628,14 +13615,13 @@ Ouverture : clic sur « + Nouvelle évaluation » (D1). Focus sur « Titre de l'
 | BP-SCH-005-K02 | Période S1 ouverte | Créer `Contrôle n°2` | Évaluation créée en statut `draft` |
 | BP-SCH-005-K03 | Évaluation `Contrôle n°1` | Cliquer `Notes` | Redirection vers `/school/grades?eval=[id]` |
 | BP-SCH-005-K04 | Évaluation publiée | Cliquer `Verrouiller` et confirmer | Statut `locked`, saisie bloquée |
-| BP-SCH-005-K05 | Rôle autorisé (`owner`, `director`, `pedagogic_director`, `teacher` (ses classes)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/academics/evaluations` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-005-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-005-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-005-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-005-K5 | Évaluations (détaillé) : action « + Nouvelle évaluation » disponible pour le rôle autorisé | Déclencher « + Nouvelle évaluation » (destination `BP-SCH-005-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-005-K6 | Évaluations (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-005-K7 | Évaluations (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/academics/evaluations` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-005-K8 | Évaluations (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-005-K09 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-006 — Examens (détaillé)
 
 **A — Identité et mission**
@@ -13843,14 +13829,13 @@ Ouverture : clic sur « + Nouvel examen » (D1). Focus sur « Titre de l'examen 
 |---|---|---|---|
 | BP-SCH-006-K01 | `pedagogic_director` | Ouvrir `/school/academics/exams` | Liste des examens affichée |
 | BP-SCH-006-K02 | Salle A occupée 08:30–10:30 | Tenter de planifier un autre examen en Salle A sur ce créneau | Refus avec erreur de conflit de salle |
-| BP-SCH-006-K03 | Rôle autorisé (`owner`, `director`, `pedagogic_director`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/academics/exams` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-006-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-006-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-006-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-006-K5 | Examens (détaillé) : action « + Nouvel examen » disponible pour le rôle autorisé | Déclencher « + Nouvel examen » (destination `BP-SCH-006-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-006-K6 | Examens (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-006-K7 | Examens (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/academics/exams` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-006-K8 | Examens (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-006-K07 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-007 — Emplois du temps (détaillé)
 
 **A — Identité et mission**
@@ -14056,14 +14041,13 @@ Ouverture : clic sur « + Ajouter créneau » (D1). Focus sur « Matière ». Fe
 | BP-SCH-007-K01 | Classe `6e A` | Ouvrir `/school/academics/timetable` | Grille hebdomadaire affichée |
 | BP-SCH-007-K02 | Prof. Bennani occupé Lundi 08:30 | Tenter d'ajouter un autre cours avec Prof. Bennani Lundi 08:30 | Refus avec erreur de conflit enseignant |
 | BP-SCH-007-K03 | Grille valide | Cliquer `Publier l'emploi` et confirmer | Emploi visible sur les portails enseignant/parent/élève |
-| BP-SCH-007-K04 | Rôle autorisé (`owner`, `director`, `pedagogic_director`, `school_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/academics/timetable` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-007-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-007-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-007-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-007-K5 | Emplois du temps (détaillé) : action « + Ajouter créneau » disponible pour le rôle autorisé | Déclencher « + Ajouter créneau » (destination `BP-SCH-007-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-007-K6 | Emplois du temps (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-007-K7 | Emplois du temps (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/academics/timetable` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-007-K8 | Emplois du temps (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-007-K08 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-008 — Années scolaires (détaillé)
 
 **A — Identité et mission**
@@ -14254,14 +14238,13 @@ Ouverture : clic sur « + Nouvelle année » (D1). Focus sur « Libellé de l'an
 | BP-SCH-008-K01 | `director` connecté | Ouvrir `/school/academics/years` | Liste des années affichée |
 | BP-SCH-008-K02 | Dates valides `2027-2028` | Créer année | Année créée avec périodes S1/S2 |
 | BP-SCH-008-K03 | Année active | Cliquer `Clôturer` et confirmer | Statut `closed`, écritures verrouillées |
-| BP-SCH-008-K04 | Rôle autorisé (`owner`, `director`, `pedagogic_director`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/academics/years` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-008-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-008-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-008-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-008-K5 | Années scolaires (détaillé) : action « + Nouvelle année » disponible pour le rôle autorisé | Déclencher « + Nouvelle année » (destination `BP-SCH-008-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-008-K6 | Années scolaires (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-008-K7 | Années scolaires (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/academics/years` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-008-K8 | Années scolaires (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-008-K08 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-009 — Compétences (détaillé)
 
 **A — Identité et mission**
@@ -14452,14 +14435,13 @@ Ouverture : clic sur « + Nouvelle compétence » (D1). Focus sur « Nom de la c
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SCH-009-K01 | `pedagogic_director` | Créer compétence `CMP-02` | Compétence enregistrée et visible |
-| BP-SCH-009-K02 | Rôle autorisé (`owner`, `director`, `pedagogic_director`, `teacher`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/academics/competencies` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-009-K03 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-009-K04 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-009-K05 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-009-K5 | Compétences (détaillé) : action « + Nouvelle compétence » disponible pour le rôle autorisé | Déclencher « + Nouvelle compétence » (destination `BP-SCH-009-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-009-K6 | Compétences (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-009-K7 | Compétences (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/academics/competencies` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-009-K8 | Compétences (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-009-K06 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-010 — Admissions (détaillé)
 
 **A — Identité et mission**
@@ -14670,14 +14652,13 @@ Ouverture : clic sur « + Nouveau dossier » (D1). Focus sur « Nom de l'élève
 | BP-SCH-010-K01 | `admissions` connecté | Ouvrir `/school/admissions` | 4 KPI et dossiers affichés |
 | BP-SCH-010-K02 | Formulaire valide | Créer dossier `ADM-042` | Dossier créé en statut `submitted` |
 | BP-SCH-010-K03 | Dossier `ADM-041` accepté | Cliquer `Convertir` et confirmer | Élève créé dans `students` avec inscription active |
-| BP-SCH-010-K04 | Rôle autorisé (`owner`, `director`, `school_admin`, `admissions`, `secretary` (selon permissions configurées)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/admissions` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-010-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-010-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-010-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-010-K5 | Admissions (détaillé) : action « + Nouveau dossier » disponible pour le rôle autorisé | Déclencher « + Nouveau dossier » (destination `BP-SCH-010-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-010-K6 | Admissions (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-010-K7 | Admissions (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/admissions` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-010-K8 | Admissions (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-010-K08 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-011 — Réinscriptions (détaillé)
 
 **A — Identité et mission**
@@ -14865,14 +14846,13 @@ Ouverture : clic sur « + Réinscrire » (D1). Focus sur « Élève à réinscri
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SCH-011-K01 | Élève actif en 2025-2026 | Réinscrire en `6e A` pour 2026-2027 | Inscription créée, audit enregistré |
-| BP-SCH-011-K02 | Rôle autorisé (`owner`, `director`, `school_admin`, `admissions`, `secretary`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/admissions/enrollments` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-011-K03 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-011-K04 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-011-K05 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-011-K5 | Réinscriptions (détaillé) : action « + Réinscrire » disponible pour le rôle autorisé | Déclencher « + Réinscrire » (destination `BP-SCH-011-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-011-K6 | Réinscriptions (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-011-K7 | Réinscriptions (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/admissions/enrollments` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-011-K8 | Réinscriptions (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-011-K06 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-012 — Présences et absences (détaillé)
 
 **A — Identité et mission**
@@ -15059,14 +15039,13 @@ Ouverture : clic sur « + Enregistrer appel » (D1). Focus sur « Classe ». Fer
 |---|---|---|---|
 | BP-SCH-012-K01 | Rôle autorisé connecté | Ouvrir `/school/attendance` | Données de l'établissement affichées |
 | BP-SCH-012-K02 | Saisie valide | Justifier une absence | Enregistrement persisté, audit créé |
-| BP-SCH-012-K03 | Rôle autorisé (`owner`, `director`, `surveillant_general`, `surveillant`, `teacher`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/attendance` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-012-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-012-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-012-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-012-K5 | Présences et absences (détaillé) : action « + Enregistrer appel » disponible pour le rôle autorisé | Déclencher « + Enregistrer appel » (destination `BP-SCH-012-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-012-K6 | Présences et absences (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-012-K7 | Présences et absences (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/attendance` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-012-K8 | Présences et absences (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-012-K07 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-013 — Catalogue des services et articles (détaillé)
 
 **A — Identité et mission**
@@ -15127,7 +15106,7 @@ Ouverture : clic sur « + Enregistrer appel » (D1). Focus sur « Classe ». Fer
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, `school_admin`, `finance` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-013-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module LOG-AST-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_assets_facilities`** (sous-module LOG-AST-01)
@@ -15200,14 +15179,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-AST-01 
 |---|---|---|---|
 | BP-SCH-013-K01 | Rôle autorisé connecté | Ouvrir `/school/catalog` | Données de l'établissement affichées |
 | BP-SCH-013-K02 | Saisie valide | Créer un article | Enregistrement persisté, audit créé |
-| BP-SCH-013-K03 | Rôle autorisé (`owner`, `director`, `school_admin`, `finance`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/catalog` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-013-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-013-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-013-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-013-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-013-K5 | Catalogue des services et articles (détaillé) : action « + Nouvel article » disponible pour le rôle autorisé | Déclencher « + Nouvel article » (destination `BP-SCH-013-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-013-K6 | Catalogue des services et articles (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-013-K7 | Catalogue des services et articles (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/catalog` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-013-K8 | Catalogue des services et articles (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-014 — Communication et annonces (détaillé)
 
 **A — Identité et mission**
@@ -15268,7 +15245,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-AST-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, `communication` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-014-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module COM-MSG-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `conversations_messages`** (sous-module COM-MSG-01)
@@ -15341,14 +15318,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-MSG-01 
 |---|---|---|---|
 | BP-SCH-014-K01 | Rôle autorisé connecté | Ouvrir `/school/communication` | Données de l'établissement affichées |
 | BP-SCH-014-K02 | Saisie valide | Publier une annonce | Enregistrement persisté, audit créé |
-| BP-SCH-014-K03 | Rôle autorisé (`owner`, `director`, `communication`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/communication` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-014-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-014-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-014-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-014-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-014-K5 | Communication et annonces (détaillé) : action « + Nouvelle annonce » disponible pour le rôle autorisé | Déclencher « + Nouvelle annonce » (destination `BP-SCH-014-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-014-K6 | Communication et annonces (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-014-K7 | Communication et annonces (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/communication` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-014-K8 | Communication et annonces (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-015 — Messagerie interne (détaillé)
 
 **A — Identité et mission**
@@ -15409,7 +15384,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-MSG-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, `communication`, `secretary` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-015-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module COM-MSG-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `conversations_messages`** (sous-module COM-MSG-01)
@@ -15482,14 +15457,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-MSG-01 
 |---|---|---|---|
 | BP-SCH-015-K01 | Rôle autorisé connecté | Ouvrir `/school/communication/messages` | Données de l'établissement affichées |
 | BP-SCH-015-K02 | Saisie valide | Envoyer un message | Enregistrement persisté, audit créé |
-| BP-SCH-015-K03 | Rôle autorisé (`owner`, `director`, `communication`, `secretary`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/communication/messages` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-015-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-015-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-015-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-015-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-015-K5 | Messagerie interne (détaillé) : action « + Nouveau message » disponible pour le rôle autorisé | Déclencher « + Nouveau message » (destination `BP-SCH-015-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-015-K6 | Messagerie interne (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-015-K7 | Messagerie interne (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/communication/messages` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-015-K8 | Messagerie interne (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-016 — Centre de notifications (détaillé)
 
 **A — Identité et mission**
@@ -15550,7 +15523,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-MSG-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, `communication` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-016-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module COM-NTF-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `notifications_outbox`** (sous-module COM-NTF-01)
@@ -15623,14 +15596,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-NTF-01 
 |---|---|---|---|
 | BP-SCH-016-K01 | Rôle autorisé connecté | Ouvrir `/school/communication/notifications` | Données de l'établissement affichées |
 | BP-SCH-016-K02 | Saisie valide | Envoyer une alerte | Enregistrement persisté, audit créé |
-| BP-SCH-016-K03 | Rôle autorisé (`owner`, `director`, `communication`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/communication/notifications` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-016-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-016-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-016-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-016-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-016-K5 | Centre de notifications (détaillé) : action « + Envoyer alerte » disponible pour le rôle autorisé | Déclencher « + Envoyer alerte » (destination `BP-SCH-016-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-016-K6 | Centre de notifications (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-016-K7 | Centre de notifications (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/communication/notifications` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-016-K8 | Centre de notifications (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-017 — Tâches de communication (détaillé)
 
 **A — Identité et mission**
@@ -15821,14 +15792,13 @@ Ouverture : clic sur « + Nouvelle tâche » (D1). Focus sur « Titre de la tâc
 |---|---|---|---|
 | BP-SCH-017-K01 | Rôle autorisé connecté | Ouvrir `/school/communication/tasks` | Données de l'établissement affichées |
 | BP-SCH-017-K02 | Saisie valide | Créer une tâche | Enregistrement persisté, audit créé |
-| BP-SCH-017-K03 | Rôle autorisé (`owner`, `director`, `communication`, `secretary`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/communication/tasks` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-017-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-017-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-017-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-017-K5 | Tâches de communication (détaillé) : action « + Nouvelle tâche » disponible pour le rôle autorisé | Déclencher « + Nouvelle tâche » (destination `BP-SCH-017-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-017-K6 | Tâches de communication (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-017-K7 | Tâches de communication (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/communication/tasks` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-017-K8 | Tâches de communication (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-017-K07 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-018 — Discipline et vie scolaire (détaillé)
 
 **A — Identité et mission**
@@ -16022,14 +15992,13 @@ Ouverture : clic sur « + Nouvel incident » (D1). Focus sur « Élève concern�
 |---|---|---|---|
 | BP-SCH-018-K01 | Rôle autorisé connecté | Ouvrir `/school/discipline` | Données de l'établissement affichées |
 | BP-SCH-018-K02 | Saisie valide | Enregistrer un incident | Enregistrement persisté, audit créé |
-| BP-SCH-018-K03 | Rôle autorisé (`owner`, `director`, `surveillant_general`, `surveillant`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/discipline` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-018-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-018-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-018-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-018-K5 | Discipline et vie scolaire (détaillé) : action « + Nouvel incident » disponible pour le rôle autorisé | Déclencher « + Nouvel incident » (destination `BP-SCH-018-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-018-K6 | Discipline et vie scolaire (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-018-K7 | Discipline et vie scolaire (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/discipline` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-018-K8 | Discipline et vie scolaire (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-018-K07 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-019 — Documents et attestations (détaillé)
 
 **A — Identité et mission**
@@ -16096,7 +16065,7 @@ Ouverture : clic sur « + Nouvel incident » (D1). Focus sur « Élève concern�
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, `school_admin`, `secretary` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-019-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module DOC-DMS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_documents`** (sous-module DOC-DMS-01)
@@ -16168,14 +16137,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module DOC-DMS-01 
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SCH-019-K01 | `secretary` connecté | Générer attestation pour Yassine | PDF généré et archivé, audit enregistré |
-| BP-SCH-019-K02 | Rôle autorisé (`owner`, `director`, `school_admin`, `secretary`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/documents` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-019-K03 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-019-K04 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-019-K05 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-019-K06 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-019-K5 | Documents et attestations (détaillé) : action « + Générer document » disponible pour le rôle autorisé | Déclencher « + Générer document » (destination `BP-SCH-019-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-019-K6 | Documents et attestations (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-019-K7 | Documents et attestations (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/documents` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-019-K8 | Documents et attestations (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-020 — Tarifs et frais scolaires (détaillé)
 
 **A — Identité et mission**
@@ -16360,14 +16327,13 @@ Contrat : titre explicite ; focus initial sur le premier champ ; Échap = Annule
 |---|---|---|---|
 | BP-SCH-020-K01 | `finance` connecté | Ouvrir `/school/finance/fees` | Grille tarifaire affichée en MAD |
 | BP-SCH-020-K02 | Formulaire valide | Créer tarif `1 500,00 MAD` | `amount_cents = 150000` enregistré, audit présent |
-| BP-SCH-020-K03 | Rôle autorisé (`owner`, `director`, `finance`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/finance/fees` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-020-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-020-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-020-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-020-K5 | Tarifs et frais scolaires (détaillé) : action « + Nouveau tarif » disponible pour le rôle autorisé | Déclencher « + Nouveau tarif » (destination `BP-SCH-020-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-020-K6 | Tarifs et frais scolaires (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-020-K7 | Tarifs et frais scolaires (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/finance/fees` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-020-K8 | Tarifs et frais scolaires (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-020-K07 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-021 — Factures scolaires (détaillé)
 
 **A — Identité et mission**
@@ -16573,14 +16539,13 @@ Ouverture : clic sur « + Nouvelle facture » (D1). Focus sur « Élève factur�
 | BP-SCH-021-K01 | `finance` connecté | Ouvrir `/school/finance/invoices` | KPI et factures affichés |
 | BP-SCH-021-K02 | Élève Yassine | Créer facture de 1 500 MAD | Facture `issued`, reste dû 1 500 MAD |
 | BP-SCH-021-K03 | Facture `F-001` partielle | Cliquer `Encaisser` | Redirection `/school/finance/payments?invoice=F-001` |
-| BP-SCH-021-K04 | Rôle autorisé (`owner`, `director`, `finance`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/finance/invoices` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-021-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-021-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-021-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-021-K5 | Factures scolaires (détaillé) : action « + Nouvelle facture » disponible pour le rôle autorisé | Déclencher « + Nouvelle facture » (destination `BP-SCH-021-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-021-K6 | Factures scolaires (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-021-K7 | Factures scolaires (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/finance/invoices` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-021-K8 | Factures scolaires (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-021-K08 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-022 — Paiements et encaissements (détaillé)
 
 **A — Identité et mission**
@@ -16782,14 +16747,13 @@ Ouverture : clic sur « + Nouvel encaissement » (D1). Focus sur « Facture conc
 | BP-SCH-022-K01 | `finance` connecté | Ouvrir `/school/finance/payments` | KPI et reçus affichés |
 | BP-SCH-022-K02 | Facture `F-001` (1 500 MAD, 500 payés) | Encaisser 400 MAD | Cumul 900 MAD, reste 600 MAD, reçu généré |
 | BP-SCH-022-K03 | Reçu `R001` | Cliquer `Imprimer` | Reçu PDF téléchargé |
-| BP-SCH-022-K04 | Rôle autorisé (`owner`, `director`, `finance`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/finance/payments` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-022-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-022-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-022-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-022-K5 | Paiements et encaissements (détaillé) : action « + Nouvel encaissement » disponible pour le rôle autorisé | Déclencher « + Nouvel encaissement » (destination `BP-SCH-022-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-022-K6 | Paiements et encaissements (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-022-K7 | Paiements et encaissements (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/finance/payments` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-022-K8 | Paiements et encaissements (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-022-K08 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-023 — Caisses (détaillé)
 
 **A — Identité et mission**
@@ -16857,7 +16821,7 @@ Ouverture : clic sur « + Nouvel encaissement » (D1). Focus sur « Facture conc
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, `finance` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-023-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« paiement » uniquement si le sous-module FIN-CSH-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `cash_sessions`** (sous-module FIN-CSH-01)
@@ -16929,14 +16893,12 @@ Action propre éventuelle (« paiement » uniquement si le sous-module FIN-CSH-0
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SCH-023-K01 | Caisse ouverte | Cliquer `Clôturer la caisse` et confirmer | Clôture enregistrée, audit créé |
-| BP-SCH-023-K02 | Rôle autorisé (`owner`, `director`, `finance`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/finance/cash` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-023-K03 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-023-K04 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-023-K05 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-023-K06 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-023-K5 | Caisses (détaillé) : action « Clôturer la caisse » disponible pour le rôle autorisé | Déclencher « Clôturer la caisse » (destination `BP-SCH-023-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-023-K6 | Caisses (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-023-K7 | Caisses (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/finance/cash` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-023-K8 | Caisses (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-024 — Dépenses (détaillé)
 
 **A — Identité et mission**
@@ -17134,14 +17096,13 @@ Ouverture : clic sur « + Nouvelle dépense » (D1). Focus sur « Fournisseur »
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SCH-024-K01 | `finance` connecté | Créer dépense de 3 200 MAD | Dépense enregistrée, audit créé |
-| BP-SCH-024-K02 | Rôle autorisé (`owner`, `director`, `finance`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/finance/expenses` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-024-K03 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-024-K04 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-024-K05 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-024-K5 | Dépenses (détaillé) : action « + Nouvelle dépense » disponible pour le rôle autorisé | Déclencher « + Nouvelle dépense » (destination `BP-SCH-024-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-024-K6 | Dépenses (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-024-K7 | Dépenses (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/finance/expenses` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-024-K8 | Dépenses (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-024-K06 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-025 — Budgets (détaillé)
 
 **A — Identité et mission**
@@ -17328,14 +17289,13 @@ Ouverture : clic sur « + Nouveau budget » (D1). Focus sur « Poste de dépense
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SCH-025-K01 | `finance` connecté | Créer budget `Fournitures` 50 000 MAD | Budget enregistré et affiché |
-| BP-SCH-025-K02 | Rôle autorisé (`owner`, `director`, `finance`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/finance/budgets` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-025-K03 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-025-K04 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-025-K05 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-025-K5 | Budgets (détaillé) : action « + Nouveau budget » disponible pour le rôle autorisé | Déclencher « + Nouveau budget » (destination `BP-SCH-025-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-025-K6 | Budgets (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-025-K7 | Budgets (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/finance/budgets` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-025-K8 | Budgets (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-025-K06 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-026 — Comptabilité générale (détaillé)
 
 **A — Identité et mission**
@@ -17401,7 +17361,7 @@ Ouverture : clic sur « + Nouveau budget » (D1). Focus sur « Poste de dépense
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, `finance` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-026-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« paiement » uniquement si le sous-module FIN-ACC-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_expenses`** (sous-module FIN-ACC-01)
@@ -17473,14 +17433,12 @@ Action propre éventuelle (« paiement » uniquement si le sous-module FIN-ACC-0
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SCH-026-K01 | `finance` connecté | Cliquer `Exporter CSV` | CSV comptable téléchargé |
-| BP-SCH-026-K02 | Rôle autorisé (`owner`, `director`, `finance`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/finance/accounting` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-026-K03 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-026-K04 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-026-K05 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-026-K06 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-026-K5 | Comptabilité générale (détaillé) : action « Exporter CSV » disponible pour le rôle autorisé | Déclencher « Exporter CSV » (destination `BP-SCH-026-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-026-K6 | Comptabilité générale (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-026-K7 | Comptabilité générale (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/finance/accounting` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-026-K8 | Comptabilité générale (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-027 — Gouvernance (détaillé)
 
 **A — Identité et mission**
@@ -17641,14 +17599,13 @@ Non applicable — aucune modale métier sur cet écran : la gouvernance est un 
 | BP-SCH-027-K01 | `owner` connecté | Ouvrir `/school/governance` | 3 KPI et 6 cartes affichés |
 | BP-SCH-027-K02 | `owner` | Cliquer `Configurer` sur Responsabilités | Redirection vers `/school/governance/permissions` |
 | BP-SCH-027-K03 | `teacher` sans délégation | Accès direct `/school/governance` | Refus serveur, redirection `/school/dashboard` |
-| BP-SCH-027-K04 | Rôle autorisé (`owner`, `director`, `school_admin` (selon responsabilités configurées)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/governance` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-027-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-027-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-027-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-027-K5 | Gouvernance (détaillé) : action « Configurer (Responsabilités) » disponible pour le rôle autorisé | Déclencher « Configurer (Responsabilités) » (destination `BP-SCH-027-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-027-K6 | Gouvernance (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-027-K7 | Gouvernance (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/governance` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-027-K8 | Gouvernance (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-027-K08 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-028 — Approbations (détaillé)
 
 **A — Identité et mission**
@@ -17719,7 +17676,7 @@ Non applicable — aucune modale métier sur cet écran : la gouvernance est un 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, et tout membre disposant d'une responsabilité de validation configurée ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-028-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module GOV-APR-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `role_permissions`** (sous-module GOV-APR-01)
@@ -17793,14 +17750,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module GOV-APR-01 
 | BP-SCH-028-K01 | 5 demandes en attente | Ouvrir `/school/governance/approvals` | 5 lignes affichées |
 | BP-SCH-028-K02 | Demande `APR-012` en `pending` | Cliquer `Approuver` et confirmer | Statut passe à `approved`, audit enregistré |
 | BP-SCH-028-K03 | Demande `APR-012` en `pending` | Cliquer `Rejeter`, saisir motif, confirmer | Statut passe à `rejected`, demandeur notifié |
-| BP-SCH-028-K04 | Rôle autorisé (`owner`, `director`, et tout membre disposant d'une responsabilité de validation configurée) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/governance/approvals` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-028-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-028-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-028-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-028-K08 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-028-K5 | Approbations (détaillé) : action « Approuver » disponible pour le rôle autorisé | Déclencher « Approuver » (destination `BP-SCH-028-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-028-K6 | Approbations (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-028-K7 | Approbations (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/governance/approvals` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-028-K8 | Approbations (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-029 — Audit établissement (détaillé)
 
 **A — Identité et mission**
@@ -17867,7 +17822,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module GOV-APR-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, `school_admin` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-029-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module SEC-AUD-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 Tableau d'audit établissement — source `audit_logs` (section 17.2.11) filtrée sur `school_id`, jointures `profiles`, `memberships`. Colonnes dans l'ordre : date/heure (JJ/MM/AAAA HH:MM, fuseau de l'établissement), acteur (nom + rôle), action (code lisible, ex. `GRADE_PUBLISHED`, `INVOICE_CREATED`), entité ciblée (type + identifiant), résultat (succès / échec). Tri initial : date décroissante. Filtres : période (début/fin), acteur, action, entité, module concerné. Recherche : texte libre sur acteur, action, entité. Pagination : 50 lignes/page (options 100/200) avec compteur de résultats. Export CSV (D1) : mêmes colonnes, filtres appliqués, PII exclue sauf droit explicite, nom de fichier horodaté, gros volumes en tâche tracée. Aucune action de modification : consultation et export uniquement. Les données médicales (infirmerie) ne sont jamais exposées dans ce journal, conformément à la confidentialité médicale stricte. Mobile : cartes empilées (date, acteur, action, entité), filtres en accordéon, aucun débordement horizontal.
@@ -17904,31 +17859,19 @@ Tableau d'audit établissement — source `audit_logs` (section 17.2.11) filtré
 | Succès / échec partiel | Réponse serveur | Succès seulement si confirmé ; échec partiel listé par élément | OK / réessayer les seuls échecs | Reprise ciblée | Écritures confirmées uniquement |
 
 **J — Données, permissions et sécurité**
-| Attribut | Valeur |
-|----------|--------|
-| Entités manipulées | `audit_logs` ; entités liées du sous-module SEC-AUD-01 (section 12) ; `audit_logs` |
-| Relations | Définies en section 17 pour `audit_logs` |
-| Périmètre | `owner`, `director`, `school_admin` — isolation RLS par école/groupe/enfant/classe selon le rôle ; changement de contexte recharge tout le périmètre |
-| Données visibles / modifiables | Celles des actions de la section D uniquement ; aucune écriture hors fiche |
-| Permissions | Lecture, création, modification, suppression, validation, export : voir section A et chaque bouton de la section D (permission cible marquée `[CIBLE]` quand elle n’est pas encore implémentée — jamais présentée comme existante) |
-| Responsabilités | Base du rôle (section 05 §09) + supplémentaires éventuelles (§10) attribuées par le propriétaire/directeur compétent ; jamais au-delà des modules autorisés à l’établissement |
-| Contrôles serveur | Authentification, permission de l’action, appartenance au périmètre, validation des entrées, unicité/cohérence, anti-double-soumission — le masquage d’un bouton ne suffit jamais |
-| Confidentialité | PII minimisée à l’écran et à l’export ; données d’enfants/santé/finances selon les rôles explicites uniquement |
-| Traçabilité | `audit_logs` : accès refusés répétés, écritures, validations, exports (codes en section D) |
+Sources métier : `audit_logs` (section 17.2.11) filtré sur `school_id`, jointures `profiles`, `memberships`. `audit_logs` est la source du journal, pas une entité métier manipulée : consultation et export uniquement, aucune écriture. Périmètre : école du contexte, rôles `owner`, `director` (et `school_admin` selon responsabilités). Contrôle serveur du rôle actif, de la permission `school.audit.read`/`school.audit.export`, du module et du périmètre à chaque lecture ; aucune confiance dans un identifiant transmis par le client. Confidentialité : PII minimisée à l'export sauf droit explicite ; données médicales (infirmerie) jamais exposées dans ce journal. Traçabilité : chaque consultation du journal est tracée (`SCHOOL_AUDIT_VIEWED`). Les contrats physiques non confirmés sont `[CIBLE]`.
 
 **K — Tests d’acceptation**
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SCH-029-K01 | `owner` connecté | Ouvrir `/school/governance/audit` | Logs de son établissement uniquement |
 | BP-SCH-029-K02 | Filtre actif | Cliquer `Exporter CSV` | CSV téléchargé sans données d'autres écoles |
-| BP-SCH-029-K03 | Rôle autorisé (`owner`, `director`, `school_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/governance/audit` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-029-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-029-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-029-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-029-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-029-K5 | Audit établissement (détaillé) : action « Exporter CSV » disponible pour le rôle autorisé | Déclencher « Exporter CSV » (destination `BP-SCH-029-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-029-K6 | Audit établissement (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-029-K7 | Audit établissement (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/governance/audit` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-029-K8 | Audit établissement (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-030 — Délégations (détaillé)
 
 **A — Identité et mission**
@@ -18131,14 +18074,13 @@ Ouverture : clic sur « + Nouvelle délégation » (D1). Focus sur « Délégué
 | BP-SCH-030-K01 | `owner` connecté | Ouvrir `/school/governance/delegations` | Liste des délégations affichée |
 | BP-SCH-030-K02 | Membre cible valide, dates valides | Créer délégation | Délégation active, droits effectifs sur la période |
 | BP-SCH-030-K03 | Délégation active | Cliquer `Révoquer` et confirmer | Statut `revoked`, droits retirés immédiatement |
-| BP-SCH-030-K04 | Rôle autorisé (`owner`, `director`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/governance/delegations` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-030-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-030-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-030-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-030-K5 | Délégations (détaillé) : action « + Nouvelle délégation » disponible pour le rôle autorisé | Déclencher « + Nouvelle délégation » (destination `BP-SCH-030-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-030-K6 | Délégations (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-030-K7 | Délégations (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/governance/delegations` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-030-K8 | Délégations (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-030-K08 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-031 — Fonctionnalités (Modules actifs) (détaillé)
 
 **A — Identité et mission**
@@ -18208,7 +18150,7 @@ Aucun bouton d’activation/désactivation ici : l’activation commerciale M01�
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, `school_admin` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-031-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module GOV-EST-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `schools`** (sous-module GOV-EST-01)
@@ -18280,14 +18222,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module GOV-EST-01 
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SCH-031-K01 | École avec M01–M05 | Ouvrir `/school/governance/features` | M01–M05 marqués `Actif`, M06–M14 `Non souscrit` |
-| BP-SCH-031-K02 | Rôle autorisé (`owner`, `director`, `school_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/governance/features` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-031-K03 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-031-K04 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-031-K05 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-031-K06 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-031-K5 | Fonctionnalités (Modules actifs) (détaillé) : action « Actualiser » disponible pour le rôle autorisé | Déclencher « Actualiser » (destination `BP-SCH-031-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-031-K6 | Fonctionnalités (Modules actifs) (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-031-K7 | Fonctionnalités (Modules actifs) (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/governance/features` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-031-K8 | Fonctionnalités (Modules actifs) (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-032 — Membres (détaillé)
 
 **A — Identité et mission**
@@ -18482,14 +18422,13 @@ Ouverture : clic sur « + Inviter membre » (D1). Focus sur « Utilisateur à in
 | BP-SCH-032-K02 | Email valide, rôle `secretary` | Inviter membre | Membership créé, invitation envoyée |
 | BP-SCH-032-K03 | Ligne `Nadia Alami` | Cliquer `Responsab.` | Redirection vers `/school/governance/permissions?member=[id]` |
 | BP-SCH-032-K04 | Membre `secretary` actif | Cliquer `Suspendre` et confirmer | `is_active` passe à `false`, accès bloqué |
-| BP-SCH-032-K05 | Rôle autorisé (`owner`, `director`, `school_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/governance/memberships` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-032-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-032-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-032-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-032-K5 | Membres (détaillé) : action « + Inviter membre » disponible pour le rôle autorisé | Déclencher « + Inviter membre » (destination `BP-SCH-032-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-032-K6 | Membres (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-032-K7 | Membres (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/governance/memberships` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-032-K8 | Membres (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-032-K09 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-033 — Organisation (détaillé)
 
 **A — Identité et mission**
@@ -18635,14 +18574,13 @@ Non applicable — aucune modale métier sur cet écran : le formulaire d'identi
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SCH-033-K01 | `owner` connecté | Modifier téléphone et cliquer `Enregistrer` | Téléphone persisté, audit enregistré |
-| BP-SCH-033-K02 | Rôle autorisé (`owner`, `director`, `school_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/governance/org` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-033-K03 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-033-K04 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-033-K05 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-033-K5 | Organisation (détaillé) : action « Enregistrer » disponible pour le rôle autorisé | Déclencher « Enregistrer » (destination `BP-SCH-033-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-033-K6 | Organisation (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-033-K7 | Organisation (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/governance/org` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-033-K8 | Organisation (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-033-K06 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-034 — Permissions et attribution des responsabilités (détaillé)
 
 **A — Identité et mission**
@@ -18722,7 +18660,7 @@ Non applicable — aucune modale métier sur cet écran : le formulaire d'identi
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner` (configuration complète) ; `director` (consultation uniquement) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-034-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module GOV-NOM-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `delegations`** (sous-module GOV-NOM-01)
@@ -18797,14 +18735,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module GOV-NOM-01 
 | BP-SCH-034-K02 | Module `M05` actif | Cocher `Saisie encaissements` et enregistrer | Permission `school.payments.create` ajoutée, menu Paiements visible pour le membre |
 | BP-SCH-034-K03 | Responsabilité supplémentaire active | Cliquer `Révoquer tout` et confirmer | Droits supplémentaires retirés immédiatement |
 | BP-SCH-034-K04 | Module `M07` non souscrit | Tenter d'activer `Transport` | Case désactivée, refus serveur si appel direct |
-| BP-SCH-034-K05 | Rôle autorisé (`owner` (configuration complète) ; `director` (consultation uniquement)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/governance/permissions` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-034-K06 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-034-K07 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-034-K08 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-034-K09 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-034-K5 | Permissions et attribution des responsabilités (détaillé) : action « Enregistrer » disponible pour le rôle autorisé | Déclencher « Enregistrer » (destination `BP-SCH-034-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-034-K6 | Permissions et attribution des responsabilités (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-034-K7 | Permissions et attribution des responsabilités (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/governance/permissions` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-034-K8 | Permissions et attribution des responsabilités (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-035 — Privacy et confidentialité (détaillé)
 
 **A — Identité et mission**
@@ -18948,14 +18884,13 @@ Non applicable — aucune modale métier sur cet écran : le formulaire de confi
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SCH-035-K01 | `owner` connecté | Cocher `Masquer PII` et enregistrer | Paramètre persisté, audit enregistré |
-| BP-SCH-035-K02 | Rôle autorisé (`owner`, `director`, `school_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/governance/privacy` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-035-K03 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-035-K04 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-035-K05 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-035-K5 | Privacy et confidentialité (détaillé) : action « Enregistrer » disponible pour le rôle autorisé | Déclencher « Enregistrer » (destination `BP-SCH-035-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-035-K6 | Privacy et confidentialité (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-035-K7 | Privacy et confidentialité (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/governance/privacy` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-035-K8 | Privacy et confidentialité (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-035-K06 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-036 — Rôles de l'établissement (détaillé)
 
 **A — Identité et mission**
@@ -19021,7 +18956,7 @@ Non applicable — aucune modale métier sur cet écran : le formulaire de confi
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, `school_admin` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-036-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module GOV-ORG-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `memberships`** (sous-module GOV-ORG-01)
@@ -19093,14 +19028,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module GOV-ORG-01 
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SCH-036-K01 | `owner` connecté | Ouvrir `/school/governance/roles` | Liste des rôles et compteurs exacts affichés |
-| BP-SCH-036-K02 | Rôle autorisé (`owner`, `director`, `school_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/governance/roles` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-036-K03 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-036-K04 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-036-K05 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-036-K06 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-036-K5 | Rôles de l'établissement (détaillé) : action « Voir » disponible pour le rôle autorisé | Déclencher « Voir » (destination `BP-SCH-036-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-036-K6 | Rôles de l'établissement (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-036-K7 | Rôles de l'établissement (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/governance/roles` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-036-K8 | Rôles de l'établissement (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-037 — Sécurité (détaillé)
 
 **A — Identité et mission**
@@ -19246,14 +19179,13 @@ Non applicable — aucune modale métier sur cet écran : le formulaire de sécu
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SCH-037-K01 | `owner` AAL2 | Ouvrir `/school/governance/security` | Politique MFA et événements affichés |
-| BP-SCH-037-K02 | Rôle autorisé (`owner`, `director`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/governance/security` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-037-K03 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-037-K04 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-037-K05 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-037-K5 | Sécurité (détaillé) : action « Enregistrer » disponible pour le rôle autorisé | Déclencher « Enregistrer » (destination `BP-SCH-037-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-037-K6 | Sécurité (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-037-K7 | Sécurité (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/governance/security` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-037-K8 | Sécurité (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-037-K06 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-038 — Workflows de validation (détaillé)
 
 **A — Identité et mission**
@@ -19399,14 +19331,13 @@ Non applicable — aucune modale métier sur cet écran : le formulaire de confi
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SCH-038-K01 | `owner` connecté | Changer le valideur `Dépenses` à `director` et enregistrer | Nouveau valideur persisté, audit enregistré |
-| BP-SCH-038-K02 | Rôle autorisé (`owner`, `director`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/governance/workflows` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-038-K03 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-038-K04 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-038-K05 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-038-K5 | Workflows de validation (détaillé) : action « Enregistrer » disponible pour le rôle autorisé | Déclencher « Enregistrer » (destination `BP-SCH-038-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-038-K6 | Workflows de validation (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-038-K7 | Workflows de validation (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/governance/workflows` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-038-K8 | Workflows de validation (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-038-K06 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-039 — Notes et bulletins (détaillé)
 
 **A — Identité et mission**
@@ -19558,14 +19489,13 @@ Non applicable — aucune modale métier sur cet écran : la saisie des notes se
 | BP-SCH-039-K01 | `teacher` affecté à `6e A` | Ouvrir `/school/grades` | Uniquement ses classes et matières visibles |
 | BP-SCH-039-K02 | Note 16,50 saisie pour Yassine | Cliquer `Enregistrer les notes` | Note persistée, audit enregistré |
 | BP-SCH-039-K03 | `pedagogic_director` | Cliquer `Publier bulletins` et confirmer | Bulletins visibles aux parents/élèves |
-| BP-SCH-039-K04 | Rôle autorisé (`owner`, `director`, `pedagogic_director`, `teacher` (ses classes/matières)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/grades` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-039-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-039-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-039-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-039-K5 | Notes et bulletins (détaillé) : action « Enregistrer les notes » disponible pour le rôle autorisé | Déclencher « Enregistrer les notes » (destination `BP-SCH-039-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-039-K6 | Notes et bulletins (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-039-K7 | Notes et bulletins (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/grades` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-039-K8 | Notes et bulletins (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-039-K08 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-040 — Devoirs (détaillé)
 
 **A — Identité et mission**
@@ -19761,14 +19691,13 @@ Ouverture : clic sur « + Nouveau devoir » (D1). Focus sur « Titre du devoir �
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SCH-040-K01 | `teacher` connecté | Créer devoir pour `6e A` | Devoir visible dans le portail élève/parent |
-| BP-SCH-040-K02 | Rôle autorisé (`owner`, `director`, `pedagogic_director`, `teacher` (ses classes)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/homework` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-040-K03 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-040-K04 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-040-K05 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-040-K5 | Devoirs (détaillé) : action « + Nouveau devoir » disponible pour le rôle autorisé | Déclencher « + Nouveau devoir » (destination `BP-SCH-040-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-040-K6 | Devoirs (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-040-K7 | Devoirs (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/homework` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-040-K8 | Devoirs (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-040-K06 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-041 — Tableau de bord RH (détaillé)
 
 **A — Identité et mission**
@@ -19832,7 +19761,7 @@ KPI affichés : chaque carte indique libellé exact, valeur, unité, période (a
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, `hr` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-041-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module HR-EMP-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `hr_employees_contracts_leaves`** (sous-module HR-EMP-01)
@@ -19905,14 +19834,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module HR-EMP-01 l
 |---|---|---|---|
 | BP-SCH-041-K01 | Rôle autorisé connecté | Ouvrir `/school/hr` | Données de l'établissement affichées |
 | BP-SCH-041-K02 | Saisie valide | Consulter le tableau de bord RH | Enregistrement persisté, audit créé |
-| BP-SCH-041-K03 | Rôle autorisé (`owner`, `director`, `hr`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/hr` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-041-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-041-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-041-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-041-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-041-K5 | Tableau de bord RH (détaillé) : action « + Nouvel employé » disponible pour le rôle autorisé | Déclencher « + Nouvel employé » (destination `BP-SCH-041-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-041-K6 | Tableau de bord RH (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-041-K7 | Tableau de bord RH (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/hr` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-041-K8 | Tableau de bord RH (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-042 — Carrière et évolutions (détaillé)
 
 **A — Identité et mission**
@@ -20098,14 +20025,13 @@ Ouverture : clic sur « + Nouvelle évaluation » (D1). Focus sur « Employé é
 |---|---|---|---|
 | BP-SCH-042-K01 | Rôle autorisé connecté | Ouvrir `/school/hr/career` | Données de l'établissement affichées |
 | BP-SCH-042-K02 | Saisie valide | Enregistrer une évaluation | Enregistrement persisté, audit créé |
-| BP-SCH-042-K03 | Rôle autorisé (`owner`, `director`, `hr`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/hr/career` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-042-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-042-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-042-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-042-K5 | Carrière et évolutions (détaillé) : action « + Nouvelle évaluation » disponible pour le rôle autorisé | Déclencher « + Nouvelle évaluation » (destination `BP-SCH-042-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-042-K6 | Carrière et évolutions (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-042-K7 | Carrière et évolutions (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/hr/career` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-042-K8 | Carrière et évolutions (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-042-K07 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-043 — Dossiers du personnel (détaillé)
 
 **A — Identité et mission**
@@ -20295,14 +20221,13 @@ Ouverture : clic sur « + Nouvel employé » (D1). Focus sur « Nom de famille �
 |---|---|---|---|
 | BP-SCH-043-K01 | Rôle autorisé connecté | Ouvrir `/school/hr/employees` | Données de l'établissement affichées |
 | BP-SCH-043-K02 | Saisie valide | Créer un dossier employé | Enregistrement persisté, audit créé |
-| BP-SCH-043-K03 | Rôle autorisé (`owner`, `director`, `hr`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/hr/employees` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-043-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-043-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-043-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-043-K5 | Dossiers du personnel (détaillé) : action « + Nouvel employé » disponible pour le rôle autorisé | Déclencher « + Nouvel employé » (destination `BP-SCH-043-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-043-K6 | Dossiers du personnel (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-043-K7 | Dossiers du personnel (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/hr/employees` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-043-K8 | Dossiers du personnel (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-043-K07 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-044 — Congés et absences RH (détaillé)
 
 **A — Identité et mission**
@@ -20363,7 +20288,7 @@ Ouverture : clic sur « + Nouvel employé » (D1). Focus sur « Nom de famille �
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, `hr` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-044-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module HR-WRK-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `hr_employees_contracts_leaves`** (sous-module HR-WRK-01)
@@ -20436,14 +20361,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module HR-WRK-01 l
 |---|---|---|---|
 | BP-SCH-044-K01 | Rôle autorisé connecté | Ouvrir `/school/hr/leaves` | Données de l'établissement affichées |
 | BP-SCH-044-K02 | Saisie valide | Valider une demande de congé | Enregistrement persisté, audit créé |
-| BP-SCH-044-K03 | Rôle autorisé (`owner`, `director`, `hr`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/hr/leaves` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-044-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-044-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-044-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-044-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-044-K5 | Congés et absences RH (détaillé) : action « + Demande de congé » disponible pour le rôle autorisé | Déclencher « + Demande de congé » (destination `BP-SCH-044-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-044-K6 | Congés et absences RH (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-044-K7 | Congés et absences RH (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/hr/leaves` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-044-K8 | Congés et absences RH (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-045 — Paie du personnel (détaillé)
 
 **A — Identité et mission**
@@ -20504,7 +20427,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module HR-WRK-01 l
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `finance`, `hr` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-045-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module HR-PAYR-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `hr_employees_contracts_leaves`** (sous-module HR-PAYR-01)
@@ -20577,14 +20500,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module HR-PAYR-01 
 |---|---|---|---|
 | BP-SCH-045-K01 | Rôle autorisé connecté | Ouvrir `/school/hr/payroll` | Données de l'établissement affichées |
 | BP-SCH-045-K02 | Saisie valide | Générer la paie mensuelle | Enregistrement persisté, audit créé |
-| BP-SCH-045-K03 | Rôle autorisé (`owner`, `finance`, `hr`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/hr/payroll` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-045-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-045-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-045-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-045-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-045-K5 | Paie du personnel (détaillé) : action « Générer paie du mois » disponible pour le rôle autorisé | Déclencher « Générer paie du mois » (destination `BP-SCH-045-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-045-K6 | Paie du personnel (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-045-K7 | Paie du personnel (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/hr/payroll` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-045-K8 | Paie du personnel (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-046 — Qualifications et diplômes (détaillé)
 
 **A — Identité et mission**
@@ -20774,14 +20695,13 @@ Ouverture : clic sur « + Ajouter diplôme » (D1). Focus sur « Employé ». Fe
 |---|---|---|---|
 | BP-SCH-046-K01 | Rôle autorisé connecté | Ouvrir `/school/hr/qualifications` | Données de l'établissement affichées |
 | BP-SCH-046-K02 | Saisie valide | Ajouter une qualification | Enregistrement persisté, audit créé |
-| BP-SCH-046-K03 | Rôle autorisé (`owner`, `director`, `hr`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/hr/qualifications` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-046-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-046-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-046-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-046-K5 | Qualifications et diplômes (détaillé) : action « + Ajouter diplôme » disponible pour le rôle autorisé | Déclencher « + Ajouter diplôme » (destination `BP-SCH-046-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-046-K6 | Qualifications et diplômes (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-046-K7 | Qualifications et diplômes (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/hr/qualifications` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-046-K8 | Qualifications et diplômes (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-046-K07 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-047 — Recrutement (détaillé)
 
 **A — Identité et mission**
@@ -20841,7 +20761,7 @@ Ouverture : clic sur « + Ajouter diplôme » (D1). Focus sur « Employé ». Fe
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, `hr` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-047-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module HR-HRD-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `hr_employees_contracts_leaves`** (sous-module HR-HRD-01)
@@ -20914,14 +20834,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module HR-HRD-01 l
 |---|---|---|---|
 | BP-SCH-047-K01 | Rôle autorisé connecté | Ouvrir `/school/hr/recruitment` | Données de l'établissement affichées |
 | BP-SCH-047-K02 | Saisie valide | Créer une offre d'emploi | Enregistrement persisté, audit créé |
-| BP-SCH-047-K03 | Rôle autorisé (`owner`, `director`, `hr`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/hr/recruitment` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-047-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-047-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-047-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-047-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-047-K5 | Recrutement (détaillé) : action « + Nouvelle offre » disponible pour le rôle autorisé | Déclencher « + Nouvelle offre » (destination `BP-SCH-047-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-047-K6 | Recrutement (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-047-K7 | Recrutement (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/hr/recruitment` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-047-K8 | Recrutement (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-048 — Logistique et équipements (détaillé)
 
 **A — Identité et mission**
@@ -20981,7 +20899,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module HR-HRD-01 l
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, `school_admin`, `staff` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-048-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module LOG-AST-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_assets_facilities`** (sous-module LOG-AST-01)
@@ -21054,14 +20972,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-AST-01 
 |---|---|---|---|
 | BP-SCH-048-K01 | Rôle autorisé connecté | Ouvrir `/school/logistics` | Données de l'établissement affichées |
 | BP-SCH-048-K02 | Saisie valide | Ajouter un équipement | Enregistrement persisté, audit créé |
-| BP-SCH-048-K03 | Rôle autorisé (`owner`, `director`, `school_admin`, `staff`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/logistics` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-048-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-048-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-048-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-048-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-048-K5 | Logistique et équipements (détaillé) : action « + Nouvel équipement » disponible pour le rôle autorisé | Déclencher « + Nouvel équipement » (destination `BP-SCH-048-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-048-K6 | Logistique et équipements (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-048-K7 | Logistique et équipements (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/logistics` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-048-K8 | Logistique et équipements (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-049 — Activités parascolaires (détaillé)
 
 **A — Identité et mission**
@@ -21121,7 +21037,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-AST-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, `school_admin`, `staff` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-049-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module LOG-ACT-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_activities`** (sous-module LOG-ACT-01)
@@ -21194,14 +21110,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-ACT-01 
 |---|---|---|---|
 | BP-SCH-049-K01 | Rôle autorisé connecté | Ouvrir `/school/logistics/activities` | Données de l'établissement affichées |
 | BP-SCH-049-K02 | Saisie valide | Créer une activité | Enregistrement persisté, audit créé |
-| BP-SCH-049-K03 | Rôle autorisé (`owner`, `director`, `school_admin`, `staff`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/logistics/activities` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-049-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-049-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-049-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-049-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-049-K5 | Activités parascolaires (détaillé) : action « + Nouvelle activité » disponible pour le rôle autorisé | Déclencher « + Nouvelle activité » (destination `BP-SCH-049-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-049-K6 | Activités parascolaires (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-049-K7 | Activités parascolaires (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/logistics/activities` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-049-K8 | Activités parascolaires (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-050 — Cantine scolaire (détaillé)
 
 **A — Identité et mission**
@@ -21262,7 +21176,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-ACT-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, `canteen_manager` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-050-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module LOG-CAN-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `canteen_menus_reservations`** (sous-module LOG-CAN-01)
@@ -21335,14 +21249,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-CAN-01 
 |---|---|---|---|
 | BP-SCH-050-K01 | Rôle autorisé connecté | Ouvrir `/school/logistics/canteen` | Données de l'établissement affichées |
 | BP-SCH-050-K02 | Saisie valide | Publier un menu | Enregistrement persisté, audit créé |
-| BP-SCH-050-K03 | Rôle autorisé (`owner`, `director`, `canteen_manager`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/logistics/canteen` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-050-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-050-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-050-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-050-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-050-K5 | Cantine scolaire (détaillé) : action « + Nouveau menu » disponible pour le rôle autorisé | Déclencher « + Nouveau menu » (destination `BP-SCH-050-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-050-K6 | Cantine scolaire (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-050-K7 | Cantine scolaire (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/logistics/canteen` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-050-K8 | Cantine scolaire (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-051 — Installations et salles (détaillé)
 
 **A — Identité et mission**
@@ -21402,7 +21314,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-CAN-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, `school_admin` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-051-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module LOG-FAC-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_assets_facilities`** (sous-module LOG-FAC-01)
@@ -21475,14 +21387,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-FAC-01 
 |---|---|---|---|
 | BP-SCH-051-K01 | Rôle autorisé connecté | Ouvrir `/school/logistics/facilities` | Données de l'établissement affichées |
 | BP-SCH-051-K02 | Saisie valide | Créer une salle | Enregistrement persisté, audit créé |
-| BP-SCH-051-K03 | Rôle autorisé (`owner`, `director`, `school_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/logistics/facilities` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-051-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-051-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-051-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-051-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-051-K5 | Installations et salles (détaillé) : action « + Nouvelle salle » disponible pour le rôle autorisé | Déclencher « + Nouvelle salle » (destination `BP-SCH-051-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-051-K6 | Installations et salles (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-051-K7 | Installations et salles (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/logistics/facilities` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-051-K8 | Installations et salles (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-052 — Infirmerie et santé scolaire (détaillé)
 
 **A — Identité et mission**
@@ -21674,14 +21584,13 @@ Ouverture : clic sur « + Nouvelle visite » (D1). Focus sur « Élève concern�
 |---|---|---|---|
 | BP-SCH-052-K01 | Rôle autorisé connecté | Ouvrir `/school/logistics/infirmary` | Données de l'établissement affichées |
 | BP-SCH-052-K02 | Saisie valide | Enregistrer une visite | Enregistrement persisté, audit créé |
-| BP-SCH-052-K03 | Rôle autorisé (`owner`, `director`, `nurse`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/logistics/infirmary` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-052-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-052-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-052-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-052-K5 | Infirmerie et santé scolaire (détaillé) : action « + Nouvelle visite » disponible pour le rôle autorisé | Déclencher « + Nouvelle visite » (destination `BP-SCH-052-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-052-K6 | Infirmerie et santé scolaire (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-052-K7 | Infirmerie et santé scolaire (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/logistics/infirmary` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-052-K8 | Infirmerie et santé scolaire (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-052-K07 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-053 — Bibliothèque et CDI (détaillé)
 
 **A — Identité et mission**
@@ -21742,7 +21651,7 @@ Ouverture : clic sur « + Nouvelle visite » (D1). Focus sur « Élève concern�
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, `librarian` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-053-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module LOG-LIB-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `library_loans`** (sous-module LOG-LIB-01)
@@ -21815,14 +21724,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-LIB-01 
 |---|---|---|---|
 | BP-SCH-053-K01 | Rôle autorisé connecté | Ouvrir `/school/logistics/library` | Données de l'établissement affichées |
 | BP-SCH-053-K02 | Saisie valide | Enregistrer un emprunt | Enregistrement persisté, audit créé |
-| BP-SCH-053-K03 | Rôle autorisé (`owner`, `director`, `librarian`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/logistics/library` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-053-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-053-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-053-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-053-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-053-K5 | Bibliothèque et CDI (détaillé) : action « + Nouvel emprunt » disponible pour le rôle autorisé | Déclencher « + Nouvel emprunt » (destination `BP-SCH-053-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-053-K6 | Bibliothèque et CDI (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-053-K7 | Bibliothèque et CDI (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/logistics/library` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-053-K8 | Bibliothèque et CDI (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-054 — Transport scolaire (détaillé)
 
 **A — Identité et mission**
@@ -21882,7 +21789,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-LIB-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, `transport_manager` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-054-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module LOG-TRN-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `transport_lines`** (sous-module LOG-TRN-01)
@@ -21955,14 +21862,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-TRN-01 
 |---|---|---|---|
 | BP-SCH-054-K01 | Rôle autorisé connecté | Ouvrir `/school/logistics/transport` | Données de l'établissement affichées |
 | BP-SCH-054-K02 | Saisie valide | Créer un circuit transport | Enregistrement persisté, audit créé |
-| BP-SCH-054-K03 | Rôle autorisé (`owner`, `director`, `transport_manager`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/logistics/transport` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-054-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-054-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-054-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-054-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-054-K5 | Transport scolaire (détaillé) : action « + Nouveau circuit » disponible pour le rôle autorisé | Déclencher « + Nouveau circuit » (destination `BP-SCH-054-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-054-K6 | Transport scolaire (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-054-K7 | Transport scolaire (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/logistics/transport` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-054-K8 | Transport scolaire (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-055 — Import/Export Massar (détaillé)
 
 **A — Identité et mission**
@@ -22027,7 +21932,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-TRN-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, `school_admin`, `pedagogic_director` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-055-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module DOC-MSS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_documents`** (sous-module DOC-MSS-01)
@@ -22100,14 +22005,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module DOC-MSS-01 
 |---|---|---|---|
 | BP-SCH-055-K01 | Fichier Massar valide | Cliquer `Importer` | Élèves créés/mis à jour avec `code_massar` |
 | BP-SCH-055-K02 | Classe `6e A`, S1 | Cliquer `Exporter` | Fichier Massar téléchargé |
-| BP-SCH-055-K03 | Rôle autorisé (`owner`, `director`, `school_admin`, `pedagogic_director`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/massar` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-055-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-055-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-055-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-055-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-055-K5 | Import/Export Massar (détaillé) : action « Importer » disponible pour le rôle autorisé | Déclencher « Importer » (destination `BP-SCH-055-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-055-K6 | Import/Export Massar (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-055-K7 | Import/Export Massar (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/massar` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-055-K8 | Import/Export Massar (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-SCH-056 — Identité visuelle (Branding) (détaillé)
 
 **A — Identité et mission**
@@ -22285,14 +22188,13 @@ Ouverture : clic sur « Enregistrer » (D1). Focus sur « Logo de l'établisseme
 |---|---|---|---|
 | BP-SCH-056-K01 | Rôle autorisé connecté | Ouvrir `/school/settings/branding` | Données de l'établissement affichées |
 | BP-SCH-056-K02 | Saisie valide | Mettre à jour le branding | Enregistrement persisté, audit créé |
-| BP-SCH-056-K03 | Rôle autorisé (`owner`, `director`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/settings/branding` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-056-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-056-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-056-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-056-K5 | Identité visuelle (Branding) (détaillé) : action « Enregistrer » disponible pour le rôle autorisé | Déclencher « Enregistrer » (destination `BP-SCH-056-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-056-K6 | Identité visuelle (Branding) (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-056-K7 | Identité visuelle (Branding) (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/settings/branding` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-056-K8 | Identité visuelle (Branding) (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-056-K07 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-057 — Élèves (détaillé)
 
 **A — Identité et mission**
@@ -22485,14 +22387,13 @@ Ouverture : clic sur « + Nouvel élève » (D1). Focus sur « Nom de famille »
 | BP-SCH-057-K01 | `secretary` connecté | Ouvrir `/school/students` | Liste des élèves de l'école affichée |
 | BP-SCH-057-K02 | Formulaire valide | Créer élève | Élève créé et visible dans le tableau |
 | BP-SCH-057-K03 | Filtre `6e A` | Cliquer `Exporter CSV` | CSV contient uniquement les élèves de `6e A` |
-| BP-SCH-057-K04 | Rôle autorisé (`owner`, `director`, `school_admin`, `secretary`, `pedagogic_director`, `admissions`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/students` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-057-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-057-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-057-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-057-K5 | Élèves (détaillé) : action « + Nouvel élève » disponible pour le rôle autorisé | Déclencher « + Nouvel élève » (destination `BP-SCH-057-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-057-K6 | Élèves (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-057-K7 | Élèves (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/students` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-057-K8 | Élèves (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-057-K08 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-058 — Tâches de l'établissement (détaillé)
 
 **A — Identité et mission**
@@ -22682,14 +22583,13 @@ Ouverture : clic sur « + Nouvelle tâche » (D1). Focus sur « Titre de la tâc
 |---|---|---|---|
 | BP-SCH-058-K01 | Rôle autorisé connecté | Ouvrir `/school/tasks` | Données de l'établissement affichées |
 | BP-SCH-058-K02 | Saisie valide | Créer une tâche | Enregistrement persisté, audit créé |
-| BP-SCH-058-K03 | Rôle autorisé (`owner`, `director`, `school_admin`, `staff`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/tasks` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-058-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-058-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-058-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-058-K5 | Tâches de l'établissement (détaillé) : action « + Nouvelle tâche » disponible pour le rôle autorisé | Déclencher « + Nouvelle tâche » (destination `BP-SCH-058-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-058-K6 | Tâches de l'établissement (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-058-K7 | Tâches de l'établissement (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/tasks` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-058-K8 | Tâches de l'établissement (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-058-K07 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-059 — Espace de travail (Workspace) (détaillé)
 
 **A — Identité et mission**
@@ -22878,14 +22778,13 @@ Ouverture : clic sur « + Ajouter rappel » (D1). Focus sur « Titre du rappel �
 |---|---|---|---|
 | BP-SCH-059-K01 | Rôle autorisé connecté | Ouvrir `/school/workspace` | Données de l'établissement affichées |
 | BP-SCH-059-K02 | Saisie valide | Ajouter un rappel | Enregistrement persisté, audit créé |
-| BP-SCH-059-K03 | Rôle autorisé (`owner`, `director`, `school_admin`, `staff`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/workspace` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-059-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-059-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-059-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SCH-059-K5 | Espace de travail (Workspace) (détaillé) : action « + Ajouter rappel » disponible pour le rôle autorisé | Déclencher « + Ajouter rappel » (destination `BP-SCH-059-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-059-K6 | Espace de travail (Workspace) (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-059-K7 | Espace de travail (Workspace) (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/workspace` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-059-K8 | Espace de travail (Workspace) (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SCH-059-K07 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-SCH-060 — Rentrée et passage d'année (détaillé)
 
 **A — Identité et mission**
@@ -22952,7 +22851,7 @@ Ouverture : clic sur « + Ajouter rappel » (D1). Focus sur « Titre du rappel �
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `owner`, `director`, `pedagogic_director`, `school_admin` ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-SCH-060-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PED-CLS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_classes`** (sous-module PED-CLS-01)
@@ -23024,14 +22923,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-CLS-01 
 | ID | Given | When | Then |
 |---|---|---|---|
 | BP-SCH-060-K01 | Élève admis en 6e A | Cliquer `Exécuter la transition` et confirmer | Inscription 2026-2027 créée en `6e A` |
-| BP-SCH-060-K02 | Rôle autorisé (`owner`, `director`, `pedagogic_director`, `school_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/school/year-transition` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SCH-060-K03 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SCH-060-K04 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SCH-060-K05 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-SCH-060-K06 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-SCH-060-K5 | Rentrée et passage d'année (détaillé) : action « Exécuter la transition » disponible pour le rôle autorisé | Déclencher « Exécuter la transition » (destination `BP-SCH-060-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SCH-060-K6 | Rentrée et passage d'année (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SCH-060-K7 | Rentrée et passage d'année (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/school/year-transition` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SCH-060-K8 | Rentrée et passage d'année (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PRT-001 — Tableau de bord enseignant (détaillé)
 
 **A — Identité et mission**
@@ -23201,7 +23098,7 @@ Sources : teaching_assignments, timetable_slots, attendance_records, homework, h
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `teacher` (strictement limité à ses classes et matières affectées) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PRT-002-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PED-CLS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `teaching_assignments`** (sous-module PED-CLS-01)
@@ -23274,14 +23171,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-CLS-01 
 |---|---|---|---|
 | BP-PRT-002-K01 | `teacher` affecté à `6e A` | Ouvrir `/portal/teacher/agenda` | Uniquement les données de `6e A` visibles |
 | BP-PRT-002-K02 | Saisie valide sur `6e A` | Consulter une classe affectée | Enregistrement persisté, audit créé |
-| BP-PRT-002-K03 | Rôle autorisé (`teacher` (strictement limité à ses classes et matières affectées)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/teacher/agenda` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PRT-002-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PRT-002-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PRT-002-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PRT-002-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PRT-002-K5 | Mes classes (détaillé) : action « Voir élèves » disponible pour le rôle autorisé | Déclencher « Voir élèves » (destination `BP-PRT-002-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PRT-002-K6 | Mes classes (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PRT-002-K7 | Mes classes (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/teacher/agenda` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PRT-002-K8 | Mes classes (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PRT-003 — Emploi du temps enseignant (détaillé)
 
 **A — Identité et mission**
@@ -23341,7 +23236,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-CLS-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `teacher` (strictement limité à ses classes et matières affectées) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PRT-003-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PED-TIM-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `timetable_slots`** (sous-module PED-TIM-01)
@@ -23414,14 +23309,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-TIM-01 
 |---|---|---|---|
 | BP-PRT-003-K01 | `teacher` affecté à `6e A` | Ouvrir `/portal/teacher/timetable` | Uniquement les données de `6e A` visibles |
 | BP-PRT-003-K02 | Saisie valide sur `6e A` | Exporter l'emploi du temps | Enregistrement persisté, audit créé |
-| BP-PRT-003-K03 | Rôle autorisé (`teacher` (strictement limité à ses classes et matières affectées)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/teacher/timetable` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PRT-003-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PRT-003-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PRT-003-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PRT-003-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PRT-003-K5 | Emploi du temps enseignant (détaillé) : action « Exporter PDF » disponible pour le rôle autorisé | Déclencher « Exporter PDF » (destination `BP-PRT-003-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PRT-003-K6 | Emploi du temps enseignant (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PRT-003-K7 | Emploi du temps enseignant (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/teacher/timetable` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PRT-003-K8 | Emploi du temps enseignant (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PRT-004 — Appel et présences (détaillé)
 
 **A — Identité et mission**
@@ -23610,14 +23503,13 @@ Ouverture : clic sur « Appel » (menu) ou sur un créneau du jour. Focus sur «
 |---|---|---|---|
 | BP-PRT-004-K01 | `teacher` affecté à `6e A` | Ouvrir `/portal/teacher/attendance` | Uniquement les données de `6e A` visibles |
 | BP-PRT-004-K02 | Saisie valide sur `6e A` | Valider l'appel de la classe | Enregistrement persisté, audit créé |
-| BP-PRT-004-K03 | Rôle autorisé (`teacher` (strictement limité à ses classes et matières affectées)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/teacher/attendance` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PRT-004-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PRT-004-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PRT-004-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-PRT-004-K5 | Appel et présences (détaillé) : action « Valider l'appel » disponible pour le rôle autorisé | Déclencher « Valider l'appel » (destination `BP-PRT-004-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PRT-004-K6 | Appel et présences (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PRT-004-K7 | Appel et présences (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/teacher/attendance` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PRT-004-K8 | Appel et présences (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-PRT-004-K07 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-PRT-005 — Devoirs et contenus (détaillé)
 
 **A — Identité et mission**
@@ -23808,14 +23700,13 @@ Ouverture : clic sur « + Nouveau devoir » (D1). Focus sur « Classe ». Fermet
 |---|---|---|---|
 | BP-PRT-005-K01 | `teacher` affecté à `6e A` | Ouvrir `/portal/teacher/homework` | Uniquement les données de `6e A` visibles |
 | BP-PRT-005-K02 | Saisie valide sur `6e A` | Publier un devoir | Enregistrement persisté, audit créé |
-| BP-PRT-005-K03 | Rôle autorisé (`teacher` (strictement limité à ses classes et matières affectées)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/teacher/homework` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PRT-005-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PRT-005-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PRT-005-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-PRT-005-K5 | Devoirs et contenus (détaillé) : action « + Nouveau devoir » disponible pour le rôle autorisé | Déclencher « + Nouveau devoir » (destination `BP-PRT-005-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PRT-005-K6 | Devoirs et contenus (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PRT-005-K7 | Devoirs et contenus (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/teacher/homework` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PRT-005-K8 | Devoirs et contenus (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-PRT-005-K07 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-PRT-006 — Évaluations et notes (détaillé)
 
 **A — Identité et mission**
@@ -23957,14 +23848,13 @@ Non applicable — aucune modale métier sur cet écran : la saisie des notes se
 |---|---|---|---|
 | BP-PRT-006-K01 | `teacher` affecté à `6e A` | Ouvrir `/portal/teacher/grades` | Uniquement les données de `6e A` visibles |
 | BP-PRT-006-K02 | Saisie valide sur `6e A` | Saisir et enregistrer des notes | Enregistrement persisté, audit créé |
-| BP-PRT-006-K03 | Rôle autorisé (`teacher` (strictement limité à ses classes et matières affectées)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/teacher/grades` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PRT-006-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PRT-006-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PRT-006-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-PRT-006-K5 | Évaluations et notes (détaillé) : action « Enregistrer les notes » disponible pour le rôle autorisé | Déclencher « Enregistrer les notes » (destination `BP-PRT-006-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PRT-006-K6 | Évaluations et notes (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PRT-006-K7 | Évaluations et notes (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/teacher/grades` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PRT-006-K8 | Évaluations et notes (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-PRT-006-K07 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-PRT-007 — Messagerie enseignant (détaillé)
 
 **A — Identité et mission**
@@ -24024,7 +23914,7 @@ Non applicable — aucune modale métier sur cet écran : la saisie des notes se
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `teacher` (strictement limité à ses classes et matières affectées) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PRT-007-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module COM-MSG-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `conversations_messages`** (sous-module COM-MSG-01)
@@ -24097,14 +23987,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-MSG-01 
 |---|---|---|---|
 | BP-PRT-007-K01 | `teacher` affecté à `6e A` | Ouvrir `/portal/teacher/messages` | Uniquement les données de `6e A` visibles |
 | BP-PRT-007-K02 | Saisie valide sur `6e A` | Envoyer un message à un parent | Enregistrement persisté, audit créé |
-| BP-PRT-007-K03 | Rôle autorisé (`teacher` (strictement limité à ses classes et matières affectées)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/teacher/messages` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PRT-007-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PRT-007-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PRT-007-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PRT-007-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PRT-007-K5 | Messagerie enseignant (détaillé) : action « + Nouveau message » disponible pour le rôle autorisé | Déclencher « + Nouveau message » (destination `BP-PRT-007-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PRT-007-K6 | Messagerie enseignant (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PRT-007-K7 | Messagerie enseignant (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/teacher/messages` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PRT-007-K8 | Messagerie enseignant (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PRT-008 — Cahier de texte (détaillé)
 
 **A — Identité et mission**
@@ -24294,14 +24182,13 @@ Ouverture : clic sur « + Nouvelle séance » (D1). Focus sur « Classe ». Ferm
 |---|---|---|---|
 | BP-PRT-008-K01 | `teacher` affecté à `6e A` | Ouvrir `/portal/teacher/resources` | Uniquement les données de `6e A` visibles |
 | BP-PRT-008-K02 | Saisie valide sur `6e A` | Enregistrer une séance | Enregistrement persisté, audit créé |
-| BP-PRT-008-K03 | Rôle autorisé (`teacher` (strictement limité à ses classes et matières affectées)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/teacher/resources` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PRT-008-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PRT-008-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PRT-008-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-PRT-008-K5 | Cahier de texte (détaillé) : action « + Nouvelle séance » disponible pour le rôle autorisé | Déclencher « + Nouvelle séance » (destination `BP-PRT-008-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PRT-008-K6 | Cahier de texte (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PRT-008-K7 | Cahier de texte (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/teacher/resources` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PRT-008-K8 | Cahier de texte (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-PRT-008-K07 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-PRT-009 — Mes documents enseignant (détaillé)
 
 **A — Identité et mission**
@@ -24361,7 +24248,7 @@ Ouverture : clic sur « + Nouvelle séance » (D1). Focus sur « Classe ». Ferm
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `teacher` (strictement limité à ses classes et matières affectées) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PRT-009-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module DOC-DMS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_documents`** (sous-module DOC-DMS-01)
@@ -24434,14 +24321,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module DOC-DMS-01 
 |---|---|---|---|
 | BP-PRT-009-K01 | `teacher` affecté à `6e A` | Ouvrir `/portal/teacher/documents` | Uniquement les données de `6e A` visibles |
 | BP-PRT-009-K02 | Saisie valide sur `6e A` | Télécharger un document personnel | Enregistrement persisté, audit créé |
-| BP-PRT-009-K03 | Rôle autorisé (`teacher` (strictement limité à ses classes et matières affectées)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/teacher/documents` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PRT-009-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PRT-009-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PRT-009-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PRT-009-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PRT-009-K5 | Mes documents enseignant (détaillé) : action « Télécharger PDF » disponible pour le rôle autorisé | Déclencher « Télécharger PDF » (destination `BP-PRT-009-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PRT-009-K6 | Mes documents enseignant (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PRT-009-K7 | Mes documents enseignant (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/teacher/documents` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PRT-009-K8 | Mes documents enseignant (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PRT-010 — Mon profil enseignant (détaillé)
 
 **A — Identité et mission**
@@ -24580,14 +24465,13 @@ Non applicable — aucune modale métier sur cet écran : le formulaire de profi
 |---|---|---|---|
 | BP-PRT-010-K01 | `teacher` affecté à `6e A` | Ouvrir `/portal/teacher/profile` | Uniquement les données de `6e A` visibles |
 | BP-PRT-010-K02 | Saisie valide sur `6e A` | Mettre à jour le téléphone | Enregistrement persisté, audit créé |
-| BP-PRT-010-K03 | Rôle autorisé (`teacher` (strictement limité à ses classes et matières affectées)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/teacher/profile` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PRT-010-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PRT-010-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PRT-010-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-PRT-010-K5 | Mon profil enseignant (détaillé) : action « Enregistrer » disponible pour le rôle autorisé | Déclencher « Enregistrer » (destination `BP-PRT-010-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PRT-010-K6 | Mon profil enseignant (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PRT-010-K7 | Mon profil enseignant (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/teacher/profile` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PRT-010-K8 | Mon profil enseignant (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-PRT-010-K07 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 #### BP-PAR-001 — Tableau de bord parent (détaillé)
 
 **A — Identité et mission**
@@ -24758,7 +24642,7 @@ Sources : students, enrollments, attendance_records, grades, school_invoices, sc
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PAR-002-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module COM-PRT-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `students`** (sous-module COM-PRT-01)
@@ -24831,14 +24715,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-PRT-01 
 |---|---|---|---|
 | BP-PAR-002-K01 | `parent` connecté | Ouvrir `/portal/parent/children` | Uniquement les données autorisées affichées |
 | BP-PAR-002-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-PAR-002-K03 | Rôle autorisé (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/parent/children` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PAR-002-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PAR-002-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PAR-002-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PAR-002-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PAR-002-K5 | Mes enfants (détaillé) : action « Sélectionner » disponible pour le rôle autorisé | Déclencher « Sélectionner » (destination `BP-PAR-002-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PAR-002-K6 | Mes enfants (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PAR-002-K7 | Mes enfants (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/parent/children` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PAR-002-K8 | Mes enfants (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PAR-019 — Emploi du temps enfant (détaillé)
 
 **A — Identité et mission**
@@ -24900,7 +24782,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-PRT-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PAR-019-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PED-TIM-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `timetable_slots`** (sous-module PED-TIM-01)
@@ -24973,14 +24855,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-TIM-01 
 |---|---|---|---|
 | BP-PAR-019-K01 | `parent` connecté | Ouvrir `/portal/parent/timetable` | Uniquement les données autorisées affichées |
 | BP-PAR-019-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-PAR-019-K03 | Rôle autorisé (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/parent/timetable` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PAR-019-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PAR-019-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PAR-019-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PAR-019-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PAR-019-K5 | Emploi du temps enfant (détaillé) : action « Exporter PDF » disponible pour le rôle autorisé | Déclencher « Exporter PDF » (destination `BP-PAR-019-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PAR-019-K6 | Emploi du temps enfant (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PAR-019-K7 | Emploi du temps enfant (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/parent/timetable` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PAR-019-K8 | Emploi du temps enfant (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PAR-003 — Cours et ressources (détaillé)
 
 **A — Identité et mission**
@@ -25041,7 +24921,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-TIM-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PAR-003-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PED-LMS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `homework`** (sous-module PED-LMS-01)
@@ -25114,14 +24994,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-LMS-01 
 |---|---|---|---|
 | BP-PAR-003-K01 | `parent` connecté | Ouvrir `/portal/parent/resources` | Uniquement les données autorisées affichées |
 | BP-PAR-003-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-PAR-003-K03 | Rôle autorisé (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/parent/resources` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PAR-003-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PAR-003-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PAR-003-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PAR-003-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PAR-003-K5 | Cours et ressources (détaillé) : action « Télécharger » disponible pour le rôle autorisé | Déclencher « Télécharger » (destination `BP-PAR-003-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PAR-003-K6 | Cours et ressources (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PAR-003-K7 | Cours et ressources (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/parent/resources` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PAR-003-K8 | Cours et ressources (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PAR-004 — Devoirs de l'enfant (détaillé)
 
 **A — Identité et mission**
@@ -25182,7 +25060,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-LMS-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PAR-004-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« rendu de devoir » uniquement si le sous-module PED-HOM-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `homework`** (sous-module PED-HOM-01)
@@ -25255,14 +25133,12 @@ Action propre éventuelle (« rendu de devoir » uniquement si le sous-module PE
 |---|---|---|---|
 | BP-PAR-004-K01 | `parent` connecté | Ouvrir `/portal/parent/homework` | Uniquement les données autorisées affichées |
 | BP-PAR-004-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-PAR-004-K03 | Rôle autorisé (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/parent/homework` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PAR-004-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PAR-004-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PAR-004-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PAR-004-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PAR-004-K5 | Devoirs de l'enfant (détaillé) : action « Voir détail » disponible pour le rôle autorisé | Déclencher « Voir détail » (destination `BP-PAR-004-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PAR-004-K6 | Devoirs de l'enfant (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PAR-004-K7 | Devoirs de l'enfant (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/parent/homework` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PAR-004-K8 | Devoirs de l'enfant (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PAR-005 — Notes et résultats (détaillé)
 
 **A — Identité et mission**
@@ -25323,7 +25199,7 @@ Action propre éventuelle (« rendu de devoir » uniquement si le sous-module PE
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PAR-005-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PED-GRD-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `grades`** (sous-module PED-GRD-01)
@@ -25396,14 +25272,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-GRD-01 
 |---|---|---|---|
 | BP-PAR-005-K01 | `parent` connecté | Ouvrir `/portal/parent/grades` | Uniquement les données autorisées affichées |
 | BP-PAR-005-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-PAR-005-K03 | Rôle autorisé (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/parent/grades` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PAR-005-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PAR-005-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PAR-005-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PAR-005-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PAR-005-K5 | Notes et résultats (détaillé) : action « Filtrer période » disponible pour le rôle autorisé | Déclencher « Filtrer période » (destination `BP-PAR-005-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PAR-005-K6 | Notes et résultats (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PAR-005-K7 | Notes et résultats (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/parent/grades` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PAR-005-K8 | Notes et résultats (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PAR-006 — Bulletins scolaires (détaillé)
 
 **A — Identité et mission**
@@ -25464,7 +25338,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-GRD-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PAR-006-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PED-GRD-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `grades`** (sous-module PED-GRD-01)
@@ -25537,14 +25411,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-GRD-01 
 |---|---|---|---|
 | BP-PAR-006-K01 | `parent` connecté | Ouvrir `/portal/parent/bulletins` | Uniquement les données autorisées affichées |
 | BP-PAR-006-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-PAR-006-K03 | Rôle autorisé (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/parent/bulletins` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PAR-006-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PAR-006-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PAR-006-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PAR-006-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PAR-006-K5 | Bulletins scolaires (détaillé) : action « Télécharger PDF » disponible pour le rôle autorisé | Déclencher « Télécharger PDF » (destination `BP-PAR-006-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PAR-006-K6 | Bulletins scolaires (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PAR-006-K7 | Bulletins scolaires (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/parent/bulletins` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PAR-006-K8 | Bulletins scolaires (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PAR-007 — Absences et retards (détaillé)
 
 **A — Identité et mission**
@@ -25605,7 +25477,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-GRD-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PAR-007-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PED-ATT-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `attendance_records`** (sous-module PED-ATT-01)
@@ -25678,14 +25550,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-ATT-01 
 |---|---|---|---|
 | BP-PAR-007-K01 | `parent` connecté | Ouvrir `/portal/parent/attendance` | Uniquement les données autorisées affichées |
 | BP-PAR-007-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-PAR-007-K03 | Rôle autorisé (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/parent/attendance` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PAR-007-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PAR-007-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PAR-007-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PAR-007-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PAR-007-K5 | Absences et retards (détaillé) : action « Justifier » disponible pour le rôle autorisé | Déclencher « Justifier » (destination `BP-PAR-007-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PAR-007-K6 | Absences et retards (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PAR-007-K7 | Absences et retards (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/parent/attendance` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PAR-007-K8 | Absences et retards (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PAR-008 — Discipline enfant (détaillé)
 
 **A — Identité et mission**
@@ -25746,7 +25616,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-ATT-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PAR-008-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PED-DIS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `discipline_incidents`** (sous-module PED-DIS-01)
@@ -25819,14 +25689,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-DIS-01 
 |---|---|---|---|
 | BP-PAR-008-K01 | `parent` connecté | Ouvrir `/portal/parent/discipline` | Uniquement les données autorisées affichées |
 | BP-PAR-008-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-PAR-008-K03 | Rôle autorisé (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/parent/discipline` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PAR-008-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PAR-008-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PAR-008-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PAR-008-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PAR-008-K5 | Discipline enfant (détaillé) : action « Accuser réception » disponible pour le rôle autorisé | Déclencher « Accuser réception » (destination `BP-PAR-008-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PAR-008-K6 | Discipline enfant (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PAR-008-K7 | Discipline enfant (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/parent/discipline` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PAR-008-K8 | Discipline enfant (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PAR-009 — Finance et factures famille (détaillé)
 
 **A — Identité et mission**
@@ -25887,7 +25755,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-DIS-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PAR-009-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« paiement » uniquement si le sous-module FIN-INV-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_invoices`** (sous-module FIN-INV-01)
@@ -25960,14 +25828,12 @@ Action propre éventuelle (« paiement » uniquement si le sous-module FIN-INV-0
 |---|---|---|---|
 | BP-PAR-009-K01 | `parent` connecté | Ouvrir `/portal/parent/finance` | Uniquement les données autorisées affichées |
 | BP-PAR-009-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-PAR-009-K03 | Rôle autorisé (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/parent/finance` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PAR-009-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PAR-009-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PAR-009-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PAR-009-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PAR-009-K5 | Finance et factures famille (détaillé) : action « Télécharger reçu » disponible pour le rôle autorisé | Déclencher « Télécharger reçu » (destination `BP-PAR-009-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PAR-009-K6 | Finance et factures famille (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PAR-009-K7 | Finance et factures famille (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/parent/finance` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PAR-009-K8 | Finance et factures famille (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PAR-010 — Autorisations parentales (détaillé)
 
 **A — Identité et mission**
@@ -26028,7 +25894,7 @@ Action propre éventuelle (« paiement » uniquement si le sous-module FIN-INV-0
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PAR-010-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« autorisation » uniquement si le sous-module GOV-APR-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `role_permissions`** (sous-module GOV-APR-01)
@@ -26101,14 +25967,12 @@ Action propre éventuelle (« autorisation » uniquement si le sous-module GOV-A
 |---|---|---|---|
 | BP-PAR-010-K01 | `parent` connecté | Ouvrir `/portal/parent/authorizations` | Uniquement les données autorisées affichées |
 | BP-PAR-010-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-PAR-010-K03 | Rôle autorisé (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/parent/authorizations` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PAR-010-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PAR-010-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PAR-010-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PAR-010-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PAR-010-K5 | Autorisations parentales (détaillé) : action « Signer » disponible pour le rôle autorisé | Déclencher « Signer » (destination `BP-PAR-010-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PAR-010-K6 | Autorisations parentales (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PAR-010-K7 | Autorisations parentales (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/parent/authorizations` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PAR-010-K8 | Autorisations parentales (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PAR-011 — Transport scolaire enfant (détaillé)
 
 **A — Identité et mission**
@@ -26169,7 +26033,7 @@ Action propre éventuelle (« autorisation » uniquement si le sous-module GOV-A
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PAR-011-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module LOG-TRN-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `transport_lines`** (sous-module LOG-TRN-01)
@@ -26242,14 +26106,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-TRN-01 
 |---|---|---|---|
 | BP-PAR-011-K01 | `parent` connecté | Ouvrir `/portal/parent/transport` | Uniquement les données autorisées affichées |
 | BP-PAR-011-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-PAR-011-K03 | Rôle autorisé (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/parent/transport` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PAR-011-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PAR-011-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PAR-011-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PAR-011-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PAR-011-K5 | Transport scolaire enfant (détaillé) : action « Voir circuit » disponible pour le rôle autorisé | Déclencher « Voir circuit » (destination `BP-PAR-011-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PAR-011-K6 | Transport scolaire enfant (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PAR-011-K7 | Transport scolaire enfant (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/parent/transport` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PAR-011-K8 | Transport scolaire enfant (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PAR-012 — Cantine enfant (détaillé)
 
 **A — Identité et mission**
@@ -26310,7 +26172,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-TRN-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PAR-012-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module LOG-CAN-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `canteen_menus_reservations`** (sous-module LOG-CAN-01)
@@ -26383,14 +26245,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-CAN-01 
 |---|---|---|---|
 | BP-PAR-012-K01 | `parent` connecté | Ouvrir `/portal/parent/cantine` | Uniquement les données autorisées affichées |
 | BP-PAR-012-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-PAR-012-K03 | Rôle autorisé (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/parent/cantine` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PAR-012-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PAR-012-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PAR-012-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PAR-012-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PAR-012-K5 | Cantine enfant (détaillé) : action « Réserver » disponible pour le rôle autorisé | Déclencher « Réserver » (destination `BP-PAR-012-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PAR-012-K6 | Cantine enfant (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PAR-012-K7 | Cantine enfant (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/parent/cantine` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PAR-012-K8 | Cantine enfant (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PAR-013 — Santé scolaire enfant (détaillé)
 
 **A — Identité et mission**
@@ -26451,7 +26311,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-CAN-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PAR-013-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module LOG-HLT-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `health_records_pai`** (sous-module LOG-HLT-01)
@@ -26524,14 +26384,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-HLT-01 
 |---|---|---|---|
 | BP-PAR-013-K01 | `parent` connecté | Ouvrir `/portal/parent/health` | Uniquement les données autorisées affichées |
 | BP-PAR-013-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-PAR-013-K03 | Rôle autorisé (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/parent/health` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PAR-013-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PAR-013-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PAR-013-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PAR-013-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PAR-013-K5 | Santé scolaire enfant (détaillé) : action « Voir fiche » disponible pour le rôle autorisé | Déclencher « Voir fiche » (destination `BP-PAR-013-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PAR-013-K6 | Santé scolaire enfant (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PAR-013-K7 | Santé scolaire enfant (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/parent/health` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PAR-013-K8 | Santé scolaire enfant (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PAR-014 — Documents famille (détaillé)
 
 **A — Identité et mission**
@@ -26592,7 +26450,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-HLT-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PAR-014-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module DOC-DMS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_documents`** (sous-module DOC-DMS-01)
@@ -26665,14 +26523,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module DOC-DMS-01 
 |---|---|---|---|
 | BP-PAR-014-K01 | `parent` connecté | Ouvrir `/portal/parent/documents` | Uniquement les données autorisées affichées |
 | BP-PAR-014-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-PAR-014-K03 | Rôle autorisé (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/parent/documents` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PAR-014-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PAR-014-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PAR-014-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PAR-014-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PAR-014-K5 | Documents famille (détaillé) : action « Demander document » disponible pour le rôle autorisé | Déclencher « Demander document » (destination `BP-PAR-014-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PAR-014-K6 | Documents famille (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PAR-014-K7 | Documents famille (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/parent/documents` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PAR-014-K8 | Documents famille (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PAR-015 — Messagerie parent (détaillé)
 
 **A — Identité et mission**
@@ -26733,7 +26589,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module DOC-DMS-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PAR-015-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module COM-MSG-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `conversations_messages`** (sous-module COM-MSG-01)
@@ -26806,14 +26662,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-MSG-01 
 |---|---|---|---|
 | BP-PAR-015-K01 | `parent` connecté | Ouvrir `/portal/parent/messages` | Uniquement les données autorisées affichées |
 | BP-PAR-015-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-PAR-015-K03 | Rôle autorisé (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/parent/messages` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PAR-015-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PAR-015-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PAR-015-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PAR-015-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PAR-015-K5 | Messagerie parent (détaillé) : action « + Nouveau message » disponible pour le rôle autorisé | Déclencher « + Nouveau message » (destination `BP-PAR-015-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PAR-015-K6 | Messagerie parent (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PAR-015-K7 | Messagerie parent (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/parent/messages` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PAR-015-K8 | Messagerie parent (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PAR-016 — Agenda et événements (détaillé)
 
 **A — Identité et mission**
@@ -26874,7 +26728,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-MSG-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PAR-016-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module COM-CAL-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `notifications_outbox`** (sous-module COM-CAL-01)
@@ -26947,14 +26801,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-CAL-01 
 |---|---|---|---|
 | BP-PAR-016-K01 | `parent` connecté | Ouvrir `/portal/parent/calendar` | Uniquement les données autorisées affichées |
 | BP-PAR-016-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-PAR-016-K03 | Rôle autorisé (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/parent/calendar` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PAR-016-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PAR-016-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PAR-016-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PAR-016-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PAR-016-K5 | Agenda et événements (détaillé) : action « Ajouter calendrier » disponible pour le rôle autorisé | Déclencher « Ajouter calendrier » (destination `BP-PAR-016-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PAR-016-K6 | Agenda et événements (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PAR-016-K7 | Agenda et événements (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/parent/calendar` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PAR-016-K8 | Agenda et événements (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PAR-017 — Notifications parent (détaillé)
 
 **A — Identité et mission**
@@ -27015,7 +26867,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-CAL-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PAR-017-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module COM-NTF-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `notifications_outbox`** (sous-module COM-NTF-01)
@@ -27088,14 +26940,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-NTF-01 
 |---|---|---|---|
 | BP-PAR-017-K01 | `parent` connecté | Ouvrir `/portal/parent/notifications` | Uniquement les données autorisées affichées |
 | BP-PAR-017-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-PAR-017-K03 | Rôle autorisé (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/parent/notifications` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PAR-017-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PAR-017-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PAR-017-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PAR-017-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PAR-017-K5 | Notifications parent (détaillé) : action « Tout marquer lu » disponible pour le rôle autorisé | Déclencher « Tout marquer lu » (destination `BP-PAR-017-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PAR-017-K6 | Notifications parent (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PAR-017-K7 | Notifications parent (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/parent/notifications` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PAR-017-K8 | Notifications parent (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-PAR-018 — Mon profil parent (détaillé)
 
 **A — Identité et mission**
@@ -27156,7 +27006,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-NTF-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-PAR-018-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module SEC-IAM-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `profiles`** (sous-module SEC-IAM-01)
@@ -27229,14 +27079,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module SEC-IAM-01 
 |---|---|---|---|
 | BP-PAR-018-K01 | `parent` connecté | Ouvrir `/portal/parent/profile` | Uniquement les données autorisées affichées |
 | BP-PAR-018-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-PAR-018-K03 | Rôle autorisé (`parent` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/parent/profile` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-PAR-018-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-PAR-018-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-PAR-018-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-PAR-018-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-PAR-018-K5 | Mon profil parent (détaillé) : action « Enregistrer » disponible pour le rôle autorisé | Déclencher « Enregistrer » (destination `BP-PAR-018-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-PAR-018-K6 | Mon profil parent (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-PAR-018-K7 | Mon profil parent (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/parent/profile` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-PAR-018-K8 | Mon profil parent (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-STU-001 — Tableau de bord élève (détaillé)
 
 **A — Identité et mission**
@@ -27405,7 +27253,7 @@ Sources : students, enrollments, timetable_slots, homework, homework_submissions
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-002-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PED-CUR-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_subjects`** (sous-module PED-CUR-01)
@@ -27478,14 +27326,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-CUR-01 
 |---|---|---|---|
 | BP-STU-002-K01 | `student` connecté | Ouvrir `/portal/student/subjects` | Uniquement les données autorisées affichées |
 | BP-STU-002-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-002-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/subjects` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-STU-002-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-STU-002-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-STU-002-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-STU-002-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-STU-002-K5 | Mes matières (détaillé) : action « Voir cours » disponible pour le rôle autorisé | Déclencher « Voir cours » (destination `BP-STU-002-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-STU-002-K6 | Mes matières (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-STU-002-K7 | Mes matières (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/student/subjects` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-STU-002-K8 | Mes matières (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-STU-003 — Emploi du temps élève (détaillé)
 
 **A — Identité et mission**
@@ -27546,7 +27392,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-CUR-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-003-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PED-TIM-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `timetable_slots`** (sous-module PED-TIM-01)
@@ -27619,14 +27465,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-TIM-01 
 |---|---|---|---|
 | BP-STU-003-K01 | `student` connecté | Ouvrir `/portal/student/timetable` | Uniquement les données autorisées affichées |
 | BP-STU-003-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-003-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/timetable` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-STU-003-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-STU-003-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-STU-003-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-STU-003-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-STU-003-K5 | Emploi du temps élève (détaillé) : action « Exporter PDF » disponible pour le rôle autorisé | Déclencher « Exporter PDF » (destination `BP-STU-003-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-STU-003-K6 | Emploi du temps élève (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-STU-003-K7 | Emploi du temps élève (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/student/timetable` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-STU-003-K8 | Emploi du temps élève (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-STU-004 — Cours et ressources élève (détaillé)
 
 **A — Identité et mission**
@@ -27686,7 +27530,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-TIM-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-004-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PED-LMS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `homework`** (sous-module PED-LMS-01)
@@ -27759,14 +27603,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-LMS-01 
 |---|---|---|---|
 | BP-STU-004-K01 | `student` connecté | Ouvrir `/portal/student/resources` | Uniquement les données autorisées affichées |
 | BP-STU-004-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-004-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/resources` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-STU-004-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-STU-004-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-STU-004-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-STU-004-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-STU-004-K5 | Cours et ressources élève (détaillé) : action « Télécharger » disponible pour le rôle autorisé | Déclencher « Télécharger » (destination `BP-STU-004-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-STU-004-K6 | Cours et ressources élève (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-STU-004-K7 | Cours et ressources élève (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/student/resources` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-STU-004-K8 | Cours et ressources élève (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-STU-005 — Cahier de texte élève (détaillé)
 
 **A — Identité et mission**
@@ -27826,7 +27668,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-LMS-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-005-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PED-HOM-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `homework`** (sous-module PED-HOM-01)
@@ -27899,14 +27741,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-HOM-01 
 |---|---|---|---|
 | BP-STU-005-K01 | `student` connecté | Ouvrir `/portal/student/homework` | Uniquement les données autorisées affichées |
 | BP-STU-005-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-005-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/homework` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-STU-005-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-STU-005-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-STU-005-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-STU-005-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-STU-005-K5 | Cahier de texte élève (détaillé) : action « Filtrer matière » disponible pour le rôle autorisé | Déclencher « Filtrer matière » (destination `BP-STU-005-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-STU-005-K6 | Cahier de texte élève (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-STU-005-K7 | Cahier de texte élève (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/student/homework` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-STU-005-K8 | Cahier de texte élève (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-STU-006 — Devoirs élève (détaillé)
 
 **A — Identité et mission**
@@ -27966,7 +27806,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-HOM-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-006-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« rendu de devoir » uniquement si le sous-module PED-HOM-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `homework`** (sous-module PED-HOM-01)
@@ -28039,14 +27879,12 @@ Action propre éventuelle (« rendu de devoir » uniquement si le sous-module PE
 |---|---|---|---|
 | BP-STU-006-K01 | `student` connecté | Ouvrir `/portal/student/assignments` | Uniquement les données autorisées affichées |
 | BP-STU-006-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-006-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/assignments` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-STU-006-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-STU-006-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-STU-006-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-STU-006-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-STU-006-K5 | Devoirs élève (détaillé) : action « Déposer devoir » disponible pour le rôle autorisé | Déclencher « Déposer devoir » (destination `BP-STU-006-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-STU-006-K6 | Devoirs élève (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-STU-006-K7 | Devoirs élève (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/student/assignments` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-STU-006-K8 | Devoirs élève (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-STU-007 — Évaluations élève (détaillé)
 
 **A — Identité et mission**
@@ -28106,7 +27944,7 @@ Action propre éventuelle (« rendu de devoir » uniquement si le sous-module PE
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-007-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PED-GRD-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `grades`** (sous-module PED-GRD-01)
@@ -28179,14 +28017,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-GRD-01 
 |---|---|---|---|
 | BP-STU-007-K01 | `student` connecté | Ouvrir `/portal/student/evaluations` | Uniquement les données autorisées affichées |
 | BP-STU-007-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-007-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/evaluations` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-STU-007-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-STU-007-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-STU-007-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-STU-007-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-STU-007-K5 | Évaluations élève (détaillé) : action « Voir détail » disponible pour le rôle autorisé | Déclencher « Voir détail » (destination `BP-STU-007-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-STU-007-K6 | Évaluations élève (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-STU-007-K7 | Évaluations élève (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/student/evaluations` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-STU-007-K8 | Évaluations élève (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-STU-008 — Notes et résultats élève (détaillé)
 
 **A — Identité et mission**
@@ -28246,7 +28082,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-GRD-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-008-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PED-GRD-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `grades`** (sous-module PED-GRD-01)
@@ -28319,14 +28155,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-GRD-01 
 |---|---|---|---|
 | BP-STU-008-K01 | `student` connecté | Ouvrir `/portal/student/grades` | Uniquement les données autorisées affichées |
 | BP-STU-008-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-008-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/grades` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-STU-008-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-STU-008-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-STU-008-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-STU-008-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-STU-008-K5 | Notes et résultats élève (détaillé) : action « Filtrer période » disponible pour le rôle autorisé | Déclencher « Filtrer période » (destination `BP-STU-008-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-STU-008-K6 | Notes et résultats élève (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-STU-008-K7 | Notes et résultats élève (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/student/grades` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-STU-008-K8 | Notes et résultats élève (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-STU-009 — Bulletins élève (détaillé)
 
 **A — Identité et mission**
@@ -28386,7 +28220,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-GRD-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-009-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PED-GRD-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `grades`** (sous-module PED-GRD-01)
@@ -28459,14 +28293,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-GRD-01 
 |---|---|---|---|
 | BP-STU-009-K01 | `student` connecté | Ouvrir `/portal/student/bulletins` | Uniquement les données autorisées affichées |
 | BP-STU-009-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-009-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/bulletins` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-STU-009-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-STU-009-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-STU-009-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-STU-009-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-STU-009-K5 | Bulletins élève (détaillé) : action « Télécharger PDF » disponible pour le rôle autorisé | Déclencher « Télécharger PDF » (destination `BP-STU-009-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-STU-009-K6 | Bulletins élève (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-STU-009-K7 | Bulletins élève (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/student/bulletins` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-STU-009-K8 | Bulletins élève (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-STU-010 — Assiduité élève (détaillé)
 
 **A — Identité et mission**
@@ -28526,7 +28358,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-GRD-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-010-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PED-ATT-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `attendance_records`** (sous-module PED-ATT-01)
@@ -28599,14 +28431,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-ATT-01 
 |---|---|---|---|
 | BP-STU-010-K01 | `student` connecté | Ouvrir `/portal/student/attendance` | Uniquement les données autorisées affichées |
 | BP-STU-010-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-010-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/attendance` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-STU-010-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-STU-010-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-STU-010-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-STU-010-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-STU-010-K5 | Assiduité élève (détaillé) : action « Voir détail » disponible pour le rôle autorisé | Déclencher « Voir détail » (destination `BP-STU-010-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-STU-010-K6 | Assiduité élève (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-STU-010-K7 | Assiduité élève (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/student/attendance` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-STU-010-K8 | Assiduité élève (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-STU-011 — Discipline élève (détaillé)
 
 **A — Identité et mission**
@@ -28666,7 +28496,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-ATT-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-011-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module PED-DIS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `discipline_incidents`** (sous-module PED-DIS-01)
@@ -28739,14 +28569,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-DIS-01 
 |---|---|---|---|
 | BP-STU-011-K01 | `student` connecté | Ouvrir `/portal/student/discipline` | Uniquement les données autorisées affichées |
 | BP-STU-011-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-011-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/discipline` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-STU-011-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-STU-011-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-STU-011-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-STU-011-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-STU-011-K5 | Discipline élève (détaillé) : action « Voir détail » disponible pour le rôle autorisé | Déclencher « Voir détail » (destination `BP-STU-011-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-STU-011-K6 | Discipline élève (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-STU-011-K7 | Discipline élève (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/student/discipline` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-STU-011-K8 | Discipline élève (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-STU-012 — Bibliothèque élève (détaillé)
 
 **A — Identité et mission**
@@ -28806,7 +28634,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module PED-DIS-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-012-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module LOG-LIB-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `library_loans`** (sous-module LOG-LIB-01)
@@ -28879,14 +28707,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-LIB-01 
 |---|---|---|---|
 | BP-STU-012-K01 | `student` connecté | Ouvrir `/portal/student/library` | Uniquement les données autorisées affichées |
 | BP-STU-012-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-012-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/library` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-STU-012-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-STU-012-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-STU-012-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-STU-012-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-STU-012-K5 | Bibliothèque élève (détaillé) : action « Réserver » disponible pour le rôle autorisé | Déclencher « Réserver » (destination `BP-STU-012-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-STU-012-K6 | Bibliothèque élève (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-STU-012-K7 | Bibliothèque élève (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/student/library` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-STU-012-K8 | Bibliothèque élève (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-STU-013 — Transport élève (détaillé)
 
 **A — Identité et mission**
@@ -28946,7 +28772,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-LIB-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-013-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module LOG-TRN-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `transport_lines`** (sous-module LOG-TRN-01)
@@ -29019,14 +28845,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-TRN-01 
 |---|---|---|---|
 | BP-STU-013-K01 | `student` connecté | Ouvrir `/portal/student/transport` | Uniquement les données autorisées affichées |
 | BP-STU-013-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-013-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/transport` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-STU-013-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-STU-013-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-STU-013-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-STU-013-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-STU-013-K5 | Transport élève (détaillé) : action « Voir arrêt » disponible pour le rôle autorisé | Déclencher « Voir arrêt » (destination `BP-STU-013-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-STU-013-K6 | Transport élève (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-STU-013-K7 | Transport élève (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/student/transport` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-STU-013-K8 | Transport élève (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-STU-014 — Cantine élève (détaillé)
 
 **A — Identité et mission**
@@ -29086,7 +28910,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-TRN-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-014-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module LOG-CAN-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `canteen_menus_reservations`** (sous-module LOG-CAN-01)
@@ -29159,14 +28983,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-CAN-01 
 |---|---|---|---|
 | BP-STU-014-K01 | `student` connecté | Ouvrir `/portal/student/canteen` | Uniquement les données autorisées affichées |
 | BP-STU-014-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-014-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/canteen` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-STU-014-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-STU-014-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-STU-014-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-STU-014-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-STU-014-K5 | Cantine élève (détaillé) : action « Voir menu » disponible pour le rôle autorisé | Déclencher « Voir menu » (destination `BP-STU-014-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-STU-014-K6 | Cantine élève (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-STU-014-K7 | Cantine élève (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/student/canteen` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-STU-014-K8 | Cantine élève (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-STU-015 — Mes demandes élève (détaillé)
 
 **A — Identité et mission**
@@ -29226,7 +29048,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module LOG-CAN-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-015-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module DOC-DMS-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `school_documents`** (sous-module DOC-DMS-01)
@@ -29299,14 +29121,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module DOC-DMS-01 
 |---|---|---|---|
 | BP-STU-015-K01 | `student` connecté | Ouvrir `/portal/student/requests` | Uniquement les données autorisées affichées |
 | BP-STU-015-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-015-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/requests` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-STU-015-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-STU-015-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-STU-015-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-STU-015-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-STU-015-K5 | Mes demandes élève (détaillé) : action « + Nouvelle demande » disponible pour le rôle autorisé | Déclencher « + Nouvelle demande » (destination `BP-STU-015-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-STU-015-K6 | Mes demandes élève (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-STU-015-K7 | Mes demandes élève (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/student/requests` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-STU-015-K8 | Mes demandes élève (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-STU-016 — Messagerie élève (détaillé)
 
 **A — Identité et mission**
@@ -29366,7 +29186,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module DOC-DMS-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-016-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module COM-MSG-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `conversations_messages`** (sous-module COM-MSG-01)
@@ -29439,14 +29259,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-MSG-01 
 |---|---|---|---|
 | BP-STU-016-K01 | `student` connecté | Ouvrir `/portal/student/messages` | Uniquement les données autorisées affichées |
 | BP-STU-016-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-016-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/messages` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-STU-016-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-STU-016-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-STU-016-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-STU-016-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-STU-016-K5 | Messagerie élève (détaillé) : action « + Nouveau message » disponible pour le rôle autorisé | Déclencher « + Nouveau message » (destination `BP-STU-016-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-STU-016-K6 | Messagerie élève (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-STU-016-K7 | Messagerie élève (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/student/messages` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-STU-016-K8 | Messagerie élève (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-STU-017 — Agenda élève (détaillé)
 
 **A — Identité et mission**
@@ -29506,7 +29324,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-MSG-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-017-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module COM-CAL-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `notifications_outbox`** (sous-module COM-CAL-01)
@@ -29579,14 +29397,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-CAL-01 
 |---|---|---|---|
 | BP-STU-017-K01 | `student` connecté | Ouvrir `/portal/student/calendar` | Uniquement les données autorisées affichées |
 | BP-STU-017-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-017-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/calendar` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-STU-017-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-STU-017-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-STU-017-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-STU-017-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-STU-017-K5 | Agenda élève (détaillé) : action « Voir événement » disponible pour le rôle autorisé | Déclencher « Voir événement » (destination `BP-STU-017-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-STU-017-K6 | Agenda élève (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-STU-017-K7 | Agenda élève (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/student/calendar` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-STU-017-K8 | Agenda élève (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-STU-018 — Notifications élève (détaillé)
 
 **A — Identité et mission**
@@ -29646,7 +29462,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-CAL-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-018-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module COM-NTF-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `notifications_outbox`** (sous-module COM-NTF-01)
@@ -29719,14 +29535,12 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-NTF-01 
 |---|---|---|---|
 | BP-STU-018-K01 | `student` connecté | Ouvrir `/portal/student/notifications` | Uniquement les données autorisées affichées |
 | BP-STU-018-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-018-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/notifications` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-STU-018-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-STU-018-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-STU-018-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-STU-018-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-STU-018-K5 | Notifications élève (détaillé) : action « Tout marquer lu » disponible pour le rôle autorisé | Déclencher « Tout marquer lu » (destination `BP-STU-018-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-STU-018-K6 | Notifications élève (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-STU-018-K7 | Notifications élève (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/student/notifications` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-STU-018-K8 | Notifications élève (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
-
 #### BP-STU-019 — Mon profil élève (détaillé)
 
 **A — Identité et mission**
@@ -29786,7 +29600,7 @@ Action propre éventuelle (« filtre » uniquement si le sous-module COM-NTF-01 
 
 **E — Formulaires**
 **Non applicable — aucun formulaire de création/modification métier sur cet écran** (justification : écran de consultation dans le périmètre `student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`) ; seules les actions de la section D sont possibles). Le seul formulaire est le formulaire de filtres `BP-STU-019-FORM-001` : période / recherche / sélecteur de contexte (enfant, classe ou période selon l’écran), sans écriture métier, avec bouton « Réinitialiser » restaurant les valeurs par défaut de l’année courante.
-Action propre éventuelle (« filtre » uniquement si le sous-module SEC-IAM-01 la prévoit) : champs limités à l’action du rôle, validation serveur du périmètre (enfant rattaché, prêt à rendre, facture échue), message de succès seulement après persistance, audit de l’action. Aucun champ d’un autre périmètre n’est affiché ni accepté.
+Les filtres inline de cet écran sont limités au périmètre du rôle : la validation serveur vérifie l'appartenance au périmètre (école, groupe, enfant ou classe) à chaque lecture ; le message de succès n'apparaît qu'après persistance confirmée ; chaque filtrage est audité. Aucun champ d'un autre périmètre n'est affiché ni accepté.
 
 **F — Tableaux et listes**
 **Tableau principal — `profiles`** (sous-module SEC-IAM-01)
@@ -29859,11 +29673,10 @@ Action propre éventuelle (« filtre » uniquement si le sous-module SEC-IAM-01 
 |---|---|---|---|
 | BP-STU-019-K01 | `student` connecté | Ouvrir `/portal/student/profile` | Uniquement les données autorisées affichées |
 | BP-STU-019-K02 | Tentative accès à un autre élève | Accès direct URL/API | Refus serveur, zéro fuite de données |
-| BP-STU-019-K03 | Rôle autorisé (`student` (strictement limité à son périmètre : enfants rattachés pour `parent`, données personnelles pour `student`)) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/portal/student/profile` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-STU-019-K04 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-STU-019-K05 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-STU-019-K06 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
-| BP-STU-019-K07 | Rôle en lecture seule (ou export autorisé) | Tenter une action d’écriture puis exercer l’export autorisé | Écriture refusée ; export limité au périmètre et aux filtres, PII exclue sauf droit explicite |
+| BP-STU-019-K5 | Mon profil élève (détaillé) : action « Changer mot de passe » disponible pour le rôle autorisé | Déclencher « Changer mot de passe » (destination `BP-STU-019-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-STU-019-K6 | Mon profil élève (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-STU-019-K7 | Mon profil élève (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/portal/student/profile` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-STU-019-K8 | Mon profil élève (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 
 ---
 
@@ -29871,7 +29684,6 @@ Action propre éventuelle (« filtre » uniquement si le sous-module SEC-IAM-01 
 ### 09.4 Fiches A–K complémentaires des écrans restants (MISSION 02)
 
 Chaque fiche ci-dessous est une spécification individuelle complète (sections A à K). Le contrat générique de la section 10 et l'exemple Finance ne sont comptés pour aucune couverture : seules ces fiches et celles déjà détaillées dans la section 09.2 comptent.
-
 #### BP-SA1-009 — Fiche facture SaaS (détaillé)
 
 **A — Identité et mission**
@@ -30092,14 +29904,13 @@ Ouverture : clic sur « Voir la facture » (D2) ou « Modifier » (si disponible
 | BP-SA1-009-K01 | Facture `INV-2026-042` (12 000 MAD, 6 000 payés) | Ouvrir `/platform/invoices/[id]` | Montants 12 000 / 6 000 / 6 000 MAD affichés |
 | BP-SA1-009-K02 | Reste dû 6 000 MAD | Enregistrer paiement de 6 000 MAD | Reste dû passe à 0,00 MAD, statut passe à `paid` |
 | BP-SA1-009-K03 | Facture existante | Cliquer `PDF` | Téléchargement PDF déclenché, audit enregistré |
-| BP-SA1-009-K04 | Rôle autorisé (`super_admin`) avec la permission de l’action, périmètre actif | Exécuter l’action principale de la section D sur `/platform/invoices/[id]` avec des données valides du périmètre | Résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
-| BP-SA1-009-K05 | Rôle autorisé, données invalides ou cas de la section I propre au domaine | Soumettre la donnée invalide ou déclencher le conflit décrit en section I | Refus avec message exact de la section I ; aucune écriture partielle ; saisie conservée si formulaire |
-| BP-SA1-009-K06 | Utilisateur d’un autre rôle ou d’un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL puis tentative d’action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
-| BP-SA1-009-K07 | Rôle autorisé sur mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l’écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
+| BP-SA1-009-K5 | Fiche facture SaaS (détaillé) : action « + Enregistrer paiement » disponible pour le rôle autorisé | Déclencher « + Enregistrer paiement » (destination `BP-SA1-009-D01`) | L'action s'exécute dans le périmètre ; résultat visible et persistant après rechargement ; audit présent ; aucune donnée hors périmètre |
+| BP-SA1-009-K6 | Fiche facture SaaS (détaillé) : règle métier violée | Soumettre une donnée invalide déclenchant l'erreur métier | Refus avec le message exact « Aucun enregistrement » ; aucune écriture partielle ; saisie conservée si formulaire |
+| BP-SA1-009-K7 | Fiche facture SaaS (détaillé) : utilisateur d'un autre rôle ou d'un autre périmètre (autre école/groupe/enfant/classe) | Accès direct par URL `/platform/invoices/[id]` puis tentative d'action serveur | Refus explicite ; aucune donnée étrangère affichée ou modifiée |
+| BP-SA1-009-K8 | Fiche facture SaaS (détaillé) : écran mobile 375 px, périmètre vide ou filtres sans résultat | Ouvrir l'écran puis filtrer sans résultat | Composition mobile de la section B respectée ; état vide/aucun résultat de la section I ; retour aux données après réinitialisation |
 | BP-SA1-009-K08 | Rôle autorisé, action d’écriture en cours | Double-clic / double envoi de l’envoi | Une seule écriture confirmée ; la seconde est refusée ou renvoyée au même résultat, sans doublon |
 
 ---
-
 ## 10 — Contrat A-K obligatoire pour chaque page
 
 ### 10.1 Présentation
