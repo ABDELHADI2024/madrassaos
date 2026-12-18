@@ -75,6 +75,30 @@ Une revue des inventaires de pages a également trouvé une route enseignant dup
 6. B06 (parcours métier, circuits, modules, pôles, espaces et matrices) n’est pas certifié par le présent audit.
 7. Aucun contre-audit indépendant par un expert métier et un architecte logiciel n’est établi par les preuves examinées.
 
+## B04 — Reproduction structurelle complémentaire
+
+Le recalcul indépendant du registre §35.7 confirme **4 380 lignes = 146 écrans × 30 contrôles**. Les 146 identifiants d’écran correspondent exactement à l’inventaire §09 ; chaque écran a une occurrence de C01 à C30, sans paire écran/contrôle manquante ou dupliquée. Les 4 380 lignes sont enregistrées PASS.
+
+Ce contrôle établit la structure du registre, pas la validité qualitative de ses verdicts. Pour chaque ligne, « Observé » vaut simplement « Présente » et la preuve suit le gabarit « Fiche [écran], contrôle Cxx vérifié par script » ; la contre-validation renvoie à « Script reproductible §35.7 ». Aucun extrait de preuve, identifiant/version de script, sortie d’exécution ou artefact par contrôle n’est fourni. L’arbre Git complet au HEAD contrôlé ne contient pas de script B04 dédié. **Verdict B04 : structure vérifiée ; exécution et contenu des 4 380 contrôles NOT TESTED.** Les PASS inscrits ne doivent pas être comptés comme des contrôles indépendamment reproduits.
+
+## B06 — Revue de la matrice de traçabilité
+
+### Couverture structurelle confirmée
+
+La table §31.5 comporte **244 lignes de données et 244 IDs distincts**, identiques aux 244 sous-modules de §12. Les cellules référencent les 27 rôles canoniques, les 146 écrans de §09 et les 20 circuits de §16, sans ID d’écran ni circuit inconnu. Les préfixes des IDs permettent de dériver 9 pôles et 56 modules. Ces rapprochements sont structurels ; ils ne valident pas les relations métier indiquées par les cellules.
+
+### Écarts et limites
+
+- Le schéma §31.2 demande les colonnes Exigence, Pôle et Module. La table §31.5 commence par Sous-module et n’a pas de colonnes Pôle ni Module ; ces deux codes sont seulement déductibles des préfixes.
+- Les 244 cellules de la colonne Permission renvoient à « Fiche §J de [écran] » au lieu de donner le ou les codes de permission. La traçabilité action → permission n’est donc pas contrôlable à partir de la matrice.
+- La colonne Donnée utilise neuf libellés regroupés, dont « students / enrollments » et des renvois « détail en 17.2.17+ ». Elle ne fournit pas une correspondance contrôlable action → entité pour les 45 contrats d’entités.
+- Vingt-quatre lignes désignent explicitement un écran hôte provisoire ou un écran « à créer en phase 02 ». Elles sont repérées comme planifiées, mais ne prouvent pas une spécification d’écran dédiée.
+- La matrice ne comporte pas de colonne explicite pour l’espace ni pour les 14 modules activables. Leur couverture croisée n’est pas vérifiée par ce tableau.
+- §19 contient 12 titres de parcours métier, libellés Parcours 1, 2, 3, puis 5 à 13 : le numéro 4 manque. Le rapport 022 décrit 10 parcours. Le nombre et le périmètre attendus restent à réconcilier sans supprimer ni inventer de parcours.
+- Le rapport 022 annonce 12 matrices de traçabilité, mais n’en énumère que 10. §31.5 est une matrice composite unique ; la liste des 12 matrices exigées n’est pas établie dans les sources examinées.
+
+**Verdict B06 : couverture des identifiants partiellement vérifiée ; cohérence métier et traçabilité complète NOT TESTED.** Les points ci-dessus empêchent de déclarer le lot clos.
+
 ## État de la PR et de la CI
 
 La PR #40 est ouverte et non fusionnée. Le dernier HEAD observé avant publication de cette révision était `ef3c229cfb86d62f9657ef896c4eeb7b0bd225e3`. L’état CI doit être vérifié à nouveau sur le HEAD après publication de ce rapport ; aucun statut antérieur ne vaut preuve pour le nouveau commit.
@@ -83,9 +107,10 @@ La PR #40 est ouverte et non fusionnée. Le dernier HEAD observé avant publicat
 
 - Examiner les 926 sections rôle × section encore NOT TESTED.
 - Arbitrer la route R13 §16 avec la source métier compétente, puis corriger et revérifier la source retenue.
-- Fournir et exécuter le script B04 avec ses preuves reproductibles par contrôle.
+- Fournir, versionner et exécuter le script B04 ; joindre les preuves reproductibles correspondant aux 4 380 contrôles.
 - Réconcilier la couverture et la nomenclature des permissions.
 - Clarifier le nombre de matrices exigées et la taxonomie des espaces/interfaces/portails.
+- Compléter B06 : ajouter ou documenter les colonnes Exigence/Pôle/Module, renseigner les permissions et entités par action, vérifier les 14 modules activables et les 4 espaces, qualifier les 24 lignes planifiées et réconcilier les parcours 10/12.
 - Réaliser et documenter B06 et les deux contre-audits indépendants.
 - Vérifier tous les contrôles CI sur le nouveau HEAD avant toute décision de clôture.
 
