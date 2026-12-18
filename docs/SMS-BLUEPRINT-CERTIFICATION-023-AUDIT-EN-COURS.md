@@ -5,7 +5,7 @@
 **PR de travail :** #40 — `docs/sms-blueprint-certification-022` vers `main`  
 **SHA de tête observé avant ce rapport :** `59a9e9e44f8f8a0e5cb2b501a6e145b74e277ff1`  
 **Fichier maître contrôlé :** `docs/MADRASSAOS-MASTER-BLUEPRINT.md`  
-**SHA du blob maître contrôlé :** `c154bb4692ebbeb911d2ca7194e6dcf715d85ed2`  
+**SHA du blob maître contrôlé :** `b33f049852d6cf242be0804220c4184f87023fe1`  
 **Rapport 022 contrôlé :** `docs/SMS-BLUEPRINT-CERTIFICATION-ABSOLUTE-022.md`, blob `fadf4f209612dc650a0a9ec73324937de880a36b`
 
 ## Portée et méthode
@@ -34,7 +34,7 @@ La matrice CSV contient 1 080 lignes uniques (27 rôles × 40 sections). Les 1 0
 |---|---:|---|
 | PASS | 153 | 46 corrections ciblées revérifiées, 81 comparaisons d’identité/nom/espace et 26 routes conformes au résumé §04 |
 | FAIL | 1 | R13 §16 : deux routes d’atterrissage différentes dans le résumé §04 et la fiche du rôle |
-| NOT TESTED | 926 | Contenu non examiné, donc non certifié |
+| NOT TESTED | 925 | Contenu non examiné, donc non certifié |
 
 Les 46 corrections ciblées comprennent 8 sections R03 (23–30), 26 wireframes mobiles et 12 sections de responsabilités supplémentaires. Elles ont été revérifiées sur la version publiée du fichier maître. Aucun changement métier n’a été inventé.
 
@@ -43,7 +43,7 @@ Les 46 corrections ciblées comprennent 8 sections R03 (23–30), 26 wireframes 
 Preuves du fichier maître et de la matrice :
 
 - Correction du fichier maître : commit `bf719375b05b62e9d5dd1e9e8697b32ea28d6f82`, blob `31f3987f48e858522f70a595ee95658d60b6b1ac`.
-- SHA-256 du contenu du fichier maître publié : `628cf9669b1b37b9bde2318e1cc9b375bf5dc12dd912826e14baa22e557d41db`.
+- SHA-256 du contenu du fichier maître publié : `2378a50e99b0fac8d82ee23d94df78ba26bf563ab515c895f69ce09ce0fd140b`.
 - Vérifications structurelles locales : 27 fiches, 40 titres par fiche, 27 wireframes mobiles distincts, aucun gabarit mobile générique signalé dans ce contrôle, aucun renvoi « Identique/Même que le propriétaire » en R03 §§23–30 ; `git diff --check` PASS.
 - La matrice indique explicitement le contrôle exécuté par ligne ; les états NOT TESTED ne sont pas assimilés à PASS.
 
@@ -63,6 +63,8 @@ Les preuves associées aux lignes sont génériques et aucun script reproductibl
 
 Une recherche globale après correction des fiches a retrouvé un ancien bloc annexe §08.5 R03 (« Identique au propriétaire »), hors des 1 080 cellules de la matrice B05. Ce bloc a été remplacé par les KPI, graphiques, tableau, actions et restrictions déjà décrits dans la fiche R03 §§26–28, 31, 37–38. Commit publié : `a5dca44ad1bbdad8d843cab25584e3707a0ac695`. Relecture locale : `git diff --check` PASS et recherche des deux formulations génériques dans le fichier maître sans résultat.
 
+Une revue des inventaires de pages a également trouvé une route enseignant dupliquée dans R20 §19 (`/portal/teacher/agenda`). Le doublon a été retiré, et la cellule B05-R20-S19 est maintenant PASS après vérification des routes uniques. Correction au commit maître `efb7bde2533898184841808c9f56d782ddc59bc6` ; mise à jour de la matrice au commit `7022e557ea1728cd5d92fc989e4b8f180308cc0b`. Cette vérification ajoute un PASS au décompte de contenu B05 ; elle ne clôt pas les autres sections non examinées.
+
 ## Autres points non résolus
 
 1. Le rapport 022 se contredit sur les nombres PASS/FAIL ; son statut final historique ne prouve pas B04.
@@ -75,7 +77,7 @@ Une recherche globale après correction des fiches a retrouvé un ancien bloc an
 
 ## État de la PR et de la CI
 
-La PR #40 est ouverte et non fusionnée. Le dernier HEAD observé avant publication de cette révision était `a5dca44ad1bbdad8d843cab25584e3707a0ac695`. L’état CI doit être vérifié à nouveau sur le HEAD après publication de ce rapport ; aucun statut antérieur ne vaut preuve pour le nouveau commit.
+La PR #40 est ouverte et non fusionnée. Le dernier HEAD observé avant publication de cette révision était `7022e557ea1728cd5d92fc989e4b8f180308cc0b`. L’état CI doit être vérifié à nouveau sur le HEAD après publication de ce rapport ; aucun statut antérieur ne vaut preuve pour le nouveau commit.
 
 ## Travail restant
 
@@ -89,6 +91,6 @@ La PR #40 est ouverte et non fusionnée. Le dernier HEAD observé avant publicat
 
 ## Verdict
 
-**NO GO — certification à 100 % non acquise.** B05 reste incomplet (153 PASS, 1 FAIL, 926 NOT TESTED au niveau contenu). B04 est NOT TESTED sur le fond malgré 4 380 PASS inscrits. B06, les arbitrages documentaires et les contre-audits restent ouverts. La PR #40 demeure non fusionnée.
+**NO GO — certification à 100 % non acquise.** B05 reste incomplet (154 PASS, 1 FAIL, 925 NOT TESTED au niveau contenu). B04 est NOT TESTED sur le fond malgré 4 380 PASS inscrits. B06, les arbitrages documentaires et les contre-audits restent ouverts. La PR #40 demeure non fusionnée.
 
 Aucun code applicatif, aucune base Supabase, aucun déploiement Vercel et aucune couleur Horizon n’ont été modifiés.
