@@ -36531,11 +36531,166 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 **Tests d'isolation :** accès aux classes d'une autre école → refus RLS.
 
 #### 17.2.20 school_subjects
-- **Libellé :** Matières et coefficients- **Relations :** school_id → schools.id ; level_id optionnel- **Cycle de vie :** actif → archived- **Permissions :** owner, director, pedagogic_director, school_admin — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-003- **Règles métier :** Code unique par école ; coefficient > 0 ; archivage si utilisée dans des évaluations historiques (pas de suppression destructive).| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || school_id | UUID | Oui | FK || code | text | Oui | Unique par école || name | text | Oui | Libellé || category | text | Oui | Catégorie métier || coefficient | numeric | Oui | > 0 || status | text | Oui | active/archived |
+
+**Objectif métier :** Référentiel des matières enseignées d'un établissement avec coefficients de notation ; socle des programmes, évaluations et bulletins.
+
+**Table :** `school_subjects` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
+| 3 | code | text | Oui | — | unique(school_id, code) | — |
+| 4 | name | text | Oui | — | — | — |
+| 5 | category | text | Oui | — | enum Scientifique/Littéraire/Artistique/Sportive/Linguistique/Technique | — |
+| 6 | coefficient | numeric | Oui | 1.0 | > 0, ≤ 10.0 | — |
+| 7 | status | text | Oui | 'active' | enum active/archived | — |
+| 8 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** school_id → schools.id (N:1). school_subjects 1:N school_programs, 1:N evaluations, 1:N homework, 1:N timetable_slots.
+
+**Règles d'unicité :** (school_id, code) unique.
+
+**Validations métier :** code unique par école ; coefficient > 0 ; archivage si utilisée dans des évaluations historiques (pas de suppression destructive).
+
+**Statuts autorisés :** active, archived.
+
+**Transitions autorisées :** active→archived. **Transitions interdites :** archived→active (matière archivée conservée en lecture seule).
+
+**Cycle de vie :** actif → archived.
+
+**Création et modification :** création par owner/director/pedagogic_director/school_admin ; modification du libellé, de la catégorie et du coefficient tant que la matière n'est pas utilisée.
+
+**Archivage et suppression :** archivage (status=archived) ; suppression interdite si utilisée dans des évaluations historiques.
+
+**Isolation établissement et groupe :** RLS par school_id.
+
+**Rôles autorisés :** owner, director, pedagogic_director, school_admin (écriture) ; teacher (lecture) — refus par défaut.
+
+**Permissions CRUD :** read (rôles éducation + teacher) ; create/update (owner, director, pedagogic_director, school_admin) ; delete (interdit si utilisée — archivage).
+
+**Traçabilité :** audit_logs sur create/update/archive.
+
+**Écrans consommateurs :** BP-SCH-003 (Matières), BP-SCH-004 (Programmes).
+
+**Circuits associés :** CIRC-03 (pédagogie).
+
+**Tests positifs :** créer une matière Mathématiques coefficient 3 ; l'utiliser dans un programme.
+
+**Tests négatifs :** créer une matière avec code dupliqué → refus « Ce code de matière existe déjà » ; coefficient ≤ 0 → refus « Le coefficient doit être supérieur à 0 ».
+
+**Tests d'isolation :** accès aux matières d'une autre école → refus RLS.
+
 #### 17.2.21 teaching_assignments
-- **Libellé :** Affectations enseignant-classe-matière- **Relations :** teacher_id → profiles.id ; class_id → school_classes.id ; subject_id → school_subjects.id- **Cycle de vie :** planifiée → active → terminée- **Permissions :** director, pedagogic_director, school_admin (écriture) ; teacher concerné (lecture propre) — refus par défaut, RLS serveur.- **Écrans :** BP-PRT-001/002, BP-SCH-002- **Règles métier :** Triplet (enseignant, classe, matière) unique sur les périodes qui se recouvrent ; conditionne l'accès portail enseignant (RLS par affectation).| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || teacher_id | UUID | Oui | FK || class_id | UUID | Oui | FK || subject_id | UUID | Oui | FK || academic_year_id | UUID | Oui | FK || status | text | Oui | planned/active/ended |
+
+**Objectif métier :** Affectations enseignant-classe-matière ; conditionne l'accès portail enseignant (RLS par affectation) et la visibilité des créneaux, devoirs et évaluations.
+
+**Table :** `teaching_assignments` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | teacher_id | UUID | Oui | — | NOT NULL | FK → profiles.id |
+| 3 | class_id | UUID | Oui | — | NOT NULL | FK → school_classes.id |
+| 4 | subject_id | UUID | Oui | — | NOT NULL | FK → school_subjects.id |
+| 5 | academic_year_id | UUID | Oui | — | NOT NULL | FK → academic_years.id |
+| 6 | status | text | Oui | 'planned' | enum planned/active/ended | — |
+| 7 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** teacher_id → profiles.id (N:1) ; class_id → school_classes.id (N:1) ; subject_id → school_subjects.id (N:1) ; academic_year_id → academic_years.id (N:1). teaching_assignments 1:N timetable_slots.
+
+**Règles d'unicité :** triplet (teacher_id, class_id, subject_id, academic_year_id) unique sur les périodes qui se recouvrent.
+
+**Validations métier :** le triplet enseignant-classe-matière est unique sur les périodes qui se recouvrent ; l'enseignant doit être membre actif de l'établissement ; la matière doit être au programme de la classe.
+
+**Statuts autorisés :** planned, active, ended.
+
+**Transitions autorisées :** planned→active, active→ended. **Transitions interdites :** ended→active (rétrogradation).
+
+**Cycle de vie :** planifiée → active → terminée.
+
+**Création et modification :** création par director/pedagogic_director/school_admin ; modification du statut selon les transitions.
+
+**Archivage et suppression :** fin d'affectation (status=ended) ; suppression interdite si créneaux ou devoirs associés.
+
+**Isolation établissement et groupe :** RLS par school_id (via class_id) ; l'enseignant ne voit que ses propres affectations.
+
+**Rôles autorisés :** director, pedagogic_director, school_admin (écriture) ; teacher concerné (lecture propre) — refus par défaut.
+
+**Permissions CRUD :** read (director, pedagogic_director, school_admin + teacher concerné) ; create/update (director, pedagogic_director, school_admin) ; delete (interdit si créneaux/devoirs).
+
+**Traçabilité :** audit_logs sur create/update/ended.
+
+**Écrans consommateurs :** BP-PRT-001 (Tableau de bord enseignant), BP-PRT-002 (Mes classes), BP-SCH-002 (Classes).
+
+**Circuits associés :** CIRC-03 (pédagogie).
+
+**Tests positifs :** affecter M. Dupont à 6e A en Mathématiques pour 2026-2027 ; l'enseignant voit 6e A dans son portail.
+
+**Tests négatifs :** affecter un enseignant non membre → refus « L'enseignant n'est pas membre de cet établissement » ; créer un triplet en doublon sur période recouverte → refus « Cet enseignant est déjà affecté à cette classe et cette matière ».
+
+**Tests d'isolation :** un enseignant accède aux affectations d'un autre → refus RLS.
+
 #### 17.2.22 timetable_slots
-- **Libellé :** Créneaux d'emplois du temps- **Relations :** class_id, subject_id, teacher_id, room ; chevauchements contrôlés- **Cycle de vie :** brouillon → publié → annulé- **Permissions :** pedagogic_director, director, school_admin (écriture) ; teacher/student/parent (lecture périmètre) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-007, BP-PRT-003, BP-PAR-019, BP-STU-003- **Règles métier :** Aucun chevauchement classe/enseignant/salle sur le même créneau ; publication puis diffusion aux portails.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || school_id | UUID | Oui | FK || class_id | UUID | Oui | FK || subject_id | UUID | Oui | FK || teacher_id | UUID | Non | FK || weekday | int | Oui | 1..7 || starts_at | time | Oui | Début || ends_at | time | Oui | Fin > début || room | text | Non | Salle || status | text | Oui | draft/published/cancelled |
+
+**Objectif métier :** Créneaux d'emplois du temps hebdomadaires par classe ; détection des conflits (enseignant, salle, classe) ; diffusion aux portails après publication.
+
+**Table :** `timetable_slots` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
+| 3 | class_id | UUID | Oui | — | NOT NULL | FK → school_classes.id |
+| 4 | subject_id | UUID | Oui | — | NOT NULL | FK → school_subjects.id |
+| 5 | teacher_id | UUID | Non | — | enseignant affecté | FK → profiles.id |
+| 6 | weekday | int | Oui | — | 1..7 (lundi..dimanche) | — |
+| 7 | starts_at | time | Oui | — | < ends_at | — |
+| 8 | ends_at | time | Oui | — | > starts_at | — |
+| 9 | room | text | Non | — | salle disponible | — |
+| 10 | status | text | Oui | 'draft' | enum draft/published/cancelled | — |
+| 11 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** class_id → school_classes.id (N:1) ; subject_id → school_subjects.id (N:1) ; teacher_id → profiles.id (N:1, optionnel). timetable_slots N:1 teaching_assignments (via class+subject+teacher).
+
+**Règles d'unicité :** pas de chevauchement classe/enseignant/salle sur le même créneau (weekday + starts_at/ends_at).
+
+**Validations métier :** aucun chevauchement classe/enseignant/salle sur le même créneau ; publication puis diffusion aux portails ; l'enseignant doit être affecté à la classe et la matière.
+
+**Statuts autorisés :** draft, published, cancelled.
+
+**Transitions autorisées :** draft→published, published→cancelled, draft→cancelled. **Transitions interdites :** cancelled→published (recréation requise).
+
+**Cycle de vie :** brouillon → publié → annulé.
+
+**Création et modification :** création par pedagogic_director/director/school_admin ; modification en draft ; en published, annulation (cancelled) plutôt que modification.
+
+**Archivage et suppression :** annulation (status=cancelled) ; suppression interdite si historical.
+
+**Isolation établissement et groupe :** RLS par school_id ; teacher/parent/student voient uniquement leur périmètre.
+
+**Rôles autorisés :** pedagogic_director, director, school_admin (écriture) ; teacher/student/parent (lecture périmètre) — refus par défaut.
+
+**Permissions CRUD :** read (rôles éducation + teacher/student/parent selon périmètre) ; create/update (pedagogic_director, director, school_admin) ; delete (interdit — annulation).
+
+**Traçabilité :** audit_logs sur create/update/publish/cancel.
+
+**Écrans consommateurs :** BP-SCH-007 (Emplois du temps), BP-PRT-003 (Emploi du temps enseignant), BP-PAR-019 (Emploi du temps enfant), BP-STU-003 (Emploi du temps élève).
+
+**Circuits associés :** CIRC-04 (planning).
+
+**Tests positifs :** créer un créneau lundi 08:00-09:00 pour 6e A en Mathématiques ; le publier ; il apparaît dans les portails.
+
+**Tests négatifs :** créer un créneau en chevauchement avec un autre de la même classe → refus « Conflit d'emploi du temps avec la classe 6e A » ; ends_at ≤ starts_at → refus « L'heure de fin précède l'heure de début ».
+
+**Tests d'isolation :** un parent accède à l'emploi du temps d'un autre enfant → refus RLS.
+
 #### 17.2.23 evaluations
 - **Libellé :** Évaluations- **Relations :** class_id, subject_id, teacher_id ; academic_year_id- **Cycle de vie :** brouillon → ouverte → clôturée → publiée- **Permissions :** teacher (saisie propre), pedagogic_director/director (validation/publication) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-005, BP-PRT-006, BP-STU-007- **Règles métier :** Barème explicite ; période fermée = saisie impossible ; publication distincte de la saisie.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || school_id | UUID | Oui | FK || class_id | UUID | Oui | FK || subject_id | UUID | Oui | FK || teacher_id | UUID | Oui | FK || title | text | Oui | Libellé || evaluation_date | date | Oui | Date || max_score | numeric | Oui | > 0 || coefficient | numeric | Oui | > 0 || status | text | Oui | draft/open/closed/published |
 #### 17.2.24 grades
