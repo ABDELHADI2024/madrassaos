@@ -21,12 +21,13 @@ function pipeTable(text, heading) {
   const countCells = line => line.split("|").length - 2;
   const finish = () => { if (current) raw.push(current); current = ""; };
   for (const line of lines) {
-    if (/^##\s/.test(line) && raw.length) break;
     if (!started) { if (line.startsWith("|")) { started = true; current = line; } continue; }
-    if (line.startsWith("|") && current && countCells(current) >= expected) {
-      finish(); current = line;
-    } else if (line.startsWith("|") && !current) current = line;
-    else if (current) current += " " + line.trim().replace(/^\|/, "");
+    if (current && countCells(current) >= expected) {
+      finish();
+      if (!line.startsWith("|")) break;
+      current = line;
+    } else if (line.startsWith("|")) current += line;
+    else if (current) current += " " + line.trim();
   }
   finish();
   const parsed = raw.map(line => line.split("|").slice(1, -1).map(x => x.trim()));
