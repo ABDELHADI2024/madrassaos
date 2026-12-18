@@ -3,7 +3,7 @@
 **État :** audit documentaire intermédiaire, non certificat  
 **Dépôt :** `ABDELHADI2024/madrassaos`  
 **PR de travail :** #40 — `docs/sms-blueprint-certification-022` vers `main`  
-**SHA de tête observé avant ce rapport :** `59a9e9e44f8f8a0e5cb2b501a6e145b74e277ff1`  
+**SHA de la source auditée avant cette révision :** `ef3c229cfb86d62f9657ef896c4eeb7b0bd225e3`  
 **Fichier maître contrôlé :** `docs/MADRASSAOS-MASTER-BLUEPRINT.md`  
 **SHA du blob maître contrôlé :** `955a53ee77eb06c2ef134b5c129707c963094eb4`  
 **Rapport 022 contrôlé :** `docs/SMS-BLUEPRINT-CERTIFICATION-ABSOLUTE-022.md`, blob `fadf4f209612dc650a0a9ec73324937de880a36b`
@@ -32,7 +32,7 @@ La matrice CSV contient 1 080 lignes uniques (27 rôles × 40 sections). Les 1 0
 
 | Statut du contenu | Nombre | Détail |
 |---|---:|---|
-| PASS | 153 | 46 corrections ciblées revérifiées, 81 comparaisons d’identité/nom/espace et 26 routes conformes au résumé §04 |
+| PASS | 154 | 46 corrections ciblées revérifiées, 81 comparaisons d’identité/nom/espace et 27 routes conformes au résumé §04 |
 | FAIL | 1 | R13 §16 : deux routes d’atterrissage différentes dans le résumé §04 et la fiche du rôle |
 | NOT TESTED | 925 | Contenu non examiné, donc non certifié |
 
