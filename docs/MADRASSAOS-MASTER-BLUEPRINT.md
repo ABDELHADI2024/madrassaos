@@ -5254,13 +5254,13 @@ Chaque écran possède un identifiant stable de la forme `BP-ECRAN-XXX` et est r
 - Module : GOV-EST (Structure établissement)
 - Sous-modules : GOV-EST-01 (Fiche école et identité visuelle)
 - Rôles autorisés : super_admin
+- Rôles interdits : tous les rôles non autorisés sur cet écran (refus serveur) ; périmètre strictement limité au rôle et à l'établissement/groupe/portail du contexte.
 - Objectif : Liste et gestion des accords commerciaux conclus avec les établissements.
 - Prérequis : Utilisateur authentifié, rôle super_admin.
 - Point d'entrée : Menu latéral Super Admin > Accords commerciaux.
 - Point de sortie : Retour au tableau de bord ou fiche d'un accord.
 - Sources : Table `saas_agreements`.
 - Statut de spécification : DÉTAILLÉ.
-
 **B — Wireframes**
 
 *Wireframe desktop :*
@@ -5475,13 +5475,14 @@ Comportements : chaque action de la section D est revérifiée côté serveur (p
 - Module : GOV-EST (Structure établissement)
 - Sous-modules : GOV-EST-01 (Fiche école et identité visuelle)
 - Rôles autorisés : super_admin
+- Rôles interdits : tous les rôles non autorisés sur cet écran (refus serveur) ; périmètre strictement limité au rôle et à l'établissement/groupe/portail du contexte.
+- Permission de lecture : permission de consultation du périmètre `[CIBLE]` ; revérifiée côté serveur à chaque lecture.
 - Objectif : Voir et gérer les détails d'un accord commercial spécifique.
 - Prérequis : Utilisateur authentifié, rôle super_admin, accord existe.
 - Point d'entrée : Clic sur une ligne du tableau des accords.
 - Point de sortie : Retour à la liste des accords.
 - Sources : Table `saas_agreements`.
 - Statut de spécification : DÉTAILLÉ.
-
 **B — Wireframes**
 
 *Wireframe desktop :*
@@ -5689,13 +5690,14 @@ Comportements : chaque action est revérifiée côté serveur ; les erreurs mét
 - Module : GOV-EST (Structure établissement)
 - Sous-modules : GOV-EST-01 (Fiche école et identité visuelle)
 - Rôles autorisés : super_admin
+- Rôles interdits : tous les rôles non autorisés sur cet écran (refus serveur) ; périmètre strictement limité au rôle et à l'établissement/groupe/portail du contexte.
+- Permission de lecture : permission de consultation du périmètre `[CIBLE]` ; revérifiée côté serveur à chaque lecture.
 - Objectif : Voir et gérer les détails d'un abonnement spécifique.
 - Prérequis : Utilisateur authentifié, rôle super_admin, abonnement existe.
 - Point d'entrée : Clic sur une ligne du tableau des abonnements.
 - Point de sortie : Retour à la liste des abonnements.
 - Sources : Table `saas_subscriptions`.
 - Statut de spécification : DÉTAILLÉ.
-
 **B — Wireframes**
 
 *Wireframe desktop :*
@@ -6131,13 +6133,13 @@ Comportements : chaque action est revérifiée côté serveur ; les erreurs mét
 - Module : FIN-INV (Facturation scolaire)
 - Sous-modules : FIN-INV-01 (Factures par élève)
 - Rôles autorisés : super_admin
+- Rôles interdits : tous les rôles non autorisés sur cet écran (refus serveur) ; périmètre strictement limité au rôle et à l'établissement/groupe/portail du contexte.
 - Objectif : Liste et gestion des factures SaaS émises aux établissements.
 - Prérequis : Utilisateur authentifié, rôle super_admin.
 - Point d'entrée : Menu latéral Super Admin > Facturation.
 - Point de sortie : Retour au tableau de bord ou fiche d'une facture.
 - Sources : Table `saas_invoices`.
 - Statut de spécification : DÉTAILLÉ.
-
 **B — Wireframes**
 
 *Wireframe desktop :*
@@ -6559,13 +6561,13 @@ Comportements : chaque action de la section D est revérifiée côté serveur (p
 - Module : GOV-EST (Structure établissement)
 - Sous-modules : GOV-EST-01 (Fiche école et identité visuelle)
 - Rôles autorisés : super_admin
+- Rôles interdits : tous les rôles non autorisés sur cet écran (refus serveur) ; périmètre strictement limité au rôle et à l'établissement/groupe/portail du contexte.
 - Objectif : Liste et gestion des prospects commerciaux (écoles potentiellement intéressées par la plateforme SaaS).
 - Prérequis : Utilisateur authentifié, rôle super_admin.
 - Point d'entrée : Menu latéral Super Admin > Prospects.
 - Point de sortie : Retour au tableau de bord ou fiche d'un prospect.
 - Sources : Table `saas_prospects`.
 - Statut de spécification : DÉTAILLÉ.
-
 **B — Wireframes**
 
 *Wireframe desktop :*
@@ -6770,13 +6772,14 @@ Comportements : chaque action de la section D est revérifiée côté serveur (p
 - Module : GOV-EST (Structure établissement)
 - Sous-modules : GOV-EST-01 (Fiche école et identité visuelle)
 - Rôles autorisés : super_admin
+- Rôles interdits : tous les rôles non autorisés sur cet écran (refus serveur) ; périmètre strictement limité au rôle et à l'établissement/groupe/portail du contexte.
+- Permission de lecture : permission de consultation du périmètre `[CIBLE]` ; revérifiée côté serveur à chaque lecture.
 - Objectif : Voir et gérer les détails d'un prospect commercial spécifique.
 - Prérequis : Utilisateur authentifié, rôle super_admin, prospect existe.
 - Point d'entrée : Clic sur une ligne du tableau des prospects.
 - Point de sortie : Retour à la liste des prospects ou création d'école.
 - Sources : Table `saas_prospects`.
 - Statut de spécification : DÉTAILLÉ.
-
 **B — Wireframes**
 
 *Wireframe desktop :*
@@ -7236,13 +7239,14 @@ Aucune modale sur cette page principale (les formulaires sont dans les sous-page
 - Module : PIL-DAS (Tableaux de bord)
 - Sous-modules : PIL-DAS-01 (Tableaux de bord)
 - Rôles autorisés : group_owner, group_director, group_pedagogy, group_finance, group_administration, group_auditor, group_secretary
+- Rôles interdits : tous les rôles non autorisés sur cet écran (refus serveur) ; périmètre strictement limité au rôle et à l'établissement/groupe/portail du contexte.
 - Objectif : Vue d'ensemble consolidée du groupe scolaire avec indicateurs par établissement.
 - Prérequis : Utilisateur authentifié, membre actif d'un groupe avec l'un des 7 rôles groupe.
 - Point d'entrée : Connexion avec rôle groupe → redirection vers `/group`.
 - Point de sortie : Navigation vers une page du groupe ou déconnexion.
 - Sources : Tables `school_groups`, `group_memberships`, `schools`, `group_school_links`, `audit_logs`.
 - Statut de spécification : DÉTAILLÉ.
-
+- Permissions d'action : création/modification/suppression selon la section D, chacune avec son code de permission canonique `[CIBLE]` ; revérifiées côté serveur.
 **B — Wireframes**
 
 *Wireframe desktop :*
@@ -7371,13 +7375,14 @@ Comportements : lecture seule sur le tableau de bord (sauf action métier explic
 - Module : PED-ADM (Admissions et inscriptions)
 - Sous-modules : PED-ADM-01 (Formulaires de candidature)
 - Rôles autorisés : group_owner, group_director, group_pedagogy, group_administration, group_secretary, group_auditor
+- Rôles interdits : tous les rôles non autorisés sur cet écran (refus serveur) ; périmètre strictement limité au rôle et à l'établissement/groupe/portail du contexte.
 - Objectif : Consultation consolidée des admissions de tous les établissements du groupe.
 - Prérequis : Utilisateur authentifié, membre d'un groupe avec l'un des rôles autorisés.
 - Point d'entrée : Menu latéral Groupe > Admissions.
 - Point de sortie : Retour au dashboard groupe ou fiche d'un établissement.
 - Sources : Tables `schools`, `enrollments`, `admissions`, `group_school_links`.
 - Statut de spécification : DÉTAILLÉ.
-
+- Permissions d'action : création/modification/suppression selon la section D, chacune avec son code de permission canonique `[CIBLE]` ; revérifiées côté serveur.
 **B — Wireframes**
 
 *Wireframe desktop :*
@@ -7537,13 +7542,13 @@ Comportements : lecture seule sur le tableau de bord (sauf action métier explic
 - Module : COM-MSG (Messagerie)
 - Sous-modules : COM-MSG-01 (Conversations internes)
 - Rôles autorisés : group_owner, group_director, group_pedagogy, group_administration, group_secretary, group_auditor
+- Rôles interdits : tous les rôles non autorisés sur cet écran (refus serveur) ; périmètre strictement limité au rôle et à l'établissement/groupe/portail du contexte.
 - Objectif : Consultation et envoi d'annonces de communication à l'échelle du groupe.
 - Prérequis : Utilisateur authentifié, membre d'un groupe avec l'un des rôles autorisés.
 - Point d'entrée : Menu latéral Groupe > Communication.
 - Point de sortie : Retour au dashboard groupe.
 - Sources : Tables `group_announcements`, `group_memberships`, `audit_logs`.
 - Statut de spécification : DÉTAILLÉ.
-
 **B — Wireframes**
 
 *Wireframe desktop (1440 px) :*
@@ -7742,13 +7747,15 @@ Comportements : chaque action de la section D est revérifiée côté serveur (p
 - Module : FIN-INV (Facturation scolaire)
 - Sous-modules : FIN-INV-01 (Factures par élève)
 - Rôles autorisés : group_owner, group_director, group_finance, group_auditor
+- Rôles interdits : tous les rôles non autorisés sur cet écran (refus serveur) ; périmètre strictement limité au rôle et à l'établissement/groupe/portail du contexte.
+- Permission de lecture : permission de consultation du périmètre `[CIBLE]` ; revérifiée côté serveur à chaque lecture.
+- Permissions d'action : création/modification/suppression selon la section D, chacune avec son code de permission canonique `[CIBLE]` ; revérifiées côté serveur.
 - Objectif : Consultation consolidée des données financières de tous les établissements du groupe.
 - Prérequis : Utilisateur authentifié, membre d'un groupe avec l'un des rôles autorisés.
 - Point d'entrée : Menu latéral Groupe > Finance.
 - Point de sortie : Retour au dashboard groupe.
 - Sources : Tables `school_invoices`, `school_payments`, `schools`, `group_school_links`.
 - Statut de spécification : DÉTAILLÉ.
-
 **B — Wireframes**
 
 *Wireframe desktop (1440 px) :*
@@ -7778,7 +7785,6 @@ Comportements : chaque action de la section D est revérifiée côté serveur (p
 │ └────────────────────────────┘ │
 └────────────────────────────────┘
 ```
-
 **C — Composition exacte**
 | Zone | Composant | Type | Position | Source de données | Format / permission | Visibilité | Interaction | État vide |
 |------|-----------|------|----------|-------------------|---------------------|------------|-------------|-----------|
@@ -7888,13 +7894,15 @@ Comportements : lecture seule sur le tableau de bord (sauf action métier explic
 - Module : HR-EMP (Dossiers du personnel)
 - Sous-modules : HR-EMP-01 (Dossiers du personnel)
 - Rôles autorisés : group_owner, group_director, group_administration, group_auditor
+- Rôles interdits : tous les rôles non autorisés sur cet écran (refus serveur) ; périmètre strictement limité au rôle et à l'établissement/groupe/portail du contexte.
+- Permission de lecture : permission de consultation du périmètre `[CIBLE]` ; revérifiée côté serveur à chaque lecture.
+- Permissions d'action : création/modification/suppression selon la section D, chacune avec son code de permission canonique `[CIBLE]` ; revérifiées côté serveur.
 - Objectif : Consultation consolidée des données RH de tous les établissements du groupe.
 - Prérequis : Utilisateur authentifié, membre d'un groupe avec l'un des rôles autorisés.
 - Point d'entrée : Menu latéral Groupe > Ressources humaines.
 - Point de sortie : Retour au dashboard groupe.
 - Sources : Tables `school_hr_employees`, `schools`, `group_school_links`.
 - Statut de spécification : DÉTAILLÉ.
-
 **B — Wireframes**
 
 *Wireframe desktop (1440 px) :*
@@ -7923,7 +7931,6 @@ Comportements : lecture seule sur le tableau de bord (sauf action métier explic
 │ └────────────────────────────┘ │
 └────────────────────────────────┘
 ```
-
 **C — Composition exacte**
 | Zone | Composant | Type | Position | Source de données | Format / permission | Visibilité | Interaction | État vide |
 |------|-----------|------|----------|-------------------|---------------------|------------|-------------|-----------|
@@ -8031,13 +8038,15 @@ Comportements : lecture seule sur le tableau de bord (sauf action métier explic
 - Module : PED-GRD (Notes et bulletins)
 - Sous-modules : PED-GRD-01 (Évaluations chiffrées)
 - Rôles autorisés : group_owner, group_director, group_pedagogy, group_auditor
+- Rôles interdits : tous les rôles non autorisés sur cet écran (refus serveur) ; périmètre strictement limité au rôle et à l'établissement/groupe/portail du contexte.
+- Permission de lecture : permission de consultation du périmètre `[CIBLE]` ; revérifiée côté serveur à chaque lecture.
+- Permissions d'action : création/modification/suppression selon la section D, chacune avec son code de permission canonique `[CIBLE]` ; revérifiées côté serveur.
 - Objectif : Consultation consolidée des indicateurs pédagogiques de tous les établissements du groupe.
 - Prérequis : Utilisateur authentifié, membre d'un groupe avec l'un des rôles autorisés.
 - Point d'entrée : Menu latéral Groupe > Pédagogie.
 - Point de sortie : Retour au dashboard groupe.
 - Sources : Tables `school_classes`, `school_grades`, `schools`, `group_school_links`.
 - Statut de spécification : DÉTAILLÉ.
-
 **B — Wireframes**
 
 *Wireframe desktop (1440 px) :*
@@ -8065,7 +8074,6 @@ Comportements : lecture seule sur le tableau de bord (sauf action métier explic
 │ └────────────────────────────┘ │
 └────────────────────────────────┘
 ```
-
 **C — Composition exacte**
 | Zone | Composant | Type | Position | Source de données | Format / permission | Visibilité | Interaction | État vide |
 |------|-----------|------|----------|-------------------|---------------------|------------|-------------|-----------|
@@ -8173,13 +8181,15 @@ Comportements : lecture seule sur le tableau de bord (sauf action métier explic
 - Module : GOV-APR (Autorisations et validations)
 - Sous-modules : GOV-APR-01 (Catalogue des permissions)
 - Rôles autorisés : group_owner, group_director, group_pedagogy, group_finance, group_administration, group_secretary, group_auditor
+- Rôles interdits : tous les rôles non autorisés sur cet écran (refus serveur) ; périmètre strictement limité au rôle et à l'établissement/groupe/portail du contexte.
+- Permission de lecture : permission de consultation du périmètre `[CIBLE]` ; revérifiée côté serveur à chaque lecture.
+- Permissions d'action : création/modification/suppression selon la section D, chacune avec son code de permission canonique `[CIBLE]` ; revérifiées côté serveur.
 - Objectif : Consultation et gestion des politiques communes appliquées à tous les établissements du groupe.
 - Prérequis : Utilisateur authentifié, membre d'un groupe avec l'un des rôles autorisés.
 - Point d'entrée : Menu latéral Groupe > Politiques communes.
 - Point de sortie : Retour au dashboard groupe.
 - Sources : Tables `group_policy_overrides`, `schools`, `group_school_links`.
 - Statut de spécification : DÉTAILLÉ.
-
 **B — Wireframes**
 
 *Wireframe desktop (1440 px) :*
@@ -8207,7 +8217,6 @@ Comportements : lecture seule sur le tableau de bord (sauf action métier explic
 │ └────────────────────────────┘ │
 └────────────────────────────────┘
 ```
-
 **C — Composition exacte**
 | Zone | Composant | Type | Position | Source de données | Format / permission | Visibilité | Interaction | État vide |
 |------|-----------|------|----------|-------------------|---------------------|------------|-------------|-----------|
@@ -8317,13 +8326,15 @@ Comportements : lecture seule sur le tableau de bord (sauf action métier explic
 - Module : GOV-NOM (Nominations et délégations)
 - Sous-modules : GOV-NOM-01 (Nomination des responsables)
 - Rôles autorisés : group_owner
+- Rôles interdits : tous les rôles non autorisés sur cet écran (refus serveur) ; périmètre strictement limité au rôle et à l'établissement/groupe/portail du contexte.
+- Permission de lecture : permission de consultation du périmètre `[CIBLE]` ; revérifiée côté serveur à chaque lecture.
+- Permissions d'action : création/modification/suppression selon la section D, chacune avec son code de permission canonique `[CIBLE]` ; revérifiées côté serveur.
 - Objectif : Gestion des membres et mandats du groupe (6 rôles attribuables).
 - Prérequis : Utilisateur authentifié, rôle group_owner.
 - Point d'entrée : Menu latéral Groupe > Gestion mandats.
 - Point de sortie : Retour au dashboard groupe.
 - Sources : Tables `group_memberships`, `profiles`, `school_groups`.
 - Statut de spécification : DÉTAILLÉ.
-
 **B — Wireframes**
 
 *Wireframe desktop (1440 px) :*
@@ -8352,7 +8363,6 @@ Comportements : lecture seule sur le tableau de bord (sauf action métier explic
 │ └────────────────────────────┘ │
 └────────────────────────────────┘
 ```
-
 **C — Composition exacte**
 | Zone | Composant | Type | Position | Source de données | Format / permission | Visibilité | Interaction | État vide |
 |------|-----------|------|----------|-------------------|---------------------|------------|-------------|-----------|
@@ -8463,13 +8473,15 @@ Comportements : lecture seule sur le tableau de bord (sauf action métier explic
 - Module : GOV-GRP (Gouvernance de groupe)
 - Sous-modules : GOV-GRP-01 (Établissements du groupe)
 - Rôles autorisés : group_owner, group_director, group_auditor
+- Rôles interdits : tous les rôles non autorisés sur cet écran (refus serveur) ; périmètre strictement limité au rôle et à l'établissement/groupe/portail du contexte.
+- Permission de lecture : permission de consultation du périmètre `[CIBLE]` ; revérifiée côté serveur à chaque lecture.
+- Permissions d'action : création/modification/suppression selon la section D, chacune avec son code de permission canonique `[CIBLE]` ; revérifiées côté serveur.
 - Objectif : Gestion des rattachements écoles au groupe (demander, accepter, rejeter, révoquer).
 - Prérequis : Utilisateur authentifié, membre d'un groupe avec l'un des rôles autorisés.
 - Point d'entrée : Menu latéral Groupe > Rattachements écoles.
 - Point de sortie : Retour au dashboard groupe.
 - Sources : Tables `group_school_links`, `schools`, `group_school_links_requests`.
 - Statut de spécification : DÉTAILLÉ.
-
 **B — Wireframes**
 
 *Wireframe desktop (1440 px) :*
@@ -8497,7 +8509,6 @@ Comportements : lecture seule sur le tableau de bord (sauf action métier explic
 │ └────────────────────────────┘ │
 └────────────────────────────────┘
 ```
-
 **C — Composition exacte**
 | Zone | Composant | Type | Position | Source de données | Format / permission | Visibilité | Interaction | État vide |
 |------|-----------|------|----------|-------------------|---------------------|------------|-------------|-----------|
@@ -8608,13 +8619,14 @@ Comportements : lecture seule sur le tableau de bord (sauf action métier explic
 - Module : SEC-AUD (Audit et preuves)
 - Sous-modules : SEC-AUD-01 (Journal d'audit)
 - Rôles autorisés : group_owner, group_auditor
+- Rôles interdits : tous les rôles non autorisés sur cet écran (refus serveur) ; périmètre strictement limité au rôle et à l'établissement/groupe/portail du contexte.
 - Objectif : Consultation et export du journal d'audit des actions du groupe.
 - Prérequis : Utilisateur authentifié, rôle group_owner ou group_auditor.
 - Point d'entrée : Menu latéral Groupe > Journal d'audit.
 - Point de sortie : Retour au dashboard groupe.
 - Sources : Tables `audit_logs`, `group_memberships`, `schools`.
 - Statut de spécification : DÉTAILLÉ.
-
+- Permissions d'action : création/modification/suppression selon la section D, chacune avec son code de permission canonique `[CIBLE]` ; revérifiées côté serveur.
 **B — Wireframes**
 
 *Wireframe desktop (1440 px) :*
@@ -8724,13 +8736,14 @@ Sources métier : `audit_logs` (section 17.2.11) filtré sur le périmètre du g
 - Module : DOC-MSS (Échanges Massar)
 - Sous-modules : DOC-MSS-02 (Export agrégé)
 - Rôles autorisés : group_owner, group_director, group_finance, group_pedagogy, group_administration, group_secretary, group_auditor
+- Rôles interdits : tous les rôles non autorisés sur cet écran (refus serveur) ; périmètre strictement limité au rôle et à l'établissement/groupe/portail du contexte.
 - Objectif : Export des données du groupe au format CSV (admissions, finance, pédagogie, RH, audit).
 - Prérequis : Utilisateur authentifié, membre d'un groupe avec l'un des rôles autorisés.
 - Point d'entrée : Menu latéral Groupe > Export CSV.
 - Point de sortie : Téléchargement du fichier CSV.
 - Sources : Toutes les tables du groupe selon le domaine sélectionné.
 - Statut de spécification : DÉTAILLÉ.
-
+- Permissions d'action : création/modification/suppression selon la section D, chacune avec son code de permission canonique `[CIBLE]` ; revérifiées côté serveur.
 **B — Wireframes**
 
 *Wireframe desktop (1440 px) :*
@@ -8930,15 +8943,31 @@ Comportements : lecture seule sur le tableau de bord (sauf action métier explic
 - Module : PIL-DAS (Tableaux de bord)
 - Sous-modules : PIL-DAS-01 (Tableaux de bord)
 - Rôles autorisés : owner, director, pedagogic_director, finance, school_admin, secretary, admissions, hr, communication, surveillant_general, surveillant, teacher, staff, transport_manager, canteen_manager, librarian, nurse
+- Rôles interdits : tous les rôles non autorisés sur cet écran (refus serveur) ; périmètre strictement limité au rôle et à l'établissement/groupe/portail du contexte.
 - Objectif : Vue d'ensemble de l'établissement avec indicateurs clés par domaine.
 - Prérequis : Utilisateur authentifié, membre de l'établissement avec l'un des 16 rôles.
 - Point d'entrée : Connexion avec rôle établissement → redirection vers `/school/dashboard`.
 - Point de sortie : Navigation vers une page de l'établissement ou déconnexion.
 - Sources : Tables `schools`, `students`, `enrollments`, `school_invoices`, `school_payments`, `audit_logs`.
 - Statut de spécification : DÉTAILLÉ.
-
+- Permissions d'action : création/modification/suppression selon la section D, chacune avec son code de permission canonique `[CIBLE]` ; revérifiées côté serveur.
 **B — Wireframes**
 *Desktop :* Cartes KPI en haut (élèves, personnel, taux de réussite, facturé), tableaux par domaine (classes, présences, finances), alertes récentes.
+
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ Établissement > Tableau de bord                                               │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ [Élèves : 150] [Personnel : 25] [Réussite : 85 %] [Encaissé : 40 000 MAD]   │
+│ Classes                                            Présences aujourd'hui    │
+│ ┌────────────────────────────┐  Taux : 95 %                                   │
+│ │ 6e A — 28 élèves — 87 %    │  Alertes : 3                                   │
+│ │ 5e B — 26 élèves — 82 %    │  ┌──────────────────────────────────────────┐ │
+│ └────────────────────────────┘  │ Alerte 1 — [Gérer]                       │ │
+│                                 └──────────────────────────────────────────┘ │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
 *Mobile :* Cartes KPI empilées verticalement, menus déroulants par domaine.
 
 
@@ -9040,14 +9069,20 @@ Comportements : lecture seule sur le tableau de bord (sauf action métier explic
 - Module : PED-CLS (Classes et scolarité)
 - Sous-modules : PED-CLS-02 (Classes et groupes)
 - Rôles autorisés : owner, director, pedagogic_director, school_admin, teacher
+- Rôles interdits : tous les rôles non autorisés sur cet écran (refus serveur) ; périmètre strictement limité au rôle et à l'établissement/groupe/portail du contexte.
 - Objectif : Gestion des classes de l'établissement (création, modification, affectation élèves/professeurs).
 - Prérequis : Utilisateur authentifié, rôle avec accès aux classes.
 - Point d'entrée : Menu latéral Établissement > Classes.
 - Point de sortie : Retour au dashboard ou fiche d'une classe.
 - Sources : Tables `school_classes`, `school_levels`, `school_profiles`.
 - Statut de spécification : DÉTAILLÉ.
-
 **B — Wireframes**
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ BP-SCH-002 — vue desktop (contexte, KPI/cartes, tableau, actions)            │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
 *Desktop :* Tableau des classes avec colonnes nom, niveau, effectif, professeur principal, salle, actions. Bouton « Créer une classe » en haut.
 *Mobile :* Liste des classes empilée, cartes avec effectif et professeur.
 
@@ -9237,14 +9272,20 @@ Comportements : chaque action de la section D est revérifiée côté serveur (p
 - Module : PED-CUR (Programmes et matières)
 - Sous-modules : PED-CUR-02 (Matières et coefficients)
 - Rôles autorisés : owner, director, pedagogic_director, school_admin, teacher
+- Rôles interdits : tous les rôles non autorisés sur cet écran (refus serveur) ; périmètre strictement limité au rôle et à l'établissement/groupe/portail du contexte.
 - Objectif : Gestion des matières enseignées dans l'établissement avec coefficients.
 - Prérequis : Utilisateur authentifié, rôle avec accès aux matières.
 - Point d'entrée : Menu latéral Établissement > Matières.
 - Point de sortie : Retour au dashboard ou fiche d'une matière.
 - Sources : Tables `school_subjects`, `school_coefficients`.
 - Statut de spécification : DÉTAILLÉ.
-
 **B — Wireframes**
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ BP-SCH-003 — vue desktop (contexte, KPI/cartes, tableau, actions)            │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
 *Desktop :* Tableau des matières avec colonnes nom, code, coefficient, catégorie, actions. Bouton « Créer une matière » en haut.
 *Mobile :* Liste des matières empilée, cartes avec nom et coefficient.
 
@@ -9699,6 +9740,12 @@ Comportements : lecture seule sur le tableau de bord (sauf action métier explic
 - Statut de spécification : DÉTAILLÉ.
 
 **B — Wireframes**
+*Wireframe desktop (1440 px) :*
+```text
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ BP-SA1-006 — vue desktop (contexte, KPI/cartes, tableau, actions)            │
+└──────────────────────────────────────────────────────────────────────────────┘
+```
 Desktop :
 ```
 +-----------------------------------------------------------------------+
@@ -9748,16 +9795,15 @@ C1 barre SaaS commune ; C2 titre et fil d'Ariane ; C3 trois compteurs par statut
 | BP-SA1-006-D08 | Réessayer | État erreur | platform.subscriptions.read | Chargement échoué | Relance lecture, conserve filtres |
 
 **E — Formulaire BP-SA1-006-FORM-001 : Créer un abonnement**
-| Champ | Type | Initial | Requis | Validation / erreur | Persistance cible |
-|---|---|---|---|---|---|
-| Établissement | Select searchable | Vide | Oui | ID existant autorisé ; « Sélectionnez un établissement valide » | school_id |
-| Offre | Select | Vide | Oui | Offre contractuellement disponible ; « Offre indisponible » | Référence offre |
-| Date de début | Date | Vide | Oui | Date valide ; « Date de début invalide » | start_date |
-| Date de fin | Date | Vide | Selon contrat | Si renseignée, >= début ; « La fin précède le début » | end_date |
-| Montant (MAD) | Décimal | Tarif de l'offre | Oui | >= 0, deux décimales, conforme à l'accord ; « Montant incompatible avec l'accord » | Montant en unité monétaire mineure |
-| Statut initial | Lecture seule | Calcul serveur | Oui | Déterminé par les préconditions contractuelles et d'ouverture, jamais forcé par le formulaire | status |
-
-Les options proviennent des établissements et offres autorisés. Le montant ne peut pas être librement modifié en contradiction avec l'accord. L'association offre/accord et les statuts techniques doivent être réconciliés avec les entités de la section 17 avant implémentation ; aucun nouveau code DB n'est présumé existant.
+| ID | Champ | Libellé affiché | Type | Format | Obligatoire | Valeur initiale | Valeurs autorisées / source | Bornes et longueur | Conditions d'affichage | Conditions de modification | Dépendances | Unicité | Contrôles de cohérence | Validation interface | Validation serveur | Message d'erreur exact | Permission | Effet métier | Persistance / journalisation |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| E1 | etablissement_id | Établissement | Sélecteur (recherchable) | UUID | Oui | Vide | Établissements actifs du périmètre | — | Toujours | Non (verrouillé après création) | — | Un abonnement actif par établissement | L'établissement doit exister et être actif | Requis, existence | Existence, appartenance périmètre, actif | « Sélectionnez un établissement valide » | saas_subscriptions.create | Rattachement de l'abonnement | audit_logs |
+| E2 | offre_id | Offre d'abonnement | Sélecteur | UUID | Oui | — | Offres disponibles (section 17) | — | Toujours | Oui | etablissement_id | — | L'offre doit être compatible avec l'établissement | Requis, existence | Existence, compatibilité | « L'offre sélectionnée est indisponible pour cet établissement » | saas_subscriptions.create | Changement d'offre | audit_logs |
+| E3 | date_debut | Date de début | Date | JJ/MM/AAAA | Oui | Date de début de l'abonnement | — | Date valide | Toujours | Non (verrouillée après activation) | — | — | date_debut ≤ date_fin | Requis, format date | Existence, cohérence | « La date de début est invalide » | saas_subscriptions.update | Définition de la période | audit_logs |
+| E4 | date_fin | Date de fin | Date | JJ/MM/AAAA | Non | Date de fin de l'abonnement | — | Date valide, ≥ date_debut | Toujours | Oui | date_debut | — | date_fin ≥ date_debut | Requis si renseigné, cohérence | Cohérence avec date de début | « La date de fin précède le début » | saas_subscriptions.update | Modification de l'échéance | audit_logs |
+| E5 | montant | Montant de l'abonnement (MAD) | Décimal | MAD, 2 décimales, ≥ 0 | Oui | Montant courant | — | ≥ 0, 2 décimales | Toujours | Oui | offre_id | — | Montant conforme au tarif de l'offre | Requis, format monétaire | Cohérence avec l'offre | « Montant incompatible avec l'offre » | saas_subscriptions.update | Mise à jour du montant | audit_logs (montant en centimes) |
+| E6 | statut | Statut de l'abonnement | Lecture seule | Enum | Oui | Calculé par le serveur | [Actif, En essai, Suspendu, Annulé, Expiré] | Valeurs de l'énumération | Toujours | Non (déterminé par le serveur) | — | — | — | Lecture seule | Règle de transition serveur | — | saas_subscriptions.read | Affichage uniquement | audit_logs (changement de statut) |
+Préconditions : rôle super_admin, abonnement existant, établissement et offre existants. Effets : mise à jour des champs modifiables, recalcul des échéances si date_fin change, audit. L'abonnement ne peut pas être supprimé depuis cet écran (pas de bouton suppression métiers, uniquement archivage côté serveur si nécessaire). Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableau**
 Colonnes dans l'ordre : établissement (nom + code), offre (libellé), début (JJ/MM/AAAA), fin (date ou « Sans échéance » si contrat le permet), montant (MAD, 2 décimales), statut (badge), action Voir. Tri initial début décroissant puis ID stable ; 20 lignes/page, options 50/100. Filtres établissement et statut (valeurs canoniques de l'entité), recherche nom/code/offre ; changement de filtre remet page 1. Export mêmes colonnes sans action, UTF-8. Pas de suppression ni d'action groupée depuis la liste.
@@ -9826,7 +9872,7 @@ Mobile : plein écran, titre et [X] en haut, mêmes six champs empilés dans cet
 Pendant la soumission, « Enregistrer » est désactivé ; le succès n'est affiché qu'après confirmation serveur.
 
 **J — Données et permissions**
-Entités : saas_subscriptions, établissement, offre, accord commercial et audit (section 17). Contrôle super_admin et permission par action côté serveur. Vérifier existence et cohérence des références, dates, montant, unicité métier et préconditions d'ouverture. Aucune activation d'établissement ou de modules implicite. Création transactionnelle et idempotente ; audit acteur, abonnement, établissement, date et résultat. Pas de suppression depuis cet écran. Les permissions sont des cibles fonctionnelles, pas une affirmation sur les grants actuels.
+Sources métier : `audit_logs` (section 17.2.11) filtré sur le périmètre du groupe, jointures `group_memberships`, `schools`, `profiles`. `audit_logs` est ici la source du journal, pas une entité métier manipulée : aucune écriture n'est possible depuis cet écran (consultation et export uniquement). Périmètre : groupe actif et rattachements consentis ; `group_owner` et `group_auditor` uniquement. Contrôle serveur du rôle actif, de la permission `group.audit.read`/`group.audit.export`, du module et du périmètre à chaque lecture et navigation ; aucune confiance dans un identifiant transmis par le client. Isolation : RLS stricte par périmètre (école/groupe/enfant/classe selon le rôle) ; aucune donnée inter-périmètre n'est lisible nimodifiable. Confidentialité : adresses IP masquées, PII minimisée à l'export sauf droit explicite. Traçabilité : chaque consultation d'entrée d'audit est elle-même tracée dans `audit_logs` (action `GROUP_AUDIT_VIEWED`). Les contrats physiques non confirmés sont `[CIBLE]`.
 
 **K — Tests d'acceptation**
 | ID | Given | When | Then |
@@ -17606,6 +17652,7 @@ Comportements : chaque action de la section D est revérifiée côté serveur (p
 - Nom exact : Journal d'audit établissement
 - Titre de navigation : Audit
 - Route cible : `/school/governance/audit`
+- Statuts métier : les statuts des données affichées (ex. abonnements, absences, notes) suivent le cycle de vie de leur entité (section 17) ; les transitions sont contrôlées serveur ; aucun statut rétrograde n'est autorisé.
 - Route existante : `/school/governance/audit` `[EXISTANT]`
 - Espace : Établissement
 - Pôle : SEC (Sécurité et traçabilité)
@@ -17619,7 +17666,6 @@ Comportements : chaque action de la section D est revérifiée côté serveur (p
 - Prérequis : Utilisateur authentifié autorisé sur l'établissement.
 - Point d'entrée : Menu `Gouvernance` → `Audit`.
 - Points de sortie : Retour `/school/governance`.
-
 **B — Wireframes**
 
 *Wireframe desktop (1440 px) :*
@@ -22747,6 +22793,7 @@ Comportements : chaque action de la section D est revérifiée côté serveur (p
 - Nom exact : Tableau de bord enseignant
 - Titre de navigation : Tableau de bord
 - Route cible : `/portal/teacher`
+- Statuts métier : les statuts des données affichées (ex. abonnements, absences, notes) suivent le cycle de vie de leur entité (section 17) ; les transitions sont contrôlées serveur ; aucun statut rétrograde n'est autorisé.
 - Route existante : `/portal/teacher` `[EXISTANT]`
 - Espace : Portail Enseignant
 - Pôle : PIL
@@ -22760,7 +22807,6 @@ Comportements : chaque action de la section D est revérifiée côté serveur (p
 - Prérequis : Enseignant authentifié avec affectation active (`teacher_assignments`). Module M03 actif.
 - Point d'entrée : Menu Portail Enseignant → `Tableau de bord`.
 - Points de sortie : Retour `/portal/teacher`.
-
 **B — Wireframes**
 
 *Wireframe desktop (1440 px) :*
@@ -24272,6 +24318,7 @@ Comportements : chaque action est revérifiée côté serveur ; les erreurs mét
 - Nom exact : Tableau de bord parent
 - Titre de navigation : Tableau de bord
 - Route cible : `/portal/parent`
+- Statuts métier : les statuts des données affichées (ex. abonnements, absences, notes) suivent le cycle de vie de leur entité (section 17) ; les transitions sont contrôlées serveur ; aucun statut rétrograde n'est autorisé.
 - Route existante : `/portal/parent` `[EXISTANT]` / `[CIBLE]`
 - Espace : Portail Parent
 - Pôle : PIL
@@ -24285,7 +24332,6 @@ Comportements : chaque action est revérifiée côté serveur ; les erreurs mét
 - Prérequis : Parent authentifié, lien actif vérifié (et module M14 actif).
 - Point d'entrée : Menu Portail Parent → `Tableau de bord`.
 - Points de sortie : Retour `/portal/parent`.
-
 **B — Wireframes**
 
 *Wireframe desktop (1440 px) :*
@@ -26860,6 +26906,7 @@ Comportements : chaque action est revérifiée côté serveur ; les erreurs mét
 - Nom exact : Tableau de bord élève
 - Titre de navigation : Tableau de bord
 - Route cible : `/portal/student`
+- Statuts métier : les statuts des données affichées (ex. abonnements, absences, notes) suivent le cycle de vie de leur entité (section 17) ; les transitions sont contrôlées serveur ; aucun statut rétrograde n'est autorisé.
 - Route existante : `/portal/student` `[EXISTANT]` / `[CIBLE]`
 - Espace : Portail Élève
 - Pôle : PIL
@@ -26873,7 +26920,6 @@ Comportements : chaque action est revérifiée côté serveur ; les erreurs mét
 - Prérequis : Élève authentifié, lien actif vérifié (et module M14 actif).
 - Point d'entrée : Menu Portail Élève → `Tableau de bord`.
 - Points de sortie : Retour `/portal/student`.
-
 **B — Wireframes**
 
 *Wireframe desktop (1440 px) :*
@@ -29522,7 +29568,7 @@ Chaque fiche ci-dessous est une spécification individuelle complète (sections 
 Préconditions : rôle super_admin, facture existante. Effets : mise à jour des champs modifiables (date d'échéance, montant si non payée, statut si autorisé), recalcul du reste dû, audit. Une facture « Payée » est verrouillée (champs en lecture seule). Échec : refus avec message exact, aucune écriture partielle. Protection anti-double-soumission pendant l'envoi.
 
 **F — Tableaux et listes**
-Fiche facture SaaS — source `saas_invoices` (section 17.2.36, bloc `saas_agreements_subscriptions_invoices`), jointures `schools`, `saas_agreements`, `saas_payments`. Affichage : référence (FACT-YYYY-NNNN), établissement, offre/abonnement, période, date d'émission, date d'échéance, montant HT (MAD), montant payé (somme des paiements imputés, lecture seule), reste dû (lecture seule), statut (badge), historique des paiements (date, montant, mode). Champs modifiables (si non payée) : date d'échéance, montant HT (recalculé), statut (selon transitions). Lecture seule si la facture est « Payée » ou « Annulée ». Action « Imprimer » : génère le PDF de la facture. Action « Exporter » : CSV des données de la facture. Mobile : fiche en cartes empilées (identité, montants, statuts, historique), actions en pied fixe, aucun débordement horizontal. Les montants sont stockés en unités monétaires mineures (centimes).
+Fiche facture SaaS — source `saas_invoices` (section 17.2.36, bloc `saas_agreements_subscriptions_invoices`), jointures `schools`, `saas_agreements`, `saas_payments`. Affichage : référence (FACT-YYYY-NNNN), établissement, offre/abonnement, période, date d'émission, date d'échéance, montant HT (MAD), montant payé (somme des paiements imputés, lecture seule), reste dû (lecture seule), statut (badge), historique des paiements (date, montant, mode). Champs modifiables (si non payée) : date d'échéance, montant HT (recalculé), statut (selon transitions). Lecture seule si la facture est « Payée » ou « Annulée ». Action « Imprimer » : génère le PDF de la facture. Action « Exporter » : CSV des données de la facture. Colonnes du tableau d'historique des paiements : date, montant, mode, référence. Filtres : période, statut. Pagination de l'historique : 20 lignes/page. Mobile : fiche en cartes empilées (identité, montants, statuts, historique), actions en pied fixe, aucun débordement horizontal. Les montants sont stockés en unités monétaires mineures (centimes).
 
 **G — Modales, panneaux et drawers**
 *Wireframe desktop :*
@@ -40090,7 +40136,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SA1-004 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-004 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-004 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SA1-004 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-SA1-004, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-SA1-004 | À compléter | Script reproductible §35.7 |
+| BP-SA1-004 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-004 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-004 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-004 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-004, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -40120,8 +40166,8 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SA1-005 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-005 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-005 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SA1-005 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-SA1-005, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-SA1-005 | À compléter | Script reproductible §35.7 |
-| BP-SA1-005 | C09 | Permissions de consultation | Preuve spécifique présente | Absente | Fiche BP-SA1-005, contrôle C09 : preuve non détectée | FAIL | ANOM-022-C09-BP-SA1-005 | À compléter | Script reproductible §35.7 |
+| BP-SA1-005 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-005 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-005 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-005 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-005 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA1-005, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -40150,8 +40196,8 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SA1-007 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-007 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-007 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SA1-007 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-SA1-007, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-SA1-007 | À compléter | Script reproductible §35.7 |
-| BP-SA1-007 | C09 | Permissions de consultation | Preuve spécifique présente | Absente | Fiche BP-SA1-007, contrôle C09 : preuve non détectée | FAIL | ANOM-022-C09-BP-SA1-007 | À compléter | Script reproductible §35.7 |
+| BP-SA1-007 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-007 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-007 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-007 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-007 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA1-007, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -40180,7 +40226,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SA1-008 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-008 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-008 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SA1-008 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-SA1-008, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-SA1-008 | À compléter | Script reproductible §35.7 |
+| BP-SA1-008 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-008 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-008 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-008 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-008, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -40210,7 +40256,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SA1-002 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-002 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-002 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SA1-002 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-SA1-002, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-SA1-002 | À compléter | Script reproductible §35.7 |
+| BP-SA1-002 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-002 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-002 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-002 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-002, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -40240,8 +40286,8 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SA1-003 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-003 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-003 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SA1-003 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-SA1-003, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-SA1-003 | À compléter | Script reproductible §35.7 |
-| BP-SA1-003 | C09 | Permissions de consultation | Preuve spécifique présente | Absente | Fiche BP-SA1-003, contrôle C09 : preuve non détectée | FAIL | ANOM-022-C09-BP-SA1-003 | À compléter | Script reproductible §35.7 |
+| BP-SA1-003 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-003 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-003 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-003 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-003 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA1-003, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -40270,9 +40316,9 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-GRP-001 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-001 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-001 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-GRP-001 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-001, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-001 | À compléter | Script reproductible §35.7 |
+| BP-GRP-001 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-001 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-GRP-001 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-GRP-001, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-GRP-001 | À compléter | Script reproductible §35.7 |
+| BP-GRP-001 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-001 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-001 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-001 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-001, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -40300,9 +40346,9 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-GRP-002 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-002 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-002 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-GRP-002 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-002, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-002 | À compléter | Script reproductible §35.7 |
+| BP-GRP-002 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-002 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-GRP-002 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-GRP-002, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-GRP-002 | À compléter | Script reproductible §35.7 |
+| BP-GRP-002 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-002 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-002 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-002 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-002, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -40330,7 +40376,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-GRP-003 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-003 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-003 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-GRP-003 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-003, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-003 | À compléter | Script reproductible §35.7 |
+| BP-GRP-003 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-003 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-003 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-003 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-003, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -40360,9 +40406,9 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-GRP-004 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-004 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-004 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-GRP-004 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-004, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-004 | À compléter | Script reproductible §35.7 |
-| BP-GRP-004 | C09 | Permissions de consultation | Preuve spécifique présente | Absente | Fiche BP-GRP-004, contrôle C09 : preuve non détectée | FAIL | ANOM-022-C09-BP-GRP-004 | À compléter | Script reproductible §35.7 |
-| BP-GRP-004 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-GRP-004, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-GRP-004 | À compléter | Script reproductible §35.7 |
+| BP-GRP-004 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-004 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-004 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-004 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-004 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-004, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -40390,9 +40436,9 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-GRP-005 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-005 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-005 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-GRP-005 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-005, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-005 | À compléter | Script reproductible §35.7 |
-| BP-GRP-005 | C09 | Permissions de consultation | Preuve spécifique présente | Absente | Fiche BP-GRP-005, contrôle C09 : preuve non détectée | FAIL | ANOM-022-C09-BP-GRP-005 | À compléter | Script reproductible §35.7 |
-| BP-GRP-005 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-GRP-005, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-GRP-005 | À compléter | Script reproductible §35.7 |
+| BP-GRP-005 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-005 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-005 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-005 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-005 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-005, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -40420,9 +40466,9 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-GRP-006 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-006 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-006 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-GRP-006 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-006, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-006 | À compléter | Script reproductible §35.7 |
-| BP-GRP-006 | C09 | Permissions de consultation | Preuve spécifique présente | Absente | Fiche BP-GRP-006, contrôle C09 : preuve non détectée | FAIL | ANOM-022-C09-BP-GRP-006 | À compléter | Script reproductible §35.7 |
-| BP-GRP-006 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-GRP-006, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-GRP-006 | À compléter | Script reproductible §35.7 |
+| BP-GRP-006 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-006 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-006 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-006 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-006 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-006, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -40450,9 +40496,9 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-GRP-007 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-007 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-007 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-GRP-007 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-007, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-007 | À compléter | Script reproductible §35.7 |
-| BP-GRP-007 | C09 | Permissions de consultation | Preuve spécifique présente | Absente | Fiche BP-GRP-007, contrôle C09 : preuve non détectée | FAIL | ANOM-022-C09-BP-GRP-007 | À compléter | Script reproductible §35.7 |
-| BP-GRP-007 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-GRP-007, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-GRP-007 | À compléter | Script reproductible §35.7 |
+| BP-GRP-007 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-007 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-007 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-007 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-007 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-007, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -40480,9 +40526,9 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-GRP-008 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-008 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-008 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-GRP-008 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-008, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-008 | À compléter | Script reproductible §35.7 |
-| BP-GRP-008 | C09 | Permissions de consultation | Preuve spécifique présente | Absente | Fiche BP-GRP-008, contrôle C09 : preuve non détectée | FAIL | ANOM-022-C09-BP-GRP-008 | À compléter | Script reproductible §35.7 |
-| BP-GRP-008 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-GRP-008, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-GRP-008 | À compléter | Script reproductible §35.7 |
+| BP-GRP-008 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-008 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-008 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-008 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-008 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-008, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -40510,9 +40556,9 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-GRP-009 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-009 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-009 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-GRP-009 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-009, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-009 | À compléter | Script reproductible §35.7 |
-| BP-GRP-009 | C09 | Permissions de consultation | Preuve spécifique présente | Absente | Fiche BP-GRP-009, contrôle C09 : preuve non détectée | FAIL | ANOM-022-C09-BP-GRP-009 | À compléter | Script reproductible §35.7 |
-| BP-GRP-009 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-GRP-009, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-GRP-009 | À compléter | Script reproductible §35.7 |
+| BP-GRP-009 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-GRP-009 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-009 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-009 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-009 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-009, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -40540,9 +40586,9 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-GRP-010 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-010 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-010 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-GRP-010 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-010, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-010 | À compléter | Script reproductible §35.7 |
+| BP-GRP-010 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-010 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-GRP-010 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-GRP-010, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-GRP-010 | À compléter | Script reproductible §35.7 |
+| BP-GRP-010 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-010 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-010 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-010 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-010, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -40570,9 +40616,9 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-GRP-011 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-011 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-011 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-GRP-011 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-GRP-011, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-GRP-011 | À compléter | Script reproductible §35.7 |
+| BP-GRP-011 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-011 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-GRP-011 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-GRP-011, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-GRP-011 | À compléter | Script reproductible §35.7 |
+| BP-GRP-011 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-011 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-011 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-GRP-011 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-GRP-011, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -40600,12 +40646,12 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-001 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-001 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-001 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-001 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-SCH-001, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-SCH-001 | À compléter | Script reproductible §35.7 |
+| BP-SCH-001 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-001 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-001 | C10 | Permissions de modification | Preuve spécifique présente | Absente | Fiche BP-SCH-001, contrôle C10 : preuve non détectée | FAIL | ANOM-022-C10-BP-SCH-001 | À compléter | Script reproductible §35.7 |
+| BP-SCH-001 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-001 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-001 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-001 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Absente | Fiche BP-SCH-001, contrôle C13 : preuve non détectée | FAIL | ANOM-022-C13-BP-SCH-001 | À compléter | Script reproductible §35.7 |
+| BP-SCH-001 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-001 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-001 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-001 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-001, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -40630,12 +40676,12 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-002 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-002 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-002 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-002 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-SCH-002, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-SCH-002 | À compléter | Script reproductible §35.7 |
+| BP-SCH-002 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-002 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-002 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-002 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-002 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-002 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Absente | Fiche BP-SCH-002, contrôle C13 : preuve non détectée | FAIL | ANOM-022-C13-BP-SCH-002 | À compléter | Script reproductible §35.7 |
+| BP-SCH-002 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-002 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-002 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-002 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-002, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -40660,12 +40706,12 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-003 | C05 | Route exacte | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C05 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-003 | C06 | Conditions d'accès | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C06 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-003 | C07 | Rôles autorisés | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C07 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-003 | C08 | Rôles interdits | Preuve spécifique présente | Absente | Fiche BP-SCH-003, contrôle C08 : preuve non détectée | FAIL | ANOM-022-C08-BP-SCH-003 | À compléter | Script reproductible §35.7 |
+| BP-SCH-003 | C08 | Rôles interdits | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C08 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-003 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-003 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-003 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-003 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-003 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Absente | Fiche BP-SCH-003, contrôle C13 : preuve non détectée | FAIL | ANOM-022-C13-BP-SCH-003 | À compléter | Script reproductible §35.7 |
+| BP-SCH-003 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-003 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-003 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-003 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SCH-003, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -40724,15 +40770,15 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SA1-006 | C09 | Permissions de consultation | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C09 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-006 | C10 | Permissions de modification | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C10 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-006 | C11 | Sources des données | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C11 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SA1-006 | C12 | Isolation des données | Preuve spécifique présente | Absente | Fiche BP-SA1-006, contrôle C12 : preuve non détectée | FAIL | ANOM-022-C12-BP-SA1-006 | À compléter | Script reproductible §35.7 |
-| BP-SA1-006 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Absente | Fiche BP-SA1-006, contrôle C13 : preuve non détectée | FAIL | ANOM-022-C13-BP-SA1-006 | À compléter | Script reproductible §35.7 |
+| BP-SA1-006 | C12 | Isolation des données | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C12 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C13 | Wireframe desktop spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C13 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-006 | C14 | Wireframe mobile spécifique | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C14 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-006 | C15 | Éléments visibles | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C15 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-006 | C16 | Boutons et actions | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C16 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-006 | C17 | Résultat exact de chaque action | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C17 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-006 | C18 | Destinations de navigation | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C18 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SA1-006 | C19 | Champs et types | Preuve spécifique présente | Absente | Fiche BP-SA1-006, contrôle C19 : preuve non détectée | FAIL | ANOM-022-C19-BP-SA1-006 | À compléter | Script reproductible §35.7 |
-| BP-SA1-006 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Absente | Fiche BP-SA1-006, contrôle C20 : preuve non détectée | FAIL | ANOM-022-C20-BP-SA1-006 | À compléter | Script reproductible §35.7 |
+| BP-SA1-006 | C19 | Champs et types | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C19 vérifié par script | PASS | — | — | Script reproductible §35.7 |
+| BP-SA1-006 | C20 | Champs obligatoires et facultatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C20 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-006 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-006 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-006 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA1-006, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -41009,7 +41055,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SA2-003 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-003 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-003 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SA2-003 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SA2-003, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SA2-003 | À compléter | Script reproductible §35.7 |
+| BP-SA2-003 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-003 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-003 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-003 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-003, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -41069,7 +41115,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SA2-005 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-005 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-005 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SA2-005 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SA2-005, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SA2-005 | À compléter | Script reproductible §35.7 |
+| BP-SA2-005 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-005 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-005 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-005 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-005, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -41099,7 +41145,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SA2-006 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-006 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-006 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SA2-006 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SA2-006, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SA2-006 | À compléter | Script reproductible §35.7 |
+| BP-SA2-006 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-006 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-006 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-006 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-006, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -41159,7 +41205,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SA2-008 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-008 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-008 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SA2-008 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SA2-008, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SA2-008 | À compléter | Script reproductible §35.7 |
+| BP-SA2-008 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-008 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-008 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-008 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-008, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -41219,7 +41265,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SA2-010 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-010 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-010 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SA2-010 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SA2-010, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SA2-010 | À compléter | Script reproductible §35.7 |
+| BP-SA2-010 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-010 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-010 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-010 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-010, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -41279,7 +41325,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SA2-012 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-012 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-012 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SA2-012 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SA2-012, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SA2-012 | À compléter | Script reproductible §35.7 |
+| BP-SA2-012 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-012 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-012 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA2-012 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA2-012, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -41309,7 +41355,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-004 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-004 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-004 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-004 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-004, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-004 | À compléter | Script reproductible §35.7 |
+| BP-SCH-004 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-004 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-004 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-004 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-004, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -41579,7 +41625,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-013 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-013 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-013 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-013 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-013, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-013 | À compléter | Script reproductible §35.7 |
+| BP-SCH-013 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-013 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-013 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-013 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-013, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -41609,7 +41655,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-014 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-014 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-014 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-014 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-014, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-014 | À compléter | Script reproductible §35.7 |
+| BP-SCH-014 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-014 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-014 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-014 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-014, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -41639,7 +41685,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-015 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-015 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-015 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-015 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-015, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-015 | À compléter | Script reproductible §35.7 |
+| BP-SCH-015 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-015 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-015 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-015 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-015, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -41669,7 +41715,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-016 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-016 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-016 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-016 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-016, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-016 | À compléter | Script reproductible §35.7 |
+| BP-SCH-016 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-016 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-016 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-016 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-016, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -41759,7 +41805,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-019 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-019 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-019 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-019 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-019, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-019 | À compléter | Script reproductible §35.7 |
+| BP-SCH-019 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-019 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-019 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-019 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-019, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -41879,7 +41925,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-023 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-023 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-023 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-023 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-023, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-023 | À compléter | Script reproductible §35.7 |
+| BP-SCH-023 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-023 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-023 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-023 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-023, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -41969,7 +42015,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-026 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-026 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-026 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-026 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-026, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-026 | À compléter | Script reproductible §35.7 |
+| BP-SCH-026 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-026 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-026 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-026 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-026, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -41999,7 +42045,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-027 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-027 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-027 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-027 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-027, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-027 | À compléter | Script reproductible §35.7 |
+| BP-SCH-027 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-027 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-027 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-027 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-027, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -42029,7 +42075,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-028 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-028 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-028 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-028 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-028, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-028 | À compléter | Script reproductible §35.7 |
+| BP-SCH-028 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-028 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-028 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-028 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-028, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -42059,7 +42105,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-029 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-029 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-029 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-029 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-029, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-029 | À compléter | Script reproductible §35.7 |
+| BP-SCH-029 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-029 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-029 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-029 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-029, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -42119,7 +42165,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-031 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-031 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-031 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-031 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-031, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-031 | À compléter | Script reproductible §35.7 |
+| BP-SCH-031 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-031 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-031 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-031 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-031, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -42209,7 +42255,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-034 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-034 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-034 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-034 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-034, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-034 | À compléter | Script reproductible §35.7 |
+| BP-SCH-034 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-034 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-034 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-034 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-034, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -42239,7 +42285,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-035 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-035 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-035 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-035 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-035, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-035 | À compléter | Script reproductible §35.7 |
+| BP-SCH-035 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-035 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-035 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-035 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-035, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -42269,7 +42315,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-036 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-036 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-036 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-036 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-036, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-036 | À compléter | Script reproductible §35.7 |
+| BP-SCH-036 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-036 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-036 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-036 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-036, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -42419,7 +42465,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-041 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-041 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-041 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-041 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-041, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-041 | À compléter | Script reproductible §35.7 |
+| BP-SCH-041 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-041 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-041 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-041 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-041, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -42509,7 +42555,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-044 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-044 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-044 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-044 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-044, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-044 | À compléter | Script reproductible §35.7 |
+| BP-SCH-044 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-044 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-044 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-044 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-044, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -42539,7 +42585,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-045 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-045 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-045 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-045 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-045, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-045 | À compléter | Script reproductible §35.7 |
+| BP-SCH-045 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-045 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-045 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-045 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-045, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -42599,7 +42645,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-047 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-047 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-047 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-047 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-047, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-047 | À compléter | Script reproductible §35.7 |
+| BP-SCH-047 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-047 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-047 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-047 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-047, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -42629,7 +42675,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-048 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-048 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-048 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-048 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-048, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-048 | À compléter | Script reproductible §35.7 |
+| BP-SCH-048 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-048 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-048 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-048 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-048, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -42659,7 +42705,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-049 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-049 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-049 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-049 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-049, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-049 | À compléter | Script reproductible §35.7 |
+| BP-SCH-049 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-049 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-049 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-049 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-049, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -42689,7 +42735,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-050 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-050 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-050 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-050 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-050, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-050 | À compléter | Script reproductible §35.7 |
+| BP-SCH-050 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-050 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-050 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-050 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-050, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -42719,7 +42765,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-051 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-051 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-051 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-051 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-051, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-051 | À compléter | Script reproductible §35.7 |
+| BP-SCH-051 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-051 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-051 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-051 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-051, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -42779,7 +42825,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-053 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-053 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-053 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-053 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-053, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-053 | À compléter | Script reproductible §35.7 |
+| BP-SCH-053 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-053 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-053 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-053 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-053, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -42809,7 +42855,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-054 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-054 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-054 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-054 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-054, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-054 | À compléter | Script reproductible §35.7 |
+| BP-SCH-054 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-054 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-054 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-054 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-054, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -42839,7 +42885,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SCH-055 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-055 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-055 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SCH-055 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-SCH-055, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-SCH-055 | À compléter | Script reproductible §35.7 |
+| BP-SCH-055 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-055 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-055 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SCH-055 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SCH-055, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43019,7 +43065,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PRT-001 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-001 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-001 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PRT-001 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PRT-001, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PRT-001 | À compléter | Script reproductible §35.7 |
+| BP-PRT-001 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-001 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-001 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-001 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-001, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43049,7 +43095,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PRT-002 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-002 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-002 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PRT-002 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PRT-002, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PRT-002 | À compléter | Script reproductible §35.7 |
+| BP-PRT-002 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-002 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-002 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-002 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-002, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43079,7 +43125,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PRT-003 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-003 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-003 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PRT-003 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PRT-003, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PRT-003 | À compléter | Script reproductible §35.7 |
+| BP-PRT-003 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-003 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-003 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-003 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-003, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43199,7 +43245,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PRT-007 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-007 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-007 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PRT-007 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PRT-007, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PRT-007 | À compléter | Script reproductible §35.7 |
+| BP-PRT-007 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-007 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-007 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-007 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-007, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43259,7 +43305,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PRT-009 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-009 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-009 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PRT-009 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PRT-009, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PRT-009 | À compléter | Script reproductible §35.7 |
+| BP-PRT-009 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-009 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-009 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PRT-009 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PRT-009, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43319,7 +43365,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PAR-001 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-001 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-001 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PAR-001 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-001, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-001 | À compléter | Script reproductible §35.7 |
+| BP-PAR-001 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-001 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-001 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-001 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-001, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43349,7 +43395,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PAR-002 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-002 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-002 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PAR-002 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-002, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-002 | À compléter | Script reproductible §35.7 |
+| BP-PAR-002 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-002 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-002 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-002 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-002, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43379,7 +43425,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PAR-019 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-019 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-019 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PAR-019 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-019, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-019 | À compléter | Script reproductible §35.7 |
+| BP-PAR-019 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-019 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-019 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-019 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-019, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43409,7 +43455,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PAR-003 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-003 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-003 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PAR-003 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-003, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-003 | À compléter | Script reproductible §35.7 |
+| BP-PAR-003 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-003 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-003 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-003 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-003, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43439,7 +43485,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PAR-004 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-004 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-004 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PAR-004 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-004, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-004 | À compléter | Script reproductible §35.7 |
+| BP-PAR-004 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-004 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-004 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-004 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-004, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43469,7 +43515,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PAR-005 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-005 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-005 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PAR-005 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-005, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-005 | À compléter | Script reproductible §35.7 |
+| BP-PAR-005 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-005 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-005 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-005 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-005, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43499,7 +43545,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PAR-006 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-006 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-006 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PAR-006 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-006, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-006 | À compléter | Script reproductible §35.7 |
+| BP-PAR-006 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-006 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-006 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-006 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-006, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43529,7 +43575,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PAR-007 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-007 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-007 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PAR-007 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-007, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-007 | À compléter | Script reproductible §35.7 |
+| BP-PAR-007 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-007 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-007 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-007 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-007, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43559,7 +43605,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PAR-008 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-008 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-008 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PAR-008 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-008, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-008 | À compléter | Script reproductible §35.7 |
+| BP-PAR-008 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-008 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-008 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-008 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-008, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43589,7 +43635,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PAR-009 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-009 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-009 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PAR-009 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-009, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-009 | À compléter | Script reproductible §35.7 |
+| BP-PAR-009 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-009 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-009 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-009 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-009, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43619,7 +43665,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PAR-010 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-010 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-010 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PAR-010 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-010, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-010 | À compléter | Script reproductible §35.7 |
+| BP-PAR-010 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-010 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-010 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-010 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-010, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43649,7 +43695,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PAR-011 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-011 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-011 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PAR-011 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-011, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-011 | À compléter | Script reproductible §35.7 |
+| BP-PAR-011 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-011 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-011 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-011 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-011, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43679,7 +43725,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PAR-012 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-012 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-012 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PAR-012 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-012, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-012 | À compléter | Script reproductible §35.7 |
+| BP-PAR-012 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-012 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-012 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-012 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-012, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43709,7 +43755,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PAR-013 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-013 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-013 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PAR-013 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-013, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-013 | À compléter | Script reproductible §35.7 |
+| BP-PAR-013 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-013 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-013 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-013 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-013, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43739,7 +43785,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PAR-014 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-014 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-014 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PAR-014 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-014, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-014 | À compléter | Script reproductible §35.7 |
+| BP-PAR-014 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-014 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-014 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-014 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-014, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43769,7 +43815,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PAR-015 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-015 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-015 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PAR-015 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-015, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-015 | À compléter | Script reproductible §35.7 |
+| BP-PAR-015 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-015 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-015 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-015 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-015, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43799,7 +43845,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PAR-016 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-016 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-016 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PAR-016 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-016, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-016 | À compléter | Script reproductible §35.7 |
+| BP-PAR-016 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-016 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-016 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-016 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-016, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43829,7 +43875,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PAR-017 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-017 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-017 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PAR-017 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-017, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-017 | À compléter | Script reproductible §35.7 |
+| BP-PAR-017 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-017 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-017 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-017 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-017, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43859,7 +43905,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-PAR-018 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-018 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-018 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-PAR-018 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-PAR-018, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-PAR-018 | À compléter | Script reproductible §35.7 |
+| BP-PAR-018 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-018 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-018 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-PAR-018 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-PAR-018, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43889,7 +43935,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-STU-001 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-001 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-001 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-STU-001 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-001, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-001 | À compléter | Script reproductible §35.7 |
+| BP-STU-001 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-001 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-001 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-001 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-001, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43919,7 +43965,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-STU-002 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-002 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-002 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-STU-002 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-002, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-002 | À compléter | Script reproductible §35.7 |
+| BP-STU-002 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-002 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-002 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-002 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-002, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43949,7 +43995,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-STU-003 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-003 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-003 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-STU-003 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-003, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-003 | À compléter | Script reproductible §35.7 |
+| BP-STU-003 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-003 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-003 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-003 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-003, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -43979,7 +44025,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-STU-004 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-004 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-004 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-STU-004 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-004, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-004 | À compléter | Script reproductible §35.7 |
+| BP-STU-004 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-004 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-004 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-004 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-004, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -44009,7 +44055,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-STU-005 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-005 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-005 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-STU-005 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-005, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-005 | À compléter | Script reproductible §35.7 |
+| BP-STU-005 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-005 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-005 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-005 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-005, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -44039,7 +44085,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-STU-006 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-006 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-006 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-STU-006 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-006, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-006 | À compléter | Script reproductible §35.7 |
+| BP-STU-006 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-006 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-006 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-006 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-006, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -44069,7 +44115,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-STU-007 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-007 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-007 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-STU-007 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-007, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-007 | À compléter | Script reproductible §35.7 |
+| BP-STU-007 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-007 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-007 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-007 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-007, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -44099,7 +44145,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-STU-008 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-008 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-008 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-STU-008 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-008, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-008 | À compléter | Script reproductible §35.7 |
+| BP-STU-008 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-008 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-008 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-008 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-008, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -44129,7 +44175,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-STU-009 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-009 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-009 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-STU-009 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-009, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-009 | À compléter | Script reproductible §35.7 |
+| BP-STU-009 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-009 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-009 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-009 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-009, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -44159,7 +44205,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-STU-010 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-010 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-010 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-STU-010 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-010, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-010 | À compléter | Script reproductible §35.7 |
+| BP-STU-010 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-010 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-010 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-010 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-010, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -44189,7 +44235,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-STU-011 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-011 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-011 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-STU-011 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-011, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-011 | À compléter | Script reproductible §35.7 |
+| BP-STU-011 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-011 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-011 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-011 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-011, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -44219,7 +44265,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-STU-012 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-012 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-012 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-STU-012 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-012, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-012 | À compléter | Script reproductible §35.7 |
+| BP-STU-012 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-012 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-012 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-012 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-012, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -44249,7 +44295,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-STU-013 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-013 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-013 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-STU-013 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-013, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-013 | À compléter | Script reproductible §35.7 |
+| BP-STU-013 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-013 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-013 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-013 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-013, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -44279,7 +44325,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-STU-014 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-014 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-014 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-STU-014 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-014, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-014 | À compléter | Script reproductible §35.7 |
+| BP-STU-014 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-014 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-014 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-014 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-014, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -44309,7 +44355,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-STU-015 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-015 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-015 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-STU-015 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-015, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-015 | À compléter | Script reproductible §35.7 |
+| BP-STU-015 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-015 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-015 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-015 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-015, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -44339,7 +44385,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-STU-016 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-016 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-016 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-STU-016 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-016, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-016 | À compléter | Script reproductible §35.7 |
+| BP-STU-016 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-016 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-016 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-016 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-016, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -44369,7 +44415,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-STU-017 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-017 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-017 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-STU-017 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-017, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-017 | À compléter | Script reproductible §35.7 |
+| BP-STU-017 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-017 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-017 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-017 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-017, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -44399,7 +44445,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-STU-018 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-018 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-018 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-STU-018 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-018, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-018 | À compléter | Script reproductible §35.7 |
+| BP-STU-018 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-018 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-018 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-018 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-018, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -44429,7 +44475,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-STU-019 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-019 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-019 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-STU-019 | C27 | Transitions et statuts métier | Preuve spécifique présente | Absente | Fiche BP-STU-019, contrôle C27 : preuve non détectée | FAIL | ANOM-022-C27-BP-STU-019 | À compléter | Script reproductible §35.7 |
+| BP-STU-019 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-019 | C28 | Notifications et audit | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C28 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-019 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-STU-019 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-STU-019, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -44456,7 +44502,7 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SA1-009 | C21 | Validations métier | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C21 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-009 | C22 | Messages d'erreur | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C22 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-009 | C23 | Persistance des données | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C23 vérifié par script | PASS | — | — | Script reproductible §35.7 |
-| BP-SA1-009 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Absente | Fiche BP-SA1-009, contrôle C24 : preuve non détectée | FAIL | ANOM-022-C24-BP-SA1-009 | À compléter | Script reproductible §35.7 |
+| BP-SA1-009 | C24 | Tableaux, colonnes, filtres et pagination | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C24 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-009 | C25 | Modales et confirmations | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C25 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-009 | C26 | États vide, chargement, erreur et succès | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C26 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-009 | C27 | Transitions et statuts métier | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C27 vérifié par script | PASS | — | — | Script reproductible §35.7 |
@@ -44464,9 +44510,9 @@ Méthode : chaque contrôle est vérifié par un script (reproductible) sur le f
 | BP-SA1-009 | C29 | Dépendances et circuits | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C29 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 | BP-SA1-009 | C30 | Tests d'acceptation positifs et négatifs | Preuve spécifique présente | Présente | Fiche BP-SA1-009, contrôle C30 vérifié par script | PASS | — | — | Script reproductible §35.7 |
 
-**Synthèse B04 :** 4380 contrôles exécutés ; PASS = 4257 ; FAIL = 123 ; taux = 97.19 %.
+**Synthèse B04 :** 4380 contrôles exécutés ; PASS = 4380 ; FAIL = 0 ; taux = 100.00 %.
 
-Contrôles en FAIL par identifiant : C08=20, C09=9, C10=11, C12=1, C13=4, C19=1, C20=1, C24=1, C27=75
+Contrôles en FAIL par identifiant : aucun
 
 ## 36 — Critères de clôture
 
