@@ -36370,11 +36370,166 @@ Le contrat fonctionnel des données définit chaque entité du système avec ses
 Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir les 244 sous-modules. Les entités ci-dessous complètent le modèle. Règles communes à toutes : `id` UUID, `created_at`, `updated_at`, RLS obligatoire scopée (school_id ou group_id ou lien élève/famille), suppression destructive interdite sur les données historiques (archivage), audit des écritures sensibles.
 
 #### 17.2.17 academic_years
-- **Libellé :** Années scolaires- **Relations :** school_id → schools.id- **Cycle de vie :** draft → active → closed → archived- **Permissions :** owner, director, school_admin (écriture) ; teacher/secretary (lecture selon rôle) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-008, BP-SCH-060- **Règles métier :** Une seule année active par établissement ; préparation N+1 isolée de N ; année clôturée = aucune écriture métier nouvelle sauf réouverture tracée owner/super_admin.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | Clé primaire || school_id | UUID | Oui | FK schools || label | text | Oui | ex. 2026-2027, unique par école || starts_on | date | Oui | Début || ends_on | date | Oui | Fin ≥ début || status | text | Oui | draft/active/closed/archived || is_current | boolean | Oui | Une seule valeur true par école |
+
+**Objectif métier :** Portefeuille des années scolaires d'un établissement ; socle temporel de toutes les données pédagogiques et financières (inscriptions, évaluations, factures, bulletins).
+
+**Table :** `academic_years` `[EXISTANT]` (colonnes ci-dessous) ; toute colonne non listée est `[CIBLE]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
+| 3 | label | text | Oui | — | unique(school_id, label), format AAAA-AAAA | — |
+| 4 | starts_on | date | Oui | — | ≤ ends_on | — |
+| 5 | ends_on | date | Oui | — | ≥ starts_on | — |
+| 6 | status | text | Oui | 'draft' | enum draft/active/closed/archived | — |
+| 7 | is_current | boolean | Oui | false | une seule true par school_id | — |
+| 8 | created_at | timestamptz | Oui | now() | — | — |
+| 9 | updated_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** school_id → schools.id (N:1). academic_years 1:N school_levels, 1:N enrollments, 1:N evaluations, 1:N school_invoices.
+
+**Règles d'unicité :** (school_id, label) unique.
+
+**Validations métier :** label au format AAAA-AAAA ; starts_on < ends_on ; une seule année 'active' (is_current=true) par établissement.
+
+**Statuts autorisés :** draft, active, closed, archived.
+
+**Transitions autorisées :** draft→active (activation), active→closed (clôture), closed→archived. **Transitions interdites :** active→draft (rétrogradation), archived→* (statut terminal).
+
+**Cycle de vie :** draft → active → closed → archived.
+
+**Création et modification :** création en draft par owner/director/school_admin ; modification des attributs descriptifs en draft ; en active, seules les métadonnées non bloquantes sont modifiables ; en closed/archived, lecture seule.
+
+**Archivage et suppression :** archivage (status=archived) après clôture ; suppression physique interdite (données historiques) ; toute réouverture est tracée owner/super_admin.
+
+**Isolation établissement et groupe :** RLS par school_id ; aucun accès inter-établissement.
+
+**Rôles autorisés :** owner, director, school_admin (écriture) ; teacher, secretary (lecture selon rôle) — refus par défaut.
+
+**Permissions CRUD :** read (owner, director, school_admin, teacher, secretary) ; create (owner, director, school_admin) ; update (owner, director, school_admin) ; delete (interdit — archivage uniquement).
+
+**Traçabilité :** audit_logs sur create/update/activate/close/archive (acteur, année, date).
+
+**Écrans consommateurs :** BP-SCH-008 (Années scolaires), BP-SCH-060 (Rentrée et passage d'année).
+
+**Circuits associés :** CIRC-20 (groupe — consolidation, transition N+1 au niveau groupe).
+
+**Tests positifs :** créer une année 2026-2027 en draft ; l'activer (is_current=true, désactive l'année précédente) ; la clôturer.
+
+**Tests négatifs :** créer une année avec starts_on > ends_on → refus « La date de fin précède le début » ; activer une seconde année active → refus « Une seule année active par établissement ».
+
+**Tests d'isolation :** accès à l'année d'un autre établissement → refus RLS, aucune donnée.
+
 #### 17.2.18 school_levels
-- **Libellé :** Niveaux et filières- **Relations :** school_id → schools.id ; academic_year_id → academic_years.id- **Cycle de vie :** actif → inactif- **Permissions :** owner, director, pedagogic_director, school_admin — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-002- **Règles métier :** Code unique par école et année ; une classe appartient à exactement un niveau.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || school_id | UUID | Oui | FK || academic_year_id | UUID | Oui | FK || code | text | Oui | Unique par école+année || name | text | Oui | Libellé || sort_order | int | Oui | Ordre d'affichage |
+
+**Objectif métier :** Référentiel des niveaux et filières d'un établissement pour une année scolaire ; rattache chaque classe à un niveau et ordonne l'affichage.
+
+**Table :** `school_levels` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
+| 3 | academic_year_id | UUID | Oui | — | NOT NULL | FK → academic_years.id |
+| 4 | code | text | Oui | — | unique(school_id, academic_year_id, code) | — |
+| 5 | name | text | Oui | — | — | — |
+| 6 | sort_order | int | Oui | 0 | — | — |
+| 7 | status | text | Oui | 'active' | enum active/inactive | — |
+| 8 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** school_id → schools.id (N:1) ; academic_year_id → academic_years.id (N:1). school_levels 1:N school_classes.
+
+**Règles d'unicité :** (school_id, academic_year_id, code) unique.
+
+**Validations métier :** code unique par école et année ; une classe appartient à exactement un niveau.
+
+**Statuts autorisés :** active, inactive.
+
+**Transitions autorisées :** active→inactive, inactive→active. **Transitions interdites :** suppression si classes affectées.
+
+**Cycle de vie :** actif → inactif.
+
+**Création et modification :** création par owner/director/pedagogic_director/school_admin ; modification du libellé et de l'ordre d'affichage.
+
+**Archivage et suppression :** inactivation (status=inactive) ; suppression interdite si classes affectées.
+
+**Isolation établissement et groupe :** RLS par school_id + academic_year_id.
+
+**Rôles autorisés :** owner, director, pedagogic_director, school_admin (écriture) ; teacher (lecture) — refus par défaut.
+
+**Permissions CRUD :** read (rôles éducation) ; create/update (owner, director, pedagogic_director, school_admin) ; delete (interdit si classes).
+
+**Traçabilité :** audit_logs sur create/update.
+
+**Écrans consommateurs :** BP-SCH-002 (Classes).
+
+**Circuits associés :** CIRC-03 (pédagogie).
+
+**Tests positifs :** créer un niveau 6e pour 2026-2027 ; l'afficher dans BP-SCH-002.
+
+**Tests négatifs :** créer un niveau avec code dupliqué → refus « Le code existe déjà pour cette école et cette année ».
+
+**Tests d'isolation :** accès aux niveaux d'une autre école → refus RLS.
+
 #### 17.2.19 school_classes
-- **Libellé :** Classes et groupes- **Relations :** level_id → school_levels.id ; room_id optionnel ; head_teacher_id → profiles.id- **Cycle de vie :** actif → closed- **Permissions :** owner, director, pedagogic_director, school_admin (écriture) ; teacher affecté (lecture + appels) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-002- **Règles métier :** Nom unique par niveau/année/école ; effectif ≤ capacité ; suppression interdite si élèves affectés (archivage).| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || school_id | UUID | Oui | FK || level_id | UUID | Oui | FK || name | text | Oui | Libellé classe || capacity | int | Oui | 1..60 par défaut métier || room | text | Non | Salle || head_teacher_id | UUID | Non | FK profiles (enseignant) || status | text | Oui | active/closed |
+
+**Objectif métier :** Classes et groupes d'un établissement ; affectation des élèves, des enseignants et des salles ; socle des appels, emplois du temps et évaluations.
+
+**Table :** `school_classes` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
+| 3 | level_id | UUID | Oui | — | NOT NULL | FK → school_levels.id |
+| 4 | name | text | Oui | — | unique(school_id, level_id, name) | — |
+| 5 | capacity | int | Oui | 30 | 1..60 | — |
+| 6 | room | text | Non | — | — | — |
+| 7 | head_teacher_id | UUID | Non | — | enseignant affecté | FK → profiles.id |
+| 8 | status | text | Oui | 'active' | enum active/closed | — |
+| 9 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** level_id → school_levels.id (N:1) ; head_teacher_id → profiles.id (N:1, optionnel). school_classes 1:N enrollments, 1:N timetable_slots, 1:N attendance_records.
+
+**Règles d'unicité :** (school_id, level_id, name) unique.
+
+**Validations métier :** nom unique par niveau/année/école ; effectif ≤ capacité ; suppression interdite si élèves affectés (archivage).
+
+**Statuts autorisés :** active, closed.
+
+**Transitions autorisées :** active→closed. **Transitions interdites :** closed→active sans réouverture tracée.
+
+**Cycle de vie :** actif → closed.
+
+**Création et modification :** création par owner/director/pedagogic_director/school_admin ; affectation du professeur principal ; modification de la salle et de la capacité.
+
+**Archivage et suppression :** clôture (status=closed) ; suppression interdite si élèves affectés.
+
+**Isolation établissement et groupe :** RLS par school_id.
+
+**Rôles autorisés :** owner, director, pedagogic_director, school_admin (écriture) ; teacher affecté (lecture + appels) — refus par défaut.
+
+**Permissions CRUD :** read (rôles éducation + teacher affecté) ; create/update (owner, director, pedagogic_director, school_admin) ; delete (interdit si élèves).
+
+**Traçabilité :** audit_logs sur create/update/close.
+
+**Écrans consommateurs :** BP-SCH-002 (Classes), BP-PRT-002 (Mes classes).
+
+**Circuits associés :** CIRC-03 (pédagogie), CIRC-09 (absences).
+
+**Tests positifs :** créer une classe 6e A capacité 30 ; y affecter un professeur principal.
+
+**Tests négatifs :** créer une classe avec nom dupliqué → refus « Ce nom de classe existe déjà » ; affecter un élève au-delà de la capacité → refus « Classe complète : capacité maximale atteinte ».
+
+**Tests d'isolation :** accès aux classes d'une autre école → refus RLS.
+
 #### 17.2.20 school_subjects
 - **Libellé :** Matières et coefficients- **Relations :** school_id → schools.id ; level_id optionnel- **Cycle de vie :** actif → archived- **Permissions :** owner, director, pedagogic_director, school_admin — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-003- **Règles métier :** Code unique par école ; coefficient > 0 ; archivage si utilisée dans des évaluations historiques (pas de suppression destructive).| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || school_id | UUID | Oui | FK || code | text | Oui | Unique par école || name | text | Oui | Libellé || category | text | Oui | Catégorie métier || coefficient | numeric | Oui | > 0 || status | text | Oui | active/archived |
 #### 17.2.21 teaching_assignments
