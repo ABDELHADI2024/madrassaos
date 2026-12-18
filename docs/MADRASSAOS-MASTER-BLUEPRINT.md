@@ -4786,15 +4786,15 @@ Chaque rôle dispose d'un dashboard spécifique avec des KPI, graphiques, tablea
 
 ### 08.5 Dashboard R03 — Directeur du groupe (`group_director`)
 
-**KPI :** Identique au propriétaire (lecture seule).
+**KPI :** `nb_etablissements` (nombre d’écoles rattachées au groupe), `total_eleves` (effectif agrégé), `taux_assiduite` (taux pondéré par école), `total_facture` et `total_encaisse` (sommes agrégées). Sources et règles de calcul : fiche R03, §26. Les données sont consultables en lecture seule.
 
-**Graphiques :** Identique au propriétaire.
+**Graphiques :** évolution des effectifs par école, taux d’assiduité par école et répartition agrégée du recouvrement (payé/impayé), conformément à la fiche R03, §27. Aucun détail nominatif d’élève n’est affiché.
 
-**Tableaux :** Identique au propriétaire.
+**Tableau :** une ligne par établissement avec nom, statut, effectif, inscriptions actives, assiduité, montants facturés et encaissés, et lien « Ouvrir » en consultation seule. Référence : fiche R03, §28.
 
-**Actions rapides :** Créer une annonce, gérer une dérogation, exporter des données.
+**Actions rapides :** créer une annonce, gérer une dérogation locale et exporter les rapports autorisés par la fiche R03, §§31 et 37. Aucune gestion des mandats ni publication/révocation des politiques communes.
 
-**Restrictions :** Pas de gestion des mandats, pas de publication/révocation des politiques communes.
+**Restrictions :** données consolidées en lecture seule ; aucune PII individuelle ; pas de gestion des membres/mandats ni des politiques communes. Les permissions sont celles de la fiche R03, §38.
 
 ---
 
