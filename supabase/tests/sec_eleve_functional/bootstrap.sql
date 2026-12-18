@@ -87,7 +87,19 @@ FROM public.schools s
 JOIN public.saas_subscriptions sub ON sub.school_id = s.id
 WHERE s.code IN ('SYNA', 'SYNB');
 
-UPDATE public.schools SET status = 'trial' WHERE code IN ('SYNA', 'SYNB');
+-- These synthetic schools represent already-approved schools so the
+-- student/parent security suite can exercise family RLS after the opening
+-- lifecycle migration has installed its gate.
+INSERT INTO public.school_opening_requests (school_id, version, status, families_open)
+SELECT id, 1, 'approved', TRUE
+FROM public.schools
+WHERE code IN ('SYNA', 'SYNB');
+
+UPDATE public.schools
+SET status = 'trial',
+    is_active = TRUE,
+    enabled_modules = ARRAY['M01', 'M06', 'M14']
+WHERE code IN ('SYNA', 'SYNB');
 
 INSERT INTO sec_bootstrap_ids (key, id)
 SELECT 'school', id FROM public.schools WHERE code = 'SYNA';
