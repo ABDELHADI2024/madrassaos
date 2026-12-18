@@ -101,7 +101,7 @@ La table §31.5 comporte **244 lignes de données et 244 IDs distincts**, identi
 
 ## État de la PR et de la CI
 
-La PR #40 est ouverte et non fusionnée. Le HEAD de référence de cette révision est `b9fcf21b0389349ede40e958744668353e831a56` ; le commit du présent rapport devra être revérifié en CI. L’état CI doit être vérifié à nouveau sur le HEAD après publication de ce rapport ; aucun statut antérieur ne vaut preuve pour le nouveau commit.
+À l’instantané d’audit, la PR #40 était ouverte et non fusionnée. La correction R13 avait été publiée au HEAD `b9fcf21b0389349ede40e958744668353e831a56`. Sur le HEAD du rapport `e4e90b4c81d16ac672c0f15401621175de3f28d2`, les trois workflows GitHub Actions (SMS PRO validation, Phase 1 validation, Web + Mobile dependency validation) sont PASS et Vercel est success. Le nouveau commit de rapport déclenchera une nouvelle CI qui doit aussi être vérifiée avant fusion.
 
 ## Travail restant
 
@@ -116,6 +116,6 @@ La PR #40 est ouverte et non fusionnée. Le HEAD de référence de cette révisi
 
 ## Verdict
 
-**NO GO — certification à 100 % non acquise.** B05 reste incomplet (155 PASS, 0 FAIL, 925 NOT TESTED au niveau contenu). B04 est NOT TESTED sur le fond malgré 4 380 PASS inscrits. B06, les arbitrages documentaires et les contre-audits restent ouverts. La PR #40 demeure non fusionnée.
+**NO GO — certification à 100 % non acquise.** B05 reste incomplet (155 PASS, 0 FAIL, 925 NOT TESTED au niveau contenu). B04 est NOT TESTED sur le fond malgré 4 380 PASS inscrits. B06, les arbitrages documentaires et les contre-audits restent ouverts. La PR #40 peut publier les corrections documentaires, mais sa fusion ne vaut pas certification.
 
 Aucun code applicatif, aucune base Supabase, aucun déploiement Vercel et aucune couleur Horizon n’ont été modifiés.
