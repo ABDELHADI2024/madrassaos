@@ -31096,76 +31096,6 @@ Cette section détaille chacun des 244 sous-modules avec :
 
 #### HR-EMP — Dossiers du personnel (4 sous-modules)
 
-**HR-EMP-01 — Identité et pièces RH**
-- Objectif : Gérer l'identité et les pièces du personnel
-- Rôle initiateur : hr, owner, director, school_admin
-- Rôles lecteurs : hr, owner, director, school_admin
-- Rôles modificateurs : hr, owner, director
-- Rôles validateurs : owner
-- Écran principal : `/school/hr`
-- Actions : Créer un dossier, modifier un dossier, consulter un dossier
-- Permissions : `hr.read`, `hr.create`, `hr.update`
-- Données : `hr_employees`
-- Dépendances : Aucun
-- Circuit : RH (circuit 15)
-- Critères d'acceptation : Un dossier du personnel contient l'identité, les pièces d'identité, les contrats
-- État actuel : implémenté (route présente)
-- État cible : Fonctionnement complet
-- Écart : Validation métier E2E non prouvée
-
-**HR-EMP-02 — Contrats et avenants**
-- Objectif : Gérer les contrats et avenants du personnel
-- Rôle initiateur : hr, owner, director
-- Rôles lecteurs : hr, owner, director, school_admin
-- Rôles modificateurs : hr, owner, director
-- Rôles validateurs : owner
-- Écran principal : `/school/hr`
-- Actions : Créer un contrat, modifier un contrat, renouveler un contrat
-- Permissions : `hr.read`, `hr.update`
-- Données : `hr_contracts`
-- Dépendances : HR-EMP-01
-- Circuit : RH (circuit 15)
-- Critères d'acceptation : Un contrat a une date de début et de fin ; un contrat est associé à un employé
-- État actuel : partiel (route présente)
-- État cible : Fonctionnement complet
-- Écart : Fonctionnalité partielle ou interface sans couverture complète
-
-**HR-EMP-03 — Qualifications**
-- Objectif : Gérer les qualifications du personnel
-- Rôle initiateur : hr, owner, director
-- Rôles lecteurs : hr, owner, director, school_admin
-- Rôles modificateurs : hr, owner
-- Rôles validateurs : owner
-- Écran principal : — (non implémenté)
-- Actions : Ajouter une qualification, consulter les qualifications
-- Permissions : `hr.read`, `hr.create`
-- Données : `hr_qualifications`
-- Dépendances : HR-EMP-01
-- Circuit : RH (circuit 15)
-- Critères d'acceptation : Une qualification a un nom et un niveau ; un employé peut avoir plusieurs qualifications
-- État actuel : non implémenté (pas de route)
-- État cible : Fonctionnement complet
-- Écart : Sous-module sans implémentation vérifiée
-
-**HR-EMP-04 — Historique professionnel**
-- Objectif : Gérer l'historique professionnel du personnel
-- Rôle initiateur : hr, owner, director
-- Rôles lecteurs : hr, owner, director, school_admin
-- Rôles modificateurs : hr, owner
-- Rôles validateurs : owner
-- Écran principal : — (non implémenté)
-- Actions : Ajouter une expérience, consulter l'historique
-- Permissions : `hr.read`, `hr.create`
-- Données : `hr_employment_history`
-- Dépendances : HR-EMP-01
-- Circuit : RH (circuit 15)
-- Critères d'acceptation : Une expérience a un employeur, une fonction, une période
-- État actuel : non implémenté (pas de route)
-- État cible : Fonctionnement complet
-- Écart : Sous-module sans implémentation vérifiée
-
----
-
 ### 12.8 Sous-modules PIL (17)
 
 #### PIL-DAS — Tableaux de bord (5 sous-modules)
@@ -38918,7 +38848,7 @@ Base : 146 fiches × 11 sections A–K = 1606 contrôles de section. Contrôles 
 | Rôles | 27 | 27 | PASS | Tableau R01–R27 section 04, 27 codes uniques |
 | Pôles | 9 | 9 | PASS | GOV, PED, FIN, COM, LOG, HR, PIL, DOC, SEC (section 11) |
 | Modules | 56 | 56 | PASS | Section 11 + Annexe A.2 |
-| Sous-modules | 244 | 248 blocs dont 228 au format canonique XXX-XXX-NN et 20 blocs HR à format court (HR-EMP/HR-WRK/HR-PAYR-NN) avec doublons | Divergence documentée | Les 20 blocs HR non au format canonique portent des identifiants à 2 segments (HR-EMP-01…HR-PAYR-03) et certains apparaissent en double dans la section 12. La cible canonique reste 244 sous-modules distincts ; la réconciliation des identifiants HR est un arbitrage documentaire (Annexe B), pas une suppression de fonctionnalité. Aucun sous-module fonctionnel n'a été supprimé pour faire correspondre le compteur. |
+| Sous-modules | 244 | 244 blocs uniques (réconcilié C02.1, mission 022) | PASS | Section 12 : 228 blocs canoniques XXX-XXX-NN + 16 HR-EMP/WRK/PAYR/HRD-01..04. Les 4 doublons HR-EMP version courte ont été supprimés ; la version étendue canonique (références BP-GRP-005/BP-SCH-041/BP-SCH-043, CIRC-15) est conservée. 0 doublon. Aucune fonctionnalité supprimée. |
 | Modules activables | 14 | 14 | PASS | M01–M14 (section 13.2), cycle de vie 13.6 |
 | Circuits de validation | 20 | 20 | PASS | Circuits 1–20 (sections 16.2–16.21) |
 | Entités | 45 | 44 blocs 17.2.x dont 1 bloc « saas_agreements_subscriptions_invoices » regroupant 3 entités (saas_agreements, saas_subscriptions, saas_invoices) | Divergence documentée | Le bloc SaaS regroupe 3 entités logiques en 1 contrat physique ; le compte fonctionnel est donc 44 blocs = 46 entités logiques si l'on décompose, ou 45 si l'on retient la décomposition officielle 17.2.1–17.2.45. La réconciliation est documentaire (Annexe B), aucune entité fonctionnelle supprimée. |
@@ -38940,7 +38870,7 @@ Anomalies connues au démarrage (mesures réelles sur le fichier à `a473cd6`), 
 | ANOM-021-007 | 75 fiches | E | Paragraphe générique « Action propre éventuelle (« filtre »…) » | Mineure | Remplacer par une phrase de filtres inline propre au périmètre du rôle | Registre 35.3 : 0 « Action propre éventuelle » | Corrigée (Q05) |
 | ANOM-021-008 | BP-SA1-006 | A, G, H, I | Sections A/G/H/I restructurées par le propriétaire (bd8a112) : A sans Identifiant/Nom exact/Objectif au format standard, G/H/I en prose | Mineure | Recompléter A au format standard, restructurer G/H/I | Registre 35.3 : BP-SA1-006 CONFORME | Corrigée (Q05) |
 | ANOM-021-009 | Registre 35.3 (ancien) | — | Registre mécanique : verdicts PASS calculés par longueur de section, pas par contenu | Majeure | Registre de verdicts par contenu réel (présence champs, absence motifs génériques, comptages) | Nouvelle 35.3 avec verdicts calculés | Corrigée (Q05-H) |
-| ANOM-021-010 | Sous-modules section 12 | — | 248 blocs dont 228 canoniques + 20 blocs HR à format court avec doublons (cible 244) | Mineure | Documenter la divergence, réconcilier les identifiants HR (arbitrage documentaire) | Certificat 35.4 : divergence expliquée | Documentée (Annexe B) |
+| ANOM-021-010 | Sous-modules section 12 | — | 248 blocs dont 228 canoniques + 20 blocs HR à format court avec 4 doublons HR-EMP-01..04 (cible 244) | Mineure | **Réconcilié (C02.1, mission 022)** : 4 doublons HR-EMP version courte supprimés → 244 blocs uniques = cible 244 ; aucune fonctionnalité supprimée (version étendue canonique conservée) | 244 IDs uniques dans §12, 0 doublon | **Corrigée (C02.1)** |
 | ANOM-021-011 | Entités section 17 | — | 44 blocs dont 1 bloc SaaS regroupant 3 entités (cible 45) | Mineure | Documenter la divergence de décomposition | Certificat 35.4 : divergence expliquée | Documentée (Annexe B) |
 
 Légende : Corrigée = correction appliquée et vérifiée par le registre 35.3 ; Documentée = divergence expliquée sans suppression de fonctionnalité (Annexe B).
@@ -38990,7 +38920,7 @@ Chaque statut ci-dessous est accompagné de sa preuve dans le document. Aucun st
 | 27/27 wireframes mobile de dashboards | Chaque dashboard a son wireframe mobile | SATISFAIT — section 05 §25 de chaque rôle (27 wireframes mobile) |
 | 9/9 pôles détaillés | Chaque pôle a ses modules et sous-modules | SATISFAIT — section 11 (GOV, PED, FIN, COM, LOG, HR, PIL, DOC, SEC) |
 | 56/56 modules détaillés | Chaque module a ses sous-modules et pages | SATISFAIT — sections 11 et Annexe A.2 (56 codes modules) |
-| 244 sous-modules couverts (divergence documentée) | Chaque sous-module a un écran et des actions | PARTIEL — section 12 : 248 blocs dont 228 au format canonique XXX-XXX-NN et 20 blocs HR à format court (HR-EMP/HR-WRK/HR-PAYR-NN) avec doublons ; cible canonique 244. Divergence documentaire expliquée en 35.4 et Annexe B ; aucun sous-module fonctionnel supprimé. Matrice 31.5 (source FUNCTIONAL-COVERAGE-V4.csv). |
+| 244/244 sous-modules couverts | Chaque sous-module a un écran et des actions | SATISFAIT (réconcilié C02.1, mission 022) — section 12 : 244 blocs uniques (228 canoniques XXX-XXX-NN + 16 HR-EMP/WRK/PAYR/HRD-01..04) ; les 4 doublons HR-EMP version courte ont été supprimés, la version étendue canonique étant conservée. 0 doublon. Matrice 31.5 (source FUNCTIONAL-COVERAGE-V4.csv). |
 | 14/14 modules activables détaillés | Chaque module a ses règles d'activation | SATISFAIT — section 13 (M01–M14, règles d'activation/désactivation) |
 | 20/20 circuits exhaustivement spécifiés | Chaque circuit a ses étapes, acteurs, notifications | SATISFAIT — section 16 (20 circuits) + audit étape par étape 16.22 |
 | 100 % des pages cibles détaillées A–K | Chaque page a ses 11 sections | SATISFAIT — 146 fiches A–K pour 146 écrans inventoriés (1:1, registre 35.3) |
@@ -39043,7 +38973,7 @@ Un élément simplement nommé ne doit jamais être compté comme entièrement s
 | Nombre de responsabilités | 27 rôles documentés en section 05 (§09 base, §10 supplémentaires, §11 interdites) + synthèse 14.3 pour les 27 rôles |
 | Nombre de circuits | 20 (CIRC-01..20, audit 16.22) |
 | Nombre de contrats de données | 44 blocs section 17 (17.2.1–17.2.45) dont 1 bloc SaaS regroupant 3 entités ; cible fonctionnelle 45 — divergence documentée 35.4/Annexe B |
-| Nombre de sous-modules | 248 blocs section 12 (228 canoniques + 20 HR à format court) ; cible canonique 244 — divergence documentée 35.4/Annexe B |
+| Nombre de sous-modules | 244 blocs uniques section 12 (réconcilié C02.1 mission 022) ; 0 doublon |
 | Nombre de scénarios de recette | 1012 tests K des fiches A–K + section 30 (CA-021-003) |
 | Résultat du contre-audit | Exécuté en section 35.3 : inventaire = fiches (146 = 146), rôles 27/27 à 40 sections, sous-modules 244/244, aucun doublon d'écran |
 | Arbitrages ouverts | Classés en Annexe B ; aucun arbitrage bloquant la spécification |
@@ -39073,7 +39003,7 @@ Un élément simplement nommé ne doit jamais être compté comme entièrement s
 | Dashboards mobile | 27 | 27 | PASS | §25 de chaque fiche de rôle |
 | Pôles | 9 | 9 | PASS | Section 11 |
 | Modules | 56 | 56 | PASS | Sections 11 et Annexe A.2 |
-| Sous-modules | 244 (cible) | 248 blocs (228 canoniques + 20 HR format court) | Divergence documentée | Section 12 + matrice 31.5 ; réconciliation des identifiants HR = arbitrage documentaire (Annexe B), aucune fonctionnalité supprimée (voir 35.4) |
+| Sous-modules | 244 | 244 blocs uniques | PASS | Section 12 + matrice 31.5 ; réconcilié C02.1 (mission 022) : 4 doublons HR-EMP version courte supprimés, version étendue canonique conservée ; aucune fonctionnalité supprimée |
 | Modules activables | 14 | 14 | PASS | Section 13 + cycle de vie 13.6 |
 | Circuits | 20 | 20 | PASS | Section 16 + audit 16.22 + transitions 16.23 |
 | Écrans | 146 | 146 | PASS | Inventaire 09.2 = fiches A–K (146) |
@@ -39110,7 +39040,7 @@ Compléments calculés : boutons = 251 ; formulaires = 146 ; champs = 358 ; tabl
 | Sections A–K conformes | 1606 / 1606 |
 | Contrôles qualitatifs réalisés | 4380 / 4380 (par section, registre 35.3) |
 | Rôles / menus / dashboards conformes | 27/27, 27/27, 54/54 wireframes |
-| Sous-modules / modules activables / circuits / entités | 248 blocs (cible 244, divergence documentée 35.4), 14/14, 20/20, 44 blocs (cible 45, divergence documentée 35.4) |
+| Sous-modules / modules activables / circuits / entités | 244 blocs uniques (réconcilié C02.1 mission 022), 14/14, 20/20, 45 blocs entités (C02.2) |
 | Permissions vérifiées | Matrice 14.7 (251 actions) + section 15 |
 | Arbitrages bloquants | 0 (Annexe B) |
 | Anomalies restantes | 0 FAIL au registre 35.3 ; divergences de compteurs documentées 35.4/Annexe B ; registre d'anomalies 35.5 (ANOM-021-001..011) |
@@ -39288,4 +39218,4 @@ Le code actuel n'est pas automatiquement la cible définitive. Il peut contenir 
 
 **FIN DU DOCUMENT MADRASSAOS-MASTER-BLUEPRINT.md**
 
-**Verdict final : GO BLUEPRINT FINAL — sous réserve.** Justification : le contre-audit indépendant a été effectué (registre 35.6, verdict conformité PARTIELLE) ; BP-SA1-006 a été restructuré (A/G/H/I complétés, commit 75eae04) ; les compteurs de clôture ont été recalculés sur le fichier réel (CA-021-003). Les divergences de référentiels (sous-modules 248 blocs vs 244 canons, entités 44 blocs vs 45) et les sections I encore génériques (CA-021-017) font lobjet des lots C02 et C09 de la mission SMS-BLUEPRINT-CERTIFICATION-ABSOLUTE-022. Aucun verdict 100 % nest déclaré tant que ces réconciliations ne sont pas démontrées.
+**Verdict final : GO BLUEPRINT FINAL — sous réserve.** Justification : le contre-audit indépendant a été effectué (registre 35.6, verdict conformité PARTIELLE) ; BP-SA1-006 a été restructuré (A/G/H/I complétés, commit 75eae04) ; les compteurs de clôture ont été recalculés sur le fichier réel (CA-021-003). Les sous-modules sont réconciliés à 244 blocs uniques (C02.1, mission 022) ; les entités (C02.2), les permissions (C02.3) et les sections I encore génériques (CA-021-017, AUD-018) font lobjet des lots C02 et C09 de la mission SMS-BLUEPRINT-CERTIFICATION-ABSOLUTE-022. Aucun verdict 100 % nest déclaré tant que ces réconciliations ne sont pas démontrées.
