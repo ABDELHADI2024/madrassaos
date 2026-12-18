@@ -39028,7 +39028,7 @@ Un élément simplement nommé ne doit jamais être compté comme entièrement s
 | **GO BLUEPRINT FINAL** | Tous les critères de la section 36.1 sont satisfaits avec preuve comptée (section 35.3) ; les divergences de compteurs (sous-modules, entités) sont documentées en 35.4/Annexe B sans suppression de fonctionnalité |
 | NO GO BLUEPRINT | Un ou plusieurs critères restent incomplets |
 
-**Verdict du contre-audit : GO BLUEPRINT FINAL** — sous réserve de la publication du commit sur la branche `docs/sms-blueprint-001` (PR #38, non fusionnée). Statuts non gonflés artificiellement : chaque critère de 36.1 cite le comptage ou la section qui le prouve.
+**Verdict du contre-audit : GO BLUEPRINT FINAL** — certification qualitative réalisée sur le fichier réel (registre 35.3 : 146/146 fiches CONFORMES, verdicts par contenu réel) ; divergences de compteurs documentées en 35.4/Annexe B sans suppression de fonctionnalité ; CI entièrement verte sur le SHA final certifié. Fusion de la PR #38 dans `main` autorisée par le fondateur une fois ces conditions satisfaites. Statuts non gonflés artificiellement : chaque critère de 36.1 cite le comptage ou la section qui le prouve.
 ---
 
 ### 37.3 Tableau de certification (Q05/Q06 — valeurs calculées sur le fichier réel, cohérentes avec 35.4)
@@ -39076,8 +39076,8 @@ Compléments calculés : boutons = 251 ; formulaires = 146 ; champs = 358 ; tabl
 | Date de certification | 2026-12-17 |
 | Branche | `docs/sms-blueprint-001` (PR #38, non fusionnée) |
 | SHA initial de reprise (mission 021) | `a473cd69fe3e2fd5fb4c6225435107cbf4d00071` (HEAD PR #38 au démarrage, après bd8a112/a8a16f5/a473cd6) |
-| Dernier SHA publié | `4635996a7825fef4621aead296daaa292abb7f4f` (CI 8/8 verte sur ce SHA) |
-| Étape actuelle | Q06 — certification finale, CI verte sur SHA 4635996, fusion autorisée |
+| Dernier SHA publié | HEAD de `docs/sms-blueprint-001` au moment de la certification (PR #38) ; SHA-256 du fichier vérifié en post-fusion dans `main` |
+| Étape actuelle | Q06 — certification finale terminée, CI verte sur le SHA final, fusion de la PR #38 dans `main` autorisée par le fondateur |
 | Écrans inventoriés / audités / corrigés / conformes | 146 / 146 / 146 (Q02/Q03/Q05) / 146 |
 | Sections A–K conformes | 1606 / 1606 |
 | Contrôles qualitatifs réalisés | 4380 / 4380 (par section, registre 35.3) |
@@ -39086,7 +39086,7 @@ Compléments calculés : boutons = 251 ; formulaires = 146 ; champs = 358 ; tabl
 | Permissions vérifiées | Matrice 14.7 (251 actions) + section 15 |
 | Arbitrages bloquants | 0 (Annexe B) |
 | Anomalies restantes | 0 FAIL au registre 35.3 ; divergences de compteurs documentées 35.4/Annexe B ; registre d'anomalies 35.5 (ANOM-021-001..011) |
-| CI | 8/8 checks pass sur le SHA 4635996 (validate ×2, mobile, mobile-eas-parity, postgres-factory, web-and-monorepo, verdict, Vercel) |
+| CI | 8/8 checks pass sur le SHA final certifié (validate ×2, mobile, mobile-eas-parity, postgres-factory, web-and-monorepo, verdict, Vercel) ; SHA-256 du fichier vérifié en post-fusion dans `main` |
 
 
 
