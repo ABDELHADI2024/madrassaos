@@ -36856,11 +36856,168 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 **Tests d'isolation :** accès aux compétences d'une autre école → refus RLS.
 
 #### 17.2.26 homework
-- **Libellé :** Devoirs et cahier de texte- **Relations :** class_id, subject_id, teacher_id- **Cycle de vie :** brouillon → publié → clôturé- **Permissions :** teacher (propres classes), student/parent (lecture publiés) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-040, BP-PRT-005, BP-PAR-004, BP-STU-005/006- **Règles métier :** Échéance obligatoire ; pièces jointes contrôlées (type/taille) ; rendu = ligne distincte homework_submissions.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || class_id | UUID | Oui | FK || subject_id | UUID | Oui | FK || title | text | Oui | Titre || instructions | text | Non | Consigne || due_at | timestamptz | Oui | Échéance || status | text | Oui | draft/published/closed |
+
+**Objectif métier :** Devoirs et cahier de texte ; publication des consignes par classe et matière, suivi des échéances et des rendus.
+
+**Table :** `homework` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
+| 3 | class_id | UUID | Oui | — | NOT NULL | FK → school_classes.id |
+| 4 | subject_id | UUID | Oui | — | NOT NULL | FK → school_subjects.id |
+| 5 | teacher_id | UUID | Oui | — | enseignant affecté | FK → profiles.id |
+| 6 | title | text | Oui | — | 4-160 caractères | — |
+| 7 | instructions | text | Non | — | ≤ 2000 caractères | — |
+| 8 | due_at | timestamptz | Oui | — | échéance ≥ aujourd'hui | — |
+| 9 | status | text | Oui | 'draft' | enum draft/published/closed | — |
+| 10 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** class_id → school_classes.id (N:1) ; subject_id → school_subjects.id (N:1) ; teacher_id → profiles.id (N:1). homework 1:N homework_submissions.
+
+**Règles d'unicité :** (class_id, subject_id, title) unique par période.
+
+**Validations métier :** échéance obligatoire ; pièces jointes contrôlées (type/taille) ; rendu = ligne distincte homework_submissions.
+
+**Statuts autorisés :** draft, published, closed.
+
+**Transitions autorisées :** draft→published, published→closed. **Transitions interdites :** closed→published.
+
+**Cycle de vie :** brouillon → publié → clôturé.
+
+**Création et modification :** création par teacher (ses classes) ; modification en draft.
+
+**Archivage et suppression :** clôture ; suppression interdite si rendus associés.
+
+**Isolation établissement et groupe :** RLS par school_id ; student/parent voient les devoirs publiés de leur classe/enfant.
+
+**Rôles autorisés :** teacher (propres classes), student/parent (lecture publiés) — refus par défaut.
+
+**Permissions CRUD :** read (teacher affecté, student/parent selon périmètre) ; create/update (teacher) ; delete (interdit si rendus).
+
+**Traçabilité :** audit_logs sur create/update/publish/close.
+
+**Écrans consommateurs :** BP-SCH-040 (Devoirs), BP-PRT-005 (Devoirs et contenus), BP-PAR-004 (Devoirs), BP-STU-005/006 (Cahier de texte / Devoirs élève).
+
+**Circuits associés :** CIRC-06 (devoir).
+
+**Tests positifs :** créer un devoir de Mathématiques pour 6e A avec échéance ; le publier ; les élèves le voient.
+
+**Tests négatifs :** créer un devoir sans échéance → refus « L'échéance est obligatoire » ; pièce jointe > 10 Mo → refus « Le document joint doit être un fichier valide (PDF, DOCX ≤ 10 Mo) ».
+
+**Tests d'isolation :** un student accède aux devoirs d'une autre classe → refus RLS.
+
 #### 17.2.27 homework_submissions
-- **Libellé :** Rendus de devoirs- **Relations :** homework_id → homework.id ; student_id → students.id- **Cycle de vie :** rendu → corrigé- **Permissions :** student (propre rendu), teacher (correction propre classe), parent (lecture enfant) — refus par défaut, RLS serveur.- **Écrans :** BP-PRT-005, BP-STU-005- **Règles métier :** Un seul rendu actif par élève/devoir (nouvelle version tracée) ; correction ne modifie pas le contenu rendu.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || homework_id | UUID | Oui | FK || student_id | UUID | Oui | FK || content | text | Non | Texte rendu || attachment_path | text | Non | Pièce jointe || submitted_at | timestamptz | Oui | Horodatage || feedback | text | Non | Correction || corrected_by | UUID | Non | FK |
+
+**Objectif métier :** Rendus de devoirs par élève ; contenu rendu, pièce jointe, correction ; traçabilité des versions.
+
+**Table :** `homework_submissions` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | homework_id | UUID | Oui | — | NOT NULL | FK → homework.id |
+| 3 | student_id | UUID | Oui | — | NOT NULL | FK → students.id |
+| 4 | content | text | Non | — | texte rendu | — |
+| 5 | attachment_path | text | Non | — | pièce jointe contrôlée | — |
+| 6 | submitted_at | timestamptz | Oui | now() | horodatage rendu | — |
+| 7 | feedback | text | Non | — | correction | — |
+| 8 | corrected_by | UUID | Non | — | correcteur | FK → profiles.id |
+| 9 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** homework_id → homework.id (N:1) ; student_id → students.id (N:1). homework_submissions N:1 homework, N:1 students.
+
+**Règles d'unicité :** un seul rendu actif par élève/devoir (nouvelle version tracée).
+
+**Validations métier :** un seul rendu actif par élève/devoir (nouvelle version tracée) ; correction ne modifie pas le contenu rendu.
+
+**Statuts autorisés :** (implicite via submitted_at/feedback) rendu, corrigé.
+
+**Transitions autorisées :** rendu→corrigé. **Transitions interdites :** modification du contenu après correction (nouvelle version).
+
+**Cycle de vie :** rendu → corrigé.
+
+**Création et modification :** création par student (propre rendu) ; correction par teacher (propre classe).
+
+**Archivage et suppression :** suppression interdite (traçabilité) ; nouvelle version en cas de correction.
+
+**Isolation établissement et groupe :** RLS par school_id ; student voit son propre rendu, parent celui de son enfant, teacher celui de sa classe.
+
+**Rôles autorisés :** student (propre rendu), teacher (correction propre classe), parent (lecture enfant) — refus par défaut.
+
+**Permissions CRUD :** read (student propre, teacher classe, parent enfant) ; create (student) ; update feedback (teacher) ; delete (interdit).
+
+**Traçabilité :** audit_logs sur create/correction.
+
+**Écrans consommateurs :** BP-PRT-005 (Devoirs et contenus), BP-STU-005 (Cahier de texte élève).
+
+**Circuits associés :** CIRC-06 (devoir).
+
+**Tests positifs :** un élève rend un devoir (texte + pièce jointe) ; le teacher le corrige.
+
+**Tests négatifs :** un élève rend deux fois le même devoir → refus « Un seul rendu actif par devoir » (ou nouvelle version tracée) ; un student corrige le rendu d'un autre → refus RLS.
+
+**Tests d'isolation :** un student accède au rendu d'un autre → refus RLS.
+
 #### 17.2.28 attendance_records
-- **Libellé :** Présences- **Relations :** student_id, class_id, school_id, date- **Cycle de vie :** présent/absent/retard → justifié/non justifié- **Permissions :** teacher/surveillant (appel périmètre), surveillant_general (validation), parent/student (lecture propre) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-012, BP-PAR-007, BP-STU-010- **Règles métier :** Unicité (élève, date, période) ; justificatif distinct de la présence ; absences répétées → alerte circuit CIRC-09.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || student_id | UUID | Oui | FK || class_id | UUID | Oui | FK || attendance_date | date | Oui | Date || status | text | Oui | present/absent/late || justification_status | text | Non | justified/unjustified/pending || recorded_by | UUID | Oui | FK |
+
+**Objectif métier :** Présences, absences et retards par élève et par séance ; justificatifs ; alertes absences répétées (CIRC-09).
+
+**Table :** `attendance_records` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
+| 3 | student_id | UUID | Oui | — | NOT NULL | FK → students.id |
+| 4 | class_id | UUID | Oui | — | NOT NULL | FK → school_classes.id |
+| 5 | attendance_date | date | Oui | — | ≤ aujourd'hui | — |
+| 6 | status | text | Oui | — | enum present/absent/late | — |
+| 7 | justification_status | text | Non | 'pending' | enum justified/unjustified/pending | — |
+| 8 | recorded_by | UUID | Oui | — | auteur de l'appel | FK → profiles.id |
+| 9 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** student_id → students.id (N:1) ; class_id → school_classes.id (N:1) ; recorded_by → profiles.id (N:1). attendance_records N:1 students, N:1 school_classes.
+
+**Règles d'unicité :** (student_id, attendance_date, période) unique.
+
+**Validations métier :** unicité (élève, date, période) ; justificatif distinct de la présence ; absences répétées → alerte circuit CIRC-09.
+
+**Statuts autorisés :** present, absent, late (status) ; justified, unjustified, pending (justification_status).
+
+**Transitions autorisées :** justification_status pending→justified/unjustified. **Transitions interdites :** modification du status après validation du surveillant_general.
+
+**Cycle de vie :** présent/absent/retard → justifié/non justifié.
+
+**Création et modification :** enregistrement par teacher/surveillant (appel périmètre) ; validation par surveillant_general.
+
+**Archivage et suppression :** suppression interdite (traçabilité) ; correction via justification.
+
+**Isolation établissement et groupe :** RLS par school_id ; parent/student voient leur propre assiduité.
+
+**Rôles autorisés :** teacher/surveillant (appel périmètre), surveillant_general (validation), parent/student (lecture propre) — refus par défaut.
+
+**Permissions CRUD :** read (teacher/surveillant périmètre, surveillant_general, parent/student propre) ; create (teacher/surveillant) ; update justification (surveillant_general) ; delete (interdit).
+
+**Traçabilité :** audit_logs sur create/validate (acteur, élève, date, statut).
+
+**Écrans consommateurs :** BP-SCH-012 (Présences et absences), BP-PAR-007 (Absences et retards), BP-STU-010 (Assiduité élève).
+
+**Circuits associés :** CIRC-09 (absences).
+
+**Tests positifs :** enregistrer un appel 6e A (présent/absent/retard) ; justifier une absence ; déclencher une alerte après 3 absences.
+
+**Tests négatifs :** enregistrer un doublon (élève, date, période) → refus « Un enregistrement existe déjà pour cet élève et cette date » ; justifier une absence sans rôle → refus RLS.
+
+**Tests d'isolation :** un parent accède à l'assiduité d'un autre enfant → refus RLS.
+
 #### 17.2.29 discipline_incidents
 - **Libellé :** Incidents et sanctions- **Relations :** student_id, class_id ; reporter → profiles- **Cycle de vie :** ouvert → en instruction → clos- **Permissions :** surveillant, surveillant_general, director ; parent (lecture enfant, recours) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-018, BP-PAR-008, BP-STU-011- **Règles métier :** Sanction et recours tracés séparément ; aucune suppression destructive ; confidentialité renforcée.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || student_id | UUID | Oui | FK || incident_at | timestamptz | Oui | Horodatage || description | text | Oui | Faits || sanction | text | Non | Sanction éventuelle || status | text | Oui | open/investigating/closed || appeal | text | Non | Recours parent |
 #### 17.2.30 fee_structures
