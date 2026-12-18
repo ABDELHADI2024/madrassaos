@@ -1057,13 +1057,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R01 — Super Admin SaaS Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌─────────────────────────────────────────────────┐
+│ 01 — Super Admin SaaS                           │
+│ KPI — nb ecoles actives                         │
+│ KPI — nb abonnements actifs                     │
+│ Action — Créer une école                        │
+│ Liste — Liste des écoles (nom, statut, modules, │
+│ propriétaire, dernier accès).                   │
+└─────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -1198,13 +1199,15 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R02 — Propriétaire du  Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌────────────────────────────────────────────────────────────┐
+│ 02 — Propriétaire du groupe                                │
+│ KPI — nb etablissements                                    │
+│ KPI — total eleves                                         │
+│ Action — Demander rattachement d'école                     │
+│ Liste — Liste des établissements avec nom, statut, élèves, │
+│ inscriptions actives, assiduité, facturé, encaissé, lien   │
+│ "Ouvrir".                                                  │
+└────────────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -1322,21 +1325,56 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **22 Barre supérieure :** Nom du groupe, sélecteur d'établissement, notifications, profil, déconnexion.
 
-**23 Dashboard complet :** Même que le propriétaire (lecture seule sur les données consolidées).
+**23 Dashboard complet :**
+Nombre d'établissements, effectif total, taux d'assiduité consolidé, recouvrement scolaire, tableau des établissements, rattachements consentis, mandats groupe. (consultation seule; données consolidées sans PII individuelle; aucun mandat ou politique commune modifiable).
 
-**24 Wireframe desktop du dashboard :** Identique au propriétaire, mais sans les actions de gestion des mandats et politiques.
+**24 Wireframe desktop du dashboard :**
+```text
++----------------------------------------------------------------+
+| Groupe — Directeur du groupe | Notifications | Profil           |
++----------------------------------------------------------------+
+| Menu : dashboard, admissions, finance, pédagogie, RH,           |
+| communication, politiques et dérogations                       |
+| Dashboard R03 — indicateurs consolidés en lecture seule         |
+| KPIs : établissements, effectifs, assiduité, recouvrement       |
+| Tableau : établissements et données consolidées                |
+| Actions : annonce, dérogation locale, export                    |
+| Limites : aucun mandat ni politique commune modifiable          |
++----------------------------------------------------------------+
+```
 
-**25 Wireframe mobile du dashboard :** Identique au propriétaire, actions réduites.
+**25 Wireframe mobile du dashboard :**
+```text
+┌────────────────────────────────────────────────────────────┐
+│ 03 — Directeur du groupe                                   │
+│ KPI — nb etablissements                                    │
+│ KPI — total eleves                                         │
+│ Action — Créer une annonce                                 │
+│ Liste — Liste des établissements avec nom, statut, élèves, │
+│ inscriptions actives, assiduité, facturé, encaissé, lien   │
+│ "Ouvrir". (consultation seule; sans gestion des membres ni │
+│ des politiques communes).                                  │
+└────────────────────────────────────────────────────────────┘
+```
 
-**26 Indicateurs KPI :** Identique au propriétaire (nombre établissements, effectifs, assiduité, recouvrement).
+**26 Indicateurs KPI :**
+- `nb_etablissements` : COUNT(écoles WHERE group_id = groupe_id)
+- `total_eleves` : SUM(eleves par école du groupe)
+- `taux_assiduite` : (présences / total présences) * 100 (pondéré par école)
+- `total_facture` : SUM(factures scolaires par école du groupe)
+- `total_encaisse` : SUM(encaissements scolaires par école du groupe) (lecture seule, périmètre du groupe).
 
-**27 Graphiques :** Identique au propriétaire.
+**27 Graphiques :**
+Évolution des effectifs par école (courbes), taux d'assiduité par école (barres), recouvrement financier (camembert payé/impayé). (lecture seule).
 
-**28 Tableaux du dashboard :** Identique au propriétaire (liste des établissements avec données consolidées).
+**28 Tableaux du dashboard :**
+Liste des établissements avec nom, statut, élèves, inscriptions actives, assiduité, facturé, encaissé, lien "Ouvrir". (consultation seule; sans gestion des membres ni des politiques communes).
 
-**29 Calendrier et échéances :** Identique au propriétaire.
+**29 Calendrier et échéances :**
+Renouvellements des rattachements écoles, dates de facturation groupe. (consultation seule).
 
-**30 Alertes :** Identique au propriétaire.
+**30 Alertes :**
+École hors périmètre, rattachement expiré, mandat révoqué. (consultation seule).
 
 **31 Actions rapides :** Créer une annonce, gérer une dérogation, exporter des données.
 
@@ -1445,13 +1483,15 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R04 — Responsable péda Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌────────────────────────────────────────────────────────────┐
+│ 04 — Responsable pédagogique du groupe                     │
+│ KPI — nb etablissements                                    │
+│ KPI — total classes                                        │
+│ Action — Créer une annonce pédagogique                     │
+│ Liste — Liste des établissements avec nom, nombre de       │
+│ classes, effectif, taux de réussite, assiduité, lien "Voir │
+│ détail".                                                   │
+└────────────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -1577,13 +1617,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R05 — Responsable fina Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────┐
+│ 05 — Responsable financier du groupe                         │
+│ KPI — nb etablissements                                      │
+│ KPI — total facture                                          │
+│ Action — Valider une écriture                                │
+│ Liste — Liste des établissements avec nom, facturé,          │
+│ encaissé, impayés, taux de recouvrement, lien "Voir détail". │
+└──────────────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -1707,13 +1748,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R06 — Responsable admi Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌───────────────────────────────────────────────────────────┐
+│ 06 — Responsable administratif du groupe                  │
+│ KPI — nb etablissements                                   │
+│ KPI — admissions en cours                                 │
+│ Action — Publier une annonce                              │
+│ Liste — Liste des établissements avec nom, admissions en  │
+│ cours, personnel, dernières annonces, lien "Voir détail". │
+└───────────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -1840,13 +1882,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R07 — Auditeur du grou Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────┐
+│ 07 — Auditeur du groupe                                     │
+│ KPI — nb actions auditees                                   │
+│ KPI — nb anomalies                                          │
+│ Action — Exporter le journal d'audit                        │
+│ Liste — Liste des activités récentes avec horodatage, rôle, │
+│ action, établissement, statut, lien "Voir détail".          │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -1967,13 +2010,15 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R08 — Secrétaire du gr Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌──────────────────────────────────────────────────────────┐
+│ 08 — Secrétaire du groupe                                │
+│ KPI — nb etablissements                                  │
+│ KPI — admissions en cours                                │
+│ Action — Traiter un dossier d'admission                  │
+│ Liste — Liste des établissements avec nom, admissions en │
+│ cours, rattachements, dernières annonces, lien "Voir     │
+│ détail".                                                 │
+└──────────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -2101,13 +2146,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R09 — Propriétaire d'é Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌───────────────────────────────────────────────────────┐
+│ 09 — Propriétaire d'établissement                     │
+│ KPI — nb eleves                                       │
+│ KPI — nb personnel                                    │
+│ Action — Valider l'ouverture                          │
+│ Liste — Liste des classes avec nom, effectif, taux de │
+│ réussite, professeur principal, lien "Voir détail".   │
+└───────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -2233,13 +2279,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R10 — Directeur d'étab Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌────────────────────────────────────────────────────────────┐
+│ 10 — Directeur d'établissement                             │
+│ KPI — nb eleves                                            │
+│ KPI — taux reussite                                        │
+│ Action — Valider une inscription                           │
+│ Liste — Liste des classes avec effectif, taux de réussite, │
+│ professeur principal.                                      │
+└────────────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -2310,7 +2357,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 - Valider les emplois du temps.
 - Superviser les enseignants.
 
-**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+**10 Responsabilités supplémentaires disponibles :** Configurées et attribuées par le propriétaire de l’établissement (§01.16), sans élévation automatique de privilèges.
 
 **11 Responsabilités interdites :** Accéder aux données financières complètes. Gérer le personnel RH. Accéder aux établissements hors de son périmètre.
 
@@ -2359,13 +2406,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R11 — Directeur pédago Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌───────────────────────────────────────────────────────┐
+│ 11 — Directeur pédagogique                            │
+│ KPI — nb classes                                      │
+│ KPI — nb matieres                                     │
+│ Action — Valider un emploi du temps                   │
+│ Liste — Liste des classes avec nom, effectif, taux de │
+│ réussite, professeur principal.                       │
+└───────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -2434,7 +2482,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 - Enregistrer les encaissements et paiements.
 - Gérer la caisse et le rapprochement.
 
-**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+**10 Responsabilités supplémentaires disponibles :** Configurées et attribuées par le propriétaire de l’établissement (§01.16), sans élévation automatique de privilèges.
 
 **11 Responsabilités interdites :** Accéder aux données pédagogiques individuelles. Gérer le personnel RH. Accéder aux établissements hors de son périmètre.
 
@@ -2482,13 +2530,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R12 — Responsable fina Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌─────────────────────────────────────────────────────────┐
+│ 12 — Responsable financier                              │
+│ KPI — total facture                                     │
+│ KPI — total encaisse                                    │
+│ Action — Émettre une facture                            │
+│ Liste — Liste des factures avec numéro, élève, montant, │
+│ statut, date échéance.                                  │
+└─────────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -2556,7 +2605,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 - Configurer les modules activables de l'établissement.
 - Gérer la gouvernance de l'établissement (délégations, approbations).
 
-**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+**10 Responsabilités supplémentaires disponibles :** Configurées et attribuées par le propriétaire de l’établissement (§01.16), sans élévation automatique de privilèges.
 
 **11 Responsabilités interdites :** Accéder aux données pédagogiques individuelles (notes, présences élèves). Gérer les finances de l'établissement. Accéder aux établissements hors de son périmètre.
 
@@ -2608,13 +2657,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R13 — Administrateur d Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌───────────────────────────────────────────────────────┐
+│ 13 — Administrateur d'établissement                   │
+│ KPI — nb utilisateurs                                 │
+│ KPI — nb roles actifs                                 │
+│ Action — Créer un utilisateur                         │
+│ Liste — Liste des utilisateurs avec nom, rôle, email, │
+│ statut, dernière connexion.                           │
+└───────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -2683,7 +2733,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 - Gérer les tâches administratives et les courriers.
 - Accueillir et orienter les visiteurs et familles.
 
-**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+**10 Responsabilités supplémentaires disponibles :** Configurées et attribuées par le propriétaire de l’établissement (§01.16), sans élévation automatique de privilèges.
 
 **11 Responsabilités interdites :** Accéder aux données financières complètes. Gérer les notes et évaluations. Gérer le personnel RH. Accéder aux établissements hors de son périmètre.
 
@@ -2729,13 +2779,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R14 — Secrétaire (`sec Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌─────────────────────────────────────────────────────────┐
+│ 14 — Secrétaire                                         │
+│ KPI — admissions en cours                               │
+│ KPI — messages non lus                                  │
+│ Action — Traiter un dossier d'admission                 │
+│ Liste — Liste des admissions en cours avec nom d'élève, │
+│ statut, date de dossier, lien "Traiter".                │
+└─────────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -2804,7 +2855,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 - Gérer les listes d'attente.
 - Prendre les décisions d'admission (avec validation du directeur).
 
-**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+**10 Responsabilités supplémentaires disponibles :** Configurées et attribuées par le propriétaire de l’établissement (§01.16), sans élévation automatique de privilèges.
 
 **11 Responsabilités interdites :** Accéder aux données financières complètes. Gérer les notes et évaluations. Valider seul une admission (nécessite validation du directeur).
 
@@ -2847,13 +2898,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R15 — Responsable admi Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌──────────────────────────────────────────────────────────┐
+│ 15 — Responsable admissions                              │
+│ KPI — candidatures en cours                              │
+│ KPI — admissions validees                                │
+│ Action — Traiter une candidature                         │
+│ Liste — Liste des candidatures avec nom d'élève, niveau, │
+│ statut, date de dossier, lien "Traiter".                 │
+└──────────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -2920,7 +2972,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 - Suivre les qualifications et habilitations.
 - Gérer le recrutement et l'onboarding.
 
-**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+**10 Responsabilités supplémentaires disponibles :** Configurées et attribuées par le propriétaire de l’établissement (§01.16), sans élévation automatique de privilèges.
 
 **11 Responsabilités interdites :** Accéder aux données financières complètes. Gérer les notes des élèves. Accéder aux établissements hors de son périmètre.
 
@@ -2968,13 +3020,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R16 — Responsable RH ( Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌─────────────────────────────────────────────────────────┐
+│ 16 — Responsable RH                                     │
+│ KPI — effectif personnel                                │
+│ KPI — conges en cours                                   │
+│ Action — Gérer un congé                                 │
+│ Liste — Liste du personnel avec nom, fonction, contrat, │
+│ statut, date d'embauche.                                │
+└─────────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -3040,7 +3093,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 - Publier les annonces de l'établissement.
 - Gérer le calendrier scolaire et les événements.
 
-**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+**10 Responsabilités supplémentaires disponibles :** Configurées et attribuées par le propriétaire de l’établissement (§01.16), sans élévation automatique de privilèges.
 
 **11 Responsabilités interdites :** Accéder aux données financières complètes. Gérer les notes des élèves. Gérer le personnel RH. Accéder aux établissements hors de son périmètre.
 
@@ -3085,13 +3138,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R17 — Responsable comm Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌─────────────────────────────────────────────────────┐
+│ 17 — Responsable communication                      │
+│ KPI — messages non lus                              │
+│ KPI — notifications en attente                      │
+│ Action — Envoyer un message                         │
+│ Liste — Liste des messages récents avec expéditeur, │
+│ destinataire, sujet, date, statut.                  │
+└─────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -3157,7 +3211,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 - Gérer les incidents de discipline et les sanctions.
 - Encadrer les élèves hors des cours (récréation, entrées/sorties).
 
-**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+**10 Responsabilités supplémentaires disponibles :** Configurées et attribuées par le propriétaire de l’établissement (§01.16), sans élévation automatique de privilèges.
 
 **11 Responsabilités interdites :** Accéder aux données financières complètes. Modifier les notes des élèves. Gérer le personnel RH. Accéder aux établissements hors de son périmètre.
 
@@ -3200,13 +3254,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R18 — Surveillant géné Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────┐
+│ 18 — Surveillant général                                    │
+│ KPI — taux presence                                         │
+│ KPI — absences non justifiees                               │
+│ Action — Valider une présence                               │
+│ Liste — Liste des absences non justifiées avec nom d'élève, │
+│ classe, date, motif, lien "Justifier".                      │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -3315,13 +3370,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R19 — Surveillant (`su Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌──────────────────────────────────────────────────────────┐
+│ 19 — Surveillant                                         │
+│ KPI — mes classes                                        │
+│ KPI — eleves presents                                    │
+│ Action — Appeler une présence                            │
+│ Liste — Liste des classes avec nom, effectif, présences, │
+│ absences, lien "Appeler".                                │
+└──────────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -3435,13 +3491,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R20 — Enseignant (`tea Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌────────────────────────────────────────────────────────┐
+│ 20 — Enseignant                                        │
+│ KPI — mes classes                                      │
+│ KPI — eleves total                                     │
+│ Action — Appeler une présence                          │
+│ Liste — Liste des classes avec nom, effectif, prochain │
+│ cours, lien "Accéder".                                 │
+└────────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -3552,13 +3609,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R21 — Personnel (`staf Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌──────────────────────────────────────────────────────┐
+│ 21 — Personnel                                       │
+│ KPI — mes taches                                     │
+│ KPI — taches en cours                                │
+│ Action — Accomplir une tâche                         │
+│ Liste — Liste des tâches avec nom, statut, échéance, │
+│ priorité, lien "Accomplir".                          │
+└──────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -3625,7 +3683,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 - Gérer les chauffeurs et véhicules.
 - Assurer le pointage montée-descente des élèves.
 
-**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+**10 Responsabilités supplémentaires disponibles :** Configurées et attribuées par le propriétaire de l’établissement (§01.16), sans élévation automatique de privilèges.
 
 **11 Responsabilités interdites :** Accéder aux données financières complètes (sauf facturation transport). Gérer les notes des élèves. Gérer le personnel RH. Accéder aux établissements hors de son périmètre.
 
@@ -3673,13 +3731,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R22 — Responsable tran Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌─────────────────────────────────────────────────────┐
+│ 22 — Responsable transport                          │
+│ KPI — nb lignes                                     │
+│ KPI — eleves transportes                            │
+│ Action — Créer une ligne                            │
+│ Liste — Liste des lignes avec nom, nombre d'élèves, │
+│ chauffeur, véhicule, statut, lien "Voir détail".    │
+└─────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -3745,7 +3804,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 - Assurer le pointage de consommation.
 - Gérer la facturation cantine.
 
-**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+**10 Responsabilités supplémentaires disponibles :** Configurées et attribuées par le propriétaire de l’établissement (§01.16), sans élévation automatique de privilèges.
 
 **11 Responsabilités interdites :** Accéder aux données financières complètes (sauf facturation cantine). Gérer les notes des élèves. Gérer le personnel RH. Accéder aux établissements hors de son périmètre.
 
@@ -3791,13 +3850,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R23 — Responsable cant Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌──────────────────────────────────────────────────────────┐
+│ 23 — Responsable cantine                                 │
+│ KPI — repas du jour                                      │
+│ KPI — reservations                                       │
+│ Action — Créer un menu                                   │
+│ Liste — Liste des réservations avec nom d'élève, classe, │
+│ date, statut, lien "Gérer".                              │
+└──────────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -3863,7 +3923,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 - Gérer les réservations et les relances.
 - Accueillir les élèves et enseignants au CDI.
 
-**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+**10 Responsabilités supplémentaires disponibles :** Configurées et attribuées par le propriétaire de l’établissement (§01.16), sans élévation automatique de privilèges.
 
 **11 Responsabilités interdites :** Accéder aux données financières complètes. Gérer les notes des élèves. Gérer le personnel RH. Accéder aux établissements hors de son périmètre.
 
@@ -3908,13 +3968,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R24 — Bibliothécaire ( Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌────────────────────────────────────────────────────────────┐
+│ 24 — Bibliothécaire                                        │
+│ KPI — exemplaires disponibles                              │
+│ KPI — prets en cours                                       │
+│ Action — Enregistrer un prêt                               │
+│ Liste — Liste des retours en retard avec nom d'emprunteur, │
+│ document, date de retour prévue, lien "Relancer".          │
+└────────────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -3980,7 +4041,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 - Gérer les plans d'accueil individualisés (PAI).
 - Gérer le stock de médicaments et les habilitations sanitaires.
 
-**10 Responsabilités supplémentaires disponibles :** Configuration par le directeur.
+**10 Responsabilités supplémentaires disponibles :** Configurées et attribuées par le propriétaire de l’établissement (§01.16), sans élévation automatique de privilèges.
 
 **11 Responsabilités interdites :** Accéder aux données financières complètes. Gérer les notes des élèves. Gérer le personnel RH. Accéder aux établissements hors de son périmètre. Poser un diagnostic médical (réservé au médecin).
 
@@ -4026,13 +4087,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R25 — Infirmier (`nurs Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────┐
+│ 25 — Infirmier                                              │
+│ KPI — passages du jour                                      │
+│ KPI — urgences                                              │
+│ Action — Enregistrer un passage                             │
+│ Liste — Liste des passages du jour avec nom d'élève, heure, │
+│ motif, soin donné, lien "Voir détail".                      │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -4148,13 +4210,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R26 — Parent (`parent` Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌─────────────────────────────────────────────────────┐
+│ 26 — Parent                                         │
+│ KPI — mes enfants                                   │
+│ KPI — factures a payer                              │
+│ Action — Payer une facture                          │
+│ Liste — Liste des enfants avec nom, classe, moyenne │
+│ générale, statut présence, lien "Voir détail".      │
+└─────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -4273,13 +4336,14 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 
 **25 Wireframe mobile du dashboard :**
 ```text
-┌────────────────────────────────┐
-│ ☰ R27 — Élève (`student` Profil │
-├────────────────────────────────┤
-│ KPI 1 (métier)  | KPI 2        │
-│ Action rapide principale       │
-│ Liste prioritaire du rôle      │
-└────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────┐
+│ 27 — Élève                                                  │
+│ KPI — devoirs a rendre                                      │
+│ KPI — cours aujourd hui                                     │
+│ Action — Consulter un devoir                                │
+│ Liste — Liste des devoirs avec nom, matière, date de rendu, │
+│ statut, lien "Rendre".                                      │
+└─────────────────────────────────────────────────────────────┘
 ```
 
 **26 Indicateurs KPI :**
@@ -44757,67 +44821,3 @@ Compléments calculés (CA-021-003) : boutons = 242 ; formulaires = 82 (FORM) ; 
 | librarian | Bibliothécaire | Établissement |
 | nurse | Infirmier | Établissement |
 | parent | Parent | Portail parent |
-| student | Élève | Portail élève |
-
-### A.4 Identifiants de circuits
-
-| ID | Libellé |
-|----|---------|
-| CIRC-01 | Création école |
-| CIRC-02 | Admission |
-| CIRC-03 | Pédagogie |
-| CIRC-04 | Planning |
-| CIRC-05 | Ressources |
-| CIRC-06 | Devoir |
-| CIRC-07 | Notes |
-| CIRC-08 | Bulletins |
-| CIRC-09 | Absences |
-| CIRC-10 | Discipline |
-| CIRC-11 | Facturation |
-| CIRC-12 | Dépenses |
-| CIRC-13 | Documents |
-| CIRC-14 | Autorisations parentales |
-| CIRC-15 | RH — Congés |
-| CIRC-16 | Transport |
-| CIRC-17 | Cantine |
-| CIRC-18 | Bibliothèque |
-| CIRC-19 | Santé |
-| CIRC-20 | Groupe — Consolidation |
-
----
-
-## Annexe B — Règles de réconciliation existant/cible
-
-### B.1 Principe
-
-Le code actuel n'est pas automatiquement la cible définitive. Il peut contenir des erreurs, des fonctionnalités manquantes et des incohérences. Chaque élément doit être classé dans l'une des catégories suivantes :
-
-| Statut | Description | Action requise |
-|--------|-------------|---------------|
-| VALIDÉ | Décision confirmée par le fondateur ou par une preuve d'exécution réelle | Conserver tel quel |
-| EXISTANT | Comportement observé dans le code actuel du dépôt | Vérifier si conforme à la cible, corriger si nécessaire |
-| CIBLE | Comportement attendu dans la version finale | Implémenter si absent |
-| PROPOSÉ | Décision de conception nouvelle, non encore validée | Valider avec le fondateur avant implémentation |
-| ARBITRAGE | Décision métier nécessitant une confirmation explicite | Arbitrer avec le fondateur |
-| ÉCART | Contradiction ou différence entre l'existant et la cible | Corriger pour atteindre la cible |
-
-### B.2 Écart types
-
-| Type d'écart | Description | Action corrective |
-|--------------|-------------|-------------------|
-| Page manquante | Une page cible n'existe pas dans le code | Créer la page |
-| Page superflue | Une page existe dans le code mais n'est pas dans le cible | Supprimer ou archiver |
-| Bouton manquant | Un bouton cible n'existe pas dans une page | Ajouter le bouton |
-| Permission manquante | Une permission cible n'est pas implémentée | Implémenter la permission |
-| Rôle manquant | Un rôle cible n'existe pas dans le code | Créer le rôle et ses permissions |
-| Sous-module manquant | Un sous-module cible n'a pas d'implémentation | Implémenter le sous-module |
-| Circuit incomplet | Un circuit a des étapes manquantes | Compléter les étapes du circuit |
-| Donnée manquante | Une entité de données n'existe pas dans le schéma | Créer la table ou la colonne |
-| Test manquant | Une exigence n'a pas de test associé | Créer le test |
-
----
-
-
-**FIN DU DOCUMENT MADRASSAOS-MASTER-BLUEPRINT.md**
-
-**Verdict final : GO BLUEPRINT FINAL — sous réserve.** Justification : le contre-audit indépendant a été effectué (registre 35.6, verdict conformité PARTIELLE) ; BP-SA1-006 a été restructuré (A/G/H/I complétés, commit 75eae04) ; les compteurs de clôture ont été recalculés sur le fichier réel (CA-021-003). Les sous-modules sont réconciliés à 244 blocs uniques (C02.1, mission 022 ; documented 35.4/35.6) ; les entités (C02.2), les permissions (C02.3) et les sections I encore génériques (CA-021-017, AUD-018) font lobjet des lots C02 et C09 de la mission SMS-BLUEPRINT-CERTIFICATION-ABSOLUTE-022. Aucun verdict 100 % nest déclaré tant que ces réconciliations ne sont pas démontrées.
