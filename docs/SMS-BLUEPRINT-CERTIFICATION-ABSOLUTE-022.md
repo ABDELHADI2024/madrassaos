@@ -1,5 +1,8 @@
 # SMS-BLUEPRINT-CERTIFICATION-ABSOLUTE-022 — Rapport final
 
+> **Document historique — supersédé par l’audit 023.** Le comptage indépendant du registre source §35.7 trouve 4 380 lignes portant le verdict enregistré PASS et 0 FAIL ; le rapport 022 ci-dessous annonce pourtant 4 257 PASS et 123 FAIL. Aucun script B04 correspondant n’a été retrouvé dans les fichiers suivis : les verdicts enregistrés ne sont donc pas certifiés indépendamment. Pour l’état vérifié actuel, les corrections B05, les contrôles NOT TESTED et le verdict NO GO, consulter `docs/SMS-BLUEPRINT-CERTIFICATION-023-AUDIT-EN-COURS.md`.
+
+
 **Fichier maître :** `docs/MADRASSAOS-MASTER-BLUEPRINT.md`
 **Branche :** `docs/sms-blueprint-certification-022` (issue de `main` `8f746d4`)
 **PR :** #40 (documentaire, ouverte)
