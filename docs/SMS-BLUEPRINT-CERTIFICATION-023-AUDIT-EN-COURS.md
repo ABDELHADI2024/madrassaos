@@ -49,23 +49,31 @@ Les 46 constats initiaux ciblés ont été corrigés dans le fichier maître, pu
 
 Ces contrôles documentaires ne remplacent pas une revue métier complète des 1 080 sections.
 
-## Incohérences du rapport 022 confirmées
+## B04 — Recalcul indépendant du registre source
 
-Le rapport 022, dans le contenu actuellement présent à la branche contrôlée, se contredit :
+Le registre 35.7 du fichier maître a été recalculé directement, en comptant ses lignes de données entre le titre 35.7 et la section 36 :
 
-1. Sa section Q05 affirme « 4 257 PASS et 0 FAIL ».
-2. Sa section B04 affirme « 4 257 PASS, 123 FAIL », soit 4 380 contrôles au total.
-3. La table des chantiers marque B04 « 0 FAIL / CLOS », alors que B04 et le verdict final maintiennent 123 FAIL.
-4. Le rapport parle de 12 matrices de traçabilité, mais n’en énumère que 10 dans la même phrase.
-5. Le fichier maître commence par des métadonnées qui le rattachent à `docs/sms-blueprint-001` / PR #38, tandis qu’il est lu sur la branche de la PR #40. Ce décalage de métadonnées est à clarifier, sans présumer que le contenu est identique à celui de PR #38.
-6. La définition « quatre espaces » coexiste dans §02 avec des lignes distinctes pour Super Admin Interface 1, Interface 2, Groupe, Établissement et trois portails. La taxonomie exacte (espaces versus interfaces/portails) doit être réconciliée à partir des décisions canoniques, sans la décider ici.
+- 4 380 lignes de contrôle ;
+- 146 identifiants d’écran distincts ;
+- 30 identifiants de contrôle distincts ;
+- verdicts enregistrés dans la colonne du registre : 4 380 PASS, 0 FAIL.
 
-Le chiffre de 52 FAIL donné dans un résumé externe n’est pas confirmé par le rapport 022. Le rapport lui-même présente 123 FAIL dans son registre narratif. Le registre 35.7 du fichier maître doit être recalculé avant de certifier l’un ou l’autre nombre. À ce stade, **123 est une affirmation du rapport, pas un recalcul indépendant du registre source**.
+La section 37.3 du même fichier déclare également 4 380 contrôles PASS et 0 FAIL applicables. Le rapport 022, lui, annonce 4 257 PASS et 123 FAIL dans son résumé B04/final : cette affirmation ne correspond pas au registre 35.7 publié. Le chiffre 123 FAIL n’est donc pas soutenu par les lignes du registre source.
+
+La colonne de preuve de §35.7 contient toutefois des formulations génériques telles que « contrôle C01 vérifié par script » et « Script reproductible §35.7 ». Aucun script de certification B04 correspondant n’a été trouvé dans les fichiers suivis du dépôt lors de cette vérification. Les lignes déclarent PASS, mais le script, les sorties d’exécution et les éléments probants par contrôle ne sont pas fournis. **Verdict indépendant B04 : NOT TESTED sur le fond.** Les 4 380 PASS sont des valeurs enregistrées, pas des réussites reproduites ou certifiées par cet audit.
+
+### Autres incohérences documentaires confirmées
+
+1. Le rapport 022 affirme dans Q05 « 4 257 PASS et 0 FAIL », mais son B04 et son verdict final disent « 4 257 PASS, 123 FAIL ».
+2. La table des chantiers du rapport 022 marque B04 « 0 FAIL / CLOS », en contradiction avec son propre verdict final.
+3. Le rapport 022 parle de 12 matrices de traçabilité, mais n’en énumère que 10 dans cette liste.
+4. Les métadonnées du fichier maître le rattachent à `docs/sms-blueprint-001` / PR #38, alors qu’il est contrôlé ici à la branche de la PR #40. Le décalage de métadonnées reste à clarifier.
+5. §02 décrit quatre espaces canoniques tout en énumérant séparément deux interfaces Super Admin et trois portails. La taxonomie exacte espaces/interfaces/portails reste à réconcilier sans décision inventée.
 
 ## Travail restant
 
 1. Examiner le contenu métier et les références des 1 034 paires rôle × section encore NOT TESTED.
-2. Recalculer le registre 35.7 ligne par ligne à partir du fichier maître et corriger les contradictions B04 dans le rapport 022. Le nombre 123 reste une affirmation non recalculée.
+2. Produire ou retrouver le script B04, le rendre vérifiable, l’exécuter sur le fichier maître et joindre les preuves spécifiques. Le registre actuellement publié inscrit 4 380 PASS, mais son fond n’est pas vérifié. Corriger le rapport 022 : ses 123 FAIL contredisent les lignes source.
 3. Vérifier dans la source canonique si 10 ou 12 matrices sont exigées ; la liste du rapport en énumère 10.
 4. Réconcilier la taxonomie « quatre espaces » avec les lignes séparées de §02 (interfaces Super Admin et portails), sans inventer de décision métier.
 5. Réaliser B06 : parcours métier, circuits, modules, pôles, espaces et matrices complètes.
