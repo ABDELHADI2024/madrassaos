@@ -181,25 +181,6 @@ jobs:
             echo "==> $migration"
             psql "$DSN" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/$migration"
           done < "$PLAN"
-      - name: Apply school opening migrations to isolated factory
-        run: |
-          set -euo pipefail
-          DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
-          for migration in \
-            20261211115354_school_opening.sql \
-            20261211145913_saas_create_school_draft.sql \
-            20261211151715_school_opening_owner_invitation.sql
-          do
-            echo "==> $migration"
-            psql "$DSN" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/$migration"
-          done
-      - name: Execute school opening and separate family access test
-        run: |
-          set -euo pipefail
-          DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
-          psql "$DSN" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/school-opening.sql" \
-            2>&1 | tee school-opening-results.txt
-          grep -Fq 'SCHOOL_OPENING_PASS:' school-opening-results.txt
       - name: Execute catalog, ACL and RBAC matrix tests
         run: |
           set -euo pipefail
@@ -253,6 +234,25 @@ jobs:
           # the id variables (the sec_bootstrap_ids SELECT grant persists).
           echo '==> 04_actor_profiles.sql'
           cat /tmp/sec_ids.psql "$WS/supabase/tests/rbac_matrix/04_actor_profiles.sql" | psql "$DSN" "${COMMON[@]}" -f -
+      - name: Apply school opening migrations to isolated factory
+        run: |
+          set -euo pipefail
+          DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+          for migration in \
+            20261211115354_school_opening.sql \
+            20261211145913_saas_create_school_draft.sql \
+            20261211151715_school_opening_owner_invitation.sql
+          do
+            echo "==> $migration"
+            psql "$DSN" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/migrations/$migration"
+          done
+      - name: Execute school opening and separate family access test
+        run: |
+          set -euo pipefail
+          DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+          psql "$DSN" -X -v ON_ERROR_STOP=1 -f "$GITHUB_WORKSPACE/supabase/tests/school-opening.sql" \
+            2>&1 | tee school-opening-results.txt
+          grep -Fq 'SCHOOL_OPENING_PASS:' school-opening-results.txt
       - name: Collect failure diagnostics
         if: failure()
         run: |
