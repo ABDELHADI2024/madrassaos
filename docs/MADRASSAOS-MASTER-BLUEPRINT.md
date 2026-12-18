@@ -23615,20 +23615,19 @@ Non applicable — aucune modale métier sur cet écran : la saisie des notes se
 
 **I — États et erreurs**
 | État | Déclencheur | Contenu visible / message exact | Actions possibles | Récupération | Effet sur les données |
-|------|--------------|--------------------------------|-------------------|--------------|--------------------------|
-| Chargement initial / partiel | Ouverture de l’écran | Squelettes ; puis données paginées | Aucune pendant le chargement | Attente automatique | Aucun |
-| Données disponibles | Requête réussie | Tableau/cartes du périmètre | Actions de la section D | — | Lecture |
-| Aucun enregistrement | Périmètre vide | « Aucun enregistrement » adapté à « Évaluations et notes (détaillé) » | Création si permission, sinon aucune | Créer si autorisé | Aucun |
-| Aucun résultat | Filtres sans correspondance | « Aucun résultat pour ces filtres » | Réinitialiser les filtres | Réinitialisation | Aucun |
-| Données incomplètes | Source manquante pour un calcul | Valeur « — » + motif au survol/texte | Action dépendante désactivée avec motif | Compléter la source | Aucun |
-| Module désactivé / responsabilité révoquée / affectation inactive | Module M fermé, responsabilité retirée, fin d’affectation | « Accès indisponible pour votre profil ou module désactivé » | Retour à l’espace autorisé | Réactivation par l’autorité compétente | Aucun |
-| Permission insuffisante | Rôle/permission absente | « Permissions insuffisantes » (sans exposer la donnée) | Retour | Demande à l’administrateur | Aucun |
-| Session expirée / perte de connexion | JWT expiré, réseau coupé | « Session expirée » / « Erreur de connexion. Veuillez réessayer. » | Reconnexion / Réessayer | Reprise sans double écriture | Aucune écriture non confirmée |
-| Erreur serveur | Échec 5xx contrôlé | « Erreur serveur. Veuillez contacter l’administrateur. » (code de corrélation) | Réessayer | Réessai idempotent si action prévue | Aucune écriture partielle |
-| Validation / conflit / doublon | Règle de la section E non respectée, unicité, version concurrente | Messages sous champs + résumé ; conflit : « Cette donnée a été modifiée par un autre utilisateur » | Corriger / recharger | Correction puis resoumission unique | Aucune écriture partielle |
-| Donnée archivée / verrouillée | Statut terminal ou verrou d’édition | Lecture seule avec motif | Lecture/export si autorisés | Réouverture selon section 17 | Aucune modification |
-| Traitement en cours / double soumission | Envoi en cours | Boutons désactivés, progression | Aucune (anti-double-clic) | Attente de la confirmation serveur | Une seule écriture |
-| Succès / échec partiel | Réponse serveur | Succès seulement si confirmé ; échec partiel listé par élément | OK / réessayer les seuls échecs | Reprise ciblée | Écritures confirmées uniquement |
+|---|---|---|---|---|---|
+| Chargement initial | Ouverture de `/portal/teacher/grades` | Squelettes du tableau et des KPI | Aucune pendant le chargement | Attente automatique | Aucun |
+| Données disponibles | Requête réussie | Tableau/liste du périmètre | Actions de la section D | — | Lecture |
+| Aucun enregistrement | Périmètre vide | « Aucune note à saisir » | Création si autorisée | Créer via la section D | Aucun |
+| Aucun résultat | Filtres sans correspondance | « Aucun résultat pour ces filtres » + Réinitialiser | Réinitialiser les filtres | Réinitialisation | Aucun |
+| Erreur de lecture | Requête en échec | « Impossible de charger les données » + Réessayer | Réessayer | Nouvel essai | Aucun |
+| Erreur métier | Règle métier violée | « Cet élève a déjà une note pour cette évaluation » | Corriger la saisie | Resoumission unique | Aucune écriture partielle |
+| Permission insuffisante | Rôle/permission absente | « Permissions insuffisantes » (sans exposer la donnée) | Retour | Demande à l'administrateur | Aucun |
+| Session expirée | JWT expiré | « Session expirée » | Reconnexion | Reprise sans double écriture | Aucune |
+| Double soumission | Envoi en cours | Boutons désactivés | Aucune | Attente confirmation serveur | Une seule écriture |
+| Succès | Réponse serveur | Message de succès + rechargement | — | — | Écriture confirmée |
+
+Comportements : chaque action de la section D est revérifiée côté serveur (permission + périmètre) ; le masquage d'un bouton ne suffit jamais ; les erreurs métier sont affichées sous le champ concerné avec la saisie conservée.
 
 **J — Données, permissions et sécurité**
 | Attribut | Valeur |
@@ -23754,20 +23753,19 @@ Les filtres inline de cet écran sont limités au périmètre du rôle : la vali
 
 **I — États et erreurs**
 | État | Déclencheur | Contenu visible / message exact | Actions possibles | Récupération | Effet sur les données |
-|------|--------------|--------------------------------|-------------------|--------------|--------------------------|
-| Chargement initial / partiel | Ouverture de l’écran | Squelettes ; puis données paginées | Aucune pendant le chargement | Attente automatique | Aucun |
-| Données disponibles | Requête réussie | Tableau/cartes du périmètre | Actions de la section D | — | Lecture |
-| Aucun enregistrement | Périmètre vide | « Aucun enregistrement » adapté à « Messagerie enseignant (détaillé) » | Création si permission, sinon aucune | Créer si autorisé | Aucun |
-| Aucun résultat | Filtres sans correspondance | « Aucun résultat pour ces filtres » | Réinitialiser les filtres | Réinitialisation | Aucun |
-| Données incomplètes | Source manquante pour un calcul | Valeur « — » + motif au survol/texte | Action dépendante désactivée avec motif | Compléter la source | Aucun |
-| Module désactivé / responsabilité révoquée / affectation inactive | Module M fermé, responsabilité retirée, fin d’affectation | « Accès indisponible pour votre profil ou module désactivé » | Retour à l’espace autorisé | Réactivation par l’autorité compétente | Aucun |
-| Permission insuffisante | Rôle/permission absente | « Permissions insuffisantes » (sans exposer la donnée) | Retour | Demande à l’administrateur | Aucun |
-| Session expirée / perte de connexion | JWT expiré, réseau coupé | « Session expirée » / « Erreur de connexion. Veuillez réessayer. » | Reconnexion / Réessayer | Reprise sans double écriture | Aucune écriture non confirmée |
-| Erreur serveur | Échec 5xx contrôlé | « Erreur serveur. Veuillez contacter l’administrateur. » (code de corrélation) | Réessayer | Réessai idempotent si action prévue | Aucune écriture partielle |
-| Validation / conflit / doublon | Règle de la section E non respectée, unicité, version concurrente | Messages sous champs + résumé ; conflit : « Cette donnée a été modifiée par un autre utilisateur » | Corriger / recharger | Correction puis resoumission unique | Aucune écriture partielle |
-| Donnée archivée / verrouillée | Statut terminal ou verrou d’édition | Lecture seule avec motif | Lecture/export si autorisés | Réouverture selon section 17 | Aucune modification |
-| Traitement en cours / double soumission | Envoi en cours | Boutons désactivés, progression | Aucune (anti-double-clic) | Attente de la confirmation serveur | Une seule écriture |
-| Succès / échec partiel | Réponse serveur | Succès seulement si confirmé ; échec partiel listé par élément | OK / réessayer les seuls échecs | Reprise ciblée | Écritures confirmées uniquement |
+|---|---|---|---|---|---|
+| Chargement initial | Ouverture de `/portal/teacher/messages` | Squelettes du tableau et des KPI | Aucune pendant le chargement | Attente automatique | Aucun |
+| Données disponibles | Requête réussie | Tableau/liste du périmètre | Actions de la section D | — | Lecture |
+| Aucun enregistrement | Périmètre vide | « Aucun message » | Création si autorisée | Créer via la section D | Aucun |
+| Aucun résultat | Filtres sans correspondance | « Aucun résultat pour ces filtres » + Réinitialiser | Réinitialiser les filtres | Réinitialisation | Aucun |
+| Erreur de lecture | Requête en échec | « Impossible de charger les données » + Réessayer | Réessayer | Nouvel essai | Aucun |
+| Erreur métier | Règle métier violée | « Le destinataire est hors périmètre » | Corriger la saisie | Resoumission unique | Aucune écriture partielle |
+| Permission insuffisante | Rôle/permission absente | « Permissions insuffisantes » (sans exposer la donnée) | Retour | Demande à l'administrateur | Aucun |
+| Session expirée | JWT expiré | « Session expirée » | Reconnexion | Reprise sans double écriture | Aucune |
+| Double soumission | Envoi en cours | Boutons désactivés | Aucune | Attente confirmation serveur | Une seule écriture |
+| Succès | Réponse serveur | Message de succès + rechargement | — | — | Écriture confirmée |
+
+Comportements : chaque action de la section D est revérifiée côté serveur (permission + périmètre) ; le masquage d'un bouton ne suffit jamais ; les erreurs métier sont affichées sous le champ concerné avec la saisie conservée.
 
 **J — Données, permissions et sécurité**
 | Attribut | Valeur |
@@ -23949,20 +23947,19 @@ Ouverture : clic sur « + Nouvelle séance » (D1). Focus sur « Classe ». Ferm
 
 **I — États et erreurs**
 | État | Déclencheur | Contenu visible / message exact | Actions possibles | Récupération | Effet sur les données |
-|------|--------------|--------------------------------|-------------------|--------------|--------------------------|
-| Chargement initial / partiel | Ouverture de l’écran | Squelettes ; puis données paginées | Aucune pendant le chargement | Attente automatique | Aucun |
-| Données disponibles | Requête réussie | Tableau/cartes du périmètre | Actions de la section D | — | Lecture |
-| Aucun enregistrement | Périmètre vide | « Aucun enregistrement » adapté à « Cahier de texte (détaillé) » | Création si permission, sinon aucune | Créer si autorisé | Aucun |
-| Aucun résultat | Filtres sans correspondance | « Aucun résultat pour ces filtres » | Réinitialiser les filtres | Réinitialisation | Aucun |
-| Données incomplètes | Source manquante pour un calcul | Valeur « — » + motif au survol/texte | Action dépendante désactivée avec motif | Compléter la source | Aucun |
-| Module désactivé / responsabilité révoquée / affectation inactive | Module M fermé, responsabilité retirée, fin d’affectation | « Accès indisponible pour votre profil ou module désactivé » | Retour à l’espace autorisé | Réactivation par l’autorité compétente | Aucun |
-| Permission insuffisante | Rôle/permission absente | « Permissions insuffisantes » (sans exposer la donnée) | Retour | Demande à l’administrateur | Aucun |
-| Session expirée / perte de connexion | JWT expiré, réseau coupé | « Session expirée » / « Erreur de connexion. Veuillez réessayer. » | Reconnexion / Réessayer | Reprise sans double écriture | Aucune écriture non confirmée |
-| Erreur serveur | Échec 5xx contrôlé | « Erreur serveur. Veuillez contacter l’administrateur. » (code de corrélation) | Réessayer | Réessai idempotent si action prévue | Aucune écriture partielle |
-| Validation / conflit / doublon | Règle de la section E non respectée, unicité, version concurrente | Messages sous champs + résumé ; conflit : « Cette donnée a été modifiée par un autre utilisateur » | Corriger / recharger | Correction puis resoumission unique | Aucune écriture partielle |
-| Donnée archivée / verrouillée | Statut terminal ou verrou d’édition | Lecture seule avec motif | Lecture/export si autorisés | Réouverture selon section 17 | Aucune modification |
-| Traitement en cours / double soumission | Envoi en cours | Boutons désactivés, progression | Aucune (anti-double-clic) | Attente de la confirmation serveur | Une seule écriture |
-| Succès / échec partiel | Réponse serveur | Succès seulement si confirmé ; échec partiel listé par élément | OK / réessayer les seuls échecs | Reprise ciblée | Écritures confirmées uniquement |
+|---|---|---|---|---|---|
+| Chargement initial | Ouverture de `/portal/teacher/resources` | Squelettes du tableau et des KPI | Aucune pendant le chargement | Attente automatique | Aucun |
+| Données disponibles | Requête réussie | Tableau/liste du périmètre | Actions de la section D | — | Lecture |
+| Aucun enregistrement | Périmètre vide | « Aucune séance » | Création si autorisée | Créer via la section D | Aucun |
+| Aucun résultat | Filtres sans correspondance | « Aucun résultat pour ces filtres » + Réinitialiser | Réinitialiser les filtres | Réinitialisation | Aucun |
+| Erreur de lecture | Requête en échec | « Impossible de charger les données » + Réessayer | Réessayer | Nouvel essai | Aucun |
+| Erreur métier | Règle métier violée | « Cette classe ne vous est pas affectée » | Corriger la saisie | Resoumission unique | Aucune écriture partielle |
+| Permission insuffisante | Rôle/permission absente | « Permissions insuffisantes » (sans exposer la donnée) | Retour | Demande à l'administrateur | Aucun |
+| Session expirée | JWT expiré | « Session expirée » | Reconnexion | Reprise sans double écriture | Aucune |
+| Double soumission | Envoi en cours | Boutons désactivés | Aucune | Attente confirmation serveur | Une seule écriture |
+| Succès | Réponse serveur | Message de succès + rechargement | — | — | Écriture confirmée |
+
+Comportements : chaque action de la section D est revérifiée côté serveur (permission + périmètre) ; le masquage d'un bouton ne suffit jamais ; les erreurs métier sont affichées sous le champ concerné avec la saisie conservée.
 
 **J — Données, permissions et sécurité**
 | Attribut | Valeur |
@@ -24088,20 +24085,19 @@ Les filtres inline de cet écran sont limités au périmètre du rôle : la vali
 
 **I — États et erreurs**
 | État | Déclencheur | Contenu visible / message exact | Actions possibles | Récupération | Effet sur les données |
-|------|--------------|--------------------------------|-------------------|--------------|--------------------------|
-| Chargement initial / partiel | Ouverture de l’écran | Squelettes ; puis données paginées | Aucune pendant le chargement | Attente automatique | Aucun |
-| Données disponibles | Requête réussie | Tableau/cartes du périmètre | Actions de la section D | — | Lecture |
-| Aucun enregistrement | Périmètre vide | « Aucun enregistrement » adapté à « Mes documents enseignant (détaillé) » | Création si permission, sinon aucune | Créer si autorisé | Aucun |
-| Aucun résultat | Filtres sans correspondance | « Aucun résultat pour ces filtres » | Réinitialiser les filtres | Réinitialisation | Aucun |
-| Données incomplètes | Source manquante pour un calcul | Valeur « — » + motif au survol/texte | Action dépendante désactivée avec motif | Compléter la source | Aucun |
-| Module désactivé / responsabilité révoquée / affectation inactive | Module M fermé, responsabilité retirée, fin d’affectation | « Accès indisponible pour votre profil ou module désactivé » | Retour à l’espace autorisé | Réactivation par l’autorité compétente | Aucun |
-| Permission insuffisante | Rôle/permission absente | « Permissions insuffisantes » (sans exposer la donnée) | Retour | Demande à l’administrateur | Aucun |
-| Session expirée / perte de connexion | JWT expiré, réseau coupé | « Session expirée » / « Erreur de connexion. Veuillez réessayer. » | Reconnexion / Réessayer | Reprise sans double écriture | Aucune écriture non confirmée |
-| Erreur serveur | Échec 5xx contrôlé | « Erreur serveur. Veuillez contacter l’administrateur. » (code de corrélation) | Réessayer | Réessai idempotent si action prévue | Aucune écriture partielle |
-| Validation / conflit / doublon | Règle de la section E non respectée, unicité, version concurrente | Messages sous champs + résumé ; conflit : « Cette donnée a été modifiée par un autre utilisateur » | Corriger / recharger | Correction puis resoumission unique | Aucune écriture partielle |
-| Donnée archivée / verrouillée | Statut terminal ou verrou d’édition | Lecture seule avec motif | Lecture/export si autorisés | Réouverture selon section 17 | Aucune modification |
-| Traitement en cours / double soumission | Envoi en cours | Boutons désactivés, progression | Aucune (anti-double-clic) | Attente de la confirmation serveur | Une seule écriture |
-| Succès / échec partiel | Réponse serveur | Succès seulement si confirmé ; échec partiel listé par élément | OK / réessayer les seuls échecs | Reprise ciblée | Écritures confirmées uniquement |
+|---|---|---|---|---|---|
+| Chargement initial | Ouverture de `/portal/teacher/documents` | Squelettes du tableau et des KPI | Aucune pendant le chargement | Attente automatique | Aucun |
+| Données disponibles | Requête réussie | Tableau/liste du périmètre | Actions de la section D | — | Lecture |
+| Aucun enregistrement | Périmètre vide | « Aucun document » | Création si autorisée | Créer via la section D | Aucun |
+| Aucun résultat | Filtres sans correspondance | « Aucun résultat pour ces filtres » + Réinitialiser | Réinitialiser les filtres | Réinitialisation | Aucun |
+| Erreur de lecture | Requête en échec | « Impossible de charger les données » + Réessayer | Réessayer | Nouvel essai | Aucun |
+| Erreur métier | Règle métier violée | « Le document doit être un fichier valide (≤ 10 Mo) » | Corriger la saisie | Resoumission unique | Aucune écriture partielle |
+| Permission insuffisante | Rôle/permission absente | « Permissions insuffisantes » (sans exposer la donnée) | Retour | Demande à l'administrateur | Aucun |
+| Session expirée | JWT expiré | « Session expirée » | Reconnexion | Reprise sans double écriture | Aucune |
+| Double soumission | Envoi en cours | Boutons désactivés | Aucune | Attente confirmation serveur | Une seule écriture |
+| Succès | Réponse serveur | Message de succès + rechargement | — | — | Écriture confirmée |
+
+Comportements : chaque action de la section D est revérifiée côté serveur (permission + périmètre) ; le masquage d'un bouton ne suffit jamais ; les erreurs métier sont affichées sous le champ concerné avec la saisie conservée.
 
 **J — Données, permissions et sécurité**
 | Attribut | Valeur |
@@ -24232,20 +24228,17 @@ Non applicable — aucune modale métier sur cet écran : le formulaire de profi
 
 **I — États et erreurs**
 | État | Déclencheur | Contenu visible / message exact | Actions possibles | Récupération | Effet sur les données |
-|------|--------------|--------------------------------|-------------------|--------------|--------------------------|
-| Chargement initial / partiel | Ouverture de l’écran | Squelettes ; puis données paginées | Aucune pendant le chargement | Attente automatique | Aucun |
-| Données disponibles | Requête réussie | Tableau/cartes du périmètre | Actions de la section D | — | Lecture |
-| Aucun enregistrement | Périmètre vide | « Aucun enregistrement » adapté à « Mon profil enseignant (détaillé) » | Création si permission, sinon aucune | Créer si autorisé | Aucun |
-| Aucun résultat | Filtres sans correspondance | « Aucun résultat pour ces filtres » | Réinitialiser les filtres | Réinitialisation | Aucun |
-| Données incomplètes | Source manquante pour un calcul | Valeur « — » + motif au survol/texte | Action dépendante désactivée avec motif | Compléter la source | Aucun |
-| Module désactivé / responsabilité révoquée / affectation inactive | Module M fermé, responsabilité retirée, fin d’affectation | « Accès indisponible pour votre profil ou module désactivé » | Retour à l’espace autorisé | Réactivation par l’autorité compétente | Aucun |
-| Permission insuffisante | Rôle/permission absente | « Permissions insuffisantes » (sans exposer la donnée) | Retour | Demande à l’administrateur | Aucun |
-| Session expirée / perte de connexion | JWT expiré, réseau coupé | « Session expirée » / « Erreur de connexion. Veuillez réessayer. » | Reconnexion / Réessayer | Reprise sans double écriture | Aucune écriture non confirmée |
-| Erreur serveur | Échec 5xx contrôlé | « Erreur serveur. Veuillez contacter l’administrateur. » (code de corrélation) | Réessayer | Réessai idempotent si action prévue | Aucune écriture partielle |
-| Validation / conflit / doublon | Règle de la section E non respectée, unicité, version concurrente | Messages sous champs + résumé ; conflit : « Cette donnée a été modifiée par un autre utilisateur » | Corriger / recharger | Correction puis resoumission unique | Aucune écriture partielle |
-| Donnée archivée / verrouillée | Statut terminal ou verrou d’édition | Lecture seule avec motif | Lecture/export si autorisés | Réouverture selon section 17 | Aucune modification |
-| Traitement en cours / double soumission | Envoi en cours | Boutons désactivés, progression | Aucune (anti-double-clic) | Attente de la confirmation serveur | Une seule écriture |
-| Succès / échec partiel | Réponse serveur | Succès seulement si confirmé ; échec partiel listé par élément | OK / réessayer les seuls échecs | Reprise ciblée | Écritures confirmées uniquement |
+|---|---|---|---|---|---|
+| Chargement initial | Ouverture de `/portal/teacher/profile` | Squelettes de la fiche | Aucune pendant le chargement | Attente automatique | Aucun |
+| Données disponibles | Requête réussie | Fiche du périmètre | Actions de la section D | — | Lecture |
+| Erreur de lecture | Requête en échec | « Impossible de charger la fiche » + Réessayer | Réessayer | Nouvel essai | Aucun |
+| Erreur métier | Règle métier violée | « Le mot de passe actuel est incorrect » | Corriger la saisie | Resoumission unique | Aucune écriture partielle |
+| Permission insuffisante | Rôle/permission absente | « Permissions insuffisantes » | Retour | Demande à l'administrateur | Aucun |
+| Session expirée | JWT expiré | « Session expirée » | Reconnexion | Reprise sans double écriture | Aucune |
+| Double soumission | Envoi en cours | Boutons désactivés | Aucune | Attente confirmation serveur | Une seule écriture |
+| Succès | Réponse serveur | Message de succès + rechargement | — | — | Écriture confirmée |
+
+Comportements : chaque action est revérifiée côté serveur ; les erreurs métier sont affichées sous le champ concerné ; la suppression/révoquation exige une confirmation ; la saisie est conservée après échec.
 
 **J — Données, permissions et sécurité**
 | Attribut | Valeur |
@@ -24349,20 +24342,17 @@ Sources : students, enrollments, attendance_records, grades, school_invoices, sc
 
 **I — États et erreurs**
 | État | Déclencheur | Contenu visible / message exact | Actions possibles | Récupération | Effet sur les données |
-|------|--------------|--------------------------------|-------------------|--------------|--------------------------|
-| Chargement initial / partiel | Ouverture de l’écran | Squelettes ; puis données paginées | Aucune pendant le chargement | Attente automatique | Aucun |
-| Données disponibles | Requête réussie | Tableau/cartes du périmètre | Actions de la section D | — | Lecture |
-| Aucun enregistrement | Périmètre vide | « Aucun enregistrement » adapté à « Tableau de bord parent (détaillé) » | Création si permission, sinon aucune | Créer si autorisé | Aucun |
-| Aucun résultat | Filtres sans correspondance | « Aucun résultat pour ces filtres » | Réinitialiser les filtres | Réinitialisation | Aucun |
-| Données incomplètes | Source manquante pour un calcul | Valeur « — » + motif au survol/texte | Action dépendante désactivée avec motif | Compléter la source | Aucun |
-| Module désactivé / responsabilité révoquée / affectation inactive | Module M fermé, responsabilité retirée, fin d’affectation | « Accès indisponible pour votre profil ou module désactivé » | Retour à l’espace autorisé | Réactivation par l’autorité compétente | Aucun |
-| Permission insuffisante | Rôle/permission absente | « Permissions insuffisantes » (sans exposer la donnée) | Retour | Demande à l’administrateur | Aucun |
-| Session expirée / perte de connexion | JWT expiré, réseau coupé | « Session expirée » / « Erreur de connexion. Veuillez réessayer. » | Reconnexion / Réessayer | Reprise sans double écriture | Aucune écriture non confirmée |
-| Erreur serveur | Échec 5xx contrôlé | « Erreur serveur. Veuillez contacter l’administrateur. » (code de corrélation) | Réessayer | Réessai idempotent si action prévue | Aucune écriture partielle |
-| Validation / conflit / doublon | Règle de la section E non respectée, unicité, version concurrente | Messages sous champs + résumé ; conflit : « Cette donnée a été modifiée par un autre utilisateur » | Corriger / recharger | Correction puis resoumission unique | Aucune écriture partielle |
-| Donnée archivée / verrouillée | Statut terminal ou verrou d’édition | Lecture seule avec motif | Lecture/export si autorisés | Réouverture selon section 17 | Aucune modification |
-| Traitement en cours / double soumission | Envoi en cours | Boutons désactivés, progression | Aucune (anti-double-clic) | Attente de la confirmation serveur | Une seule écriture |
-| Succès / échec partiel | Réponse serveur | Succès seulement si confirmé ; échec partiel listé par élément | OK / réessayer les seuls échecs | Reprise ciblée | Écritures confirmées uniquement |
+|---|---|---|---|---|---|
+| Chargement initial | Ouverture de `/portal/parent` | Squelettes des cartes KPI et des listes | Aucune pendant le chargement | Attente automatique | Aucun |
+| Données disponibles | Requête réussie | Cartes KPI et listes du périmètre | Actions de la section D | — | Lecture |
+| Dénominateur nul / source indisponible | KPI non calculable | Valeur « — » (jamais zéro inventé) + motif | — | Compléter la source | Aucun |
+| Aucune donnée | Périmètre vide | « Aucune donnée pour le périmètre » | — | — | Aucun |
+| Erreur de chargement | Requête en échec | « Impossible de charger le tableau de bord » + Réessayer | Réessayer | Nouvel essai | Aucun |
+| Permission insuffisante | Rôle/permission absente | Cartes masquées si permission de lecture manquante | Retour | Demande à l'administrateur | Aucun |
+| Session expirée | JWT expiré | « Session expirée » | Reconnexion | Reprise | Aucune |
+| Isolation | Accès inter-établissements/groupes | Refus serveur, aucune donnée étrangère | — | — | Aucune |
+
+Comportements : lecture seule sur le tableau de bord (sauf action métier explicitement contractualisée en section D) ; chaque KPI indique libellé, valeur, unité, période, périmètre et destination ; `audit_logs` n'est jamais utilisé au calcul des KPI métier.
 
 **J — Données, permissions et sécurité**
 - Sources métier : students, enrollments, attendance_records, grades, school_invoices, school_payments, notifications_outbox.
@@ -24482,20 +24472,19 @@ Les filtres inline de cet écran sont limités au périmètre du rôle : la vali
 
 **I — États et erreurs**
 | État | Déclencheur | Contenu visible / message exact | Actions possibles | Récupération | Effet sur les données |
-|------|--------------|--------------------------------|-------------------|--------------|--------------------------|
-| Chargement initial / partiel | Ouverture de l’écran | Squelettes ; puis données paginées | Aucune pendant le chargement | Attente automatique | Aucun |
-| Données disponibles | Requête réussie | Tableau/cartes du périmètre | Actions de la section D | — | Lecture |
-| Aucun enregistrement | Périmètre vide | « Aucun enregistrement » adapté à « Mes enfants (détaillé) » | Création si permission, sinon aucune | Créer si autorisé | Aucun |
-| Aucun résultat | Filtres sans correspondance | « Aucun résultat pour ces filtres » | Réinitialiser les filtres | Réinitialisation | Aucun |
-| Données incomplètes | Source manquante pour un calcul | Valeur « — » + motif au survol/texte | Action dépendante désactivée avec motif | Compléter la source | Aucun |
-| Module désactivé / responsabilité révoquée / affectation inactive | Module M fermé, responsabilité retirée, fin d’affectation | « Accès indisponible pour votre profil ou module désactivé » | Retour à l’espace autorisé | Réactivation par l’autorité compétente | Aucun |
-| Permission insuffisante | Rôle/permission absente | « Permissions insuffisantes » (sans exposer la donnée) | Retour | Demande à l’administrateur | Aucun |
-| Session expirée / perte de connexion | JWT expiré, réseau coupé | « Session expirée » / « Erreur de connexion. Veuillez réessayer. » | Reconnexion / Réessayer | Reprise sans double écriture | Aucune écriture non confirmée |
-| Erreur serveur | Échec 5xx contrôlé | « Erreur serveur. Veuillez contacter l’administrateur. » (code de corrélation) | Réessayer | Réessai idempotent si action prévue | Aucune écriture partielle |
-| Validation / conflit / doublon | Règle de la section E non respectée, unicité, version concurrente | Messages sous champs + résumé ; conflit : « Cette donnée a été modifiée par un autre utilisateur » | Corriger / recharger | Correction puis resoumission unique | Aucune écriture partielle |
-| Donnée archivée / verrouillée | Statut terminal ou verrou d’édition | Lecture seule avec motif | Lecture/export si autorisés | Réouverture selon section 17 | Aucune modification |
-| Traitement en cours / double soumission | Envoi en cours | Boutons désactivés, progression | Aucune (anti-double-clic) | Attente de la confirmation serveur | Une seule écriture |
-| Succès / échec partiel | Réponse serveur | Succès seulement si confirmé ; échec partiel listé par élément | OK / réessayer les seuls échecs | Reprise ciblée | Écritures confirmées uniquement |
+|---|---|---|---|---|---|
+| Chargement initial | Ouverture de `/portal/parent/children` | Squelettes du tableau et des KPI | Aucune pendant le chargement | Attente automatique | Aucun |
+| Données disponibles | Requête réussie | Tableau/liste du périmètre | Actions de la section D | — | Lecture |
+| Aucun enregistrement | Périmètre vide | « Aucun enfant » | Création si autorisée | Créer via la section D | Aucun |
+| Aucun résultat | Filtres sans correspondance | « Aucun résultat pour ces filtres » + Réinitialiser | Réinitialiser les filtres | Réinitialisation | Aucun |
+| Erreur de lecture | Requête en échec | « Impossible de charger les données » + Réessayer | Réessayer | Nouvel essai | Aucun |
+| Erreur métier | Règle métier violée | « Aucun enfant rattaché » | Corriger la saisie | Resoumission unique | Aucune écriture partielle |
+| Permission insuffisante | Rôle/permission absente | « Permissions insuffisantes » (sans exposer la donnée) | Retour | Demande à l'administrateur | Aucun |
+| Session expirée | JWT expiré | « Session expirée » | Reconnexion | Reprise sans double écriture | Aucune |
+| Double soumission | Envoi en cours | Boutons désactivés | Aucune | Attente confirmation serveur | Une seule écriture |
+| Succès | Réponse serveur | Message de succès + rechargement | — | — | Écriture confirmée |
+
+Comportements : chaque action de la section D est revérifiée côté serveur (permission + périmètre) ; le masquage d'un bouton ne suffit jamais ; les erreurs métier sont affichées sous le champ concerné avec la saisie conservée.
 
 **J — Données, permissions et sécurité**
 | Attribut | Valeur |
@@ -24622,20 +24611,17 @@ Les filtres inline de cet écran sont limités au périmètre du rôle : la vali
 
 **I — États et erreurs**
 | État | Déclencheur | Contenu visible / message exact | Actions possibles | Récupération | Effet sur les données |
-|------|--------------|--------------------------------|-------------------|--------------|--------------------------|
-| Chargement initial / partiel | Ouverture de l’écran | Squelettes ; puis données paginées | Aucune pendant le chargement | Attente automatique | Aucun |
-| Données disponibles | Requête réussie | Tableau/cartes du périmètre | Actions de la section D | — | Lecture |
-| Aucun enregistrement | Périmètre vide | « Aucun enregistrement » adapté à « Emploi du temps enfant (détaillé) » | Création si permission, sinon aucune | Créer si autorisé | Aucun |
-| Aucun résultat | Filtres sans correspondance | « Aucun résultat pour ces filtres » | Réinitialiser les filtres | Réinitialisation | Aucun |
-| Données incomplètes | Source manquante pour un calcul | Valeur « — » + motif au survol/texte | Action dépendante désactivée avec motif | Compléter la source | Aucun |
-| Module désactivé / responsabilité révoquée / affectation inactive | Module M fermé, responsabilité retirée, fin d’affectation | « Accès indisponible pour votre profil ou module désactivé » | Retour à l’espace autorisé | Réactivation par l’autorité compétente | Aucun |
-| Permission insuffisante | Rôle/permission absente | « Permissions insuffisantes » (sans exposer la donnée) | Retour | Demande à l’administrateur | Aucun |
-| Session expirée / perte de connexion | JWT expiré, réseau coupé | « Session expirée » / « Erreur de connexion. Veuillez réessayer. » | Reconnexion / Réessayer | Reprise sans double écriture | Aucune écriture non confirmée |
-| Erreur serveur | Échec 5xx contrôlé | « Erreur serveur. Veuillez contacter l’administrateur. » (code de corrélation) | Réessayer | Réessai idempotent si action prévue | Aucune écriture partielle |
-| Validation / conflit / doublon | Règle de la section E non respectée, unicité, version concurrente | Messages sous champs + résumé ; conflit : « Cette donnée a été modifiée par un autre utilisateur » | Corriger / recharger | Correction puis resoumission unique | Aucune écriture partielle |
-| Donnée archivée / verrouillée | Statut terminal ou verrou d’édition | Lecture seule avec motif | Lecture/export si autorisés | Réouverture selon section 17 | Aucune modification |
-| Traitement en cours / double soumission | Envoi en cours | Boutons désactivés, progression | Aucune (anti-double-clic) | Attente de la confirmation serveur | Une seule écriture |
-| Succès / échec partiel | Réponse serveur | Succès seulement si confirmé ; échec partiel listé par élément | OK / réessayer les seuls échecs | Reprise ciblée | Écritures confirmées uniquement |
+|---|---|---|---|---|---|
+| Chargement initial | Ouverture de `/portal/parent/timetable` | Squelettes des cartes KPI et des listes | Aucune pendant le chargement | Attente automatique | Aucun |
+| Données disponibles | Requête réussie | Cartes KPI et listes du périmètre | Actions de la section D | — | Lecture |
+| Dénominateur nul / source indisponible | KPI non calculable | Valeur « — » (jamais zéro inventé) + motif | — | Compléter la source | Aucun |
+| Aucune donnée | Périmètre vide | « Aucune donnée pour le périmètre » | — | — | Aucun |
+| Erreur de chargement | Requête en échec | « Impossible de charger le tableau de bord » + Réessayer | Réessayer | Nouvel essai | Aucun |
+| Permission insuffisante | Rôle/permission absente | Cartes masquées si permission de lecture manquante | Retour | Demande à l'administrateur | Aucun |
+| Session expirée | JWT expiré | « Session expirée » | Reconnexion | Reprise | Aucune |
+| Isolation | Accès inter-établissements/groupes | Refus serveur, aucune donnée étrangère | — | — | Aucune |
+
+Comportements : lecture seule sur le tableau de bord (sauf action métier explicitement contractualisée en section D) ; chaque KPI indique libellé, valeur, unité, période, périmètre et destination ; `audit_logs` n'est jamais utilisé au calcul des KPI métier.
 
 **J — Données, permissions et sécurité**
 | Attribut | Valeur |
@@ -24761,20 +24747,19 @@ Les filtres inline de cet écran sont limités au périmètre du rôle : la vali
 
 **I — États et erreurs**
 | État | Déclencheur | Contenu visible / message exact | Actions possibles | Récupération | Effet sur les données |
-|------|--------------|--------------------------------|-------------------|--------------|--------------------------|
-| Chargement initial / partiel | Ouverture de l’écran | Squelettes ; puis données paginées | Aucune pendant le chargement | Attente automatique | Aucun |
-| Données disponibles | Requête réussie | Tableau/cartes du périmètre | Actions de la section D | — | Lecture |
-| Aucun enregistrement | Périmètre vide | « Aucun enregistrement » adapté à « Cours et ressources (détaillé) » | Création si permission, sinon aucune | Créer si autorisé | Aucun |
-| Aucun résultat | Filtres sans correspondance | « Aucun résultat pour ces filtres » | Réinitialiser les filtres | Réinitialisation | Aucun |
-| Données incomplètes | Source manquante pour un calcul | Valeur « — » + motif au survol/texte | Action dépendante désactivée avec motif | Compléter la source | Aucun |
-| Module désactivé / responsabilité révoquée / affectation inactive | Module M fermé, responsabilité retirée, fin d’affectation | « Accès indisponible pour votre profil ou module désactivé » | Retour à l’espace autorisé | Réactivation par l’autorité compétente | Aucun |
-| Permission insuffisante | Rôle/permission absente | « Permissions insuffisantes » (sans exposer la donnée) | Retour | Demande à l’administrateur | Aucun |
-| Session expirée / perte de connexion | JWT expiré, réseau coupé | « Session expirée » / « Erreur de connexion. Veuillez réessayer. » | Reconnexion / Réessayer | Reprise sans double écriture | Aucune écriture non confirmée |
-| Erreur serveur | Échec 5xx contrôlé | « Erreur serveur. Veuillez contacter l’administrateur. » (code de corrélation) | Réessayer | Réessai idempotent si action prévue | Aucune écriture partielle |
-| Validation / conflit / doublon | Règle de la section E non respectée, unicité, version concurrente | Messages sous champs + résumé ; conflit : « Cette donnée a été modifiée par un autre utilisateur » | Corriger / recharger | Correction puis resoumission unique | Aucune écriture partielle |
-| Donnée archivée / verrouillée | Statut terminal ou verrou d’édition | Lecture seule avec motif | Lecture/export si autorisés | Réouverture selon section 17 | Aucune modification |
-| Traitement en cours / double soumission | Envoi en cours | Boutons désactivés, progression | Aucune (anti-double-clic) | Attente de la confirmation serveur | Une seule écriture |
-| Succès / échec partiel | Réponse serveur | Succès seulement si confirmé ; échec partiel listé par élément | OK / réessayer les seuls échecs | Reprise ciblée | Écritures confirmées uniquement |
+|---|---|---|---|---|---|
+| Chargement initial | Ouverture de `/portal/parent/resources` | Squelettes du tableau et des KPI | Aucune pendant le chargement | Attente automatique | Aucun |
+| Données disponibles | Requête réussie | Tableau/liste du périmètre | Actions de la section D | — | Lecture |
+| Aucun enregistrement | Périmètre vide | « Aucune ressource » | Création si autorisée | Créer via la section D | Aucun |
+| Aucun résultat | Filtres sans correspondance | « Aucun résultat pour ces filtres » + Réinitialiser | Réinitialiser les filtres | Réinitialisation | Aucun |
+| Erreur de lecture | Requête en échec | « Impossible de charger les données » + Réessayer | Réessayer | Nouvel essai | Aucun |
+| Erreur métier | Règle métier violée | « Aucune ressource pour cet enfant » | Corriger la saisie | Resoumission unique | Aucune écriture partielle |
+| Permission insuffisante | Rôle/permission absente | « Permissions insuffisantes » (sans exposer la donnée) | Retour | Demande à l'administrateur | Aucun |
+| Session expirée | JWT expiré | « Session expirée » | Reconnexion | Reprise sans double écriture | Aucune |
+| Double soumission | Envoi en cours | Boutons désactivés | Aucune | Attente confirmation serveur | Une seule écriture |
+| Succès | Réponse serveur | Message de succès + rechargement | — | — | Écriture confirmée |
+
+Comportements : chaque action de la section D est revérifiée côté serveur (permission + périmètre) ; le masquage d'un bouton ne suffit jamais ; les erreurs métier sont affichées sous le champ concerné avec la saisie conservée.
 
 **J — Données, permissions et sécurité**
 | Attribut | Valeur |
@@ -24900,20 +24885,19 @@ Les filtres inline de cet écran sont limités au périmètre du rôle : la vali
 
 **I — États et erreurs**
 | État | Déclencheur | Contenu visible / message exact | Actions possibles | Récupération | Effet sur les données |
-|------|--------------|--------------------------------|-------------------|--------------|--------------------------|
-| Chargement initial / partiel | Ouverture de l’écran | Squelettes ; puis données paginées | Aucune pendant le chargement | Attente automatique | Aucun |
-| Données disponibles | Requête réussie | Tableau/cartes du périmètre | Actions de la section D | — | Lecture |
-| Aucun enregistrement | Périmètre vide | « Aucun enregistrement » adapté à « Devoirs de l'enfant (détaillé) » | Création si permission, sinon aucune | Créer si autorisé | Aucun |
-| Aucun résultat | Filtres sans correspondance | « Aucun résultat pour ces filtres » | Réinitialiser les filtres | Réinitialisation | Aucun |
-| Données incomplètes | Source manquante pour un calcul | Valeur « — » + motif au survol/texte | Action dépendante désactivée avec motif | Compléter la source | Aucun |
-| Module désactivé / responsabilité révoquée / affectation inactive | Module M fermé, responsabilité retirée, fin d’affectation | « Accès indisponible pour votre profil ou module désactivé » | Retour à l’espace autorisé | Réactivation par l’autorité compétente | Aucun |
-| Permission insuffisante | Rôle/permission absente | « Permissions insuffisantes » (sans exposer la donnée) | Retour | Demande à l’administrateur | Aucun |
-| Session expirée / perte de connexion | JWT expiré, réseau coupé | « Session expirée » / « Erreur de connexion. Veuillez réessayer. » | Reconnexion / Réessayer | Reprise sans double écriture | Aucune écriture non confirmée |
-| Erreur serveur | Échec 5xx contrôlé | « Erreur serveur. Veuillez contacter l’administrateur. » (code de corrélation) | Réessayer | Réessai idempotent si action prévue | Aucune écriture partielle |
-| Validation / conflit / doublon | Règle de la section E non respectée, unicité, version concurrente | Messages sous champs + résumé ; conflit : « Cette donnée a été modifiée par un autre utilisateur » | Corriger / recharger | Correction puis resoumission unique | Aucune écriture partielle |
-| Donnée archivée / verrouillée | Statut terminal ou verrou d’édition | Lecture seule avec motif | Lecture/export si autorisés | Réouverture selon section 17 | Aucune modification |
-| Traitement en cours / double soumission | Envoi en cours | Boutons désactivés, progression | Aucune (anti-double-clic) | Attente de la confirmation serveur | Une seule écriture |
-| Succès / échec partiel | Réponse serveur | Succès seulement si confirmé ; échec partiel listé par élément | OK / réessayer les seuls échecs | Reprise ciblée | Écritures confirmées uniquement |
+|---|---|---|---|---|---|
+| Chargement initial | Ouverture de `/portal/parent/homework` | Squelettes du tableau et des KPI | Aucune pendant le chargement | Attente automatique | Aucun |
+| Données disponibles | Requête réussie | Tableau/liste du périmètre | Actions de la section D | — | Lecture |
+| Aucun enregistrement | Périmètre vide | « Aucun devoir » | Création si autorisée | Créer via la section D | Aucun |
+| Aucun résultat | Filtres sans correspondance | « Aucun résultat pour ces filtres » + Réinitialiser | Réinitialiser les filtres | Réinitialisation | Aucun |
+| Erreur de lecture | Requête en échec | « Impossible de charger les données » + Réessayer | Réessayer | Nouvel essai | Aucun |
+| Erreur métier | Règle métier violée | « Aucun devoir pour cet enfant » | Corriger la saisie | Resoumission unique | Aucune écriture partielle |
+| Permission insuffisante | Rôle/permission absente | « Permissions insuffisantes » (sans exposer la donnée) | Retour | Demande à l'administrateur | Aucun |
+| Session expirée | JWT expiré | « Session expirée » | Reconnexion | Reprise sans double écriture | Aucune |
+| Double soumission | Envoi en cours | Boutons désactivés | Aucune | Attente confirmation serveur | Une seule écriture |
+| Succès | Réponse serveur | Message de succès + rechargement | — | — | Écriture confirmée |
+
+Comportements : chaque action de la section D est revérifiée côté serveur (permission + périmètre) ; le masquage d'un bouton ne suffit jamais ; les erreurs métier sont affichées sous le champ concerné avec la saisie conservée.
 
 **J — Données, permissions et sécurité**
 | Attribut | Valeur |
