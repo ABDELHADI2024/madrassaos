@@ -48,9 +48,9 @@ for(const r of pending){const key=r.role_id+"/"+r.section_no,body=roleSections.g
  if(!body||placeholder||badSections.length||badScreens.length||badRoutes.length||words<5)b05Findings.push({id:key,empty:!body,short:words<5,placeholder,badSections,badScreens,badRoutes});}
 const b04Rows=pipeTable(md,"### 35.7 Registre des 4 380 contrôles"),pairs=new Set(),screens=new Set(),controls=new Set();
 let duplicatePairs=0,genericEvidence=0,pass=0,fail=0;const b04Invalid=[],b04NonGeneric=[];
-for(const r of b04Rows){const [screen,control,,,,proof,verdict]=r;if(!/^BP-[A-Z0-9]+-\d{3}$/.test(screen)||!/^C\d{2}$/.test(control)){b04Invalid.push(r.slice(0,3));continue;}const key=screen+"/"+control;
+for(const r of b04Rows){let [screen,control,,,,proof,verdict]=r;screen=(screen||"").replace(/\\s/g,"");control=(control||"").replace(/\\s/g,"");proof=proof||"";verdict=(verdict||"").replace(/\\s/g,"");if(!/^BP-[A-Z0-9]+-\\d{3}$/.test(screen)||!/^C\\d{2}$/.test(control)){b04Invalid.push(r.slice(0,3));continue;}const key=screen+"/"+control;
  if(pairs.has(key))duplicatePairs++;pairs.add(key);screens.add(screen);controls.add(control);
- if(/Fiche BP-[^,]+, contrôle C\d+ vérifié par script/i.test(proof))genericEvidence++;else b04NonGeneric.push({screen,control,proof});
+ const proofCompact=proof.replace(/\\s/g,"").normalize("NFD").replace(/\\p{Diacritic}/gu,"").toLowerCase();if(/fichebp-[a-z0-9-]+,controlec\\d+verifieparscript/.test(proofCompact))genericEvidence++;else b04NonGeneric.push({screen,control,proof});
  if(verdict==="PASS")pass++;if(verdict==="FAIL")fail++;}
 const required=Array.from({length:30},(_,i)=>"C"+String(i+1).padStart(2,"0"));
 const missing=[...screens].flatMap(s=>required.filter(c=>!pairs.has(s+"/"+c)));
