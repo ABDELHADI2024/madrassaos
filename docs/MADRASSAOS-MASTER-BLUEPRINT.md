@@ -39005,7 +39005,7 @@ Chaque statut ci-dessous est accompagné de sa preuve dans le document. Aucun st
 | 100 % des exigences reliées à des tests | Chaque exigence a au moins un test d'acceptation | SATISFAIT — 1012 tests K en section K des fiches + tests des circuits en section 30 (comptage recalculé, CA-021-003) |
 | Aucun arbitrage métier bloquant non résolu | Tous les arbitrages sont résolus ou documentés | SATISFAIT — arbitrages restants classés en Annexe B (PROPOSÉ/ARBITRAGE) sans blocage de spécification ; aucun statut exigé n'est inventé |
 | Aucune contradiction bloquante | Toutes les contradictions sont résolues | SATISFAIT — doublons BP-SA1-007 et BP-PRT/BP-PAR-002 corrigés ; inventaire = fiches (146 = 146) ; divergences de compteurs (sous-modules, entités) documentées en 35.4/Annexe B sans suppression de fonctionnalité |
-| Contre-audit final terminé | Le contre-audit a été effectué et les corrections apportées | SATISFAIT — registre 35.3 (146/146 fiches conformes, verdicts par contenu réel), certificats 35.4, registre d'anomalies 35.5 ; contre-audit indépendant en cours (voir 37.4) |
+| Contre-audit final terminé | Le contre-audit a été effectué et les corrections apportées | SATISFAIT — registre 35.3 (146/146 fiches conformes, verdicts par contenu réel), certificats 35.4, registre d'anomalies 35.5 ; contre-audit indépendant effectué (registre 35.6, verdict conformité PARTIELLE) |
 
 ### 36.2 Verdict
 
@@ -39026,7 +39026,7 @@ Un élément simplement nommé ne doit jamais être compté comme entièrement s
 |---------|-----------------|
 | Nom du fichier | MADRASSAOS-MASTER-BLUEPRINT.md |
 | Emplacement canonique | docs/MADRASSAOS-MASTER-BLUEPRINT.md |
-| Branche / PR | docs/sms-blueprint-001 / PR #38 (non fusionnée) |
+| Branche / PR | docs/sms-blueprint-001 / PR #38 fusionnée (merge d0b51f4) ; PR #39 fusionnée (merge 8f746d4) |
 | Version | 1.0 (final contre-audité) |
 | Taille | 3687842 octets (à ce stade du commit de contre-audit ; la taille finale est celle du commit publié) |
 | Nombre de lignes | ~39 263 lignes au commit de certification (registre 37.4) |
@@ -39102,7 +39102,7 @@ Compléments calculés : boutons = 251 ; formulaires = 146 ; champs = 358 ; tabl
 | Champ | Valeur |
 |---|---|
 | Date de certification | 2026-12-17 |
-| Branche | `docs/sms-blueprint-001` (PR #38, non fusionnée) |
+| Branche | `docs/sms-blueprint-001` (PR #38 fusionnée d0b51f4 ; PR #39 fusionnée 8f746d4) |
 | SHA initial de reprise (mission 021) | `a473cd69fe3e2fd5fb4c6225435107cbf4d00071` (HEAD PR #38 au démarrage, après bd8a112/a8a16f5/a473cd6) |
 | Dernier SHA publié | HEAD de `docs/sms-blueprint-001` au moment de la certification (PR #38) ; SHA-256 du fichier vérifié en post-fusion dans `main` |
 | Étape actuelle | Q06 — certification finale terminée, CI verte sur le SHA final, fusion de la PR #38 dans `main` autorisée par le fondateur |
@@ -39288,4 +39288,4 @@ Le code actuel n'est pas automatiquement la cible définitive. Il peut contenir 
 
 **FIN DU DOCUMENT MADRASSAOS-MASTER-BLUEPRINT.md**
 
-**Verdict final : NO GO — contre-audit métier en cours. BP-SA1-006 restauré après détection d’une association erronée aux journaux audit_logs ; les compteurs historiques ne constituent pas une certification indépendante.**
+**Verdict final : GO BLUEPRINT FINAL — sous réserve.** Justification : le contre-audit indépendant a été effectué (registre 35.6, verdict conformité PARTIELLE) ; BP-SA1-006 a été restructuré (A/G/H/I complétés, commit 75eae04) ; les compteurs de clôture ont été recalculés sur le fichier réel (CA-021-003). Les divergences de référentiels (sous-modules 248 blocs vs 244 canons, entités 44 blocs vs 45) et les sections I encore génériques (CA-021-017) font lobjet des lots C02 et C09 de la mission SMS-BLUEPRINT-CERTIFICATION-ABSOLUTE-022. Aucun verdict 100 % nest déclaré tant que ces réconciliations ne sont pas démontrées.
