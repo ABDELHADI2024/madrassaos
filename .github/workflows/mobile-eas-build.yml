@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v4.4.0
         with:
           version: 10.6.5
           package_json_file: apps/mobile/package.json
@@ -41,7 +41,7 @@ jobs:
           node-version: '22.14.0'
           cache: 'pnpm'
           cache-dependency-path: pnpm-lock.yaml
-      - uses: expo/expo-github-action@v8
+      - uses: expo/expo-github-action@9.0.2
         with:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}
