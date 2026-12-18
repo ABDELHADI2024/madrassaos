@@ -2617,7 +2617,7 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 
 **15 Conditions de révocation :** Révocation par le directeur de l'établissement.
 
-**16 Route d'atterrissage après connexion :** `/school/governance`
+**16 Route d'atterrissage après connexion :** `/school/workspace`
 
 **17 Périmètre des données visibles :** Données de gouvernance de l'établissement (utilisateurs, rôles, permissions, modules, délégations).
 
