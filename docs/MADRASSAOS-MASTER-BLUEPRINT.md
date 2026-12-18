@@ -37346,11 +37346,165 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 **Tests d'isolation :** un parent accède au fil d'un autre enfant → refus RLS.
 
 #### 17.2.35 notifications_outbox
-- **Libellé :** Notifications multicanales- **Relations :** user_id destinataire ; school_id/groupe selon canal- **Cycle de vie :** préférée → envoyée/échouée- **Permissions :** système (envoi), communication/secretary (campagnes autorisées), destinataire (préférences propres) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-016, BP-PAR-017, BP-STU-018- **Règles métier :** Consentement/préférences vérifiés avant envoi SMS/email/push ; journal d'envoi conservé ; aucune notification hors consentement.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || user_id | UUID | Oui | FK destinataire || channel | text | Oui | email/sms/push/in_app || template_code | text | Oui | Modèle || status | text | Oui | pending/sent/failed || consent_checked_at | timestamptz | Oui | Contrôle de consentement |
+
+**Objectif métier :** Notifications multicanales (email, SMS, push, in-app) ; consentement vérifié avant envoi ; journal d'envoi conservé.
+
+**Table :** `notifications_outbox` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | user_id | UUID | Oui | — | destinataire | FK → profiles.id |
+| 3 | school_id | UUID | Non | — | selon canal | FK → schools.id |
+| 4 | channel | text | Oui | — | enum email/sms/push/in_app | — |
+| 5 | template_code | text | Oui | — | modèle | — |
+| 6 | status | text | Oui | 'pending' | enum pending/sent/failed | — |
+| 7 | consent_checked_at | timestamptz | Oui | now() | contrôle de consentement | — |
+| 8 | sent_at | timestamptz | Non | — | envoi | — |
+| 9 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** user_id → profiles.id (N:1) ; school_id → schools.id (N:1, optionnel). notifications_outbox N:1 profiles.
+
+**Règles d'unicité :** (user_id, template_code, channel, période) unique pour éviter le doublon.
+
+**Validations métier :** consentement/préférences vérifiés avant envoi SMS/email/push ; journal d'envoi conservé ; aucune notification hors consentement.
+
+**Statuts autorisés :** pending, sent, failed.
+
+**Transitions autorisées :** pending→sent, pending→failed. **Transitions interdites :** sent→pending.
+
+**Cycle de vie :** préférée → envoyée/échouée.
+
+**Création et modification :** création par le système (envoi) ou communication/secretary (campagnes autorisées) ; préférences par le destinataire.
+
+**Archivage et suppression :** journal conservé ; suppression interdite (traçabilité).
+
+**Isolation établissement et groupe :** RLS par school_id ; destinataire voit ses propres notifications.
+
+**Rôles autorisés :** système (envoi), communication/secretary (campagnes autorisées), destinataire (préférences propres) — refus par défaut.
+
+**Permissions CRUD :** read (destinataire propre, communication/secretary) ; create (système, communication/secretary) ; update préférences (destinataire) ; delete (interdit).
+
+**Traçabilité :** journal d'envoi conservé (consentement, canal, statut).
+
+**Écrans consommateurs :** BP-SCH-016 (Centre de notifications), BP-PAR-017 (Notifications parent), BP-STU-018 (Notifications élève).
+
+**Circuits associés :** CIRC-13 (communication).
+
+**Tests positifs :** envoyer une notification email à un parent avec consentement vérifié ; statut sent ; journal conservé.
+
+**Tests négatifs :** envoyer une notification sans consentement → refus « Aucune notification hors consentement » ; doublon même template/canal/période → refus « Notification déjà envoyée ».
+
+**Tests d'isolation :** un parent accède aux notifications d'un autre → refus RLS.
+
 #### 17.2.36 transport_lines
-- **Libellé :** Transport scolaire (lignes et arrêts)- **Relations :** school_id ; driver_id → hr_employees/profiles ; vehicle_id- **Cycle de vie :** active → suspendue- **Permissions :** transport_manager, director, school_admin ; parent/student (lecture affectation propre) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-054, BP-PAR-011, BP-STU-013- **Règles métier :** Un élève = un arrêt de montée et un arrêt de descente au plus par ligne ; pointage montée/descente distinct ; incident de trajet tracé.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || school_id | UUID | Oui | FK || code | text | Oui | Unique par école || label | text | Oui | Ligne || driver_id | UUID | Non | FK || vehicle_label | text | Non | Véhicule || status | text | Oui | active/suspended |
+
+**Objectif métier :** Transport scolaire (lignes et arrêts) ; affectation des élèves, pointage montée/descente, incidents de trajet tracés.
+
+**Table :** `transport_lines` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
+| 3 | code | text | Oui | — | unique(school_id, code) | — |
+| 4 | label | text | Oui | — | libellé ligne | — |
+| 5 | driver_id | UUID | Non | — | chauffeur | FK → profiles.id |
+| 6 | vehicle_label | text | Non | — | véhicule | — |
+| 7 | status | text | Oui | 'active' | enum active/suspended | — |
+| 8 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** school_id → schools.id (N:1) ; driver_id → profiles.id (N:1, optionnel). transport_lines 1:N transport_assignments (affectations élèves).
+
+**Règles d'unicité :** (school_id, code) unique.
+
+**Validations métier :** un élève = un arrêt de montée et un arrêt de descente au plus par ligne ; pointage montée/descente distinct ; incident de trajet tracé.
+
+**Statuts autorisés :** active, suspended.
+
+**Transitions autorisées :** active→suspended, suspended→active. **Transitions interdites :** suppression si affectations actives.
+
+**Cycle de vie :** active → suspendue.
+
+**Création et modification :** création par transport_manager/director/school_admin ; modification de l'affectation.
+
+**Archivage et suppression :** suspension ; suppression interdite si affectations actives.
+
+**Isolation établissement et groupe :** RLS par school_id ; parent/student voient leur affectation propre.
+
+**Rôles autorisés :** transport_manager, director, school_admin ; parent/student (lecture affectation propre) — refus par défaut.
+
+**Permissions CRUD :** read (transport_manager, director, school_admin ; parent/student propre) ; create/update (transport_manager, director, school_admin) ; delete (interdit si affectations).
+
+**Traçabilité :** audit_logs sur create/update/suspend (acteur, ligne).
+
+**Écrans consommateurs :** BP-SCH-054 (Transport scolaire), BP-PAR-011 (Transport scolaire enfant), BP-STU-013 (Transport élève).
+
+**Circuits associés :** CIRC-16 (transport).
+
+**Tests positifs :** créer une ligne de transport T1 ; affecter un élève ; pointer la montée et la descente.
+
+**Tests négatifs :** affecter un élève à deux arrêts de montée sur la même ligne → refus « Un élève = un arrêt de montée et un arrêt de descente au plus par ligne » ; code dupliqué → refus « Ce code de ligne existe déjà ».
+
+**Tests d'isolation :** un parent accède à l'affectation d'un autre enfant → refus RLS.
+
 #### 17.2.37 canteen_menus_reservations
-- **Libellé :** Cantine (menus, régimes, réservations, consommations)- **Relations :** school_id ; student_id ; menu du jour- **Cycle de vie :** réservé → consommé/annulé ; facture liée school_invoices- **Permissions :** canteen_manager, finance (facturation), parent (réservation propre enfant autorisée) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-050, BP-PAR-012, BP-STU-014- **Règles métier :** Régime spécial prioritaire sur le menu standard ; consommation pointée une seule fois ; facturation séparée par période.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || school_id | UUID | Oui | FK || student_id | UUID | Oui | FK || service_date | date | Oui | Date || regime | text | Non | Régime spécial || consumed_at | timestamptz | Non | Pointage || status | text | Oui | reserved/consumed/cancelled |
+
+**Objectif métier :** Cantine (menus, régimes, réservations, consommations) ; régime spécial prioritaire ; facturation séparée par période.
+
+**Table :** `canteen_menus_reservations` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
+| 3 | student_id | UUID | Oui | — | NOT NULL | FK → students.id |
+| 4 | service_date | date | Oui | — | ≤ aujourd'hui | — |
+| 5 | regime | text | Non | — | régime spécial | — |
+| 6 | consumed_at | timestamptz | Non | — | pointage | — |
+| 7 | status | text | Oui | 'reserved' | enum reserved/consumed/cancelled | — |
+| 8 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** school_id → schools.id (N:1) ; student_id → students.id (N:1). canteen_menus_reservations N:1 students ; 1:N school_invoices (facturation).
+
+**Règles d'unicité :** (student_id, service_date) unique.
+
+**Validations métier :** régime spécial prioritaire sur le menu standard ; consommation pointée une seule fois ; facturation séparée par période.
+
+**Statuts autorisés :** reserved, consumed, cancelled.
+
+**Transitions autorisées :** reserved→consumed, reserved→cancelled. **Transitions interdites :** consumed→reserved.
+
+**Cycle de vie :** réservé → consommé/annulé ; facture liée school_invoices.
+
+**Création et modification :** réservation par parent (enfant autorisé) ou canteen_manager ; pointage par canteen_manager.
+
+**Archivage et suppression :** annulation ; suppression interdite si consommé.
+
+**Isolation établissement et groupe :** RLS par school_id ; parent voit la réservation de son enfant.
+
+**Rôles autorisés :** canteen_manager, finance (facturation), parent (réservation propre enfant autorisée) — refus par défaut.
+
+**Permissions CRUD :** read (canteen_manager, finance ; parent enfant) ; create (parent, canteen_manager) ; update consumed (canteen_manager) ; delete (interdit si consommé).
+
+**Traçabilité :** audit_logs sur create/consume/cancel.
+
+**Écrans consommateurs :** BP-SCH-050 (Cantine scolaire), BP-PAR-012 (Cantine enfant), BP-STU-014 (Cantine élève).
+
+**Circuits associés :** CIRC-17 (cantine).
+
+**Tests positifs :** un parent réserve le menu du jour pour son enfant ; le canteen_manager pointe la consommation ; la facture est générée.
+
+**Tests négatifs :** pointer deux fois la consommation → refus « Consommation déjà pointée » ; réserver un jour passé → refus « La date de service est invalide ».
+
+**Tests d'isolation :** un parent accède à la réservation d'un autre enfant → refus RLS.
+
 #### 17.2.38 library_loans
 - **Libellé :** Bibliothèque (prêts et retours)- **Relations :** book_copy_id ; borrower student/teacher- **Cycle de vie :** prêté → retourné / en retard- **Permissions :** librarian (écriture), student/teacher (emprunts propres) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-053, BP-STU-012- **Règles métier :** Un exemplaire = un prêt actif au plus ; relances tracées ; réservation satisfiable seulement si aucun prêt actif incompatible.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || copy_id | UUID | Oui | FK exemplaire || borrower_id | UUID | Oui | FK || loaned_at | timestamptz | Oui | Prêt || due_at | timestamptz | Oui | Échéance || returned_at | timestamptz | Non | Retour || status | text | Oui | active/returned/overdue |
 #### 17.2.39 health_records_pai
