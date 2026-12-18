@@ -49,6 +49,10 @@ Les 46 constats initiaux ciblés ont été corrigés dans le fichier maître, pu
 
 Ces contrôles documentaires ne remplacent pas une revue métier complète des 1 080 sections.
 
+### Point ouvert de traçabilité des permissions B05
+
+Le §38 de chacune des 27 fiches a été comparé mécaniquement au tableau d’actions §14.7. Cette comparaison ne permet pas encore de conclure à une erreur d’autorisation, car §14.7 ne couvre que les actions de ses écrans et §38 peut inclure des permissions plus larges ou des jokers. Elle révèle néanmoins un point à examiner avant PASS : 17 fiches utilisent une notation regroupée telle que `school.classes.read/write`, tandis que les codes de §14.7 sont énumérés action par action. Après expansion mécanique des suffixes slash, seuls 87 des 288 jetons de permission de §38 correspondaient textuellement aux codes de la matrice §14.7 ; les autres nécessitent une réconciliation de couverture, de portée ou de nomenclature. Ce résultat est classé **NOT TESTED / traçabilité à réconcilier**, pas FAIL automatique. Aucun code n’a été renommé par supposition.
+
 ## B04 — Recalcul indépendant du registre source
 
 Le registre 35.7 du fichier maître a été recalculé directement, en comptant ses lignes de données entre le titre 35.7 et la section 36 :
