@@ -1,0 +1,49 @@
+#!/usr/bin/env node
+import fs from "node:fs";
+const masterPath = process.argv[2] ?? "docs/MADRASSAOS-MASTER-BLUEPRINT.md";
+const b05Path = process.argv[3] ?? "docs/lot-05/B05-MATRICE-AUDIT-ROLES-023.csv";
+const md = fs.readFileSync(masterPath, "utf8"), csv = fs.readFileSync(b05Path, "utf8");
+function parseCsv(s) {
+  const out=[]; let row=[], val="", q=false;
+  for(let i=0;i<s.length;i++){const c=s[i];if(q){if(c==='"'&&s[i+1]==='"'){val+='"';i++;}else if(c==='"')q=false;else val+=c;}
+    else if(c==='"')q=true;else if(c===","){row.push(val);val="";}
+    else if(c==="\n"){row.push(val);out.push(row);row=[];val="";}else if(c!=="\r")val+=c;}
+  if(row.length||val){row.push(val);out.push(row);}
+  const h=out.shift();return out.filter(r=>r.some(Boolean)).map(r=>Object.fromEntries(h.map((x,i)=>[x,r[i]??""])));
+}
+function pipeTable(text, heading) {
+  const at=text.indexOf(heading);if(at<0)throw new Error("Missing heading: "+heading);
+  const lines=[];for(const l of text.slice(at).split(/\r?\n/)){if(l.startsWith("|"))lines.push(l.split("|").slice(1,-1).map(x=>x.trim()));else if(lines.length)break;}
+  return lines.length>2?lines.slice(2):[];
+}
+const roleSections=new Map(), heads=[...md.matchAll(/^### (R\d{2}) — ([^\n]+)/gm)];
+for(let i=0;i<heads.length;i++){const chunk=md.slice(heads[i].index,heads[i+1]?.index??md.length);
+  for(const s of chunk.matchAll(/\*\*(\d{2}) ([^*]+):\*\*([\s\S]*?)(?=\n\*\*\d{2} [^*]+:\*\*|\n---)/g))roleSections.set(heads[i][1]+"/"+s[1],s[3].trim());}
+const screenIds=new Set([...md.matchAll(/\bBP-[A-Z0-9]+-\d{3}\b/g)].map(x=>x[0]));
+const routes=new Set([...md.matchAll(/\x60(\/(?:platform|group|school|portal)[^\x60\s]*)\x60/g)].map(x=>x[1]));
+const chapters=new Set([...md.matchAll(/^## (\d{2})(?:\.\d+)? /gm)].map(x=>x[1]));
+const b05=parseCsv(csv),pending=b05.filter(r=>r.content_status==="NOT TESTED"),b05Findings=[];
+for(const r of pending){const key=r.role_id+"/"+r.section_no,body=roleSections.get(key)||"",words=body.split(/\s+/).filter(Boolean).length;
+ const placeholder=/\b(TODO|TBD|lorem ipsum|placeholder)\b|à (définir|compléter)/i.test(body);
+ const badSections=[...body.matchAll(/§(\d{2})(?:\.\d+)?/g)].map(x=>x[1]).filter(x=>!chapters.has(x));
+ const badScreens=[...body.matchAll(/\bBP-[A-Z0-9]+-\d{3}\b/g)].map(x=>x[0]).filter(x=>!screenIds.has(x));
+ const badRoutes=["19","20","21","22"].includes(r.section_no)?[...body.matchAll(/\x60(\/(?:platform|group|school|portal)[^\x60\s]*)\x60/g)].map(x=>x[1]).filter(x=>!routes.has(x)):[];
+ if(!body||placeholder||badSections.length||badScreens.length||badRoutes.length||words<5)b05Findings.push({id:key,empty:!body,short:words<5,placeholder,badSections,badScreens,badRoutes});}
+const b04Rows=pipeTable(md,"### 35.7 Registre des 4 380 contrôles"),pairs=new Set(),screens=new Set(),controls=new Set();
+let duplicatePairs=0,genericEvidence=0,pass=0,fail=0;
+for(const r of b04Rows){const [screen,control,,,,proof,verdict]=r;if(!screen||!control)continue;const key=screen+"/"+control;
+ if(pairs.has(key))duplicatePairs++;pairs.add(key);screens.add(screen);controls.add(control);
+ if(/Fiche BP-[^,]+, contrôle C\d+ vérifié par script/i.test(proof))genericEvidence++;
+ if(verdict==="PASS")pass++;if(verdict==="FAIL")fail++;}
+const required=Array.from({length:30},(_,i)=>"C"+String(i+1).padStart(2,"0"));
+const missing=[...screens].flatMap(s=>required.filter(c=>!pairs.has(s+"/"+c)));
+const b06Rows=pipeTable(md,"## 31.5 Tableau de traçabilité complet");
+const canon=new Map(),sub=[...md.matchAll(/\*\*([A-Z]{2,3}-[A-Z0-9]+-\d{2}) — ([^*]+)\*\*/g)].filter(x=>x.index>md.indexOf("## 12.")&&x.index<md.indexOf("## 13."));
+for(let i=0;i<sub.length;i++){const t=md.slice(sub[i].index,sub[i+1]?.index??md.indexOf("## 13."));
+ const circuit=t.match(/^- Circuit ?: (.+)$/m)?.[1]?.trim()||"";canon.set(sub[i][1],circuit);}
+const norm=s=>{const ids=[...s.matchAll(/CIRC-\d+/g)].map(x=>x[0]);for(const x of s.matchAll(/circuit\s+(\d+)/ig))ids.push("CIRC-"+String(x[1]).padStart(2,"0"));return [...new Set(ids)].sort().join(",")||(/aucun|non applicable/i.test(s)?"Aucun":s.trim());};
+const circuitMismatches=b06Rows.flatMap(r=>{const c=canon.get(r[0]);return c&&norm(r[9]||"")!==norm(c)?[{id:r[0],matrix:r[9],section12:c}]:[];});
+const h=md.slice(md.indexOf("## 31.5"),md.indexOf("\n|---",md.indexOf("## 31.5")));
+console.log(JSON.stringify({b05:{rows:b05.length,pendingExecuted:pending.length,matched:pending.filter(r=>roleSections.has(r.role_id+"/"+r.section_no)).length,findings:b05Findings,qualitativeStatus:"NOT TESTED until the §35.2 content rubric is independently reviewed"},
+ b04:{rows:b04Rows.length,screens:screens.size,controls:controls.size,registeredPASS:pass,registeredFAIL:fail,duplicatePairs,missingPairs:missing.length,genericEvidence,scope:"structure only; not historical qualitative reproduction"},
+ b06:{rows:b06Rows.length,uniqueSubmodules:new Set(b06Rows.map(r=>r[0])).size,canonicalSubmodules:canon.size,missingSchemaColumns:["Exigence","Pôle","Module"].filter(x=>!h.includes(x)),circuitMismatches}},null,2));
