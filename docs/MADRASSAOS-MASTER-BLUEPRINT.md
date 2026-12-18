@@ -37183,11 +37183,168 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 **Tests d'isolation :** accès aux caisses d'une autre école → refus RLS.
 
 #### 17.2.32 school_expenses
-- **Libellé :** Dépenses- **Relations :** school_id ; budget_id optionnel ; requested_by, validated_by- **Cycle de vie :** demandée → validée → payée / rejetée- **Permissions :** finance, director, owner (validation selon seuils section 14) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-024, BP-SCH-025- **Règles métier :** Séparation demandeur/validateur configurable ; justificatif obligatoire au-delà du seuil configuré.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || school_id | UUID | Oui | FK || label | text | Oui | Objet || amount_cents | int | Oui | > 0 || requested_by | UUID | Oui | FK || validated_by | UUID | Non | FK, ≠ demandeur si séparation active || status | text | Oui | requested/validated/paid/rejected |
+
+**Objectif métier :** Dépenses de l'établissement ; demande, validation selon seuils, paiement ; séparation demandeur/validateur configurable.
+
+**Table :** `school_expenses` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
+| 3 | label | text | Oui | — | objet 2-120 caractères | — |
+| 4 | amount_cents | int | Oui | — | > 0 | — |
+| 5 | category | text | Oui | — | enum Fonctionnement/Investissement/Personnel/Pédagogie/Maintenance/Autre | — |
+| 6 | budget_id | UUID | Non | — | budget optionnel | FK → budgets.id |
+| 7 | requested_by | UUID | Oui | — | demandeur | FK → profiles.id |
+| 8 | validated_by | UUID | Non | — | ≠ demandeur si séparation active | FK → profiles.id |
+| 9 | status | text | Oui | 'requested' | enum requested/validated/paid/rejected | — |
+| 10 | justification_path | text | Non | — | justificatif obligatoire au-delà du seuil | — |
+| 11 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** school_id → schools.id (N:1) ; budget_id → budgets.id (N:1, optionnel) ; requested_by/validated_by → profiles.id (N:1). school_expenses N:1 budgets.
+
+**Règles d'unicité :** (school_id, label, amount_cents, requested_by) unique par période.
+
+**Validations métier :** séparation demandeur/validateur configurable ; justificatif obligatoire au-delà du seuil configuré ; validation selon seuils section 14.
+
+**Statuts autorisés :** requested, validated, paid, rejected.
+
+**Transitions autorisées :** requested→validated, validated→paid, requested→rejected, validated→rejected. **Transitions interdites :** paid→* (terminal).
+
+**Cycle de vie :** demandée → validée → payée / rejetée.
+
+**Création et modification :** création par finance/director/owner ; validation par director/owner selon seuils ; paiement par finance.
+
+**Archivage et suppression :** suppression interdite si payée ; rejet tracé avec motif.
+
+**Isolation établissement et groupe :** RLS par school_id.
+
+**Rôles autorisés :** finance, director, owner (validation selon seuils section 14) — refus par défaut.
+
+**Permissions CRUD :** read (finance, director, owner) ; create (finance, director, owner) ; validate (director, owner) ; pay (finance) ; delete (interdit si payée).
+
+**Traçabilité :** audit_logs sur create/validate/pay/reject (acteur, montant, seuil).
+
+**Écrans consommateurs :** BP-SCH-024 (Dépenses), BP-SCH-025 (Budgets).
+
+**Circuits associés :** CIRC-12 (dépenses).
+
+**Tests positifs :** créer une dépense de 50000 centimes ; la faire valider par un validateur ≠ demandeur ; la payer.
+
+**Tests négatifs :** valider soi-même sa propre dépense (séparation active) → refus « La séparation demandeur/validateur est obligatoire » ; justificatif manquant au-delà du seuil → refus « Le justificatif est obligatoire au-delà du seuil configuré ».
+
+**Tests d'isolation :** accès aux dépenses d'une autre école → refus RLS.
+
 #### 17.2.33 admissions_applications
-- **Libellé :** Admissions et inscriptions (candidatures)- **Relations :** school_id ; student_id après admission ; guardians liés- **Cycle de vie :** candidature → en instruction → admise/refusée/liste d'attente → inscrite- **Permissions :** admissions, secretary (instruction), director (décision), parent (propre candidature) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-010/011, BP-GRP-002, BP-PAR-001- **Règles métier :** Décision tracée avec auteur et motif ; admission ne crée l'inscription (C06) qu'après décision ; pièces dans admission_documents.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || school_id | UUID | Oui | FK || student_id | UUID | Non | FK après création élève || requested_class_id | UUID | Non | FK classes || status | text | Oui | applied/in_review/admitted/rejected/waitlisted/enrolled || decision_by | UUID | Non | FK || decision_reason | text | Non | Motif |
+
+**Objectif métier :** Candidatures et admissions ; parcours candidature → instruction → décision → inscription ; décision tracée avec auteur et motif.
+
+**Table :** `admissions_applications` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
+| 3 | student_id | UUID | Non | — | après création élève | FK → students.id |
+| 4 | requested_class_id | UUID | Non | — | classe demandée | FK → school_classes.id |
+| 5 | status | text | Oui | 'applied' | enum applied/in_review/admitted/rejected/waitlisted/enrolled | — |
+| 6 | decision_by | UUID | Non | — | décideur | FK → profiles.id |
+| 7 | decision_reason | text | Non | — | motif | — |
+| 8 | applied_at | timestamptz | Oui | now() | — | — |
+| 9 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** school_id → schools.id (N:1) ; student_id → students.id (N:1, après création) ; requested_class_id → school_classes.id (N:1). admissions_applications N:1 students.
+
+**Règles d'unicité :** (school_id, student_id, academic_year) unique.
+
+**Validations métier :** décision tracée avec auteur et motif ; admission ne crée l'inscription (C06) qu'après décision ; pièces dans admission_documents.
+
+**Statuts autorisés :** applied, in_review, admitted, rejected, waitlisted, enrolled.
+
+**Transitions autorisées :** applied→in_review, in_review→admitted/rejected/waitlisted, admitted→enrolled. **Transitions interdites :** enrolled→applied (rétrogradation).
+
+**Cycle de vie :** candidature → en instruction → admise/refusée/liste d'attente → inscrite.
+
+**Création et modification :** création par admissions/secretary ; instruction ; décision par director.
+
+**Archivage et suppression :** suppression interdite (traçabilité) ; décision tracée.
+
+**Isolation établissement et groupe :** RLS par school_id ; parent voit sa propre candidature.
+
+**Rôles autorisés :** admissions, secretary (instruction), director (décision), parent (propre candidature) — refus par défaut.
+
+**Permissions CRUD :** read (admissions, secretary, director ; parent propre) ; create (admissions, secretary) ; update statut (admissions, secretary, director) ; delete (interdit).
+
+**Traçabilité :** audit_logs sur create/decision (acteur, statut, motif).
+
+**Écrans consommateurs :** BP-SCH-010 (Admissions), BP-SCH-011 (Réinscriptions), BP-GRP-002 (Admissions groupe), BP-PAR-001 (Tableau de bord parent).
+
+**Circuits associés :** CIRC-02 (admission), CIRC-06 (inscription).
+
+**Tests positifs :** créer une candidature ; l'instruire ; l'admettre ; créer l'inscription après décision.
+
+**Tests négatifs :** créer l'inscription avant la décision → refus « L'admission doit précéder l'inscription » ; décision sans motif → refus « Le motif de décision est requis ».
+
+**Tests d'isolation :** un parent accède à la candidature d'un autre enfant → refus RLS.
+
 #### 17.2.34 conversations_messages
-- **Libellé :** Conversations et messages- **Relations :** conversation entre membres/familles du périmètre ; school_id- **Cycle de vie :** ouvert → archivé- **Permissions :** émetteur/destinataire du fil uniquement ; communication/secretary selon rôle — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-014/015, BP-PRT-007, BP-PAR-015, BP-STU-016- **Règles métier :** Participant = seule visibilité ; modération/signalement tracés ; pièces jointes contrôlées.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || conversation_id | UUID | Oui | Fil || sender_id | UUID | Oui | FK profiles || body | text | Oui | Contenu non vide || attachment_path | text | Non | Pièce jointe || sent_at | timestamptz | Oui | Horodatage |
+
+**Objectif métier :** Conversations et messages internes/familles ; participant = seule visibilité ; modération et signalement tracés.
+
+**Table :** `conversations_messages` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | conversation_id | UUID | Oui | — | fil | FK → conversations.id |
+| 3 | school_id | UUID | Oui | — | NOT NULL | FK → schools.id |
+| 4 | sender_id | UUID | Oui | — | émetteur | FK → profiles.id |
+| 5 | body | text | Oui | — | contenu non vide | — |
+| 6 | attachment_path | text | Non | — | pièce jointe contrôlée | — |
+| 7 | sent_at | timestamptz | Oui | now() | horodatage | — |
+| 8 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** conversation_id → conversations.id (N:1) ; school_id → schools.id (N:1) ; sender_id → profiles.id (N:1). conversations_messages N:1 conversations.
+
+**Règles d'unicité :** (conversation_id, sender_id, sent_at) unique.
+
+**Validations métier :** participant = seule visibilité ; modération/signalement tracés ; pièces jointes contrôlées (type/taille).
+
+**Statuts autorisés :** (implicite) ouvert, archivé (au niveau conversation).
+
+**Transitions autorisées :** conversation ouvert→archivé. **Transitions interdites :** modification d'un message envoyé (correction = nouveau message).
+
+**Cycle de vie :** ouvert → archivé (conversation).
+
+**Création et modification :** création par émetteur du fil ; modération par communication/secretary selon rôle.
+
+**Archivage et suppression :** archivage de la conversation ; suppression interdite (traçabilité).
+
+**Isolation établissement et groupe :** RLS par school_id ; seul le participant voit le fil.
+
+**Rôles autorisés :** émetteur/destinataire du fil uniquement ; communication/secretary selon rôle — refus par défaut.
+
+**Permissions CRUD :** read (participants du fil) ; create (participants) ; moderate (communication, secretary) ; delete (interdit).
+
+**Traçabilité :** audit_logs sur create/moderation.
+
+**Écrans consommateurs :** BP-SCH-014 (Communication et annonces), BP-SCH-015 (Messagerie interne), BP-PRT-007 (Messagerie enseignant), BP-PAR-015 (Messagerie parent), BP-STU-016 (Messagerie élève).
+
+**Circuits associés :** CIRC-13 (documents/communication).
+
+**Tests positifs :** un parent envoie un message à l'enseignant de son enfant ; le fil est visible aux deux participants.
+
+**Tests négatifs :** un utilisateur non participant accède au fil → refus RLS ; pièce jointe > 10 Mo → refus « La pièce jointe doit être un fichier valide (≤ 10 Mo) ».
+
+**Tests d'isolation :** un parent accède au fil d'un autre enfant → refus RLS.
+
 #### 17.2.35 notifications_outbox
 - **Libellé :** Notifications multicanales- **Relations :** user_id destinataire ; school_id/groupe selon canal- **Cycle de vie :** préférée → envoyée/échouée- **Permissions :** système (envoi), communication/secretary (campagnes autorisées), destinataire (préférences propres) — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-016, BP-PAR-017, BP-STU-018- **Règles métier :** Consentement/préférences vérifiés avant envoi SMS/email/push ; journal d'envoi conservé ; aucune notification hors consentement.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || user_id | UUID | Oui | FK destinataire || channel | text | Oui | email/sms/push/in_app || template_code | text | Oui | Modèle || status | text | Oui | pending/sent/failed || consent_checked_at | timestamptz | Oui | Contrôle de consentement |
 #### 17.2.36 transport_lines
