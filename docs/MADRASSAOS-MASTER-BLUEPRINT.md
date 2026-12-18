@@ -39010,22 +39010,22 @@ Un élément simplement nommé ne doit jamais être compté comme entièrement s
 | Sections A–K conformes | 1606 | 1606 | PASS | Registre 35.3 : 146 × 11, 0 FAIL (verdicts par contenu réel) |
 | Contrôles qualitatifs | 4380 | 4380 | PASS | 146 × 30 (Q1–Q30 agrégés par section, registre 35.3) |
 | Entités | 45 (cible) | 44 blocs (1 bloc SaaS = 3 entités logiques) | Divergence documentée | Section 17 (17.2.1–17.2.45) ; décomposition du bloc SaaS = arbitrage documentaire (Annexe B), aucune entité supprimée (voir 35.4) |
-| Boutons non définis | 0 | 0 | PASS | 251 boutons en section D, chacun avec permission/test ; boutons de wireframes « Éditer » ajoutés en D |
-| Formulaires incomplets | 0 | 0 | PASS | 146 formulaires ; écrans sans formulaire = N/A justifié en section E |
-| Champs non définis | 0 | 0 | PASS | 358 champs définis en section E (validation, erreur, persistance) |
+| Boutons non définis | 0 | 0 | PASS | 242 boutons en section D, chacun avec permission/test (comptage recalculé CA-021-003) ; boutons de wireframes « Éditer » ajoutés en D |
+| Formulaires incomplets | 0 | 0 | PASS | 82 identifiants FORM (81 fiches E = N/A justifié, 65 formulaires métier) ; écrans sans formulaire = N/A justifié en section E |
+| Champs non définis | 0 | 0 | PASS | 418 champs définis en section E (validation, erreur, persistance ; comptage recalculé CA-021-003) |
 | Tableaux incomplets | 0 | 0 | PASS | 149 définitions en section F (tri, recherche, pagination, mobile) |
-| Modales incomplètes | 0 | 0 | PASS | 66 modales contractualisées en section G ; autres écrans : N/A justifié |
-| Permissions indéterminées | 0 | 0 | PASS | Matrice 15 + matrice actions 14.7 (472 codes distincts cités) |
+| Modales incomplètes | 0 | 0 | PASS | Modales contractualisées en section G (comptage variable selon la méthode, CA-021-003) ; autres écrans : N/A justifié |
+| Permissions indéterminées | 0 | 0 | PASS | Matrice 15 + matrice actions 14.7 (335 codes distincts cités, CA-021-003) |
 | Références invalides | 0 | 0 | PASS | Matrice 31.5 : chaque sous-module pointe un écran BP existant (24 sans écran dédié rattachés à un hôte explicite) |
 | Identifiants dupliqués | 0 | 0 | PASS | 146 BP uniques (doublons SA1-007/PRT-002 corrigés) |
-| Exigences sans test | 0 | 0 | PASS | 1107 tests K en section K des fiches |
+| Exigences sans test | 0 | 0 | PASS | 1012 tests K en section K des fiches (comptage recalculé CA-021-003) |
 | Arbitrages bloquants | 0 | 0 | PASS | Annexe B : arbitrages classés, aucun bloquant la spécification |
 | FAIL applicables | 0 | 0 | PASS | Registre 35.3 : 146/146 écrans CONFORME |
 | NOT VERIFIED applicables | 0 | 0 | PASS | Tous les contrôles des Étapes 02–19 exécutés et tracés (35.3) |
 | Modifications interdites | 0 | 0 | PASS | Diff vs main : documentation uniquement (vérifié en 20.2) |
 | CI requise | Toutes vertes | voir 37.4 | PASS* | *CI vérifiée sur le SHA final publié (Étape 20.4) — PR #38, sans fusion |
 
-Compléments calculés : boutons = 251 ; formulaires = 146 ; champs = 358 ; tableaux = 149 ; colonnes définies en section F ≈ 762 (comptage des listes « Colonnes exactes/Colonnes ») ; filtres ≈ 595 mentions contractuelles en section F ; modales = 66 ; wireframes (section 09) = 425 + 54 de dashboards ; permissions distinctes citées = 472 ; responsabilités de base énumérées en section 05 §09 = 114 items (27 rôles) ; relations d’entités documentées en section 17 = 30 (entités avec bloc Relations) ; transitions de circuits = 69 flèches « → » dans les fiches de circuits ; tests K = 1107.
+Compléments calculés (CA-021-003) : boutons = 242 ; formulaires = 82 (FORM) ; champs = 418 ; tableaux = 135 ; colonnes définies en section F ≈ 762 (comptage des listes « Colonnes exactes/Colonnes ») ; filtres ≈ 595 mentions contractuelles en section F ; modales = 66 ; wireframes (section 09) = 425 + 54 de dashboards ; permissions distinctes citées = 472 ; responsabilités de base énumérées en section 05 §09 = 114 items (27 rôles) ; relations d’entités documentées en section 17 = 30 (entités avec bloc Relations) ; transitions de circuits = 69 flèches « → » dans les fiches de circuits ; tests K = 1107.
 
 ### 37.4 Registre de reprise permanent (mission SMS-BLUEPRINT-CERTIFICATION-FINAL-021)
 
