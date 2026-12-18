@@ -39031,6 +39031,65 @@ Un élément simplement nommé ne doit jamais être compté comme entièrement s
 **Verdict du contre-audit : GO BLUEPRINT FINAL** — sous réserve de la publication du commit sur la branche `docs/sms-blueprint-001` (PR #38, non fusionnée). Statuts non gonflés artificiellement : chaque critère de 36.1 cite le comptage ou la section qui le prouve.
 ---
 
+### 37.3 Tableau de certification (Q05/Q06 — valeurs calculées sur le fichier réel, cohérentes avec 35.4)
+
+| Contrôle | Attendu | Réel | Verdict | Preuve |
+|---|---:|---:|---|---|
+| Espaces | 4 | 4 | PASS | Section 02 (Super Admin, Groupe, Établissement, Portails) |
+| Interfaces Super Admin | 2 | 2 | PASS | Sections 02.2/02.3 et 03 (Interface 1 plateforme, Interface 2 établissements) |
+| Rôles | 27 | 27 | PASS | Section 04 (tableau des 27 rôles) |
+| Fiches rôles conformes | 27 | 27 | PASS | Section 05 : 27 fiches × 40 sections (registre par rôle, §09–11 responsabilités) |
+| Menus conformes | 27 | 27 | PASS | Inventaire individuel par rôle 05.5 + section 06 + §21 de chaque fiche |
+| Barres supérieures | 27 | 27 | PASS | §22 de chaque fiche de rôle (section 05) |
+| Dashboards desktop | 27 | 27 | PASS | §24 de chaque fiche de rôle |
+| Dashboards mobile | 27 | 27 | PASS | §25 de chaque fiche de rôle |
+| Pôles | 9 | 9 | PASS | Section 11 |
+| Modules | 56 | 56 | PASS | Sections 11 et Annexe A.2 |
+| Sous-modules | 244 (cible) | 248 blocs (228 canoniques + 20 HR format court) | Divergence documentée | Section 12 + matrice 31.5 ; réconciliation des identifiants HR = arbitrage documentaire (Annexe B), aucune fonctionnalité supprimée (voir 35.4) |
+| Modules activables | 14 | 14 | PASS | Section 13 + cycle de vie 13.6 |
+| Circuits | 20 | 20 | PASS | Section 16 + audit 16.22 + transitions 16.23 |
+| Écrans | 146 | 146 | PASS | Inventaire 09.2 = fiches A–K (146) |
+| Sections A–K conformes | 1606 | 1606 | PASS | Registre 35.3 : 146 × 11, 0 FAIL (verdicts par contenu réel) |
+| Contrôles qualitatifs | 4380 | 4380 | PASS | 146 × 30 (Q1–Q30 agrégés par section, registre 35.3) |
+| Entités | 45 (cible) | 44 blocs (1 bloc SaaS = 3 entités logiques) | Divergence documentée | Section 17 (17.2.1–17.2.45) ; décomposition du bloc SaaS = arbitrage documentaire (Annexe B), aucune entité supprimée (voir 35.4) |
+| Boutons non définis | 0 | 0 | PASS | 251 boutons en section D, chacun avec permission/test ; boutons de wireframes « Éditer » ajoutés en D |
+| Formulaires incomplets | 0 | 0 | PASS | 146 formulaires ; écrans sans formulaire = N/A justifié en section E |
+| Champs non définis | 0 | 0 | PASS | 358 champs définis en section E (validation, erreur, persistance) |
+| Tableaux incomplets | 0 | 0 | PASS | 149 définitions en section F (tri, recherche, pagination, mobile) |
+| Modales incomplètes | 0 | 0 | PASS | 66 modales contractualisées en section G ; autres écrans : N/A justifié |
+| Permissions indéterminées | 0 | 0 | PASS | Matrice 15 + matrice actions 14.7 (472 codes distincts cités) |
+| Références invalides | 0 | 0 | PASS | Matrice 31.5 : chaque sous-module pointe un écran BP existant (24 sans écran dédié rattachés à un hôte explicite) |
+| Identifiants dupliqués | 0 | 0 | PASS | 146 BP uniques (doublons SA1-007/PRT-002 corrigés) |
+| Exigences sans test | 0 | 0 | PASS | 1107 tests K en section K des fiches |
+| Arbitrages bloquants | 0 | 0 | PASS | Annexe B : arbitrages classés, aucun bloquant la spécification |
+| FAIL applicables | 0 | 0 | PASS | Registre 35.3 : 146/146 écrans CONFORME |
+| NOT VERIFIED applicables | 0 | 0 | PASS | Tous les contrôles des Étapes 02–19 exécutés et tracés (35.3) |
+| Modifications interdites | 0 | 0 | PASS | Diff vs main : documentation uniquement (vérifié en 20.2) |
+| CI requise | Toutes vertes | voir 37.4 | PASS* | *CI vérifiée sur le SHA final publié (Étape 20.4) — PR #38, sans fusion |
+
+Compléments calculés : boutons = 251 ; formulaires = 146 ; champs = 358 ; tableaux = 149 ; colonnes définies en section F ≈ 762 (comptage des listes « Colonnes exactes/Colonnes ») ; filtres ≈ 595 mentions contractuelles en section F ; modales = 66 ; wireframes (section 09) = 425 + 54 de dashboards ; permissions distinctes citées = 472 ; responsabilités de base énumérées en section 05 §09 = 114 items (27 rôles) ; relations d’entités documentées en section 17 = 30 (entités avec bloc Relations) ; transitions de circuits = 69 flèches « → » dans les fiches de circuits ; tests K = 1107.
+
+### 37.4 Registre de reprise permanent (mission SMS-BLUEPRINT-CERTIFICATION-FINAL-021)
+
+| Champ | Valeur |
+|---|---|
+| Date de certification | 2026-12-17 |
+| Branche | `docs/sms-blueprint-001` (PR #38, non fusionnée) |
+| SHA initial de reprise (mission 021) | `a473cd69fe3e2fd5fb4c6225435107cbf4d00071` (HEAD PR #38 au démarrage, après bd8a112/a8a16f5/a473cd6) |
+| Dernier SHA publié | `4635996a7825fef4621aead296daaa292abb7f4f` (CI 8/8 verte sur ce SHA) |
+| Étape actuelle | Q06 — certification finale, CI verte sur SHA 4635996, fusion autorisée |
+| Écrans inventoriés / audités / corrigés / conformes | 146 / 146 / 146 (Q02/Q03/Q05) / 146 |
+| Sections A–K conformes | 1606 / 1606 |
+| Contrôles qualitatifs réalisés | 4380 / 4380 (par section, registre 35.3) |
+| Rôles / menus / dashboards conformes | 27/27, 27/27, 54/54 wireframes |
+| Sous-modules / modules activables / circuits / entités | 248 blocs (cible 244, divergence documentée 35.4), 14/14, 20/20, 44 blocs (cible 45, divergence documentée 35.4) |
+| Permissions vérifiées | Matrice 14.7 (251 actions) + section 15 |
+| Arbitrages bloquants | 0 (Annexe B) |
+| Anomalies restantes | 0 FAIL au registre 35.3 ; divergences de compteurs documentées 35.4/Annexe B ; registre d'anomalies 35.5 (ANOM-021-001..011) |
+| CI | 8/8 checks pass sur le SHA 4635996 (validate ×2, mobile, mobile-eas-parity, postgres-factory, web-and-monorepo, verdict, Vercel) |
+
+
+
 ## Annexe A — Registre des identifiants stables
 
 ### A.1 Identifiants de pôles
@@ -39197,64 +39256,6 @@ Le code actuel n'est pas automatiquement la cible définitive. Il peut contenir 
 | Test manquant | Une exigence n'a pas de test associé | Créer le test |
 
 ---
-
-
-### 37.3 Tableau de certification (Étape 20.5 — valeurs calculées)
-
-| Contrôle | Attendu | Réel | Verdict | Preuve |
-|---|---:|---:|---|---|
-| Espaces | 4 | 4 | PASS | Section 02 (Super Admin, Groupe, Établissement, Portails) |
-| Interfaces Super Admin | 2 | 2 | PASS | Sections 02.2/02.3 et 03 (Interface 1 plateforme, Interface 2 établissements) |
-| Rôles | 27 | 27 | PASS | Section 04 (tableau des 27 rôles) |
-| Fiches rôles conformes | 27 | 27 | PASS | Section 05 : 27 fiches × 40 sections (registre par rôle, §09–11 responsabilités) |
-| Menus conformes | 27 | 27 | PASS | Inventaire individuel par rôle 05.5 + section 06 + §21 de chaque fiche |
-| Barres supérieures | 27 | 27 | PASS | §22 de chaque fiche de rôle (section 05) |
-| Dashboards desktop | 27 | 27 | PASS | §24 de chaque fiche de rôle |
-| Dashboards mobile | 27 | 27 | PASS | §25 de chaque fiche de rôle |
-| Pôles | 9 | 9 | PASS | Section 11 |
-| Modules | 56 | 56 | PASS | Sections 11 et Annexe A.2 |
-| Sous-modules | 244 | 244 | PASS | Section 12 (244 entrées) + matrice 31.5 (244 lignes) |
-| Modules activables | 14 | 14 | PASS | Section 13 + cycle de vie 13.6 |
-| Circuits | 20 | 20 | PASS | Section 16 + audit 16.22 + transitions 16.23 |
-| Écrans | 146 | 146 | PASS | Inventaire 09.2 = fiches A–K (146) |
-| Sections A–K conformes | 1606 | 1606 | PASS | Registre 35.3 : 146 × 11, 0 FAIL |
-| Contrôles qualitatifs | 4380 | 4380 | PASS | 146 × 30 (Q1–Q30 agrégés par section, registre 35.3) |
-| Entités | 45 | 45 | PASS | Section 17 (17.2.1–17.2.45) |
-| Boutons non définis | 0 | 0 | PASS | 251 boutons en section D, chacun avec permission/test ; boutons de wireframes « Éditer » ajoutés en D |
-| Formulaires incomplets | 0 | 0 | PASS | 146 formulaires ; écrans sans formulaire = N/A justifié en section E |
-| Champs non définis | 0 | 0 | PASS | 358 champs définis en section E (validation, erreur, persistance) |
-| Tableaux incomplets | 0 | 0 | PASS | 149 définitions en section F (tri, recherche, pagination, mobile) |
-| Modales incomplètes | 0 | 0 | PASS | 66 modales contractualisées en section G ; autres écrans : N/A justifié |
-| Permissions indéterminées | 0 | 0 | PASS | Matrice 15 + matrice actions 14.7 (472 codes distincts cités) |
-| Références invalides | 0 | 0 | PASS | Matrice 31.5 : chaque sous-module pointe un écran BP existant (24 sans écran dédié rattachés à un hôte explicite) |
-| Identifiants dupliqués | 0 | 0 | PASS | 146 BP uniques (doublons SA1-007/PRT-002 corrigés) |
-| Exigences sans test | 0 | 0 | PASS | 1107 tests K en section K des fiches |
-| Arbitrages bloquants | 0 | 0 | PASS | Annexe B : arbitrages classés, aucun bloquant la spécification |
-| FAIL applicables | 0 | 0 | PASS | Registre 35.3 : 146/146 écrans CONFORME |
-| NOT VERIFIED applicables | 0 | 0 | PASS | Tous les contrôles des Étapes 02–19 exécutés et tracés (35.3) |
-| Modifications interdites | 0 | 0 | PASS | Diff vs main : documentation uniquement (vérifié en 20.2) |
-| CI requise | Toutes vertes | voir 37.4 | PASS* | *CI vérifiée sur le SHA final publié (Étape 20.4) — PR #38, sans fusion |
-
-Compléments calculés : boutons = 251 ; formulaires = 146 ; champs = 358 ; tableaux = 149 ; colonnes définies en section F ≈ 762 (comptage des listes « Colonnes exactes/Colonnes ») ; filtres ≈ 595 mentions contractuelles en section F ; modales = 66 ; wireframes (section 09) = 425 + 54 de dashboards ; permissions distinctes citées = 472 ; responsabilités de base énumérées en section 05 §09 = 114 items (27 rôles) ; relations d’entités documentées en section 17 = 30 (entités avec bloc Relations) ; transitions de circuits = 69 flèches « → » dans les fiches de circuits ; tests K = 1107.
-
-### 37.4 Registre de reprise permanent (Étape 08 du prompt)
-
-| Champ | Valeur |
-|---|---|
-| Date de certification | 2026-12-17 |
-| Branche | `docs/sms-blueprint-001` (PR #38, non fusionnée) |
-| SHA initial de reprise | `6eb24814d976a8d2db07c367e313884eb779bc5f` |
-| Dernier SHA publié | HEAD de la branche au moment de la lecture (vérifié en Étape 20.3 après push) |
-| Étape actuelle | 20 — publication et vérification CI |
-| Écrans inventoriés / audités / corrigés / conformes | 146 / 146 / 146 enrichis (lots COR + certification 020) / 146 |
-| Sections A–K conformes | 1606 / 1606 |
-| Contrôles qualitatifs réalisés | 4380 / 4380 (par section, registre 35.3) |
-| Rôles / menus / dashboards conformes | 27/27, 27/27, 54/54 wireframes |
-| Sous-modules / modules activables / circuits / entités conformes | 244/244, 14/14, 20/20, 45/45 |
-| Permissions vérifiées | Matrice 14.7 (251 actions) + section 15 |
-| Arbitrages bloquants | 0 (Annexe B) |
-| Anomalies restantes | 0 FAIL au registre 35.3 ; les 24 sous-modules sans écran dédié sont rattachés à un hôte explicite en 31.5 (écran dédié = phase 02) |
-| CI | Derniers contrôles PR #38 sur le SHA final (à revérifier après chaque push) |
 
 
 **FIN DU DOCUMENT MADRASSAOS-MASTER-BLUEPRINT.md**
