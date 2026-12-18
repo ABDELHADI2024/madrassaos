@@ -37670,11 +37670,162 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 **Tests d'isolation :** un employé accède à la paie d'un autre → refus RLS ; un hr d'une autre école → refus RLS.
 
 #### 17.2.41 school_documents
-- **Libellé :** Documents et pièces- **Relations :** school_id/groupe selon le document ; owner_user_id- **Cycle de vie :** brouillon → déposé → validé/archivé- **Permissions :** secretary, teacher (propres dépôts), school_admin, finance selon type — refus par défaut, RLS serveur.- **Écrans :** BP-SCH-019, BP-PRT-009, BP-PAR-014- **Règles métier :** Type, taille et virus-scan selon politique de stockage ; document validé immuable (nouvelle version) ; accès par lien signé de courte durée.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || school_id | UUID | Non | FK nullable si document groupe || owner_user_id | UUID | Oui | FK || kind | text | Oui | Type documentaire || storage_path | text | Oui | Chemin objet || status | text | Oui | draft/filed/validated/archived |
+
+**Objectif métier :** Documents et pièces ; type, taille et virus-scan selon politique de stockage ; document validé immuable ; accès par lien signé de courte durée.
+
+**Table :** `school_documents` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | school_id | UUID | Non | — | nullable si document groupe | FK → schools.id |
+| 3 | owner_user_id | UUID | Oui | — | propriétaire | FK → profiles.id |
+| 4 | kind | text | Oui | — | type documentaire | — |
+| 5 | storage_path | text | Oui | — | chemin objet | — |
+| 6 | status | text | Oui | 'draft' | enum draft/filed/validated/archived | — |
+| 7 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** school_id → schools.id (N:1, optionnel) ; owner_user_id → profiles.id (N:1). school_documents N:1 schools.
+
+**Règles d'unicité :** (school_id, kind, storage_path) unique.
+
+**Validations métier :** type, taille et virus-scan selon politique de stockage ; document validé immuable (nouvelle version) ; accès par lien signé de courte durée.
+
+**Statuts autorisés :** draft, filed, validated, archived.
+
+**Transitions autorisées :** draft→filed, filed→validated, validated→archived. **Transitions interdites :** validated→draft (document validé immuable).
+
+**Cycle de vie :** brouillon → déposé → validé/archivé.
+
+**Création et modification :** création par secretary/teacher (propres dépôts) ; validation par school_admin/finance selon type.
+
+**Archivage et suppression :** archivage ; suppression interdite si validé (nouvelle version).
+
+**Isolation établissement et groupe :** RLS par school_id (ou groupe selon le document) ; accès par lien signé.
+
+**Rôles autorisés :** secretary, teacher (propres dépôts), school_admin, finance selon type — refus par défaut.
+
+**Permissions CRUD :** read (propriétaire, school_admin, finance selon type) ; create (secretary, teacher) ; validate (school_admin, finance) ; delete (interdit si validé).
+
+**Traçabilité :** audit_logs sur create/validate/archive.
+
+**Écrans consommateurs :** BP-SCH-019 (Documents et attestations), BP-PRT-009 (Mes documents enseignant), BP-PAR-014 (Documents famille).
+
+**Circuits associés :** CIRC-13 (documents).
+
+**Tests positifs :** déposer un document (PDF ≤ 10 Mo, virus-scan OK) ; le faire valider ; y accéder par lien signé.
+
+**Tests négatifs :** déposer un fichier > 10 Mo → refus « Le document doit être un fichier valide (≤ 10 Mo) » ; modifier un document validé → refus « Document validé immuable : nouvelle version requise ».
+
+**Tests d'isolation :** un teacher accède aux documents d'une autre école → refus RLS ; accès par lien signé expiré → refus.
+
 #### 17.2.42 saas_agreements_subscriptions_invoices
-- **Libellé :** SaaS (accords, abonnements, factures, prospects)- **Relations :** school_id optionnel (prospect avant école) ; séparation stricte school_* vs saas_*- **Cycle de vie :** prospect→accord→abonnement actif→suspendu/résilié ; facture émise→payée/impayée- **Permissions :** super_admin uniquement (plateforme) ; owner école en lecture de son abonnement via l'espace prévu — refus par défaut, RLS serveur.- **Écrans :** BP-SA1-002..015- **Règles métier :** Jamais de mélange avec la finance scolaire ; montants en centimes ; numéro de facture unique ; suspension d'abonnement ≠ suppression des données école.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || school_id | UUID | Non | FK schools après création || kind | text | Oui | agreement/subscription/invoice/prospect/payment/offer || amount_cents | int | Non | ≥ 0 si financier || starts_on | date | Non | Début || ends_on | date | Non | Fin ≥ début || status | text | Oui | cycle de vie propre à chaque kind |
+
+**Objectif métier :** SaaS (accords, abonnements, factures, prospects, paiements, offres) ; séparation stricte school_* vs saas_* ; jamais de mélange avec la finance scolaire.
+
+**Table :** `saas_agreements_subscriptions_invoices` `[EXISTANT]` (entité composite ; sous-contrats saas_agreements, saas_subscriptions, saas_invoices, saas_payments, saas_prospects, saas_offers `[CIBLE]`).
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | PK | PK |
+| 2 | school_id | UUID | Non | — | FK schools après création | FK → schools.id |
+| 3 | kind | text | Oui | — | enum agreement/subscription/invoice/prospect/payment/offer | — |
+| 4 | amount_cents | int | Non | — | ≥ 0 si financier | — |
+| 5 | starts_on | date | Non | — | début | — |
+| 6 | ends_on | date | Non | — | fin ≥ début | — |
+| 7 | status | text | Oui | — | cycle de vie propre à chaque kind | — |
+| 8 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** school_id → schools.id (N:1, optionnel — prospect avant école). saas_* 1:N saas_invoices, 1:N saas_payments.
+
+**Règles d'unicité :** (kind, reference) unique ; numéro de facture unique.
+
+**Validations métier :** jamais de mélange avec la finance scolaire ; montants en centimes ; numéro de facture unique ; suspension d'abonnement ≠ suppression des données école.
+
+**Statuts autorisés :** propres à chaque kind (prospect : draft/contacted/converted/lost ; accord : draft/active/suspended/terminated ; abonnement : trial/active/suspended/expired/cancelled ; facture : issued/sent/paid/partially_paid/overdue/cancelled ; paiement : pending/validated/rejected/refunded ; offre : active/inactive).
+
+**Transitions autorisées :** selon le cycle de vie de chaque kind. **Transitions interdites :** rétrogradation (ex. facture paid→issued).
+
+**Cycle de vie :** prospect→accord→abonnement actif→suspendu/résilié ; facture émise→payée/impayée.
+
+**Création et modification :** création par super_admin uniquement (plateforme) ; owner école en lecture de son abonnement via l'espace prévu.
+
+**Archivage et suppression :** suspension d'abonnement ≠ suppression des données école ; suppression interdite si historique financier.
+
+**Isolation établissement et groupe :** RLS plateforme (super_admin) ; owner école en lecture de son propre abonnement.
+
+**Rôles autorisés :** super_admin uniquement (plateforme) ; owner école en lecture — refus par défaut.
+
+**Permissions CRUD :** read (super_admin ; owner lecture abonnement) ; create/update (super_admin) ; delete (interdit si historique).
+
+**Traçabilité :** audit_logs sur create/update/status (acteur, kind, montant).
+
+**Écrans consommateurs :** BP-SA1-002..015 (Interface 1 plateforme).
+
+**Circuits associés :** CIRC-01 (création école).
+
+**Tests positifs :** créer un prospect ; le convertir en accord ; créer un abonnement ; émettre une facture ; enregistrer un paiement.
+
+**Tests négatifs :** mélanger saas_invoices avec school_invoices → refus « Séparation stricte school_* vs saas_* » ; numéro de facture dupliqué → refus « Le numéro de facture doit être unique ».
+
+**Tests d'isolation :** un owner école accède aux abonnements d'une autre école → refus RLS ; un super_admin d'une autre plateforme → refus.
+
 #### 17.2.43 group_announcements
-- **Libellé :** Annonces de groupe- **Relations :** group_id → school_groups.id ; author_id → profiles.id- **Cycle de vie :** brouillon → publiée → archivée- **Permissions :** group_owner/director/pedagogy/administration/secretary (création selon permission), tous membres (lecture) — refus par défaut, RLS serveur.- **Écrans :** BP-GRP-003- **Règles métier :** Publication directe seulement si permission publish ; destinataires limités aux membres du groupe.| Attribut | Type | Obligatoire | Description / contraintes ||----------|------|-------------|--------------------------|| id | UUID | Oui | PK || group_id | UUID | Oui | FK || title | text | Oui | Titre || body | text | Oui | Contenu || status | text | Oui | draft/published/archived || published_at | timestamptz | Non | Publication |
+
+**Objectif métier :** Annonces de groupe ; publication directe seulement si permission publish ; destinataires limités aux membres du groupe.
+
+**Table :** `group_announcements` `[EXISTANT]`.
+
+**Attributs :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Contraintes | Clé |
+|---|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | — | PK |
+| 2 | group_id | UUID | Oui | — | NOT NULL | FK → school_groups.id |
+| 3 | title | text | Oui | — | 4-160 caractères | — |
+| 4 | body | text | Oui | — | 10-5000 caractères | — |
+| 5 | status | text | Oui | 'draft' | enum draft/published/archived | — |
+| 6 | published_at | timestamptz | Non | — | publication | — |
+| 7 | author_id | UUID | Oui | — | auteur | FK → profiles.id |
+| 8 | created_at | timestamptz | Oui | now() | — | — |
+
+**Relations et cardinalités :** group_id → school_groups.id (N:1) ; author_id → profiles.id (N:1). group_announcements N:1 school_groups.
+
+**Règles d'unicité :** (group_id, title) unique par période.
+
+**Validations métier :** publication directe seulement si permission publish ; destinataires limités aux membres du groupe.
+
+**Statuts autorisés :** draft, published, archived.
+
+**Transitions autorisées :** draft→published, published→archived. **Transitions interdites :** archived→published.
+
+**Cycle de vie :** brouillon → publiée → archivée.
+
+**Création et modification :** création par group_owner/director/pedagogy/administration/secretary (selon permission) ; publication si permission publish.
+
+**Archivage et suppression :** archivage ; suppression interdite si publiée (archivage).
+
+**Isolation établissement et groupe :** RLS par group_id ; destinataires limités aux membres du groupe.
+
+**Rôles autorisés :** group_owner/director/pedagogy/administration/secretary (création selon permission), tous membres (lecture) — refus par défaut.
+
+**Permissions CRUD :** read (membres du groupe) ; create (group_owner/director/pedagogy/administration/secretary) ; publish (selon permission publish) ; delete (interdit si publiée).
+
+**Traçabilité :** audit_logs sur create/publish/archive.
+
+**Écrans consommateurs :** BP-GRP-003 (Communication groupe).
+
+**Circuits associés :** CIRC-20 (groupe — consolidation).
+
+**Tests positifs :** créer une annonce de groupe ; la publier ; les membres du groupe la voient.
+
+**Tests négatifs :** publier sans permission publish → refus « Permissions insuffisantes » ; un membre d'un autre groupe accède → refus RLS.
+
+**Tests d'isolation :** un membre d'un autre groupe accède à l'annonce → refus RLS.
 
 #### 17.2.44 school_activities
 
