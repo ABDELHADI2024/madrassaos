@@ -2,8 +2,8 @@
 
 **Dépôt :** ABDELHADI2024/madrassaos  
 **Branche PR :** `docs/blueprint-certification-100`  
-**HEAD de contenu et d’artefacts audités :** `48b40177ef28f002fae5a8ebaaacdf7a82968f96`  
-**HEAD antérieur vérifié avant ce lot :** `ed044ecdb858c3ed1f0268e3809ed0aa5c00cde8`  
+**HEAD exact des sources analysées :** `a5203f3e22c9278bd7e5bf2e4a249a9539c956e4`  
+**HEAD précédent de la branche :** `48b40177ef28f002fae5a8ebaaacdf7a82968f96`  
 **Base `main` vérifiée :** `7dc38451e2cff584c302e979933dd869bb47fbf1`  
 **État de la PR :** ouverte, non fusionnée. Aucun changement sur `main`.  
 **Date de recalcul :** 2026-12-19
@@ -49,7 +49,7 @@ Les 27 inventaires B05 §19 couvrent désormais les 396 couples rôle-route pré
 
 ### Limites des artefacts et reproductibilité
 
-Le blueprint, le CSV B05 source et le script ont été audités dans l’espace local. Deux exécutions consécutives ont produit des fichiers B04 et B05 identiques octet par octet. Les résultats B06 et D7 restent ceux du dernier audit complet publié : les sections §12/§17/§31.5 et le code n’ont pas changé dans ce lot. Le checkout local était partiel; le JSON a donc conservé les valeurs B06/D7 de ces artefacts publiés plutôt que celles d’une exécution sans l’ensemble des migrations et routes du dépôt.
+Le blueprint, le CSV B05 source, le script et les sources nécessaires à l’audit ont été récupérés depuis le HEAD exact `a5203f3e22c9278bd7e5bf2e4a249a9539c956e4`. Les 186 fichiers SQL (170 migrations, 6 baseline, 20 live-baseline) ont été audités; le script en extrait 143 tables de migration. Pour D7, l’arbre Git récursif exact fournit les chemins des 100 fichiers `page.tsx`/`route.ts` utilisés par le contrôle d’existence. Deux exécutions complètes ont produit les cinq sorties B04/B05/B06/D7/JSON identiques octet par octet. Les CSV B06 et D7 recalculés sont identiques aux artefacts publiés. Les contenus applicatifs n’ont pas été exécutés ni évalués fonctionnellement.
 
 ## 3. Corrections de contenu apportées au blueprint (cette session)
 
@@ -157,19 +157,19 @@ fiche ; priorité de source fixée en §00.5. D8 est clos sans élargir le catal
 |---|---|
 | `node --check scripts/audit-blueprint-certification-v2.mjs` | PASS |
 | `node --test scripts/audit-blueprint-certification-v2.test.mjs` | PASS — 17/17, dont les nouveaux cas Q08/Q09 et Q13 |
-| Audit v2 sur le blueprint et CSV source disponibles | B04 et B05 générés; deux exécutions successives, fichiers B04/B05 byte-identical |
+| Audit v2 complet sur blueprint, CSV, migrations et arborescence de routes du HEAD source | PASS; B04/B05/B06/D7/JSON générés deux fois et byte-identical |
 | `node --test scripts/check-v2.mjs` | PASS — 3/3, avec les fichiers référencés récupérés depuis la branche |
 | `git diff --check` | PASS |
 | `pnpm test` | NOT RUN — le checkout local partiel ne contient pas de `package.json` ni les dépendances |
-| Audit complet avec l’ensemble migrations et pages du dépôt | NOT RUN — les sources locales n’incluent pas le dépôt complet; les valeurs B06/D7 existantes ont été préservées |
+| Sources B06/D7 | PASS — 186 fichiers SQL analysés; 100 chemins applicatifs pris dans l’arbre Git du HEAD exact; B06/D7 régénérés et identiques aux CSV publiés |
 
-Checks GitHub sur le HEAD de contenu et d’artefacts `48b40177ef28f002fae5a8ebaaacdf7a82968f96` : **PASS** — SMS PRO validation `50499230307`, Phase 1 validation `50499230298`, Web + Mobile dependency validation `50499230326`. Le check Vercel du même SHA est **success**. Ce rapport sera ajouté ensuite comme seul changement documentaire; le HEAD final de PR et ses checks sont vérifiés séparément dans la description de la PR.
+Checks GitHub sur le HEAD source analysé `a5203f3e22c9278bd7e5bf2e4a249a9539c956e4` : **PASS** — SMS PRO validation `50499712489`, Phase 1 validation `50499712446`, Web + Mobile dependency validation `50499712494`. Vercel est également **success** sur ce SHA. Les checks du HEAD final après mise à jour des métadonnées du script et du rapport sont relevés dans la description de la PR.
 
 ## 6. Limites de l'audit
 
 1. **B04 est documentaire.** Les PASS indiquent que les critères contrôlés sont explicités ou reliés à une source; ils ne prouvent pas le comportement de l’application ni l’exécution historique des tests qualitatifs §35.7.
 2. **B05 conserve 856 NOT_TESTED.** Les responsabilités, menus, conditions métier et autres détails qui n’ont pas de source canonique déterministe restent non certifiés. Les décisions D1–D4, D6, D7 et D9 sont ouvertes.
-3. **B06 et D7 n’ont pas été recalculés localement sur un checkout complet.** Les valeurs publiées ont été conservées, car ce lot n’a pas modifié les sections source B06 ni le code applicatif.
+3. **Limite de D7 :** le contrôle certifie uniquement l’existence exacte des fichiers de route dans l’arbre Git; il ne teste ni leur contenu ni leur comportement. Les 100 chemins applicatifs ont été lus dans l’arbre de `a5203f3e…`.
 4. **Pas d’écriture Supabase, migration ou changement applicatif.** Le lot porte uniquement sur le blueprint, le script d’audit, ses tests et les artefacts documentaires.
 
 ## 7. Reproduction
@@ -181,13 +181,14 @@ node --test scripts/audit-blueprint-certification-v2.test.mjs
 node scripts/audit-blueprint-certification-v2.mjs \
   docs/MADRASSAOS-MASTER-BLUEPRINT.md \
   docs/lot-05/B05-MATRICE-AUDIT-ROLES-023.csv \
-  docs/blueprint-audit-100
+  docs/blueprint-audit-100 \
+  a5203f3e22c9278bd7e5bf2e4a249a9539c956e4 2026-12-19
 node --test scripts/check-v2.mjs
 pnpm test
 git diff --check
 ```
 
-Le §2 est le résumé courant. Les lignes d’historique plus bas sont explicitement étiquetées comme anciennes. L’audit complet et le recalcul local de B06/D7 doivent être relancés depuis un clone intégral pour régénérer tous les artefacts ensemble.
+Le §2 est le résumé courant. Les lignes d’historique plus bas sont explicitement étiquetées comme anciennes. Le SHA-256 et le blob Git du blueprint sont consignés dans `audit-global.json`; le HEAD source et la date sont passés comme arguments pour garder la génération reproductible.
 
 ---
 
@@ -218,13 +219,13 @@ Le §2 est le résumé courant. Les lignes d’historique plus bas sont explicit
 
 | Fichier | Nature |
 |---|---|
-| `scripts/audit-blueprint-certification-v2.mjs` | v2.2 : Q08/Q09 rattachés aux vrais cadres UI, Q13 en-tête accentué, §19 exact |
+| `scripts/audit-blueprint-certification-v2.mjs` | v2.2 : Q08/Q09 rattachés aux vrais cadres UI, Q13 en-tête accentué, §19 exact; SHA/blob/HEAD/date dans le JSON |
 | `scripts/audit-blueprint-certification-v2.test.mjs` | 17 tests; nouveaux cas Q08/Q09/Q13 |
 | `docs/MADRASSAOS-MASTER-BLUEPRINT.md` | D5 préservé; listes §19 des 27 rôles alignées sur §09.2, D8 conservé |
 | `docs/blueprint-audit-100/B05-MATRICE-REVISEE.csv` | 1 080 lignes, nouvelles preuves §19, comptes v2.2 |
 | `docs/blueprint-audit-100/B04-4380-CONTROLES.csv` | 4 380 contrôles régénérés avec preuves Q08/Q09/Q13 |
-| `docs/blueprint-audit-100/B06-RESOLUTION.csv` | préservé; sources B06 inchangées dans ce lot |
-| `docs/blueprint-audit-100/D7-ROUTES.csv` | préservé; code applicatif inchangé dans ce lot |
+| `docs/blueprint-audit-100/B06-RESOLUTION.csv` | recalculé depuis §12/§17/§31.5 et les 186 sources SQL; identique au publié |
+| `docs/blueprint-audit-100/D7-ROUTES.csv` | recalculé depuis les 146 fiches et l’arbre Git exact; identique au publié |
 | `docs/blueprint-audit-100/audit-global.json` | date, SHA-256/blob du blueprint et compteurs B04/B05 actualisés; B06/D7 conservés du dernier audit complet |
 | `docs/SMS-BLUEPRINT-CERTIFICATION-100-RAPPORT.md` | ce rapport |
 

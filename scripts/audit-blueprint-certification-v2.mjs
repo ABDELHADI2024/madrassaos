@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Audit reproductible blueprint — SMS-BLUEPRINT-CERTIFICATION-100 (révision méthodologique v2.2)
-// Usage: node scripts/audit-blueprint-certification-v2.mjs [master] [b05csv] [outdir]
+// Usage: node scripts/audit-blueprint-certification-v2.mjs [master] [b05csv] [outdir] [source-head-sha] [audit-date]
 // Sorties: <outdir>/B05-MATRICE-REVISEE.csv, B04-4380-CONTROLES.csv, B06-RESOLUTION.csv,
 //          D7-ROUTES.csv, audit-global.json
 // Règles méthodologiques (impératives) :
@@ -141,6 +141,9 @@ if (!isMain) { /* import pour tests: aucune exécution */ } else {
   const md = fs.readFileSync(masterPath, "utf8");
   fs.mkdirSync(outDir, { recursive: true });
   const sha256 = crypto.createHash("sha256").update(md).digest("hex");
+  const masterBlobSha = crypto.createHash("sha1").update("blob " + Buffer.byteLength(md, "utf8") + "\0").update(md).digest("hex");
+  const sourceHeadSha = process.argv[5] ?? "";
+  const auditDate = process.argv[6] ?? "";
 
   // ===== Univers canoniques =====
   const roleHeads = [...md.matchAll(/^### (R\d{2}) — ([^\n]+)/gm)];
@@ -631,6 +634,9 @@ if (!isMain) { /* import pour tests: aucune exécution */ } else {
   const global = {
     methode: "v2.2 — verdicts explicites, Q08/Q09 cadres UI scoppés, Q13 en-tête accentué, B05 §19 comparaison exacte §09.2, Q28/Q29 corrigés, B06 extraction≠certification, D7 comparaison exacte",
     sha256_master: sha256,
+    master_blob_sha: masterBlobSha,
+    source_head_sha: sourceHeadSha,
+    audit_date: auditDate,
     master_lines: md.split(/\r?\n/).length,
     roles: roleHeads.length, role_codes_resolved: roleCodes.size, role04_table_rows: role04.size,
     screens_fiches: fiches.size, submodules_s12: subDefs.size, entities_s17: entities.length,
