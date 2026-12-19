@@ -67,17 +67,5 @@
       "13"
     ],
     "header_branch_mentions": "Branche documentaire :** main — mission SMS-BLUEPRINT-CERTIFICATION-100 (audit indépendant, voir docs/SMS-BLUEPRINT-CERTIFICATION-100-RAPPORT.md)\r"
-  },
-  "d8": {
-    "status": "RESOLVED_FROM_CANONICAL_CATALOG",
-    "roles": [
-      "owner",
-      "director",
-      "secretary",
-      "staff",
-      "parent",
-      "student"
-    ],
-    "source": "§09.2 authorized routes compared exactly with each role §19 inventory"
   }
 }
