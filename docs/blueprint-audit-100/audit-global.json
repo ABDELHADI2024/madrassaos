@@ -1,0 +1,53 @@
+{
+  "sha256_master": "690c80ffd1fda69fd1b1743b5e9754c9cde289bad181e99999012b0f21e311de",
+  "master_lines": 40353,
+  "roles": 27,
+  "role_codes_resolved": 27,
+  "screens_fiches": 146,
+  "submodules_s12": 244,
+  "entities_s17": 45,
+  "circuits_circ_ids": 20,
+  "b05": {
+    "total": 1080,
+    "PASS": 1003,
+    "FAIL": 0,
+    "NOT TESTED": 77
+  },
+  "b04": {
+    "controles": 4380,
+    "pass_documentaire": 4308,
+    "not_tested": 72,
+    "rows_35_3": 146,
+    "distinct_35_3": 146,
+    "code_routes": 100
+  },
+  "b06": {
+    "rows": 244,
+    "rolesResolved": 220,
+    "rolesADecider": 24,
+    "permsResolved": 244,
+    "permsADecider": 0,
+    "dataResolved": 228,
+    "dataPartial": 16,
+    "circuitResolved": 243,
+    "circuitADecider": 1
+  },
+  "coherence": {
+    "duplicate_headings": [],
+    "parcours_numbers_found": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "header_branch_mentions": "Branche documentaire :** main — mission SMS-BLUEPRINT-CERTIFICATION-100 (audit indépendant, voir docs/SMS-BLUEPRINT-CERTIFICATION-100-RAPPORT.md)\r"
+  }
+}
