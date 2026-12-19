@@ -1,0 +1,127 @@
+// Tests unitaires des contrôles Q28/Q29 (cas limites exigés par la mission).
+// Exécution: node --test scripts/audit-blueprint-certification-v2.test.mjs
+import test from "node:test";
+import assert from "node:assert/strict";
+import { checkQ28, checkQ29, parseCsv } from "./audit-blueprint-certification-v2.mjs";
+
+const fiches = new Set(["BP-GRP-001", "BP-PAR-002"]);
+const circuitIds = new Set(["CIRC-01", "CIRC-16"]);
+const entityNames = new Set(["students", "school_invoices", "grades"]);
+const migrationTables = new Set(["hr_employees", "students"]);
+const entityIndex = new Map([["students", "17.2.7"], ["school_invoices", "17.2.9"], ["grades", "17.2.24"]]);
+
+// ---------- Q28 : références internes ----------
+test("Q28 — aucune référence et aucune justification => NOT_TESTED (jamais PASS)", () => {
+  const r = checkQ28({ secA: "- Point de sortie : déconnexion.", secH: "", fiches, circuitIds });
+  assert.equal(r.verdict, "NOT_TESTED");
+});
+
+test("Q28 — aucune référence avec justification explicite => NON_APPLICABLE", () => {
+  const r = checkQ28({ secA: "", secH: "Aucune destination externe : cet écran est une page finale.", fiches, circuitIds });
+  assert.equal(r.verdict, "NON_APPLICABLE");
+  assert.match(r.evidence, /justification/i);
+});
+
+test("Q28 — une référence valide => PASS_DOCUMENTAIRE", () => {
+  const r = checkQ28({ secA: "", secH: "| Tableaux/liste → action de ligne → détail ou modale | ID | — | Détail/modale ou refus |", fiches, circuitIds });
+  // pas de BP dans cet exemple; ajouter une référence valide explicite
+  const r2 = checkQ28({ secA: "Voir BP-PAR-002.", secH: "", fiches, circuitIds });
+  assert.equal(r2.verdict, "PASS_DOCUMENTAIRE");
+  assert.match(r2.evidence, /BP-PAR-002/);
+  assert.ok(["NOT_TESTED", "NON_APPLICABLE"].includes(r.verdict));
+});
+
+test("Q28 — une référence inconnue => FAIL", () => {
+  const r = checkQ28({ secA: "Voir BP-INCONNU-999.", secH: "", fiches, circuitIds });
+  assert.equal(r.verdict, "FAIL");
+  assert.match(r.evidence, /BP-INCONNU-999/);
+});
+
+test("Q28 — plusieurs références dont une seule inconnue => FAIL (toutes vérifiées)", () => {
+  const r = checkQ28({ secA: "Voir BP-GRP-001 et BP-PAR-002 et CIRC-99.", secH: "", fiches, circuitIds });
+  assert.equal(r.verdict, "FAIL");
+  assert.match(r.evidence, /CIRC-99/);
+});
+
+test("Q28 — références valides BP + CIRC => PASS_DOCUMENTAIRE", () => {
+  const r = checkQ28({ secA: "Voir BP-GRP-001.", secH: "Circuit CIRC-16.", fiches, circuitIds });
+  assert.equal(r.verdict, "PASS_DOCUMENTAIRE");
+  assert.match(r.evidence, /BP-GRP-001/);
+  assert.match(r.evidence, /CIRC-16/);
+});
+
+// ---------- Q29 : tables et contrats §17 ----------
+test("Q29 — aucune table avec justification => NON_APPLICABLE", () => {
+  const r = checkQ29({ secA: "Sources : aucune table consultée.", secC: "", secF: "", secJ: "", entityNames, migrationTables });
+  assert.equal(r.verdict, "NON_APPLICABLE");
+});
+
+test("Q29 — aucune table sans justification => NOT_TESTED", () => {
+  const r = checkQ29({ secA: "- Objectif : écran de navigation.", secC: "Composition libre.", secF: "", secJ: "", entityNames, migrationTables });
+  assert.equal(r.verdict, "NOT_TESTED");
+});
+
+test("Q29 — une table valide mappée et documentée §J => PASS_DOCUMENTAIRE", () => {
+  const r = checkQ29({
+    secA: "Sources : Tables `students`, `grades`.",
+    secC: "Liste des `students`.",
+    secF: "Tableau `students`.",
+    secJ: "Sources métier : students, grades.",
+    entityNames, migrationTables, entityIndex,
+  });
+  assert.equal(r.verdict, "PASS_DOCUMENTAIRE");
+  assert.match(r.evidence, /students/);
+  assert.match(r.evidence, /17\.2\.7/);
+});
+
+test("Q29 — plusieurs tables dont une seule avec contrat §17 => NOT_TESTED", () => {
+  const r = checkQ29({
+    secA: "Sources : Tables `students`, `table_inconnue_a`.",
+    secC: "", secF: "",
+    secJ: "Sources métier : students, table_inconnue_a.",
+    entityNames, migrationTables, entityIndex,
+  });
+  assert.equal(r.verdict, "NOT_TESTED");
+  assert.match(r.evidence, /table_inconnue_a/);
+});
+
+test("Q29 — table présente dans les migrations mais sans contrat §17 => NOT_TESTED (cas D2 hr_employees)", () => {
+  const r = checkQ29({
+    secA: "Sources : Tables `hr_employees`.",
+    secC: "", secF: "",
+    secJ: "Sources métier : hr_employees.",
+    entityNames, migrationTables, entityIndex,
+  });
+  assert.equal(r.verdict, "NOT_TESTED");
+  assert.match(r.evidence, /hr_employees/);
+});
+
+test("Q29 — table mappée §17 mais non documentée dans §J => NOT_TESTED", () => {
+  const r = checkQ29({
+    secA: "Sources : Tables `students`.",
+    secC: "Liste `students`.",
+    secF: "",
+    secJ: "Aucune mention de la table ici.",
+    entityNames, migrationTables, entityIndex,
+  });
+  assert.equal(r.verdict, "NOT_TESTED");
+  assert.match(r.evidence, /non documentée/i);
+});
+
+test("Q29 — table mentionnée sans relation documentée (§J vide de la table) => NOT_TESTED", () => {
+  const r = checkQ29({
+    secA: "Sources : Tables `grades`.",
+    secC: "", secF: "",
+    secJ: "Périmètre : école uniquement.",
+    entityNames, migrationTables, entityIndex,
+  });
+  assert.equal(r.verdict, "NOT_TESTED");
+});
+
+// ---------- parseCsv (support) ----------
+test("parseCsv — quotes, virgules internes, lignes vides", () => {
+  const rows = parseCsv('a,b\n"1","x,y"\n');
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].a, "1");
+  assert.equal(rows[0].b, "x,y");
+});

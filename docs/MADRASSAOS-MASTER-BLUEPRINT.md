@@ -1323,7 +1323,7 @@ Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_l
 **19 Inventaire exhaustif des pages :** `/group`, `/group/admissions`, `/group/communication`, `/group/finance`, `/group/hr`, `/group/pedagogy`, `/group/policies`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Dashboard groupe, table des établissements, gestion des dérogations, création d'annonces, exports.
-Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/admissions), BP-GRP-003 (/group/communication), BP-GRP-004 (/group/finance), BP-GRP-005 (/group/hr), BP-GRP-006 (/group/pedagogy), BP-GRP-007 (/group/policies), BP-GRP-008 (/group/members), BP-GRP-009 (/group/links), BP-GRP-010 (/group/audit), BP-GRP-011 (/group/export).
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/admissions), BP-GRP-003 (/group/communication), BP-GRP-004 (/group/finance), BP-GRP-005 (/group/hr), BP-GRP-006 (/group/pedagogy), BP-GRP-007 (/group/policies), BP-GRP-009 (/group/links), BP-GRP-011 (/group/export).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord groupe, Admissions, Finance, Pédagogie, Ressources humaines, Communication, Politiques communes & Dérogations.
 
@@ -1459,7 +1459,7 @@ Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_l
 **19 Inventaire exhaustif des pages :** `/group`, `/group/pedagogy`, `/group/communication`, `/group/policies`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Dashboard groupe, indicateurs pédagogiques, gestion des dérogations pédagogiques, création d'annonces, lecture des politiques.
-Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/admissions), BP-GRP-003 (/group/communication), BP-GRP-004 (/group/finance), BP-GRP-005 (/group/hr), BP-GRP-006 (/group/pedagogy), BP-GRP-007 (/group/policies), BP-GRP-008 (/group/members), BP-GRP-009 (/group/links), BP-GRP-010 (/group/audit), BP-GRP-011 (/group/export).
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/admissions), BP-GRP-003 (/group/communication), BP-GRP-006 (/group/pedagogy), BP-GRP-007 (/group/policies), BP-GRP-011 (/group/export).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord groupe, Pédagogie, Communication, Politiques communes (lecture).
 
@@ -1595,7 +1595,7 @@ Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_l
 **19 Inventaire exhaustif des pages :** `/group`, `/group/finance`, `/group/policies`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Dashboard groupe, indicateurs financiers, validation des écritures, gestion des dérogations financières, lecture des politiques.
-Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/admissions), BP-GRP-003 (/group/communication), BP-GRP-004 (/group/finance), BP-GRP-005 (/group/hr), BP-GRP-006 (/group/pedagogy), BP-GRP-007 (/group/policies), BP-GRP-008 (/group/members), BP-GRP-009 (/group/links), BP-GRP-010 (/group/audit), BP-GRP-011 (/group/export).
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-004 (/group/finance), BP-GRP-007 (/group/policies), BP-GRP-011 (/group/export).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord groupe, Finance, Politiques communes (lecture).
 
@@ -1726,7 +1726,7 @@ Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/a
 **19 Inventaire exhaustif des pages :** `/group`, `/group/admissions`, `/group/hr`, `/group/communication`, `/group/policies`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Dashboard groupe, table des admissions, données RH, création d'annonces, lecture des politiques.
-Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/admissions), BP-GRP-003 (/group/communication), BP-GRP-004 (/group/finance), BP-GRP-005 (/group/hr), BP-GRP-006 (/group/pedagogy), BP-GRP-007 (/group/policies), BP-GRP-008 (/group/members), BP-GRP-009 (/group/links), BP-GRP-010 (/group/audit), BP-GRP-011 (/group/export).
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/admissions), BP-GRP-003 (/group/communication), BP-GRP-005 (/group/hr), BP-GRP-007 (/group/policies), BP-GRP-011 (/group/export).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord groupe, Admissions, Ressources humaines, Communication, Politiques communes (lecture).
 
@@ -1862,7 +1862,7 @@ Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_l
 **19 Inventaire exhaustif des pages :** `/group`, `/group/audit` (lecture seule sur tous les domaines).
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Dashboard groupe, journal d'audit, export d'audit, lecture des politiques.
-Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/admissions), BP-GRP-003 (/group/communication), BP-GRP-004 (/group/finance), BP-GRP-005 (/group/hr), BP-GRP-006 (/group/pedagogy), BP-GRP-007 (/group/policies), BP-GRP-008 (/group/members), BP-GRP-009 (/group/links), BP-GRP-010 (/group/audit), BP-GRP-011 (/group/export).
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/admissions), BP-GRP-003 (/group/communication), BP-GRP-004 (/group/finance), BP-GRP-005 (/group/hr), BP-GRP-006 (/group/pedagogy), BP-GRP-007 (/group/policies), BP-GRP-009 (/group/links), BP-GRP-010 (/group/audit), BP-GRP-011 (/group/export).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord groupe, Audit, Politiques communes (lecture).
 
@@ -1991,7 +1991,7 @@ Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/a
 **19 Inventaire exhaustif des pages :** `/group`, `/group/admissions`, `/group/communication`, `/group/policies`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Dashboard groupe, table des admissions, gestion des rattachements, création d'annonces, lecture des politiques.
-Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/admissions), BP-GRP-003 (/group/communication), BP-GRP-004 (/group/finance), BP-GRP-005 (/group/hr), BP-GRP-006 (/group/pedagogy), BP-GRP-007 (/group/policies), BP-GRP-008 (/group/members), BP-GRP-009 (/group/links), BP-GRP-010 (/group/audit), BP-GRP-011 (/group/export).
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/admissions), BP-GRP-003 (/group/communication), BP-GRP-007 (/group/policies), BP-GRP-011 (/group/export).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord groupe, Admissions, Communication, Politiques communes (lecture).
 
@@ -2520,7 +2520,7 @@ Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-SCH-011 (/school/
 **19 Inventaire exhaustif des pages :** `/school/finance/fees`, `/school/finance/invoices`, `/school/finance/payments`, `/school/finance/cash`, `/school/finance/expenses`, `/school/finance/budgets`, `/school/finance/accounting`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Tarifs, factures, paiements, caisses, dépenses, budgets, comptabilité.
-Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-020 : modales BP-SCH-020-MODAL-001 ; BP-SCH-021 (/school/finance/invoices) : panneau §G de la fiche ; BP-SCH-022 (/school/finance/payments) : panneau §G de la fiche ; BP-SCH-023 (/school/finance/cash) : aucun sous-écran/modal (§G N/A justifié) ; BP-SCH-024 (/school/finance/expenses) : panneau §G de la fiche ; BP-SCH-025 (/school/finance/budgets) : panneau §G de la fiche ; BP-SCH-026 (/school/finance/accounting) : aucun sous-écran/modal (§G N/A justifié).
+Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-021 (/school/finance/invoices) : panneau §G de la fiche ; BP-SCH-022 (/school/finance/payments) : panneau §G de la fiche ; BP-SCH-023 (/school/finance/cash) : aucun sous-écran/modal (§G N/A justifié) ; BP-SCH-024 (/school/finance/expenses) : panneau §G de la fiche ; BP-SCH-025 (/school/finance/budgets) : panneau §G de la fiche ; BP-SCH-026 (/school/finance/accounting) : aucun sous-écran/modal (§G N/A justifié)..
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Tarifs, Factures, Paiements, Caisses, Dépenses, Budgets, Comptabilité.
 
@@ -3255,7 +3255,7 @@ Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-SCH-015 (/school/
 **19 Inventaire exhaustif des pages :** `/school/attendance`, `/school/discipline`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Appel de présence, absences et retards, justificatifs, alertes, incidents de discipline, sanctions.
-Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-012 (/school/attendance) : panneau §G de la fiche ; BP-SCH-018 (/school/discipline) : panneau §G de la fiche.
+Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-012 (/school/attendance) : panneau §G de la fiche ; BP-SCH-018 (/school/discipline) : panneau §G de la fiche..
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Présences, Discipline.
 
@@ -3373,7 +3373,7 @@ Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-012 (/school
 **19 Inventaire exhaustif des pages :** `/school/attendance`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Appel de présence, signalement d'incidents, liste des absences.
-Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-012 (/school/attendance) : panneau §G de la fiche.
+Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-012 (/school/attendance) : panneau §G de la fiche..
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Présences.
 
@@ -3614,7 +3614,7 @@ Entités des écrans §19 (fiches §J) : audit_logs (§17), v4_school_responsibi
 **19 Inventaire exhaustif des pages :** `/school/workspace`, `/school/tasks`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Workspace, tâches, documents, workflows.
-Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-059 (/school/workspace) : panneau §G de la fiche ; BP-SCH-058 (/school/tasks) : panneau §G de la fiche.
+Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-059 (/school/workspace) : panneau §G de la fiche.
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Workspace, Tâches.
 
@@ -3732,7 +3732,7 @@ Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-059 (/school
 **19 Inventaire exhaustif des pages :** `/school/logistics/transport`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Lignes et arrêts, affectation élèves, chauffeurs et véhicules, pointage montée-descente, incidents de trajet.
-Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-054 (/school/logistics/transport) : aucun sous-écran/modal (§G N/A justifié).
+Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-054 (/school/logistics/transport) : aucun sous-écran/modal (§G N/A justifié)..
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Transport, Lignes, Arrêts, Élèves, Chauffeurs, Véhicules, Incidents.
 
@@ -3854,7 +3854,7 @@ Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-054 (/school
 **19 Inventaire exhaustif des pages :** `/school/logistics/canteen`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Menus et régimes, réservations de repas, pointage de consommation, facturation cantine.
-Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-050 (/school/logistics/canteen) : aucun sous-écran/modal (§G N/A justifié).
+Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-050 (/school/logistics/canteen) : aucun sous-écran/modal (§G N/A justifié)..
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Cantine, Menus, Réservations, Consommation, Facturation.
 
@@ -3975,7 +3975,7 @@ Entités des écrans §19 (fiches §J) : audit_logs (§17), library_loans (§17)
 **19 Inventaire exhaustif des pages :** `/school/logistics/library`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Catalogue et exemplaires, prêts et retours, codes-barres, réservations et relances.
-Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-053 (/school/logistics/library) : aucun sous-écran/modal (§G N/A justifié).
+Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-053 (/school/logistics/library) : aucun sous-écran/modal (§G N/A justifié)..
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Bibliothèque, Catalogue, Prêts, Réservations.
 
@@ -4095,7 +4095,7 @@ Entités des écrans §19 (fiches §J) : audit_logs (§17), health_records_pai (
 **19 Inventaire exhaustif des pages :** `/school/logistics/infirmary`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Contacts d'urgence, passages et soins, plans d'accueil individualisés, stock de médicaments, habilitations sanitaires.
-Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-052 (/school/logistics/infirmary) : panneau §G de la fiche.
+Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-052 (/school/logistics/infirmary) : panneau §G de la fiche..
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Infirmerie, Urgences, Soins, PAI, Médicaments.
 

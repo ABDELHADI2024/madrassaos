@@ -1,147 +1,147 @@
-screen_id,route_blueprint,en_09_2,en_fiche_s10,en_s12,en_31_5,code_exact,statut
-BP-SA1-004,/platform/agreements,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA1-005,/platform/agreements/[id],True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA1-007,/platform/subscriptions/[id],True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA1-008,/platform/invoices,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA1-002,/platform/prospects,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA1-003,/platform/prospects/[id],True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-GRP-001,/group,True,True,False,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-GRP-002,/group/admissions,True,True,False,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-GRP-003,/group/communication,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-GRP-004,/group/finance,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-GRP-005,/group/hr,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-GRP-006,/group/pedagogy,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-GRP-007,/group/policies,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-GRP-008,/group/members,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-GRP-009,/group/links,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-GRP-010,/group/audit,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-GRP-011,/group/export,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SCH-001,/school/dashboard,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-002,/school/academics/classes,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-003,/school/academics/subjects,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SA1-001,/platform,True,True,False,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SA1-006,/platform/subscriptions,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA1-010,/platform/payments,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA1-011,/platform/plans,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA1-012,/platform/plans/[id],True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA1-013,/platform/support,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA1-014,/platform/support/[id],True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA1-015,/platform/settings,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA2-001,/platform/schools,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SA2-002,/platform/schools/[id],True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SA2-003,/platform/schools/[id]?tab=overview,True,True,False,False,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA2-004,/platform/schools/[id]?tab=owner,True,True,False,False,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA2-005,/platform/schools/[id]?tab=opening,True,True,False,False,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA2-006,/platform/schools/[id]?tab=modules,True,True,False,False,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA2-007,/platform/schools/[id]?tab=billing,True,True,False,False,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA2-008,/platform/schools/[id]?tab=support,True,True,False,False,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA2-009,/platform/schools/create,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA2-010,/platform/schools/create/wizard,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA2-011,/platform/schools/[id]/invite,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA2-012,/platform/schools/[id]/modules,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SCH-004,/school/academics/programs,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-005,/school/academics/evaluations,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-006,/school/academics/exams,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-007,/school/academics/timetable,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-008,/school/academics/years,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-009,/school/academics/competencies,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-010,/school/admissions,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-011,/school/admissions/enrollments,True,True,False,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-012,/school/attendance,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-013,/school/catalog,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-014,/school/communication,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-015,/school/communication/messages,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-016,/school/communication/notifications,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-017,/school/communication/tasks,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-018,/school/discipline,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-019,/school/documents,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-020,/school/finance/fees,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-021,/school/finance/invoices,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-022,/school/finance/payments,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-023,/school/finance/cash,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-024,/school/finance/expenses,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-025,/school/finance/budgets,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-026,/school/finance/accounting,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-027,/school/governance,True,True,False,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-028,/school/governance/approvals,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-029,/school/governance/audit,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-030,/school/governance/delegations,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-031,/school/governance/features,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-032,/school/governance/memberships,True,True,False,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-033,/school/governance/org,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-034,/school/governance/permissions,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-035,/school/governance/privacy,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-036,/school/governance/roles,True,True,False,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-037,/school/governance/security,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-038,/school/governance/workflows,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-039,/school/grades,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-040,/school/homework,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-041,/school/hr,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-042,/school/hr/career,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-043,/school/hr/employees,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-044,/school/hr/leaves,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-045,/school/hr/payroll,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-046,/school/hr/qualifications,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-047,/school/hr/recruitment,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-048,/school/logistics,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-049,/school/logistics/activities,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-050,/school/logistics/canteen,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-051,/school/logistics/facilities,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-052,/school/logistics/infirmary,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-053,/school/logistics/library,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-054,/school/logistics/transport,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-055,/school/massar,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-056,/school/settings/branding,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-057,/school/students,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-058,/school/tasks,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-059,/school/workspace,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-SCH-060,/school/year-transition,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-PRT-001,/portal/teacher,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-PRT-002,/portal/teacher/agenda,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-PRT-003,/portal/teacher/timetable,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-PRT-004,/portal/teacher/attendance,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-PRT-005,/portal/teacher/homework,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-PRT-006,/portal/teacher/grades,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-PRT-007,/portal/teacher/messages,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-PRT-008,/portal/teacher/resources,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-PRT-009,/portal/teacher/documents,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-PRT-010,/portal/teacher/profile,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-PAR-001,/portal/parent,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-PAR-002,/portal/parent/children,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-PAR-019,/portal/parent/timetable,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-PAR-003,/portal/parent/resources,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-PAR-004,/portal/parent/homework,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-PAR-005,/portal/parent/grades,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-PAR-006,/portal/parent/bulletins,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-PAR-007,/portal/parent/attendance,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-PAR-008,/portal/parent/discipline,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-PAR-009,/portal/parent/finance,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-PAR-010,/portal/parent/authorizations,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-PAR-011,/portal/parent/transport,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-PAR-012,/portal/parent/cantine,True,True,False,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-PAR-013,/portal/parent/health,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-PAR-014,/portal/parent/documents,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-PAR-015,/portal/parent/messages,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-PAR-016,/portal/parent/calendar,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-PAR-017,/portal/parent/notifications,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-PAR-018,/portal/parent/profile,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-STU-001,/portal/student,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-STU-002,/portal/student/subjects,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-STU-003,/portal/student/timetable,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-STU-004,/portal/student/resources,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-STU-005,/portal/student/homework,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-STU-006,/portal/student/assignments,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-STU-007,/portal/student/evaluations,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-STU-008,/portal/student/grades,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-STU-009,/portal/student/bulletins,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-STU-010,/portal/student/attendance,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-STU-011,/portal/student/discipline,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-STU-012,/portal/student/library,True,True,True,True,True,DEFINIE_BLUEPRINT+CODE_PRESENT
-BP-STU-013,/portal/student/transport,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-STU-014,/portal/student/canteen,True,True,False,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-STU-015,/portal/student/requests,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-STU-016,/portal/student/messages,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-STU-017,/portal/student/calendar,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-STU-018,/portal/student/notifications,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-STU-019,/portal/student/profile,True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
-BP-SA1-009,/platform/invoices/[id],True,True,True,True,False,DEFINIE_BLUEPRINT+CODE_ABSENT_CIBLE_DEV
+screen_id,titre,route_blueprint,dans_09_2,dans_fiche_s10,code_page_exacte,fichier_code,statut,methode
+"BP-GRP-001","Tableau de bord groupe (détaillé)","/group","OUI","OUI","OUI","apps/web/src/app/group/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-GRP-002","Admissions groupe (détaillé)","/group/admissions","OUI","OUI","OUI","apps/web/src/app/group/admissions/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-GRP-003","Communication groupe (détaillé)","/group/communication","OUI","OUI","OUI","apps/web/src/app/group/communication/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-GRP-004","Finance groupe (détaillé)","/group/finance","OUI","OUI","OUI","apps/web/src/app/group/finance/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-GRP-005","RH groupe (détaillé)","/group/hr","OUI","OUI","OUI","apps/web/src/app/group/hr/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-GRP-006","Pédagogie groupe (détaillé)","/group/pedagogy","OUI","OUI","OUI","apps/web/src/app/group/pedagogy/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-GRP-007","Politiques communes (détaillé)","/group/policies","OUI","OUI","OUI","apps/web/src/app/group/policies/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-GRP-008","Gestion mandats (détaillé)","/group/members","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-GRP-009","Rattachements écoles (détaillé)","/group/links","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-GRP-010","Journal d'audit groupe (détaillé)","/group/audit","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-GRP-011","Export CSV groupe (détaillé)","/group/export","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PAR-001","Tableau de bord parent (détaillé)","/portal/parent","OUI","OUI","OUI","apps/web/src/app/portal/parent/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PAR-002","Mes enfants (détaillé)","/portal/parent/children","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PAR-003","Cours et ressources (détaillé)","/portal/parent/resources","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PAR-004","Devoirs de l'enfant (détaillé)","/portal/parent/homework","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PAR-005","Notes et résultats (détaillé)","/portal/parent/grades","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PAR-006","Bulletins scolaires (détaillé)","/portal/parent/bulletins","OUI","OUI","OUI","apps/web/src/app/portal/parent/bulletins/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PAR-007","Absences et retards (détaillé)","/portal/parent/attendance","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PAR-008","Discipline enfant (détaillé)","/portal/parent/discipline","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PAR-009","Finance et factures famille (détaillé)","/portal/parent/finance","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PAR-010","Autorisations parentales (détaillé)","/portal/parent/authorizations","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PAR-011","Transport scolaire enfant (détaillé)","/portal/parent/transport","OUI","OUI","OUI","apps/web/src/app/portal/parent/transport/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PAR-012","Cantine enfant (détaillé)","/portal/parent/cantine","OUI","OUI","OUI","apps/web/src/app/portal/parent/cantine/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PAR-013","Santé scolaire enfant (détaillé)","/portal/parent/health","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PAR-014","Documents famille (détaillé)","/portal/parent/documents","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PAR-015","Messagerie parent (détaillé)","/portal/parent/messages","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PAR-016","Agenda et événements (détaillé)","/portal/parent/calendar","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PAR-017","Notifications parent (détaillé)","/portal/parent/notifications","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PAR-018","Mon profil parent (détaillé)","/portal/parent/profile","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PAR-019","Emploi du temps enfant (détaillé)","/portal/parent/timetable","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PRT-001","Tableau de bord enseignant (détaillé)","/portal/teacher","OUI","OUI","OUI","apps/web/src/app/portal/teacher/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PRT-002","Mes classes (détaillé)","/portal/teacher/agenda","OUI","OUI","OUI","apps/web/src/app/portal/teacher/agenda/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PRT-003","Emploi du temps enseignant (détaillé)","/portal/teacher/timetable","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PRT-004","Appel et présences (détaillé)","/portal/teacher/attendance","OUI","OUI","OUI","apps/web/src/app/portal/teacher/attendance/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PRT-005","Devoirs et contenus (détaillé)","/portal/teacher/homework","OUI","OUI","OUI","apps/web/src/app/portal/teacher/homework/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PRT-006","Évaluations et notes (détaillé)","/portal/teacher/grades","OUI","OUI","OUI","apps/web/src/app/portal/teacher/grades/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PRT-007","Messagerie enseignant (détaillé)","/portal/teacher/messages","OUI","OUI","OUI","apps/web/src/app/portal/teacher/messages/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PRT-008","Cahier de texte (détaillé)","/portal/teacher/resources","OUI","OUI","OUI","apps/web/src/app/portal/teacher/resources/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PRT-009","Mes documents enseignant (détaillé)","/portal/teacher/documents","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-PRT-010","Mon profil enseignant (détaillé)","/portal/teacher/profile","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA1-001","Tableau de bord SaaS (détaillé)","/platform","OUI","OUI","OUI","apps/web/src/app/platform/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA1-002","Liste des prospects (détaillé)","/platform/prospects","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA1-003","Fiche prospect (détaillé)","/platform/prospects/[id]","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA1-004","Liste des accords commerciaux (détaillé)","/platform/agreements","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA1-005","Fiche accord (détaillé)","/platform/agreements/[id]","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA1-006","Liste des abonnements (détaillé)","/platform/subscriptions","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA1-007","Fiche abonnement (détaillé)","/platform/subscriptions/[id]","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA1-008","Liste des factures SaaS (détaillé)","/platform/invoices","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA1-009","Fiche facture SaaS (détaillé)","/platform/invoices/[id]","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA1-010","Liste des encaissements SaaS (détaillé)","/platform/payments","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA1-011","Catalogue des offres (détaillé)","/platform/plans","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA1-012","Fiche offre (détaillé)","/platform/plans/[id]","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA1-013","Tickets support (détaillé)","/platform/support","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA1-014","Fiche ticket (détaillé)","/platform/support/[id]","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA1-015","Paramètres plateforme (détaillé)","/platform/settings","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA2-001","Liste des établissements (détaillé)","/platform/schools","OUI","OUI","OUI","apps/web/src/app/platform/schools/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA2-002","Fiche établissement (détaillé)","/platform/schools/[id]","OUI","OUI","OUI","apps/web/src/app/platform/schools/[id]/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA2-003","Onglet Vue d'ensemble (détaillé)","/platform/schools/[id]?tab=overview","OUI","OUI","OUI","apps/web/src/app/platform/schools/[id]/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA2-004","Onglet Propriétaire et accès (détaillé)","/platform/schools/[id]?tab=owner","OUI","OUI","OUI","apps/web/src/app/platform/schools/[id]/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA2-005","Onglet Préparation et ouverture (détaillé)","/platform/schools/[id]?tab=opening","OUI","OUI","OUI","apps/web/src/app/platform/schools/[id]/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA2-006","Onglet Modules (détaillé)","/platform/schools/[id]?tab=modules","OUI","OUI","OUI","apps/web/src/app/platform/schools/[id]/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA2-007","Onglet Abonnement et factures (détaillé)","/platform/schools/[id]?tab=billing","OUI","OUI","OUI","apps/web/src/app/platform/schools/[id]/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA2-008","Onglet Support et historique (détaillé)","/platform/schools/[id]?tab=support","OUI","OUI","OUI","apps/web/src/app/platform/schools/[id]/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA2-009","Créer une école (détaillé)","/platform/schools/create","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA2-010","Assistant création école (détaillé)","/platform/schools/create/wizard","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA2-011","Invitation propriétaire (détaillé)","/platform/schools/[id]/invite","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SA2-012","Gestion modules (détaillé)","/platform/schools/[id]/modules","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-001","Tableau de bord établissement (détaillé)","/school/dashboard","OUI","OUI","OUI","apps/web/src/app/school/dashboard/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-002","Classes (détaillé)","/school/academics/classes","OUI","OUI","OUI","apps/web/src/app/school/academics/classes/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-003","Matières (détaillé)","/school/academics/subjects","OUI","OUI","OUI","apps/web/src/app/school/academics/subjects/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-004","Programmes scolaires (détaillé)","/school/academics/programs","OUI","OUI","OUI","apps/web/src/app/school/academics/programs/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-005","Évaluations (détaillé)","/school/academics/evaluations","OUI","OUI","OUI","apps/web/src/app/school/academics/evaluations/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-006","Examens (détaillé)","/school/academics/exams","OUI","OUI","OUI","apps/web/src/app/school/academics/exams/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-007","Emplois du temps (détaillé)","/school/academics/timetable","OUI","OUI","OUI","apps/web/src/app/school/academics/timetable/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-008","Années scolaires (détaillé)","/school/academics/years","OUI","OUI","OUI","apps/web/src/app/school/academics/years/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-009","Compétences (détaillé)","/school/academics/competencies","OUI","OUI","OUI","apps/web/src/app/school/academics/competencies/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-010","Admissions (détaillé)","/school/admissions","OUI","OUI","OUI","apps/web/src/app/school/admissions/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-011","Réinscriptions (détaillé)","/school/admissions/enrollments","OUI","OUI","OUI","apps/web/src/app/school/admissions/enrollments/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-012","Présences et absences (détaillé)","/school/attendance","OUI","OUI","OUI","apps/web/src/app/school/attendance/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-013","Catalogue des services et articles (détaillé)","/school/catalog","OUI","OUI","OUI","apps/web/src/app/school/catalog/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-014","Communication et annonces (détaillé)","/school/communication","OUI","OUI","OUI","apps/web/src/app/school/communication/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-015","Messagerie interne (détaillé)","/school/communication/messages","OUI","OUI","OUI","apps/web/src/app/school/communication/messages/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-016","Centre de notifications (détaillé)","/school/communication/notifications","OUI","OUI","OUI","apps/web/src/app/school/communication/notifications/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-017","Tâches de communication (détaillé)","/school/communication/tasks","OUI","OUI","OUI","apps/web/src/app/school/communication/tasks/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-018","Discipline et vie scolaire (détaillé)","/school/discipline","OUI","OUI","OUI","apps/web/src/app/school/discipline/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-019","Documents et attestations (détaillé)","/school/documents","OUI","OUI","OUI","apps/web/src/app/school/documents/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-020","Tarifs et frais scolaires (détaillé)","/school/finance/fees","OUI","OUI","OUI","apps/web/src/app/school/finance/fees/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-021","Factures scolaires (détaillé)","/school/finance/invoices","OUI","OUI","OUI","apps/web/src/app/school/finance/invoices/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-022","Paiements et encaissements (détaillé)","/school/finance/payments","OUI","OUI","OUI","apps/web/src/app/school/finance/payments/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-023","Caisses (détaillé)","/school/finance/cash","OUI","OUI","OUI","apps/web/src/app/school/finance/cash/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-024","Dépenses (détaillé)","/school/finance/expenses","OUI","OUI","OUI","apps/web/src/app/school/finance/expenses/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-025","Budgets (détaillé)","/school/finance/budgets","OUI","OUI","OUI","apps/web/src/app/school/finance/budgets/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-026","Comptabilité générale (détaillé)","/school/finance/accounting","OUI","OUI","OUI","apps/web/src/app/school/finance/accounting/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-027","Gouvernance (détaillé)","/school/governance","OUI","OUI","OUI","apps/web/src/app/school/governance/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-028","Approbations (détaillé)","/school/governance/approvals","OUI","OUI","OUI","apps/web/src/app/school/governance/approvals/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-029","Audit établissement (détaillé)","/school/governance/audit","OUI","OUI","OUI","apps/web/src/app/school/governance/audit/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-030","Délégations (détaillé)","/school/governance/delegations","OUI","OUI","OUI","apps/web/src/app/school/governance/delegations/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-031","Fonctionnalités (Modules actifs) (détaillé)","/school/governance/features","OUI","OUI","OUI","apps/web/src/app/school/governance/features/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-032","Membres (détaillé)","/school/governance/memberships","OUI","OUI","OUI","apps/web/src/app/school/governance/memberships/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-033","Organisation (détaillé)","/school/governance/org","OUI","OUI","OUI","apps/web/src/app/school/governance/org/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-034","Permissions et attribution des responsabilités (détaillé)","/school/governance/permissions","OUI","OUI","OUI","apps/web/src/app/school/governance/permissions/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-035","Privacy et confidentialité (détaillé)","/school/governance/privacy","OUI","OUI","OUI","apps/web/src/app/school/governance/privacy/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-036","Rôles de l'établissement (détaillé)","/school/governance/roles","OUI","OUI","OUI","apps/web/src/app/school/governance/roles/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-037","Sécurité (détaillé)","/school/governance/security","OUI","OUI","OUI","apps/web/src/app/school/governance/security/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-038","Workflows de validation (détaillé)","/school/governance/workflows","OUI","OUI","OUI","apps/web/src/app/school/governance/workflows/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-039","Notes et bulletins (détaillé)","/school/grades","OUI","OUI","OUI","apps/web/src/app/school/grades/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-040","Devoirs (détaillé)","/school/homework","OUI","OUI","OUI","apps/web/src/app/school/homework/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-041","Tableau de bord RH (détaillé)","/school/hr","OUI","OUI","OUI","apps/web/src/app/school/hr/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-042","Carrière et évolutions (détaillé)","/school/hr/career","OUI","OUI","OUI","apps/web/src/app/school/hr/career/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-043","Dossiers du personnel (détaillé)","/school/hr/employees","OUI","OUI","OUI","apps/web/src/app/school/hr/employees/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-044","Congés et absences RH (détaillé)","/school/hr/leaves","OUI","OUI","OUI","apps/web/src/app/school/hr/leaves/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-045","Paie du personnel (détaillé)","/school/hr/payroll","OUI","OUI","OUI","apps/web/src/app/school/hr/payroll/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-046","Qualifications et diplômes (détaillé)","/school/hr/qualifications","OUI","OUI","OUI","apps/web/src/app/school/hr/qualifications/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-047","Recrutement (détaillé)","/school/hr/recruitment","OUI","OUI","OUI","apps/web/src/app/school/hr/recruitment/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-048","Logistique et équipements (détaillé)","/school/logistics","OUI","OUI","OUI","apps/web/src/app/school/logistics/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-049","Activités parascolaires (détaillé)","/school/logistics/activities","OUI","OUI","OUI","apps/web/src/app/school/logistics/activities/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-050","Cantine scolaire (détaillé)","/school/logistics/canteen","OUI","OUI","OUI","apps/web/src/app/school/logistics/canteen/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-051","Installations et salles (détaillé)","/school/logistics/facilities","OUI","OUI","OUI","apps/web/src/app/school/logistics/facilities/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-052","Infirmerie et santé scolaire (détaillé)","/school/logistics/infirmary","OUI","OUI","OUI","apps/web/src/app/school/logistics/infirmary/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-053","Bibliothèque et CDI (détaillé)","/school/logistics/library","OUI","OUI","OUI","apps/web/src/app/school/logistics/library/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-054","Transport scolaire (détaillé)","/school/logistics/transport","OUI","OUI","OUI","apps/web/src/app/school/logistics/transport/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-055","Import/Export Massar (détaillé)","/school/massar","OUI","OUI","OUI","apps/web/src/app/school/massar/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-056","Identité visuelle (Branding) (détaillé)","/school/settings/branding","OUI","OUI","OUI","apps/web/src/app/school/settings/branding/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-057","Élèves (détaillé)","/school/students","OUI","OUI","OUI","apps/web/src/app/school/students/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-058","Tâches de l'établissement (détaillé)","/school/tasks","OUI","OUI","OUI","apps/web/src/app/school/tasks/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-059","Espace de travail (Workspace) (détaillé)","/school/workspace","OUI","OUI","OUI","apps/web/src/app/school/workspace/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-SCH-060","Rentrée et passage d'année (détaillé)","/school/year-transition","OUI","OUI","OUI","apps/web/src/app/school/year-transition/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-STU-001","Tableau de bord élève (détaillé)","/portal/student","OUI","OUI","OUI","apps/web/src/app/portal/student/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-STU-002","Mes matières (détaillé)","/portal/student/subjects","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-STU-003","Emploi du temps élève (détaillé)","/portal/student/timetable","OUI","OUI","OUI","apps/web/src/app/portal/student/timetable/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-STU-004","Cours et ressources élève (détaillé)","/portal/student/resources","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-STU-005","Cahier de texte élève (détaillé)","/portal/student/homework","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-STU-006","Devoirs élève (détaillé)","/portal/student/assignments","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-STU-007","Évaluations élève (détaillé)","/portal/student/evaluations","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-STU-008","Notes et résultats élève (détaillé)","/portal/student/grades","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-STU-009","Bulletins élève (détaillé)","/portal/student/bulletins","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-STU-010","Assiduité élève (détaillé)","/portal/student/attendance","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-STU-011","Discipline élève (détaillé)","/portal/student/discipline","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-STU-012","Bibliothèque élève (détaillé)","/portal/student/library","OUI","OUI","OUI","apps/web/src/app/portal/student/library/page.tsx","ROUTE_DEFINIE_CODE_PRESENT","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-STU-013","Transport élève (détaillé)","/portal/student/transport","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-STU-014","Cantine élève (détaillé)","/portal/student/canteen","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-STU-015","Mes demandes élève (détaillé)","/portal/student/requests","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-STU-016","Messagerie élève (détaillé)","/portal/student/messages","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-STU-017","Agenda élève (détaillé)","/portal/student/calendar","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-STU-018","Notifications élève (détaillé)","/portal/student/notifications","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
+"BP-STU-019","Mon profil élève (détaillé)","/portal/student/profile","OUI","OUI","NON","","CIBLE_DEV_ROUTE_DEFINIE","méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)"
