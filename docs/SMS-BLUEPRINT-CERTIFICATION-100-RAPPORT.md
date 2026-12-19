@@ -83,23 +83,14 @@ Aucune n'a été inventée. Pour chacune : emplacement, manque, options étayée
   dédiées en phase 02 nommant les rôles (report de la permission).
 - **Question unique :** pour chaque famille, quels rôles R01–R27 sont initiateur/lecteur/modificateur/validateur ?
 
-### D2 — Table RH : `school_hr_employees` vs `hr_employees` vs contrat §17.2.40
-- **Vérification en lecture seule (cette session, aucune écriture en base) :**
-  - Migrations : `public.hr_employees` créée en `20261129171117_v3_03_attendance_finance_logistics_docs.sql`
-    (l.226), référencée par lot12 (`20261207000012/13`). **Aucune occurrence** de `school_hr_employees`
-    ni de `hr_employees_contracts_leaves` dans `supabase/`.
-  - Supabase DEV (REST, clé anon, `GET ?limit=1`) : `school_hr_employees` → 404 PGRST205 (absente) ;
-    `hr_employees_contracts_leaves` → 404 PGRST205 (absente) ; `hr_employees` → 401/42501 « permission
-    denied » (**table présente**, RLS/grants actifs — la 401 prouve l'existence et le refus anon, **pas**
-    la structure complète de la table).
-- **Limite explicite :** la 401 confirme l'existence de `hr_employees` et le blocage anon, mais ne
-  disclose ni colonnes ni structure ; la structure lue provient des migrations SQL, pas de la base live.
-- **Constat :** la table physique réelle est `hr_employees` ; `hr_employees_contracts_leaves` (§17.2.40)
-  est un **nom de contrat fonctionnel regroupé** ; `school_hr_employees` (§12, 16 sous-modules HR) ne
-  correspond à aucun objet des sources. Les migrations nomment aussi `hr_contracts`, `hr_leaves`.
-- **Options :** (a) alias §12 → `hr_employees_contracts_leaves`/`hr_employees` (une entité RH) ;
-  (b) contrat §17 dédié distinct.
-- **Question unique :** `school_hr_employees` désigne-t-il la même entité que `hr_employees` (§17.2.40) ?
+### D2 — Entité RH : `school_hr_employees`, `hr_employees` et §17.2.40
+- **Sources relues :** §12 et §31.5 citent `school_hr_employees`; §17.2.40 nomme `hr_employees_contracts_leaves` comme table composite `[EXISTANT]` et décrit des champs et relations vers `hr_employees`, `hr_contracts`, `hr_leaves` et `hr_payroll`.
+- **Schémas SQL :** les 186 fichiers migrations/baselines contiennent `CREATE TABLE` pour `hr_employees`, `hr_contracts` et `hr_leaves`; aucune table ou vue `school_hr_employees` ou `hr_employees_contracts_leaves` n’est définie dans ces sources. La migration crée notamment `hr_employees` avec une FK `school_id`, et `hr_contracts`/`hr_leaves` avec `employee_id` vers `hr_employees`.
+- **Contradiction restante :** §17.2.40 marque l’entité composite `[EXISTANT]`, mais les sources SQL montrent des tables normalisées distinctes et ne déclarent pas l’entité composite. Elles ne prouvent pas si le nom composite désigne un regroupement fonctionnel ou une table/view manquante.
+- **Options appuyées :** (a) préciser que §17.2.40 est un regroupement métier des tables physiques et rattacher `school_hr_employees` à `hr_employees`; (b) corriger §17.2.40 et §12 pour documenter séparément les tables physiques; (c) conserver `school_hr_employees` comme entité distincte seulement si son schéma est fourni.
+- **Risque :** un mauvais rattachement rendrait incohérents le contrat de données et les liens rôle/RLS.
+- **Question propriétaire :** `school_hr_employees` désigne-t-elle `hr_employees` (avec §17.2.40 comme regroupement métier des tables RH), ou une entité séparée ?
+- **Supabase :** aucune connexion ni écriture n’a été nécessaire dans cette reprise; analyse SQL documentaire uniquement.
 
 ### D3 — Circuit « Rentrée (N+1) » sans identifiant
 - **Emplacement :** §12 PED-ADM-05 « Circuit : Rentrée (N+1) » ; §31.5 idem ; §16 ne définit que
