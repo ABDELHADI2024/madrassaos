@@ -2,7 +2,7 @@
 // Exécution: node --test scripts/audit-blueprint-certification-v2.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { checkQ28, checkQ29, checkWireframe, checkButtonTable, parseCsv } from "./audit-blueprint-certification-v2.mjs";
+import { checkQ28, checkQ29, checkWireframe, checkButtonTable, checkPermissionOutcomeTable, checkSemanticField, checkSubscreenReferences, parseCsv } from "./audit-blueprint-certification-v2.mjs";
 
 const fiches = new Set(["BP-GRP-001", "BP-PAR-002"]);
 const circuitIds = new Set(["CIRC-01", "CIRC-16"]);
@@ -144,4 +144,26 @@ test("Q13 — header ID/Libellé works with accented heading", () => {
   const d = "| ID | Libellé | Permission | Résultat attendu |\n|---|---|---|---|\n| D01 | Créer | x.y.write | Créé |";
   assert.equal(checkButtonTable(d).verdict, "PASS_DOCUMENTAIRE");
   assert.equal(checkButtonTable("| Nom | Action |\n|---|---|\n| D01 | Créer |").verdict, "NOT_TESTED");
+});
+
+test("Q14 — permission and outcome must contain values in an action row", () => {
+  const valid = "| ID | Permission | Résultat attendu |\n|---|---|---|\n| D01 | group.read | Écran visible |";
+  const headingsOnly = "| ID | Permission | Résultat attendu |\n|---|---|---|\n| D01 | — | — |";
+  assert.equal(checkPermissionOutcomeTable(valid).verdict, "PASS_DOCUMENTAIRE");
+  assert.equal(checkPermissionOutcomeTable(headingsOnly).verdict, "NOT_TESTED");
+});
+
+test("B04 Q02/Q03/Q06 semantic fields never PASS from length or label alone", () => {
+  for (const [label, value] of [["Nom exact", "Gestion et suivi très complet"], ["Objectif", "Permet de gérer et suivre tout le processus fonctionnel de bout en bout"], ["Prérequis", "Utilisateur connecté avec accès"]]) {
+    assert.equal(checkSemanticField(`${label} : ${value}`, label, "§A").verdict, "NOT_TESTED");
+  }
+  assert.equal(checkSemanticField("Autre : valeur", "Nom exact", "§A").verdict, "NOT_TESTED");
+});
+
+test("B05 §20 checks authorization but never infers exhaustiveness from §09.2", () => {
+  const r = checkSubscreenReferences(["BP-GRP-001"], [], []);
+  assert.equal(r.verdict, "NOT_TESTED");
+  assert.match(r.evidence, /exhaustivité/i);
+  assert.equal(checkSubscreenReferences(["BP-X"], [], ["BP-X"]).verdict, "FAIL");
+  assert.equal(checkSubscreenReferences(["BP-GRP-001"], ["/group/private"], []).verdict, "FAIL");
 });

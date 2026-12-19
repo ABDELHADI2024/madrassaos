@@ -1,5 +1,5 @@
 {
-  "methode": "v2.2 — verdicts explicites, Q08/Q09 cadres UI scoppés, Q13 en-tête accentué, B05 §19 comparaison exacte §09.2, Q28/Q29 corrigés, B06 extraction≠certification, D7 comparaison exacte",
+  "methode": "v2.3 — verdicts explicites, Q08/Q09 cadres UI scoppés, Q13 en-tête accentué, B05 §19 comparaison exacte §09.2, Q28/Q29 corrigés, B06 extraction≠certification, D7 comparaison exacte",
   "sha256_master": "feb2b2e8013663af3307043013a72e8514ae8c2c1d0d6eca45e2704ed3e45c32",
   "master_blob_sha": "75370eae09ee6d76c993f2d60a02629c6f35560a",
   "source_head_sha": "a5203f3e22c9278bd7e5bf2e4a249a9539c956e4",
@@ -25,9 +25,9 @@
   },
   "b04": {
     "controles": 4380,
-    "PASS_DOCUMENTAIRE": 3004,
+    "PASS_DOCUMENTAIRE": 1462,
     "NON_APPLICABLE": 343,
-    "NOT_TESTED": 1033,
+    "NOT_TESTED": 2575,
     "FAIL": 0,
     "rows_35_3": 146,
     "distinct_35_3": 146
