@@ -25,9 +25,9 @@
   },
   "b04": {
     "controles": 4380,
-    "PASS_DOCUMENTAIRE": 1462,
+    "PASS_DOCUMENTAIRE": 1460,
     "NON_APPLICABLE": 343,
-    "NOT_TESTED": 2575,
+    "NOT_TESTED": 2577,
     "FAIL": 0,
     "rows_35_3": 146,
     "distinct_35_3": 146
