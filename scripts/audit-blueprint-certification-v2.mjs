@@ -70,6 +70,14 @@ for (let i = 0; i < ficheHeads.length; i++) {
   fiches.set(bid, { body, S, route });
 }
 const routeSet = new Set([...screenRoutes.values()].filter(Boolean));
+// Routes de l'inventaire §09.2 (source indépendante des fiches §10, pour Q05 non circulaire)
+const invRoutes = new Set();
+{
+  const a = md.indexOf("### 09.2"), b = md.indexOf("### 09.3", a);
+  const inv = a >= 0 && b > a ? md.slice(a, b) : "";
+  for (const m of inv.matchAll(/`(\/(?:platform|group|school|portal)[^`\s]*)`/g)) invRoutes.add(m[1]);
+  for (const m of inv.matchAll(/\|\s*(\/(?:platform|group|school|portal)[^\s|]*)\s*\|/g)) invRoutes.add(m[1]);
+}
 
 // Entités §17.2
 const entities = [...md.matchAll(/^#### (17\.2\.\d+) ([a-z0-9_]+)\s*$/gm)].map(m => ({ id: m[1], name: m[2] }));
@@ -153,7 +161,7 @@ const ENTITY_FR_ALIASES = {
 };
 const screenTitleParts = new Set();
 for (const f of fiches.values()) { /* titres via en-têtes ci-dessous */ }
-for (const m of md.matchAll(/^#### BP-[A-Z0-9-]+ — ([^\n(]+)/gm)) { const t = m[1].trim(); if (t.length >= 8) screenTitleParts.add(norm(t)); }
+for (const m of md.matchAll(/^#### BP-[A-Z0-9-]+ — ([^\n(]+)/gm)) { const t = m[1].trim(); if (t.length >= 12 && !/tableau de bord/i.test(t)) screenTitleParts.add(norm(t)); }
 function hasExplicitNone(body) { return /aucun|aucune|non applicable|ne peut pas|interdit/i.test(body); }
 
 function reviewB05(row) {
@@ -218,7 +226,9 @@ function reviewB05(row) {
     const matched = [...circuitNames.entries()].filter(([,nm]) => {
       if (norm(body).includes(norm(nm))) return true;
       const sig = norm(nm).split("—").pop().trim().split(/\s+/).filter(x => x.length > 3 && !["groupe","creation"].includes(x));
-      return sig.length && sig.some(s => norm(body).includes(s));
+      if (!sig.length) return false;
+      const hits = sig.filter(s => norm(body).includes(s)).length;
+      return hits >= Math.ceil(sig.length / 2) && hits >= 1 && (sig.length === 1 || hits >= 2);
     }).map(([id]) => id);
     if (!circIds.length && !matched.length && !hasExplicitNone(body)) problems.push("aucun circuit CIRC-xx ni nom de circuit §16 cité, ni absence explicite");
     else checks.push([...new Set([...circIds, ...matched])].join(",") + " résolu(s) §16" || "absence explicite");
@@ -289,7 +299,8 @@ const Q_DEFS = [
   ["Q24","J","Entités §17 et périmètre/RLS"],["Q25","J","Permissions par action (section D)"],
   ["Q26","J","Confidentialité/PII et contrôles serveur"],
   ["Q27","K","Tests d'acceptation >=5, positifs et négatifs"],
-  ["Q28","REF","Références internes résolues (BP/CIRC/§)"],["Q29","REF","Sources rattachées §12/§17"],["Q30","REF","Traçabilité dev: route présente dans le code"],
+  ["Q28","REF","Références internes résolues (BP/CIRC/§)"],["Q29","REF","Sources rattachées §12/§17 (table mappée §17)"],
+  ["Q30","REF","Traçabilité blueprint: route définie en inventaire §09.2 (réalisation code suivie en D7)"],
 ];
 const codeRoutes = new Set();
 try {
@@ -310,7 +321,7 @@ function qVerdict(qid, secLetter, f, bid) {
     case "Q02": return /Nom (exact|métier|affiché)/i.test(S.A);
     case "Q03": return /(Objectif|Mission)/i.test(S.A) && words(S.A).length > 30;
     case "Q04": return /(Espace|Plateforme|Groupe|Établissement|Portail)/i.test(S.A);
-    case "Q05": return !!f.route && routeSet.has(f.route);
+    case "Q05": return !!f.route && (invRoutes.has(f.route) || routeSet.has(f.route) && invRoutes.size === 0);
     case "Q06": return /(Prérequis|Conditions d'accès|Authentifié|Membre actif)/i.test(S.A);
     case "Q07": return /Rôles autorisés/i.test(S.A) && /Rôles interdits/i.test(S.A);
     case "Q08": return /wireframe desktop|desktop \(/i.test(S.B) && /```/.test(S.B);
@@ -339,12 +350,13 @@ function qVerdict(qid, secLetter, f, bid) {
     }
     case "Q29": {
       const tables = [...new Set([...(S.C + S.F + S.J).matchAll(/`([a-z_][a-z0-9_]*)`/g)].map(x => x[1]))].filter(t => !t.includes("."));
-      return tables.length > 0;
+      return tables.some(t => entityNames.has(t));
     }
     case "Q30": {
+      // Critère documentaire: route définie dans l'inventaire §09.2 (source blueprint).
+      // La réalisation dans le code est une traçabilité dev séparée, portée en preuve.
       if (!f.route) return false;
-      const normR = f.route.replace(/\[([^\]]+)\]/g, "[id]");
-      return codeRoutes.has(normR);
+      return invRoutes.has(f.route);
     }
     default: return false;
   }
@@ -359,7 +371,8 @@ for (const [bid, f] of [...fiches.entries()].sort()) {
     if (qid === "Q28" || qid === "Q29" || qid === "Q30") { const tmp = { ...f }; ok = qVerdict(qid, "J", f, bid); }
     const verdict = ok ? "PASS" : "NOT TESTED";
     if (ok) b04Pass++; else b04Fail++;
-    const ev = qid === "Q30" ? "route fiche=" + f.route + " codeRoutes=" + codeRoutes.size
+    const devExact = f.route ? codeRoutes.has(f.route.replace(/\[([^\]]+)\]/g, "[id]")) : false;
+    const ev = qid === "Q30" ? "route fiche=" + f.route + " inventaire09.2=" + invRoutes.has(f.route) + " code_exact=" + devExact
       : "section " + sec + " len=" + (f.S[sec]?.length ?? 0) + " route=" + f.route;
     b04RowsOut.push([bid, qid, def, verdict, ev, "scripts/audit-blueprint-certification-v2.mjs"].map(esc).join(","));
   }
@@ -441,7 +454,7 @@ const global = {
   entities_s17: entities.length,
   circuits_circ_ids: circuitIds.size,
   b05: { total: b05.length, ...b05Counts },
-  b04: { controles: b04RowsOut.length, pass_documentaire: b04Pass, not_tested: b04Fail, rows_35_3: b04Rows35.length, distinct_35_3: new Set(b04Rows35).size, code_routes: codeRoutes.size },
+  b04: { controles: b04RowsOut.length, pass_documentaire: b04Pass, not_tested: b04Fail, rows_35_3: b04Rows35.length, distinct_35_3: new Set(b04Rows35).size, code_routes: codeRoutes.size, inventaire_09_2_routes: invRoutes.size },
   b06: { rows: b06Lines.length, ...b06Counts },
   coherence: {
     duplicate_headings: [...new Set(dupHeadings)],

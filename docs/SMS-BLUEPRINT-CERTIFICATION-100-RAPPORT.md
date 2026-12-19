@@ -296,16 +296,81 @@ permissions 244, données 228+16, circuit 243+1), CSV régénérés à l'identiq
 
 ---
 
+## Addendum 2026-12-19 — Suite D5, vérification D7, D2 lecture seule (le verdict reste NO GO)
+
+### D5 exécutée — complétion sourcée des §20 et §§17/18
+36 sections de rôles complétées **depuis les sources existantes uniquement** (§09 inventaire,
+fiches §J/§G) : entités §17 des écrans §19 ajoutées aux §§17/18 concernés ; sous-écrans
+(routes §09 sous les routes §19, ou modales §G des fiches feuilles) ajoutés aux §20.
+Aucun contenu inventé : chaque ajout cite sa source dans le texte même.
+
+### Corrections de méthode du script v2 (défauts relevés)
+- **Q05 circulaire corrigée** : la route doit désormais figurer dans l'inventaire §09.2
+  (source indépendante de la fiche §10 elle-même).
+- **Q29 resserrée** : exige au moins une table mappée à une entité §17 (avant : simple présence).
+- **Q30 séparé documentaire/dev** : critère B04 = route définie en §09.2 (documentaire) ;
+  la présence exacte dans le code est portée en preuve (`code_exact`) et traitée en D7.
+- **Circuits §§34–36** : correspondance par mots-clés significatifs majoritaires (§16),
+  plus de simple présence d'un mot.
+- **Titres d'écrans §20** : seuls les titres distinctifs (≥12 caractères, hors « Tableau de bord ») comptent.
+- **Extraction §K** : correction du bug `\Z` (fin de chaîne Python ≠ JavaScript) qui sous-notait 6 fiches dashboards.
+
+### Résultats après D5 + corrections de méthode
+| Lot | Avant | Après |
+|---|---|---|
+| B05 | 1 003 PASS / 0 FAIL / 77 NOT TESTED | **1 038 PASS / 0 FAIL / 42 NOT TESTED** |
+| B04 | 4 308 PASS doc / 72 NOT TESTED | **4 370 PASS doc / 10 NOT TESTED** (Q19×6, Q11×2, Q09×1, Q10×1) |
+| B06 | rôles 220+24, données 228+16, circuit 243+1 | inchangé (D1–D4 toujours À DÉCIDER) |
+
+Résidus B05 (42) : §38 nomenclature (17, décision D4), §§34/35/36 circuits non cités (17),
+§20 (1), §§10/21/23/33 (7). Détail par ligne dans `B05-MATRICE-REVISEE.csv` régénéré.
+
+### D7 — Vérification documentaire des routes (blueprint ≠ réalisation)
+Fichier généré : `docs/blueprint-audit-100/D7-ROUTES.csv` (146 écrans).
+
+| Catégorie | Nombre |
+|---|---:|
+| Routes définies au blueprint (inventaire §09.2 **et** fiche §10) | **146/146** |
+| … dont route exacte présente dans le code (`apps/web/src/**/page.tsx`) | 84 |
+| … dont route cible non encore développée (phase dev ultérieure) | 62 |
+
+**Distinction maintenue :** une route « définie au blueprint, absente du code » est une
+spécification **cible** légitime — elle ne bloque pas la certification documentaire et ne
+doit jamais être présentée comme implémentée. La réalisation des 62 routes relève du
+développement page par page, étape ultérieure séparée. La décision D7 résiduelle est donc
+uniquement la **confirmation propriétaire** que ces 62 routes restent des cibles de phase dev.
+
+### D2 — Vérification en lecture seule (Supabase DEV + migrations)
+Aucune écriture effectuée. Résultats :
+- **Migrations :** `public.hr_employees` créée en `20261129171117_v3_03…` (l.226), référencée
+  par lot12 (`20261207000012/13`). **Aucune occurrence** de `school_hr_employees` ni de
+  `hr_employees_contracts_leaves` dans `supabase/migrations/` ni dans le code.
+- **Supabase DEV (REST, clé anon, GET limit=1) :**
+  `school_hr_employees` → 404 PGRST205 (table absente du schéma) ;
+  `hr_employees_contracts_leaves` → 404 PGRST205 (absente comme table physique) ;
+  `hr_employees` → 401/42501 « permission denied » (**table présente**, RLS/grants actifs).
+- **Conclusion factuelle :** la table physique réelle est `hr_employees` ;
+  `hr_employees_contracts_leaves` (§17.2.40) est un nom de contrat fonctionnel regroupant
+  employés/contrats/congés ; `school_hr_employees` (§12, 16 sous-modules HR) ne correspond
+  à aucun objet des sources. **La décision D2 reste au propriétaire** (aliaser §12 vers
+  §17.2.40/`hr_employees`, ou créer un contrat dédié) — non tranchée ici.
+
+### D1, D3, D4 — inchangées
+Toujours `À DÉCIDER — PROPRIÉTAIRE`, avec sources et conséquences inchangées (§5).
+Aucune règle métier n'a été modifiée dans cette suite.
+
+---
+
 ## Verdict final
 
 **NO GO — BLUEPRINT NON CERTIFIÉ À 100 %.**
 
-77 contrôles B05 et 72 contrôles B04 restent `NOT TESTED` ; 24 rôles, 16 données, 1 circuit
-et la nomenclature des permissions (§38 vs §14.7) exigent des décisions du propriétaire
-qu'aucune source du dépôt ne tranche. Aucun élément manquant n'a été inventé. Dès que les
-décisions D1–D4 (et D6) seront prises et reportées depuis leurs sources, puis D5 complété
-par génération sourcée, l'audit v2 pourra être relancé et le verdict `BLUEPRINT 100 % —
-CERTIFIÉ` prononcé si tous les compteurs passent à zéro NOT TESTED bloquant.
+42 contrôles B05 et 10 contrôles B04 restent `NOT TESTED` (après suite D5/D7 ci-dessus) ;
+24 rôles, 16 données, 1 circuit et la nomenclature des permissions (§38 vs §14.7) exigent
+des décisions du propriétaire qu'aucune source du dépôt ne tranche. Aucun élément manquant
+n'a été inventé. Dès que les décisions D1–D4 (et D6, confirmation D7) seront prises et
+reportées depuis leurs sources, l'audit v2 pourra être relancé et le verdict
+`BLUEPRINT 100 % — CERTIFIÉ` prononcé si tous les compteurs passent à zéro NOT TESTED bloquant.
 
 *La certification du blueprint ne préjuge ni du développement des pages, ni de l'achèvement
 Supabase, ni de la recette applicative — étapes ultérieures, à mener séparément.*

@@ -1030,6 +1030,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 **19 Inventaire exhaustif des pages :** `/platform`, `/platform/schools` (voir section 03).
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Six onglets de la fiche établissement (voir section 03.2.5).
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-SA1-002 (/platform/prospects), BP-SA1-003 (/platform/prospects/[id]), BP-SA1-004 (/platform/agreements), BP-SA1-005 (/platform/agreements/[id]), BP-SA1-006 (/platform/subscriptions), BP-SA1-007 (/platform/subscriptions/[id]), BP-SA1-008 (/platform/invoices), BP-SA1-009 (/platform/invoices/[id]), BP-SA1-010 (/platform/payments), BP-SA1-011 (/platform/plans), BP-SA1-012 (/platform/plans/[id]), BP-SA1-013 (/platform/support), BP-SA1-014 (/platform/support/[id]), BP-SA1-015 (/platform/settings), BP-SA2-001 (/platform/schools), BP-SA2-002 (/platform/schools/[id]), BP-SA2-003 (/platform/schools/[id]?tab=overview), BP-SA2-004 (/platform/schools/[id]?tab=owner), BP-SA2-005 (/platform/schools/[id]?tab=opening), BP-SA2-006 (/platform/schools/[id]?tab=modules), BP-SA2-007 (/platform/schools/[id]?tab=billing), BP-SA2-008 (/platform/schools/[id]?tab=support), BP-SA2-009 (/platform/schools/create), BP-SA2-010 (/platform/schools/create/wizard), BP-SA2-011 (/platform/schools/[id]/invite), BP-SA2-012 (/platform/schools/[id]/modules).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Prospects, Accords commerciaux, Abonnements, Facturation SaaS, Encaissements, Offres et tarifs, Support, Paramètres (Interface 1) ; Tableau de bord, Établissements, Créer une école, Groupes scolaires, Modules, Utilisateurs, Rôles et autorisations, Historique, Paramètres (Interface 2).
 
@@ -1165,6 +1166,7 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 **19 Inventaire exhaustif des pages :** `/group`, `/group/admissions`, `/group/communication`, `/group/finance`, `/group/hr`, `/group/pedagogy`, `/group/policies`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Dashboard groupe, table des établissements, gestion des mandats, gestion des politiques, gestion des dérogations, gestion des rattachements, journal d'audit, export CSV.
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/admissions), BP-GRP-003 (/group/communication), BP-GRP-004 (/group/finance), BP-GRP-005 (/group/hr), BP-GRP-006 (/group/pedagogy), BP-GRP-007 (/group/policies), BP-GRP-008 (/group/members), BP-GRP-009 (/group/links), BP-GRP-010 (/group/audit), BP-GRP-011 (/group/export).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord groupe, Admissions, Finance, Pédagogie, Ressources humaines, Communication, Politiques communes & Dérogations.
 
@@ -1316,10 +1318,12 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 **17 Périmètre des données visibles :** Tous les établissements du groupe. Données consolidées (lecture).
 
 **18 Périmètre des données modifiables :** Dérogations locales, annonces (brouillon ou publié selon permission).
+Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17), conversations_messages (§17), grades (§17), hr_employees_contracts_leaves (§17), role_permissions (§17), school_invoices (§17).
 
 **19 Inventaire exhaustif des pages :** `/group`, `/group/admissions`, `/group/communication`, `/group/finance`, `/group/hr`, `/group/pedagogy`, `/group/policies`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Dashboard groupe, table des établissements, gestion des dérogations, création d'annonces, exports.
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/admissions), BP-GRP-003 (/group/communication), BP-GRP-004 (/group/finance), BP-GRP-005 (/group/hr), BP-GRP-006 (/group/pedagogy), BP-GRP-007 (/group/policies), BP-GRP-008 (/group/members), BP-GRP-009 (/group/links), BP-GRP-010 (/group/audit), BP-GRP-011 (/group/export).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord groupe, Admissions, Finance, Pédagogie, Ressources humaines, Communication, Politiques communes & Dérogations.
 
@@ -1450,10 +1454,12 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **17 Périmètre des données visibles :** Tous les établissements du groupe. Données pédagogiques consolidées (classes, matières, évaluations, présences agrégées). Sans PII individuelle d'élèves.
 
 **18 Périmètre des données modifiables :** Dérogations pédagogiques locales, annonces pédagogiques. Aucune donnée métier scolaire individuelle.
+Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17), conversations_messages (§17), grades (§17), role_permissions (§17).
 
 **19 Inventaire exhaustif des pages :** `/group`, `/group/pedagogy`, `/group/communication`, `/group/policies`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Dashboard groupe, indicateurs pédagogiques, gestion des dérogations pédagogiques, création d'annonces, lecture des politiques.
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/admissions), BP-GRP-003 (/group/communication), BP-GRP-004 (/group/finance), BP-GRP-005 (/group/hr), BP-GRP-006 (/group/pedagogy), BP-GRP-007 (/group/policies), BP-GRP-008 (/group/members), BP-GRP-009 (/group/links), BP-GRP-010 (/group/audit), BP-GRP-011 (/group/export).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord groupe, Pédagogie, Communication, Politiques communes (lecture).
 
@@ -1584,10 +1590,12 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **17 Périmètre des données visibles :** Tous les établissements du groupe. Données financières consolidées (factures, encaissements, budgets, soldes). Sans PII individuelle d'élèves.
 
 **18 Périmètre des données modifiables :** Dérogations financières locales, validation des écritures. Aucune donnée métier scolaire individuelle.
+Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17), role_permissions (§17), school_invoices (§17).
 
 **19 Inventaire exhaustif des pages :** `/group`, `/group/finance`, `/group/policies`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Dashboard groupe, indicateurs financiers, validation des écritures, gestion des dérogations financières, lecture des politiques.
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/admissions), BP-GRP-003 (/group/communication), BP-GRP-004 (/group/finance), BP-GRP-005 (/group/hr), BP-GRP-006 (/group/pedagogy), BP-GRP-007 (/group/policies), BP-GRP-008 (/group/members), BP-GRP-009 (/group/links), BP-GRP-010 (/group/audit), BP-GRP-011 (/group/export).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord groupe, Finance, Politiques communes (lecture).
 
@@ -1718,6 +1726,7 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **19 Inventaire exhaustif des pages :** `/group`, `/group/admissions`, `/group/hr`, `/group/communication`, `/group/policies`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Dashboard groupe, table des admissions, données RH, création d'annonces, lecture des politiques.
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/admissions), BP-GRP-003 (/group/communication), BP-GRP-004 (/group/finance), BP-GRP-005 (/group/hr), BP-GRP-006 (/group/pedagogy), BP-GRP-007 (/group/policies), BP-GRP-008 (/group/members), BP-GRP-009 (/group/links), BP-GRP-010 (/group/audit), BP-GRP-011 (/group/export).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord groupe, Admissions, Ressources humaines, Communication, Politiques communes (lecture).
 
@@ -1848,10 +1857,12 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **17 Périmètre des données visibles :** Tous les établissements du groupe. Toutes les données d'audit (lecture seule sur tous les domaines).
 
 **18 Périmètre des données modifiables :** Aucune (lecture seule).
+Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17), school_documents (§17).
 
 **19 Inventaire exhaustif des pages :** `/group`, `/group/audit` (lecture seule sur tous les domaines).
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Dashboard groupe, journal d'audit, export d'audit, lecture des politiques.
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/admissions), BP-GRP-003 (/group/communication), BP-GRP-004 (/group/finance), BP-GRP-005 (/group/hr), BP-GRP-006 (/group/pedagogy), BP-GRP-007 (/group/policies), BP-GRP-008 (/group/members), BP-GRP-009 (/group/links), BP-GRP-010 (/group/audit), BP-GRP-011 (/group/export).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord groupe, Audit, Politiques communes (lecture).
 
@@ -1980,6 +1991,7 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **19 Inventaire exhaustif des pages :** `/group`, `/group/admissions`, `/group/communication`, `/group/policies`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Dashboard groupe, table des admissions, gestion des rattachements, création d'annonces, lecture des politiques.
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/admissions), BP-GRP-003 (/group/communication), BP-GRP-004 (/group/finance), BP-GRP-005 (/group/hr), BP-GRP-006 (/group/pedagogy), BP-GRP-007 (/group/policies), BP-GRP-008 (/group/members), BP-GRP-009 (/group/links), BP-GRP-010 (/group/audit), BP-GRP-011 (/group/export).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord groupe, Admissions, Communication, Politiques communes (lecture).
 
@@ -2109,10 +2121,12 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **17 Périmètre des données visibles :** Toutes les données de l'établissement (élèves, personnel, finances, pédagogie, etc.).
 
 **18 Périmètre des données modifiables :** Toutes les données de l'établissement.
+Entités des écrans §19 (fiches §J) : academic_years (§17), admissions_applications (§17), audit_logs (§17), cash_sessions (§17), competencies (§17), conversations_messages (§17), evaluations (§17), fee_structures (§17), grades (§17), homework (§17), hr_employees_contracts_leaves (§17), memberships (§17), notifications_outbox (§17), school_classes (§17), school_documents (§17), school_expenses (§17), school_invoices (§17), school_payments (§17), school_subjects (§17), students (§17), timetable_slots (§17), v4_school_responsibilities (§17).
 
 **19 Inventaire exhaustif des pages :** Toutes les pages `/school/dashboard`, `/school/governance`, `/school/academics/classes`, `/school/academics/subjects`, `/school/academics/programs`, `/school/academics/evaluations`, `/school/academics/exams`, `/school/academics/timetable`, `/school/academics/years`, `/school/academics/competencies`, `/school/grades`, `/school/homework` (classes, subjects, programs, evaluations, exams, timetable, years, competencies), `/school/admissions`, `/school/finance/fees`, `/school/finance/invoices`, `/school/finance/payments`, `/school/finance/cash`, `/school/finance/expenses`, `/school/finance/budgets`, `/school/finance/accounting` (fees, invoices, payments, cash, expenses, budgets, accounting), `/school/hr`, `/school/hr/career`, `/school/hr/employees`, `/school/hr/leaves`, `/school/hr/payroll`, `/school/hr/qualifications`, `/school/hr/recruitment`, `/school/communication`, `/school/communication/messages`, `/school/communication/notifications`, `/school/communication/tasks`, `/school/logistics/*`, `/school/students`, `/school/documents`, `/school/massar`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Toutes les sous-pages et sous-écrans de l'établissement.
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-SCH-011 (/school/admissions/enrollments), BP-SCH-015 (/school/communication/messages), BP-SCH-016 (/school/communication/notifications), BP-SCH-017 (/school/communication/tasks), BP-SCH-028 (/school/governance/approvals), BP-SCH-029 (/school/governance/audit), BP-SCH-030 (/school/governance/delegations), BP-SCH-031 (/school/governance/features), BP-SCH-032 (/school/governance/memberships), BP-SCH-033 (/school/governance/org), BP-SCH-034 (/school/governance/permissions), BP-SCH-035 (/school/governance/privacy), BP-SCH-036 (/school/governance/roles), BP-SCH-037 (/school/governance/security), BP-SCH-038 (/school/governance/workflows), BP-SCH-042 (/school/hr/career), BP-SCH-043 (/school/hr/employees), BP-SCH-044 (/school/hr/leaves), BP-SCH-045 (/school/hr/payroll), BP-SCH-046 (/school/hr/qualifications), BP-SCH-047 (/school/hr/recruitment).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Classes, Matières, Évaluations, Notes, Présences, Admissions, Élèves, Communication, Finance, RH, Logistique, Gouvernance, Paramètres.
 
@@ -2241,12 +2255,15 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **16 Route d'atterrissage après connexion :** `/school/dashboard`
 
 **17 Périmètre des données visibles :** Toutes les données de l'établissement selon ses permissions fines.
+Entités des écrans §19 (fiches §J) : academic_years (§17), admissions_applications (§17), audit_logs (§17), cash_sessions (§17), competencies (§17), conversations_messages (§17), evaluations (§17), fee_structures (§17), grades (§17), homework (§17), hr_employees_contracts_leaves (§17), memberships (§17), notifications_outbox (§17), school_classes (§17), school_documents (§17), school_expenses (§17), school_invoices (§17), school_payments (§17), school_subjects (§17), students (§17), timetable_slots (§17), v4_school_responsibilities (§17).
 
 **18 Périmètre des données modifiables :** Données selon ses permissions fines (34 permissions).
+Entités des écrans §19 (fiches §J) : academic_years (§17), admissions_applications (§17), audit_logs (§17), cash_sessions (§17), competencies (§17), conversations_messages (§17), evaluations (§17), fee_structures (§17), grades (§17), homework (§17), hr_employees_contracts_leaves (§17), memberships (§17), notifications_outbox (§17), school_classes (§17), school_documents (§17), school_expenses (§17), school_invoices (§17), school_payments (§17), school_subjects (§17), students (§17), timetable_slots (§17), v4_school_responsibilities (§17).
 
 **19 Inventaire exhaustif des pages :** `/school/dashboard`, `/school/governance`, `/school/academics/classes`, `/school/academics/subjects`, `/school/academics/programs`, `/school/academics/evaluations`, `/school/academics/exams`, `/school/academics/timetable`, `/school/academics/years`, `/school/academics/competencies`, `/school/grades`, `/school/homework` (classes, subjects, programs, evaluations, exams, timetable, years, competencies), `/school/admissions`, `/school/finance/fees`, `/school/finance/invoices`, `/school/finance/payments`, `/school/finance/cash`, `/school/finance/expenses`, `/school/finance/budgets`, `/school/finance/accounting` (fees, invoices, payments, cash, expenses, budgets, accounting), `/school/hr`, `/school/hr/career`, `/school/hr/employees`, `/school/hr/leaves`, `/school/hr/payroll`, `/school/hr/qualifications`, `/school/hr/recruitment`, `/school/communication`, `/school/communication/messages`, `/school/communication/notifications`, `/school/communication/tasks`, `/school/logistics/*`, `/school/students`, `/school/documents`, `/school/massar` (selon permissions).
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Toutes les sous-pages selon permissions.
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-SCH-011 (/school/admissions/enrollments), BP-SCH-015 (/school/communication/messages), BP-SCH-016 (/school/communication/notifications), BP-SCH-017 (/school/communication/tasks), BP-SCH-028 (/school/governance/approvals), BP-SCH-029 (/school/governance/audit), BP-SCH-030 (/school/governance/delegations), BP-SCH-031 (/school/governance/features), BP-SCH-032 (/school/governance/memberships), BP-SCH-033 (/school/governance/org), BP-SCH-034 (/school/governance/permissions), BP-SCH-035 (/school/governance/privacy), BP-SCH-036 (/school/governance/roles), BP-SCH-037 (/school/governance/security), BP-SCH-038 (/school/governance/workflows), BP-SCH-042 (/school/hr/career), BP-SCH-043 (/school/hr/employees), BP-SCH-044 (/school/hr/leaves), BP-SCH-045 (/school/hr/payroll), BP-SCH-046 (/school/hr/qualifications), BP-SCH-047 (/school/hr/recruitment).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Classes, Matières, Évaluations, Notes, Présences, Admissions, Élèves, Communication, Finance, RH, Logistique, Gouvernance.
 
@@ -2503,6 +2520,7 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **19 Inventaire exhaustif des pages :** `/school/finance/fees`, `/school/finance/invoices`, `/school/finance/payments`, `/school/finance/cash`, `/school/finance/expenses`, `/school/finance/budgets`, `/school/finance/accounting`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Tarifs, factures, paiements, caisses, dépenses, budgets, comptabilité.
+Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-020 : modales BP-SCH-020-MODAL-001 ; BP-SCH-021 (/school/finance/invoices) : panneau §G de la fiche ; BP-SCH-022 (/school/finance/payments) : panneau §G de la fiche ; BP-SCH-023 (/school/finance/cash) : aucun sous-écran/modal (§G N/A justifié) ; BP-SCH-024 (/school/finance/expenses) : panneau §G de la fiche ; BP-SCH-025 (/school/finance/budgets) : panneau §G de la fiche ; BP-SCH-026 (/school/finance/accounting) : aucun sous-écran/modal (§G N/A justifié).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Tarifs, Factures, Paiements, Caisses, Dépenses, Budgets, Comptabilité.
 
@@ -2750,6 +2768,7 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **17 Périmètre des données visibles :** Données d'admissions, de communication et de tâches de l'établissement.
 
 **18 Périmètre des données modifiables :** Dossiers d'admission, annonces de communication, tâches administratives.
+Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17), conversations_messages (§17), v4_school_responsibilities (§17).
 
 **19 Inventaire exhaustif des pages :** `/school/admissions`, `/school/communication`, `/school/tasks`.
 
@@ -2872,10 +2891,12 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **17 Périmètre des données visibles :** Données d'admissions de l'établissement (candidatures, dossiers, décisions, listes d'attente).
 
 **18 Périmètre des données modifiables :** Dossiers d'admission, décisions, listes d'attente, réinscriptions.
+Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17).
 
 **19 Inventaire exhaustif des pages :** `/school/admissions`, `/school/admissions/enrollments`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Formulaires de candidature, pièces et dossiers, listes d'attente, décisions d'admission, réinscriptions.
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-SCH-011 (/school/admissions/enrollments).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Admissions, Réinscriptions.
 
@@ -2993,6 +3014,7 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **19 Inventaire exhaustif des pages :** `/school/hr`, `/school/hr/career`, `/school/hr/employees`, `/school/hr/leaves`, `/school/hr/payroll`, `/school/hr/qualifications`, `/school/hr/recruitment`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Employés, carrière, congés, paie, qualifications, recrutement.
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-SCH-042 (/school/hr/career), BP-SCH-043 (/school/hr/employees), BP-SCH-044 (/school/hr/leaves), BP-SCH-045 (/school/hr/payroll), BP-SCH-046 (/school/hr/qualifications), BP-SCH-047 (/school/hr/recruitment).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, RH, Employés, Carrière, Congés, Paie, Qualifications, Recrutement.
 
@@ -3114,6 +3136,7 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **19 Inventaire exhaustif des pages :** `/school/communication`, `/school/communication/messages`, `/school/communication/notifications`, `/school/communication/tasks`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Messages, notifications, tâches, calendrier, événements, enquêtes.
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-SCH-015 (/school/communication/messages), BP-SCH-016 (/school/communication/notifications), BP-SCH-017 (/school/communication/tasks).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Communication, Messages, Notifications, Tâches.
 
@@ -3232,6 +3255,7 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **19 Inventaire exhaustif des pages :** `/school/attendance`, `/school/discipline`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Appel de présence, absences et retards, justificatifs, alertes, incidents de discipline, sanctions.
+Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-012 (/school/attendance) : panneau §G de la fiche ; BP-SCH-018 (/school/discipline) : panneau §G de la fiche.
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Présences, Discipline.
 
@@ -3349,6 +3373,7 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **19 Inventaire exhaustif des pages :** `/school/attendance`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Appel de présence, signalement d'incidents, liste des absences.
+Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-012 (/school/attendance) : panneau §G de la fiche.
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Présences.
 
@@ -3465,6 +3490,7 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **19 Inventaire exhaustif des pages :** `/portal/teacher`, `/portal/teacher/agenda`, `/portal/teacher/attendance`, `/portal/teacher/homework`, `/portal/teacher/grades`, `/portal/teacher/messages`, `/portal/teacher/resources`, `/portal/teacher/documents`, `/portal/teacher/profile`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Agenda, présences, notes, devoirs, messages, ressources.
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-PRT-002 (/portal/teacher/agenda), BP-PRT-003 (/portal/teacher/timetable), BP-PRT-004 (/portal/teacher/attendance), BP-PRT-005 (/portal/teacher/homework), BP-PRT-006 (/portal/teacher/grades), BP-PRT-007 (/portal/teacher/messages), BP-PRT-008 (/portal/teacher/resources), BP-PRT-009 (/portal/teacher/documents), BP-PRT-010 (/portal/teacher/profile).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Agenda, Présences, Notes, Devoirs, Messages, Ressources.
 
@@ -3581,12 +3607,14 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **16 Route d'atterrissage après connexion :** `/school/workspace`
 
 **17 Périmètre des données visibles :** Données de l'espace de travail et des tâches assignées.
+Entités des écrans §19 (fiches §J) : audit_logs (§17), v4_school_responsibilities (§17).
 
 **18 Périmètre des données modifiables :** Tâches assignées, documents de l'espace de travail.
 
 **19 Inventaire exhaustif des pages :** `/school/workspace`, `/school/tasks`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Workspace, tâches, documents, workflows.
+Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-059 (/school/workspace) : panneau §G de la fiche ; BP-SCH-058 (/school/tasks) : panneau §G de la fiche.
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Workspace, Tâches.
 
@@ -3704,6 +3732,7 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **19 Inventaire exhaustif des pages :** `/school/logistics/transport`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Lignes et arrêts, affectation élèves, chauffeurs et véhicules, pointage montée-descente, incidents de trajet.
+Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-054 (/school/logistics/transport) : aucun sous-écran/modal (§G N/A justifié).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Transport, Lignes, Arrêts, Élèves, Chauffeurs, Véhicules, Incidents.
 
@@ -3825,6 +3854,7 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **19 Inventaire exhaustif des pages :** `/school/logistics/canteen`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Menus et régimes, réservations de repas, pointage de consommation, facturation cantine.
+Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-050 (/school/logistics/canteen) : aucun sous-écran/modal (§G N/A justifié).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Cantine, Menus, Réservations, Consommation, Facturation.
 
@@ -3940,10 +3970,12 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **17 Périmètre des données visibles :** Données de la bibliothèque de l'établissement (catalogue, exemplaires, prêts, réservations).
 
 **18 Périmètre des données modifiables :** Catalogue, exemplaires, prêts, retours, réservations, relances.
+Entités des écrans §19 (fiches §J) : audit_logs (§17), library_loans (§17).
 
 **19 Inventaire exhaustif des pages :** `/school/logistics/library`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Catalogue et exemplaires, prêts et retours, codes-barres, réservations et relances.
+Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-053 (/school/logistics/library) : aucun sous-écran/modal (§G N/A justifié).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Bibliothèque, Catalogue, Prêts, Réservations.
 
@@ -4058,10 +4090,12 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **17 Périmètre des données visibles :** Données de santé des élèves de l'établissement (contacts d'urgence, passages, soins, PAI).
 
 **18 Périmètre des données modifiables :** Contacts d'urgence, passages et soins, PAI, stock de médicaments.
+Entités des écrans §19 (fiches §J) : audit_logs (§17), health_records_pai (§17).
 
 **19 Inventaire exhaustif des pages :** `/school/logistics/infirmary`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Contacts d'urgence, passages et soins, plans d'accueil individualisés, stock de médicaments, habilitations sanitaires.
+Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-052 (/school/logistics/infirmary) : panneau §G de la fiche.
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Infirmerie, Urgences, Soins, PAI, Médicaments.
 
@@ -4182,6 +4216,7 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **19 Inventaire exhaustif des pages :** `/portal/parent`, `/portal/parent/children`, `/portal/parent/timetable`, `/portal/parent/resources`, `/portal/parent/homework`, `/portal/parent/grades`, `/portal/parent/bulletins`, `/portal/parent/attendance`, `/portal/parent/discipline`, `/portal/parent/finance`, `/portal/parent/authorizations`, `/portal/parent/transport`, `/portal/parent/cantine`, `/portal/parent/health`, `/portal/parent/documents`, `/portal/parent/messages`, `/portal/parent/agenda`, `/portal/parent/notifications`, `/portal/parent/profile`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Tableau de bord parent, bulletins, cantine, transport, autorisations, factures et paiements.
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-PAR-002 (/portal/parent/children), BP-PAR-003 (/portal/parent/resources), BP-PAR-004 (/portal/parent/homework), BP-PAR-005 (/portal/parent/grades), BP-PAR-006 (/portal/parent/bulletins), BP-PAR-007 (/portal/parent/attendance), BP-PAR-008 (/portal/parent/discipline), BP-PAR-009 (/portal/parent/finance), BP-PAR-010 (/portal/parent/authorizations), BP-PAR-011 (/portal/parent/transport), BP-PAR-012 (/portal/parent/cantine), BP-PAR-013 (/portal/parent/health), BP-PAR-014 (/portal/parent/documents), BP-PAR-015 (/portal/parent/messages), BP-PAR-016 (/portal/parent/calendar), BP-PAR-017 (/portal/parent/notifications), BP-PAR-018 (/portal/parent/profile), BP-PAR-019 (/portal/parent/timetable).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Mes enfants, Résultats, Présences, Factures, Cantine, Transport, Autorisations, Messages.
 
@@ -4310,6 +4345,7 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **19 Inventaire exhaustif des pages :** `/portal/student`, `/portal/student/subjects`, `/portal/student/timetable`, `/portal/student/resources`, `/portal/student/textbook`, `/portal/student/homework`, `/portal/student/evaluations`, `/portal/student/grades`, `/portal/student/bulletins`, `/portal/student/attendance`, `/portal/student/discipline`, `/portal/student/library`, `/portal/student/transport`, `/portal/student/canteen`, `/portal/student/requests`, `/portal/student/messages`, `/portal/student/agenda`, `/portal/student/notifications`, `/portal/student/profile`.
 
 **20 Inventaire exhaustif des sous-pages et sous-écrans :** Tableau de bord élève, emploi du temps, devoirs et ressources, résultats publiés, demandes autorisées.
+Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-STU-002 (/portal/student/subjects), BP-STU-003 (/portal/student/timetable), BP-STU-004 (/portal/student/resources), BP-STU-005 (/portal/student/homework), BP-STU-006 (/portal/student/assignments), BP-STU-007 (/portal/student/evaluations), BP-STU-008 (/portal/student/grades), BP-STU-009 (/portal/student/bulletins), BP-STU-010 (/portal/student/attendance), BP-STU-011 (/portal/student/discipline), BP-STU-012 (/portal/student/library), BP-STU-013 (/portal/student/transport), BP-STU-014 (/portal/student/canteen), BP-STU-015 (/portal/student/requests), BP-STU-016 (/portal/student/messages), BP-STU-017 (/portal/student/calendar), BP-STU-018 (/portal/student/notifications), BP-STU-019 (/portal/student/profile).
 
 **21 Menu latéral complet et ordonné :** Tableau de bord, Mon emploi du temps, Mes devoirs, Mes ressources, Mes résultats, Mes demandes, Messages.
 
