@@ -6,70 +6,70 @@
   "parts": [
     {
       "path": "docs/blueprint-audit-100/B04-4380-CONTROLES-001.csv",
-      "size_bytes": 716693,
-      "sha256": "cc3bc75ce71f1b305b9aecf0d60ff2458aaeb6046da263bde6f5329c51129b38",
-      "data_rows": 2432
+      "size_bytes": 716704,
+      "sha256": "854faf887fd7e2041821888791043639bcff47e981e3b7c868672f814b1bd9c1",
+      "data_rows": 2407
     },
     {
       "path": "docs/blueprint-audit-100/B04-4380-CONTROLES-002.csv",
-      "size_bytes": 571587,
-      "sha256": "16bfe03f77bdac26aeab486e7f4c06fef06e0310a36c077ac0816a482bee89c1",
-      "data_rows": 1948
+      "size_bytes": 586286,
+      "sha256": "f38a4fc66329269010718aaa6bef6fd0d90ab04341b18a03c43d0b422fa392e8",
+      "data_rows": 1973
     },
     {
       "path": "docs/blueprint-audit-100/B04-NOT-TESTED-CAUSES-001.csv",
-      "size_bytes": 716244,
-      "sha256": "09ab36810f3855a70e7e6ccbb0d1c58cfd3e0e32b55a382b94170b40e61f3116",
-      "data_rows": 807
-    },
-    {
-      "path": "docs/blueprint-audit-100/B04-NOT-TESTED-CAUSES-002.csv",
-      "size_bytes": 99512,
-      "sha256": "56d7b213c821f623ee792d32e1f5d2097924e8758947a11b250f1444cfcf8720",
-      "data_rows": 112
+      "size_bytes": 571834,
+      "sha256": "92b763bdc0147b9fa2eee544df3d8276860393c4d0619d498a296415b42f921e",
+      "data_rows": 617
     },
     {
       "path": "docs/blueprint-audit-100/B04-NOT-TESTED-CAUSES-BASELINE-001.csv",
-      "size_bytes": 716443,
-      "sha256": "f79324911e8df6a2cddc1f1d102f5b3118934a2b75510267801e27439e67682c",
-      "data_rows": 670
+      "size_bytes": 716545,
+      "sha256": "1b7fad2a3929adc47c391e2d3762a7c4e6564589410c3b3ae6055860adca2933",
+      "data_rows": 636
     },
     {
       "path": "docs/blueprint-audit-100/B04-NOT-TESTED-CAUSES-BASELINE-002.csv",
-      "size_bytes": 715827,
-      "sha256": "cb47f7a0f3d0167ee0ea84651df2b89510c20b8bf42f9f7adac8d3739401459b",
-      "data_rows": 669
+      "size_bytes": 716051,
+      "sha256": "8b2470b7d2c0f8174d105167b7d9d96f5a21a922849c5b0c7e22714e98955990",
+      "data_rows": 634
     },
     {
       "path": "docs/blueprint-audit-100/B04-NOT-TESTED-CAUSES-BASELINE-003.csv",
-      "size_bytes": 716466,
-      "sha256": "529ed7c6b54afe6d344c519f6622e97756fe27cd45c49d6d38579c93106380ef",
-      "data_rows": 676
+      "size_bytes": 716693,
+      "sha256": "dcd40414cd88d79549973fa3ca28796d90b68fdc4b4d82dd8d10a9496758d4d6",
+      "data_rows": 642
     },
     {
       "path": "docs/blueprint-audit-100/B04-NOT-TESTED-CAUSES-BASELINE-004.csv",
-      "size_bytes": 595567,
-      "sha256": "82faec3ca673d287efb774268d39d040811a97211c009c554618c7ecba44b58c",
-      "data_rows": 562
+      "size_bytes": 715782,
+      "sha256": "2db10db7cac0d658d6a1b2f4ddca7f99143f8cf072f161458ff4f0631ce96109",
+      "data_rows": 641
+    },
+    {
+      "path": "docs/blueprint-audit-100/B04-NOT-TESTED-CAUSES-BASELINE-005.csv",
+      "size_bytes": 27283,
+      "sha256": "a1b288fca6ca27bb45902dee19756c24468b3b2881d29cc58e5a375a6b9cf80e",
+      "data_rows": 24
     },
     {
       "path": "docs/blueprint-audit-100/B04-VERDICT-CHANGES-001.csv",
-      "size_bytes": 716422,
-      "sha256": "d2039ede3d52fb5aa1e6ec435f138515ed495114e620322f7a6587628ce0bc2f",
-      "data_rows": 1123
+      "size_bytes": 716638,
+      "sha256": "8cdba26c202c3261d9885de2c8c6c3a08f98d909984f83cf2f0b36fe2d896fd8",
+      "data_rows": 1093
     },
     {
       "path": "docs/blueprint-audit-100/B04-VERDICT-CHANGES-002.csv",
-      "size_bytes": 341954,
-      "sha256": "bf54bfd443dd96526fd9aef67a772ddd009c4abd61584c209a943fe09c66c3f5",
-      "data_rows": 535
+      "size_bytes": 568516,
+      "sha256": "74cf420f1464f476eec6a0a2796da121080e6c34f7480fd7f64efeeb7c4d7b1b",
+      "data_rows": 867
     }
   ],
   "totals": {
     "b04_current_data_rows": 4380,
     "b04_current_screens": 146,
-    "causes_current_data_rows": 919,
+    "causes_current_data_rows": 617,
     "causes_baseline_data_rows": 2577,
-    "verdict_changes_data_rows": 1658
+    "verdict_changes_data_rows": 1960
   }
 }

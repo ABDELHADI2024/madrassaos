@@ -2,10 +2,11 @@
 
 État vérifié le 19 décembre 2026. Document rattaché à la PR #46 (`docs/blueprint-certification-100`).
 
-- HEAD vérifié avant cette mise à jour : `c6ad375fdae29e907b8384ceeeb054f891b41983`.
-- Base `main` vérifiée : `7dc38451e2cff584c302e979933dd869bb47fbf1`.
-- Commit des sources réellement analysées par les artefacts courants : `a5203f3e22c9278bd7e5bf2e4a249a9539c956e4`.
-- Les commits entre ce commit source et le HEAD `c6ad375` n’ont modifié ni le blueprint maître, ni les sources applicatives ou migrations : ils ont modifié le rapport, le script et ses tests, et les artefacts d’audit. Le dernier commit n’a changé que `audit-global.json` pour synchroniser B04 avec son CSV.
+- HEAD vérifié avant cette mise à jour : `67a52300851e6d48f10192076ce97105adc89bd9` (branche `docs/blueprint-certification-100`, PR #46 ouverte, non fusionnée, base `main` = `7dc38451e2cff584c302e979933dd869bb47fbf1`).
+- HEAD de la PR #46 : `cdda14130e4bb4b66250e3d973f0ba6cce4b0fb5` (ancêtre de `67a5230` ; le HEAD local contient 1 commit supplémentaire de règles v2.7).
+- Commit des sources réellement analysées par les artefacts courants : `67a52300851e6d48f10192076ce97105adc89bd9`.
+- SHA-256 du fichier maître analysé : `a3b6f3882b04cce98621d1974cc99f842dfd7d7615ca751c8a0a3e8f38534bdb` (40 741 lignes).
+- Les artefacts B04/B05/B06/D7 et `audit-global.json` ont été régénérés depuis ce HEAD, réclassifiés par `scripts/classify-b04-not-tested.mjs`, découpés par `scripts/split-b04-artifacts.mjs` et validés par `scripts/verify-b04-artifacts.mjs` (exit 0). Les deux exécutions de l’audit ont produit des sorties identiques octet par octet (déterminisme vérifié).
 - Ce document ne modifie aucune règle métier. Les options ci-dessous sont des choix à confirmer ou des constats documentés, pas des recommandations implicites.
 
 ## D1 — Rôles de 24 sous-modules
@@ -110,12 +111,18 @@
 ## Contrôles réexaminés, sans décision propriétaire
 
 - **D5 :** complétions sourcées appliquées (sections §§17/18 restantes complétées depuis les fiches §J des écrans §19 ; insertions §20 filtrées par autorisation §09.2). Les 182 références BP connues sont autorisées selon §09.2. Le critère §20 v2.6 compare l'ensemble des sous-routes §09.2 (descendantes strictes des routes §19) : 11 lignes §20 passent désormais ; les 16 restantes sont `NOT_TESTED` (inventaire partiel) — exhaustivité non prouvée, aucun rattachement inventé.
-- **D8 :** les six contradictions de routes des fiches concernées sont alignées sur §09.2; les lignes B05 correspondantes conservent leurs preuves explicites. Aucun changement de source métier depuis `a5203f3…` n’a été observé dans les commits vérifiés.
+- **D8 :** les six contradictions de routes des fiches concernées sont alignées sur §09.2; les lignes B05 correspondantes conservent leurs preuves explicites. Aucun changement de source métier depuis `67a5230…` n’a été observé dans les commits vérifiés.
 
 ## Résultat d’audit associé
 
-Les artefacts associés au commit source `a5203f3e22c9278bd7e5bf2e4a249a9539c956e4` indiquent : B04 1 460 `PASS_DOCUMENTAIRE`, 343 `NON_APPLICABLE`, 2 577 `NOT_TESTED`, 0 `FAIL`; B05 151 `PASS_DOCUMENTAIRE`, 46 `PASS_HERITAGE`, 856 `NOT_TESTED`, 27 `A_DECIDER`, 0 `FAIL`; B06 244 sous-modules et 0 permissions certifiées; D7 90 routes exactes et 56 cibles. Ce sont des résultats documentaires, pas une certification du fonctionnement applicatif.
+Les artefacts associés au HEAD `67a52300851e6d48f10192076ce97105adc89bd9` (SHA-256 master `a3b6f388…`) indiquent :
+- **B04** : 3 420 `PASS_DOCUMENTAIRE`, 343 `NON_APPLICABLE`, 617 `NOT_TESTED`, 0 `FAIL` (4 380 totaux) ;
+- **B05** : 261 `PASS_DOCUMENTAIRE`, 46 `PASS_HERITAGE`, 746 `NOT_TESTED`, 0 `FAIL`, 27 `A_DECIDER` (1 080 totaux) ;
+- **B06** : 244 sous-modules ; rôles 220 résolus / 24 à décider (D1) ; permissions 244 extraites / 0 certifiée (D4) ; données 190 avec contrat §17 / 38 sans contrat / 16 à décider ; circuits 243 identifiés / 1 à décider (D3) ;
+- **D7** : 146 écrans ; 90 routes exactes présentes dans le code ; 56 routes cibles de développement (à confirmer par le propriétaire).
 
-L’environnement de travail était un snapshot partiel, pas un clone complet du dépôt. L’audit a été régénéré deux fois et les sorties comparées octet par octet; `node --check` et les 21 tests dédiés de l’audit ont passé. L’exécution de `node --test scripts/check-v2.mjs` a échoué au chargement car `catalogue/historique.json` manque au snapshot; elle n’est donc pas comptée comme PASS. `pnpm test` n’a pas pu être exécuté, car aucun `package.json` n’est présent dans ce snapshot. Le contenu complet des pages applicatives et la recette navigateur ne sont pas certifiés par cet audit. Aucune opération Supabase n’a été faite.
+Ce sont des résultats documentaires, pas une certification du fonctionnement applicatif.
+
+Aucune opération Supabase n’a été faite. Le vérificateur `scripts/verify-b04-artifacts.mjs` passe (exit 0). Les tests unitaires passent (29/29). `git diff --check` passe. Les fichiers non suivis hors périmètre (`apps/web/playwright.config.ts`, `apps/web/tests/recipe-school-opening.spec.ts`, `docs/SMS-BLUEPRINT-CERTIFICATION-026-RESULTATS.md`) sont préservés et non commités.
 
 **Verdict : NO GO.** Les décisions D1–D4, D6, D7 et D9, ainsi que les contrôles `NOT_TESTED`, restent à résoudre avec des preuves canoniques ou les réponses du propriétaire.

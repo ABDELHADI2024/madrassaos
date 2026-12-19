@@ -2,18 +2,18 @@
   "baseline_sha": "15aa674413ef04c91ed26fc91ed1689874574ac8",
   "summary": {
     "baseline_not_tested": 2577,
-    "current_not_tested": 919,
-    "resolved_by_source_and_method_fix": 1658,
+    "current_not_tested": 617,
+    "resolved_by_source_and_method_fix": 1960,
     "baseline_categories": {
-      "REVUE_QUALITATIVE_HUMAINE": 1901,
-      "SPECIFICATION_DOCUMENTAIRE_A_COMPLETER": 388,
+      "REVUE_QUALITATIVE_HUMAINE": 1898,
+      "SPECIFICATION_DOCUMENTAIRE_A_COMPLETER": 391,
       "DECISION_PROPRIETAIRE_D4": 146,
       "CORRESPONDANCE_DONNEES_CONTRAT_NON_DEMONTREE": 21,
       "FAUX_POSITIF_METHODE_AUDIT_CORRIGE": 121
     },
     "current_categories": {
-      "REVUE_QUALITATIVE_HUMAINE": 570,
-      "SPECIFICATION_DOCUMENTAIRE_A_COMPLETER": 182,
+      "REVUE_QUALITATIVE_HUMAINE": 427,
+      "SPECIFICATION_DOCUMENTAIRE_A_COMPLETER": 23,
       "DECISION_PROPRIETAIRE_D4": 146,
       "CORRESPONDANCE_DONNEES_CONTRAT_NON_DEMONTREE": 21
     }
