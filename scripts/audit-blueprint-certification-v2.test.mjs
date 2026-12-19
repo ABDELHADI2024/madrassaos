@@ -2,7 +2,7 @@
 // Exécution: node --test scripts/audit-blueprint-certification-v2.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { checkQ28, checkQ29, parseCsv } from "./audit-blueprint-certification-v2.mjs";
+import { checkQ28, checkQ29, checkWireframe, checkButtonTable, parseCsv } from "./audit-blueprint-certification-v2.mjs";
 
 const fiches = new Set(["BP-GRP-001", "BP-PAR-002"]);
 const circuitIds = new Set(["CIRC-01", "CIRC-16"]);
@@ -124,4 +124,24 @@ test("parseCsv — quotes, virgules internes, lignes vides", () => {
   assert.equal(rows.length, 1);
   assert.equal(rows[0].a, "1");
   assert.equal(rows[0].b, "x,y");
+});
+
+
+test("Q08/Q09 — labeled frame is scoped to its own device block", () => {
+  const desktop = `Wireframe desktop (1440 px):\n\`\`\`text\n┌────────────┐\n│ Header     │\n├────────────┤\n│ Menu       │\n│ Content    │\n│ Row 1      │\n│ Row 2      │\n│ Footer     │\n│ Actions    │\n└────────────┘\n\`\`\``;
+  assert.equal(checkWireframe(desktop, "desktop").verdict, "PASS_DOCUMENTAIRE");
+  assert.equal(checkWireframe(desktop, "mobile").verdict, "NOT_TESTED");
+});
+
+test("Q08/Q09 — unrelated long code block and label alone do not pass", () => {
+  const unrelated = `Wireframe desktop:\n\`\`\`text\nline1\nline2\nline3\nline4\nline5\nline6\nline7\nline8\nline9\nline10\n\`\`\``;
+  const labelOnly = "Wireframe mobile (390px): écran à concevoir.";
+  assert.equal(checkWireframe(unrelated, "desktop").verdict, "NOT_TESTED");
+  assert.equal(checkWireframe(labelOnly, "mobile").verdict, "NOT_TESTED");
+});
+
+test("Q13 — header ID/Libellé works with accented heading", () => {
+  const d = "| ID | Libellé | Permission | Résultat attendu |\n|---|---|---|---|\n| D01 | Créer | x.y.write | Créé |";
+  assert.equal(checkButtonTable(d).verdict, "PASS_DOCUMENTAIRE");
+  assert.equal(checkButtonTable("| Nom | Action |\n|---|---|\n| D01 | Créer |").verdict, "NOT_TESTED");
 });

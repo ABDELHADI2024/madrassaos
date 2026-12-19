@@ -1,147 +1,60 @@
-# SMS-BLUEPRINT-CERTIFICATION-100 — Rapport final d'audit indépendant (révision méthodologique v2.1)
+# SMS-BLUEPRINT-CERTIFICATION-100 — Rapport d’audit documentaire v2.2
 
-**Dépôt :** ABDELHADI2024/madrassaos
-**Branche :** `docs/blueprint-certification-100` (issue de `main`, jamais de push direct sur `main`)
-**Base `main` :** `7dc38451e2cff584c302e979933dd869bb47fbf1`
-**HEAD source vérifié avant les corrections de ce lot :** `0674328ed98e7a3c38b5f329e2f8e6cefd6e4a35`
-**Commit du rapport v2.1 précédent :** `6e0e7460f405008f53ba33ad7bea5ba89c47f9c4`
-**Date :** 2026-12-19
-**Fichier maître analysé :** `docs/MADRASSAOS-MASTER-BLUEPRINT.md`
-- SHA-256 du contenu (haché par l'audit) : `ad4efa4b077609addb0b0cc2c36e644c9517e30f51ae2abd98fabe32faa54f47`
-- Blob Git (arbre de travail, après correction D5 §20) : `4673fa823f31afd73e00385821f5df0724ef57df`
-- Lignes : 40 389
+**Dépôt :** ABDELHADI2024/madrassaos  
+**Branche PR :** `docs/blueprint-certification-100`  
+**HEAD vérifié avant ce lot :** `ed044ecdb858c3ed1f0268e3809ed0aa5c00cde8`  
+**Base `main` vérifiée :** `7dc38451e2cff584c302e979933dd869bb47fbf1`  
+**État de la PR :** ouverte, non fusionnée. Aucun changement sur `main`.  
+**Date de recalcul :** 2026-12-19
 
-> La certification du blueprint atteste uniquement la complétude, la cohérence et la traçabilité
-> **documentaires**. Le codage page par page, l'implémentation Supabase applicative et la recette
-> sont des travaux **distincts et ultérieurs** ; aucun n'est déclaré terminé ici.
+**Blueprint analysé :** `docs/MADRASSAOS-MASTER-BLUEPRINT.md`  
+- SHA-256 exact du contenu : `feb2b2e8013663af3307043013a72e8514ae8c2c1d0d6eca45e2704ed3e45c32`
+- Blob Git exact : `75370eae09ee6d76c993f2d60a02629c6f35560a`
+- 40 389 lignes
 
----
+> Cette certification porte sur les documents. Le développement des pages, les changements applicatifs Supabase et la recette de l’application restent des travaux distincts.
 
 ## Verdict
 
 # NO GO — blueprint non certifié à 100 %
 
-Tout le travail vérifiable sans invention a été terminé. Le verdict reste **NO GO** car :
-- les six contradictions §19 du D8 ont été corrigées depuis le catalogue canonique §09.2 (B05 : 0 FAIL) ;
-- 47 tables citées en §12/§31.5 n'ont pas de contrat d'entité §17 (nouveau **D9**) ;
-- les décisions propriétaires **D1, D2, D3, D4, D6, D7 et D9** restent ouvertes ;
-- 876 lignes B05 et 1 258 contrôles B04 sont honnêtement `NOT_TESTED` (exactitude métier non
-  établissable depuis les sources canoniques du dépôt, heuristiques volontairement non certifiantes).
+Les contrôles sans preuve suffisante restent `NOT_TESTED`; D1–D4, D6, D7 et D9 exigent encore des décisions ou confirmations du propriétaire. Aucun rôle, droit ou contrat métier n’a été déduit par supposition.
 
-Aucun élément manquant n'a été inventé. Aucun `PASS` n'atteste « le script a trouvé du texte ».
+## 1. Méthode v2.2
 
----
+Le script conserve des verdicts séparés : `PASS_DOCUMENTAIRE`, `PASS_HERITAGE`, `NOT_TESTED`, `FAIL`, `A_DECIDER` et `NON_APPLICABLE`.
 
-## 1. Méthodologie v2.1 (ce qui a été corrigé dans le script)
+- **Q08/Q09 :** une étiquette seule ou un bloc de code long ne suffit plus. Le bloc doit suivre l’étiquette desktop/mobile et contenir au moins 10 lignes, dont 3 lignes de cadre UI.
+- **Q13 :** l’en-tête est lu cellule par cellule après normalisation des accents; il faut bien les colonnes `ID` et `Libellé` ainsi qu’une ligne D.
+- **B05 §19 :** les routes de chaque rôle sont comparées à l’ensemble route/rôle exact du catalogue §09.2. Une liste exhaustive n’élargit pas les autorisations; elle reproduit la source canonique.
+- **D4/B06 :** l’extraction de codes de permission ne vaut pas certification. Avec D4 ouverte, zéro permission est certifiée.
+- Les contrôles fondés sur une simple présence de mot, un seuil de longueur ou une route cible ne prouvent ni le sens métier ni l’implémentation.
 
-Le script `scripts/audit-blueprint-certification-v2.mjs` a été réécrit avec des verdicts explicites :
-`PASS_DOCUMENTAIRE` / `PASS_HERITAGE` / `NOT_TESTED` / `FAIL` / `A_DECIDER` / `NON_APPLICABLE`.
+## 2. Résultats courants — source : `audit-global.json`
 
-| Défaut methodologique | Correction apportée |
+| Lot | Résultat recalculé |
 |---|---|
-| **Q28** : `refs.every(...)` retournait `true` sur liste vide (PASS à tort) | Liste vide ⇒ `NOT_TESTED`, sauf justification d'absence explicite ⇒ `NON_APPLICABLE` (justification enregistrée) ; toute référence BP-/CIRC- inconnue ⇒ `FAIL`. Chaque référence est vérifiée une à une. |
-| **Q29** : `tables.some(...)` passait avec une seule table valide | **Toutes** les tables citées doivent être mappées à une entité §17 **et** documentées dans la fiche §J ; une seule non confirmée ⇒ `NOT_TESTED` ; absence justifiée ⇒ `NON_APPLICABLE`. |
-| **§16 (B05)** : comparait la route d'atterrissage au catalogue §09.2 (mauvaise source) | Source canonique = tableau **§04** (colonne atterrissage). Concordance §16 ↔ §04 ⇒ `PASS_DOCUMENTAIRE` ; désaccord ⇒ `FAIL`. |
-| **Codes rôles** : extraction §01 fragile (R27 extrait à tort `school_invoices_create`) | Source canonique = **tableau §04** pour les 27 codes. |
-| **Insertion D5 §20** (bug hérité de `8347a8c`) : appariement par préfixe ajoutait 27 écrans que le rôle n'accède pas (ex. BP-GRP-008 réservé `group_owner` listé chez R03) | Insertions §20 régénérées en ne conserv que les écrans dont la colonne Rôle §09.2 inclut le rôle (source canonique, rien d'inventé). 27 références inaccessibles supprimées sur 14 fiches. |
-| **B06 données** : extraction des tables limitée aux backticks simples | Extraction robuste (« X / Y », « X, Y », format nommé « t (§17) ») ; libellés de statut exacts. |
-| **B05 §§09/10/11** | §14.3 identifié comme source canonique des responsabilités, mais résumés synthétiques non comparables déterministement aux puces détaillées ⇒ `NOT_TESTED` avec preuve explicite (jugement métier requis). |
+| B05 — 1 080 lignes | 151 `PASS_DOCUMENTAIRE`, 46 `PASS_HERITAGE`, 856 `NOT_TESTED`, 0 `FAIL`, 27 `A_DECIDER` |
+| B04 — 4 380 contrôles | 3 004 `PASS_DOCUMENTAIRE`, 343 `NON_APPLICABLE`, 1 033 `NOT_TESTED`, 0 `FAIL` |
+| B06 — 244 sous-modules | rôles : 220 définis par source / 24 à décider ; permissions : 244 extraites / 0 certifiée ; données : 181 sous contrat §17 / 47 sans contrat / 16 à décider ; circuits : 243 identifiés / 1 à décider |
+| D7 — 146 routes | 90 routes exactes présentes dans le code ; 56 routes documentées et suivies comme cibles de développement |
 
-**14 tests unitaires** (`scripts/audit-blueprint-certification-v2.test.mjs`) couvrent les cas limites
-exigés : Q28 (aucune référence ± justification, référence valide, référence inconnue, plusieurs dont
-une inconnue) et Q29 (aucune table ± justification, table valide, plusieurs dont une seule contractée,
-table sans relation documentée en §J), plus `parseCsv`.
+B04 Q08 : 33 PASS, 113 NOT_TESTED ; Q09 : 46 PASS, 100 NOT_TESTED ; Q13 : 146 PASS après correction du contrôle d’en-tête accentué. Les 343 `NON_APPLICABLE` restent une catégorie distincte et ne sont pas comptés comme PASS.
 
----
+Les 27 inventaires B05 §19 couvrent désormais les 396 couples rôle-route présents en §09.2. Les lignes B05 §19 sont des comparaisons documentaires à cette source; elles ne certifient pas l’application. Les contrôles B05 sans référence canonique déterministe restent `NOT_TESTED`; les 27 lignes de permissions §38 restent `A_DECIDER` (D4).
 
-## 2. Résultats actuels (source unique — régénérés, déterministes)
+**D5 vérifié :** 182 références BP listées en §20 ont été comparées aux rôles autorisés en §09.2; aucune ne pointe vers un écran non autorisé.  
+**D8 résolu :** les six contradictions de routes annoncées ont été alignées à §09.2; les six lignes B05 correspondantes ont une preuve de comparaison. Aucune contradiction résiduelle n’est signalée par le contrôle exact.
 
-Source : `docs/blueprint-audit-100/audit-global.json` (SHA-256 maître ci-dessus). La vérification de
-reproductibilité v2.1 indiquée au §5 concerne le HEAD source `0674328…`, avant les corrections D8.
-Dans ce lot, les six lignes B05 ont été recalculées par comparaison exacte avec §09.2 ; le script complet
-n’a pas pu être exécuté localement faute de clone du dépôt.
+### Limites des artefacts et reproductibilité
 
-### Univers recalculés
-| Grandeur | Valeur | Source |
-|---|---:|---|
-| Rôles | 27 (codes §04 résolus 27/27) | §04 |
-| Écrans / fiches A–K | 146 | §10 |
-| Sous-modules | 244 | §12 |
-| Entités | 45 | §17.2 |
-| Circuits CIRC-xx | 20 | §16 |
-| Lignes inventaire §09.2 | 146 (159 routes distinctes) | §09.2 |
-| Tables de migrations (lecture seule) | 143 | `supabase/` |
-
-### B05 — Rôles (1 080 = 27 × 40)
-| Verdict | Nombre | Signification |
-|---|---:|---|
-| `PASS_DOCUMENTAIRE` | 130 | comparaison déterministe contre source canonique, dont 6 inventaires §19 alignés sur §09.2 |
-| `PASS_HERITAGE` | 47 | PASS matrice 023 (SHA `bf719375` vérifié existant) re-vérifiés structurellement |
-| `NOT_TESTED` | 876 | exactitude métier non établissable depuis les sources (heuristiques refusées) |
-| `FAIL` | 0 | aucune contradiction restante détectée dans B05 |
-| `A_DECIDER` | 27 | §38 — nomenclature permissions (D4) |
-
-Détail `PASS_DOCUMENTAIRE` par section : §01 (27), §02 (27), §03 (27) — identité/nom/espace comparés
-au §04 ; §16 (27) — atterrissages comparés au §04 ; §17 (2), §18 (10) — entités §17 nommées
-littéralement ; §36 (4) — circuits §16 cités par ID.
-Détail `PASS_HERITAGE` : §25 (27, wireframes mobiles non dupliqués), §10 (12), + 8 ponctuels (§19,
-§23, §24, §26–§30) — re-vérification structurelle (présence, références résolues, marqueurs absents) ;
-l'exactitude sémantique reste celle de l'audit 023.
-
-### B04 — Écrans (4 380 = 146 × 30, contrôles Q01–Q30)
-| Verdict | Nombre |
-|---|---:|
-| `PASS_DOCUMENTAIRE` | 2 779 |
-| `NON_APPLICABLE` | 343 (justifications enregistrées en fiche, ex. §E/§G « Non applicable », §F « aucun tableau ») |
-| `NOT_TESTED` | 1 258 |
-| `FAIL` | 0 |
-
-Chaque contrôle porte une preuve spécifique (section, longueur, route, identifiants résolus) dans
-`docs/blueprint-audit-100/B04-4380-CONTROLES.csv`. La validation est **documentaire** : elle ne prouve
-pas l'exécution historique des anciens tests qualitatifs §35.7 (script introuvable, voir §6).
-
-### B06 — Traçabilité §31.5 (244 sous-modules) — extraction ≠ certification
-| Axe | Résolu (source) | Non résolu | Décision |
-|---|---:|---:|---|
-| Rôles | 220 (§12 explicites) | 24 | **D1** |
-| Permissions | 0 certifiées | 244 extraites des fiches §D/§J | **D4** (extraction ≠ validation canonique) |
-| Données | 181 (contrat §17) | 47 tables sans contrat §17 + 16 explicites | **D9** + **D2** |
-| Circuits | 243 (CIRC §16) | 1 | **D3** |
-
-**Point critique D4 :** le rapport ne peut pas afficher « 244/244 permissions résolues » pendant que
-D4 est ouvert. Les 244 codes sont **extraits** des fiches hôtes §D/§J (source traçable), mais la
-nomenclature §38 (`school.*.write`, `portal.*.read`) contredit §14.7/fiches (`finance.read`,
-`parent.children.read`). Tant que la source canonique n'est pas tranchée, **aucune permission n'est
-certifiée** (`permissions_certifiees: 0`) ; elles sont toutes `EXTRAIT_NON_CERTIFIE_D4`.
-
-### D7 — Routes blueprint vs code (146 écrans)
-| Catégorie | Nombre |
-|---|---:|
-| Route définie au blueprint **et** page/route EXACTE présente dans le code | 90 |
-| Route définie au blueprint — **cible de développement** non encore implémentée | 56 |
-
-Méthode : segments dynamiques normalisés (`[x]`→`[id]`), query string séparée, correspondance
-**exacte** de fichier `apps/web/src/**/page.tsx`/`route.ts` (aucun préfixe approché). Détail ligne par
-ligne : `docs/blueprint-audit-100/D7-ROUTES.csv`.
-
-**Distinction maintenue :** une route définie au blueprint mais absente du code est une **cible de
-développement légitime** — elle n'est pas un défaut documentaire (la route est correctement définie en
-§09.2/§10) et ne doit jamais être présentée comme implémentée. Sa réalisation relève du codage page
-par page, étape ultérieure séparée. **D7** demande uniquement la confirmation propriétaire que ces 56
-routes restent dans le périmètre (au lieu d'être retirées du blueprint).
-
-### Cohérence globale
-- Doublons de titres `##`/`###` : **0** (le doublon `09.4` a été corrigé en `09.5` en session précédente).
-- Parcours §19 numérotés trouvés : 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13 — **le n° 4 est absent** (D6).
-- Numérotation §16.6 portant deux circuits (5 et 6) — anomalie éditoriale subsistante (D6).
-
----
+Le blueprint, le CSV B05 source et le script ont été audités dans l’espace local. Deux exécutions consécutives ont produit des fichiers B04 et B05 identiques octet par octet. Les résultats B06 et D7 restent ceux du dernier audit complet publié : les sections §12/§17/§31.5 et le code n’ont pas changé dans ce lot. Le checkout local était partiel; le JSON a donc conservé les valeurs B06/D7 de ces artefacts publiés plutôt que celles d’une exécution sans l’ensemble des migrations et routes du dépôt.
 
 ## 3. Corrections de contenu apportées au blueprint (cette session)
 
-Deux corrections de contenu, **sourcées et non inventées** :
+Corrections de contenu, **sourcées et non inventées** :
 
-- **D8 §19 corrigé depuis le catalogue canonique §09.2.** Les listes des rôles R09, R10, R14, R21, R26 et R27 ont été remplacées par l'ensemble exact des routes où ces rôles sont autorisés en §09.2 : 60, 60, 11, 2, 19 et 19 routes. Cela retire les jokers et routes orphelines sans modifier les autorisations de rôle. Les six lignes B05 passent à `PASS_DOCUMENTAIRE` avec preuve de comparaison d'ensembles ; aucune permission n'a été choisie.
+- **B05 §19 harmonisé pour les 27 rôles avec le catalogue §09.2.** Les 396 couples rôle-route de l’inventaire canonique sont reportés en §19 dans les listes exhaustives. Cela complète les 21 inventaires partiels et conserve les six corrections D8 déjà faites (R09/R10/R14/R21/R26/R27 : 60/60, 60/60, 11/11, 2/2, 19/19, 19/19). Les autorisations proviennent exclusivement de la colonne Rôle de §09.2; aucun droit n’a été ajouté par interprétation.
 
 - **Bug D5 §20 (hérité de `8347a8c`) corrigé.** L'insertion « Sous-écrans rattachés aux routes §19 »
   utilisait un appariement par préfixe qui ajoutait, chez 7 rôles (R03–R08, R21), des écrans que le
@@ -239,45 +152,24 @@ fiche ; priorité de source fixée en §00.5. D8 est clos sans élargir le catal
 
 ## 5. Contrôles exécutés et résultats
 
-### Vérifications de la révision v2.1 précédente (HEAD source `0674328…`)
-
-La révision précédente du rapport enregistrait les sorties suivantes : script et tests unitaires **14/14**,
-contrôles `check-v2.mjs` **3/3**, `pnpm test` **312/312**, audit complet avec deux sorties identiques,
-et `git diff --check` propre. Ces résultats précèdent les corrections D8 et ne sont pas présentés
-comme une exécution locale du présent lot.
-
-### Présent lot documentaire
-
-| Vérification | Résultat |
+| Vérification locale dans l’espace de travail partiel | Résultat |
 |---|---|
-| Comparaison des six listes de routes §19 aux routes et rôles de §09.2 | **PASS_DOCUMENTAIRE** — ensembles exacts : R09 60/60, R10 60/60, R14 11/11, R21 2/2, R26 19/19, R27 19/19 |
-| Contrôle D5 des références BP en §20, sur les 27 fiches | **PASS** — 182 références contrôlées, 0 référence vers un rôle non autorisé dans §09.2 |
-| Mise à jour des six lignes B05 | **PASS_DOCUMENTAIRE** — preuves par ligne dans le CSV |
-| Exécution locale du script complet, de ses tests et du double audit | **NOT RUN** — aucun clone du dépôt n'est présent dans l'environnement de travail |
-| Supabase | **Aucune écriture** — aucune inspection n'a été nécessaire pour D8 |
-| Vérifications CI GitHub sur le commit de contenu `f888722…` | **PASS** — SMS PRO validation `50494745096` (typecheck, tests, ESLint, build), Phase 1 validation `50494745227` (préflight SQL isolé et matrices fonctionnelles), Web + Mobile dependency validation `50494745121` (typechecks, tests unitaires, builds et checks mobile). |
+| `node --check scripts/audit-blueprint-certification-v2.mjs` | PASS |
+| `node --test scripts/audit-blueprint-certification-v2.test.mjs` | PASS — 17/17, dont les nouveaux cas Q08/Q09 et Q13 |
+| Audit v2 sur le blueprint et CSV source disponibles | B04 et B05 générés; deux exécutions successives, fichiers B04/B05 byte-identical |
+| `node --test scripts/check-v2.mjs` | PASS — 3/3, avec les fichiers référencés récupérés depuis la branche |
+| `git diff --check` | PASS |
+| `pnpm test` | NOT RUN — le checkout local partiel ne contient pas de `package.json` ni les dépendances |
+| Audit complet avec l’ensemble migrations et pages du dépôt | NOT RUN — les sources locales n’incluent pas le dépôt complet; les valeurs B06/D7 existantes ont été préservées |
 
+Les checks GitHub précédemment observés sur l’ancien HEAD `ed044ecdb858c3ed1f0268e3809ed0aa5c00cde8` étaient verts : SMS PRO validation `50495142079`, Phase 1 validation `50495142109`, Web + Mobile dependency validation `50495142110`. Ils ne valent pas preuve CI pour le nouveau HEAD après publication. Les checks du HEAD final doivent être consultés séparément.
 
----
+## 6. Limites de l'audit
 
-## 6. Limites de l'audit (honnêteté)
-
-1. **B04 = validation documentaire seulement.** Les 2 779 `PASS_DOCUMENTAIRE` prouvent que l'exigence est
-   définie et reliée à une source ; ils ne prouvent pas que l'application se comporte ainsi. L'ancien
-   script §35.7 (tests qualitatifs historiques) est **introuvable** dans l'arbre Git suivi et dans
-   l'historique (`git log --all -- scripts/audit-blueprint-certification.mjs` ne renvoie que son ajout en
-   `b3be5fd`) ; le script v1 existant requiert l'en-tête `### 35.7` absent du maître (qui contient §35.3)
-   et **échoue** sur `main`. Les 4 380 PASS du registre §35.3/§37.x demeurent des verdicts inscrits, pas
-   des contrôles qualitatifs indépendamment reproduits.
-2. **B05 = 876 NOT_TESTED assumés.** Les sections sans source canonique déterministe (mission,
-   hiérarchie, conditions, menus, dashboards, KPI, parcours, scénarios) ne sont pas certifiées : leur
-   exactitude métier exigerait un jugement humain ou une source absente du dépôt.
-3. **D2 = lecture seule.** La structure de `hr_employees` est lue dans les migrations SQL, pas dans la
-   base live (anon bloqué par RLS ; aucune écriture effectuée).
-4. **Périmètre hors certification.** Codage des pages, implémentation Supabase applicative et recette
-   applicative sont des travaux ultérieurs distincts ; rien de tout cela n'est certifié ici.
-
----
+1. **B04 est documentaire.** Les PASS indiquent que les critères contrôlés sont explicités ou reliés à une source; ils ne prouvent pas le comportement de l’application ni l’exécution historique des tests qualitatifs §35.7.
+2. **B05 conserve 856 NOT_TESTED.** Les responsabilités, menus, conditions métier et autres détails qui n’ont pas de source canonique déterministe restent non certifiés. Les décisions D1–D4, D6, D7 et D9 sont ouvertes.
+3. **B06 et D7 n’ont pas été recalculés localement sur un checkout complet.** Les valeurs publiées ont été conservées, car ce lot n’a pas modifié les sections source B06 ni le code applicatif.
+4. **Pas d’écriture Supabase, migration ou changement applicatif.** Le lot porte uniquement sur le blueprint, le script d’audit, ses tests et les artefacts documentaires.
 
 ## 7. Reproduction
 
@@ -294,8 +186,7 @@ pnpm test
 git diff --check
 ```
 
-Les totaux courants figurent une seule fois au §2 et dans `audit-global.json`; cette commande
-régénère les artefacts depuis les sources du dépôt.
+Le §2 est le résumé courant. Les lignes d’historique plus bas sont explicitement étiquetées comme anciennes. L’audit complet et le recalcul local de B06/D7 doivent être relancés depuis un clone intégral pour régénérer tous les artefacts ensemble.
 
 ---
 
@@ -326,14 +217,14 @@ régénère les artefacts depuis les sources du dépôt.
 
 | Fichier | Nature |
 |---|---|
-| `scripts/audit-blueprint-certification-v2.mjs` | réécriture méthodologique v2.1 (Q28/Q29/§16/codes rôles/B06) |
-| `scripts/audit-blueprint-certification-v2.test.mjs` | **nouveau** — 14 tests unitaires Q28/Q29/parseCsv |
-| `docs/MADRASSAOS-MASTER-BLUEPRINT.md` | D5 §20 vérifié ; listes §19 des six rôles D8 alignées sur §09.2 |
-| `docs/blueprint-audit-100/B05-MATRICE-REVISEE.csv` | compteurs et preuves v2.1 mis à jour ; six corrections D8 sourcées par ligne |
-| `docs/blueprint-audit-100/B04-4380-CONTROLES.csv` | régénéré (4 380 contrôles, verdicts + preuves spécifiques) |
-| `docs/blueprint-audit-100/B06-RESOLUTION.csv` | régénéré (extraction vs certification, colonnes de statut) |
-| `docs/blueprint-audit-100/D7-ROUTES.csv` | régénéré (146 routes, comparaison exacte blueprint/code) |
-| `docs/blueprint-audit-100/audit-global.json` | compteurs B05 et SHA-256 maître actualisés |
+| `scripts/audit-blueprint-certification-v2.mjs` | v2.2 : Q08/Q09 rattachés aux vrais cadres UI, Q13 en-tête accentué, §19 exact |
+| `scripts/audit-blueprint-certification-v2.test.mjs` | 17 tests; nouveaux cas Q08/Q09/Q13 |
+| `docs/MADRASSAOS-MASTER-BLUEPRINT.md` | D5 préservé; listes §19 des 27 rôles alignées sur §09.2, D8 conservé |
+| `docs/blueprint-audit-100/B05-MATRICE-REVISEE.csv` | 1 080 lignes, nouvelles preuves §19, comptes v2.2 |
+| `docs/blueprint-audit-100/B04-4380-CONTROLES.csv` | 4 380 contrôles régénérés avec preuves Q08/Q09/Q13 |
+| `docs/blueprint-audit-100/B06-RESOLUTION.csv` | préservé; sources B06 inchangées dans ce lot |
+| `docs/blueprint-audit-100/D7-ROUTES.csv` | préservé; code applicatif inchangé dans ce lot |
+| `docs/blueprint-audit-100/audit-global.json` | date, SHA-256/blob du blueprint et compteurs B04/B05 actualisés; B06/D7 conservés du dernier audit complet |
 | `docs/SMS-BLUEPRINT-CERTIFICATION-100-RAPPORT.md` | ce rapport |
 
 **Préservés intacts (travaux préexistants non related à cette mission, non commités) :**
@@ -346,13 +237,13 @@ régénère les artefacts depuis les sources du dépôt.
 
 **NO GO — BLUEPRINT NON CERTIFIÉ À 100 %.**
 
-Le travail documentaire vérifiable est terminé et le script d'audit est fiable, reproductible et testé.
+Les corrections documentaires déductibles des sources ont été publiées; B04/B05 sont reproductibles à partir des sources locales disponibles. L’audit complet sur le clone intégral reste à exécuter.
 Les décisions propriétaires D1–D4, D6–D7 et D9 restent ouvertes. Les lignes et contrôles sans preuve
 suffisante demeurent `NOT_TESTED`; D8 est résolu par §09.2. Aucun élément n'a été inventé pour gonfler
 les compteurs.
 
 Dès que D1–D4, D6–D7 et D9 seront tranchées par le propriétaire et reportées depuis leurs sources canoniques,
-une nouvelle exécution du script v2 permettra de prononcer — ou non — le
+une nouvelle exécution du script v2 sur le dépôt complet permettra de prononcer — ou non — le
 `BLUEPRINT 100 % — CERTIFIÉ`, à condition que tous les compteurs bloquants passent à zéro.
 
 *La certification du blueprint ne préjuge ni du développement des pages, ni de l'achèvement Supabase,

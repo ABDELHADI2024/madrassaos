@@ -1,6 +1,6 @@
 {
-  "methode": "v2.1 — verdicts explicites, heuristiques non certifiantes, Q28/Q29 corrigés, B06 extraction≠certification, D7 comparaison exacte",
-  "sha256_master": "ad4efa4b077609addb0b0cc2c36e644c9517e30f51ae2abd98fabe32faa54f47",
+  "methode": "v2.2 — verdicts explicites, Q08/Q09 cadres UI scoppés, Q13 en-tête accentué, B05 §19 comparaison exacte §09.2, Q28/Q29 corrigés, B06 extraction≠certification, D7 comparaison exacte",
+  "sha256_master": "feb2b2e8013663af3307043013a72e8514ae8c2c1d0d6eca45e2704ed3e45c32",
   "master_lines": 40389,
   "roles": 27,
   "role_codes_resolved": 27,
@@ -14,17 +14,17 @@
   "migration_tables": 143,
   "b05": {
     "total": 1080,
-    "PASS_DOCUMENTAIRE": 130,
-    "PASS_HERITAGE": 47,
-    "NOT_TESTED": 876,
+    "PASS_DOCUMENTAIRE": 151,
+    "PASS_HERITAGE": 46,
+    "NOT_TESTED": 856,
     "FAIL": 0,
     "A_DECIDER": 27
   },
   "b04": {
     "controles": 4380,
-    "PASS_DOCUMENTAIRE": 2779,
+    "PASS_DOCUMENTAIRE": 3004,
     "NON_APPLICABLE": 343,
-    "NOT_TESTED": 1258,
+    "NOT_TESTED": 1033,
     "FAIL": 0,
     "rows_35_3": 146,
     "distinct_35_3": 146
@@ -51,6 +51,7 @@
     "CIBLE_DEV_ROUTE_DEFINIE": 56
   },
   "coherence": {
+    "b05_role_route_pairs": 396,
     "duplicate_headings": [],
     "parcours_numbers_found": [
       "1",
@@ -66,6 +67,22 @@
       "12",
       "13"
     ],
-    "header_branch_mentions": "Branche documentaire :** main — mission SMS-BLUEPRINT-CERTIFICATION-100 (audit indépendant, voir docs/SMS-BLUEPRINT-CERTIFICATION-100-RAPPORT.md)\r"
-  }
+    "header_branch_mentions": "Branche documentaire :** main — mission SMS-BLUEPRINT-CERTIFICATION-100 (audit indépendant, voir docs/SMS-BLUEPRINT-CERTIFICATION-100-RAPPORT.md)",
+    "b04_targeted_control_counts": {
+      "Q08": {
+        "PASS_DOCUMENTAIRE": 33,
+        "NOT_TESTED": 113
+      },
+      "Q09": {
+        "PASS_DOCUMENTAIRE": 46,
+        "NOT_TESTED": 100
+      },
+      "Q13": {
+        "PASS_DOCUMENTAIRE": 146
+      }
+    }
+  },
+  "audit_date": "2026-12-19",
+  "master_blob_sha": "75370eae09ee6d76c993f2d60a02629c6f35560a",
+  "audit_source_head": "ed044ecdb858c3ed1f0268e3809ed0aa5c00cde8"
 }

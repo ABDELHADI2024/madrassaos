@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Audit reproductible blueprint — SMS-BLUEPRINT-CERTIFICATION-100 (révision méthodologique v2.1)
+// Audit reproductible blueprint — SMS-BLUEPRINT-CERTIFICATION-100 (révision méthodologique v2.2)
 // Usage: node scripts/audit-blueprint-certification-v2.mjs [master] [b05csv] [outdir]
 // Sorties: <outdir>/B05-MATRICE-REVISEE.csv, B04-4380-CONTROLES.csv, B06-RESOLUTION.csv,
 //          D7-ROUTES.csv, audit-global.json
@@ -70,6 +70,32 @@ export function checkQ28(ctx) {
 
 // Q29 — Tables citées rattachées à un contrat §17 ET documentées dans la fiche §J.
 // ctx: { secA, secC, secF, secJ, entityNames:Set, migrationTables:Set }
+export function checkWireframe(section, device) {
+  const label = device === "desktop" ? /wireframe desktop|desktop\s*\(/i : /wireframe mobile|mobile\s*\(/i;
+  const m = label.exec(section || "");
+  if (!m) return { verdict: "NOT_TESTED", evidence: "§B: étiquette " + device + " absente" };
+  const tail = section.slice(m.index + m[0].length);
+  const nextLabel = /wireframe (?:desktop|mobile)|(?:desktop|mobile)\s*\(/i.exec(tail);
+  const scoped = nextLabel ? tail.slice(0, nextLabel.index) : tail;
+  const fence = /```[a-z]*\n([\s\S]*?)```/i.exec(scoped);
+  if (!fence) return { verdict: "NOT_TESTED", evidence: "§B: aucun bloc de code rattaché à l'étiquette " + device };
+  const lines = fence[1].split(/\r?\n/).filter(line => line.trim());
+  const framed = lines.filter(line => /[┌┐├┤└┘─│]/.test(line) || /^\s*\|/.test(line)).length;
+  return lines.length >= 10 && framed >= 3
+    ? { verdict: "PASS_DOCUMENTAIRE", evidence: "§B: wireframe " + device + " rattaché à son étiquette, " + lines.length + " lignes dont " + framed + " lignes de cadre UI" }
+    : { verdict: "NOT_TESTED", evidence: "§B: wireframe " + device + " incomplet ou non démontré (" + lines.length + " lignes, " + framed + " lignes de cadre UI; requis ≥10 et ≥3)" };
+}
+
+export function checkButtonTable(section) {
+  const header = (section || "").split(/\r?\n/).find(line => /^\s*\|/.test(line) && /\|/.test(line));
+  const cells = header ? header.split("|").map(cell => norm(cell.trim())) : [];
+  const hasIdAndLabel = cells.some(cell => cell === "id") && cells.some(cell => cell === "libelle");
+  const rows = ((section || "").match(/^\| (?:[A-Z0-9-]+-)?D\d+ \|/gm) || []).length;
+  return hasIdAndLabel && rows >= 1
+    ? { verdict: "PASS_DOCUMENTAIRE", evidence: "§D: en-tête ID+Libellé, " + rows + " bouton(s) contractualisé(s)" }
+    : { verdict: "NOT_TESTED", evidence: "§D: en-tête ID+Libellé=" + hasIdAndLabel + ", lignes D=" + rows };
+}
+
 export function checkQ29(ctx) {
   const cand = new Set();
   for (const sec of [ctx.secA || "", ctx.secC || "", ctx.secF || "", ctx.secJ || ""]) {
@@ -368,7 +394,7 @@ if (!isMain) { /* import pour tests: aucune exécution */ } else {
     //  - §§01/02/03/16: même contrôle déterministe que ci-dessus (re-vérification complète);
     //  - autres: re-vérification structurelle (présence, marqueurs, références résolues, wireframe non dupliqué).
     const n = row.section_no;
-    if (["01", "02", "03", "16"].includes(n)) {
+    if (["01", "02", "03", "16", "19"].includes(n)) {
       const det = contentB05(row, st);
       if (det.verdict === "PASS_DOCUMENTAIRE") return { verdict: "PASS_DOCUMENTAIRE", evidence: "[héritage 023 re-vérifié] " + det.evidence };
       return { verdict: "NOT_TESTED", evidence: "[héritage 023 rétrogradé] " + det.evidence };
@@ -450,16 +476,13 @@ if (!isMain) { /* import pour tests: aucune exécution */ } else {
       case "Q06": { const m = S.A.match(/Prérequis\s*:\s*([^\n]+)/); return m && m[1].trim().length > 5 ? { v: "PASS_DOCUMENTAIRE", e: "§A « Prérequis : " + m[1].trim().slice(0, 80) + " »" } : { v: "NOT_TESTED", e: "§A « Prérequis » absent ou vide" }; }
       case "Q07": { const a = /Rôles autorisés\s*:\s*\S/.test(S.A), b = /Rôles interdits\s*:\s*\S/.test(S.A); return a && b ? { v: "PASS_DOCUMENTAIRE", e: "§A « Rôles autorisés » et « Rôles interdits » présents (rôles autorisés parsés: " + f.roleListA.join(",") + ")" } : { v: "NOT_TESTED", e: "§A rôles: autorisés=" + a + " interdits=" + b }; }
       case "Q08": case "Q09": {
-        const lbl = qid === "Q08" ? /wireframe desktop|desktop \(/i : /wireframe mobile|mobile \(/i;
-        if (!lbl.test(S.B)) return { v: "NOT_TESTED", e: "§B: étiquette " + (qid === "Q08" ? "desktop" : "mobile") + " absente" };
-        const blocks = [...S.B.matchAll(/```[a-z]*\n([\s\S]*?)```/g)].map(x => x[1].split("\n").filter(Boolean).length);
-        const ok = blocks.some(n => n >= 10);
-        return ok ? { v: "PASS_DOCUMENTAIRE", e: "§B: bloc " + (qid === "Q08" ? "desktop" : "mobile") + " ≥10 lignes (" + blocks.join("/") + " lignes)" } : { v: "NOT_TESTED", e: "§B: blocs insuffisants (" + blocks.join("/") + " lignes, ≥10 requis)" };
+        const result = checkWireframe(S.B, qid === "Q08" ? "desktop" : "mobile");
+        return { v: result.verdict, e: result.evidence };
       }
       case "Q10": { const items = S.C.split("\n").filter(l => /^\s*[-*•]/.test(l)).length; return /(En-tête|Menu|Contexte)/i.test(S.C) && items >= 2 ? { v: "PASS_DOCUMENTAIRE", e: "§C: en-tête/menu/contexte présents, " + items + " éléments de composition" } : { v: "NOT_TESTED", e: "§C: en-tête/menu/contexte ou < 2 éléments" }; }
       case "Q11": { const m = (S.C.match(/cartes?|indicateurs?|KPI/gi) || []).length; return m >= 2 ? { v: "PASS_DOCUMENTAIRE", e: "§C: " + m + " mentions explicites carte(s)/indicateur(s)/KPI" } : { v: "NOT_TESTED", e: "§C: " + m + " mention(s) carte/indicateur/KPI (< 2)" }; }
       case "Q12": { const m = S.C.match(/Sources\s*:|Listes?\s*:|Tableaux?\s*:/i); return m ? { v: "PASS_DOCUMENTAIRE", e: "§C: ligne « " + m[0].trim() + " » présente avec sources fonctionnelles" } : { v: "NOT_TESTED", e: "§C: aucune ligne Sources/listes/tableaux" }; }
-      case "Q13": { const hdr = /^\|.*\bID\b.*\bLibellé\b/m.test(S.D); const rows = (S.D.match(/^\| (?:[A-Z0-9-]+-)?D\d+ \|/gm) || []).length; return hdr && rows >= 1 ? { v: "PASS_DOCUMENTAIRE", e: "§D: en-tête ID+Libellé, " + rows + " bouton(s) contractualisé(s)" } : { v: "NOT_TESTED", e: "§D: en-tête ID+Libellé=" + hdr + ", lignes D=" + rows }; }
+      case "Q13": { const result = checkButtonTable(S.D); return { v: result.verdict, e: result.evidence }; }
       case "Q14": { const hdr = /Permission/i.test(S.D) && /(Résultat attendu|Succès \/ Échec|Refus permission)/i.test(S.D); return hdr ? { v: "PASS_DOCUMENTAIRE", e: "§D: en-tête contient Permission + Résultat/Succès-Échec/Refus (colonnes contractualisées)" } : { v: "NOT_TESTED", e: "§D: en-tête sans colonne Permission/Résultat/Refus complète" }; }
       case "Q15": case "Q16": case "Q17": {
         if (/Non applicable/i.test(S.E)) {
@@ -517,7 +540,7 @@ if (!isMain) { /* import pour tests: aucune exécution */ } else {
       let res;
       try { res = qCheck(qid, f); } catch (err) { res = { v: "NOT_TESTED", e: "erreur de contrôle: " + err.message }; }
       b04Counts[res.v]++;
-      b04RowsOut.push([bid, qid, def, res.v, res.e, "scripts/audit-blueprint-certification-v2.mjs (méthode v2.1)"].map(esc).join(","));
+      b04RowsOut.push([bid, qid, def, res.v, res.e, "scripts/audit-blueprint-certification-v2.mjs (méthode v2.2)"].map(esc).join(","));
     }
   }
   fs.writeFileSync(path.join(outDir, "B04-4380-CONTROLES.csv"),
@@ -606,7 +629,7 @@ if (!isMain) { /* import pour tests: aucune exécution */ } else {
   const b04Section = md.slice(md.indexOf("### 35.3"), md.indexOf("## 36 —", md.indexOf("### 35.3")));
   const b04Rows35 = [...b04Section.matchAll(/^\| (BP-[A-Z0-9-]+) \|/gm)].map(x => x[1]);
   const global = {
-    methode: "v2.1 — verdicts explicites, heuristiques non certifiantes, Q28/Q29 corrigés, B06 extraction≠certification, D7 comparaison exacte",
+    methode: "v2.2 — verdicts explicites, Q08/Q09 cadres UI scoppés, Q13 en-tête accentué, B05 §19 comparaison exacte §09.2, Q28/Q29 corrigés, B06 extraction≠certification, D7 comparaison exacte",
     sha256_master: sha256,
     master_lines: md.split(/\r?\n/).length,
     roles: roleHeads.length, role_codes_resolved: roleCodes.size, role04_table_rows: role04.size,
@@ -618,6 +641,7 @@ if (!isMain) { /* import pour tests: aucune exécution */ } else {
     b06: { rows: b06Lines.length, ...b06Counts, permissions_certifiees: 0, note: "D4 ouvert: aucune permission certifiée, uniquement extraites" },
     d7: { ecrans: d7Rows.length, ...d7Counts },
     coherence: {
+      b05_role_route_pairs: [...invRoleToScreens.values()].reduce((n, set) => n + set.size, 0),
       duplicate_headings: dupHeadings,
       parcours_numbers_found: parcours,
       header_branch_mentions: (md.slice(0, 3000).match(/Branche documentaire[^\n]*/i) || [])[0] || "",
