@@ -2,7 +2,8 @@
 
 **Dépôt :** ABDELHADI2024/madrassaos  
 **Branche PR :** `docs/blueprint-certification-100`  
-**HEAD vérifié avant ce lot :** `ed044ecdb858c3ed1f0268e3809ed0aa5c00cde8`  
+**HEAD de contenu et d’artefacts audités :** `48b40177ef28f002fae5a8ebaaacdf7a82968f96`  
+**HEAD antérieur vérifié avant ce lot :** `ed044ecdb858c3ed1f0268e3809ed0aa5c00cde8`  
 **Base `main` vérifiée :** `7dc38451e2cff584c302e979933dd869bb47fbf1`  
 **État de la PR :** ouverte, non fusionnée. Aucun changement sur `main`.  
 **Date de recalcul :** 2026-12-19
@@ -162,7 +163,7 @@ fiche ; priorité de source fixée en §00.5. D8 est clos sans élargir le catal
 | `pnpm test` | NOT RUN — le checkout local partiel ne contient pas de `package.json` ni les dépendances |
 | Audit complet avec l’ensemble migrations et pages du dépôt | NOT RUN — les sources locales n’incluent pas le dépôt complet; les valeurs B06/D7 existantes ont été préservées |
 
-Les checks GitHub précédemment observés sur l’ancien HEAD `ed044ecdb858c3ed1f0268e3809ed0aa5c00cde8` étaient verts : SMS PRO validation `50495142079`, Phase 1 validation `50495142109`, Web + Mobile dependency validation `50495142110`. Ils ne valent pas preuve CI pour le nouveau HEAD après publication. Les checks du HEAD final doivent être consultés séparément.
+Checks GitHub sur le HEAD de contenu et d’artefacts `48b40177ef28f002fae5a8ebaaacdf7a82968f96` : **PASS** — SMS PRO validation `50499230307`, Phase 1 validation `50499230298`, Web + Mobile dependency validation `50499230326`. Le check Vercel du même SHA est **success**. Ce rapport sera ajouté ensuite comme seul changement documentaire; le HEAD final de PR et ses checks sont vérifiés séparément dans la description de la PR.
 
 ## 6. Limites de l'audit
 
