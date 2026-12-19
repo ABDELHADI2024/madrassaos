@@ -156,7 +156,7 @@ fiche ; priorité de source fixée en §00.5. D8 est clos sans élargir le catal
 | `node --check scripts/audit-blueprint-certification-v2.mjs` | PASS |
 | `node --test scripts/audit-blueprint-certification-v2.test.mjs` | PASS — 21/21, dont les nouveaux cas Q02/Q03/Q06, Q14, Q15–Q17 et §20 |
 | Audit v2 complet sur blueprint, CSV, migrations et arborescence de routes du HEAD source | PASS; B04/B05/B06/D7/JSON générés deux fois et byte-identical |
-| `node --test scripts/check-v2.mjs` | PASS — 3/3, avec les fichiers référencés récupérés depuis la branche |
+| `node --test scripts/check-v2.mjs` | NOT RUN valide — l’exécution dans le snapshot partiel s’arrête sur `ENOENT: catalogue/historique.json`, absent du snapshot |
 | `git diff --check` | PASS |
 | `pnpm test` | NOT RUN — le checkout local partiel ne contient pas de `package.json` ni les dépendances |
 | Sources B06/D7 | PASS — 186 fichiers SQL analysés; 100 chemins applicatifs pris dans l’arbre Git du HEAD exact; B06/D7 régénérés et identiques aux CSV publiés |
