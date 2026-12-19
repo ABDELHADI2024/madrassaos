@@ -3,6 +3,9 @@
 **Dépôt :** ABDELHADI2024/madrassaos
 **Branche PR :** `docs/blueprint-certification-100`
 **HEAD exact des sources analysées :** `a5203f3e22c9278bd7e5bf2e4a249a9539c956e4`
+**HEAD de la PR vérifié avant la présente mise à jour :** `c6ad375fdae29e907b8384ceeeb054f891b41983` (PR #46 ouverte, non fusionnée, mergeable).
+**HEAD de `main` vérifié :** `7dc38451e2cff584c302e979933dd869bb47fbf1`.
+**Portée des commits après le commit source :** aucun changement du blueprint, des sources applicatives ou des migrations; changements de rapport, script/tests et artefacts, puis synchronisation du JSON. Les résultats restent rattachés au commit source indiqué, pas présentés comme un audit fonctionnel du HEAD PR.
 **HEAD de départ de la révision v2.3 :** `8f93a227d6612dbb8cedf99ac574a51b5e9b5f26`
 **Base `main` vérifiée :** `7dc38451e2cff584c302e979933dd869bb47fbf1`
 **État de la PR :** ouverte, non fusionnée. Aucun changement sur `main`.
@@ -37,7 +40,7 @@ Le script conserve des verdicts séparés : `PASS_DOCUMENTAIRE`, `PASS_HERITAGE`
 |---|---|
 | B05 — 1 080 lignes | 151 `PASS_DOCUMENTAIRE`, 46 `PASS_HERITAGE`, 856 `NOT_TESTED`, 0 `FAIL`, 27 `A_DECIDER` |
 | B04 — 4 380 contrôles | 1 460 `PASS_DOCUMENTAIRE`, 343 `NON_APPLICABLE`, 2 577 `NOT_TESTED`, 0 `FAIL` |
-| B06 — 244 sous-modules | rôles : 220 définis par source / 24 à décider ; permissions : 244 extraites / 0 certifiée ; données : 181 sous contrat §17 / 47 sans contrat / 16 à décider ; circuits : 243 identifiés / 1 à décider |
+| B06 — 244 sous-modules | rôles : 220 définis par source / 24 à décider ; permissions : 244 extraites / 0 certifiée ; données : 181 lignes de sous-modules avec contrat §17 / 47 lignes sans contrat (22 identifiants distincts) / 16 à décider ; circuits : 243 identifiés / 1 à décider |
 | D7 — 146 routes | 90 routes exactes présentes dans le code ; 56 routes documentées et suivies comme cibles de développement |
 
 B04 Q08 : 33 PASS / 113 `NOT_TESTED` ; Q09 : 46 PASS / 100 `NOT_TESTED` ; Q13 : 146 PASS. Q02/Q03/Q06, Q10–Q12, Q18/Q19, Q22–Q24, Q25–Q27 et Q20 avec modale ont été rétrogradés à `NOT_TESTED` faute de preuve sémantique ou structurée suffisante. Q14 n’est PASS que si des lignes D contiennent des valeurs non vides de permission et de résultat; Q15–Q17 exigent des valeurs remplies dans les cellules de formulaire pertinentes; D4 empêche toujours de certifier la nomenclature. Les 343 `NON_APPLICABLE` restent une catégorie distincte et ne sont pas comptés comme PASS.
@@ -50,6 +53,10 @@ Les 27 inventaires B05 §19 couvrent les 396 couples rôle-route présents en §
 ### Limites des artefacts et reproductibilité
 
 Le blueprint, le CSV B05 source, le script et les sources nécessaires à l’audit ont été récupérés depuis le HEAD exact `a5203f3e22c9278bd7e5bf2e4a249a9539c956e4`. Les 186 fichiers SQL (170 migrations, 6 baseline, 20 live-baseline) ont été audités; le script en extrait 143 tables de migration. Pour D7, l’arbre Git récursif exact fournit les chemins des 100 fichiers `page.tsx`/`route.ts` utilisés par le contrôle d’existence. Deux exécutions complètes ont produit les cinq sorties B04/B05/B06/D7/JSON identiques octet par octet. Les CSV B06 et D7 recalculés sont identiques aux artefacts publiés. Les contenus applicatifs n’ont pas été exécutés ni évalués fonctionnellement.
+
+## Décisions propriétaire
+
+Le registre détaillé des questions, sources examinées, options étayées, risques et informations manquantes est publié dans [`DECISIONS-PROPRIETAIRE.md`](blueprint-audit-100/DECISIONS-PROPRIETAIRE.md). Les 47 lignes B06 sans contrat §17 correspondent à 22 identifiants distincts; les 16 lignes RH en `A_DECIDER` sont comptées séparément.
 
 ## 3. Corrections de contenu apportées au blueprint (cette session)
 
