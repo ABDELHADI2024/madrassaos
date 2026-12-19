@@ -177,6 +177,14 @@ test("Q08/Q09 — unrelated long code block and label alone do not pass", () => 
   assert.equal(checkWireframe(labelOnly, "mobile").verdict, "NOT_TESTED");
 });
 
+test("Q08/Q09 v2.6 — bloc étiqueté de 9 lignes toutes cadrées passe (critère cadre, pas seuil de lignes)", () => {
+  const compact = "Wireframe desktop:\n```text\n┌────────────┐\n│ Header     │\n├────────────┤\n│ Menu       │\n│ Content    │\n│ Row        │\n│ Footer     │\n└────────────┘\n```";
+  assert.equal(compact.split("\n").length, 11); // cadre + étiquette + fence
+  assert.equal(checkWireframe(compact, "desktop").verdict, "PASS_DOCUMENTAIRE");
+  const three = "Wireframe mobile:\n```text\n┌──┐\n│ x│\n└──┘\n```";
+  assert.equal(checkWireframe(three, "mobile").verdict, "NOT_TESTED");
+});
+
 test("Q13 — header ID/Libellé works with accented heading", () => {
   const d = "| ID | Libellé | Permission | Résultat attendu |\n|---|---|---|---|\n| D01 | Créer | x.y.write | Créé |";
   assert.equal(checkButtonTable(d).verdict, "PASS_DOCUMENTAIRE");

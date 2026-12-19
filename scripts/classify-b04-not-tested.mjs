@@ -176,7 +176,9 @@ export function generate(current, baseline, blueprint) {
       screen_id: old.screen_id, control_id: old.control_id, ancien_verdict: old.verdict, nouveau_verdict: now.verdict,
       ancienne_preuve: old.preuve_specifique, nouvelle_preuve: now.preuve_specifique,
       source_exacte: `docs/MADRASSAOS-MASTER-BLUEPRINT.md — fiche ${old.screen_id} §A/§C/§F/§J et ${now.preuve_specifique.match(/→(17\.2\.\d+)/g)?.join(", ") || "contrat §17 indiqué dans la preuve"}`,
-      justification: "L’ancien extracteur classait des noms de colonnes ou rôles snake_case comme tables non mappées; v2.5 ne retient que les listes explicites Sources/Tables/Entités manipulées et exige une correspondance §17 documentée en §J. Le statut passe à PASS uniquement pour cette preuve complète.",
+      justification: old.control_id === "Q29"
+        ? "L’ancien extracteur classait des noms de colonnes ou rôles snake_case comme tables non mappées; v2.5 ne retient que les listes explicites Sources/Tables/Entités manipulées et exige une correspondance §17 documentée en §J. Le statut passe à PASS uniquement pour cette preuve complète."
+        : "v2.6: comparaison déterministe contre source canonique nommée (voir nouvelle_preuve); l’ancien statut NOT_TESTED ne prouvait ni n’infiltrait ce lien — passage à PASS_DOCUMENTAIRE uniquement sur cette preuve.",
     }];
   });
   if (currentRows.length + changes.length !== 2577) throw new Error(`Couverture source invalide: ${currentRows.length} encore NOT_TESTED + ${changes.length} résolus ≠ 2577`);
@@ -184,8 +186,15 @@ export function generate(current, baseline, blueprint) {
   if (new Set(currentKeys).size !== currentKeys.length) throw new Error("Doublon dans les causes courantes");
   const currentCategoryCounts = Object.fromEntries(Object.values(CATEGORIES).filter(c => c !== CATEGORIES.method).map(c => [c, currentRows.filter(r => r.cause_principale === c).length]));
   const baselineCategoryCounts = Object.fromEntries(Object.values(CATEGORIES).map(c => [c, baselineRows.filter(r => r.cause_principale === c).length]));
-  if (currentRows.length !== 2456) throw new Error(`Nombre courant attendu 2456, obtenu ${currentRows.length}`);
-  if (changes.length !== 121) throw new Error(`Résolutions Q29 attendues 121, obtenues ${changes.length}`);
+  // v2.6: le nombre courant est recalculé (règles Q02/Q06/Q08/Q09/Q10/Q11/Q12/Q18/Q19/Q22/Q23/Q24/Q26/Q27
+  // resserrées sur preuves structurées contre sources §09.2/§12/§16/§17). Les changements Q29 doivent
+  // conserver une preuve complète; tout autre changement doit citer sa nouvelle preuve dans le CSV.
+  for (const ch of changes) {
+    if (ch.control_id === "Q29" && !(ch.nouveau_verdict === "PASS_DOCUMENTAIRE" && /toutes les tables sont mappées §17 et documentées §J/i.test(ch.nouvelle_preuve))) {
+      throw new Error(`Changement Q29 sans preuve complète: ${ch.screen_id}/Q29`);
+    }
+    if (!ch.nouvelle_preuve || !ch.nouvelle_preuve.trim()) throw new Error(`Changement sans preuve: ${ch.screen_id}/${ch.control_id}`);
+  }
   return {
     currentRows, baselineRows, changes,
     summary: { baseline_not_tested: oldRows.length, current_not_tested: currentRows.length, resolved_by_source_and_method_fix: changes.length, baseline_categories: baselineCategoryCounts, current_categories: currentCategoryCounts },

@@ -1024,8 +1024,10 @@ Pour chacun des 27 rôles, les 40 sections suivantes doivent être renseignées.
 **16 Route d'atterrissage après connexion :** `/platform`
 
 **17 Périmètre des données visibles :** Toutes les écoles, tous les abonnements, toutes les factures SaaS, tous les groupes. Aucune donnée pédagogique individuelle (notes, présences) sauf en cas d'audit exceptionnel.
+Entités des écrans §19 (fiches §J) : audit_logs (§17), conversations_messages (§17), fee_structures (§17), profiles (§17), school_invoices (§17), school_payments (§17), schools (§17).
 
 **18 Périmètre des données modifiables :** Informations d'établissement, abonnements, modules activés, propriétaire désigné. Aucune donnée métier scolaire (notes, présences).
+Entités des écrans §19 (fiches §J) : audit_logs (§17), conversations_messages (§17), fee_structures (§17), profiles (§17), school_invoices (§17), school_payments (§17), schools (§17).
 
 **19 Inventaire exhaustif des pages :** `/platform`, `/platform/agreements`, `/platform/agreements/[id]`, `/platform/invoices`, `/platform/invoices/[id]`, `/platform/payments`, `/platform/plans`, `/platform/plans/[id]`, `/platform/prospects`, `/platform/prospects/[id]`, `/platform/schools`, `/platform/schools/[id]`, `/platform/schools/[id]/invite`, `/platform/schools/[id]/modules`, `/platform/schools/[id]?tab=billing`, `/platform/schools/[id]?tab=modules`, `/platform/schools/[id]?tab=opening`, `/platform/schools/[id]?tab=overview`, `/platform/schools/[id]?tab=owner`, `/platform/schools/[id]?tab=support`, `/platform/schools/create`, `/platform/schools/create/wizard`, `/platform/settings`, `/platform/subscriptions`, `/platform/subscriptions/[id]`, `/platform/support`, `/platform/support/[id]` (source : catalogue canonique §09.2).
 
@@ -1160,8 +1162,10 @@ Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-SA1-002 (/platfor
 **16 Route d'atterrissage après connexion :** `/group`
 
 **17 Périmètre des données visibles :** Tous les établissements rattachés au groupe. Données consolidées (élèves, présences, factures, etc.) sans PII individuelle.
+Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17), conversations_messages (§17), delegations (§17), grades (§17), group_school_links (§17), hr_employees_contracts_leaves (§17), role_permissions (§17), school_documents (§17), school_invoices (§17).
 
 **18 Périmètre des données modifiables :** Politiques communes, dérogations locales, mandats membres, rattachements écoles. Aucune donnée métier scolaire individuelle (notes, présences d'élèves spécifiques).
+Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17), conversations_messages (§17), delegations (§17), grades (§17), group_school_links (§17), hr_employees_contracts_leaves (§17), role_permissions (§17), school_documents (§17), school_invoices (§17).
 
 **19 Inventaire exhaustif des pages :** `/group`, `/group/admissions`, `/group/audit`, `/group/communication`, `/group/export`, `/group/finance`, `/group/hr`, `/group/links`, `/group/members`, `/group/pedagogy`, `/group/policies` (source : catalogue canonique §09.2).
 
@@ -1316,6 +1320,7 @@ Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/a
 **16 Route d'atterrissage après connexion :** `/group`
 
 **17 Périmètre des données visibles :** Tous les établissements du groupe. Données consolidées (lecture).
+Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17), conversations_messages (§17), grades (§17), group_school_links (§17), hr_employees_contracts_leaves (§17), role_permissions (§17), school_documents (§17), school_invoices (§17).
 
 **18 Périmètre des données modifiables :** Dérogations locales, annonces (brouillon ou publié selon permission).
 Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17), conversations_messages (§17), grades (§17), hr_employees_contracts_leaves (§17), role_permissions (§17), school_invoices (§17).
@@ -1452,6 +1457,7 @@ Renouvellements des rattachements écoles, dates de facturation groupe. (consult
 **16 Route d'atterrissage après connexion :** `/group`
 
 **17 Périmètre des données visibles :** Tous les établissements du groupe. Données pédagogiques consolidées (classes, matières, évaluations, présences agrégées). Sans PII individuelle d'élèves.
+Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17), conversations_messages (§17), grades (§17), role_permissions (§17), school_documents (§17).
 
 **18 Périmètre des données modifiables :** Dérogations pédagogiques locales, annonces pédagogiques. Aucune donnée métier scolaire individuelle.
 Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17), conversations_messages (§17), grades (§17), role_permissions (§17).
@@ -1588,6 +1594,7 @@ Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/a
 **16 Route d'atterrissage après connexion :** `/group`
 
 **17 Périmètre des données visibles :** Tous les établissements du groupe. Données financières consolidées (factures, encaissements, budgets, soldes). Sans PII individuelle d'élèves.
+Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17), role_permissions (§17), school_documents (§17), school_invoices (§17).
 
 **18 Périmètre des données modifiables :** Dérogations financières locales, validation des écritures. Aucune donnée métier scolaire individuelle.
 Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17), role_permissions (§17), school_invoices (§17).
@@ -1720,8 +1727,10 @@ Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-004 (/group/f
 **16 Route d'atterrissage après connexion :** `/group`
 
 **17 Périmètre des données visibles :** Tous les établissements du groupe. Données administratives consolidées (admissions, RH, communication). Sans PII individuelle d'élèves ni de personnel.
+Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17), conversations_messages (§17), hr_employees_contracts_leaves (§17), role_permissions (§17), school_documents (§17).
 
 **18 Périmètre des données modifiables :** Annonces de communication du groupe. Aucune donnée métier scolaire individuelle.
+Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17), conversations_messages (§17), hr_employees_contracts_leaves (§17), role_permissions (§17), school_documents (§17).
 
 **19 Inventaire exhaustif des pages :** `/group`, `/group/admissions`, `/group/communication`, `/group/export`, `/group/hr`, `/group/policies` (source : catalogue canonique §09.2).
 
@@ -1855,6 +1864,7 @@ Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/a
 **16 Route d'atterrissage après connexion :** `/group`
 
 **17 Périmètre des données visibles :** Tous les établissements du groupe. Toutes les données d'audit (lecture seule sur tous les domaines).
+Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17), conversations_messages (§17), grades (§17), group_school_links (§17), hr_employees_contracts_leaves (§17), role_permissions (§17), school_documents (§17), school_invoices (§17).
 
 **18 Périmètre des données modifiables :** Aucune (lecture seule).
 Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17), school_documents (§17).
@@ -1985,8 +1995,10 @@ Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/a
 **16 Route d'atterrissage après connexion :** `/group`
 
 **17 Périmètre des données visibles :** Tous les établissements du groupe. Données d'admissions, de communication et de rattachements.
+Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17), conversations_messages (§17), role_permissions (§17), school_documents (§17).
 
 **18 Périmètre des données modifiables :** Annonces de communication, dossiers d'admission, rattachements écoles.
+Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17), conversations_messages (§17), role_permissions (§17), school_documents (§17).
 
 **19 Inventaire exhaustif des pages :** `/group`, `/group/admissions`, `/group/communication`, `/group/export`, `/group/policies` (source : catalogue canonique §09.2).
 
@@ -2119,6 +2131,7 @@ Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-GRP-002 (/group/a
 **16 Route d'atterrissage après connexion :** `/school/dashboard`
 
 **17 Périmètre des données visibles :** Toutes les données de l'établissement (élèves, personnel, finances, pédagogie, etc.).
+Entités des écrans §19 (fiches §J) : academic_years (§17), admissions_applications (§17), attendance_records (§17), audit_logs (§17), canteen_menus_reservations (§17), cash_sessions (§17), competencies (§17), conversations_messages (§17), delegations (§17), discipline_incidents (§17), evaluations (§17), fee_structures (§17), grades (§17), health_records_pai (§17), homework (§17), hr_employees_contracts_leaves (§17), library_loans (§17), memberships (§17), notifications_outbox (§17), profiles (§17), role_permissions (§17), school_activities (§17), school_assets_facilities (§17), school_classes (§17), school_documents (§17), school_expenses (§17), school_invoices (§17), school_payments (§17), school_subjects (§17), schools (§17), students (§17), timetable_slots (§17), transport_lines (§17), v4_school_responsibilities (§17).
 
 **18 Périmètre des données modifiables :** Toutes les données de l'établissement.
 Entités des écrans §19 (fiches §J) : academic_years (§17), admissions_applications (§17), audit_logs (§17), cash_sessions (§17), competencies (§17), conversations_messages (§17), evaluations (§17), fee_structures (§17), grades (§17), homework (§17), hr_employees_contracts_leaves (§17), memberships (§17), notifications_outbox (§17), school_classes (§17), school_documents (§17), school_expenses (§17), school_invoices (§17), school_payments (§17), school_subjects (§17), students (§17), timetable_slots (§17), v4_school_responsibilities (§17).
@@ -2389,8 +2402,10 @@ Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-SCH-011 (/school/
 **16 Route d'atterrissage après connexion :** `/school/academics`
 
 **17 Périmètre des données visibles :** Données pédagogiques de l'établissement (classes, matières, évaluations, notes, présences agrégées par classe).
+Entités des écrans §19 (fiches §J) : academic_years (§17), attendance_records (§17), audit_logs (§17), competencies (§17), discipline_incidents (§17), evaluations (§17), grades (§17), homework (§17), school_classes (§17), school_subjects (§17), students (§17), timetable_slots (§17).
 
 **18 Périmètre des données modifiables :** Classes, matières, programmes, évaluations, notes.
+Entités des écrans §19 (fiches §J) : academic_years (§17), attendance_records (§17), audit_logs (§17), competencies (§17), discipline_incidents (§17), evaluations (§17), grades (§17), homework (§17), school_classes (§17), school_subjects (§17), students (§17), timetable_slots (§17).
 
 **19 Inventaire exhaustif des pages :** `/school/academics/classes`, `/school/academics/competencies`, `/school/academics/evaluations`, `/school/academics/exams`, `/school/academics/programs`, `/school/academics/subjects`, `/school/academics/timetable`, `/school/academics/years`, `/school/attendance`, `/school/dashboard`, `/school/discipline`, `/school/grades`, `/school/homework`, `/school/students` (source : catalogue canonique §09.2).
 
@@ -2514,8 +2529,10 @@ Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-SCH-011 (/school/
 **16 Route d'atterrissage après connexion :** `/school/finance`
 
 **17 Périmètre des données visibles :** Données financières de l'établissement (tarifs, factures, paiements, caisses, budgets).
+Entités des écrans §19 (fiches §J) : audit_logs (§17), cash_sessions (§17), fee_structures (§17), school_classes (§17), school_expenses (§17), school_invoices (§17), school_payments (§17).
 
 **18 Périmètre des données modifiables :** Tarifs, factures, paiements, caisses, dépenses, budgets.
+Entités des écrans §19 (fiches §J) : audit_logs (§17), cash_sessions (§17), fee_structures (§17), school_classes (§17), school_expenses (§17), school_invoices (§17), school_payments (§17).
 
 **19 Inventaire exhaustif des pages :** `/school/dashboard`, `/school/finance/accounting`, `/school/finance/budgets`, `/school/finance/cash`, `/school/finance/expenses`, `/school/finance/fees`, `/school/finance/invoices`, `/school/finance/payments` (source : catalogue canonique §09.2).
 
@@ -2638,8 +2655,10 @@ Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-021 (/school
 **16 Route d'atterrissage après connexion :** `/school/workspace`
 
 **17 Périmètre des données visibles :** Données de gouvernance de l'établissement (utilisateurs, rôles, permissions, modules, délégations).
+Entités des écrans §19 (fiches §J) : academic_years (§17), admissions_applications (§17), attendance_records (§17), audit_logs (§17), canteen_menus_reservations (§17), cash_sessions (§17), competencies (§17), conversations_messages (§17), delegations (§17), discipline_incidents (§17), evaluations (§17), fee_structures (§17), grades (§17), health_records_pai (§17), homework (§17), hr_employees_contracts_leaves (§17), library_loans (§17), memberships (§17), notifications_outbox (§17), profiles (§17), role_permissions (§17), school_activities (§17), school_assets_facilities (§17), school_classes (§17), school_documents (§17), school_expenses (§17), school_invoices (§17), school_payments (§17), school_subjects (§17), schools (§17), students (§17), timetable_slots (§17), transport_lines (§17), v4_school_responsibilities (§17).
 
 **18 Périmètre des données modifiables :** Utilisateurs, rôles, permissions, modules, délégations, approbations.
+Entités des écrans §19 (fiches §J) : academic_years (§17), admissions_applications (§17), attendance_records (§17), audit_logs (§17), canteen_menus_reservations (§17), cash_sessions (§17), competencies (§17), conversations_messages (§17), delegations (§17), discipline_incidents (§17), evaluations (§17), fee_structures (§17), grades (§17), health_records_pai (§17), homework (§17), hr_employees_contracts_leaves (§17), library_loans (§17), memberships (§17), notifications_outbox (§17), profiles (§17), role_permissions (§17), school_activities (§17), school_assets_facilities (§17), school_classes (§17), school_documents (§17), school_expenses (§17), school_invoices (§17), school_payments (§17), school_subjects (§17), schools (§17), students (§17), timetable_slots (§17), transport_lines (§17), v4_school_responsibilities (§17).
 
 **19 Inventaire exhaustif des pages :** `/school/academics/classes`, `/school/academics/competencies`, `/school/academics/evaluations`, `/school/academics/exams`, `/school/academics/programs`, `/school/academics/subjects`, `/school/academics/timetable`, `/school/academics/years`, `/school/admissions`, `/school/admissions/enrollments`, `/school/attendance`, `/school/catalog`, `/school/communication`, `/school/communication/messages`, `/school/communication/notifications`, `/school/communication/tasks`, `/school/dashboard`, `/school/discipline`, `/school/documents`, `/school/finance/accounting`, `/school/finance/budgets`, `/school/finance/cash`, `/school/finance/expenses`, `/school/finance/fees`, `/school/finance/invoices`, `/school/finance/payments`, `/school/governance`, `/school/governance/approvals`, `/school/governance/audit`, `/school/governance/delegations`, `/school/governance/features`, `/school/governance/memberships`, `/school/governance/org`, `/school/governance/permissions`, `/school/governance/privacy`, `/school/governance/roles`, `/school/governance/security`, `/school/governance/workflows`, `/school/grades`, `/school/homework`, `/school/hr`, `/school/hr/career`, `/school/hr/employees`, `/school/hr/leaves`, `/school/hr/payroll`, `/school/hr/qualifications`, `/school/hr/recruitment`, `/school/logistics`, `/school/logistics/activities`, `/school/logistics/canteen`, `/school/logistics/facilities`, `/school/logistics/infirmary`, `/school/logistics/library`, `/school/logistics/transport`, `/school/massar`, `/school/settings/branding`, `/school/students`, `/school/tasks`, `/school/workspace`, `/school/year-transition` (source : catalogue canonique §09.2).
 
@@ -2766,6 +2785,7 @@ Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-021 (/school
 **16 Route d'atterrissage après connexion :** `/school/admissions`
 
 **17 Périmètre des données visibles :** Données d'admissions, de communication et de tâches de l'établissement.
+Entités des écrans §19 (fiches §J) : admissions_applications (§17), attendance_records (§17), audit_logs (§17), conversations_messages (§17), grades (§17), notifications_outbox (§17), school_classes (§17), school_documents (§17), students (§17), v4_school_responsibilities (§17).
 
 **18 Périmètre des données modifiables :** Dossiers d'admission, annonces de communication, tâches administratives.
 Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17), conversations_messages (§17), v4_school_responsibilities (§17).
@@ -2889,6 +2909,7 @@ Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_l
 **16 Route d'atterrissage après connexion :** `/school/admissions`
 
 **17 Périmètre des données visibles :** Données d'admissions de l'établissement (candidatures, dossiers, décisions, listes d'attente).
+Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17), conversations_messages (§17), notifications_outbox (§17), school_classes (§17), students (§17), v4_school_responsibilities (§17).
 
 **18 Périmètre des données modifiables :** Dossiers d'admission, décisions, listes d'attente, réinscriptions.
 Entités des écrans §19 (fiches §J) : admissions_applications (§17), audit_logs (§17).
@@ -3008,8 +3029,10 @@ Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-SCH-011 (/school/
 **16 Route d'atterrissage après connexion :** `/school/hr`
 
 **17 Périmètre des données visibles :** Données RH de l'établissement (dossiers personnel, contrats, congés, qualifications).
+Entités des écrans §19 (fiches §J) : audit_logs (§17), conversations_messages (§17), hr_employees_contracts_leaves (§17), notifications_outbox (§17), school_classes (§17), v4_school_responsibilities (§17).
 
 **18 Périmètre des données modifiables :** Dossiers du personnel, congés, qualifications, recrutement.
+Entités des écrans §19 (fiches §J) : audit_logs (§17), conversations_messages (§17), hr_employees_contracts_leaves (§17), notifications_outbox (§17), school_classes (§17), v4_school_responsibilities (§17).
 
 **19 Inventaire exhaustif des pages :** `/school/communication`, `/school/communication/messages`, `/school/communication/notifications`, `/school/communication/tasks`, `/school/dashboard`, `/school/hr`, `/school/hr/career`, `/school/hr/employees`, `/school/hr/leaves`, `/school/hr/payroll`, `/school/hr/qualifications`, `/school/hr/recruitment` (source : catalogue canonique §09.2).
 
@@ -3130,8 +3153,10 @@ Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-SCH-042 (/school/
 **16 Route d'atterrissage après connexion :** `/school/communication`
 
 **17 Périmètre des données visibles :** Données de communication de l'établissement (messages, notifications, annonces, calendrier).
+Entités des écrans §19 (fiches §J) : audit_logs (§17), conversations_messages (§17), notifications_outbox (§17), school_classes (§17), v4_school_responsibilities (§17).
 
 **18 Périmètre des données modifiables :** Messages, notifications, annonces, événements du calendrier.
+Entités des écrans §19 (fiches §J) : audit_logs (§17), conversations_messages (§17), notifications_outbox (§17), school_classes (§17), v4_school_responsibilities (§17).
 
 **19 Inventaire exhaustif des pages :** `/school/communication`, `/school/communication/messages`, `/school/communication/notifications`, `/school/communication/tasks`, `/school/dashboard` (source : catalogue canonique §09.2).
 
@@ -3249,8 +3274,10 @@ Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-SCH-015 (/school/
 **16 Route d'atterrissage après connexion :** `/school/attendance`
 
 **17 Périmètre des données visibles :** Données de vie scolaire de l'établissement (présences, absences, retards, discipline).
+Entités des écrans §19 (fiches §J) : attendance_records (§17), audit_logs (§17), discipline_incidents (§17), school_classes (§17).
 
 **18 Périmètre des données modifiables :** Présences, absences, retards, incidents de discipline.
+Entités des écrans §19 (fiches §J) : attendance_records (§17), audit_logs (§17), discipline_incidents (§17), school_classes (§17).
 
 **19 Inventaire exhaustif des pages :** `/school/attendance`, `/school/dashboard`, `/school/discipline` (source : catalogue canonique §09.2).
 
@@ -3367,8 +3394,10 @@ Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-012 (/school
 **16 Route d'atterrissage après connexion :** `/school/attendance`
 
 **17 Périmètre des données visibles :** Données de présence des classes affectées et des incidents signalés.
+Entités des écrans §19 (fiches §J) : attendance_records (§17), audit_logs (§17), discipline_incidents (§17), school_classes (§17).
 
 **18 Périmètre des données modifiables :** Présences des classes affectées, signalements d'incidents.
+Entités des écrans §19 (fiches §J) : attendance_records (§17), audit_logs (§17), discipline_incidents (§17), school_classes (§17).
 
 **19 Inventaire exhaustif des pages :** `/school/attendance`, `/school/dashboard`, `/school/discipline` (source : catalogue canonique §09.2).
 
@@ -3484,8 +3513,10 @@ Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-012 (/school
 **16 Route d'atterrissage après connexion :** `/portal/teacher`
 
 **17 Périmètre des données visibles :** Données des classes et matières affectées (élèves, présences, notes, devoirs).
+Entités des écrans §19 (fiches §J) : attendance_records (§17), audit_logs (§17), competencies (§17), conversations_messages (§17), evaluations (§17), grades (§17), homework (§17), profiles (§17), school_classes (§17), school_documents (§17), school_subjects (§17), students (§17), teaching_assignments (§17), timetable_slots (§17), v4_school_responsibilities (§17).
 
 **18 Périmètre des données modifiables :** Présences, notes, devoirs, contenus pédagogiques des classes affectées.
+Entités des écrans §19 (fiches §J) : attendance_records (§17), audit_logs (§17), competencies (§17), conversations_messages (§17), evaluations (§17), grades (§17), homework (§17), profiles (§17), school_classes (§17), school_documents (§17), school_subjects (§17), students (§17), teaching_assignments (§17), timetable_slots (§17), v4_school_responsibilities (§17).
 
 **19 Inventaire exhaustif des pages :** `/portal/teacher`, `/portal/teacher/agenda`, `/portal/teacher/attendance`, `/portal/teacher/documents`, `/portal/teacher/grades`, `/portal/teacher/homework`, `/portal/teacher/messages`, `/portal/teacher/profile`, `/portal/teacher/resources`, `/portal/teacher/timetable`, `/school/academics/classes`, `/school/academics/competencies`, `/school/academics/evaluations`, `/school/academics/exams`, `/school/academics/programs`, `/school/academics/subjects`, `/school/academics/timetable`, `/school/attendance`, `/school/communication`, `/school/communication/messages`, `/school/dashboard`, `/school/documents`, `/school/grades`, `/school/homework`, `/school/students`, `/school/tasks` (source : catalogue canonique §09.2).
 
@@ -3610,6 +3641,7 @@ Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-PRT-002 (/portal/
 Entités des écrans §19 (fiches §J) : audit_logs (§17), v4_school_responsibilities (§17).
 
 **18 Périmètre des données modifiables :** Tâches assignées, documents de l'espace de travail.
+Entités des écrans §19 (fiches §J) : audit_logs (§17), school_classes (§17), v4_school_responsibilities (§17).
 
 **19 Inventaire exhaustif des pages :** `/school/dashboard`, `/school/workspace` (source : catalogue canonique §09.2).
 
@@ -3726,8 +3758,10 @@ Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-059 (/school
 **16 Route d'atterrissage après connexion :** `/school/logistics/transport`
 
 **17 Périmètre des données visibles :** Données de transport de l'établissement (lignes, arrêts, élèves affectés, chauffeurs, véhicules).
+Entités des écrans §19 (fiches §J) : audit_logs (§17), school_classes (§17), transport_lines (§17).
 
 **18 Périmètre des données modifiables :** Lignes, arrêts, affectations élèves, chauffeurs, véhicules, pointages.
+Entités des écrans §19 (fiches §J) : audit_logs (§17), school_classes (§17), transport_lines (§17).
 
 **19 Inventaire exhaustif des pages :** `/school/dashboard`, `/school/logistics/transport` (source : catalogue canonique §09.2).
 
@@ -3848,8 +3882,10 @@ Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-054 (/school
 **16 Route d'atterrissage après connexion :** `/school/logistics/canteen`
 
 **17 Périmètre des données visibles :** Données de cantine de l'établissement (menus, réservations, consommations, facturation).
+Entités des écrans §19 (fiches §J) : audit_logs (§17), canteen_menus_reservations (§17), school_classes (§17).
 
 **18 Périmètre des données modifiables :** Menus, régimes, réservations, pointages de consommation, facturation cantine.
+Entités des écrans §19 (fiches §J) : audit_logs (§17), canteen_menus_reservations (§17), school_classes (§17).
 
 **19 Inventaire exhaustif des pages :** `/school/dashboard`, `/school/logistics/canteen` (source : catalogue canonique §09.2).
 
@@ -3968,6 +4004,7 @@ Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-050 (/school
 **16 Route d'atterrissage après connexion :** `/school/logistics/library`
 
 **17 Périmètre des données visibles :** Données de la bibliothèque de l'établissement (catalogue, exemplaires, prêts, réservations).
+Entités des écrans §19 (fiches §J) : audit_logs (§17), library_loans (§17), school_classes (§17).
 
 **18 Périmètre des données modifiables :** Catalogue, exemplaires, prêts, retours, réservations, relances.
 Entités des écrans §19 (fiches §J) : audit_logs (§17), library_loans (§17).
@@ -4088,6 +4125,7 @@ Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-053 (/school
 **16 Route d'atterrissage après connexion :** `/school/logistics/infirmary`
 
 **17 Périmètre des données visibles :** Données de santé des élèves de l'établissement (contacts d'urgence, passages, soins, PAI).
+Entités des écrans §19 (fiches §J) : audit_logs (§17), health_records_pai (§17), school_classes (§17).
 
 **18 Périmètre des données modifiables :** Contacts d'urgence, passages et soins, PAI, stock de médicaments.
 Entités des écrans §19 (fiches §J) : audit_logs (§17), health_records_pai (§17).
@@ -4210,8 +4248,10 @@ Sous-écrans des routes §19 (fiches §G des écrans §09) : BP-SCH-052 (/school
 **16 Route d'atterrissage après connexion :** `/portal/parent`
 
 **17 Périmètre des données visibles :** Données de ses enfants uniquement (résultats, présences, factures, emplois du temps, communications).
+Entités des écrans §19 (fiches §J) : attendance_records (§17), audit_logs (§17), canteen_menus_reservations (§17), conversations_messages (§17), discipline_incidents (§17), grades (§17), health_records_pai (§17), homework (§17), notifications_outbox (§17), profiles (§17), role_permissions (§17), school_documents (§17), school_invoices (§17), students (§17), timetable_slots (§17), transport_lines (§17).
 
 **18 Périmètre des données modifiables :** Ses propres coordonnées, autorisations parentales, paiements de factures.
+Entités des écrans §19 (fiches §J) : attendance_records (§17), audit_logs (§17), canteen_menus_reservations (§17), conversations_messages (§17), discipline_incidents (§17), grades (§17), health_records_pai (§17), homework (§17), notifications_outbox (§17), profiles (§17), role_permissions (§17), school_documents (§17), school_invoices (§17), students (§17), timetable_slots (§17), transport_lines (§17).
 
 **19 Inventaire exhaustif des pages :** `/portal/parent`, `/portal/parent/attendance`, `/portal/parent/authorizations`, `/portal/parent/bulletins`, `/portal/parent/calendar`, `/portal/parent/cantine`, `/portal/parent/children`, `/portal/parent/discipline`, `/portal/parent/documents`, `/portal/parent/finance`, `/portal/parent/grades`, `/portal/parent/health`, `/portal/parent/homework`, `/portal/parent/messages`, `/portal/parent/notifications`, `/portal/parent/profile`, `/portal/parent/resources`, `/portal/parent/timetable`, `/portal/parent/transport` (source : catalogue canonique §09.2).
 
@@ -4339,8 +4379,10 @@ Sous-écrans rattachés aux routes §19 (inventaire §09) : BP-PAR-002 (/portal/
 **16 Route d'atterrissage après connexion :** `/portal/student`
 
 **17 Périmètre des données visibles :** Ses propres données uniquement (résultats, emplois du temps, devoirs, ressources, communications).
+Entités des écrans §19 (fiches §J) : attendance_records (§17), audit_logs (§17), canteen_menus_reservations (§17), conversations_messages (§17), discipline_incidents (§17), grades (§17), homework (§17), library_loans (§17), notifications_outbox (§17), profiles (§17), school_documents (§17), school_subjects (§17), timetable_slots (§17), transport_lines (§17).
 
 **18 Périmètre des données modifiables :** Ses propres coordonnées, rendu de devoirs, demandes d'autorisation.
+Entités des écrans §19 (fiches §J) : attendance_records (§17), audit_logs (§17), canteen_menus_reservations (§17), conversations_messages (§17), discipline_incidents (§17), grades (§17), homework (§17), library_loans (§17), notifications_outbox (§17), profiles (§17), school_documents (§17), school_subjects (§17), timetable_slots (§17), transport_lines (§17).
 
 **19 Inventaire exhaustif des pages :** `/portal/student`, `/portal/student/assignments`, `/portal/student/attendance`, `/portal/student/bulletins`, `/portal/student/calendar`, `/portal/student/canteen`, `/portal/student/discipline`, `/portal/student/evaluations`, `/portal/student/grades`, `/portal/student/homework`, `/portal/student/library`, `/portal/student/messages`, `/portal/student/notifications`, `/portal/student/profile`, `/portal/student/requests`, `/portal/student/resources`, `/portal/student/subjects`, `/portal/student/timetable`, `/portal/student/transport` (source : catalogue canonique §09.2).
 
@@ -37834,6 +37876,317 @@ Les 16 entités de 17.2 sont nécessaires mais **insuffisantes** pour couvrir le
 | status | text | Oui | active/maintenance/out_of_service/archived |
 | notes | text | Non | État / incident |
 
+
+#### 17.2.46 canteen_menus
+
+**Objectif métier :** Menus et régimes; Réservations de repas (sous-modules LOG-CAN-01, LOG-CAN-02).
+
+**Table :** `canteen_menus` `[EXISTANT — supabase/migrations\20261129171117_v3_03_attendance_finance_logistics_docs.sql]`.
+
+**Attributs (extraits du CREATE TABLE source) :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Clé |
+|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | PK |
+| 2 | school_id | UUID | Oui | — | FK → schools.id |
+| 3 | menu_date | DATE | Oui | — |  |
+| 4 | title | TEXT | Oui | — |  |
+| 5 | items | JSONB | Oui | '[]'::jsonb |  |
+
+**Contraintes déclarées dans le bloc source :** UNIQUE (school_id, menu_date).
+
+**Relations :** FK → schools.id.
+
+**Cycle de vie :** non défini dans le bloc CREATE TABLE source (aucune valeur ci-dessus ne permet de conclure) — à décider si nécessaire.
+
+**Rôles (§12 des sous-modules concernés) :** admissions, canteen_manager, director, finance, owner, parent, school_admin, secretary.
+
+
+#### 17.2.47 canteen_reservations
+
+**Objectif métier :** Réservations de repas; Pointage de consommation (sous-modules LOG-CAN-02, LOG-CAN-03).
+
+**Table :** `canteen_reservations` `[EXISTANT — supabase/migrations\20261129171117_v3_03_attendance_finance_logistics_docs.sql]`.
+
+**Attributs (extraits du CREATE TABLE source) :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Clé |
+|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | PK |
+| 2 | school_id | UUID | Oui | — | FK → schools.id |
+| 3 | student_id | UUID | Oui | — | FK → students.id |
+| 4 | service_date | DATE | Oui | — |  |
+| 5 | status | TEXT | Oui | 'reserved' |  |
+
+**Contraintes déclarées dans le bloc source :** UNIQUE (student_id, service_date).
+
+**Relations :** FK → schools.id ; FK → students.id.
+
+**Cycle de vie :** non défini dans le bloc CREATE TABLE source (aucune valeur ci-dessus ne permet de conclure) — à décider si nécessaire.
+
+**Rôles (§12 des sous-modules concernés) :** admissions, canteen_manager, director, finance, owner, parent, pedagogic_director, school_admin, secretary.
+
+
+#### 17.2.48 grade_entries
+
+**Objectif métier :** Suivi scolaire; Réussite et résultats (sous-modules COM-PRT-02, PIL-DAS-02).
+
+**Table :** `grade_entries` `[EXISTANT — supabase/migrations\20261129171034_v3_02_governance_academics_admissions.sql]`.
+
+**Attributs (extraits du CREATE TABLE source) :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Clé |
+|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | PK |
+| 2 | school_id | UUID | Oui | — | FK → schools.id |
+| 3 | evaluation_id | UUID | Oui | — | FK → evaluations.id |
+| 4 | student_id | UUID | Oui | — | FK → students.id |
+| 5 | special_status | public.grade_special_status | Oui | 'not_entered' |  |
+| 6 | score | NUMERIC(5,2) | Non | — |  |
+| 7 | comment | TEXT | Non | — |  |
+| 8 | entered_by | UUID | Non | — | FK → profiles.id |
+| 9 | updated_at | TIMESTAMPTZ | Oui | NOW() |  |
+
+**Contraintes déclarées dans le bloc source :** UNIQUE (evaluation_id, student_id) ; CHECK ( (special_status = 'numeric' AND score IS NOT NULL) OR (special_status IN ('absent', 'exempt', 'not_entered') AND score IS NULL) ).
+
+**Relations :** FK → schools.id ; FK → evaluations.id ; FK → students.id ; FK → profiles.id.
+
+**Cycle de vie :** non défini dans le bloc CREATE TABLE source (aucune valeur ci-dessus ne permet de conclure) — à décider si nécessaire.
+
+**Rôles (§12 des sous-modules concernés) :** canteen_manager, director, finance, hr, owner, parent, pedagogic_director, school_admin, surveillant, surveillant_general.
+
+
+#### 17.2.49 guardian_relationships
+
+**Objectif métier :** Tableau de bord enfants (sous-modules COM-PRT-01).
+
+**Table :** `guardian_relationships` `[EXISTANT — supabase/migrations\20261021122940_v1_academic_year_enrollment_guardian_foundations.sql]`.
+
+**Attributs (extraits du CREATE TABLE source) :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Clé |
+|---|---|---|---|---|---|
+| 1 | id | uuid | Oui | gen_random_uuid() | PK |
+| 2 | school_id | uuid | Oui | — | FK → schools.id |
+| 3 | student_id | uuid | Oui | — | FK → students.id |
+| 4 | guardian_user_id | uuid | Oui | — | FK → auth |
+| 5 | relationship | text | Oui | — |  |
+| 6 | is_primary | boolean | Oui | false |  |
+| 7 | is_active | boolean | Oui | true |  |
+| 8 | created_at | timestamptz | Oui | now() |  |
+
+**Contraintes déclarées dans le bloc source :** unique(school_id,student_id,guardian_user_id).
+
+**Relations :** FK → schools.id ; FK → students.id ; FK → auth.
+
+**Cycle de vie :** non défini dans le bloc CREATE TABLE source (aucune valeur ci-dessus ne permet de conclure) — à décider si nécessaire.
+
+**Rôles (§12 des sous-modules concernés) :** parent.
+
+
+#### 17.2.50 homework_assignments
+
+**Objectif métier :** Suivi scolaire (sous-modules COM-PRT-02).
+
+**Table :** `homework_assignments` `[EXISTANT — supabase/migrations\20261129171117_v3_03_attendance_finance_logistics_docs.sql]`.
+
+**Attributs (extraits du CREATE TABLE source) :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Clé |
+|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | PK |
+| 2 | school_id | UUID | Oui | — | FK → schools.id |
+| 3 | class_id | UUID | Oui | — | FK → classes.id |
+| 4 | subject_id | UUID | Oui | — | FK → subjects.id |
+| 5 | teacher_user_id | UUID | Oui | — | FK → profiles.id |
+| 6 | title | TEXT | Oui | — |  |
+| 7 | instructions | TEXT | Oui | — |  |
+| 8 | due_at | TIMESTAMPTZ | Oui | — |  |
+| 9 | created_at | TIMESTAMPTZ | Oui | NOW() |  |
+
+**Relations :** FK → schools.id ; FK → classes.id ; FK → subjects.id ; FK → profiles.id.
+
+**Cycle de vie :** non défini dans le bloc CREATE TABLE source (aucune valeur ci-dessus ne permet de conclure) — à décider si nécessaire.
+
+**Rôles (§12 des sous-modules concernés) :** canteen_manager, director, owner, parent.
+
+
+#### 17.2.51 hr_contracts
+
+**Objectif métier :** Indicateurs RH (sous-modules PIL-DAS-05).
+
+**Table :** `hr_contracts` `[EXISTANT — supabase/migrations\20261207000012_lot12_hr_logistics_full.sql]`.
+
+**Attributs (extraits du CREATE TABLE source) :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Clé |
+|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | PK |
+| 2 | school_id | UUID | Oui | — | FK → schools.id |
+| 3 | employee_id | UUID | Oui | — | FK → hr_employees.id |
+| 4 | contract_type | TEXT | Oui | — |  |
+| 5 | starts_on | DATE | Oui | — |  |
+| 6 | ends_on | DATE | Non | — |  |
+| 7 | salary_cents | INTEGER | Oui | — |  |
+| 8 | currency | TEXT | Oui | 'MAD' |  |
+| 9 | signed_on | DATE | Non | — |  |
+| 10 | document_path | TEXT | Non | — |  |
+| 11 | status | TEXT | Oui | 'active' |  |
+| 12 | created_by | UUID | Non | — | FK → profiles.id |
+| 13 | created_at | TIMESTAMPTZ | Oui | NOW() |  |
+| 14 | updated_at | TIMESTAMPTZ | Oui | NOW() |  |
+
+**Contraintes déclarées dans le bloc source :** UNIQUE (employee_id, starts_on).
+
+**Relations :** FK → schools.id ; FK → hr_employees.id ; FK → profiles.id.
+
+**Cycle de vie :** non défini dans le bloc CREATE TABLE source (aucune valeur ci-dessus ne permet de conclure) — à décider si nécessaire.
+
+**Rôles (§12 des sous-modules concernés) :** director, hr, owner, parent, school_admin.
+
+
+#### 17.2.52 hr_employees
+
+**Objectif métier :** Indicateurs RH (sous-modules PIL-DAS-05).
+
+**Table :** `hr_employees` `[EXISTANT — supabase/migrations\20261129171117_v3_03_attendance_finance_logistics_docs.sql]`.
+
+**Attributs (extraits du CREATE TABLE source) :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Clé |
+|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | PK |
+| 2 | school_id | UUID | Oui | — | FK → schools.id |
+| 3 | user_id | UUID | Non | — | FK → profiles.id |
+| 4 | employee_code | TEXT | Oui | — |  |
+| 5 | full_name | TEXT | Oui | — |  |
+| 6 | job_title | TEXT | Oui | — |  |
+| 7 | contract_type | TEXT | Oui | 'CDI' |  |
+| 8 | hired_on | DATE | Oui | CURRENT_DATE |  |
+
+**Contraintes déclarées dans le bloc source :** UNIQUE (school_id, employee_code).
+
+**Relations :** FK → schools.id ; FK → profiles.id.
+
+**Cycle de vie :** non défini dans le bloc CREATE TABLE source (aucune valeur ci-dessus ne permet de conclure) — à décider si nécessaire.
+
+**Rôles (§12 des sous-modules concernés) :** director, hr, owner, parent, school_admin.
+
+
+#### 17.2.53 hr_leaves
+
+**Objectif métier :** Indicateurs RH (sous-modules PIL-DAS-05).
+
+**Table :** `hr_leaves` `[EXISTANT — supabase/migrations\20261129171117_v3_03_attendance_finance_logistics_docs.sql]`.
+
+**Attributs (extraits du CREATE TABLE source) :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Clé |
+|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | PK |
+| 2 | school_id | UUID | Oui | — | FK → schools.id |
+| 3 | employee_id | UUID | Oui | — | FK → hr_employees.id |
+| 4 | starts_on | DATE | Oui | — |  |
+| 5 | ends_on | DATE | Oui | — |  |
+| 6 | reason | TEXT | Oui | — |  |
+| 7 | status | TEXT | Oui | 'pending' |  |
+| 8 | approved_by | UUID | Non | — | FK → profiles.id |
+
+**Contraintes déclarées dans le bloc source :** CHECK (ends_on >= starts_on).
+
+**Relations :** FK → schools.id ; FK → hr_employees.id ; FK → profiles.id.
+
+**Cycle de vie :** non défini dans le bloc CREATE TABLE source (aucune valeur ci-dessus ne permet de conclure) — à décider si nécessaire.
+
+**Rôles (§12 des sous-modules concernés) :** director, hr, owner, parent, school_admin.
+
+
+#### 17.2.54 parent_authorizations
+
+**Objectif métier :** Autorisations parentales (sous-modules COM-PRT-04).
+
+**Table :** `parent_authorizations` `[EXISTANT — supabase/migrations\20261207000009_lot09_parent_portal.sql]`.
+
+**Attributs (extraits du CREATE TABLE source) :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Clé |
+|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | PK |
+| 2 | school_id | UUID | Oui | — | FK → schools.id |
+| 3 | academic_year_id | UUID | Non | — | FK → academic_years.id |
+| 4 | student_id | UUID | Oui | — | FK → students.id |
+| 5 | guardian_user_id | UUID | Oui | — | FK → profiles.id |
+| 6 | authorization_type | TEXT | Oui | — |  |
+| 7 | title | TEXT | Oui | — |  |
+| 8 | details | TEXT | Oui | — |  |
+| 9 | valid_from | DATE | Non | — |  |
+| 10 | valid_until | DATE | Non | — |  |
+| 11 | status | TEXT | Oui | 'pending' |  |
+| 12 | reviewed_by | UUID | Non | — | FK → profiles.id |
+| 13 | reviewed_at | TIMESTAMPTZ | Non | — |  |
+| 14 | created_at | TIMESTAMPTZ | Oui | NOW() |  |
+
+**Contraintes déclarées dans le bloc source :** CHECK (valid_until IS NULL OR valid_from IS NULL OR valid_until >= valid_from).
+
+**Relations :** FK → schools.id ; FK → academic_years.id ; FK → students.id ; FK → profiles.id ; FK → profiles.id.
+
+**Cycle de vie :** non défini dans le bloc CREATE TABLE source (aucune valeur ci-dessus ne permet de conclure) — à décider si nécessaire.
+
+**Rôles (§12 des sous-modules concernés) :** canteen_manager, director, owner, parent.
+
+
+#### 17.2.55 school_fee_schedules
+
+**Objectif métier :** Grilles tarifaires; Frais d'inscription; Mensualités et échéanciers (sous-modules FIN-FEE-01, FIN-FEE-02, FIN-FEE-03).
+
+**Table :** `school_fee_schedules` `[EXISTANT — supabase/migrations\20261129171117_v3_03_attendance_finance_logistics_docs.sql]`.
+
+**Attributs (extraits du CREATE TABLE source) :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Clé |
+|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | PK |
+| 2 | school_id | UUID | Oui | — | FK → schools.id |
+| 3 | academic_year_id | UUID | Oui | — | FK → academic_years.id |
+| 4 | level_name | TEXT | Oui | — |  |
+| 5 | fee_type | TEXT | Oui | — |  |
+| 6 | label | TEXT | Oui | — |  |
+| 7 | amount_cents | INTEGER | Oui | — |  |
+| 8 | installments_count | INTEGER | Oui | 1 |  |
+| 9 | created_at | TIMESTAMPTZ | Oui | NOW() |  |
+
+**Relations :** FK → schools.id ; FK → academic_years.id.
+
+**Cycle de vie :** non défini dans le bloc CREATE TABLE source (aucune valeur ci-dessus ne permet de conclure) — à décider si nécessaire.
+
+**Rôles (§12 des sous-modules concernés) :** director, finance, owner, parent, school_admin.
+
+
+#### 17.2.56 school_scholarships
+
+**Objectif métier :** Bourses et remises (sous-modules FIN-FEE-04).
+
+**Table :** `school_scholarships` `[EXISTANT — supabase/migrations\20261129171117_v3_03_attendance_finance_logistics_docs.sql]`.
+
+**Attributs (extraits du CREATE TABLE source) :**
+
+| # | Attribut | Type | Obligatoire | Défaut | Clé |
+|---|---|---|---|---|---|
+| 1 | id | UUID | Oui | gen_random_uuid() | PK |
+| 2 | school_id | UUID | Oui | — | FK → schools.id |
+| 3 | student_id | UUID | Oui | — | FK → students.id |
+| 4 | academic_year_id | UUID | Oui | — | FK → academic_years.id |
+| 5 | label | TEXT | Oui | — |  |
+| 6 | discount_percent | NUMERIC(5,2) | Non | — |  |
+| 7 | discount_cents | INTEGER | Non | — |  |
+| 8 | approved_by | UUID | Non | — | FK → profiles.id |
+| 9 | created_at | TIMESTAMPTZ | Oui | NOW() |  |
+
+**Relations :** FK → schools.id ; FK → students.id ; FK → academic_years.id ; FK → profiles.id.
+
+**Cycle de vie :** non défini dans le bloc CREATE TABLE source (aucune valeur ci-dessus ne permet de conclure) — à décider si nécessaire.
+
+**Rôles (§12 des sous-modules concernés) :** director, finance, owner, parent, school_admin.
 
 ## 18 — Règles métier transversales
 

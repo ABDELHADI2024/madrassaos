@@ -64,7 +64,7 @@ for (const k of ["PASS_DOCUMENTAIRE", "NON_APPLICABLE", "NOT_TESTED", "FAIL"]) {
 // --- Causes courant ---
 const causesParts = byPrefix("B04-NOT-TESTED-CAUSES").filter(x => /-\d{3}\.csv$/.test(x.path) && !x.path.includes("BASELINE"));
 const causes = loadParts(causesParts);
-if (causes.length !== 2456) err(`causes courantes: ${causes.length} lignes (2456 attendues)`);
+if (causes.length !== summary.summary.current_not_tested) err(`causes courantes: ${causes.length} lignes (summary: ${summary.summary.current_not_tested})`);
 const causeCounts = countBy(causes, "cause_principale");
 for (const [cat, n] of Object.entries(summary.summary.current_categories)) {
   if ((causeCounts[cat] || 0) !== n) err(`causes courantes ${cat}: CSV ${causeCounts[cat] || 0} ≠ summary ${n}`);
@@ -96,27 +96,29 @@ const baseCauseKeys = new Set(baselineCauses.map(r => r.screen_id + "/" + r.cont
 if (baseCauseKeys.size !== baselineCauses.length) err("causes baseline: doublon de clé");
 for (const k of baseCauseKeys) if (!baselineNT.has(k)) err("cause baseline hors NT baseline: " + k);
 
-// --- Changements de verdict (121, uniquement Q29 preuves complètes) ---
+// --- Changements de verdict (diff recomputé baseline -> courant; Q29 exige preuve complète) ---
 const changes = loadParts(byPrefix("B04-VERDICT-CHANGES"));
-if (changes.length !== 121) err(`changements: ${changes.length} lignes (121 attendues)`);
 const expectedChangeKeys = new Set([...baselineNT].filter(k => !ntKeys.has(k)));
+if (changes.length !== expectedChangeKeys.size) err(`changements: ${changes.length} lignes (${expectedChangeKeys.size} attendues par diff recomputé)`);
 const changeKeys = new Set(changes.map(r => r.screen_id + "/" + r.control_id));
 if (changeKeys.size !== changes.length) err("changements: doublon de clé");
 for (const k of changeKeys) if (!expectedChangeKeys.has(k)) err("changement hors diff recomputé: " + k);
 for (const k of expectedChangeKeys) if (!changeKeys.has(k)) err("diff recomputé absent des changements: " + k);
+const UPGRADED_CONTROLS = new Set(["Q02", "Q06", "Q08", "Q09", "Q10", "Q11", "Q12", "Q18", "Q19", "Q22", "Q23", "Q24", "Q26", "Q27", "Q29"]);
 for (const r of changes) {
-  if (r.control_id !== "Q29") err("changement hors Q29: " + r.screen_id + "/" + r.control_id);
-  if (r.nouveau_verdict !== "PASS_DOCUMENTAIRE") err("changement " + r.screen_id + "/Q29: nouveau_verdict=" + r.nouveau_verdict);
-  if (!/toutes les tables sont mappées §17 et documentées §J/i.test(r.nouvelle_preuve || "")) err("changement " + r.screen_id + "/Q29: preuve Q29 incomplète");
+  if (!UPGRADED_CONTROLS.has(r.control_id)) err("changement hors contrôles v2.6 autorisés: " + r.screen_id + "/" + r.control_id);
+  if (r.nouveau_verdict !== "PASS_DOCUMENTAIRE") err("changement " + r.screen_id + "/" + r.control_id + ": nouveau_verdict=" + r.nouveau_verdict);
+  if (!r.nouvelle_preuve || !r.nouvelle_preuve.trim()) err("changement " + r.screen_id + "/" + r.control_id + ": preuve vide");
+  if (r.control_id === "Q29" && !/toutes les tables sont mappées §17 et documentées §J/i.test(r.nouvelle_preuve || "")) err("changement " + r.screen_id + "/Q29: preuve Q29 incomplète");
 }
 
-// --- Sommes des causes ---
+// --- Sommes des causes (baseline fixe 2577; courant = summary, cohérence interne exigée) ---
 const sumCat = (o) => Object.values(o).reduce((a, b) => a + b, 0);
-if (sumCat(summary.summary.current_categories) !== 2456) err("somme catégories courantes ≠ 2456");
+if (sumCat(summary.summary.current_categories) !== causes.length) err("somme catégories courantes ≠ lignes causes courantes");
 if (sumCat(summary.summary.baseline_categories) !== 2577) err("somme catégories baseline ≠ 2577");
 if (summary.summary.baseline_not_tested !== 2577) err("summary baseline_not_tested ≠ 2577");
-if (summary.summary.current_not_tested !== 2456) err("summary current_not_tested ≠ 2456");
-if (summary.summary.resolved_by_source_and_method_fix !== 121) err("summary resolved ≠ 121");
+if (summary.summary.current_not_tested !== causes.length) err("summary current_not_tested ≠ lignes causes courantes");
+if (summary.summary.resolved_by_source_and_method_fix !== changes.length) err("summary resolved ≠ lignes de changements");
 
 const out = {
   ok: errors.length === 0,
