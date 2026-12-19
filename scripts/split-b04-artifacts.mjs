@@ -54,6 +54,7 @@ if (isMain) {
     { file: "B04-4380-CONTROLES.csv", prefix: "B04-4380-CONTROLES" },
     { file: "B04-NOT-TESTED-CAUSES.csv", prefix: "B04-NOT-TESTED-CAUSES" },
     { file: "B04-NOT-TESTED-CAUSES-BASELINE.csv", prefix: "B04-NOT-TESTED-CAUSES-BASELINE" },
+    { file: "B04-VERDICT-CHANGES.csv", prefix: "B04-VERDICT-CHANGES" },
   ];
   const manifestParts = [];
   const totals = {};
@@ -76,7 +77,7 @@ if (isMain) {
     console.log(a.file, "->", parts.length, "partie(s),", totalRows, "lignes");
   }
   // Copies telles quelles (petits fichiers conformes)
-  for (const f of ["B04-VERDICT-CHANGES.csv", "B04-CAUSES-SUMMARY.json", "audit-global.json"]) {
+  for (const f of ["B04-CAUSES-SUMMARY.json", "audit-global.json"]) {
     const src = path.join(staging, f);
     if (!fs.existsSync(src)) throw new Error("Manquant dans staging: " + f);
     const buf = fs.readFileSync(src);

@@ -6,76 +6,70 @@
   "parts": [
     {
       "path": "docs/blueprint-audit-100/B04-4380-CONTROLES-001.csv",
-      "size_bytes": 716743,
-      "sha256": "5f957e102122da287423fc7ac43894c1552ad78bb007a4922564aedc88350392",
-      "data_rows": 2463
+      "size_bytes": 716693,
+      "sha256": "cc3bc75ce71f1b305b9aecf0d60ff2458aaeb6046da263bde6f5329c51129b38",
+      "data_rows": 2432
     },
     {
       "path": "docs/blueprint-audit-100/B04-4380-CONTROLES-002.csv",
-      "size_bytes": 555904,
-      "sha256": "a0392cf198f656649494d8bc7926f06ee0e96205112438984540493c9121424f",
-      "data_rows": 1917
+      "size_bytes": 571587,
+      "sha256": "16bfe03f77bdac26aeab486e7f4c06fef06e0310a36c077ac0816a482bee89c1",
+      "data_rows": 1948
     },
     {
       "path": "docs/blueprint-audit-100/B04-NOT-TESTED-CAUSES-001.csv",
-      "size_bytes": 715864,
-      "sha256": "208af75d31579a2e4e2ec2478682ebccc5074ae86bcc3dc14e356a70904c438d",
-      "data_rows": 760
+      "size_bytes": 716244,
+      "sha256": "09ab36810f3855a70e7e6ccbb0d1c58cfd3e0e32b55a382b94170b40e61f3116",
+      "data_rows": 807
     },
     {
       "path": "docs/blueprint-audit-100/B04-NOT-TESTED-CAUSES-002.csv",
-      "size_bytes": 716734,
-      "sha256": "27fa4d27e7c9d2cca24101e9c77e92eae20f686e3a1b42be0ff28801fea98bdc",
-      "data_rows": 765
-    },
-    {
-      "path": "docs/blueprint-audit-100/B04-NOT-TESTED-CAUSES-003.csv",
-      "size_bytes": 716652,
-      "sha256": "7b400743ee742df8b11684bb0fd9cf268c0cddb2eba6f7057cc6ca8fb7f984b3",
-      "data_rows": 769
-    },
-    {
-      "path": "docs/blueprint-audit-100/B04-NOT-TESTED-CAUSES-004.csv",
-      "size_bytes": 151077,
-      "sha256": "a2c915d8850c8b90645c04b56c843835c0035167dbf96c81ac084daeee4241b2",
-      "data_rows": 162
+      "size_bytes": 99512,
+      "sha256": "56d7b213c821f623ee792d32e1f5d2097924e8758947a11b250f1444cfcf8720",
+      "data_rows": 112
     },
     {
       "path": "docs/blueprint-audit-100/B04-NOT-TESTED-CAUSES-BASELINE-001.csv",
-      "size_bytes": 716552,
-      "sha256": "4d8aaf7212fd2eff3f9c184674eae8ca3173f4c9e96f5c5aac87f1c86c1d3f51",
-      "data_rows": 674
+      "size_bytes": 716443,
+      "sha256": "f79324911e8df6a2cddc1f1d102f5b3118934a2b75510267801e27439e67682c",
+      "data_rows": 670
     },
     {
       "path": "docs/blueprint-audit-100/B04-NOT-TESTED-CAUSES-BASELINE-002.csv",
-      "size_bytes": 716615,
-      "sha256": "839c5c0b33cb2ed7b78d01d309444eace5dd187ff4b7b4bc6cda54e661974bf4",
-      "data_rows": 673
+      "size_bytes": 715827,
+      "sha256": "cb47f7a0f3d0167ee0ea84651df2b89510c20b8bf42f9f7adac8d3739401459b",
+      "data_rows": 669
     },
     {
       "path": "docs/blueprint-audit-100/B04-NOT-TESTED-CAUSES-BASELINE-003.csv",
-      "size_bytes": 715838,
-      "sha256": "417f760207bebf84ebfad8abb0bf74379daf72670d82165f288b885e1e5e53ff",
-      "data_rows": 678
+      "size_bytes": 716466,
+      "sha256": "529ed7c6b54afe6d344c519f6622e97756fe27cd45c49d6d38579c93106380ef",
+      "data_rows": 676
     },
     {
       "path": "docs/blueprint-audit-100/B04-NOT-TESTED-CAUSES-BASELINE-004.csv",
-      "size_bytes": 582176,
-      "sha256": "5c33abe493a00f7c4c8a38bb97e851cebfc1c6c6e45f3b7fc3768571e9c61351",
-      "data_rows": 552
+      "size_bytes": 595567,
+      "sha256": "82faec3ca673d287efb774268d39d040811a97211c009c554618c7ecba44b58c",
+      "data_rows": 562
     },
     {
-      "path": "docs/blueprint-audit-100/B04-VERDICT-CHANGES.csv",
-      "size_bytes": 90743,
-      "sha256": "0162643505568602e0238bcdbf18e0f418b59106b2c384dd08eb7a21e7451177",
-      "data_rows": 121
+      "path": "docs/blueprint-audit-100/B04-VERDICT-CHANGES-001.csv",
+      "size_bytes": 716422,
+      "sha256": "d2039ede3d52fb5aa1e6ec435f138515ed495114e620322f7a6587628ce0bc2f",
+      "data_rows": 1123
+    },
+    {
+      "path": "docs/blueprint-audit-100/B04-VERDICT-CHANGES-002.csv",
+      "size_bytes": 341954,
+      "sha256": "bf54bfd443dd96526fd9aef67a772ddd009c4abd61584c209a943fe09c66c3f5",
+      "data_rows": 535
     }
   ],
   "totals": {
     "b04_current_data_rows": 4380,
     "b04_current_screens": 146,
-    "causes_current_data_rows": 2456,
+    "causes_current_data_rows": 919,
     "causes_baseline_data_rows": 2577,
-    "verdict_changes_data_rows": 121
+    "verdict_changes_data_rows": 1658
   }
 }

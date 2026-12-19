@@ -104,7 +104,7 @@ const changeKeys = new Set(changes.map(r => r.screen_id + "/" + r.control_id));
 if (changeKeys.size !== changes.length) err("changements: doublon de clé");
 for (const k of changeKeys) if (!expectedChangeKeys.has(k)) err("changement hors diff recomputé: " + k);
 for (const k of expectedChangeKeys) if (!changeKeys.has(k)) err("diff recomputé absent des changements: " + k);
-const UPGRADED_CONTROLS = new Set(["Q02", "Q06", "Q08", "Q09", "Q10", "Q11", "Q12", "Q18", "Q19", "Q22", "Q23", "Q24", "Q26", "Q27", "Q29"]);
+const UPGRADED_CONTROLS = new Set(["Q02", "Q06", "Q08", "Q09", "Q10", "Q11", "Q12", "Q18", "Q19", "Q20", "Q22", "Q23", "Q24", "Q26", "Q27", "Q29"]);
 for (const r of changes) {
   if (!UPGRADED_CONTROLS.has(r.control_id)) err("changement hors contrôles v2.6 autorisés: " + r.screen_id + "/" + r.control_id);
   if (r.nouveau_verdict !== "PASS_DOCUMENTAIRE") err("changement " + r.screen_id + "/" + r.control_id + ": nouveau_verdict=" + r.nouveau_verdict);

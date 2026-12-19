@@ -74,7 +74,7 @@
 
 **Question au propriétaire :** pour les identifiants listés ci-dessous, quelle est la correspondance métier canonique et lesquels nécessitent réellement un contrat §17 ? Fournir une source de schéma métier pour chaque contrat à créer.
 
-**Constat de comptage :** les 47 lignes B06 sans contrat §17 sont 47 lignes de sous-modules, pas 47 tables physiques distinctes. Elles font référence à 22 identifiants distincts. Les migrations/baselines SQL disponibles contiennent une déclaration `CREATE TABLE` pour 13 noms; aucun `CREATE TABLE` n’a été trouvé pour 9 noms. L’existence d’une table physique ne suffit pas à établir son contrat métier.
+**Constat de comptage (mis à jour) :** les 47 lignes B06 initialement sans contrat §17 sont devenues **38 lignes** après ajout des contrats §17.2.46–§17.2.56 pour les 11 tables disposant d'un `CREATE TABLE` en migrations (`canteen_menus`, `canteen_reservations`, `grade_entries`, `guardian_relationships`, `homework_assignments`, `hr_contracts`, `hr_employees`, `hr_leaves`, `parent_authorizations`, `school_fee_schedules`, `school_scholarships` — colonnes/contraintes/relations copiées du bloc SQL source, cycle de vie marqué non défini lorsque la source ne le définit pas). Restent sans contrat : 9 identifiants snake_case sans `CREATE TABLE` ni occurrence applicative (`admission_documents`, `admission_forms`, `canteen_consumption`, `canteen_diets`, `school_discounts`, `school_posts`, `school_services`, `school_sibling_rules`, `waiting_lists`) et les mentions génériques héritées de §12 (`messages`, `admissions`). L’existence d’une table physique ne suffit pas à établir son identité métier complète (D2 inchangée pour RH).
 
 | Identifiant cité dans B06 | Constat dans les sources SQL disponibles |
 |---|---|
@@ -109,7 +109,7 @@
 
 ## Contrôles réexaminés, sans décision propriétaire
 
-- **D5 :** les 182 références BP connues ont été comparées aux rôles autorisés par §09.2; aucune référence examinée n’est signalée comme non autorisée. L’exhaustivité reste `NOT_TESTED`, car aucune relation canonique sous-écran → route parente ne prouve que la liste est complète.
+- **D5 :** complétions sourcées appliquées (sections §§17/18 restantes complétées depuis les fiches §J des écrans §19 ; insertions §20 filtrées par autorisation §09.2). Les 182 références BP connues sont autorisées selon §09.2. Le critère §20 v2.6 compare l'ensemble des sous-routes §09.2 (descendantes strictes des routes §19) : 11 lignes §20 passent désormais ; les 16 restantes sont `NOT_TESTED` (inventaire partiel) — exhaustivité non prouvée, aucun rattachement inventé.
 - **D8 :** les six contradictions de routes des fiches concernées sont alignées sur §09.2; les lignes B05 correspondantes conservent leurs preuves explicites. Aucun changement de source métier depuis `a5203f3…` n’a été observé dans les commits vérifiés.
 
 ## Résultat d’audit associé
