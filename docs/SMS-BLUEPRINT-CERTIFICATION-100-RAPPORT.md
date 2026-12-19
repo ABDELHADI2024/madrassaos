@@ -1,14 +1,14 @@
 # SMS-BLUEPRINT-CERTIFICATION-100 — Rapport d’audit documentaire v2.3
 
-**Dépôt :** ABDELHADI2024/madrassaos  
-**Branche PR :** `docs/blueprint-certification-100`  
-**HEAD exact des sources analysées :** `a5203f3e22c9278bd7e5bf2e4a249a9539c956e4`  
-**HEAD de départ de la révision v2.3 :** `8f93a227d6612dbb8cedf99ac574a51b5e9b5f26`  
-**Base `main` vérifiée :** `7dc38451e2cff584c302e979933dd869bb47fbf1`  
-**État de la PR :** ouverte, non fusionnée. Aucun changement sur `main`.  
+**Dépôt :** ABDELHADI2024/madrassaos
+**Branche PR :** `docs/blueprint-certification-100`
+**HEAD exact des sources analysées :** `a5203f3e22c9278bd7e5bf2e4a249a9539c956e4`
+**HEAD de départ de la révision v2.3 :** `8f93a227d6612dbb8cedf99ac574a51b5e9b5f26`
+**Base `main` vérifiée :** `7dc38451e2cff584c302e979933dd869bb47fbf1`
+**État de la PR :** ouverte, non fusionnée. Aucun changement sur `main`.
 **Date de recalcul :** 2026-12-19
 
-**Blueprint analysé :** `docs/MADRASSAOS-MASTER-BLUEPRINT.md`  
+**Blueprint analysé :** `docs/MADRASSAOS-MASTER-BLUEPRINT.md`
 - SHA-256 exact du contenu : `feb2b2e8013663af3307043013a72e8514ae8c2c1d0d6eca45e2704ed3e45c32`
 - Blob Git exact : `75370eae09ee6d76c993f2d60a02629c6f35560a`
 - 40 389 lignes
@@ -44,7 +44,7 @@ B04 Q08 : 33 PASS / 113 `NOT_TESTED` ; Q09 : 46 PASS / 100 `NOT_TESTED` ; Q13 : 
 
 Les 27 inventaires B05 §19 couvrent les 396 couples rôle-route présents en §09.2. Ces comparaisons documentaires ne certifient pas l’application. Les lignes §20 vérifient les références et permissions connues, sans conclure sur leur exhaustivité. Les contrôles B05 sans référence canonique déterministe restent `NOT_TESTED`; les 27 lignes de permissions §38 restent `A_DECIDER` (D4).
 
-**D5 — contrôle d’autorisation vérifié :** 182 références BP en §20 ont été comparées à §09.2; aucune ne pointe vers un écran non autorisé. Cela confirme les autorisations de ces références, mais pas l’exhaustivité de l’inventaire §20; les 27 lignes §20 restent donc `NOT_TESTED` sur l’exhaustivité.  
+**D5 — contrôle d’autorisation vérifié :** 182 références BP en §20 ont été comparées à §09.2; aucune ne pointe vers un écran non autorisé. Cela confirme les autorisations de ces références, mais pas l’exhaustivité de l’inventaire §20; les 27 lignes §20 restent donc `NOT_TESTED` sur l’exhaustivité.
 **D8 résolu :** les six contradictions de routes annoncées ont été alignées à §09.2; les six lignes B05 correspondantes ont une preuve de comparaison. Aucune contradiction résiduelle n’est signalée par le contrôle exact.
 
 ### Limites des artefacts et reproductibilité
