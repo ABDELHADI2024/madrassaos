@@ -4,6 +4,7 @@
 **Branche :** `docs/blueprint-certification-100` (issue de `main`, jamais de push direct sur `main`)
 **Base `main` :** `7dc38451e2cff584c302e979933dd869bb47fbf1`
 **HEAD avant corrections de cette session :** `8347a8cef4223ece41e139e929f430ed4f3caf8a`
+**SHA de ce commit de rapport :** `6e0e7460f405008f53ba33ad7bea5ba89c47f9c4`
 **Date :** 2026-12-19
 **Fichier maître analysé :** `docs/MADRASSAOS-MASTER-BLUEPRINT.md`
 - SHA-256 du contenu (haché par l'audit) : `36fdcb169e1df74ff089b10b984a5c2dce7bcbead5f31be6c5e2c9a2b0cc411d`
