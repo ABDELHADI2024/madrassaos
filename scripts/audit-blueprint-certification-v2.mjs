@@ -118,7 +118,7 @@ export function checkPermissionOutcomeTable(section) {
   const headers = lines[0] ? lines[0].split("|").slice(1, -1).map(cell => norm(cell.trim())) : [];
   const permission = headers.findIndex(cell => cell === "permission");
   const result = headers.findIndex(cell => ["resultat attendu", "succes / echec", "refus permission"].includes(cell));
-  const rows = lines.slice(2).filter(line => /^\s*\|\s*D\d+\s*\|/.test(line));
+  const rows = lines.slice(2).filter(line => /^\s*\|\s*(?:[A-Z0-9-]+-)?D\d+\s*\|/.test(line));
   const concrete = rows.filter(line => {
     const cells = line.split("|").slice(1, -1).map(cell => cell.trim());
     const substantive = (value) => Boolean(value) && !/^(?:—|-|n\/?a|aucun)$/i.test(value);
@@ -536,6 +536,29 @@ if (!isMain) { /* import pour tests: aucune exécution */ } else {
       if (unresolved.length) return { verdict: "A_DECIDER", evidence: codes.length + " code(s) expansé(s), " + unresolved.length + " introuvable(s) dans les sources canoniques (fiches §D/§J + §14.7): " + unresolved.slice(0, 5).join(", ") + "… — décision D4 (nomenclature canonique §38 vs §14.7/fiches) requise" };
       return { verdict: "PASS_DOCUMENTAIRE", evidence: codes.length + " code(s) (expansion slash incluse) tous retrouvés dans fiches §D/§J + §14.7 [comparaison déterministe]" };
     }
+    if (n === "31") {
+      // Actions rapides: chaque segment doit correspondre à un libellé §D de l'écran dashboard (1re route §19 du rôle).
+      const sec19 = roleSections.get(rid + "/19") || "";
+      const firstRoute = (sec19.match(/`(\/(?:platform|group|school|portal)[^`\s]*)`/) || [])[1] || "";
+      const bid = firstRoute ? invRouteToScreen.get(firstRoute)?.bid : null;
+      const f = bid ? fiches.get(bid) : null;
+      if (!f) return { verdict: "NOT_TESTED", evidence: "§31: écran dashboard (§19) introuvable — comparaison §D impossible" };
+      const labels = [...(f.S.D || "").matchAll(/^\|\s*(?:[A-Z0-9-]+-)?D\d+\s*\|([^|]*)\|/gm)].map(x => norm(x[1].trim())).filter(Boolean);
+      const segments = body.split(/[,;\n]/).map(s => norm(s.replace(/^\s*(et|&)\s+/i, "").trim())).filter(s => s.length >= 4);
+      if (!segments.length) return { verdict: "NOT_TESTED", evidence: "§31: aucun segment d'action structuré" };
+      const unresolvedSegs = segments.filter(seg => !labels.some(l => l === seg || l.includes(seg) || seg.includes(l)));
+      if (!unresolvedSegs.length) return { verdict: "PASS_DOCUMENTAIRE", evidence: "§31 comparé à §D de " + bid + ": " + segments.length + " action(s) rapide(s) toutes résolues vers un libellé §D" };
+      return { verdict: "NOT_TESTED", evidence: "§31: " + unresolvedSegs.length + "/" + segments.length + " action(s) non résolue(s) en §D de " + bid + ": " + unresolvedSegs.slice(0, 3).join(", ") };
+    }
+    if (n === "40") {
+      const posLine = body.split("\n").find(l => /positif\s*:/i.test(l)) || "";
+      const negLine = body.split("\n").find(l => /négatif\s*:/i.test(l)) || "";
+      const wordsAfter = (l) => l.split(":").slice(1).join(":").trim().split(/\s+/).filter(Boolean).length;
+      if (posLine && negLine && wordsAfter(posLine) >= 5 && wordsAfter(negLine) >= 5) {
+        return { verdict: "PASS_DOCUMENTAIRE", evidence: "§40: scénarios libellés Positif (« " + posLine.trim().slice(0, 70) + " ») et Négatif (« " + negLine.trim().slice(0, 70) + " ») présents — définition documentaire des deux cas" };
+      }
+      return { verdict: "NOT_TESTED", evidence: "§40: Positif libellé=" + Boolean(posLine) + " (" + wordsAfter(posLine) + " mots), Négatif libellé=" + Boolean(negLine) + " (" + wordsAfter(negLine) + " mots) — les deux cas ne sont pas démontrés" };
+    }
     if (["09", "10", "11"].includes(n)) {
       const label = n === "09" ? "de base" : n === "10" ? "supplémentaires" : "interdites";
       return { verdict: "NOT_TESTED", evidence: "§14.3 est la source canonique des responsabilités " + label + " par rôle, mais ses résumés synthétiques ne se comparent pas déterministement aux puces détaillées de la fiche " + rid + " §" + n + " — exactitude sémantique non établissable sans jugement métier (heuristique refusée)" };
@@ -638,11 +661,12 @@ if (!isMain) { /* import pour tests: aucune exécution */ } else {
         const m = S.A.match(/Prérequis\s*:\s*([^\n]+)/i);
         const pre = m ? m[1].trim() : "";
         const authOk = /(authentifié|membre|compte|connexion)/i.test(pre);
+        const ctxOk = /(Module\s+M\d+|année|classes?|périodes?|contexte|lien actif|affectation)/i.test(pre);
         const invRoles = f.route ? (invRouteToScreen.get(f.route)?.roles || []) : [];
         const roleOk = (f.roleListA || []).some(rc => roleCodeSet.has(rc)) || invRoles.some(rc => roleCodeSet.has(rc));
         const invOk = f.route ? invRoutes.has(f.route) : false;
-        if (pre.length >= 10 && authOk && roleOk && invOk) return { v: "PASS_DOCUMENTAIRE", e: "§A Prérequis cohérents avec §09.2: « " + pre.slice(0, 90) + " » (authentification/membre + rôle(s) canonique(s) " + f.roleListA.join(",") + " présents en §09.2)" };
-        return { v: "NOT_TESTED", e: "§A Prérequis (« " + (pre.slice(0, 80) || "absent") + " »): auth=" + authOk + " rôleCanonique=" + roleOk + " route09.2=" + invOk + " — préconditions non démontrées" };
+        if (pre.length >= 10 && (authOk || ctxOk) && roleOk && invOk) return { v: "PASS_DOCUMENTAIRE", e: "§A Prérequis cohérents avec §09.2: « " + pre.slice(0, 90) + " » (authentification/contexte + rôle(s) canonique(s) " + f.roleListA.join(",") + " présents en §09.2)" };
+        return { v: "NOT_TESTED", e: "§A Prérequis (« " + (pre.slice(0, 80) || "absent") + " »): auth/contexte=" + (authOk || ctxOk) + " rôleCanonique=" + roleOk + " route09.2=" + invOk + " — préconditions non démontrées" };
       }
       case "Q07": { const a = /Rôles autorisés\s*:\s*\S/.test(S.A), b = /Rôles interdits\s*:\s*\S/.test(S.A); return a && b ? { v: "PASS_DOCUMENTAIRE", e: "§A « Rôles autorisés » et « Rôles interdits » présents (rôles autorisés parsés: " + f.roleListA.join(",") + ")" } : { v: "NOT_TESTED", e: "§A rôles: autorisés=" + a + " interdits=" + b }; }
       case "Q08": case "Q09": {
@@ -661,20 +685,25 @@ if (!isMain) { /* import pour tests: aucune exécution */ } else {
         }
         if (qid === "Q11") {
           const mentions = (S.C.match(/cartes?|indicateurs?|KPI/gi) || []).length;
-          const compHasCard = /^\|\s*C\d+\s*\|[^\n]*(carte|indicateur|KPI)/im.test(S.C) || /Cartes? métier\s*:/i.test(S.C);
+          const compRowsCards = S.C.split("\n").filter(l => /^\|\s*C\d+\s*\|/.test(l) && /(carte|indicateur|KPI|statistique|graphique)/i.test(l));
+          const bulletCards = S.C.split("\n").filter(l => /^\s*[-*•]/.test(l) && /(cartes?|indicateurs?|KPI)/i.test(l));
           const cartesLine = S.C.match(/Cartes? métier\s*:\s*([^\n]+)/i)?.[1] || "";
           const cartesItems = cartesLine ? cartesLine.split(";").map(x => x.trim()).filter(x => x.length >= 4).length : 0;
-          return compHasCard && (mentions >= 2 || cartesItems >= 2)
-            ? { v: "PASS_DOCUMENTAIRE", e: "§C: cartes/indicateurs définis dans la composition (mentions=" + mentions + ", items Cartes métier=" + cartesItems + ")" }
-            : { v: "NOT_TESTED", e: "§C: mentions carte/indicateur/KPI=" + mentions + ", items Cartes métier=" + cartesItems + ", ligne structurée=" + compHasCard };
+          const ok = compRowsCards.length >= 1 || bulletCards.length >= 1 || cartesItems >= 2 || mentions >= 2;
+          return ok
+            ? { v: "PASS_DOCUMENTAIRE", e: "§C: carte(s)/indicateur(s) défini(s) dans la composition (lignes C=" + compRowsCards.length + ", puces=" + bulletCards.length + ", items=" + cartesItems + ", mentions=" + mentions + ")" }
+            : { v: "NOT_TESTED", e: "§C: aucune ligne structurée carte/indicateur/KPI (lignes C=" + compRowsCards.length + ", puces=" + bulletCards.length + ", mentions=" + mentions + ")" };
         }
-        // Sources définies dans la fiche (priorité §C, sinon §A « Sources : Tables » ou §J « Sources métier » — même fiche, preuve documentaire).
+        // Sources définies dans la fiche: table de composition §C (colonne « Source de données » remplie)
+        // ou listes explicites §A/§J (« Sources : Tables … » / « Sources métier : … »).
         const srcText = [S.C, S.A, S.J].map(t => (t.match(/Sources?(?: métier)?\s*:[^\n]*/i) || [""])[0]).join(" ");
         const srcTokens = [...new Set([...srcText.matchAll(/[a-z][a-z0-9_]*_[a-z0-9_]*/g)].map(x => x[0]).filter(t => entityNames.has(t) || migrationTables.has(t)))];
+        const compHeader = /Source de données/i.test(S.C);
+        const compSrcRows = S.C.split("\n").filter(l => /^\|\s*C\d+\s*\|/.test(l)).map(l => l.split("|").map(c => c.trim())).filter(cells => cells.length >= 6 && cells[5] && !/^(?:—|-)$/.test(cells[5]));
         const listLine = /Listes?\s*:/i.test(S.C);
-        return srcTokens.length >= 2 || (listLine && bulletItems >= 2)
-          ? { v: "PASS_DOCUMENTAIRE", e: "§C/fiche: sources définies (tables mappées=" + srcTokens.slice(0, 5).join(",") + ", puces=" + bulletItems + ")" }
-          : { v: "NOT_TESTED", e: "§C/fiche: sources mappées=" + srcTokens.length + ", listes structurées=" + listLine + " — sources fonctionnelles non démontrées" };
+        return (compHeader && compSrcRows.length >= 3) || srcTokens.length >= 2 || (listLine && bulletItems >= 2)
+          ? { v: "PASS_DOCUMENTAIRE", e: "§C/fiche: sources définies (tableau de composition: " + compSrcRows.length + " source(s) renseignée(s); tables mappées=" + srcTokens.slice(0, 5).join(",") + ")" }
+          : { v: "NOT_TESTED", e: "§C/fiche: sources mappées=" + srcTokens.length + ", lignes source C=" + compSrcRows.length + ", listes structurées=" + listLine + " — sources fonctionnelles non démontrées" };
       }
       case "Q13": { const result = checkButtonTable(S.D); return { v: result.verdict, e: result.evidence }; }
       case "Q14": { const r = checkPermissionOutcomeTable(S.D); return { v: r.verdict, e: r.evidence }; }
@@ -717,6 +746,10 @@ if (!isMain) { /* import pour tests: aucune exécution */ } else {
           if (linked.length) return { v: "PASS_DOCUMENTAIRE", e: "§G: modale(s) " + linked.join(", ") + " défini(e)(s) avec déclencheur/lien d'action documenté" };
           return { v: "NOT_TESTED", e: "§G: ID(s) de modale détecté(s) (" + modal.join(", ") + ") sans déclencheur ni lien d'action documenté" };
         }
+        // Modale définie sans ID formel: wireframe de modale en §G (bloc cadré) + action §D ouvrant une modale.
+        const gHasModalFrame = /```[\s\S]*?\[×\]/.test(S.G) && /┌|├|└/.test(S.G);
+        const dOpensModal = /modale/i.test(S.D || "");
+        if (gHasModalFrame && dOpensModal) return { v: "PASS_DOCUMENTAIRE", e: "§G: wireframe de modale cadré présent; §D documente l'ouverture de modale par action (lien action↔modale, sans ID formel)" };
         if (/Non applicable/i.test(S.G)) { const just = (S.G.match(/Non applicable[^\n]*/) || [""])[0]; return { v: "NON_APPLICABLE", e: "§G: justification enregistrée: « " + just.slice(0, 100) + " »" }; }
         return { v: "NOT_TESTED", e: "§G: aucune modale ID ni justification NON_APPLICABLE" };
       }

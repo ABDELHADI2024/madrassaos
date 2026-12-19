@@ -185,6 +185,13 @@ test("Q08/Q09 v2.6 — bloc étiqueté de 9 lignes toutes cadrées passe (critè
   assert.equal(checkWireframe(three, "mobile").verdict, "NOT_TESTED");
 });
 
+test("Q14 — lignes préfixées BP-…-D01 reconnues (Permission + Succès/Échec renseignés)", () => {
+  const d = "| ID | Libellé | Permission | Succès / Échec |\n|---|---|---|---|\n| BP-PAR-002-D01 | Sélectionner | `parent.children.read` | « Action effectuée » |";
+  assert.equal(checkPermissionOutcomeTable(d).verdict, "PASS_DOCUMENTAIRE");
+  const empty = "| ID | Libellé | Permission | Succès / Échec |\n|---|---|---|---|\n| BP-PAR-002-D01 | Sélectionner |  |  |";
+  assert.equal(checkPermissionOutcomeTable(empty).verdict, "NOT_TESTED");
+});
+
 test("Q13 — header ID/Libellé works with accented heading", () => {
   const d = "| ID | Libellé | Permission | Résultat attendu |\n|---|---|---|---|\n| D01 | Créer | x.y.write | Créé |";
   assert.equal(checkButtonTable(d).verdict, "PASS_DOCUMENTAIRE");
