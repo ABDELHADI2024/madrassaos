@@ -251,6 +251,7 @@ comme une exécution locale du présent lot.
 | Vérification | Résultat |
 |---|---|
 | Comparaison des six listes de routes §19 aux routes et rôles de §09.2 | **PASS_DOCUMENTAIRE** — ensembles exacts : R09 60/60, R10 60/60, R14 11/11, R21 2/2, R26 19/19, R27 19/19 |
+| Contrôle D5 des références BP en §20, sur les 27 fiches | **PASS** — 182 références contrôlées, 0 référence vers un rôle non autorisé dans §09.2 |
 | Mise à jour des six lignes B05 | **PASS_DOCUMENTAIRE** — preuves par ligne dans le CSV |
 | Exécution locale du script complet, de ses tests et du double audit | **NOT RUN** — aucun clone du dépôt n'est présent dans l'environnement de travail |
 | Supabase | **Aucune écriture** — aucune inspection n'a été nécessaire pour D8 |
@@ -327,12 +328,12 @@ régénère les artefacts depuis les sources du dépôt.
 |---|---|
 | `scripts/audit-blueprint-certification-v2.mjs` | réécriture méthodologique v2.1 (Q28/Q29/§16/codes rôles/B06) |
 | `scripts/audit-blueprint-certification-v2.test.mjs` | **nouveau** — 14 tests unitaires Q28/Q29/parseCsv |
-| `docs/MADRASSAOS-MASTER-BLUEPRINT.md` | correction bug D5 §20 (27 références BP inaccessibles supprimées, filtrage §09.2) |
-| `docs/blueprint-audit-100/B05-MATRICE-REVISEE.csv` | régénéré (verdicts v2.1, preuves par ligne) |
+| `docs/MADRASSAOS-MASTER-BLUEPRINT.md` | D5 §20 vérifié ; listes §19 des six rôles D8 alignées sur §09.2 |
+| `docs/blueprint-audit-100/B05-MATRICE-REVISEE.csv` | compteurs et preuves v2.1 mis à jour ; six corrections D8 sourcées par ligne |
 | `docs/blueprint-audit-100/B04-4380-CONTROLES.csv` | régénéré (4 380 contrôles, verdicts + preuves spécifiques) |
 | `docs/blueprint-audit-100/B06-RESOLUTION.csv` | régénéré (extraction vs certification, colonnes de statut) |
 | `docs/blueprint-audit-100/D7-ROUTES.csv` | régénéré (146 routes, comparaison exacte blueprint/code) |
-| `docs/blueprint-audit-100/audit-global.json` | régénéré (compteurs + SHA-256 maître) |
+| `docs/blueprint-audit-100/audit-global.json` | compteurs B05 et SHA-256 maître actualisés |
 | `docs/SMS-BLUEPRINT-CERTIFICATION-100-RAPPORT.md` | ce rapport |
 
 **Préservés intacts (travaux préexistants non related à cette mission, non commités) :**
