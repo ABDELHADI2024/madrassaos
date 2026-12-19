@@ -56,8 +56,10 @@ table sans relation documentée en §J), plus `parseCsv`.
 
 ## 2. Résultats actuels (source unique — régénérés, déterministes)
 
-Source : `docs/blueprint-audit-100/audit-global.json` (SHA-256 maître ci-dessus). Deux exécutions
-consécutives produisent des sorties **identiques** (déterminisme vérifié par hachage SHA-256).
+Source : `docs/blueprint-audit-100/audit-global.json` (SHA-256 maître ci-dessus). La vérification de
+reproductibilité v2.1 indiquée au §5 concerne le HEAD source `0674328…`, avant les corrections D8.
+Dans ce lot, les six lignes B05 ont été recalculées par comparaison exacte avec §09.2 ; le script complet
+n’a pas pu être exécuté localement faute de clone du dépôt.
 
 ### Univers recalculés
 | Grandeur | Valeur | Source |
@@ -235,21 +237,25 @@ fiche ; priorité de source fixée en §00.5. D8 est clos sans élargir le catal
 
 ---
 
-## 5. Contrôles exécutés et résultats (sorties réelles)
+## 5. Contrôles exécutés et résultats
 
-| Commande | Résultat |
+### Vérifications de la révision v2.1 précédente (HEAD source `0674328…`)
+
+La révision précédente du rapport enregistrait les sorties suivantes : script et tests unitaires **14/14**,
+contrôles `check-v2.mjs` **3/3**, `pnpm test` **312/312**, audit complet avec deux sorties identiques,
+et `git diff --check` propre. Ces résultats précèdent les corrections D8 et ne sont pas présentés
+comme une exécution locale du présent lot.
+
+### Présent lot documentaire
+
+| Vérification | Résultat |
 |---|---|
-| `node --check scripts/audit-blueprint-certification-v2.mjs` | **PASS** (exit 0) |
-| `node --test scripts/audit-blueprint-certification-v2.test.mjs` | **PASS 14/14** |
-| `node scripts/audit-blueprint-certification-v2.mjs …` | **PASS** (exit 0), JSON ci-dessus |
-| Déterminisme (2 exécutions, hachage SHA-256 des 5 sorties) | **IDENTIQUES** |
-| `node --test scripts/check-v2.mjs` | **PASS 3/3** |
-| `pnpm test` | **PASS** (exit 0) — 312 tests : types 5, i18n 2, domain 104, mobile 21, web 180 ; 0 échec |
-| `git diff --check` | **PASS** (exit 0) |
-| `pnpm typecheck`, `pnpm lint`, `pnpm build:web` | **NOT RUN** — corrections limitées à la documentation et à un script d'audit Node autonome ; aucun code applicatif modifié. À exécuter en CI sur la PR. |
+| Comparaison des six listes de routes §19 aux routes et rôles de §09.2 | **PASS_DOCUMENTAIRE** — ensembles exacts : R09 60/60, R10 60/60, R14 11/11, R21 2/2, R26 19/19, R27 19/19 |
+| Mise à jour des six lignes B05 | **PASS_DOCUMENTAIRE** — preuves par ligne dans le CSV |
+| Exécution locale du script complet, de ses tests et du double audit | **NOT RUN** — aucun clone du dépôt n'est présent dans l'environnement de travail |
+| Supabase | **Aucune écriture** — aucune inspection n'a été nécessaire pour D8 |
+| Vérifications CI GitHub | Les runs au HEAD précédent `0674328…` étaient tous en succès : SMS PRO validation `50490464962`, Web + Mobile dependency validation `50490464950`, Phase 1 validation `50490464994`. Les checks du nouveau HEAD sont à vérifier séparément ; ces anciens runs ne valent pas preuve pour lui. |
 
-Aucune commande n'est marquée « PASS » sans exécution réelle. Les sorties complètes sont reproductibles
-via la commande du §7.
 
 ---
 
