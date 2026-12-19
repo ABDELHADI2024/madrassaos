@@ -24,6 +24,22 @@
 
 Les contrôles sans preuve suffisante restent `NOT_TESTED`; D1–D4, D6, D7 et D9 exigent encore des décisions ou confirmations du propriétaire. Aucun rôle, droit ou contrat métier n’a été déduit par supposition.
 
+> **Correction d’artefacts B04 (2026-12-19, suite à la revue des blobs GitHub).**
+> Les fichiers publiés au commit `66866bb8dbb3ce840e2ed1cc2d03fdf1a50124ec` étaient **tronqués à 1 Mio**
+> (mesures sur octets exacts des blobs, `git cat-file`) : `B04-4380-CONTROLES.csv` = 1 048 606 octets,
+> coupé en pleine ligne, 3 610 lignes physiques / 3 606 lignes parsées / 121 écrans (au lieu de 4 380 / 146) ;
+> `B04-NOT-TESTED-CAUSES.csv` = 1 048 607 octets, 1 120 lignes / 67 écrans (au lieu de 2 456) ;
+> `B04-NOT-TESTED-CAUSES-BASELINE.csv` = 1 048 607 octets, 991 lignes parsées / 59 écrans
+> (au lieu de 2 577). `audit-global.json` annonçait pourtant les totaux complets — les compteurs du JSON
+> ne prouvent pas la publication des CSV. Les copies défectueuses sont conservées hors dépôt comme preuve
+> de l’état initial. **Correction appliquée dans ce commit :** régénération complète depuis les blobs exacts
+> du HEAD (`66866bb`) et du baseline (`15aa674413ef04c91ed26fc91ed1689874574ac8`), découpage en parties
+> ≤ 700 Kio avec en-tête répété (`B04-…-001.csv`…), manifeste `B04-ARTIFACTS-MANIFEST.json` (chemin, taille,
+> SHA-256, lignes par partie) et vérificateur bloquant `scripts/verify-b04-artifacts.mjs` (exit 1 si total,
+> doublons, taille, verdicts ou les 121 changements Q29 divergent). La lecture retour des blobs publiés
+> et la recomposition octet par octet figurent au §5. Le classement B04 ne certifie aucun contenu métier :
+> les 1 901 revues qualitatives restent à faire ; D4 et les autres décisions restent ouvertes.
+
 ## 1. Méthode v2.5
 
 Le script conserve des verdicts séparés : `PASS_DOCUMENTAIRE`, `PASS_HERITAGE`, `NOT_TESTED`, `FAIL`, `A_DECIDER` et `NON_APPLICABLE`.
@@ -45,7 +61,7 @@ Le script conserve des verdicts séparés : `PASS_DOCUMENTAIRE`, `PASS_HERITAGE`
 
 ### Répartition exhaustive des 2 577 NOT_TESTED historiques
 
-Le fichier `B04-NOT-TESTED-CAUSES-BASELINE.csv` conserve exactement les 2 577 lignes NOT_TESTED du CSV de référence (une ligne par écran × contrôle, sans déduplication). Le fichier courant `B04-NOT-TESTED-CAUSES.csv` classe de façon disjointe les 2 456 contrôles encore NOT_TESTED après correction de méthode. La cause principale est unique par ligne; les étiquettes secondaires ne sont pas additionnées.
+Les fichiers `B04-NOT-TESTED-CAUSES-BASELINE-*.csv` (4 parties) conservent exactement les 2 577 lignes NOT_TESTED du CSV de référence `15aa674` (une ligne par écran × contrôle, sans déduplication). Les fichiers `B04-NOT-TESTED-CAUSES-*.csv` (4 parties) classent de façon disjointe les 2 456 contrôles encore NOT_TESTED après correction de méthode. Le B04 courant est publié en `B04-4380-CONTROLES-001.csv` / `-002.csv` (4 380 lignes, 146 écrans). Voir `B04-ARTIFACTS-MANIFEST.json`. La cause principale est unique par ligne; les étiquettes secondaires ne sont pas additionnées.
 
 | Cause principale | Référence historique (2 577) | Encore NOT_TESTED (2 456) | Ce qui bloque |
 |---|---:|---:|---|
@@ -170,7 +186,10 @@ fiche ; priorité de source fixée en §00.5. D8 est clos sans élargir le catal
 
 | Vérification locale dans l’espace de travail partiel | Résultat |
 |---|---|
-| `node --check scripts/audit-blueprint-certification-v2.mjs` et `scripts/classify-b04-not-tested.mjs` | PASS |
+| `node --check scripts/audit-blueprint-certification-v2.mjs` et `scripts/classify-b04-not-tested.mjs`; `node --check scripts/split-b04-artifacts.mjs scripts/verify-b04-artifacts.mjs` | PASS |
+| `node scripts/split-b04-artifacts.mjs <staging> docs/blueprint-audit-100` (parties ≤ 700 Kio + manifeste) | **PASS** — B04 : 2 parties/4 380 lignes ; causes courantes : 4 parties/2 456 ; causes baseline : 4 parties/2 577 |
+| `node scripts/verify-b04-artifacts.mjs docs/blueprint-audit-100` (bloquant) | **PASS** (exit 0) — totaux, clés uniques, 146 écrans, verdicts = JSON, 121 changements Q29 recomputés, catégories 1901/388/146/21 (+121 baseline) |
+| Recomposition des parties publiées vs génération fraîche (octet par octet, 11 fichiers) | **IDENTIQUES** |
 | `node --test scripts/audit-blueprint-certification-v2.test.mjs scripts/classify-b04-not-tested.test.mjs` | PASS — 29/29, dont les nouveaux cas Q02/Q03/Q06, Q14, Q15–Q17 et §20 |
 | Audit v2 complet sur blueprint, CSV, migrations et arborescence de routes du HEAD source | PASS; B04/B05/B06/D7/JSON générés deux fois et byte-identical |
 | `node --test scripts/check-v2.mjs` | PASS — 3/3 |
@@ -203,6 +222,8 @@ node scripts/classify-b04-not-tested.mjs \
   docs/blueprint-audit-100//tmp/B04-4380-CONTROLES-BASELINE.csv \
   docs/MADRASSAOS-MASTER-BLUEPRINT.md \
   docs/blueprint-audit-100
+node scripts/split-b04-artifacts.mjs <stagingDir> docs/blueprint-audit-100
+node scripts/verify-b04-artifacts.mjs docs/blueprint-audit-100
 node --test scripts/check-v2.mjs
 pnpm test
 git diff --check
@@ -244,8 +265,9 @@ Le §2 est le résumé courant. Les lignes d’historique plus bas sont explicit
 | `docs/MADRASSAOS-MASTER-BLUEPRINT.md` | D5 préservé; listes §19 des 27 rôles alignées sur §09.2, D8 conservé |
 | `docs/blueprint-audit-100/B05-MATRICE-REVISEE.csv` | 1 080 lignes, nouvelles preuves §19, comptes v2.5 |
 | `scripts/classify-b04-not-tested.mjs` et `.test.mjs` | Classification principale disjointe des NOT_TESTED historiques et courants; contrôles de cardinalité, unicité et réconciliation |
-| `docs/blueprint-audit-100/B04-NOT-TESTED-CAUSES*.csv`, `B04-VERDICT-CHANGES.csv`, `B04-CAUSES-SUMMARY.json` | 2 577 historiques classés; 2 456 actuels; changements individuels et somme vérifiable |
-| `docs/blueprint-audit-100/B04-4380-CONTROLES.csv` | 4 380 contrôles régénérés avec preuves Q02/Q03/Q06, Q08/Q09 et contrôle Q29 strict |
+| `docs/blueprint-audit-100/B04-NOT-TESTED-CAUSES-*.csv` (4+4 parties ≤ 700 Kio), `B04-VERDICT-CHANGES.csv`, `B04-CAUSES-SUMMARY.json` | 2 577 historiques classés; 2 456 actuels; changements individuels et somme vérifiable |
+| `docs/blueprint-audit-100/B04-4380-CONTROLES-001.csv` / `-002.csv`, `B04-ARTIFACTS-MANIFEST.json` | 4 380 contrôles régénérés avec preuves Q02/Q03/Q06, Q08/Q09 et contrôle Q29 strict; manifeste SHA-256/tailles/lignes par partie |
+| `scripts/split-b04-artifacts.mjs`, `scripts/verify-b04-artifacts.mjs` | **nouveaux** — découpe ≤ 700 Kio + manifeste; vérificateur bloquant des artefacts publiés |
 | `docs/blueprint-audit-100/B06-RESOLUTION.csv` | recalculé depuis §12/§17/§31.5 et les 202 sources SQL; identique au publié |
 | `docs/blueprint-audit-100/D7-ROUTES.csv` | recalculé depuis les 146 fiches et l’arbre Git exact; identique au publié |
 | `docs/blueprint-audit-100/audit-global.json` | méthode v2.5, date, SHA-256/blob du blueprint, compteurs B04/B05/B06/D7 recalculés |
