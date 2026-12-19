@@ -2,7 +2,7 @@
 // Exécution: node --test scripts/audit-blueprint-certification-v2.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { checkQ28, checkQ29, checkWireframe, checkButtonTable, checkPermissionOutcomeTable, checkSemanticField, checkSubscreenReferences, parseCsv } from "./audit-blueprint-certification-v2.mjs";
+import { checkQ28, checkQ29, checkWireframe, checkButtonTable, checkPermissionOutcomeTable, checkFormTable, checkSemanticField, checkSubscreenReferences, parseCsv } from "./audit-blueprint-certification-v2.mjs";
 
 const fiches = new Set(["BP-GRP-001", "BP-PAR-002"]);
 const circuitIds = new Set(["CIRC-01", "CIRC-16"]);
@@ -151,6 +151,15 @@ test("Q14 — permission and outcome must contain values in an action row", () =
   const headingsOnly = "| ID | Permission | Résultat attendu |\n|---|---|---|\n| D01 | — | — |";
   assert.equal(checkPermissionOutcomeTable(valid).verdict, "PASS_DOCUMENTAIRE");
   assert.equal(checkPermissionOutcomeTable(headingsOnly).verdict, "NOT_TESTED");
+});
+
+test("Q15-Q17 — populated field rows required; headings alone do not pass", () => {
+  const valid = "| ID | Champ | Type | Format | Obligatoire | Message d'erreur exact | Effet métier |\n|---|---|---|---|---|---|---|\n| E1 | nom | Texte | 1-50 | Oui | Nom requis | Création |";
+  const headingsOnly = "| ID | Champ | Type | Format | Obligatoire | Message d'erreur exact | Effet métier |\n|---|---|---|---|---|---|---|\n| E1 | — | — | — | — | — | — |";
+  for (const kind of ["fields", "errors", "persistence"]) {
+    assert.equal(checkFormTable(valid, kind).verdict, "PASS_DOCUMENTAIRE");
+    assert.equal(checkFormTable(headingsOnly, kind).verdict, "NOT_TESTED");
+  }
 });
 
 test("B04 Q02/Q03/Q06 semantic fields never PASS from length or label alone", () => {

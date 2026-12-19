@@ -112,6 +112,24 @@ export function checkPermissionOutcomeTable(section) {
     : { verdict: "NOT_TESTED", evidence: "§D: colonnes/valeurs Permission et Résultat insuffisamment structurées; D4 reste ouverte" };
 }
 
+export function checkFormTable(section, kind) {
+  const lines = (section || "").split(/\r?\n/).filter(line => /^\s*\|/.test(line));
+  const headers = lines[0] ? lines[0].split("|").slice(1, -1).map(cell => norm(cell.trim())) : [];
+  const rows = lines.slice(2).filter(line => /^\s*\|\s*E\d+\s*\|/.test(line)).map(line => line.split("|").slice(1, -1).map(cell => cell.trim()));
+  const isSubstantive = value => Boolean(value) && !/^(?:—|-|n\/?a|aucun)$/i.test(value);
+  const hasCell = (row, index) => index >= 0 && isSubstantive(row[index] || "");
+  if (kind === "fields") {
+    const type = headers.indexOf("type");
+    const format = headers.indexOf("format"); const required = headers.indexOf("obligatoire");
+    const valid = rows.filter(row => hasCell(row, type) && (hasCell(row, format) || hasCell(row, required)));
+    return valid.length ? { verdict: "PASS_DOCUMENTAIRE", evidence: "§E: " + valid.length + " ligne(s) E avec type et format/obligation renseignés" } : { verdict: "NOT_TESTED", evidence: "§E: aucune ligne E ne prouve des valeurs de type et format/obligation" };
+  }
+  const candidates = (kind === "errors" ? ["message d'erreur exact", "validation serveur", "validation interface"] : ["persistance / journalisation", "effet métier", "persistance"]).map(norm);
+  const index = headers.findIndex(h => candidates.includes(h));
+  const valid = rows.filter(row => hasCell(row, index));
+  return valid.length ? { verdict: "PASS_DOCUMENTAIRE", evidence: "§E: " + valid.length + " ligne(s) E avec une valeur renseignée dans « " + headers[index] + " »" } : { verdict: "NOT_TESTED", evidence: "§E: aucune valeur de champ renseignée dans la colonne attendue (« " + candidates.join(" / ") + " )" };
+}
+
 // A field label or a lexical threshold proves only presence, not correctness.
 // Keep semantic review pending until a named independent source can be compared.
 export function checkSemanticField(section, label, location) {
@@ -523,11 +541,10 @@ if (!isMain) { /* import pour tests: aucune exécution */ } else {
           const just = (S.E.match(/Non applicable[^\n]*/) || [""])[0];
           return { v: "NON_APPLICABLE", e: "§E: justification enregistrée: « " + just.slice(0, 100) + " »" };
         }
-        const hdr = /^\|.*\bChamp\b/m.test(S.E);
         const rows = (S.E.match(/^\| E\d+ \|/gm) || []).length;
-        if (qid === "Q15") return hdr && rows >= 1 && /\bType\b/.test(S.E) && /(Obligatoire|Format)/i.test(S.E) ? { v: "PASS_DOCUMENTAIRE", e: "§E: " + rows + " champ(s), colonnes Type + Obligatoire/Format" } : { v: "NOT_TESTED", e: "§E: table champs incomplète (champ=" + hdr + ", rows=" + rows + ")" };
-        if (qid === "Q16") return rows >= 1 && /(Message d'erreur|Validation)/i.test(S.E) ? { v: "PASS_DOCUMENTAIRE", e: "§E: colonnes Message d'erreur/Validation présentes, " + rows + " champ(s)" } : { v: "NOT_TESTED", e: "§E: colonnes Message d'erreur/Validation absentes" };
-        return rows >= 1 && /(Persistance|Effet métier|audit_logs)/i.test(S.E) ? { v: "PASS_DOCUMENTAIRE", e: "§E: Persistance/Effet métier/audit_logs présents, " + rows + " champ(s)" } : { v: "NOT_TESTED", e: "§E: Persistance/Effet métier absents" };
+        const kind = qid === "Q15" ? "fields" : qid === "Q16" ? "errors" : "persistence";
+        const r = checkFormTable(S.E, kind);
+        return { v: r.verdict, e: r.evidence + (rows ? " (" + rows + " ligne(s) E repérée(s))" : "") };
       }
       case "Q18": { return { v: "NOT_TESTED", e: "§F: présence des libellés Colonnes/Source insuffisante pour valider les colonnes et sources réellement documentées" }; }
       case "Q19": {

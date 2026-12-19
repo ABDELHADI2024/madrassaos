@@ -36,11 +36,11 @@ Le script conserve des verdicts séparés : `PASS_DOCUMENTAIRE`, `PASS_HERITAGE`
 | Lot | Résultat recalculé |
 |---|---|
 | B05 — 1 080 lignes | 151 `PASS_DOCUMENTAIRE`, 46 `PASS_HERITAGE`, 856 `NOT_TESTED`, 0 `FAIL`, 27 `A_DECIDER` |
-| B04 — 4 380 contrôles | 1 462 `PASS_DOCUMENTAIRE`, 343 `NON_APPLICABLE`, 2 575 `NOT_TESTED`, 0 `FAIL` |
+| B04 — 4 380 contrôles | 1 460 `PASS_DOCUMENTAIRE`, 343 `NON_APPLICABLE`, 2 577 `NOT_TESTED`, 0 `FAIL` |
 | B06 — 244 sous-modules | rôles : 220 définis par source / 24 à décider ; permissions : 244 extraites / 0 certifiée ; données : 181 sous contrat §17 / 47 sans contrat / 16 à décider ; circuits : 243 identifiés / 1 à décider |
 | D7 — 146 routes | 90 routes exactes présentes dans le code ; 56 routes documentées et suivies comme cibles de développement |
 
-B04 Q08 : 33 PASS / 113 `NOT_TESTED` ; Q09 : 46 PASS / 100 `NOT_TESTED` ; Q13 : 146 PASS. Q02/Q03/Q06, Q10–Q12, Q18/Q19, Q22–Q24, Q25–Q27 et Q20 avec modale ont été rétrogradés à `NOT_TESTED` faute de preuve sémantique ou structurée suffisante. Q14 n’est PASS que si des lignes D contiennent des valeurs non vides de permission et de résultat; D4 empêche toujours de certifier la nomenclature. Les 343 `NON_APPLICABLE` restent une catégorie distincte et ne sont pas comptés comme PASS.
+B04 Q08 : 33 PASS / 113 `NOT_TESTED` ; Q09 : 46 PASS / 100 `NOT_TESTED` ; Q13 : 146 PASS. Q02/Q03/Q06, Q10–Q12, Q18/Q19, Q22–Q24, Q25–Q27 et Q20 avec modale ont été rétrogradés à `NOT_TESTED` faute de preuve sémantique ou structurée suffisante. Q14 n’est PASS que si des lignes D contiennent des valeurs non vides de permission et de résultat; Q15–Q17 exigent des valeurs remplies dans les cellules de formulaire pertinentes; D4 empêche toujours de certifier la nomenclature. Les 343 `NON_APPLICABLE` restent une catégorie distincte et ne sont pas comptés comme PASS.
 
 Les 27 inventaires B05 §19 couvrent les 396 couples rôle-route présents en §09.2. Ces comparaisons documentaires ne certifient pas l’application. Les lignes §20 vérifient les références et permissions connues, sans conclure sur leur exhaustivité. Les contrôles B05 sans référence canonique déterministe restent `NOT_TESTED`; les 27 lignes de permissions §38 restent `A_DECIDER` (D4).
 
@@ -147,7 +147,7 @@ fiche ; priorité de source fixée en §00.5. D8 est clos sans élargir le catal
 | Vérification locale dans l’espace de travail partiel | Résultat |
 |---|---|
 | `node --check scripts/audit-blueprint-certification-v2.mjs` | PASS |
-| `node --test scripts/audit-blueprint-certification-v2.test.mjs` | PASS — 20/20, dont les nouveaux cas Q02/Q03/Q06, Q14 et §20 |
+| `node --test scripts/audit-blueprint-certification-v2.test.mjs` | PASS — 21/21, dont les nouveaux cas Q02/Q03/Q06, Q14, Q15–Q17 et §20 |
 | Audit v2 complet sur blueprint, CSV, migrations et arborescence de routes du HEAD source | PASS; B04/B05/B06/D7/JSON générés deux fois et byte-identical |
 | `node --test scripts/check-v2.mjs` | PASS — 3/3, avec les fichiers référencés récupérés depuis la branche |
 | `git diff --check` | PASS |
@@ -213,7 +213,7 @@ Le §2 est le résumé courant. Les lignes d’historique plus bas sont explicit
 | Fichier | Nature |
 |---|---|
 | `scripts/audit-blueprint-certification-v2.mjs` | v2.3 : rétrogradation des critères non sémantiques; §20 ne prétend plus à l’exhaustivité; Q08/Q09 scoppés, Q13 accentué; SHA/blob/HEAD/date dans le JSON |
-| `scripts/audit-blueprint-certification-v2.test.mjs` | 20 tests; nouveaux cas sémantiques Q02/Q03/Q06, Q14 et exhaustivité §20 |
+| `scripts/audit-blueprint-certification-v2.test.mjs` | 21 tests; nouveaux cas sémantiques Q02/Q03/Q06, Q14, Q15–Q17 et exhaustivité §20 |
 | `docs/MADRASSAOS-MASTER-BLUEPRINT.md` | D5 préservé; listes §19 des 27 rôles alignées sur §09.2, D8 conservé |
 | `docs/blueprint-audit-100/B05-MATRICE-REVISEE.csv` | 1 080 lignes, nouvelles preuves §19, comptes v2.3 |
 | `docs/blueprint-audit-100/B04-4380-CONTROLES.csv` | 4 380 contrôles régénérés avec preuves Q02/Q03/Q06, Q08/Q09 et contrôles stricts |
