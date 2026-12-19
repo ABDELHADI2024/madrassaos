@@ -40,6 +40,21 @@ export function parseCsv(s) {
   const h = out.shift();
   return out.filter(r => r.some(Boolean)).map(r => Object.fromEntries(h.map((x, i) => [x, r[i] ?? ""])));
 }
+// Scan récursif des fichiers .sql d'un dossier (corrige v2.3 qui utilisait
+// readdirSync non récursif et ignorait silencieusement les sous-dossiers,
+// ex. supabase/live-baseline/patches/). fsImpl/pathImpl injectables pour les tests.
+export function listSqlFilesRecursive(dir, fsImpl = fs, pathImpl = path) {
+  let out = [];
+  let entries;
+  try { entries = fsImpl.readdirSync(dir, { withFileTypes: true }); } catch { return out; }
+  for (const e of entries) {
+    const full = pathImpl.join(dir, e.name);
+    if (e.isDirectory()) out = out.concat(listSqlFilesRecursive(full, fsImpl, pathImpl));
+    else if (e.name.endsWith(".sql")) out.push(full);
+  }
+  return out;
+}
+
 const norm = (s) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
 const words = (s) => s.split(/\s+/).filter(Boolean);
 const esc = (v) => '"' + String(v ?? "").replaceAll('"', '""') + '"';
@@ -265,12 +280,19 @@ if (!isMain) { /* import pour tests: aucune exécution */ } else {
   const ENTITIES_INDEX = new Map(entities.map(e => [e.name, e.id]));
 
   // Tables des migrations/baseline (lecture seule du dépôt) — pour D2 et Q29
+  // Correction v2.4 : scan RÉCURSIF via listSqlFilesRecursive() (l'ancien
+  // readdirSync non récursif ignorait silencieusement les sous-dossiers, ex.
+  // supabase/live-baseline/patches/). Vérifié sans régression : même ensemble
+  // de 143 tables qu'en v2.3 sur le commit source a5203f3e ; aucun des 9
+  // identifiants D9 sans contrat §17 n'apparaît dans les fichiers désormais
+  // inclus (voir DECISIONS-PROPRIETAIRE.md, D9).
   const migrationTables = new Set();
+  let migrationSqlFileCount = 0;
   for (const glob of ["supabase/migrations", "supabase/baseline", "supabase/live-baseline"]) {
-    let files = [];
-    try { files = fs.readdirSync(glob).filter(f => f.endsWith(".sql")); } catch { continue; }
+    const files = listSqlFilesRecursive(glob);
+    migrationSqlFileCount += files.length;
     for (const f of files) {
-      const txt = fs.readFileSync(path.join(glob, f), "utf8");
+      const txt = fs.readFileSync(f, "utf8");
       for (const m of txt.matchAll(/CREATE TABLE (?:IF NOT EXISTS )?(?:public\.)?([a-z_][a-z0-9_]*)/gi)) migrationTables.add(m[1]);
     }
   }
@@ -675,7 +697,7 @@ if (!isMain) { /* import pour tests: aucune exécution */ } else {
   const b04Section = md.slice(md.indexOf("### 35.3"), md.indexOf("## 36 —", md.indexOf("### 35.3")));
   const b04Rows35 = [...b04Section.matchAll(/^\| (BP-[A-Z0-9-]+) \|/gm)].map(x => x[1]);
   const global = {
-    methode: "v2.3 — verdicts explicites, Q08/Q09 cadres UI scoppés, Q13 en-tête accentué, B05 §19 comparaison exacte §09.2, Q28/Q29 corrigés, B06 extraction≠certification, D7 comparaison exacte",
+    methode: "v2.4 — verdicts explicites, Q08/Q09 cadres UI scoppés, Q13 en-tête accentué, B05 §19 comparaison exacte §09.2, Q28/Q29 corrigés, B06 extraction≠certification, D7 comparaison exacte, scan SQL récursif (migrations/baseline/live-baseline, y compris sous-dossiers type patches/)",
     sha256_master: sha256,
     master_blob_sha: masterBlobSha,
     source_head_sha: sourceHeadSha,
@@ -685,6 +707,7 @@ if (!isMain) { /* import pour tests: aucune exécution */ } else {
     screens_fiches: fiches.size, submodules_s12: subDefs.size, entities_s17: entities.length,
     circuits_circ_ids: circuitIds.size, inventaire_09_2_lignes: invRowCount, inventaire_09_2_routes: invRoutes.size,
     migration_tables: migrationTables.size,
+    migration_sql_files_scanned: migrationSqlFileCount,
     b05: { total: b05.length, ...b05Counts },
     b04: { controles: b04RowsOut.length, ...b04Counts, rows_35_3: b04Rows35.length, distinct_35_3: new Set(b04Rows35).size },
     b06: { rows: b06Lines.length, ...b06Counts, permissions_certifiees: 0, note: "D4 ouvert: aucune permission certifiée, uniquement extraites" },

@@ -235,6 +235,47 @@ Le §2 est le résumé courant. Les lignes d’historique plus bas sont explicit
 
 ---
 
+## Addendum — Re-vérification indépendante sur clone intégral (2026-12-19)
+
+Un audit tiers en lecture seule, sans droit d'écriture sur le dépôt, a cloné intégralement
+`ABDELHADI2024/madrassaos` (branche `docs/blueprint-certification-100`, HEAD `b892c754b73f24ed0b0dba6e59b2f0e0e5a50273`)
+et a recalculé B04/B05/B06/D7 à partir des sources réelles, sans dépendre d'un snapshot partiel :
+
+- **HEAD, base et historique confirmés** : `b892c754…` (PR #46), base `main` `7dc38451…`; aucun commit
+  entre `a5203f3e` et `b892c754` ne touche le blueprint maître, le code applicatif ou les migrations
+  (`git diff --name-only` : seuls rapport, CSV, JSON, registre de décisions, script et tests ont changé).
+- **SHA-256/blob du blueprint** : `feb2b2e8…` / `75370eae…` — exacts.
+- **Recalcul complet exécuté deux fois** avec le script publié (v2.3) : sorties identiques entre elles
+  et identiques octet pour octet aux cinq artefacts publiés dans le dépôt (`B04-4380-CONTROLES.csv`,
+  `B05-MATRICE-REVISEE.csv`, `B06-RESOLUTION.csv`, `D7-ROUTES.csv`, `audit-global.json`).
+- **`git diff --check`** : propre.
+- **`node --test scripts/check-v2.mjs`** : 3/3 PASS (ce test avait échoué dans l'audit précédent faute de
+  `catalogue/historique.json`, absent du snapshot partiel alors utilisé).
+- **`pnpm install` puis `pnpm test`** : 316 tests passent sur l'ensemble du monorepo
+  (`packages/types`, `packages/domain`, `packages/i18n`, `apps/mobile`, `apps/web`) — cette commande
+  avait échoué précédemment faute de `package.json` dans le snapshot partiel.
+- **D6 reconfirmé par lecture directe** : §19 saute de « Parcours 3 » à « Parcours 5 » (aucun
+  « Parcours 4 » dans le texte) ; §16.6 porte bien deux titres distincts (« Circuit 5 — Ressources »
+  et « Circuit 6 — Devoir »).
+- **D9 reconfirmé par recherche élargie** : les 9 identifiants sans `CREATE TABLE` restent introuvables
+  même en élargissant la recherche à `supabase/live-baseline/patches/` (16 fichiers `.sql` non scannés
+  par le script v2.3, car `readdirSync` y était non récursif) et à l'ensemble de `apps/` et `packages/`.
+  **Correction v2.4 publiée** : scan SQL rendu récursif (`listSqlFilesRecursive`, 2 tests de régression
+  ajoutés) — recalcul vérifié strictement sans régression : mêmes 143 tables de migration, mêmes
+  compteurs B04/B05/B06/D7, mêmes 4 CSV identiques octet pour octet; seul ajout, un champ informatif
+  `migration_sql_files_scanned: 202` (202 fichiers `.sql` réels contre 186 comptés par l'ancien scan
+  non récursif — explication de l'écart : 170 migrations + 3 `.sql` directs dans `baseline/` + 13 `.sql`
+  directs dans `live-baseline/` + 16 `.sql` dans `live-baseline/patches/` = 202).
+- **Limitation signalée** : les identifiants de checks GitHub Actions/Vercel cités dans les échanges
+  antérieurs n'ont pas pu être revérifiés par cet audit (API GitHub non authentifiée systématiquement
+  rate-limitée dans cet environnement) ; ils ne sont donc ni confirmés ni infirmés ici.
+
+Cet addendum ne modifie aucun verdict B04/B05/B06/D7/D5/D8 et ne tranche aucune décision propriétaire
+D1–D4, D6, D7, D9. Il renforce la confiance dans l'exactitude de l'audit existant et corrige une fragilité
+méthodologique latente (scan SQL non récursif) qui n'affectait aucun résultat publié à ce jour.
+
+---
+
 ## Verdict final
 
 **NO GO — BLUEPRINT NON CERTIFIÉ À 100 %.**

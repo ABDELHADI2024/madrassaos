@@ -2,7 +2,7 @@
 // Exécution: node --test scripts/audit-blueprint-certification-v2.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { checkQ28, checkQ29, checkWireframe, checkButtonTable, checkPermissionOutcomeTable, checkFormTable, checkSemanticField, checkSubscreenReferences, parseCsv } from "./audit-blueprint-certification-v2.mjs";
+import { checkQ28, checkQ29, checkWireframe, checkButtonTable, checkPermissionOutcomeTable, checkFormTable, checkSemanticField, checkSubscreenReferences, parseCsv, listSqlFilesRecursive } from "./audit-blueprint-certification-v2.mjs";
 
 const fiches = new Set(["BP-GRP-001", "BP-PAR-002"]);
 const circuitIds = new Set(["CIRC-01", "CIRC-16"]);
@@ -175,4 +175,30 @@ test("B05 §20 checks authorization but never infers exhaustiveness from §09.2"
   assert.match(r.evidence, /exhaustivité/i);
   assert.equal(checkSubscreenReferences(["BP-X"], [], ["BP-X"]).verdict, "FAIL");
   assert.equal(checkSubscreenReferences(["BP-GRP-001"], ["/group/private"], []).verdict, "FAIL");
+});
+
+// ---------- v2.4 : scan SQL récursif (corrige la fuite readdirSync non récursif) ----------
+test("listSqlFilesRecursive — descends into subdirectories, unlike a flat readdirSync", () => {
+  const fakeTree = {
+    "supabase/live-baseline": [
+      { name: "04-tables.sql", isDirectory: () => false },
+      { name: "patches", isDirectory: () => true },
+    ],
+    "supabase/live-baseline/patches": [
+      { name: "role-permissions-strict-owner.sql", isDirectory: () => false },
+      { name: "README.md", isDirectory: () => false },
+    ],
+  };
+  const fakeFs = { readdirSync: (dir) => fakeTree[dir] ?? [] };
+  const fakePath = { join: (...parts) => parts.join("/") };
+  const found = listSqlFilesRecursive("supabase/live-baseline", fakeFs, fakePath);
+  assert.deepEqual(found.sort(), [
+    "supabase/live-baseline/04-tables.sql",
+    "supabase/live-baseline/patches/role-permissions-strict-owner.sql",
+  ]);
+});
+
+test("listSqlFilesRecursive — missing directory returns empty array, not a throw", () => {
+  const fakeFs = { readdirSync: () => { throw new Error("ENOENT"); } };
+  assert.deepEqual(listSqlFilesRecursive("nowhere"), []);
 });
