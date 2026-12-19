@@ -1,0 +1,71 @@
+{
+  "methode": "v2.1 — verdicts explicites, heuristiques non certifiantes, Q28/Q29 corrigés, B06 extraction≠certification, D7 comparaison exacte",
+  "sha256_master": "36fdcb169e1df74ff089b10b984a5c2dce7bcbead5f31be6c5e2c9a2b0cc411d",
+  "master_lines": 40389,
+  "roles": 27,
+  "role_codes_resolved": 27,
+  "role04_table_rows": 27,
+  "screens_fiches": 146,
+  "submodules_s12": 244,
+  "entities_s17": 45,
+  "circuits_circ_ids": 20,
+  "inventaire_09_2_lignes": 146,
+  "inventaire_09_2_routes": 159,
+  "migration_tables": 143,
+  "b05": {
+    "total": 1080,
+    "PASS_DOCUMENTAIRE": 124,
+    "PASS_HERITAGE": 47,
+    "NOT_TESTED": 876,
+    "FAIL": 6,
+    "A_DECIDER": 27
+  },
+  "b04": {
+    "controles": 4380,
+    "PASS_DOCUMENTAIRE": 2779,
+    "NON_APPLICABLE": 343,
+    "NOT_TESTED": 1258,
+    "FAIL": 0,
+    "rows_35_3": 146,
+    "distinct_35_3": 146
+  },
+  "b06": {
+    "rows": 244,
+    "rolesResolus12": 220,
+    "rolesADeciderD1": 24,
+    "rolesResolusCellule": 0,
+    "permsExtraitNonCertifieD4": 244,
+    "permsADeciderAucunCode": 0,
+    "donneesResoluesContrat17": 181,
+    "donneesTablesSansContrat17": 47,
+    "donneesADeciderExplicite": 16,
+    "donneesSansTableNommee": 0,
+    "circuitsResolus": 243,
+    "circuitsADeciderD3": 1,
+    "permissions_certifiees": 0,
+    "note": "D4 ouvert: aucune permission certifiée, uniquement extraites"
+  },
+  "d7": {
+    "ecrans": 146,
+    "ROUTE_DEFINIE_CODE_PRESENT": 90,
+    "CIBLE_DEV_ROUTE_DEFINIE": 56
+  },
+  "coherence": {
+    "duplicate_headings": [],
+    "parcours_numbers_found": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13"
+    ],
+    "header_branch_mentions": "Branche documentaire :** main — mission SMS-BLUEPRINT-CERTIFICATION-100 (audit indépendant, voir docs/SMS-BLUEPRINT-CERTIFICATION-100-RAPPORT.md)\r"
+  }
+}

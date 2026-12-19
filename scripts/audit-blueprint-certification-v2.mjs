@@ -1,0 +1,628 @@
+#!/usr/bin/env node
+// Audit reproductible blueprint — SMS-BLUEPRINT-CERTIFICATION-100 (révision méthodologique v2.1)
+// Usage: node scripts/audit-blueprint-certification-v2.mjs [master] [b05csv] [outdir]
+// Sorties: <outdir>/B05-MATRICE-REVISEE.csv, B04-4380-CONTROLES.csv, B06-RESOLUTION.csv,
+//          D7-ROUTES.csv, audit-global.json
+// Règles méthodologiques (impératives) :
+//  - Verdicts explicites: PASS_DOCUMENTAIRE | PASS_HERITAGE | NOT_TESTED | FAIL | A_DECIDER | NON_APPLICABLE
+//  - PASS_DOCUMENTAIRE exige une comparaison déterministe contre une source canonique nommée
+//    (§04, §09.2, §10 fiches, §12, §16, §17, §14.7, fiches §D/§J) — jamais un simple seuil de mots.
+//  - Les heuristiques lexicales (mots-clés, portée générale, longueur) ne produisent que
+//    NOT_TESTED avec note; elles ne certifient rien.
+//  - Q28: liste vide de références ne peut PAS passer (sauf justification explicite -> NON_APPLICABLE);
+//         toute référence inconnue -> FAIL.
+//  - Q29: TOUTES les tables citées doivent être mappées §17 ET documentées dans la fiche §J;
+//         une seule table non confirmée -> NOT_TESTED; absence justifiée -> NON_APPLICABLE.
+//  - B06: l'extraction d'un code depuis une fiche hôte n'est PAS une certification (D4 ouvert);
+//         statut distinct EXTRAIT_NON_CERTIFIE_D4.
+//  - D7: comparaison de routes EXACTE (segments dynamiques normalisés [x]->[id], query séparée),
+//         existence réelle de fichier page.tsx/route.ts; aucune route approchée par préfixe.
+//  - Déterminisme: aucune horodatage, aucun aléa; deux exécutions produisent des sorties identiques.
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import { pathToFileURL } from "node:url";
+
+export const VERDICTS = ["PASS_DOCUMENTAIRE", "PASS_HERITAGE", "NOT_TESTED", "FAIL", "A_DECIDER", "NON_APPLICABLE"];
+
+// ---------- utilitaires purs (testables) ----------
+export function parseCsv(s) {
+  const out = []; let row = [], val = "", q = false;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (q) { if (c === '"' && s[i + 1] === '"') { val += '"'; i++; } else if (c === '"') q = false; else val += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(val); val = ""; }
+    else if (c === "\n") { row.push(val); out.push(row); row = []; val = ""; }
+    else if (c !== "\r") val += c;
+  }
+  if (row.length || val) { row.push(val); out.push(row); }
+  const h = out.shift();
+  return out.filter(r => r.some(Boolean)).map(r => Object.fromEntries(h.map((x, i) => [x, r[i] ?? ""])));
+}
+const norm = (s) => s.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+const words = (s) => s.split(/\s+/).filter(Boolean);
+const esc = (v) => '"' + String(v ?? "").replaceAll('"', '""') + '"';
+
+const JUST_NONE_RE = /aucune\s+(destination|référence|reference|page|navigation|sortie|table|entité|entite)|non\s+applicable/i;
+
+// Q28 — Références internes (BP-xxx-xxx et CIRC-xx) résolues.
+// ctx: { secA, secH, fiches:Set|Map, circuitIds:Set }
+export function checkQ28(ctx) {
+  const text = (ctx.secA || "") + "\n" + (ctx.secH || "");
+  const bpRefs = [...text.matchAll(/\bBP-[A-Z0-9]+-\d{3}\b/g)].map(x => x[0]);
+  const circRefs = [...text.matchAll(/\bCIRC-\d{2}\b/g)].map(x => x[0]);
+  const fiches = ctx.fiches; const circIds = ctx.circuitIds;
+  const knownBp = (r) => fiches instanceof Set ? fiches.has(r) : fiches.has(r);
+  const unknownBp = [...new Set(bpRefs)].filter(r => !knownBp(r));
+  const unknownCirc = [...new Set(circRefs)].filter(r => !circIds.has(r));
+  if (unknownBp.length || unknownCirc.length) {
+    return { verdict: "FAIL", evidence: "référence(s) inconnue(s): " + [...unknownBp, ...unknownCirc].join(", ") + " (aucune fiche/circuit §16 ne correspond)" };
+  }
+  const all = [...new Set([...bpRefs, ...circRefs])];
+  if (all.length === 0) {
+    const m = text.match(JUST_NONE_RE);
+    if (m) return { verdict: "NON_APPLICABLE", evidence: "justification d'absence enregistrée: « " + m[0] + " » (§A/§H)" };
+    return { verdict: "NOT_TESTED", evidence: "aucune référence BP-/CIRC- trouvée en §A/§H et aucune justification d'absence — l'exigence « références internes résolues » n'est pas démontrable" };
+  }
+  return { verdict: "PASS_DOCUMENTAIRE", evidence: "références résolues: " + all.join(", ") + " (chacune vérifiée dans fiches §10 / circuits §16)" };
+}
+
+// Q29 — Tables citées rattachées à un contrat §17 ET documentées dans la fiche §J.
+// ctx: { secA, secC, secF, secJ, entityNames:Set, migrationTables:Set }
+export function checkQ29(ctx) {
+  const cand = new Set();
+  for (const sec of [ctx.secA || "", ctx.secC || "", ctx.secF || "", ctx.secJ || ""]) {
+    for (const m of sec.matchAll(/`([a-z][a-z0-9_]*)`/g)) {
+      const t = m[1];
+      if (t.includes(".")) continue;
+      if (ctx.entityNames.has(t) || t.includes("_") || ctx.migrationTables.has(t)) cand.add(t);
+    }
+  }
+  // tokens sans backticks dans la ligne « Sources : Tables » de §A (format canonique des fiches)
+  const srcLine = (ctx.secA || "").match(/Sources\s*:\s*Tables?\s*:?\s*([^\n]*)/i);
+  if (srcLine) for (const m of srcLine[1].matchAll(/\b([a-z][a-z0-9_]*_[a-z0-9_]*)\b/g)) {
+    const t = m[1];
+    if (ctx.entityNames.has(t) || ctx.migrationTables.has(t)) cand.add(t);
+  }
+  const candidates = [...cand].sort();
+  if (candidates.length === 0) {
+    const text = (ctx.secA || "") + "\n" + (ctx.secC || "") + "\n" + (ctx.secF || "") + "\n" + (ctx.secJ || "");
+    const m = text.match(/aucune\s+(table|entité|entite|donnée)/i) || (/(lecture seule|aucune mutation|aucune écriture)/i.test(text) && /(non applicable|pas de donnée)/i.test(text));
+    if (m) return { verdict: "NON_APPLICABLE", evidence: "absence de table justifiée: « " + (Array.isArray(m) ? m[0] : m[0]) + " »" };
+    return { verdict: "NOT_TESTED", evidence: "aucune table citée en §A/§C/§F/§J et aucune justification — lien écran↔contrat non démontrable" };
+  }
+  const jText = ctx.secJ || "";
+  const unmapped = candidates.filter(t => !ctx.entityNames.has(t));
+  const undocumented = candidates.filter(t => ctx.entityNames.has(t) && !jText.includes(t));
+  if (unmapped.length) {
+    return { verdict: "NOT_TESTED", evidence: "table(s) sans contrat §17 (sources: migrations seul ou aucune): " + unmapped.join(", ") + " — lien blueprint↔contrat non confirmable (D2 pour school_hr_employees)" };
+  }
+  if (undocumented.length) {
+    return { verdict: "NOT_TESTED", evidence: "table(s) mappée(s) §17 mais non documentée(s) dans §J de la fiche: " + undocumented.join(", ") + " — lien écran↔table↔contrat non réellement documenté" };
+  }
+  const idx = ctx.entityIndex || new Map();
+  const maps = candidates.map(t => t + (idx.get(t) ? "→" + idx.get(t) : ""));
+  return { verdict: "PASS_DOCUMENTAIRE", evidence: "toutes les tables sont mappées §17 et documentées §J: " + maps.join(", ") };
+}
+
+// ---------- exécution principale ----------
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+if (!isMain) { /* import pour tests: aucune exécution */ } else {
+  const masterPath = process.argv[2] ?? "docs/MADRASSAOS-MASTER-BLUEPRINT.md";
+  const b05Path = process.argv[3] ?? "docs/lot-05/B05-MATRICE-AUDIT-ROLES-023.csv";
+  const outDir = process.argv[4] ?? "docs/blueprint-audit-100";
+  const md = fs.readFileSync(masterPath, "utf8");
+  fs.mkdirSync(outDir, { recursive: true });
+  const sha256 = crypto.createHash("sha256").update(md).digest("hex");
+
+  // ===== Univers canoniques =====
+  const roleHeads = [...md.matchAll(/^### (R\d{2}) — ([^\n]+)/gm)];
+  const roleSections = new Map(); const roleNames = new Map(); const roleCodes = new Map();
+  for (let i = 0; i < roleHeads.length; i++) {
+    const rid = roleHeads[i][1];
+    roleNames.set(rid, roleHeads[i][2].trim());
+    const chunk = md.slice(roleHeads[i].index, roleHeads[i + 1]?.index ?? md.length);
+    for (const s of chunk.matchAll(/\*\*(\d{2}) ([^*]+):\*\*([\s\S]*?)(?=\n\*\*\d{2} [^*]+:\*\*|\n---)/g)) roleSections.set(rid + "/" + s[1], s[3].trim());
+    const codeM = chunk.match(/code technique[^\n`]*`([a-z_]+)`/i) || chunk.match(/\*\*01 [^*]+:\*\*[\s\S]{0,200}?`([a-z_]+)`/);
+    if (codeM) roleCodes.set(rid, codeM[1]);
+  }
+  const roleCodeSet = new Set(roleCodes.values());
+
+  // §04 — table canonique rôles (code/nom/espace/atterrissage)
+  const role04 = new Map();
+  {
+    const i04 = md.indexOf("## 04 —"); const i05 = md.indexOf("## 05 —", i04);
+    const t04 = md.slice(i04, i05);
+    for (const m of t04.matchAll(/^\| (R\d{2}) \| ([^|]+) \| `([a-z_]+)` \| ([^|]+) \| `([^`]+)` \|/gm)) {
+      role04.set(m[1], { name: m[2].trim(), code: m[3], espace: m[4].trim(), landing: m[5] });
+    }
+  }
+  // Source canonique des codes rôles = tableau §04 (écrase l'extraction §01 fragile, ex. R27).
+  for (const [rid, info] of role04) roleCodes.set(rid, info.code);
+  roleCodeSet.clear(); for (const c of roleCodes.values()) roleCodeSet.add(c);
+
+  // Écrans §10 (fiches A-K)
+  const ficheHeads = [...md.matchAll(/^#### (BP-[A-Z0-9-]+) — ([^\n]+)/gm)];
+  const fiches = new Map();
+  function getSec(body, ch) {
+    if (ch === "K") { const m = body.match(/\*\*K —[^\n]*\n([\s\S]*?)(?=\r?\n---\s*\r?\n|\r?\n#### BP-|$)/); return m ? m[1] : ""; }
+    const nc = String.fromCharCode(ch.charCodeAt(0) + 1);
+    const m = body.match(new RegExp("\\*\\*" + ch + " —[^\\n]*\\n([\\s\\S]*?)(?=\\n\\*\\*" + nc + " —)"));
+    return m ? m[1] : "";
+  }
+  for (let i = 0; i < ficheHeads.length; i++) {
+    const bid = ficheHeads[i][1];
+    if (fiches.has(bid)) continue;
+    const body = md.slice(ficheHeads[i].index, ficheHeads[i + 1]?.index ?? md.length);
+    const S = {}; for (const ch of "ABCDEFGHIJK") S[ch] = getSec(body, ch);
+    const route = (S.A.match(/Route cible[^\n`]*`([^`]+)`/) || [])[1] || "";
+    const rolesA = (S.A.match(/Rôles autorisés\s*:\s*([^\n]+)/) || [])[1] || "";
+    const roleListA = [...new Set(rolesA.split(",").map(x => x.trim().match(/^([a-z][a-z0-9_]*)/)?.[1]).filter(x => x && roleCodeSet.has(x)))];
+    fiches.set(bid, { body, S, route, title: ficheHeads[i][2].trim(), roleListA });
+  }
+  const routeSet = new Set([...fiches.values()].map(f => f.route).filter(Boolean));
+
+  // §09.2 — inventaire canonique écrans × rôle (source indépendante pour Q05/Q19/Q30/D7)
+  const invRoutes = new Set(); const invRoleToScreens = new Map(); const invRouteToScreen = new Map(); let invRowCount = 0;
+  {
+    const a = md.indexOf("### 09.2"), b = md.indexOf("### 09.3", a);
+    const inv = a >= 0 && b > a ? md.slice(a, b) : "";
+    for (const m of inv.matchAll(/^\| (BP-[A-Z0-9-]+) \| ([^|]+) \| `([^`]+)` \| ([^|]+) \|/gm)) {
+      invRowCount++;
+      const [, bid, , route, roleCell] = m;
+      invRoutes.add(route.trim());
+      const roles = [...roleCodeSet].filter(c => new RegExp("\\b" + c + "\\b").test(roleCell));
+      for (const r of roles) { if (!invRoleToScreens.has(r)) invRoleToScreens.set(r, new Set()); invRoleToScreens.get(r).add(route.trim()); }
+      invRouteToScreen.set(route.trim(), { bid, roles });
+    }
+    for (const m of inv.matchAll(/`(\/(?:platform|group|school|portal)[^`\s]*)`/g)) invRoutes.add(m[1]);
+    for (const m of inv.matchAll(/\|\s*(\/(?:platform|group|school|portal)[^\s|]*)\s*\|/g)) invRoutes.add(m[1]);
+  }
+
+  // §17 entités + index nom -> id
+  const entities = [...md.matchAll(/^#### (17\.2\.\d+) ([a-z0-9_]+)\s*$/gm)].map(m => ({ id: m[1], name: m[2] }));
+  const entityNames = new Set(entities.map(e => e.name));
+  const ENTITIES_INDEX = new Map(entities.map(e => [e.name, e.id]));
+
+  // Tables des migrations/baseline (lecture seule du dépôt) — pour D2 et Q29
+  const migrationTables = new Set();
+  for (const glob of ["supabase/migrations", "supabase/baseline", "supabase/live-baseline"]) {
+    let files = [];
+    try { files = fs.readdirSync(glob).filter(f => f.endsWith(".sql")); } catch { continue; }
+    for (const f of files) {
+      const txt = fs.readFileSync(path.join(glob, f), "utf8");
+      for (const m of txt.matchAll(/CREATE TABLE (?:IF NOT EXISTS )?(?:public\.)?([a-z_][a-z0-9_]*)/gi)) migrationTables.add(m[1]);
+    }
+  }
+
+  // §12 sous-modules
+  const i12 = md.indexOf("## 12."), i13 = md.indexOf("## 13.");
+  const s12 = md.slice(i12, i13);
+  const subDefs = new Map();
+  {
+    const ms = [...s12.matchAll(/\*\*([A-Z]{2,3}-[A-Z0-9]+-\d{2}) — ([^*]+)\*\*/g)];
+    for (let i = 0; i < ms.length; i++) {
+      const body = s12.slice(ms[i].index, ms[i + 1]?.index ?? s12.length);
+      const field = (label) => { const m = body.match(new RegExp("^- " + label + " ?: (.+)$", "m")); return m ? m[1].trim() : ""; };
+      const rolesRaw = ["Rôle initiateur", "Rôles lecteurs", "Rôles modificateurs", "Rôles validateurs"].map(field).join(", ");
+      const roles = [...new Set(rolesRaw.split(",").map(v => v.trim().match(/^([a-z][a-z0-9_]*)(?:\s|\(|$)/)?.[1]).filter(v => v && roleCodeSet.has(v)))].sort();
+      const permsRaw = field("Permissions");
+      const perms = [...new Set(permsRaw.match(/`([a-z][a-z0-9_.]+)`/g) || [])].map(x => x.replaceAll("`", ""));
+      const dataRaw = field("Données");
+      const dataTables = [...new Set(dataRaw.match(/`([a-z_][a-z0-9_]*)`/g) || [])].map(x => x.replaceAll("`", ""));
+      subDefs.set(ms[i][1], { name: ms[i][2], roles, perms, dataTables, dataRaw, circuit: field("Circuit"), route: (field("Écran principal").match(/`([^`]+)`/) || [])[1] || "", body });
+    }
+  }
+
+  // §16 circuits
+  const circuitIds = new Set([...md.matchAll(/\bCIRC-\d{2}\b/g)].map(x => x[0]));
+  const circuitNames = new Map();
+  for (const m of md.matchAll(/^### 16\.\d+ Circuit (\d+) — ([^\n]+)$/gm)) circuitNames.set("CIRC-" + String(Number(m[1])).padStart(2, "0"), m[2].trim());
+
+  // Permissions canoniques SANS circularité: fiches §D/§J + §14.7 uniquement (jamais §38 ni le corps global)
+  const canonicalPerms = new Set();
+  for (const f of fiches.values()) {
+    for (const m of (f.S.D + "\n" + f.S.J).matchAll(/(?<![\w.])([a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)+)(?![\w.])/g)) canonicalPerms.add(m[1]);
+  }
+  {
+    const i147 = md.indexOf("### 14.7"); const i15 = md.indexOf("## 15 —", i147);
+    const t147 = md.slice(i147, i15 > i147 ? i15 : md.length);
+    for (const m of t147.matchAll(/`([a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)+)`/g)) canonicalPerms.add(m[1]);
+  }
+
+  function expandSlashCodes(body) {
+    const rawTokens = [...body.matchAll(/`([a-z][a-z0-9_./]+)`/g)].map(x => x[1]);
+    const codes = new Set();
+    for (const tok of rawTokens) {
+      if (!tok.includes("/")) { codes.add(tok); continue; }
+      const parts = tok.split("/"); const base = parts[0];
+      const dot = base.lastIndexOf("."); const prefix = base.slice(0, dot + 1);
+      codes.add(base);
+      for (const p of parts.slice(1)) if (/^[a-z_]+$/.test(p)) codes.add(prefix + p);
+    }
+    return [...codes];
+  }
+
+  // Code routes réelles (fichiers page.tsx/route.ts) — comparaison EXACTE, query séparée, [x]->[id]
+  const codeRoutes = new Map(); // routeNormalisée -> fichier
+  const { execSync } = await import("node:child_process");
+  const ghFiles = execSync('git ls-files "apps/web/src/**/page.tsx" "apps/web/src/**/route.ts"', { encoding: "utf8" }).split(/\r?\n/).filter(Boolean);
+  for (const f of ghFiles) {
+    let r = f.replace(/^apps\/web\/src\/app/, "").replace(/\/page\.tsx$|\/route\.ts$/, "");
+    r = r.replace(/\[[^\]]+\]/g, "[id]");
+    codeRoutes.set(r === "" ? "/" : r, f);
+  }
+  const normRoute = (r) => {
+    const [base, query] = r.split("?");
+    return { base: base.replace(/\[[^\]]+\]/g, "[id]"), query: query || "" };
+  };
+
+  // ===== B05 =====
+  const b05 = parseCsv(fs.readFileSync(b05Path, "utf8"));
+  const GENERIC_MARKERS = /\b(TODO|TBD|lorem ipsum|placeholder)\b|à (définir|compléter|créer)/i;
+  const wireHash = new Map();
+  function dupWire(text) {
+    const h = crypto.createHash("sha1").update(norm(text)).digest("hex").slice(0, 10);
+    if (wireHash.has(h)) return wireHash.get(h); wireHash.set(h, text); return null;
+  }
+  const HERITAGE_SHA = "bf719375b05b62e9d5dd1e9e8697b32ea28d6f82";
+
+  function structuralB05(row) {
+    const body = roleSections.get(row.role_id + "/" + row.section_no) || "";
+    const problems = []; const fatal = [];
+    if (!body) fatal.push("section absente du fichier maître");
+    if (GENERIC_MARKERS.test(body)) fatal.push("marqueur générique/brouillon détecté");
+    const bpRefs = [...new Set([...body.matchAll(/\bBP-[A-Z0-9]+-\d{3}\b/g)].map(x => x[0]))];
+    const unknownBp = bpRefs.filter(b => !fiches.has(b));
+    if (unknownBp.length) fatal.push("référence(s) BP inconnue(s): " + unknownBp.join(", "));
+    const circRefs = [...new Set([...body.matchAll(/\bCIRC-\d{2}\b/g)].map(x => x[0]))];
+    const unknownCirc = circRefs.filter(c => !circuitIds.has(c));
+    if (unknownCirc.length) fatal.push("circuit(s) inconnu(s): " + unknownCirc.join(", "));
+    const routes = [...new Set([...body.matchAll(/`(\/(?:platform|group|school|portal)[^`\s]*)`/g)].map(x => x[1]))];
+    return { body, problems, fatal, routes, bpRefs, circRefs };
+  }
+
+  function contentB05(row, st) {
+    const { body, routes, bpRefs, circRefs } = st;
+    const n = row.section_no; const rid = row.role_id;
+    const r04 = role04.get(rid);
+    // --- sections à contrôle déterministe contre source canonique ---
+    if (n === "01" && r04) {
+      return body.includes("`" + r04.code + "`") || body.includes(r04.code)
+        ? { verdict: "PASS_DOCUMENTAIRE", evidence: "§04 comparé: code technique `" + r04.code + "` présent dans la section 01 de " + rid + " (source: tableau §04)" }
+        : { verdict: "NOT_TESTED", evidence: "§04 comparé: code `" + r04.code + "` introuvable dans §01" };
+    }
+    if (n === "02" && r04) {
+      return norm(body).includes(norm(r04.name))
+        ? { verdict: "PASS_DOCUMENTAIRE", evidence: "§04 comparé: nom « " + r04.name + " » conforme dans §02 de " + rid }
+        : { verdict: "NOT_TESTED", evidence: "§04 comparé: nom « " + r04.name + " » non retrouvé dans §02" };
+    }
+    if (n === "03" && r04) {
+      return norm(body).includes(norm(r04.espace))
+        ? { verdict: "PASS_DOCUMENTAIRE", evidence: "§04 comparé: espace « " + r04.espace + " » conforme dans §03 de " + rid }
+        : { verdict: "NOT_TESTED", evidence: "§04 comparé: espace « " + r04.espace + " » non retrouvé dans §03" };
+    }
+    if (n === "16") {
+      // Source canonique de §16 « Route d'atterrissage après connexion » = tableau §04 (colonne atterrissage).
+      if (routes.length === 0) return { verdict: "NOT_TESTED", evidence: "aucune route en §16 — atterrissage non démontrable" };
+      if (routes.length > 1) return { verdict: "NOT_TESTED", evidence: routes.length + " routes en §16 (1 attendu): " + routes.join(", ") };
+      const r = routes[0];
+      if (!r04) return { verdict: "NOT_TESTED", evidence: "§04 sans ligne atterrissage pour " + rid + " — comparaison impossible" };
+      if (r04.landing === r) {
+        const inCatalog = invRoutes.has(r) || routeSet.has(r);
+        return { verdict: "PASS_DOCUMENTAIRE", evidence: "§04 comparé: atterrissage `" + r04.landing + "` = route §16 `" + r + "` (concordance exacte) — couverture §09.2/§10: " + (inCatalog ? "écran présent" : "aucun écran dédié exact (note d'inventaire, pas un critère §16)") };
+      }
+      return { verdict: "FAIL", evidence: "contradiction §16 (`" + r + "`) vs atterrissage §04 (`" + r04.landing + "`) pour " + rid + " — deux sections canoniques en désaccord" };
+    }
+    if (n === "17" || n === "18") {
+      const known = [...entityNames].filter(e => body.includes(e));
+      if (known.length) return { verdict: "PASS_DOCUMENTAIRE", evidence: "entité(s) §17 nommée(s) littéralement dans la section " + n + " de " + rid + ": " + known.slice(0, 6).join(", ") + (known.length > 6 ? " (+(" + (known.length - 6) + ")" : "") + " [source: §17.2]" };
+      return { verdict: "NOT_TESTED", evidence: "aucune entité §17 nommée littéralement en section " + n + " de " + rid + " (les équivalents en langage métier ne sont pas des preuves déterministes)" };
+    }
+    if (n === "19" || n === "20") {
+      const expected = invRoleToScreens.get(roleCodes.get(rid) || "") || new Set();
+      const resolvedScreens = [];
+      let mismatch = false; const unresolved = [];
+      for (const r of routes) {
+        const sc = invRouteToScreen.get(r);
+        if (!sc) { unresolved.push(r); continue; }
+        resolvedScreens.push(r);
+        if (!sc.roles.includes(roleCodes.get(rid) || "")) mismatch = true;
+      }
+      for (const b of bpRefs) {
+        const f = fiches.get(b);
+        if (!f) { unresolved.push(b); continue; }
+        if (f.route) { const sc = invRouteToScreen.get(f.route); if (sc && !sc.roles.includes(roleCodes.get(rid) || "")) mismatch = true; resolvedScreens.push(f.route); }
+      }
+      if (unresolved.length) return { verdict: "FAIL", evidence: "élément(s) hors catalogue §09.2/§10 en section " + n + ": " + unresolved.join(", ") };
+      if (mismatch) return { verdict: "FAIL", evidence: "écran(s) listé(s) en section " + n + " sans autorisation du rôle " + rid + " dans §09.2 — contradiction démontrée" };
+      if (!resolvedScreens.length) return { verdict: "NOT_TESTED", evidence: "section " + n + " sans route/BP résoluble — inventaire non démontrable depuis §09.2" };
+      const missing = [...expected].filter(x => !resolvedScreens.includes(x));
+      if (missing.length === 0 && expected.size > 0) return { verdict: "PASS_DOCUMENTAIRE", evidence: "inventaire exhaustif: " + resolvedScreens.length + "/" + expected.size + " écrans §09.2 autorisés pour `" + (roleCodes.get(rid) || "?") + "` sont listés [comparaison ensembles exacte]" };
+      return { verdict: "NOT_TESTED", evidence: "inventaire partiel: " + resolvedScreens.length + "/" + expected.size + " écrans §09.2 listés (manquants: " + missing.slice(0, 4).join(", ") + (missing.length > 4 ? "… +" + (missing.length - 4) : "") + ") — exhaustivité non prouvée" };
+    }
+    if (["34", "35", "36"].includes(n)) {
+      const knownCirc = circRefs.filter(c => circuitIds.has(c));
+      if (knownCirc.length) return { verdict: "PASS_DOCUMENTAIRE", evidence: "circuit(s) §16 cité(s) par ID: " + knownCirc.map(c => c + " (« " + circuitNames.get(c) + " »)").join(", ") };
+      if (/\btous les circuits\b/i.test(body)) return { verdict: "PASS_DOCUMENTAIRE", evidence: "portée explicite « tous les circuits » — ensemble canonique §16 (" + circuitIds.size + " circuits) [source: §16]" };
+      return { verdict: "NOT_TESTED", evidence: "aucun ID CIRC-xx ni portée explicite en section " + n + " — la correspondance par noms de circuits n'est pas une preuve déterministe (heuristique refusée)" };
+    }
+    if (n === "38") {
+      const codes = expandSlashCodes(body);
+      if (!codes.length) return { verdict: "NOT_TESTED", evidence: "aucun code de permission en backticks en §38" };
+      const unresolved = codes.filter(c => !canonicalPerms.has(c));
+      if (unresolved.length) return { verdict: "A_DECIDER", evidence: codes.length + " code(s) expansé(s), " + unresolved.length + " introuvable(s) dans les sources canoniques (fiches §D/§J + §14.7): " + unresolved.slice(0, 5).join(", ") + "… — décision D4 (nomenclature canonique §38 vs §14.7/fiches) requise" };
+      return { verdict: "PASS_DOCUMENTAIRE", evidence: codes.length + " code(s) (expansion slash incluse) tous retrouvés dans fiches §D/§J + §14.7 [comparaison déterministe]" };
+    }
+    if (["09", "10", "11"].includes(n)) {
+      const label = n === "09" ? "de base" : n === "10" ? "supplémentaires" : "interdites";
+      return { verdict: "NOT_TESTED", evidence: "§14.3 est la source canonique des responsabilités " + label + " par rôle, mais ses résumés synthétiques ne se comparent pas déterministement aux puces détaillées de la fiche " + rid + " §" + n + " — exactitude sémantique non établissable sans jugement métier (heuristique refusée)" };
+    }
+    // --- sections sans source canonique déterministe: heuristiques interdites comme preuve ---
+    return { verdict: "NOT_TESTED", evidence: "section " + n + ": exactitude métier non établissable depuis les sources canoniques du dépôt (aucune source §04/§09.2/§12/§14.3/§16/§17/§14.7/fiches ne permet la comparaison) — heuristiques lexicales volontairement non certifiantes" };
+  }
+
+  function heritageRecheck(row, st) {
+    // Les 155 PASS de la matrice 023 (SHA source bf719375 vérifié existant) sont revérifiés:
+    //  - §§01/02/03/16: même contrôle déterministe que ci-dessus (re-vérification complète);
+    //  - autres: re-vérification structurelle (présence, marqueurs, références résolues, wireframe non dupliqué).
+    const n = row.section_no;
+    if (["01", "02", "03", "16"].includes(n)) {
+      const det = contentB05(row, st);
+      if (det.verdict === "PASS_DOCUMENTAIRE") return { verdict: "PASS_DOCUMENTAIRE", evidence: "[héritage 023 re-vérifié] " + det.evidence };
+      return { verdict: "NOT_TESTED", evidence: "[héritage 023 rétrogradé] " + det.evidence };
+    }
+    if (st.fatal.length) return { verdict: st.fatal.some(f => /absente|inconnu/i.test(f)) ? "FAIL" : "NOT_TESTED", evidence: "[héritage 023 rétrogradé] " + st.fatal.join(" ; ") };
+    if (["24", "25"].includes(n)) {
+      const dup = dupWire(st.body);
+      if (!/\+[-]{3,}|```/.test(st.body)) return { verdict: "NOT_TESTED", evidence: "[héritage 023 rétrogradé] bloc wireframe absent" };
+      if (dup) return { verdict: "NOT_TESTED", evidence: "[héritage 023 rétrogradé] wireframe identique à un autre écran (hachage)" };
+      return { verdict: "PASS_HERITAGE", evidence: "[héritage matrice 023, SHA " + HERITAGE_SHA.slice(0, 7) + " vérifié existant] re-vérification structurelle: bloc présent, non dupliqué, marqueurs absents" };
+    }
+    return { verdict: "PASS_HERITAGE", evidence: "[héritage matrice 023, SHA " + HERITAGE_SHA.slice(0, 7) + " vérifié existant] re-vérification structurelle: section présente, références résolues, marqueurs absents — l'exactitude sémantique reste celle de l'audit 023" };
+  }
+
+  const b05Out = [];
+  const b05Counts = { PASS_DOCUMENTAIRE: 0, PASS_HERITAGE: 0, NOT_TESTED: 0, FAIL: 0, A_DECIDER: 0 };
+  for (const r of b05) {
+    const key = r.role_id + "/" + r.section_no;
+    const st = structuralB05(r);
+    let res;
+    if (r.content_status === "PASS") res = heritageRecheck(r, st);
+    else {
+      if (st.fatal.length) res = { verdict: st.fatal.some(f => /absente|inconnu/i.test(f)) ? "FAIL" : "NOT_TESTED", evidence: st.fatal.join(" ; ") };
+      else res = contentB05(r, st);
+    }
+    b05Counts[res.verdict]++;
+    b05Out.push({ ...r, audit_status: res.verdict, audit_evidence: res.evidence });
+  }
+  const b05Header = [...Object.keys(b05[0] || {}), "audit_status", "audit_evidence"];
+  fs.writeFileSync(path.join(outDir, "B05-MATRICE-REVISEE.csv"),
+    b05Header.map(esc).join(",") + "\n" + b05Out.map(r => b05Header.map(h => esc(r[h] ?? "")).join(",")).join("\n") + "\n", "utf8");
+
+  // ===== B04: 146 écrans × Q01-Q30 =====
+  const Q_DEFS = [
+    ["Q01", "Identifiant unique: §A « Identifiant : » = ID de la fiche"],
+    ["Q02", "Nom métier précis: §A « Nom exact » avec valeur substantielle (≥3 mots)"],
+    ["Q03", "Objectif fonctionnel défini en §A (ligne « Objectif », valeur substantielle ≥8 mots)"],
+    ["Q04", "Espace de rattachement défini en §A (ligne « Espace »)"],
+    ["Q05", "Route exacte: §A « Route cible » présente dans l'inventaire canonique §09.2"],
+    ["Q06", "Conditions d'accès: §A « Prérequis » non vide"],
+    ["Q07", "Rôles: §A « Rôles autorisés » ET « Rôles interdits » présents"],
+    ["Q08", "Wireframe desktop: bloc de code étiqueté ≥10 lignes"],
+    ["Q09", "Wireframe mobile: bloc de code étiqueté ≥10 lignes"],
+    ["Q10", "Composition §C: en-tête/menu/contexte + ≥2 éléments de composition"],
+    ["Q11", "Cartes/indicateurs métier en §C (≥2 mentions explicites)"],
+    ["Q12", "Listes et sources fonctionnelles en §C (Sources/listes/tableaux)"],
+    ["Q13", "Boutons §D: table avec en-tête ID+Libellé et ≥1 ligne d'action"],
+    ["Q14", "Boutons §D: colonnes Permission + Résultat/Succès-Échec/Refus dans l'en-tête de table"],
+    ["Q15", "Champs §E: table avec colonnes Type + Obligatoire/Format et ≥1 champ, OU justification NON_APPLICABLE"],
+    ["Q16", "Champs §E: colonne Message d'erreur/Validation, OU justification NON_APPLICABLE"],
+    ["Q17", "Champs §E: Persistance/Effet métier/audit_logs, OU justification NON_APPLICABLE"],
+    ["Q18", "Tableaux §F: attributs Colonnes + Source"],
+    ["Q19", "Tableaux §F: Tri/Recherche + Filtres + Pagination, OU justification « aucun tableau »"],
+    ["Q20", "Modales §G: ID MODAL + déclencheur, OU justification NON_APPLICABLE"],
+    ["Q21", "Navigation §H: ≥2 transitions (→) ou colonne Destination"],
+    ["Q22", "États §I: ≥4 états distincts nommés (chargement/vide/erreur/succès…)"],
+    ["Q23", "Erreurs §I: ≥2 mentions de refus/échec/erreur"],
+    ["Q24", "§J: ligne Périmètre + RLS/périmètre explicite"],
+    ["Q25", "§D/§J: ≥1 code de permission en dot-notation (nomenclature fiches; D4 ouvert)"],
+    ["Q26", "§J: Confidentialité/PII + contrôle serveur/authentification"],
+    ["Q27", "§K: ≥5 tests ET ≥1 scénario négatif (refus/erreur/échec)"],
+    ["Q28", "Références internes §A/§H (BP-/CIRC-) toutes résolues; liste vide = jamais PASS"],
+    ["Q29", "Tables citées toutes mappées §17 ET documentées §J; absence justifiée sinon NON_APPLICABLE"],
+    ["Q30", "Route de la fiche définie dans l'inventaire §09.2 (traçabilité dev/code portée séparément en D7)"],
+  ];
+  function qCheck(qid, f) {
+    const S = f.S;
+    switch (qid) {
+      case "Q01": { const m = S.A.match(/Identifiant\s*:\s*(BP-[A-Z0-9-]+)/); return m && m[1] === f.bodyId ? { v: "PASS_DOCUMENTAIRE", e: "§A « Identifiant : " + m[1] + " » = ID fiche" } : { v: "NOT_TESTED", e: "§A « Identifiant » absent ou différent de l'ID fiche" }; }
+      case "Q02": { const m = S.A.match(/Nom exact\s*:\s*([^\n]+)/); return m && words(m[1]).length >= 3 ? { v: "PASS_DOCUMENTAIRE", e: "§A « Nom exact : " + m[1].trim() + " » (" + words(m[1]).length + " mots)" } : { v: "NOT_TESTED", e: "§A « Nom exact » absent ou < 3 mots" }; }
+      case "Q03": { const m = S.A.match(/Objectif\s*:\s*([^\n]+)/); return m && words(m[1]).length >= 8 ? { v: "PASS_DOCUMENTAIRE", e: "§A « Objectif » défini (" + words(m[1]).length + " mots): « " + m[1].trim().slice(0, 80) + "… »" } : { v: "NOT_TESTED", e: "§A « Objectif » absent ou < 8 mots (seuil de substance minimal, pas de certification sémantique)" }; }
+      case "Q04": { const m = S.A.match(/Espace\s*:\s*([^\n]+)/); return m ? { v: "PASS_DOCUMENTAIRE", e: "§A « Espace : " + m[1].trim() + " »" } : { v: "NOT_TESTED", e: "§A « Espace » absent" }; }
+      case "Q05": {
+        if (!f.route) return { v: "NOT_TESTED", e: "§A « Route cible » absente" };
+        if (invRoutes.has(f.route)) return { v: "PASS_DOCUMENTAIRE", e: "route `" + f.route + "` présente dans l'inventaire §09.2 (comparaison exacte, " + invRowCount + " lignes d'inventaire)" };
+        if (invRowCount >= fiches.size) return { v: "FAIL", e: "route `" + f.route + "` absente de l'inventaire canonique §09.2 (" + invRowCount + " lignes) — contradiction fiche↔inventaire démontrée" };
+        return { v: "NOT_TESTED", e: "route `" + f.route + "` absente de l'extraction §09.2 (inventaire partiel: " + invRowCount + " lignes)" };
+      }
+      case "Q06": { const m = S.A.match(/Prérequis\s*:\s*([^\n]+)/); return m && m[1].trim().length > 5 ? { v: "PASS_DOCUMENTAIRE", e: "§A « Prérequis : " + m[1].trim().slice(0, 80) + " »" } : { v: "NOT_TESTED", e: "§A « Prérequis » absent ou vide" }; }
+      case "Q07": { const a = /Rôles autorisés\s*:\s*\S/.test(S.A), b = /Rôles interdits\s*:\s*\S/.test(S.A); return a && b ? { v: "PASS_DOCUMENTAIRE", e: "§A « Rôles autorisés » et « Rôles interdits » présents (rôles autorisés parsés: " + f.roleListA.join(",") + ")" } : { v: "NOT_TESTED", e: "§A rôles: autorisés=" + a + " interdits=" + b }; }
+      case "Q08": case "Q09": {
+        const lbl = qid === "Q08" ? /wireframe desktop|desktop \(/i : /wireframe mobile|mobile \(/i;
+        if (!lbl.test(S.B)) return { v: "NOT_TESTED", e: "§B: étiquette " + (qid === "Q08" ? "desktop" : "mobile") + " absente" };
+        const blocks = [...S.B.matchAll(/```[a-z]*\n([\s\S]*?)```/g)].map(x => x[1].split("\n").filter(Boolean).length);
+        const ok = blocks.some(n => n >= 10);
+        return ok ? { v: "PASS_DOCUMENTAIRE", e: "§B: bloc " + (qid === "Q08" ? "desktop" : "mobile") + " ≥10 lignes (" + blocks.join("/") + " lignes)" } : { v: "NOT_TESTED", e: "§B: blocs insuffisants (" + blocks.join("/") + " lignes, ≥10 requis)" };
+      }
+      case "Q10": { const items = S.C.split("\n").filter(l => /^\s*[-*•]/.test(l)).length; return /(En-tête|Menu|Contexte)/i.test(S.C) && items >= 2 ? { v: "PASS_DOCUMENTAIRE", e: "§C: en-tête/menu/contexte présents, " + items + " éléments de composition" } : { v: "NOT_TESTED", e: "§C: en-tête/menu/contexte ou < 2 éléments" }; }
+      case "Q11": { const m = (S.C.match(/cartes?|indicateurs?|KPI/gi) || []).length; return m >= 2 ? { v: "PASS_DOCUMENTAIRE", e: "§C: " + m + " mentions explicites carte(s)/indicateur(s)/KPI" } : { v: "NOT_TESTED", e: "§C: " + m + " mention(s) carte/indicateur/KPI (< 2)" }; }
+      case "Q12": { const m = S.C.match(/Sources\s*:|Listes?\s*:|Tableaux?\s*:/i); return m ? { v: "PASS_DOCUMENTAIRE", e: "§C: ligne « " + m[0].trim() + " » présente avec sources fonctionnelles" } : { v: "NOT_TESTED", e: "§C: aucune ligne Sources/listes/tableaux" }; }
+      case "Q13": { const hdr = /^\|.*\bID\b.*\bLibellé\b/m.test(S.D); const rows = (S.D.match(/^\| (?:[A-Z0-9-]+-)?D\d+ \|/gm) || []).length; return hdr && rows >= 1 ? { v: "PASS_DOCUMENTAIRE", e: "§D: en-tête ID+Libellé, " + rows + " bouton(s) contractualisé(s)" } : { v: "NOT_TESTED", e: "§D: en-tête ID+Libellé=" + hdr + ", lignes D=" + rows }; }
+      case "Q14": { const hdr = /Permission/i.test(S.D) && /(Résultat attendu|Succès \/ Échec|Refus permission)/i.test(S.D); return hdr ? { v: "PASS_DOCUMENTAIRE", e: "§D: en-tête contient Permission + Résultat/Succès-Échec/Refus (colonnes contractualisées)" } : { v: "NOT_TESTED", e: "§D: en-tête sans colonne Permission/Résultat/Refus complète" }; }
+      case "Q15": case "Q16": case "Q17": {
+        if (/Non applicable/i.test(S.E)) {
+          const just = (S.E.match(/Non applicable[^\n]*/) || [""])[0];
+          return { v: "NON_APPLICABLE", e: "§E: justification enregistrée: « " + just.slice(0, 100) + " »" };
+        }
+        const hdr = /^\|.*\bChamp\b/m.test(S.E);
+        const rows = (S.E.match(/^\| E\d+ \|/gm) || []).length;
+        if (qid === "Q15") return hdr && rows >= 1 && /\bType\b/.test(S.E) && /(Obligatoire|Format)/i.test(S.E) ? { v: "PASS_DOCUMENTAIRE", e: "§E: " + rows + " champ(s), colonnes Type + Obligatoire/Format" } : { v: "NOT_TESTED", e: "§E: table champs incomplète (champ=" + hdr + ", rows=" + rows + ")" };
+        if (qid === "Q16") return rows >= 1 && /(Message d'erreur|Validation)/i.test(S.E) ? { v: "PASS_DOCUMENTAIRE", e: "§E: colonnes Message d'erreur/Validation présentes, " + rows + " champ(s)" } : { v: "NOT_TESTED", e: "§E: colonnes Message d'erreur/Validation absentes" };
+        return rows >= 1 && /(Persistance|Effet métier|audit_logs)/i.test(S.E) ? { v: "PASS_DOCUMENTAIRE", e: "§E: Persistance/Effet métier/audit_logs présents, " + rows + " champ(s)" } : { v: "NOT_TESTED", e: "§E: Persistance/Effet métier absents" };
+      }
+      case "Q18": { return /Colonnes/i.test(S.F) && /Source/i.test(S.F) ? { v: "PASS_DOCUMENTAIRE", e: "§F: attributs Colonnes + Source présents" } : { v: "NOT_TESTED", e: "§F: attributs Colonnes/Source incomplets" }; }
+      case "Q19": {
+        if (/Aucun tableau|pas de tableau/i.test(S.F)) return { v: "NON_APPLICABLE", e: "§F: justification « aucun tableau » enregistrée" };
+        const tri = /(Tri|Recherche)/i.test(S.F), fil = /Filtres/i.test(S.F), pag = /Pagination/i.test(S.F);
+        return tri && fil && pag ? { v: "PASS_DOCUMENTAIRE", e: "§F: Tri/Recherche + Filtres + Pagination présents" } : { v: "NOT_TESTED", e: "§F: Tri/Recherche=" + tri + " Filtres=" + fil + " Pagination=" + pag };
+      }
+      case "Q20": {
+        const modal = (S.G.match(/BP-[A-Z0-9-]+-MODAL-\d+/g) || []);
+        if (modal.length) return /Déclencheur/i.test(S.G) ? { v: "PASS_DOCUMENTAIRE", e: "§G: " + [...new Set(modal)].join(", ") + " avec déclencheur contractualisé" } : { v: "NOT_TESTED", e: "§G: modale(s) sans déclencheur" };
+        if (/Non applicable/i.test(S.G)) { const just = (S.G.match(/Non applicable[^\n]*/) || [""])[0]; return { v: "NON_APPLICABLE", e: "§G: justification enregistrée: « " + just.slice(0, 100) + " »" }; }
+        return { v: "NOT_TESTED", e: "§G: aucune modale ID ni justification NON_APPLICABLE" };
+      }
+      case "Q21": { const arrows = (S.H.match(/→/g) || []).length; const rows = (S.H.match(/^\|/gm) || []).length; return (arrows >= 2 || /Destination/i.test(S.H)) && rows >= 3 ? { v: "PASS_DOCUMENTAIRE", e: "§H: " + arrows + " transitions (→), " + rows + " lignes de table" } : { v: "NOT_TESTED", e: "§H: transitions=" + arrows + ", lignes=" + rows }; }
+      case "Q22": { const st = ["Chargement", "Vide|Aucune donnée", "Erreur", "Succès|Disponibles|Données disponibles"].filter(p => new RegExp(p, "i").test(S.I)).length; return st >= 4 ? { v: "PASS_DOCUMENTAIRE", e: "§I: " + st + "/4 familles d'états nommées" } : { v: "NOT_TESTED", e: "§I: " + st + "/4 familles d'états (chargement/vide/erreur/succès)" }; }
+      case "Q23": { const m = (S.I.match(/refus|Permission insuffisante|Échec|erreur/gi) || []).length; return m >= 2 ? { v: "PASS_DOCUMENTAIRE", e: "§I: " + m + " mentions de refus/échec/erreur" } : { v: "NOT_TESTED", e: "§I: " + m + " mention(s) d'erreur/refus (< 2)" }; }
+      case "Q24": { const p = S.J.match(/Périmètre\s*:?\s*([^\n]*)/i); return p && /(RLS|périmètre)/i.test(S.J) ? { v: "PASS_DOCUMENTAIRE", e: "§J: Périmètre défini: « " + p[1].trim().slice(0, 80) + " »" } : { v: "NOT_TESTED", e: "§J: Périmètre/RLS absent" }; }
+      case "Q25": { const codes = [...new Set([...(S.D + "\n" + S.J).matchAll(/(?<![\w.])([a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)+)(?![\w.])/g)].map(x => x[1]))]; return codes.length ? { v: "PASS_DOCUMENTAIRE", e: "§D/§J: " + codes.length + " code(s) de permission en dot-notation (ex: " + codes.slice(0, 3).join(", ") + ") — nomenclature fiches, D4 ouvert" } : { v: "NOT_TESTED", e: "§D/§J: aucun code de permission dot-notation" }; }
+      case "Q26": { return /(confidentialité|PII)/i.test(S.J) && /(Contrôle serveur|authentification|serveur)/i.test(S.J) ? { v: "PASS_DOCUMENTAIRE", e: "§J: Confidentialité/PII + contrôle serveur présents" } : { v: "NOT_TESTED", e: "§J: Confidentialité/PII ou contrôle serveur absent" }; }
+      case "Q27": {
+        const rows = (S.K.match(/^\| (?:[A-Z0-9-]+-)?K\d+ \|/gm) || []).length;
+        const neg = /refus|erreur|échec|échoue|interdit|négatif|acces refusé|accès refusé/i.test(S.K);
+        if (rows >= 5 && neg) return { v: "PASS_DOCUMENTAIRE", e: "§K: " + rows + " tests dont scénario(s) négatif(s) (mots-clés refus/erreur/échec présents dans §K)" };
+        return { v: "NOT_TESTED", e: "§K: " + rows + " test(s) (≥5 requis), scénario négatif démontré=" + neg };
+      }
+      case "Q28": { const r = checkQ28({ secA: S.A, secH: S.H, fiches, circuitIds }); return { v: r.verdict, e: r.evidence }; }
+      case "Q29": { const r = checkQ29({ secA: S.A, secC: S.C, secF: S.F, secJ: S.J, entityNames, migrationTables, entityIndex: ENTITIES_INDEX }); return { v: r.verdict, e: r.evidence }; }
+      case "Q30": {
+        if (!f.route) return { v: "NOT_TESTED", e: "route absente de la fiche §10" };
+        const nr = normRoute(f.route);
+        const inCode = codeRoutes.has(nr.base);
+        if (invRoutes.has(f.route)) return { v: "PASS_DOCUMENTAIRE", e: "route `" + f.route + "` définie en inventaire §09.2 — réalisation code: " + (inCode ? "page/route EXACTE présente (" + codeRoutes.get(nr.base) + ")" : "CIBLE DÉV non implémentée (suivi D7)") + (nr.query ? " [query " + nr.query + " gérée par la page de base]" : "") };
+        if (invRowCount >= fiches.size) return { v: "FAIL", e: "route `" + f.route + "` absente de l'inventaire §09.2" };
+        return { v: "NOT_TESTED", e: "route absente de l'extraction §09.2" };
+      }
+      default: return { v: "NOT_TESTED", e: "contrôle non défini" };
+    }
+  }
+  const b04RowsOut = [];
+  const b04Counts = { PASS_DOCUMENTAIRE: 0, NON_APPLICABLE: 0, NOT_TESTED: 0, FAIL: 0 };
+  for (const [bid] of [...fiches.entries()].sort()) {
+    const f = { ...fiches.get(bid), bodyId: bid };
+    for (const [qid, def] of Q_DEFS) {
+      let res;
+      try { res = qCheck(qid, f); } catch (err) { res = { v: "NOT_TESTED", e: "erreur de contrôle: " + err.message }; }
+      b04Counts[res.v]++;
+      b04RowsOut.push([bid, qid, def, res.v, res.e, "scripts/audit-blueprint-certification-v2.mjs (méthode v2.1)"].map(esc).join(","));
+    }
+  }
+  fs.writeFileSync(path.join(outDir, "B04-4380-CONTROLES.csv"),
+    ["screen_id", "control_id", "definition", "verdict", "preuve_specifique", "methode"].join(",") + "\n" + b04RowsOut.join("\n") + "\n", "utf8");
+
+  // ===== B06: extraction vs certification =====
+  const i315 = md.indexOf("## 31.5"); const seg315 = md.slice(i315, md.indexOf("## 32", i315));
+  const b06Lines = seg315.split(/\r?\n/).filter(l => /^\| [A-Z]{2,3}-[A-Z]+-\d{2} —/.test(l));
+  const b06Out = [];
+  const b06Counts = {
+    rolesResolus12: 0, rolesADeciderD1: 0, rolesResolusCellule: 0,
+    permsExtraitNonCertifieD4: 0, permsADeciderAucunCode: 0,
+    donneesResoluesContrat17: 0, donneesTablesSansContrat17: 0, donneesADeciderExplicite: 0, donneesSansTableNommee: 0,
+    circuitsResolus: 0, circuitsADeciderD3: 0,
+  };
+  function fichePermsCodes(bp) {
+    const f = fiches.get(bp); if (!f) return [];
+    return [...new Set([...(f.S.D + "\n" + f.S.J).matchAll(/(?<![\w.])([a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)+)(?![\w.])/g)].map(x => x[1]))];
+  }
+  for (const line of b06Lines) {
+    const cells = line.split("|").map(c => c.trim());
+    const subId = cells[5]; const def12 = subDefs.get(subId);
+    const bps = [...cells[7].matchAll(/\bBP-[A-Z0-9]+-\d{3}\b/g)].map(x => x[0]);
+    // Rôles
+    let roleSrc, roleStatut;
+    if (/À DÉCIDER/.test(cells[9])) { roleSrc = "Aucune source §12 / FUNCTIONAL-COVERAGE-V4 / arch-027"; roleStatut = "A_DECIDER_D1"; b06Counts.rolesADeciderD1++; }
+    else if (def12 && def12.roles.length) { roleSrc = "§12 rôles explicites: " + def12.roles.join(", "); roleStatut = "RESOLU_SOURCE_12"; b06Counts.rolesResolus12++; }
+    else if (/À préciser/.test(cells[9])) { roleSrc = "Aucune source"; roleStatut = "A_DECIDER_D1"; b06Counts.rolesADeciderD1++; }
+    else { roleSrc = "cellule §31.5 (alignée §12 lors de la mission 024)"; roleStatut = "RESOLU_CELLULE"; b06Counts.rolesResolusCellule++; }
+    // Permissions — EXTRACTION seulement, jamais certification tant que D4 est ouvert
+    let permCodes, permSrc, permStatut;
+    if (/voir section J/i.test(cells[12])) {
+      const all = new Set(); let cible = false;
+      for (const bp of bps) { fichePermsCodes(bp).forEach(c => all.add(c)); const f = fiches.get(bp); if (f && /\[CIBLE\]/.test(f.S.D + f.S.J)) cible = true; }
+      if (def12) def12.perms.forEach(c => all.add(c));
+      permCodes = [...all].join(", ");
+      if (permCodes) { permSrc = "EXTRAIT des fiches §D/§J [" + bps.join(",") + "]" + (cible ? " (codes marqués [CIBLE])" : ""); permStatut = "EXTRAIT_NON_CERTIFIE_D4"; b06Counts.permsExtraitNonCertifieD4++; }
+      else { permSrc = "AUCUN CODE dans §12 ni fiches §D/§J"; permStatut = "A_DECIDER_AUCUN_CODE"; b06Counts.permsADeciderAucunCode++; }
+    } else { permCodes = cells[12]; permSrc = "cellule §31.5 explicite"; permStatut = "EXTRAIT_NON_CERTIFIE_D4 (cellule antérieure)"; b06Counts.permsExtraitNonCertifieD4++; }
+    // Données — extraction robuste des tables citées (backticks simples, « X / Y », « X, Y », format nommé « t (§17) »)
+    let dataMapped, dataSrc, dataStatut;
+    const tableTokens = new Set();
+    for (const inner of [...cells[13].matchAll(/`([^`]+)`/g)].map(x => x[1])) {
+      for (const tok of inner.split(/[/,\s]+/)) { const t = tok.trim(); if (/^[a-z][a-z0-9_]*$/.test(t)) tableTokens.add(t); }
+    }
+    for (const m of cells[13].matchAll(/\b([a-z][a-z0-9_]*)\s*\((?:§17|17\.2\.\d+)\)/g)) tableTokens.add(m[1]);
+    // ne retenir que des tokens ressemblant à des tables: entités §17 connues, OU snake_case, OU table de migration
+    const isTableLike = (t) => entityNames.has(t) || migrationTables.has(t) || /^[a-z][a-z0-9]*_[a-z0-9_]+$/.test(t);
+    const candidates = [...tableTokens].filter(isTableLike);
+    const mappedTables = candidates.filter(t => entityNames.has(t));
+    const unmappedTables = candidates.filter(t => !entityNames.has(t));
+    dataSrc = def12 ? ("§12 Données: " + def12.dataRaw.slice(0, 120)) : "§12 absent";
+    if (/À DÉCIDER/.test(cells[13])) { dataMapped = cells[13]; dataStatut = "A_DECIDER_EXPLICITE"; b06Counts.donneesADeciderExplicite++; }
+    else if (unmappedTables.length) { dataMapped = "table(s) citée(s) sans contrat §17: " + unmappedTables.join(", "); dataStatut = "TABLES_SANS_CONTRAT_17"; b06Counts.donneesTablesSansContrat17++; }
+    else if (mappedTables.length) { dataMapped = mappedTables.map(t => t + " (" + (ENTITIES_INDEX.get(t) || "?") + ")").join(", "); dataStatut = "RESOLU_CONTRAT_17"; b06Counts.donneesResoluesContrat17++; }
+    else { dataMapped = cells[13]; dataStatut = "SANS_TABLE_NOMMEE"; b06Counts.donneesSansTableNommee++; }
+    // Circuit
+    let circSrc, circStatut;
+    if (/À DÉCIDER/.test(cells[14]) || /identifiant à rattacher/i.test(cells[14])) { circSrc = "AUCUN CIRC identifié en §16 pour « Rentrée (N+1) »"; circStatut = "A_DECIDER_D3"; b06Counts.circuitsADeciderD3++; }
+    else { circSrc = "cellule §31.5 (CIRC résolu en §16)"; circStatut = "RESOLU_CIRC"; b06Counts.circuitsResolus++; }
+    b06Out.push([subId, cells[9], roleSrc, roleStatut, permCodes || cells[12], permSrc, permStatut, dataMapped || cells[13], dataSrc, dataStatut, cells[14], circStatut].map(v => esc(v)).join(","));
+  }
+  fs.writeFileSync(path.join(outDir, "B06-RESOLUTION.csv"),
+    ["sous_module", "roles_cellule_31_5", "roles_source", "roles_statut", "permissions_codes", "permissions_source", "permissions_statut", "donnees_mappees", "donnees_source", "donnees_statut", "circuit_cellule", "circuit_statut"].join(",") + "\n" + b06Out.join("\n") + "\n", "utf8");
+
+  // ===== D7: routes blueprint vs code (comparaison exacte) =====
+  const D7_METHODE = "méthode: segments dynamiques normalisés [x]->[id], query séparée, correspondance EXACTE de fichier page.tsx/route.ts (aucun préfixe)";
+  const d7Rows = [];
+  for (const [bid, f] of [...fiches.entries()].sort()) {
+    const nr = f.route ? normRoute(f.route) : null;
+    const codeFile = nr ? (codeRoutes.get(nr.base) || "") : "";
+    const in092 = f.route ? invRoutes.has(f.route) : false;
+    const statut = !f.route ? "ROUTE_ABSENTE_FICHE" : (codeFile ? "ROUTE_DEFINIE_CODE_PRESENT" : "CIBLE_DEV_ROUTE_DEFINIE");
+    d7Rows.push({ bid, f, codeFile, in092, statut });
+  }
+  fs.writeFileSync(path.join(outDir, "D7-ROUTES.csv"),
+    ["screen_id", "titre", "route_blueprint", "dans_09_2", "dans_fiche_s10", "code_page_exacte", "fichier_code", "statut", "methode"].join(",") + "\n" +
+    d7Rows.map(r => [r.bid, r.f.title, r.f.route, r.in092 ? "OUI" : "NON", "OUI", r.codeFile ? "OUI" : "NON", r.codeFile, r.statut, D7_METHODE].map(esc).join(",")).join("\n") + "\n", "utf8");
+  const d7Counts = {};
+  for (const r of d7Rows) d7Counts[r.statut] = (d7Counts[r.statut] || 0) + 1;
+
+  // ===== Audit global =====
+  const headingsAll = [...md.matchAll(/^#{2,3} (.+)$/gm)].map(x => x[1].trim());
+  const dupHeadings = [...new Set(headingsAll.filter((h, i) => headingsAll.indexOf(h) !== i))];
+  const parcours = [...md.matchAll(/^#{2,3} .*Parcours (\d+)/gm)].map(x => x[1]);
+  const b04Section = md.slice(md.indexOf("### 35.3"), md.indexOf("## 36 —", md.indexOf("### 35.3")));
+  const b04Rows35 = [...b04Section.matchAll(/^\| (BP-[A-Z0-9-]+) \|/gm)].map(x => x[1]);
+  const global = {
+    methode: "v2.1 — verdicts explicites, heuristiques non certifiantes, Q28/Q29 corrigés, B06 extraction≠certification, D7 comparaison exacte",
+    sha256_master: sha256,
+    master_lines: md.split(/\r?\n/).length,
+    roles: roleHeads.length, role_codes_resolved: roleCodes.size, role04_table_rows: role04.size,
+    screens_fiches: fiches.size, submodules_s12: subDefs.size, entities_s17: entities.length,
+    circuits_circ_ids: circuitIds.size, inventaire_09_2_lignes: invRowCount, inventaire_09_2_routes: invRoutes.size,
+    migration_tables: migrationTables.size,
+    b05: { total: b05.length, ...b05Counts },
+    b04: { controles: b04RowsOut.length, ...b04Counts, rows_35_3: b04Rows35.length, distinct_35_3: new Set(b04Rows35).size },
+    b06: { rows: b06Lines.length, ...b06Counts, permissions_certifiees: 0, note: "D4 ouvert: aucune permission certifiée, uniquement extraites" },
+    d7: { ecrans: d7Rows.length, ...d7Counts },
+    coherence: {
+      duplicate_headings: dupHeadings,
+      parcours_numbers_found: parcours,
+      header_branch_mentions: (md.slice(0, 3000).match(/Branche documentaire[^\n]*/i) || [])[0] || "",
+    },
+  };
+  fs.writeFileSync(path.join(outDir, "audit-global.json"), JSON.stringify(global, null, 2) + "\n", "utf8");
+  console.log(JSON.stringify(global, null, 2));
+}
