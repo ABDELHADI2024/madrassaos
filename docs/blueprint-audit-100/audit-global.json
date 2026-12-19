@@ -1,6 +1,6 @@
 {
   "methode": "v2.1 — verdicts explicites, heuristiques non certifiantes, Q28/Q29 corrigés, B06 extraction≠certification, D7 comparaison exacte",
-  "sha256_master": "36fdcb169e1df74ff089b10b984a5c2dce7bcbead5f31be6c5e2c9a2b0cc411d",
+  "sha256_master": "ad4efa4b077609addb0b0cc2c36e644c9517e30f51ae2abd98fabe32faa54f47",
   "master_lines": 40389,
   "roles": 27,
   "role_codes_resolved": 27,
@@ -14,10 +14,10 @@
   "migration_tables": 143,
   "b05": {
     "total": 1080,
-    "PASS_DOCUMENTAIRE": 124,
+    "PASS_DOCUMENTAIRE": 130,
     "PASS_HERITAGE": 47,
     "NOT_TESTED": 876,
-    "FAIL": 6,
+    "FAIL": 0,
     "A_DECIDER": 27
   },
   "b04": {
@@ -67,5 +67,17 @@
       "13"
     ],
     "header_branch_mentions": "Branche documentaire :** main — mission SMS-BLUEPRINT-CERTIFICATION-100 (audit indépendant, voir docs/SMS-BLUEPRINT-CERTIFICATION-100-RAPPORT.md)\r"
+  },
+  "d8": {
+    "status": "RESOLVED_FROM_CANONICAL_CATALOG",
+    "roles": [
+      "owner",
+      "director",
+      "secretary",
+      "staff",
+      "parent",
+      "student"
+    ],
+    "source": "§09.2 authorized routes compared exactly with each role §19 inventory"
   }
 }
