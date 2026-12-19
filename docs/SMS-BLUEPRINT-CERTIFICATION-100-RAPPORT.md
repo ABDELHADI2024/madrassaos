@@ -255,7 +255,7 @@ comme une exécution locale du présent lot.
 | Mise à jour des six lignes B05 | **PASS_DOCUMENTAIRE** — preuves par ligne dans le CSV |
 | Exécution locale du script complet, de ses tests et du double audit | **NOT RUN** — aucun clone du dépôt n'est présent dans l'environnement de travail |
 | Supabase | **Aucune écriture** — aucune inspection n'a été nécessaire pour D8 |
-| Vérifications CI GitHub | Les runs au HEAD précédent `0674328…` étaient tous en succès : SMS PRO validation `50490464962`, Web + Mobile dependency validation `50490464950`, Phase 1 validation `50490464994`. Les checks du nouveau HEAD sont à vérifier séparément ; ces anciens runs ne valent pas preuve pour lui. |
+| Vérifications CI GitHub sur le commit de contenu `f888722…` | **PASS** — SMS PRO validation `50494745096` (typecheck, tests, ESLint, build), Phase 1 validation `50494745227` (préflight SQL isolé et matrices fonctionnelles), Web + Mobile dependency validation `50494745121` (typechecks, tests unitaires, builds et checks mobile). |
 
 
 ---
