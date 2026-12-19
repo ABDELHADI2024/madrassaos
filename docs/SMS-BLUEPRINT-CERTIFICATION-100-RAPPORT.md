@@ -1,12 +1,12 @@
-# SMS-BLUEPRINT-CERTIFICATION-100 — Rapport d’audit documentaire v2.3
+# SMS-BLUEPRINT-CERTIFICATION-100 — Rapport d’audit documentaire v2.5
 
 **Dépôt :** ABDELHADI2024/madrassaos
 **Branche PR :** `docs/blueprint-certification-100`
-**HEAD exact des sources analysées :** `a5203f3e22c9278bd7e5bf2e4a249a9539c956e4`
-**HEAD de la PR vérifié avant la présente mise à jour :** `c6ad375fdae29e907b8384ceeeb054f891b41983` (PR #46 ouverte, non fusionnée, mergeable).
+**HEAD exact des sources analysées :** `15aa674413ef04c91ed26fc91ed1689874574ac8` (le blueprint et les sources de code/SQL présents à ce commit; les artefacts révisés sont générés par le script v2.5)
+**HEAD de la PR vérifié avant la publication :** `15aa674413ef04c91ed26fc91ed1689874574ac8` (PR #46 ouverte, non fusionnée, mergeable).
 **HEAD de `main` vérifié :** `7dc38451e2cff584c302e979933dd869bb47fbf1`.
-**Portée des commits après le commit source :** aucun changement du blueprint, des sources applicatives ou des migrations; changements de rapport, script/tests et artefacts, puis synchronisation du JSON. Les résultats restent rattachés au commit source indiqué, pas présentés comme un audit fonctionnel du HEAD PR.
-**HEAD de départ de la révision v2.3 :** `8f93a227d6612dbb8cedf99ac574a51b5e9b5f26`
+**Portée :** l’audit est rattaché au commit source `15aa674…`; ce commit de publication ajoutera script/tests, rapports et artefacts. Aucun résultat de fonctionnement applicatif n’est revendiqué.
+**HEAD de départ de cette révision :** `15aa674413ef04c91ed26fc91ed1689874574ac8`
 **Base `main` vérifiée :** `7dc38451e2cff584c302e979933dd869bb47fbf1`
 **État de la PR :** ouverte, non fusionnée. Aucun changement sur `main`.
 **Date de recalcul :** 2026-12-19
@@ -24,7 +24,7 @@
 
 Les contrôles sans preuve suffisante restent `NOT_TESTED`; D1–D4, D6, D7 et D9 exigent encore des décisions ou confirmations du propriétaire. Aucun rôle, droit ou contrat métier n’a été déduit par supposition.
 
-## 1. Méthode v2.3
+## 1. Méthode v2.5
 
 Le script conserve des verdicts séparés : `PASS_DOCUMENTAIRE`, `PASS_HERITAGE`, `NOT_TESTED`, `FAIL`, `A_DECIDER` et `NON_APPLICABLE`.
 
@@ -39,9 +39,26 @@ Le script conserve des verdicts séparés : `PASS_DOCUMENTAIRE`, `PASS_HERITAGE`
 | Lot | Résultat recalculé |
 |---|---|
 | B05 — 1 080 lignes | 151 `PASS_DOCUMENTAIRE`, 46 `PASS_HERITAGE`, 856 `NOT_TESTED`, 0 `FAIL`, 27 `A_DECIDER` |
-| B04 — 4 380 contrôles | 1 460 `PASS_DOCUMENTAIRE`, 343 `NON_APPLICABLE`, 2 577 `NOT_TESTED`, 0 `FAIL` |
+| B04 — 4 380 contrôles | 1 581 `PASS_DOCUMENTAIRE`, 343 `NON_APPLICABLE`, 2 456 `NOT_TESTED`, 0 `FAIL` |
 | B06 — 244 sous-modules | rôles : 220 définis par source / 24 à décider ; permissions : 244 extraites / 0 certifiée ; données : 181 lignes de sous-modules avec contrat §17 / 47 lignes sans contrat (22 identifiants distincts) / 16 à décider ; circuits : 243 identifiés / 1 à décider |
 | D7 — 146 routes | 90 routes exactes présentes dans le code ; 56 routes documentées et suivies comme cibles de développement |
+
+### Répartition exhaustive des 2 577 NOT_TESTED historiques
+
+Le fichier `B04-NOT-TESTED-CAUSES-BASELINE.csv` conserve exactement les 2 577 lignes NOT_TESTED du CSV de référence (une ligne par écran × contrôle, sans déduplication). Le fichier courant `B04-NOT-TESTED-CAUSES.csv` classe de façon disjointe les 2 456 contrôles encore NOT_TESTED après correction de méthode. La cause principale est unique par ligne; les étiquettes secondaires ne sont pas additionnées.
+
+| Cause principale | Référence historique (2 577) | Encore NOT_TESTED (2 456) | Ce qui bloque |
+|---|---:|---:|---|
+| `REVUE_QUALITATIVE_HUMAINE` | 1 901 | 1 901 | Source de fiche présente; examen qualitatif du sens métier requis, pas réalisé ligne par ligne comme validation. |
+| `SPECIFICATION_DOCUMENTAIRE_A_COMPLETER` | 388 | 388 | Wireframe, données de tableau/formulaire ou lien action–modale à compléter ou justifier. |
+| `DECISION_PROPRIETAIRE_D4` | 146 | 146 | Nomenclature des permissions à choisir; aucune permission certifiée. |
+| `CORRESPONDANCE_DONNEES_CONTRAT_NON_DEMONTREE` | 21 | 21 | Relation écran–table–contrat §17 insuffisamment documentée. |
+| `FAUX_POSITIF_METHODE_AUDIT_CORRIGE` | 121 | 0 | Faux candidats Q29 dus à des noms de colonnes/identifiants interprétés comme tables; désormais reliés à des sources de tables explicites, contrats §17 et fiches §J. |
+| **Total** | **2 577** | **2 456** | Les causes principales sont exclusives et couvrent chaque ligne. |
+
+Les 121 changements sont tous Q29 (`NOT_TESTED` → `PASS_DOCUMENTAIRE`) et sont détaillés avec identifiant, preuve avant/après et référence dans `B04-VERDICT-CHANGES.csv`. La correction Q29 n’utilise que des listes explicites « Sources/Tables/Entités manipulées » et exige le mapping §17 ainsi que la documentation §J. Elle n’accorde pas PASS aux colonnes telles que `student_id` prises isolément. Aucun autre verdict B04 ne change. Les 438 champs §A Q02/Q03/Q06 auparavant signalés absents par une regex sont maintenant reconnus comme présents avec puce Markdown; ils restent `NOT_TESTED`, car la présence ne démontre pas leur exactitude métier.
+
+La classification historique précédente n’était pas exhaustive : ses groupes partiels totalisaient environ 1 857 et laissaient environ 720 lignes sans explication démontrée. Les sources conservées ne permettent pas de reconstituer si cet écart venait d’omissions, de chevauchements ou d’un calcul erroné. Le présent CSV réconcilie les 2 577 lignes une à une, sans prétendre que la revue qualitative est achevée. Les 1 901 lignes de revue qualitative sont regroupées par type de contrôle; aucune n’est déclarée manuellement validée.
 
 B04 Q08 : 33 PASS / 113 `NOT_TESTED` ; Q09 : 46 PASS / 100 `NOT_TESTED` ; Q13 : 146 PASS. Q02/Q03/Q06, Q10–Q12, Q18/Q19, Q22–Q24, Q25–Q27 et Q20 avec modale ont été rétrogradés à `NOT_TESTED` faute de preuve sémantique ou structurée suffisante. Q14 n’est PASS que si des lignes D contiennent des valeurs non vides de permission et de résultat; Q15–Q17 exigent des valeurs remplies dans les cellules de formulaire pertinentes; D4 empêche toujours de certifier la nomenclature. Les 343 `NON_APPLICABLE` restent une catégorie distincte et ne sont pas comptés comme PASS.
 
@@ -52,7 +69,7 @@ Les 27 inventaires B05 §19 couvrent les 396 couples rôle-route présents en §
 
 ### Limites des artefacts et reproductibilité
 
-Le blueprint, le CSV B05 source, le script et les sources nécessaires à l’audit ont été récupérés depuis le HEAD exact `a5203f3e22c9278bd7e5bf2e4a249a9539c956e4`. Les 186 fichiers SQL (170 migrations, 6 baseline, 20 live-baseline) ont été audités; le script en extrait 143 tables de migration. Pour D7, l’arbre Git récursif exact fournit les chemins des 100 fichiers `page.tsx`/`route.ts` utilisés par le contrôle d’existence. Deux exécutions complètes ont produit les cinq sorties B04/B05/B06/D7/JSON identiques octet par octet. Les CSV B06 et D7 recalculés sont identiques aux artefacts publiés. Les contenus applicatifs n’ont pas été exécutés ni évalués fonctionnellement.
+Le blueprint, le CSV B05 source, le script et les sources nécessaires à l’audit ont été récupérés depuis le HEAD exact `15aa674413ef04c91ed26fc91ed1689874574ac8`. Les 202 fichiers SQL (migrations, baseline et live-baseline, sous-dossiers inclus) ont été audités; le script en extrait 143 tables de migration. Pour D7, l’arbre Git récursif exact fournit les chemins des 100 fichiers `page.tsx`/`route.ts` utilisés par le contrôle d’existence. Deux exécutions de l’audit et du classificateur ont produit les sorties B04/B05/B06/D7/JSON et les quatre artefacts de causes identiques octet par octet. Les CSV B06 et D7 recalculés sont identiques aux artefacts publiés. Les contenus applicatifs n’ont pas été exécutés ni évalués fonctionnellement.
 
 ## Décisions propriétaire
 
@@ -92,7 +109,7 @@ Aucune n'a été inventée. Pour chacune : emplacement, manque, options étayée
 
 ### D2 — Entité RH : `school_hr_employees`, `hr_employees` et §17.2.40
 - **Sources relues :** §12 et §31.5 citent `school_hr_employees`; §17.2.40 nomme `hr_employees_contracts_leaves` comme table composite `[EXISTANT]` et décrit des champs et relations vers `hr_employees`, `hr_contracts`, `hr_leaves` et `hr_payroll`.
-- **Schémas SQL :** les 186 fichiers migrations/baselines contiennent `CREATE TABLE` pour `hr_employees`, `hr_contracts` et `hr_leaves`; aucune table ou vue `school_hr_employees` ou `hr_employees_contracts_leaves` n’est définie dans ces sources. La migration crée notamment `hr_employees` avec une FK `school_id`, et `hr_contracts`/`hr_leaves` avec `employee_id` vers `hr_employees`.
+- **Schémas SQL :** les 202 fichiers SQL présents dans migrations, baseline et live-baseline contiennent `CREATE TABLE` pour `hr_employees`, `hr_contracts` et `hr_leaves`; aucune table ou vue `school_hr_employees` ou `hr_employees_contracts_leaves` n’est définie dans ces sources. La migration crée notamment `hr_employees` avec une FK `school_id`, et `hr_contracts`/`hr_leaves` avec `employee_id` vers `hr_employees`.
 - **Contradiction restante :** §17.2.40 marque l’entité composite `[EXISTANT]`, mais les sources SQL montrent des tables normalisées distinctes et ne déclarent pas l’entité composite. Elles ne prouvent pas si le nom composite désigne un regroupement fonctionnel ou une table/view manquante.
 - **Options appuyées :** (a) préciser que §17.2.40 est un regroupement métier des tables physiques et rattacher `school_hr_employees` à `hr_employees`; (b) corriger §17.2.40 et §12 pour documenter séparément les tables physiques; (c) conserver `school_hr_employees` comme entité distincte seulement si son schéma est fourni.
 - **Risque :** un mauvais rattachement rendrait incohérents le contrat de données et les liens rôle/RLS.
@@ -153,23 +170,21 @@ fiche ; priorité de source fixée en §00.5. D8 est clos sans élargir le catal
 
 | Vérification locale dans l’espace de travail partiel | Résultat |
 |---|---|
-| `node --check scripts/audit-blueprint-certification-v2.mjs` | PASS |
-| `node --test scripts/audit-blueprint-certification-v2.test.mjs` | PASS — 21/21, dont les nouveaux cas Q02/Q03/Q06, Q14, Q15–Q17 et §20 |
+| `node --check scripts/audit-blueprint-certification-v2.mjs` et `scripts/classify-b04-not-tested.mjs` | PASS |
+| `node --test scripts/audit-blueprint-certification-v2.test.mjs scripts/classify-b04-not-tested.test.mjs` | PASS — 29/29, dont les nouveaux cas Q02/Q03/Q06, Q14, Q15–Q17 et §20 |
 | Audit v2 complet sur blueprint, CSV, migrations et arborescence de routes du HEAD source | PASS; B04/B05/B06/D7/JSON générés deux fois et byte-identical |
-| `node --test scripts/check-v2.mjs` | NOT RUN valide — l’exécution dans le snapshot partiel s’arrête sur `ENOENT: catalogue/historique.json`, absent du snapshot |
-| `git diff --check` | PASS |
+| `node --test scripts/check-v2.mjs` | PASS — 3/3 |
+| `git diff --check` | PASS sur le diff non indexé (aucun changement non indexé au moment du contrôle); `git diff --cached --check` a aussi parcouru le snapshot pré-indexé complet et signalé des espaces terminaux préexistants dans des fichiers non modifiés par ce lot. Ces fichiers sont exclus du commit ciblé. |
 | `pnpm test` | NOT RUN — le checkout local partiel ne contient pas de `package.json` ni les dépendances |
-| Sources B06/D7 | PASS — 186 fichiers SQL analysés; 100 chemins applicatifs pris dans l’arbre Git du HEAD exact; B06/D7 régénérés et identiques aux CSV publiés |
+| Sources B06/D7 | PASS — 202 fichiers SQL analysés; routes comparées à l’arbre local du snapshot correspondant au HEAD source; sorties B06/D7 régénérées |
 
-Checks GitHub sur le HEAD source analysé `a5203f3e22c9278bd7e5bf2e4a249a9539c956e4` : **PASS** — SMS PRO validation `50499712489`, Phase 1 validation `50499712446`, Web + Mobile dependency validation `50499712494`. Vercel est également **success** sur ce SHA. Les checks du HEAD final après mise à jour des métadonnées du script et du rapport sont relevés dans la description de la PR.
-
-Checks GitHub vérifiés sur le HEAD de la PR avant cette publication `8f93a227d6612dbb8cedf99ac574a51b5e9b5f26` : SMS PRO validation (`50504271054`), Phase 1 validation (`50504271084`), Web + Mobile dependency validation (`50504271086`) et Vercel **success**. Ces résultats ne sont pas attribués au nouveau HEAD; la PR sera relue après publication.
+Checks GitHub observés sur le HEAD exact `15aa674413ef04c91ed26fc91ed1689874574ac8` avant publication : **success** — Web + Mobile dependency validation (run `50518172991`), SMS PRO validation (`50518173116`), Phase 1 validation (`50518173143`) et statut Vercel `success`. Ces checks concernent le HEAD source avant l’ajout des artefacts v2.5; les nouveaux checks devront être vérifiés après publication et ne sont pas anticipés ici.
 
 ## 6. Limites de l'audit
 
 1. **B04 est documentaire.** Les PASS indiquent que les critères contrôlés sont explicités ou reliés à une source; ils ne prouvent pas le comportement de l’application ni l’exécution historique des tests qualitatifs §35.7.
 2. **B05 conserve 856 NOT_TESTED.** Les responsabilités, menus, conditions métier et autres détails qui n’ont pas de source canonique déterministe restent non certifiés. Les décisions D1–D4, D6, D7 et D9 sont ouvertes.
-3. **Limite de D7 :** le contrôle certifie uniquement l’existence exacte des fichiers de route dans l’arbre Git; il ne teste ni leur contenu ni leur comportement. Les 100 chemins applicatifs ont été lus dans l’arbre de `a5203f3e…`.
+3. **Limite de D7 :** le contrôle certifie uniquement l’existence exacte des fichiers de route dans l’arbre Git; il ne teste ni leur contenu ni leur comportement. Les chemins applicatifs ont été comparés dans l’arbre du commit source `15aa674…`.
 4. **Pas d’écriture Supabase, migration ou changement applicatif.** Le lot porte uniquement sur le blueprint, le script d’audit, ses tests et les artefacts documentaires.
 
 ## 7. Reproduction
@@ -177,12 +192,17 @@ Checks GitHub vérifiés sur le HEAD de la PR avant cette publication `8f93a227d
 ```bash
 # Depuis la racine du dépôt, sur docs/blueprint-certification-100 :
 node --check scripts/audit-blueprint-certification-v2.mjs
-node --test scripts/audit-blueprint-certification-v2.test.mjs
+node --test scripts/audit-blueprint-certification-v2.test.mjs scripts/classify-b04-not-tested.test.mjs
 node scripts/audit-blueprint-certification-v2.mjs \
   docs/MADRASSAOS-MASTER-BLUEPRINT.md \
   docs/lot-05/B05-MATRICE-AUDIT-ROLES-023.csv \
   docs/blueprint-audit-100 \
-  a5203f3e22c9278bd7e5bf2e4a249a9539c956e4 2026-12-19
+  15aa674413ef04c91ed26fc91ed1689874574ac8 2026-12-19
+node scripts/classify-b04-not-tested.mjs \
+  docs/blueprint-audit-100/B04-4380-CONTROLES.csv \
+  docs/blueprint-audit-100//tmp/B04-4380-CONTROLES-BASELINE.csv \
+  docs/MADRASSAOS-MASTER-BLUEPRINT.md \
+  docs/blueprint-audit-100
 node --test scripts/check-v2.mjs
 pnpm test
 git diff --check
@@ -219,14 +239,16 @@ Le §2 est le résumé courant. Les lignes d’historique plus bas sont explicit
 
 | Fichier | Nature |
 |---|---|
-| `scripts/audit-blueprint-certification-v2.mjs` | v2.3 : rétrogradation des critères non sémantiques; §20 ne prétend plus à l’exhaustivité; Q08/Q09 scoppés, Q13 accentué; SHA/blob/HEAD/date dans le JSON |
-| `scripts/audit-blueprint-certification-v2.test.mjs` | 21 tests; nouveaux cas sémantiques Q02/Q03/Q06, Q14, Q15–Q17 et exhaustivité §20 |
+| `scripts/audit-blueprint-certification-v2.mjs` | v2.5 : champs §A à puces reconnus sans PASS automatique; Q29 fondé sur les listes explicites de tables/sources; `NON_APPLICABLE` resserré; scan SQL récursif |
+| `scripts/audit-blueprint-certification-v2.test.mjs` | 27 tests; nouveaux cas sémantiques Q02/Q03/Q06, Q14, Q15–Q17 et exhaustivité §20 |
 | `docs/MADRASSAOS-MASTER-BLUEPRINT.md` | D5 préservé; listes §19 des 27 rôles alignées sur §09.2, D8 conservé |
-| `docs/blueprint-audit-100/B05-MATRICE-REVISEE.csv` | 1 080 lignes, nouvelles preuves §19, comptes v2.3 |
-| `docs/blueprint-audit-100/B04-4380-CONTROLES.csv` | 4 380 contrôles régénérés avec preuves Q02/Q03/Q06, Q08/Q09 et contrôles stricts |
-| `docs/blueprint-audit-100/B06-RESOLUTION.csv` | recalculé depuis §12/§17/§31.5 et les 186 sources SQL; identique au publié |
+| `docs/blueprint-audit-100/B05-MATRICE-REVISEE.csv` | 1 080 lignes, nouvelles preuves §19, comptes v2.5 |
+| `scripts/classify-b04-not-tested.mjs` et `.test.mjs` | Classification principale disjointe des NOT_TESTED historiques et courants; contrôles de cardinalité, unicité et réconciliation |
+| `docs/blueprint-audit-100/B04-NOT-TESTED-CAUSES*.csv`, `B04-VERDICT-CHANGES.csv`, `B04-CAUSES-SUMMARY.json` | 2 577 historiques classés; 2 456 actuels; changements individuels et somme vérifiable |
+| `docs/blueprint-audit-100/B04-4380-CONTROLES.csv` | 4 380 contrôles régénérés avec preuves Q02/Q03/Q06, Q08/Q09 et contrôle Q29 strict |
+| `docs/blueprint-audit-100/B06-RESOLUTION.csv` | recalculé depuis §12/§17/§31.5 et les 202 sources SQL; identique au publié |
 | `docs/blueprint-audit-100/D7-ROUTES.csv` | recalculé depuis les 146 fiches et l’arbre Git exact; identique au publié |
-| `docs/blueprint-audit-100/audit-global.json` | date, SHA-256/blob du blueprint et compteurs B04/B05 actualisés; B06/D7 conservés du dernier audit complet |
+| `docs/blueprint-audit-100/audit-global.json` | méthode v2.5, date, SHA-256/blob du blueprint, compteurs B04/B05/B06/D7 recalculés |
 | `docs/SMS-BLUEPRINT-CERTIFICATION-100-RAPPORT.md` | ce rapport |
 
 **Préservés intacts (travaux préexistants non related à cette mission, non commités) :**
@@ -235,52 +257,11 @@ Le §2 est le résumé courant. Les lignes d’historique plus bas sont explicit
 
 ---
 
-## Addendum — Re-vérification indépendante sur clone intégral (2026-12-19)
-
-Un audit tiers en lecture seule, sans droit d'écriture sur le dépôt, a cloné intégralement
-`ABDELHADI2024/madrassaos` (branche `docs/blueprint-certification-100`, HEAD `b892c754b73f24ed0b0dba6e59b2f0e0e5a50273`)
-et a recalculé B04/B05/B06/D7 à partir des sources réelles, sans dépendre d'un snapshot partiel :
-
-- **HEAD, base et historique confirmés** : `b892c754…` (PR #46), base `main` `7dc38451…`; aucun commit
-  entre `a5203f3e` et `b892c754` ne touche le blueprint maître, le code applicatif ou les migrations
-  (`git diff --name-only` : seuls rapport, CSV, JSON, registre de décisions, script et tests ont changé).
-- **SHA-256/blob du blueprint** : `feb2b2e8…` / `75370eae…` — exacts.
-- **Recalcul complet exécuté deux fois** avec le script publié (v2.3) : sorties identiques entre elles
-  et identiques octet pour octet aux cinq artefacts publiés dans le dépôt (`B04-4380-CONTROLES.csv`,
-  `B05-MATRICE-REVISEE.csv`, `B06-RESOLUTION.csv`, `D7-ROUTES.csv`, `audit-global.json`).
-- **`git diff --check`** : propre.
-- **`node --test scripts/check-v2.mjs`** : 3/3 PASS (ce test avait échoué dans l'audit précédent faute de
-  `catalogue/historique.json`, absent du snapshot partiel alors utilisé).
-- **`pnpm install` puis `pnpm test`** : 316 tests passent sur l'ensemble du monorepo
-  (`packages/types`, `packages/domain`, `packages/i18n`, `apps/mobile`, `apps/web`) — cette commande
-  avait échoué précédemment faute de `package.json` dans le snapshot partiel.
-- **D6 reconfirmé par lecture directe** : §19 saute de « Parcours 3 » à « Parcours 5 » (aucun
-  « Parcours 4 » dans le texte) ; §16.6 porte bien deux titres distincts (« Circuit 5 — Ressources »
-  et « Circuit 6 — Devoir »).
-- **D9 reconfirmé par recherche élargie** : les 9 identifiants sans `CREATE TABLE` restent introuvables
-  même en élargissant la recherche à `supabase/live-baseline/patches/` (16 fichiers `.sql` non scannés
-  par le script v2.3, car `readdirSync` y était non récursif) et à l'ensemble de `apps/` et `packages/`.
-  **Correction v2.4 publiée** : scan SQL rendu récursif (`listSqlFilesRecursive`, 2 tests de régression
-  ajoutés) — recalcul vérifié strictement sans régression : mêmes 143 tables de migration, mêmes
-  compteurs B04/B05/B06/D7, mêmes 4 CSV identiques octet pour octet; seul ajout, un champ informatif
-  `migration_sql_files_scanned: 202` (202 fichiers `.sql` réels contre 186 comptés par l'ancien scan
-  non récursif — explication de l'écart : 170 migrations + 3 `.sql` directs dans `baseline/` + 13 `.sql`
-  directs dans `live-baseline/` + 16 `.sql` dans `live-baseline/patches/` = 202).
-- **Limitation signalée** : les identifiants de checks GitHub Actions/Vercel cités dans les échanges
-  antérieurs n'ont pas pu être revérifiés par cet audit (API GitHub non authentifiée systématiquement
-  rate-limitée dans cet environnement) ; ils ne sont donc ni confirmés ni infirmés ici.
-
-Cet addendum ne modifie aucun verdict B04/B05/B06/D7/D5/D8 et ne tranche aucune décision propriétaire
-D1–D4, D6, D7, D9. Il renforce la confiance dans l'exactitude de l'audit existant et corrige une fragilité
-méthodologique latente (scan SQL non récursif) qui n'affectait aucun résultat publié à ce jour.
-
----
-
 ## Verdict final
 
 **NO GO — BLUEPRINT NON CERTIFIÉ À 100 %.**
 
-Les corrections documentaires déductibles des sources ont été publiées; B04/B05 sont reproductibles à partir des sources locales disponibles. L’audit complet sur le clone intégral reste à exécuter.
+L’audit B04 v2.5 a été exécuté deux fois sur les sources récupérées au SHA source indiqué; les artefacts recalculés et la classification exhaustive des causes sont reproductibles. Le workspace est partiel; `pnpm test` et les validations exigeant le dépôt complet n’ont pas été exécutés localement.
 Les décisions propriétaires D1–D4, D6–D7 et D9 restent ouvertes. Les lignes et contrôles sans preuve
 suffisante demeurent `NOT_TESTED`; D8 est résolu par §09.2. Aucun élément n'a été inventé pour gonfler
 les compteurs.

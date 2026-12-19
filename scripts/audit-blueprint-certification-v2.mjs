@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Audit reproductible blueprint — SMS-BLUEPRINT-CERTIFICATION-100 (révision méthodologique v2.3)
+// Audit reproductible blueprint — SMS-BLUEPRINT-CERTIFICATION-100 (révision méthodologique v2.5)
 // Usage: node scripts/audit-blueprint-certification-v2.mjs [master] [b05csv] [outdir] [source-head-sha] [audit-date]
 // Sorties: <outdir>/B05-MATRICE-REVISEE.csv, B04-4380-CONTROLES.csv, B06-RESOLUTION.csv,
 //          D7-ROUTES.csv, audit-global.json
@@ -148,7 +148,10 @@ export function checkFormTable(section, kind) {
 // A field label or a lexical threshold proves only presence, not correctness.
 // Keep semantic review pending until a named independent source can be compared.
 export function checkSemanticField(section, label, location) {
-  const m = (section || "").match(new RegExp("(?:^|\\n)\\s*" + label + "\\s*:\\s*([^\\n]+)", "i"));
+  // Les fiches du blueprint présentent les champs §A sous forme de puces
+  // Markdown (`- Nom exact : …`). Accepter la puce évite de déclarer à tort
+  // la source absente; la présence seule ne valide toujours pas le sens.
+  const m = (section || "").match(new RegExp("(?:^|\\n)\\s*(?:[-*]\\s*)?" + label + "\\s*:\\s*([^\\n]+)", "i"));
   return { verdict: "NOT_TESTED", evidence: location + " «" + label + "» " + (m && m[1].trim() ? "présent, mais sa précision/validité sémantique n'est pas vérifiable par comparaison à une source canonique indépendante" : "absent ou vide") };
 }
 
@@ -164,22 +167,26 @@ export function checkSubscreenReferences(resolved, mismatches, unresolved) {
 export function checkQ29(ctx) {
   const cand = new Set();
   for (const sec of [ctx.secA || "", ctx.secC || "", ctx.secF || "", ctx.secJ || ""]) {
-    for (const m of sec.matchAll(/`([a-z][a-z0-9_]*)`/g)) {
-      const t = m[1];
-      if (t.includes(".")) continue;
-      if (ctx.entityNames.has(t) || t.includes("_") || ctx.migrationTables.has(t)) cand.add(t);
+    // Ne pas inférer qu'un token snake_case est une table: les fiches
+    // mentionnent aussi des colonnes, rôles, permissions et valeurs techniques.
+    // Les identifiants sont retenus seulement lorsqu'ils sont dans une liste
+    // explicite de sources/tables ou dans un tableau d'entités manipulées.
+    for (const rawLine of sec.split(/\r?\n/)) {
+      const line = rawLine.replace(/^\s*[-*]\s*/, "").replaceAll("**", "").trim();
+      const m = line.match(/^(?:(?:Sources?|Sources fonctionnelles|Sources métier)\s*:\s*)?Tables?\s*:?\s*(.+)$/i)
+        || line.match(/^(?:Sources fonctionnelles|Sources métier)\s*:\s*(.+)$/i)
+        || line.match(/^\|\s*(?:Entités manipulées|Tables(?: citées| utilisées)?)\s*\|\s*(.*?)\s*\|/i);
+      if (!m) continue;
+      const list = m[1];
+      for (const t of list.matchAll(/`([a-z][a-z0-9_]*)`|\b([a-z][a-z0-9]*_[a-z0-9_]+)\b/g)) cand.add(t[1] || t[2]);
     }
-  }
-  // tokens sans backticks dans la ligne « Sources : Tables » de §A (format canonique des fiches)
-  const srcLine = (ctx.secA || "").match(/Sources\s*:\s*Tables?\s*:?\s*([^\n]*)/i);
-  if (srcLine) for (const m of srcLine[1].matchAll(/\b([a-z][a-z0-9_]*_[a-z0-9_]*)\b/g)) {
-    const t = m[1];
-    if (ctx.entityNames.has(t) || ctx.migrationTables.has(t)) cand.add(t);
   }
   const candidates = [...cand].sort();
   if (candidates.length === 0) {
     const text = (ctx.secA || "") + "\n" + (ctx.secC || "") + "\n" + (ctx.secF || "") + "\n" + (ctx.secJ || "");
-    const m = text.match(/aucune\s+(table|entité|entite|donnée)/i) || (/(lecture seule|aucune mutation|aucune écriture)/i.test(text) && /(non applicable|pas de donnée)/i.test(text));
+    const m = text.match(/aucune\s+(?:table|entité|entite)\s+(?:n'est|n’est|ne sont|consultée|utilisée|nécessaire|requise|manipulée|citée)/i)
+      || text.match(/non applicable\s*:\s*[^\n]{8,}/i)
+      || (/(lecture seule|aucune mutation|aucune écriture)/i.test(text) && /non applicable\s*:\s*[^\n]{8,}/i.test(text));
     if (m) return { verdict: "NON_APPLICABLE", evidence: "absence de table justifiée: « " + (Array.isArray(m) ? m[0] : m[0]) + " »" };
     return { verdict: "NOT_TESTED", evidence: "aucune table citée en §A/§C/§F/§J et aucune justification — lien écran↔contrat non démontrable" };
   }
@@ -608,7 +615,7 @@ if (!isMain) { /* import pour tests: aucune exécution */ } else {
       let res;
       try { res = qCheck(qid, f); } catch (err) { res = { v: "NOT_TESTED", e: "erreur de contrôle: " + err.message }; }
       b04Counts[res.v]++;
-      b04RowsOut.push([bid, qid, def, res.v, res.e, "scripts/audit-blueprint-certification-v2.mjs (méthode v2.3)"].map(esc).join(","));
+      b04RowsOut.push([bid, qid, def, res.v, res.e, "scripts/audit-blueprint-certification-v2.mjs (méthode v2.5)"].map(esc).join(","));
     }
   }
   fs.writeFileSync(path.join(outDir, "B04-4380-CONTROLES.csv"),
@@ -697,7 +704,7 @@ if (!isMain) { /* import pour tests: aucune exécution */ } else {
   const b04Section = md.slice(md.indexOf("### 35.3"), md.indexOf("## 36 —", md.indexOf("### 35.3")));
   const b04Rows35 = [...b04Section.matchAll(/^\| (BP-[A-Z0-9-]+) \|/gm)].map(x => x[1]);
   const global = {
-    methode: "v2.4 — verdicts explicites, Q08/Q09 cadres UI scoppés, Q13 en-tête accentué, B05 §19 comparaison exacte §09.2, Q28/Q29 corrigés, B06 extraction≠certification, D7 comparaison exacte, scan SQL récursif (migrations/baseline/live-baseline, y compris sous-dossiers type patches/)",
+    methode: "v2.5 — B04 §A champs à puces reconnus sans passage automatique à PASS; Q29 limité aux listes explicites Sources/Tables/Entités manipulées pour éviter les faux candidats de colonnes; scan SQL récursif conservé",
     sha256_master: sha256,
     master_blob_sha: masterBlobSha,
     source_head_sha: sourceHeadSha,
@@ -722,3 +729,4 @@ if (!isMain) { /* import pour tests: aucune exécution */ } else {
   fs.writeFileSync(path.join(outDir, "audit-global.json"), JSON.stringify(global, null, 2) + "\n", "utf8");
   console.log(JSON.stringify(global, null, 2));
 }
+

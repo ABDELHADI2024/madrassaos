@@ -118,6 +118,43 @@ test("Q29 — table mentionnée sans relation documentée (§J vide de la table)
   assert.equal(r.verdict, "NOT_TESTED");
 });
 
+test("Q29 — des noms de colonnes snake_case ne deviennent pas des tables candidates", () => {
+  const r = checkQ29({
+    secA: "- Objectif : valider une demande.", secC: "", secF: "",
+    secJ: "Colonnes utilisées : `student_id`, `decision_by`, `requested_class_id`.",
+    entityNames, migrationTables, entityIndex,
+  });
+  assert.equal(r.verdict, "NOT_TESTED");
+  assert.doesNotMatch(r.evidence, /table\(s\) sans contrat/);
+});
+
+test("Q29 — une table explicitement citée sans contrat reste NOT_TESTED", () => {
+  const r = checkQ29({
+    secA: "- Sources : Tables `waiting_lists`.", secC: "", secF: "",
+    secJ: "Source métier : `waiting_lists`.", entityNames, migrationTables, entityIndex,
+  });
+  assert.equal(r.verdict, "NOT_TESTED");
+  assert.match(r.evidence, /waiting_lists/);
+});
+
+test("Q29 — les entités manipulées sont lues depuis le tableau §J", () => {
+  const r = checkQ29({
+    secA: "- Sources métier : students, grades.", secC: "", secF: "",
+    secJ: "| Entités manipulées | `students` ; `grades` |",
+    entityNames, migrationTables, entityIndex,
+  });
+  assert.equal(r.verdict, "PASS_DOCUMENTAIRE");
+});
+
+test("Q29 — l'absence de données individuelles n'est pas une justification NON_APPLICABLE", () => {
+  const r = checkQ29({
+    secA: "- Nom exact : Liste d'abonnements.", secC: "", secF: "",
+    secJ: "Périmètre : aucune donnée scolaire individuelle.",
+    entityNames, migrationTables, entityIndex,
+  });
+  assert.equal(r.verdict, "NOT_TESTED");
+});
+
 // ---------- parseCsv (support) ----------
 test("parseCsv — quotes, virgules internes, lignes vides", () => {
   const rows = parseCsv('a,b\n"1","x,y"\n');
@@ -167,6 +204,10 @@ test("B04 Q02/Q03/Q06 semantic fields never PASS from length or label alone", ()
     assert.equal(checkSemanticField(`${label} : ${value}`, label, "§A").verdict, "NOT_TESTED");
   }
   assert.equal(checkSemanticField("Autre : valeur", "Nom exact", "§A").verdict, "NOT_TESTED");
+  const bullet = checkSemanticField("- Nom exact : Dossiers du personnel", "Nom exact", "§A");
+  assert.equal(bullet.verdict, "NOT_TESTED");
+  assert.match(bullet.evidence, /présent/);
+  assert.doesNotMatch(bullet.evidence, /absent ou vide/);
 });
 
 test("B05 §20 checks authorization but never infers exhaustiveness from §09.2", () => {
@@ -202,3 +243,4 @@ test("listSqlFilesRecursive — missing directory returns empty array, not a thr
   const fakeFs = { readdirSync: () => { throw new Error("ENOENT"); } };
   assert.deepEqual(listSqlFilesRecursive("nowhere"), []);
 });
+

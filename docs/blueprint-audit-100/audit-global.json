@@ -1,8 +1,8 @@
 {
-  "methode": "v2.4 — verdicts explicites, Q08/Q09 cadres UI scoppés, Q13 en-tête accentué, B05 §19 comparaison exacte §09.2, Q28/Q29 corrigés, B06 extraction≠certification, D7 comparaison exacte, scan SQL récursif (migrations/baseline/live-baseline, y compris sous-dossiers type patches/)",
+  "methode": "v2.5 — B04 §A champs à puces reconnus sans passage automatique à PASS; Q29 limité aux listes explicites Sources/Tables/Entités manipulées pour éviter les faux candidats de colonnes; scan SQL récursif conservé",
   "sha256_master": "feb2b2e8013663af3307043013a72e8514ae8c2c1d0d6eca45e2704ed3e45c32",
   "master_blob_sha": "75370eae09ee6d76c993f2d60a02629c6f35560a",
-  "source_head_sha": "a5203f3e22c9278bd7e5bf2e4a249a9539c956e4",
+  "source_head_sha": "15aa674413ef04c91ed26fc91ed1689874574ac8",
   "audit_date": "2026-12-19",
   "master_lines": 40389,
   "roles": 27,
@@ -26,9 +26,9 @@
   },
   "b04": {
     "controles": 4380,
-    "PASS_DOCUMENTAIRE": 1460,
+    "PASS_DOCUMENTAIRE": 1581,
     "NON_APPLICABLE": 343,
-    "NOT_TESTED": 2577,
+    "NOT_TESTED": 2456,
     "FAIL": 0,
     "rows_35_3": 146,
     "distinct_35_3": 146
