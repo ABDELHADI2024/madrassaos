@@ -3,7 +3,7 @@
 **Dépôt :** ABDELHADI2024/madrassaos  
 **Branche PR :** `docs/blueprint-certification-100`  
 **HEAD exact des sources analysées :** `a5203f3e22c9278bd7e5bf2e4a249a9539c956e4`  
-**HEAD de la branche avant cette publication :** `8f93a227d6612dbb8cedf99ac574a51b5e9b5f26`  
+**HEAD de départ de la révision v2.3 :** `8f93a227d6612dbb8cedf99ac574a51b5e9b5f26`  
 **Base `main` vérifiée :** `7dc38451e2cff584c302e979933dd869bb47fbf1`  
 **État de la PR :** ouverte, non fusionnée. Aucun changement sur `main`.  
 **Date de recalcul :** 2026-12-19
