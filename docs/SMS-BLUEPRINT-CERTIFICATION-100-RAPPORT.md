@@ -3,12 +3,12 @@
 **Dépôt :** ABDELHADI2024/madrassaos
 **Branche :** `docs/blueprint-certification-100` (issue de `main`, jamais de push direct sur `main`)
 **Base `main` :** `7dc38451e2cff584c302e979933dd869bb47fbf1`
-**HEAD avant corrections de cette session :** `8347a8cef4223ece41e139e929f430ed4f3caf8a`
-**SHA de ce commit de rapport :** `6e0e7460f405008f53ba33ad7bea5ba89c47f9c4`
+**HEAD source vérifié avant les corrections de ce lot :** `0674328ed98e7a3c38b5f329e2f8e6cefd6e4a35`
+**Commit du rapport v2.1 précédent :** `6e0e7460f405008f53ba33ad7bea5ba89c47f9c4`
 **Date :** 2026-12-19
 **Fichier maître analysé :** `docs/MADRASSAOS-MASTER-BLUEPRINT.md`
-- SHA-256 du contenu (haché par l'audit) : `36fdcb169e1df74ff089b10b984a5c2dce7bcbead5f31be6c5e2c9a2b0cc411d`
-- Blob Git (arbre de travail, après correction D5 §20) : `54d9b37ff44caa2599b1456ab8bdef54593999cb`
+- SHA-256 du contenu (haché par l'audit) : `ad4efa4b077609addb0b0cc2c36e644c9517e30f51ae2abd98fabe32faa54f47`
+- Blob Git (arbre de travail, après correction D5 §20) : `4673fa823f31afd73e00385821f5df0724ef57df`
 - Lignes : 40 389
 
 > La certification du blueprint atteste uniquement la complétude, la cohérence et la traçabilité
@@ -22,9 +22,9 @@
 # NO GO — blueprint non certifié à 100 %
 
 Tout le travail vérifiable sans invention a été terminé. Le verdict reste **NO GO** car :
-- 6 contradictions documentaires démontrées subsistent en §19 des fiches rôles (nouveau **D8**) ;
+- les six contradictions §19 du D8 ont été corrigées depuis le catalogue canonique §09.2 (B05 : 0 FAIL) ;
 - 47 tables citées en §12/§31.5 n'ont pas de contrat d'entité §17 (nouveau **D9**) ;
-- les décisions propriétaires **D1, D2, D3, D4, D6, D7** restent ouvertes ;
+- les décisions propriétaires **D1, D2, D3, D4, D6, D7 et D9** restent ouvertes ;
 - 876 lignes B05 et 1 258 contrôles B04 sont honnêtement `NOT_TESTED` (exactitude métier non
   établissable depuis les sources canoniques du dépôt, heuristiques volontairement non certifiantes).
 
@@ -73,10 +73,10 @@ consécutives produisent des sorties **identiques** (déterminisme vérifié par
 ### B05 — Rôles (1 080 = 27 × 40)
 | Verdict | Nombre | Signification |
 |---|---:|---|
-| `PASS_DOCUMENTAIRE` | 124 | comparaison déterministe contre source canonique |
+| `PASS_DOCUMENTAIRE` | 130 | comparaison déterministe contre source canonique, dont 6 inventaires §19 alignés sur §09.2 |
 | `PASS_HERITAGE` | 47 | PASS matrice 023 (SHA `bf719375` vérifié existant) re-vérifiés structurellement |
 | `NOT_TESTED` | 876 | exactitude métier non établissable depuis les sources (heuristiques refusées) |
-| `FAIL` | 6 | contradictions démontrées (§19 — voir D8) |
+| `FAIL` | 0 | aucune contradiction restante détectée dans B05 |
 | `A_DECIDER` | 27 | §38 — nomenclature permissions (D4) |
 
 Détail `PASS_DOCUMENTAIRE` par section : §01 (27), §02 (27), §03 (27) — identité/nom/espace comparés
@@ -137,7 +137,9 @@ routes restent dans le périmètre (au lieu d'être retirées du blueprint).
 
 ## 3. Corrections de contenu apportées au blueprint (cette session)
 
-Une seule correction de contenu, **sourcée et non inventée** :
+Deux corrections de contenu, **sourcées et non inventées** :
+
+- **D8 §19 corrigé depuis le catalogue canonique §09.2.** Les listes des rôles R09, R10, R14, R21, R26 et R27 ont été remplacées par l'ensemble exact des routes où ces rôles sont autorisés en §09.2 : 60, 60, 11, 2, 19 et 19 routes. Cela retire les jokers et routes orphelines sans modifier les autorisations de rôle. Les six lignes B05 passent à `PASS_DOCUMENTAIRE` avec preuve de comparaison d'ensembles ; aucune permission n'a été choisie.
 
 - **Bug D5 §20 (hérité de `8347a8c`) corrigé.** L'insertion « Sous-écrans rattachés aux routes §19 »
   utilisait un appariement par préfixe qui ajoutait, chez 7 rôles (R03–R08, R21), des écrans que le
@@ -208,17 +210,16 @@ Aucune n'a été inventée. Pour chacune : emplacement, manque, options étayée
 - **Question unique :** confirmer que les 56 routes définies au blueprint mais absentes du code restent
   des cibles de phase dev (récommandé) plutôt que d'être retirées du périmètre certifié.
 
-### D8 — NOUVEAU : incohérences d'inventaire §19 (6 FAIL démontrés)
-Contradictions entre §19 (fiches rôles) et §09.2 (inventaire canonique), révélées par l'audit :
-| Fiche | Anomalie démontrée |
-|---|---|
-| R09 §19, R10 §19 | route joker `/school/logistics/*` — les jokers ne sont autorisés qu'en §02/§05.5 ; non résoluble en écrans §09.2 |
-| R14 §19 (secretary), R21 §19 (staff) | `/school/tasks` listé alors que §09.2 (BP-SCH-058) n'autorise que owner/director/school_admin/teacher |
-| R26 §19 (parent) | `/portal/parent/agenda` orphelin (absent de §09.2 et aucune fiche) |
-| R27 §19 (student) | `/portal/student/textbook`, `/portal/student/agenda` orphelins |
-- **Options :** (a) corriger §19 (retirer/aligner les routes) ; (b) compléter §09.2 (ajout des écrans
-  manquants) — décision métier sur le périmètre réel.
-- **Question unique :** §09.2 ou §19 fait-on foi pour ces 6 cas ?
+### D8 — Résolu par la source canonique §09.2
+Les six listes §19 en conflit ont été alignées sur les couples route/rôle du tableau §09.2 :
+R09/R10 remplacent le joker `/school/logistics/*` par les routes exactes permises ; R14/R21 ne
+listent plus `/school/tasks`, qui n'autorise pas ces rôles ; R26/R27 utilisent les routes du catalogue
+(`/portal/parent/calendar`, `/portal/student/assignments` et `/portal/student/calendar`) au lieu des
+routes orphelines. Les listes contiennent désormais tous les écrans autorisés pour chaque rôle,
+selon la comparaison exacte du script. B05 ne signale plus de FAIL pour ces six fiches.
+
+**Source vérifiée :** tableau §09.2 (route et colonne Rôle), comparé à chaque liste §19 de la même
+fiche ; priorité de source fixée en §00.5. D8 est clos sans élargir le catalogue ni les permissions.
 
 ### D9 — NOUVEAU : 47 tables citées sans contrat d'entité §17
 - **Constat :** 47 sous-modules citent en §12/§31.5 des tables absentes des 45 contrats §17.2.
@@ -286,8 +287,8 @@ pnpm test
 git diff --check
 ```
 
-Sorties attendues (déterministes) : `audit-global.json` avec B05 124/47/876/6/27, B04 2779/343/1258/0,
-B06 rôles 220+24, permissions 244 extraites/0 certifiées, données 181+47+16, circuits 243+1, D7 90/56.
+Les totaux courants figurent une seule fois au §2 et dans `audit-global.json`; cette commande
+régénère les artefacts depuis les sources du dépôt.
 
 ---
 
@@ -339,11 +340,11 @@ B06 rôles 220+24, permissions 244 extraites/0 certifiées, données 181+47+16, 
 **NO GO — BLUEPRINT NON CERTIFIÉ À 100 %.**
 
 Le travail documentaire vérifiable est terminé et le script d'audit est fiable, reproductible et testé.
-Cependant : 6 contradictions §19 démontrées (D8), 47 tables sans contrat §17 (D9), et les décisions
-propriétaires D1, D2, D3, D4, D6, D7 restent ouvertes. 876 lignes B05 et 1 258 contrôles B04 sont
-honnêtement `NOT_TESTED`. Aucun élément n'a été inventé pour gonfler les compteurs.
+Les décisions propriétaires D1–D4, D6–D7 et D9 restent ouvertes. Les lignes et contrôles sans preuve
+suffisante demeurent `NOT_TESTED`; D8 est résolu par §09.2. Aucun élément n'a été inventé pour gonfler
+les compteurs.
 
-Dès que D1–D4, D6–D9 seront tranchées par le propriétaire et reportées depuis leurs sources canoniques,
+Dès que D1–D4, D6–D7 et D9 seront tranchées par le propriétaire et reportées depuis leurs sources canoniques,
 une nouvelle exécution du script v2 permettra de prononcer — ou non — le
 `BLUEPRINT 100 % — CERTIFIÉ`, à condition que tous les compteurs bloquants passent à zéro.
 
