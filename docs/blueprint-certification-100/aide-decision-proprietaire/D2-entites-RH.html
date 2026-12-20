@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fiche D2 — Entité RH school_hr_employees</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>D2 — Entité RH : <code>school_hr_employees</code></h1>
+<p class="muted">Statut : <span class="statut">OUVERT — À décider par le propriétaire</span></p>
+
+<div class="encadre">
+  <b class="titre-encadre">Question au propriétaire</b>
+  <p><code>school_hr_employees</code> désigne-t-elle la table <code>hr_employees</code> décrite par le schéma, une vue/agrégat de <code>hr_employees</code>, <code>hr_contracts</code> et <code>hr_leaves</code>, ou une entité métier distincte ? Quelle est la référence contractuelle canonique §17.2.40 ?</p>
+</div>
+
+<h2>Relations entre les tables (faits vs hypothèses)</h2>
+
+<div class="two-col">
+<div class="col">
+<div class="encadre">
+  <b class="titre-encadre">FAITS établis par les sources SQL (ce qui existe vraiment)</b>
+  <div class="schemat">
+    <div class="boite"><h4>hr_employees</h4><p class="small"><b>CREATE TABLE trouvé.</b> Clé primaire : <code>id</code>. FK : <code>school_id</code> vers l'établissement.</p></div>
+    <span class="fleche">↓ employee_id</span>
+    <div class="boite"><h4>hr_contracts</h4><p class="small"><b>CREATE TABLE trouvé.</b> Clé primaire : <code>id</code>. FK : <code>employee_id</code> → <code>hr_employees.id</code>.</p></div>
+    <span class="fleche">↓ employee_id</span>
+    <div class="boite"><h4>hr_leaves</h4><p class="small"><b>CREATE TABLE trouvé.</b> Clé primaire : <code>id</code>. FK : <code>employee_id</code> → <code>hr_employees.id</code>.</p></div>
+  </div>
+  <ul>
+    <li>186 fichiers SQL analysés (migrations, baseline, live-baseline, sous-dossiers inclus).</li>
+    <li>Aucune table ni vue nommée <code>school_hr_employees</code> n'est définie dans ces sources.</li>
+    <li>Aucune table ni vue nommée <code>hr_employees_contracts_leaves</code> n'est définie dans ces sources.</li>
+    <li>Le code applicatif écrit dans <code>hr_employees</code>, utilise <code>hr_leaves</code> et contrôle <code>hr.manage</code>.</li>
+  </ul>
+</div>
+</div>
+<div class="col">
+<div class="encadre">
+  <b class="titre-encadre">HYPOTHÈSES (non établies par le dépôt)</b>
+  <div class="hypo">
+    <b class="titre-encadre">Hypothèse 1</b>
+    <p><code>school_hr_employees</code> = <code>hr_employees</code> (même table, autre nom dans le blueprint).</p>
+  </div>
+  <div class="hypo">
+    <b class="titre-encadre">Hypothèse 2</b>
+    <p><code>school_hr_employees</code> = agrégat logique de <code>hr_employees</code> + <code>hr_contracts</code> + <code>hr_leaves</code> (pas de table physique dédiée).</p>
+  </div>
+  <div class="hypo">
+    <b class="titre-encadre">Hypothèse 3</b>
+    <p><code>school_hr_employees</code> = entité métier distincte (table manquante ou non encore créée).</p>
+  </div>
+</div>
+</div>
+</div>
+
+<h2>Le contrat §17.2.40</h2>
+<div class="encadre">
+  <b class="titre-encadre">Ce que dit le blueprint §17.2.40</b>
+  <p>§17.2.40 nomme <code>hr_employees_contracts_leaves</code> comme une table composite <span class="badge">[EXISTANT]</span> décrivant des champs et relations vers <code>hr_employees</code>, <code>hr_contracts</code>, <code>hr_leaves</code> et <code>hr_payroll</code>.</p>
+</div>
+<div class="encadre ouvert">
+  <b class="titre-encadre">Contradiction restante</b>
+  <p>§17.2.40 marque l'entité composite <b>[EXISTANT]</b>, mais les sources SQL montrent des tables normalisées distinctes et ne déclarent pas l'entité composite. Elles ne prouvent pas si ce nom désigne un regroupement fonctionnel ou une table/view manquante.</p>
+</div>
+
+<h2>Options de décision</h2>
+<div class="option">
+  <h3>Option A — Identité avec <code>hr_employees</code></h3>
+  <p><code>school_hr_employees</code> désigne la table physique <code>hr_employees</code> ; §17.2.40 est un regroupement métier des tables RH.</p>
+  <p><b>Conséquence :</b> le contrat §17.2.40 pointerait vers <code>hr_employees</code> (et relations vers contrats/congés). D2 serait clos pour l'identité, mais l'agrégation reste à documenter.</p>
+</div>
+<div class="option">
+  <h3>Option B — Agrégat logique des tables physiques</h3>
+  <p><code>school_hr_employees</code> est un regroupement fonctionnel de <code>hr_employees</code>, <code>hr_contracts</code> et <code>hr_leaves</code> sans table physique dédiée.</p>
+  <p><b>Conséquence :</b> §17.2.40 serait corrigé pour documenter les trois tables séparément ; aucun CREATE TABLE supplémentaire.</p>
+</div>
+<div class="option">
+  <h3>Option C — Entité distincte</h3>
+  <p><code>school_hr_employees</code> est une entité métier à part entière.</p>
+  <p><b>Conséquence :</b> son schéma doit être fourni avant de pouvoir établir un contrat §17. Aucun contrat n'est créé à partir du seul nom.</p>
+</div>
+
+<div class="encadre ouvert">
+  <b class="titre-encadre">Risque</b>
+  <p>Une équivalence supposée pourrait fausser le contrat de données, les liens et les droits (RLS). Les contrats ajoutés pour <code>hr_employees</code>/<code>hr_contracts</code>/<code>hr_leaves</code> (§17.2.46–56) ne tranchent pas l'équivalence métier avec <code>school_hr_employees</code>.</p>
+</div>
+
+<div class="sources">
+  <b>Sources consultées :</b>
+  <ul>
+    <li>Blueprint <code>§§12 et 17.2.40</code> — <code>docs/MADRASSAOS-MASTER-BLUEPRINT.md</code></li>
+    <li>Migrations et fichiers de schéma SQL (202 fichiers analysés) — <code>supabase/migrations/</code>, <code>supabase/baseline/</code>, <code>supabase/live-baseline/</code></li>
+    <li><code>apps/web/src/app/school/hr/actions.ts</code> (usage applicatif, pas de preuve de nomenclature canonique)</li>
+    <li>B06 / D9 — <code>docs/blueprint-audit-100/B06-RESOLUTION.csv</code></li>
+  </ul>
+</div>
+
+<p><a href="index.html">← Retour au récapitulatif</a></p>
+
+</body>
+</html>

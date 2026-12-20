@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fiche D7 — 56 routes cibles de développement</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>D7 — 56 routes cibles de développement</h1>
+<p class="muted">Statut : <span class="statut">OUVERT — À confirmer par le propriétaire</span></p>
+
+<div class="encadre">
+  <b class="titre-encadre">Question au propriétaire</b>
+  <p>Confirmez-vous que les 56 routes documentées sans fichier de route exact dans l'arbre Git restent dans le périmètre de développement ? Pour toute route équivalente, quelle route parente/alias est officiellement équivalente ?</p>
+</div>
+
+<h2>90 routes présentes vs 56 routes prévues (distinction importante)</h2>
+<div class="fait">
+  <b class="titre-encadre">Ce que l'audit a constaté (fait)</b>
+  <ul>
+    <li>146 écrans / fiches de route au total dans le blueprint.</li>
+    <li><b>90 routes</b> ont un chemin exact correspondant à un fichier <code>page.tsx</code> ou <code>route.ts</code> présent dans l'arbre Git.</li>
+    <li><b>56 routes</b> sont documentées dans le blueprint mais n'ont <b>aucun fichier de route exact</b> dans le code.</li>
+  </ul>
+</div>
+<div class="encadre ouvert">
+  <b class="titre-encadre">Ce que cela NE prouve pas</b>
+  <ul>
+    <li>L'absence d'un fichier de route ne signifie pas que la route est « inutile » ou « à retirer » : c'est une cible de développement non encore implémentée.</li>
+    <li>La présence d'un fichier de route dans le code ne prouve pas que la page fonctionne ou qu'elle est testée (pas de recette applicative dans cette mission).</li>
+    <li>L'audit n'établit pas qu'un composant d'une autre route est une équivalence fonctionnelle.</li>
+  </ul>
+</div>
+
+<h2>Représentation des deux ensembles</h2>
+<div class="two-col avoid-break">
+<div class="col">
+<div class="encadre">
+  <b class="titre-encadre">90 routes — présentes dans le code</b>
+  <p class="small">Ces routes ont un fichier <code>page.tsx</code>/<code>route.ts</code> exact dans l'arbre Git (comparaison exacte, segments dynamiques normalisés).</p>
+  <p class="small muted">Détail complet : <code>docs/blueprint-audit-100/D7-ROUTES.csv</code> (colonne « fichier_code » remplie).</p>
+</div>
+</div>
+<div class="col">
+<div class="encadre">
+  <b class="titre-encadre">56 routes — cibles de développement (absentes du code)</b>
+  <p class="small">Ces routes sont documentées dans le blueprint mais aucun fichier de route exact n'existe encore dans le code.</p>
+  <p class="small muted">Elles restent des cibles de phase dev tant que le propriétaire ne confirme pas leur périmètre.</p>
+</div>
+</div>
+</div>
+
+<h2>Options de décision</h2>
+<div class="option">
+  <h3>Option A — Conserver les 56 comme cibles de développement (recommandé)</h3>
+  <p>Les 56 routes documentées restent dans le périmètre de développement, en l'état, sans fichier de route associé pour l'instant.</p>
+  <p><b>Conséquence :</b> D7 est clos par confirmation ; les 56 routes restent des cibles à implémenter ultérieurement.</p>
+</div>
+<div class="option">
+  <h3>Option B — Documenter des équivalences explicites, route par route</h3>
+  <p>Si une route absente est considérée comme couverte par une autre route existante, le propriétaire fournit une correspondance explicite (route absente ↔ route parente/alias).</p>
+  <p><b>Conséquence :</b> une table d'équivalence est ajoutée ; seules les routes sans équivalent restent cibles.</p>
+  <p><b>Inconnu :</b> quelles routes sont équivalentes et selon quelle logique.</p>
+</div>
+<div class="option">
+  <h3>Option C — Retirer une ou plusieurs cibles</h3>
+  <p>Retirer une cible uniquement après décision du propriétaire et mise à jour des sources canoniques (blueprint, fiches, inventaire §09.2).</p>
+  <p><b>Conséquence :</b> le nombre de routes cibles diminue ; le blueprint est mis à jour en conséquence.</p>
+</div>
+
+<div class="encadre ouvert">
+  <b class="titre-encadre">Risque</b>
+  <p>Assimiler la présence d'un fichier à une fonctionnalité testée masquerait du développement et de la recette restant à faire. Manquent la confirmation de périmètre et, le cas échéant, la table d'équivalence route par route.</p>
+</div>
+
+<div class="sources">
+  <b>Sources consultées :</b>
+  <ul>
+    <li>146 routes/fiches du blueprint, <code>§09.2</code>, fiches associées — <code>docs/MADRASSAOS-MASTER-BLUEPRINT.md</code></li>
+    <li>Arbre Git (fichiers <code>page.tsx</code>/<code>route.ts</code>) — dépôt <code>madrassaos</code></li>
+    <li>D7 — <code>docs/blueprint-audit-100/D7-ROUTES.csv</code></li>
+  </ul>
+</div>
+
+<p><a href="index.html">← Retour au récapitulatif</a></p>
+
+</body>
+</html>

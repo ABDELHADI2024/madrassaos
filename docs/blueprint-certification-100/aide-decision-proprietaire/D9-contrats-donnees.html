@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fiche D9 — Entités sans contrat §17</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>D9 — Lignes de données sans contrat §17</h1>
+<p class="muted">Statut : <span class="statut">OUVERT — À décider par le propriétaire</span></p>
+
+<div class="encadre">
+  <b class="titre-encadre">Question au propriétaire</b>
+  <p>Pour les identifiants listés ci-dessous, quelle est la correspondance métier canonique et lesquels nécessitent réellement un contrat §17 ? Fournir une source de schéma métier pour chaque contrat à créer.</p>
+</div>
+
+<h2>Classement des entités selon les preuves disponibles</h2>
+<p class="small">Les 11 contrats §17.2.46 à §17.2.56 ont déjà été ajoutés pour les tables disposant d'un <code>CREATE TABLE</code> en migrations. Il reste <b>38 lignes B06 sans contrat §17</b>, classées ci-dessous.</p>
+
+<div class="two-col avoid-break">
+<div class="col">
+<div class="encadre avoid-break">
+  <b class="titre-encadre">A — Contrat §17 existant (déjà certifié)</b>
+  <p class="small">56 entités §17 au total (45 → 56 après ajout des 11 contrats).</p>
+  <p class="small">Les 11 contrats ajoutés : <code>canteen_menus</code>, <code>canteen_reservations</code>, <code>grade_entries</code>, <code>guardian_relationships</code>, <code>homework_assignments</code>, <code>hr_contracts</code>, <code>hr_employees</code>, <code>hr_leaves</code>, <code>parent_authorizations</code>, <code>school_fee_schedules</code>, <code>school_scholarships</code>.</p>
+  <p class="small"><b>Statut :</b> contrat établi à partir du bloc SQL source uniquement ; cycle de vie marqué « non défini » quand la source ne le définit pas.</p>
+</div>
+</div>
+<div class="col">
+<div class="encadre avoid-break">
+  <b class="titre-encadre">B — Table SQL trouvée, correspondance métier non confirmée</b>
+  <ul>
+    <li><code>admissions</code> — <code>CREATE TABLE</code> trouvé.</li>
+    <li><code>messages</code> — table physique trouvée ; lien exact avec « messages / notifications » <b>non établi</b>.</li>
+  </ul>
+  <p class="small"><b>Statut :</b> la table existe, mais son identité métier complète n'est pas prouvée par les sources.</p>
+</div>
+</div>
+<div class="col">
+<div class="encadre avoid-break">
+  <b class="titre-encadre">C — Aucun CREATE TABLE trouvé (9 identifiants)</b>
+  <ul>
+    <li><code>admission_documents</code></li>
+    <li><code>admission_forms</code></li>
+    <li><code>canteen_consumption</code></li>
+    <li><code>canteen_diets</code></li>
+    <li><code>school_discounts</code></li>
+    <li><code>school_posts</code></li>
+    <li><code>school_services</code></li>
+    <li><code>school_sibling_rules</code></li>
+    <li><code>waiting_lists</code></li>
+  </ul>
+  <p class="small"><b>Statut :</b> aucune occurrence dans 186 fichiers SQL/baseline analysés (ni table, ni vue, ni usage applicatif). Peuvent être des vues, noms fonctionnels, tables créées ailleurs ou éléments prévus.</p>
+</div>
+</div>
+</div>
+
+<h2>Cas particulier RH (lié à D2)</h2>
+<div class="encadre">
+  <b class="titre-encadre">D2 inchangée pour RH</b>
+  <p><code>hr_employees</code>, <code>hr_contracts</code> et <code>hr_leaves</code> ont un <code>CREATE TABLE</code> et un contrat §17 (ajoutés dans les 11 contrats). Mais l'équivalence métier avec <code>school_hr_employees</code> reste en attente (D2). Les contrats ajoutés ne tranchent pas cette équivalence.</p>
+</div>
+
+<h2>Options de décision (par identifiant restant)</h2>
+<div class="option">
+  <h3>Option A — Créer un contrat §17</h3>
+  <p>Pour chaque identifiant restant, créer un contrat §17 à partir d'une source métier validée (schéma métier faisant autorité).</p>
+  <p><b>Conséquence :</b> l'entité passe de « sans contrat » à « contrat §17 » ; B06 est mis à jour.</p>
+  <p><b>Inconnu :</b> la source métier et le schéma pour chacun des 9 identifiants sans table, et pour <code>messages</code>/<code>admissions</code>.</p>
+</div>
+<div class="option">
+  <h3>Option B — Corriger le renvoi §17</h3>
+  <p>Si le propriétaire confirme qu'un contrat existe déjà, corriger le renvoi §17 vers ce contrat.</p>
+  <p><b>Conséquence :</b> le bleuprint pointe vers le bon contrat ; pas de nouveau contrat créé.</p>
+</div>
+<div class="option">
+  <h3>Option C — Garder sans contrat certifié</h3>
+  <p>Garder l'élément sans contrat certifié jusqu'à ce que son schéma et son rôle métier soient définis.</p>
+  <p><b>Conséquence :</b> la ligne reste « sans contrat » dans B06 ; aucun contrat n'est inventé à partir du seul nom d'une table ou d'un identifiant.</p>
+</div>
+
+<div class="encadre ouvert">
+  <b class="titre-encadre">Risque</b>
+  <p>Fabriquer des champs, contraintes, règles ou permissions à partir du nom d'un identifiant produirait un contrat inventé. Il manque la correspondance entre chaque ligne de sous-module, l'entité canonique et la source métier/schéma faisant autorité.</p>
+</div>
+
+<div class="sources">
+  <b>Sources consultées :</b>
+  <ul>
+    <li>Blueprint <code>§12</code> et <code>§17.2</code> — <code>docs/MADRASSAOS-MASTER-BLUEPRINT.md</code></li>
+    <li>Migrations et fichiers de schéma SQL (202 fichiers, scan récursif) — <code>supabase/migrations/</code>, <code>supabase/baseline/</code>, <code>supabase/live-baseline/</code></li>
+    <li>B06 / D9 — <code>docs/blueprint-audit-100/B06-RESOLUTION.csv</code></li>
+  </ul>
+</div>
+
+<p><a href="index.html">← Retour au récapitulatif</a></p>
+
+</body>
+</html>
