@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette MadrassaOS — Établissements</title>
+<style>
+:root{--navy:#07091b;--bg:#f4f7fc;--card:#fff;--teal:#20d6c2;--indigo:#4f46e5;--ink:#111827;--muted:#64748b;--line:#e2e8f0;--green:#087f5b;--amber:#a15c00;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif}
+.top{height:64px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:18px;padding:0 24px}.brand{font-weight:750;font-size:18px}.switch{border:1px solid #45475a;border-radius:9px;padding:9px 12px;color:#fff}.switch.active{background:#222540;border-color:var(--teal)}.right{margin-left:auto;display:flex;gap:16px;align-items:center}.avatar{width:34px;height:34px;border-radius:50%;background:#d8e5ff;color:var(--navy);display:grid;place-items:center;font-weight:700}
+.layout{display:grid;grid-template-columns:230px 1fr;min-height:calc(100vh - 64px)}aside{background:#fff;border-right:1px solid var(--line);padding:20px 12px}.navlabel{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.08em;padding:6px 12px 12px}.nav{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:9px;color:#334155;margin:3px 0}.nav.active{background:#e9fbf8;color:var(--navy);font-weight:700;border-left:3px solid var(--teal)}.nav .ico{width:20px;text-align:center}
+main{padding:28px clamp(18px,3vw,42px);max-width:1600px;width:100%;margin:0 auto}.crumb{color:var(--muted);font-size:12px;margin-bottom:10px}.title-row{display:flex;align-items:flex-start;gap:16px;justify-content:space-between}.title-row h1{font-size:26px;margin:0;color:var(--navy)}.sub{color:var(--muted);margin-top:5px}.btn{border:0;border-radius:9px;padding:11px 16px;font-weight:700;background:var(--teal);color:var(--navy);cursor:pointer;box-shadow:0 2px 5px #07091b12}.btn.secondary{background:white;border:1px solid var(--line);color:#344054;box-shadow:none}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 2px 8px #0b1c3510}.stat .label{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:27px;margin-top:7px;color:var(--navy)}.stat i{display:block;width:34px;height:4px;border-radius:5px;background:var(--teal);margin-top:12px}.stat:nth-child(2) i{background:#818cf8}.stat:nth-child(3) i{background:#f4b740}.stat:nth-child(4) i{background:#fb7185}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 8px #0b1c3508}.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h2{font-size:16px;margin:0}.filters{padding:16px 20px;display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}input,select{height:40px;background:white;border:1px solid #d5dce7;border-radius:8px;padding:0 12px;color:#344054;font:inherit}.search{flex:1;min-width:220px}.filter{min-width:150px}.spacer{flex:1}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:900px}th,td{text-align:left;padding:14px 13px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#64748b;background:#f9fafc}td{font-size:13px}.school{font-weight:700;color:var(--navy)}.code{font-size:11px;color:var(--muted);margin-top:3px}.badge{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:5px 9px;font-size:11px;font-weight:700;white-space:nowrap}.badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.ok{color:var(--green);background:#e9f8f1}.pending{color:var(--amber);background:#fff6e5}.inactive{color:#475569;background:#f1f5f9}.link{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 10px;font-weight:650;color:var(--indigo);cursor:pointer}.foot{display:flex;justify-content:space-between;padding:14px 20px;color:var(--muted);font-size:12px}.note{font-size:11px;color:var(--muted);margin:14px 2px}
+@media(max-width:900px){.layout{grid-template-columns:74px 1fr}aside{padding:14px 8px}.navlabel,.nav span:not(.ico){display:none}.nav{justify-content:center}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.top{height:58px;padding:0 14px;gap:8px}.brand{font-size:15px}.switch{display:none}.layout{display:block}.layout aside{display:none}main{padding:20px 14px}.title-row{display:block}.title-row>.btn{margin-top:14px;width:100%}.title-row h1{font-size:22px}.stats{gap:9px;margin:16px 0}.stat{padding:12px}.stat strong{font-size:22px}.panel-head{padding:14px}.filters{padding:12px;display:grid;grid-template-columns:1fr 1fr}.search{grid-column:1/-1;min-width:0}.filter{min-width:0;width:100%}.filters .spacer{display:none}.filters .btn{width:100%;padding:9px 5px}.table-wrap{padding:0 10px}table{display:none;min-width:0}.mobile-card{display:block!important;border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:#fff}.mobile-card h3{font-size:15px;margin:0}.mobile-card .city{color:var(--muted);margin:4px 0 10px}.mobile-status{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mobile-status div{font-size:11px;color:var(--muted)}.mobile-status b{display:block;color:var(--ink);margin-top:4px}.foot{padding:12px;align-items:center}.note{line-height:1.5}}
+.mobile-card{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">MadrassaOS</div>
+  <button class="switch" type="button">Interface 1</button>
+  <button class="switch active" type="button">Interface 2 · Établissements</button>
+  <div class="right"><span>◉ Notifications</span><div class="avatar">SA</div><span class="who">Super Admin</span></div>
+</header>
+<div class="layout">
+  <aside>
+    <div class="navlabel">MENU INT2</div>
+    <div class="nav"><span class="ico">▦</span><span>Tableau de bord</span></div>
+    <div class="nav active"><span class="ico">▣</span><span>Établissements</span></div>
+    <div class="nav"><span class="ico">＋</span><span>Créer une école</span></div>
+    <div class="nav"><span class="ico">◇</span><span>Groupes scolaires</span></div>
+    <div class="nav"><span class="ico">▤</span><span>Modules</span></div>
+    <div class="nav"><span class="ico">♙</span><span>Utilisateurs</span></div>
+    <div class="nav"><span class="ico">⚿</span><span>Rôles &amp; droits</span></div>
+    <div class="nav"><span class="ico">◷</span><span>Historique</span></div>
+    <div class="nav"><span class="ico">⚙</span><span>Paramètres</span></div>
+  </aside>
+  <main>
+    <div class="crumb">Accueil&nbsp; / &nbsp;Interface 2&nbsp; / &nbsp;Établissements</div>
+    <div class="title-row"><div><h1>Gestion des établissements</h1><div class="sub">Suivez les écoles et leurs quatre statuts séparément.</div></div><a class="btn" href="BP-SA2-001-creation-ecole.html" style="text-decoration:none;display:inline-block">＋ Créer une école</a></div>
+    <section class="stats" aria-label="Résumé">
+      <article class="stat"><span class="label">Actifs</span><strong>12</strong><i></i></article>
+      <article class="stat"><span class="label">Brouillons</span><strong>2</strong><i></i></article>
+      <article class="stat"><span class="label">En examen</span><strong>1</strong><i></i></article>
+      <article class="stat"><span class="label">Suspendus</span><strong>1</strong><i></i></article>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2>Établissements</h2><span class="sub">Exemple de la fiche blueprint</span></div>
+      <div class="filters">
+        <input class="search" aria-label="Recherche" placeholder="Rechercher par nom, code ou ville…">
+        <select class="filter" aria-label="Statut établissement"><option>Établissement : tous</option><option>Actif</option><option>Brouillon</option><option>Suspendu</option></select>
+        <select class="filter" aria-label="Invitation propriétaire"><option>Invitation : toutes</option><option>En attente</option><option>Acceptée</option></select>
+        <select class="filter" aria-label="Ouverture"><option>Ouverture : toutes</option><option>En préparation</option><option>Ouverte</option></select>
+        <select class="filter" aria-label="Abonnement"><option>Abonnement : tous</option><option>En essai</option><option>Actif</option><option>Expiré</option></select>
+        <button class="btn secondary" type="button">Réinitialiser</button><button class="btn secondary" type="button">Exporter CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>Établissement</th><th>Ville</th><th>Statut établissement</th><th>Invitation propriétaire</th><th>Ouverture</th><th>Abonnement</th><th></th></tr></thead>
+        <tbody><tr><td><div class="school">École Alpha</div><div class="code">SCH-001</div></td><td>Rabat</td><td><span class="badge ok">Actif</span></td><td><span class="badge ok">Acceptée</span></td><td><span class="badge ok">Ouverte</span></td><td><span class="badge inactive">Non précisé</span></td><td><button class="link" type="button">Ouvrir →</button></td></tr></tbody></table>
+        <article class="mobile-card"><h3>SCH-001 — École Alpha</h3><div class="city">Rabat</div><div class="mobile-status"><div>Établissement<b>Actif</b></div><div>Invitation<b>Acceptée</b></div><div>Ouverture<b>Ouverte</b></div><div>Abonnement<b>En essai</b></div></div><p><button class="link" type="button">Ouvrir l’école →</button></p></article>
+      </div>
+      <div class="foot"><span>16 établissements au total (somme des statuts du wireframe)</span><span>Pagination : 20 lignes/page</span></div>
+    </section>
+    <p class="note">Maquette documentaire BP-SA2-001, construite à partir du blueprint §09.2 et de la fiche détaillée (wireframes desktop/mobile, sections B–I). Ce n’est pas l’application et les boutons ne sont pas connectés. Les compteurs et l’établissement d’exemple proviennent du wireframe. Le statut d’abonnement de cette ligne n’y est pas précisé : la maquette l’indique comme tel.</p>
+  </main>
+</div>
+</body>
+</html>

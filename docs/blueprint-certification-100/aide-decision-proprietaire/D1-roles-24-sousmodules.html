@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fiche D1 — Rôles des 24 sous-modules</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>D1 — Rôles des 24 sous-modules</h1>
+<p class="muted">Statut : <span class="statut">OUVERT — À décider par le propriétaire</span></p>
+
+<div class="encadre">
+  <b class="titre-encadre">Question au propriétaire</b>
+  <p>Pour chacun des 24 sous-modules ci-dessous, quels rôles peuvent <b>initier (démarrer)</b>, <b>lire (consulter)</b>, <b>modifier</b> et <b>valider</b> ? Indiquez explicitement « aucun » quand une action n'est pas autorisée.</p>
+</div>
+
+<h2>Matrice à renseigner (rôles vides — aucun rôle n'est affecté par proximité)</h2>
+<p class="small">Les cases de rôle sont volontairement vides : aucune source du dépôt n'établit l'affectation pour ces sous-modules. Remplissez avec les codes de rôles canoniques (ex. <code>R01</code>…<code>R27</code>), ou écrivez « aucun ».</p>
+<table class="matrix avoid-break">
+<thead>
+<tr><th style="width:22%">Sous-module</th><th>Qui démarre ? (initie)</th><th>Qui consulte ? (lit)</th><th>Qui modifie ?</th><th>Qui valide ?</th></tr>
+</thead>
+<tbody>
+<tr><td>PED-ORI-01</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>PED-ORI-02</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>PED-ORI-03</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>PED-ORI-04</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>COM-SRV-02</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>COM-SRV-04</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>LOG-FAC-03</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>PIL-REP-01</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>PIL-REP-03</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>PIL-REP-04</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>PIL-OBJ-01</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>PIL-OBJ-03</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>PIL-RSK-01</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>PIL-RSK-02</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>PIL-RSK-04</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>DOC-API-01</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>DOC-API-02</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>DOC-API-03</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>DOC-API-04</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>DOC-API-05</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>SEC-BCP-01</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>SEC-BCP-02</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>SEC-BCP-03</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>SEC-BCP-04</td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+
+<div class="two-col">
+<div class="col">
+<div class="encadre">
+  <b class="titre-encadre">Faits établis (sources du dépôt)</b>
+  <ul>
+    <li>§12 donne seulement des rôles généraux du type « Selon les politiques RLS du pôle ».</li>
+    <li><code>FUNCTIONAL-COVERAGE-V4.csv</code> : <code>roles_authorises = « Selon les politiques RLS du pôle »</code> (pas d'affectation précise).</li>
+    <li><code>docs/arch-027/05-MATRICE-244-SOUSMODULES.md</code> : aucune colonne rôle.</li>
+    <li>B06 : 220 sous-modules ont des rôles résolus par §12 ; ces 24 n'en ont pas.</li>
+  </ul>
+</div>
+</div>
+<div class="col">
+<div class="encadre">
+  <b class="titre-encadre">Options supportées par les sources</b>
+  <div class="option">
+    <h3>Option A — Définir les rôles sous-module par sous-module</h3>
+    <p>Pour chacun des 24 sous-modules, indiquer qui démarre, consulte, modifie et valide (rôles canoniques ou « aucun »).</p>
+    <p><b>Signification concrète :</b> chaque sous-module dispose d'une matrice d'accès claire, utilisable pour le contrôle d'accès et les règles RLS.</p>
+    <p><b>Qui est concerné :</b> les utilisateurs de MadrassaOS qui accèdent à ces sous-modules (enseignants, direction, secrétariat, etc., selon votre choix).</p>
+    <p><b>Exemple :</b> « PED-ORI-01 : démarre R05, consulte R01-R05, modifie R05, valide R07 ».</p>
+    <p><b>Conséquence documentaire :</b> les 24 sous-modules passent de « à décider » à « résolus » dans B06 ; les droits deviennent explicites.</p>
+    <p><b>Inconnu :</b> quels rôles exactement pour chaque action.</p>
+  </div>
+  <div class="option">
+    <h3>Option B — Confirmer une matrice canonique existante</h3>
+    <p>Indiquer la référence d'une matrice d'accès déjà validée qui couvre ces 24 sous-modules.</p>
+    <p><b>Signification concrète :</b> on s'appuie sur une source existante plutôt que de créer une nouvelle affectation.</p>
+    <p><b>Qui est concerné :</b> même public que l'option A.</p>
+    <p><b>Exemple :</b> « Se référer à la matrice d'accès du pôle X, version Y ».</p>
+    <p><b>Conséquence documentaire :</b> les 24 sous-modules sont résolus par référence externe ; le propriétaire fournit la référence.</p>
+    <p><b>Inconnu :</b> la référence exacte de la matrice canonique.</p>
+  </div>
+</div>
+</div>
+
+<div class="encadre ouvert">
+  <b class="titre-encadre">Risque si aucune décision n'est prise</b>
+  <p>Affecter un rôle par proximité (parce qu'un sous-module voisin l'a) pourrait accorder ou retirer un accès métier à tort. Il manque la matrice canonique d'accès par action et sous-module. Tant que D1 est ouverte, ces 24 sous-modules restent « à décider » dans B06.</p>
+</div>
+
+<div class="sources">
+  <b>Sources consultées :</b>
+  <ul>
+    <li>Blueprint <code>§§09, 12, 31.5</code> — <code>docs/MADRASSAOS-MASTER-BLUEPRINT.md</code></li>
+    <li><code>catalogue/FUNCTIONAL-COVERAGE-V4.csv</code></li>
+    <li><code>docs/arch-027/02-MATRICE-27-ROLES.md</code>, <code>05-MATRICE-244-SOUSMODULES.md</code>, <code>07-MATRICE-PERMISSIONS.md</code></li>
+    <li>B06 — <code>docs/blueprint-audit-100/B06-RESOLUTION.csv</code></li>
+  </ul>
+</div>
+
+<p><a href="index.html">← Retour au récapitulatif</a></p>
+
+</body>
+</html>

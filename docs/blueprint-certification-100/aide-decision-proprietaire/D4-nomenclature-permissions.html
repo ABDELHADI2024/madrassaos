@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Fiche D4 — Nomenclature des permissions</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>D4 — Nomenclature canonique des permissions</h1>
+<p class="muted">Statut : <span class="statut">OUVERT — À décider par le propriétaire</span></p>
+
+<div class="encadre">
+  <b class="titre-encadre">Question au propriétaire</b>
+  <p>Quelle source fait autorité pour les codes de permission — §38, §14.7 et les fiches d'écran, ou une table de correspondance formelle entre ces nomenclatures ?</p>
+</div>
+
+<h2>Les deux nomenclatures présentes dans le dépôt</h2>
+<div class="two-col avoid-break">
+<div class="col">
+<div class="encadre">
+  <b class="titre-encadre">Nomenclature §38 (rôles R10–R27)</b>
+  <ul>
+    <li>17 rôles R10–R27 définis en §38.</li>
+    <li>Exemples de codes : <code>school.classes.write</code>, <code>school.finance.fees.read</code>, <code>portal.parent.invoices.read</code>…</li>
+    <li>Style : <code>domaine.sousdomaine.action</code> (point séparateur).</li>
+  </ul>
+</div>
+</div>
+<div class="col">
+<div class="encadre">
+  <b class="titre-encadre">Nomenclature §14.7 / fiches §D</b>
+  <ul>
+    <li>Régénérée depuis les sections §D des fiches d'écran.</li>
+    <li>Exemples de codes : <code>finance.read</code>, <code>parent.children.read</code>…</li>
+    <li>Style : plus court, un ou deux segments.</li>
+  </ul>
+</div>
+</div>
+</div>
+
+<div class="encadre ouvert">
+  <b class="titre-encadre">Constat</b>
+  <p>Aucune table de correspondance formelle n'existe entre les deux nomenclatures dans les sources consultées. Le code applicatif contient des noms comme <code>hr.manage</code> : c'est une preuve d'usage applicatif, mais il ne tranche pas la nomenclature documentaire canonique.</p>
+  <p><b>Conséquence :</b> avec D4 ouverte, <b>zéro permission n'est certifiée</b>. B06 compte 244 permissions extraites et 0 certifiée.</p>
+</div>
+
+<h2>Options de décision (aucune n'est pré-sélectionnée)</h2>
+<div class="option">
+  <h3>Option A — §38 fait foi</h3>
+  <p>§38 est la référence canonique ; on aligne §14.7 et les fiches §D sur §38.</p>
+  <p><b>Signification concrète :</b> tous les codes de permission suivent le style <code>domaine.sousdomaine.action</code> de §38.</p>
+  <p><b>Qui est concerné :</b> tous les rôles R01–R27 et les écrans qui utilisent ces permissions.</p>
+  <p><b>Conséquence documentaire :</b> les 244 permissions extraites peuvent être certifiées selon §38 ; §14.7 et les fiches sont réécrites si nécessaire.</p>
+</div>
+<div class="option">
+  <h3>Option B — §14.7 / fiches §D fait foi</h3>
+  <p>§14.7 et les fiches §D sont la référence canonique ; on réécrit §38 en conséquence.</p>
+  <p><b>Signification concrète :</b> les codes courts de type <code>finance.read</code> deviennent la référence.</p>
+  <p><b>Qui est concerné :</b> même public.</p>
+  <p><b>Conséquence documentaire :</b> §38 est réécrit pour correspondre ; les 244 permissions sont certifiées selon §14.7/§D.</p>
+</div>
+<div class="option">
+  <h3>Option C — Table de correspondance explicite</h3>
+  <p>Publier une table de correspondance versionnée entre §38 et §14.7/fiches.</p>
+  <p><b>Signification concrète :</b> chaque code de l'un est lié explicitement à son équivalent de l'autre, sans choisir l'un ou l'autre comme unique référence.</p>
+  <p><b>Qui est concerné :</b> même public.</p>
+  <p><b>Conséquence documentaire :</b> une nouvelle table de correspondance est ajoutée au blueprint ; les deux nomenclatures coexistent avec un lien formel.</p>
+</div>
+
+<div class="encadre ouvert">
+  <b class="titre-encadre">Risque</b>
+  <p>Certifier des codes sans référentiel unique peut produire des droits contradictoires (refus ou accès indus). Aucun choix n'est fait ici : la table de correspondance, si choisie, devra être fournie par le propriétaire.</p>
+</div>
+
+<div class="sources">
+  <b>Sources consultées :</b>
+  <ul>
+    <li>Blueprint <code>§§14.7 et 38</code>, fiches D/J — <code>docs/MADRASSAOS-MASTER-BLUEPRINT.md</code></li>
+    <li>B05 / B06 — <code>docs/blueprint-audit-100/B05-MATRICE-REVISEE.csv</code>, <code>B06-RESOLUTION.csv</code></li>
+    <li>Code de contrôle d'accès (usage applicatif uniquement) — <code>packages/domain/src/rbac.ts</code>, action RH</li>
+  </ul>
+</div>
+
+<p><a href="index.html">← Retour au récapitulatif</a></p>
+
+</body>
+</html>

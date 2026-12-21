@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Aide visuelle — Décisions propriétaire (MadrassaOS)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Aide visuelle pour les décisions propriétaire</h1>
+<p class="muted">Certification documentaire du blueprint MadrassaOS — PR #46 — branche <code>docs/blueprint-certification-100</code></p>
+
+<div class="encadre">
+  <b class="titre-encadre">Contexte et verdict actuel</b>
+  <ul>
+    <li><b>Branche :</b> <code>docs/blueprint-certification-100</code> (PR #46, <b>ouverte, non fusionnée</b> — aucune modification sur <code>main</code>)</li>
+    <li><b>HEAD :</b> <code>67a52300851e6d48f10192076ce97105adc89bd9</code></li>
+    <li><b>Fichier maître analysé :</b> <code>docs/MADRASSAOS-MASTER-BLUEPRINT.md</code> (SHA-256 <code>a3b6f388…</code>, 40 741 lignes)</li>
+    <li><b>Verdict :</b> <span class="statut">NO GO — blueprint non certifié à 100 %</span> tant que les décisions restent ouvertes</li>
+    <li><b>Portée :</b> documents, matrices et audits uniquement. Aucun développement applicatif, aucune migration Supabase, aucun secret publié.</li>
+  </ul>
+</div>
+
+<h2>Comment utiliser cette aide</h2>
+<ol>
+  <li>Lisez chaque fiche de décision (liens ci-dessous). Chaque fiche présente les <b>faits établis</b> par le dépôt, les <b>options réellement supportées par les sources</b>, et ce qui reste <b>inconnu</b>.</li>
+  <li>Dans chaque fiche, cochez <b>une seule option</b> (les cases ne sont pas pré-cochées).</li>
+  <li>Une fois toutes vos décisions faites, communiquez-moi vos choix (voir « Comment me répondre » ci-dessous). Je ne trancherai rien à votre place.</li>
+</ol>
+
+<div class="encadre"><b class="titre-encadre">Première maquette visuelle de MadrassaOS</b><p>La fiche D1–D9 aide à lire les décisions propriétaires. Elle ne représente pas les pages de l’application. Les premières maquettes sont disponibles : <a href="../visual-blueprint/BP-SA2-001-ecoles.html">Liste des établissements</a> puis <a href="../visual-blueprint/BP-SA2-001-creation-ecole.html">parcours de création d’une école</a>. Elles reprennent BP-SA2-001, BP-SA2-009 et BP-SA2-010. Elles sont documentaires, pas fonctionnelles.</p></div>\n\n<h2>Récapitulatif des 7 décisions ouvertes</h2>
+<table>
+<thead>
+<tr><th style="width:6%">Décision</th><th style="width:30%">Question</th><th style="width:14%">Statut</th><th style="width:30%">Ce qui attend votre choix</th><th style="width:20%">Fiche</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><b>D1</b></td><td>Rôles de 24 sous-modules : qui démarre, consulte, modifie, valide ?</td><td><span class="statut">OUVERT</span></td><td>Affecter un rôle à chacune des 4 actions pour les 24 sous-modules listés.</td><td><a href="D1-roles-24-sousmodules.html">Voir la fiche D1</a></td>
+</tr>
+<tr>
+<td><b>D2</b></td><td><code>school_hr_employees</code> = <code>hr_employees</code>, agrégat RH, ou entité distincte ?</td><td><span class="statut">OUVERT</span></td><td>Choisir l'identité métier et le contrat §17.2.40 canonique.</td><td><a href="D2-entites-RH.html">Voir la fiche D2</a></td>
+</tr>
+<tr>
+<td><b>D3</b></td><td>Circuit « Rentrée N+1 » : autonome ou étape de CIRC-02 ?</td><td><span class="statut">OUVERT</span></td><td>Définir le rattachement et, si autonome, les acteurs/étapes.</td><td><a href="D3-circuit-rentree-N+1.html">Voir la fiche D3</a></td>
+</tr>
+<tr>
+<td><b>D4</b></td><td>Nomenclature canonique des permissions : §38, §14.7/fiches, ou table de correspondance ?</td><td><span class="statut">OUVERT</span></td><td>Choisir la référence qui fait foi pour les 244 permissions extraites.</td><td><a href="D4-nomenclature-permissions.html">Voir la fiche D4</a></td>
+</tr>
+<tr>
+<td><b>D6</b></td><td>Parcours §19 n°4 absent et doublon de numérotation §16.6 : quel contenu, quel identifiant ?</td><td><span class="statut">OUVERT</span></td><td>Fournir le parcours manquant et/ou corriger le doublon sans renumérotation automatique.</td><td><a href="D6-numerotation-parcours.html">Voir la fiche D6</a></td>
+</tr>
+<tr>
+<td><b>D7</b></td><td>56 routes documentées absentes du code : restent-elles des cibles de développement ?</td><td><span class="statut">OUVERT</span></td><td>Confirmer le périmètre et, le cas échéant, lier chaque route à un équivalent explicite.</td><td><a href="D7-56-routes-cibles.html">Voir la fiche D7</a></td>
+</tr>
+<tr>
+<td><b>D9</b></td><td>38 lignes de données sans contrat §17 : contrat à créer, renvoi à corriger, ou retrait ?</td><td><span class="statut">OUVERT</span></td><td>Pour chaque identifiant restant, décider du traitement selon la preuve disponible.</td><td><a href="D9-contrats-donnees.html">Voir la fiche D9</a></td>
+</tr>
+</tbody>
+</table>
+
+<div class="choix avoid-break">
+  <h3>Cases de choix (à remplir par vous — rien n'est pré-coché)</h3>
+  <p class="small">Cochez l'option retenue pour chaque décision. Ne cochez qu'une option par décision.</p>
+
+  <fieldset style="border:1px solid var(--bordure); border-radius:6px; padding:10px 14px; margin:10px 0;">
+    <legend style="font-weight:600; color:var(--titre);">D1 — Rôles des 24 sous-modules</legend>
+    <label><input type="radio" name="D1" value="A"> Définir les rôles (démarrer / consulter / modifier / valider) sous-module par sous-module, dans la fiche D1.</label><br>
+    <label><input type="radio" name="D1" value="B"> Confirmer une matrice canonique d'accès existante en indiquant sa référence (aucun rôle n'est affecté par proximité).</label><br>
+    <label><input type="radio" name="D1" value="C"> Aucune des options ci-dessus — je fournis une autre documentation source.</label>
+  </fieldset>
+
+  <fieldset style="border:1px solid var(--bordure); border-radius:6px; padding:10px 14px; margin:10px 0;">
+    <legend style="font-weight:600; color:var(--titre);">D2 — Entité RH <code>school_hr_employees</code></legend>
+    <label><input type="radio" name="D2" value="A"> Identité avec <code>hr_employees</code> ; §17.2.40 = regroupement métier des tables physiques RH.</label><br>
+    <label><input type="radio" name="D2" value="B"> Agrégat logique de <code>hr_employees</code>, <code>hr_contracts</code> et <code>hr_leaves</code> (sans table physique dédiée).</label><br>
+    <label><input type="radio" name="D2" value="C"> Entité métier distincte — son schéma doit être fourni.</label>
+  </fieldset>
+
+  <fieldset style="border:1px solid var(--bordure); border-radius:6px; padding:10px 14px; margin:10px 0;">
+    <legend style="font-weight:600; color:var(--titre);">D3 — Circuit « Rentrée N+1 »</legend>
+    <label><input type="radio" name="D3" value="A"> Circuit autonome (à définir : identifiant, acteurs, étapes).</label><br>
+    <label><input type="radio" name="D3" value="B"> Étape de <code>CIRC-02</code> (Admission).</label><br>
+    <label><input type="radio" name="D3" value="C"> Autre rattachement, avec source canonique fournie.</label>
+  </fieldset>
+
+  <fieldset style="border:1px solid var(--bordure); border-radius:6px; padding:10px 14px; margin:10px 0;">
+    <legend style="font-weight:600; color:var(--titre);">D4 — Nomenclature des permissions</legend>
+    <label><input type="radio" name="D4" value="A"> §38 fait foi (aligner §14.7 et les fiches sur §38).</label><br>
+    <label><input type="radio" name="D4" value="B"> §14.7 / fiches §D fait foi (réécrire §38 en conséquence).</label><br>
+    <label><input type="radio" name="D4" value="C"> Publier une table de correspondance versionnée entre §38 et §14.7/fiches.</label>
+  </fieldset>
+
+  <fieldset style="border:1px solid var(--bordure); border-radius:6px; padding:10px 14px; margin:10px 0;">
+    <legend style="font-weight:600; color:var(--titre);">D6 — Numérotation §19 / §16.6</legend>
+    <label><input type="radio" name="D6" value="A"> Fournir le contenu du parcours §19 n°4 manquant, puis corriger les renvois.</label><br>
+    <label><input type="radio" name="D6" value="B"> Confirmer que le n°4 reste réservé, et corriger le doublon §16.6 (renumérotation ou « 16.6bis »).</label><br>
+    <label><input type="radio" name="D6" value="C"> Aucune des options ci-dessus — je fournis une autre précision.</label>
+  </fieldset>
+
+  <fieldset style="border:1px solid var(--bordure); border-radius:6px; padding:10px 14px; margin:10px 0;">
+    <legend style="font-weight:600; color:var(--titre);">D7 — 56 routes cibles de développement</legend>
+    <label><input type="radio" name="D7" value="A"> Conserver les 56 routes comme cibles de développement (recommandé).</label><br>
+    <label><input type="radio" name="D7" value="B"> Documenter des équivalences explicites, route par route, si une relation existe.</label><br>
+    <label><input type="radio" name="D7" value="C"> Retirer une ou plusieurs cibles, uniquement après décision et mise à jour des sources canoniques.</label>
+  </fieldset>
+
+  <fieldset style="border:1px solid var(--bordure); border-radius:6px; padding:10px 14px; margin:10px 0;">
+    <legend style="font-weight:600; color:var(--titre);">D9 — Entités sans contrat §17</legend>
+    <label><input type="radio" name="D9" value="A"> Créer un contrat §17 pour chaque identifiant restant, à partir d'une source métier validée.</label><br>
+    <label><input type="radio" name="D9" value="B"> Corriger le renvoi §17 si le propriétaire confirme un contrat existant.</label><br>
+    <label><input type="radio" name="D9" value="C"> Garder l'élément sans contrat certifié jusqu'à définition de son schéma/rôle métier.</label>
+  </fieldset>
+</div>
+
+<h3>Comment me communiquer vos choix</h3>
+<div class="encadre">
+  <p>Envoyez-moi, par exemple :</p>
+  <ul>
+    <li>« D1=A, D2=A, D3=B, D4=C, D6=A, D7=A, D9=C »</li>
+    <li>Ou décrivez chaque choix avec vos propres mots.</li>
+  </ul>
+  <p class="small">Je ne modifierai aucun rôle, permission, contrat ou circuit à votre place. Je reporterai vos décisions dans le registre <code>DECISIONS-PROPRIETAIRE.md</code> et le rapport, puis je recalculerai les artefacts si nécessaire. Le verdict restera <b>NO GO</b> jusqu'à ce que toutes les décisions bloquantes soient tranchées.</p>
+</div>
+
+<h2>Liens vers les sources du dépôt</h2>
+<ul class="sources">
+  <li><a href="../../MADRASSAOS-MASTER-BLUEPRINT.md">Blueprint maître</a> — <code>docs/MADRASSAOS-MASTER-BLUEPRINT.md</code></li>
+  <li><a href="../DECISIONS-PROPRIETAIRE.md">Registre des décisions propriétaire</a> — <code>docs/blueprint-audit-100/DECISIONS-PROPRIETAIRE.md</a></li>
+  <li><a href="../SMS-BLUEPRINT-CERTIFICATION-100-RAPPORT.md">Rapport d'audit documentaire</a> — <code>docs/SMS-BLUEPRINT-CERTIFICATION-100-RAPPORT.md</a></li>
+  <li><a href="../audit-global.json">Synthèse d'audit</a> — <code>docs/blueprint-audit-100/audit-global.json</a></li>
+  <li><a href="../B06-RESOLUTION.csv">B06 sous-modules</a> — <code>docs/blueprint-audit-100/B06-RESOLUTION.csv</a></li>
+  <li><a href="../D7-ROUTES.csv">D7 routes</a> — <code>docs/blueprint-audit-100/D7-ROUTES.csv</a></li>
+  <li><a href="../B05-MATRICE-REVISEE.csv">B05 matrice</a> — <code>docs/blueprint-audit-100/B05-MATRICE-REVISEE.csv</a></li>
+</ul>
+
+<div class="no-print">
+  <a href="#" class="btn-print" onclick="window.print();return false;">Imprimer cette page (PDF)</a>
+</div>
+
+<footer>
+  Généré sur la branche <code>docs/blueprint-certification-100</code>. Aucune modification du blueprint maître, des migrations, des permissions ou des verdicts d'audit n'a été effectuée. Les cases ci-dessus ne sont pas pré-cochées et ne constituent pas une décision approuvée.
+</footer>
+
+</body>
+</html>
