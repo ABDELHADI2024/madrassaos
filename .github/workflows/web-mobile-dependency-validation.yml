@@ -20,11 +20,11 @@ jobs:
       EXPO_PUBLIC_SUPABASE_URL: https://jnqxiggbzpbrbuydvlwf.supabase.co
       EXPO_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_VF_V6HOcVhanN2MoavJyng_IhXueUaJ
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4.4.0
         with:
           version: 11.2.2
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: pnpm
@@ -82,7 +82,7 @@ jobs:
       - name: Expo Doctor
         working-directory: apps/mobile
         run: npx --yes expo-doctor
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: diagnostics-pnpm11
@@ -98,8 +98,8 @@ jobs:
       EXPO_PUBLIC_SUPABASE_URL: https://jnqxiggbzpbrbuydvlwf.supabase.co
       EXPO_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_VF_V6HOcVhanN2MoavJyng_IhXueUaJ
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: pnpm 10.6.5 (version EAS)
