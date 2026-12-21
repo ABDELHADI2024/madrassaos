@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMS PRO — Interfaces des 27 rôles</title>
+<style>
+:root{--bg:#f8fafc;--ink:#0f172a;--muted:#64748b;--brand:#4f46e5;--brand-soft:#eef2ff;--line:#e2e8f0;--white:#fff;--ok:#059669;--warn:#d97706;--nav:#0f172a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}.shell{min-height:100vh;display:grid;grid-template-columns:290px 1fr}.side{background:#fff;border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:16px}.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 18px;border-bottom:1px solid var(--line)}.mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#6366f1,#312e81);color:#fff;display:grid;place-items:center;font-weight:800}.brand b{font-size:16px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.label{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;padding:0 9px}.role-list,.page-list{display:grid;gap:4px;max-height:36vh;overflow:auto}.role-btn,.page-btn{border:0;background:transparent;text-align:left;color:#475569;padding:9px 10px;border-radius:9px;cursor:pointer}.role-btn:hover,.page-btn:hover{background:#f8fafc}.role-btn.active,.page-btn.active{background:var(--brand-soft);color:#3730a3;font-weight:700}.role-btn span{display:block;font-size:10px;color:#94a3b8;margin-top:2px}.main{min-width:0;padding:26px clamp(16px,3vw,40px)}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}.crumb{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--brand);font-weight:800}.badge{border:1px solid var(--line);background:white;border-radius:999px;padding:8px 12px;font-size:11px;font-weight:700}.hero{margin-bottom:20px}.hero h1{font-size:clamp(24px,3vw,34px);margin:7px 0}.hero p{margin:0;color:var(--muted);line-height:1.55}.grid{display:grid;gap:14px}.facts{grid-template-columns:repeat(3,minmax(0,1fr));margin:18px 0}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 2px 10px rgba(15,23,42,.04);min-width:0}.fact-label{color:var(--muted);font-size:11px}.fact-value{font-weight:800;margin-top:8px;overflow-wrap:anywhere}.section-title{font-size:15px;margin:0 0 12px}.callout{border:1px solid #c7d2fe;background:#eef2ff;color:#3730a3;padding:12px 14px;border-radius:11px;line-height:1.5;font-size:12px;margin:16px 0}.pages{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.page-card{border:1px solid var(--line);border-radius:12px;background:white;padding:13px;cursor:pointer;text-align:left}.page-card:hover{border-color:#a5b4fc;background:#fafaff}.page-card strong{display:block;font-size:12px}.page-card code{display:block;color:var(--brand);font-size:10px;margin-top:7px;overflow-wrap:anywhere}.page-card small{display:block;color:var(--muted);font-size:10px;margin-top:7px;line-height:1.4}.route-view{margin-top:16px}.route-view h2{font-size:18px;margin:5px 0}.route-view p{color:var(--muted);line-height:1.5}.stat-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.pill{border-radius:999px;background:#f1f5f9;color:#334155;padding:6px 9px;font-size:10px}.pill.warn{background:#fff7ed;color:#9a3412}.foot{font-size:10px;color:#94a3b8;margin-top:24px}.mobile-select{display:none}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.side{border-right:0;border-bottom:1px solid var(--line);padding:12px}.brand{padding-bottom:10px}.role-list{display:flex;max-height:none;overflow:auto}.role-btn{white-space:nowrap;min-width:145px}.page-list,.side .label.pages-label{display:none}.main{padding-top:18px}.facts{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="side">
+<div class="brand"><div class="mark">SMS</div><div><b>SMS PRO</b><small>Explorateur des 27 rôles</small></div></div>
+<div class="label">Choisir un rôle</div><nav class="role-list" id="roles"></nav>
+<div class="label pages-label">Pages de l’espace</div><nav class="page-list" id="sidePages"></nav>
+</aside>
+<main class="main">
+<div class="top"><div class="crumb">Prototype navigable · basé sur SMS-ARCH-027</div><div class="badge" id="spaceBadge"></div></div>
+<section class="hero"><div class="crumb" id="roleCode"></div><h1 id="roleTitle"></h1><p id="roleDescription"></p></section>
+<div class="grid facts">
+<div class="card"><div class="fact-label">Espace</div><div class="fact-value" id="space"></div></div>
+<div class="card"><div class="fact-label">Route d’arrivée documentée</div><div class="fact-value" id="landing"></div></div>
+<div class="card"><div class="fact-label">Menus observés dans la matrice</div><div class="fact-value" id="menuCount"></div></div>
+</div>
+<div class="callout" id="permissionsNote"></div>
+<section class="card"><h2 class="section-title">Pages répertoriées pour cet espace</h2><div class="grid pages" id="pages"></div></section>
+<section class="card route-view" id="routeView"><div class="crumb">Page sélectionnée</div><h2 id="routeTitle"></h2><p id="routePath"></p><div class="stat-row" id="routeMeta"></div></section>
+<div class="foot">Les routes affichées sont l’inventaire de l’espace, pas une autorisation individuelle. En production, le menu et chaque action doivent être filtrés par les permissions effectives et l’état des modules. Données de démonstration uniquement.</div>
+</main>
+</div>
+<script>
+const spaceRoutes={
+ "Super Admin":[["Console opérateur plateforme","/platform"],["Établissements","/platform/schools"]],
+ "Groupe":[["Vue d’ensemble","/group"],["Admissions groupe","/group/admissions"],["Communication groupe","/group/communication"],["Finance groupe","/group/finance"],["Ressources humaines groupe","/group/hr"],["Pédagogie groupe","/group/pedagogy"],["Politiques du groupe","/group/policies"]],
+ "Établissement":[["Tableau de bord","/school/dashboard"],["Élèves","/school/students"],["Admissions","/school/admissions"],["Inscriptions","/school/admissions/enrollments"],["Présences","/school/attendance"],["Discipline","/school/discipline"],["Pédagogie","/school/academics"],["Classes","/school/academics/classes"],["Compétences","/school/academics/competencies"],["Évaluations","/school/academics/evaluations"],["Examens","/school/academics/exams"],["Programmes","/school/academics/programs"],["Matières","/school/academics/subjects"],["Emploi du temps","/school/academics/timetable"],["Années scolaires","/school/academics/years"],["Notes","/school/grades"],["Devoirs","/school/homework"],["Finance scolaire","/school/finance"],["Comptabilité","/school/finance/accounting"],["Budgets","/school/finance/budgets"],["Caisse","/school/finance/cash"],["Dépenses","/school/finance/expenses"],["Frais","/school/finance/fees"],["Factures","/school/finance/invoices"],["Paiements","/school/finance/payments"],["Communication","/school/communication"],["Messages","/school/communication/messages"],["Notifications","/school/communication/notifications"],["Tâches communication","/school/communication/tasks"],["Gouvernance","/school/governance"],["Approbations","/school/governance/approvals"],["Audit","/school/governance/audit"],["Délégations","/school/governance/delegations"],["Fonctionnalités","/school/governance/features"],["Adhésions","/school/governance/memberships"],["Organisation","/school/governance/org"],["Permissions","/school/governance/permissions"],["Confidentialité","/school/governance/privacy"],["Rôles","/school/governance/roles"],["Sécurité","/school/governance/security"],["Circuits","/school/governance/workflows"],["Ressources humaines","/school/hr"],["Carrières","/school/hr/career"],["Employés","/school/hr/employees"],["Congés","/school/hr/leaves"],["Paie","/school/hr/payroll"],["Qualifications","/school/hr/qualifications"],["Recrutement","/school/hr/recruitment"],["Logistique","/school/logistics"],["Activités","/school/logistics/activities"],["Cantine","/school/logistics/canteen"],["Locaux","/school/logistics/facilities"],["Infirmerie","/school/logistics/infirmary"],["Bibliothèque","/school/logistics/library"],["Transport","/school/logistics/transport"],["Massar","/school/massar"],["Documents","/school/documents"],["Personnalisation","/school/settings/branding"],["Espace de travail","/school/workspace"],["Tâches","/school/tasks"],["Transition annuelle","/school/year-transition"],["Catalogue","/school/catalog"]],
+ "Portail enseignant":[["Accueil enseignant","/portal/teacher"],["Agenda","/portal/teacher/agenda"],["Présences","/portal/teacher/attendance"],["Notes","/portal/teacher/grades"],["Devoirs","/portal/teacher/homework"],["Messages","/portal/teacher/messages"],["Ressources","/portal/teacher/resources"]],
+ "Portail parent":[["Accueil parent","/portal/parent"],["Bulletins","/portal/parent/bulletins"],["Cantine","/portal/parent/cantine"],["Transport","/portal/parent/transport"]],
+ "Portail élève":[["Accueil élève","/portal/student"],["Bibliothèque","/portal/student/library"],["Emploi du temps","/portal/student/timetable"]]
+};
+const roles=[
+["super_admin","Super Admin","Super Admin","/platform","", "Console opérateur de plateforme"],
+["group_owner","Propriétaire du groupe","Groupe","/group","", "Gouvernance du groupe scolaire"],
+["group_director","Direction de groupe","Groupe","/group","", "Pilotage des établissements du groupe"],
+["group_pedagogy","Pédagogie de groupe","Groupe","/group","", "Suivi pédagogique du groupe"],
+["group_finance","Finance de groupe","Groupe","/group","", "Suivi financier du groupe"],
+["group_administration","Administration de groupe","Groupe","/group","", "Administration du groupe scolaire"],
+["group_auditor","Auditeur de groupe","Groupe","/group","", "Consultation et audit du groupe"],
+["group_secretary","Secrétariat de groupe","Groupe","/group","", "Secrétariat du groupe scolaire"],
+["owner","Propriétaire de l’établissement","Établissement","/school/dashboard","46","Gouvernance et accès étendus à l’établissement"],
+["director","Directeur","Établissement","/school/dashboard","42","Pilotage global de l’établissement"],
+["pedagogic_director","Directeur pédagogique","Établissement","/school/academics","18","Pilotage pédagogique"],
+["finance","Finance","Établissement","/school/finance","9","Gestion financière scolaire"],
+["school_admin","Administration école","Établissement","/school/workspace","27","Administration quotidienne"],
+["secretary","Secrétaire","Établissement","/school/admissions","10","Secrétariat et admissions"],
+["admissions","Admissions","Établissement","/school/admissions","9","Suivi des admissions"],
+["hr","Ressources humaines","Établissement","/school/hr","4","Gestion RH"],
+["communication","Communication","Établissement","/school/communication","6","Communication de l’établissement"],
+["surveillant_general","Surveillant général","Établissement","/school/attendance","8","Suivi de la vie scolaire"],
+["surveillant","Surveillant","Établissement","/school/attendance","3","Appel et signalement de vie scolaire"],
+["teacher","Enseignant","Portail enseignant","/portal/teacher","2","Portail des classes affectées"],
+["staff","Personnel","Établissement","/school/workspace","10","Espace de travail du personnel"],
+["transport_manager","Responsable transport","Établissement","/school/logistics/transport","2","Gestion du transport scolaire"],
+["canteen_manager","Responsable cantine","Établissement","/school/logistics/canteen","2","Gestion de la cantine"],
+["librarian","Bibliothécaire","Établissement","/school/logistics/library","2","Gestion de la bibliothèque"],
+["nurse","Infirmier / infirmière","Établissement","/school/logistics/infirmary","2","Gestion de l’infirmerie"],
+["parent","Parent","Portail parent","/portal/parent","","Accès aux informations de l’enfant rattaché"],
+["student","Élève","Portail élève","/portal/student","1","Portail élève"]
+];
+const roleFeatures={owner:[11,1],director:[11,34],pedagogic_director:[5,16],school_admin:[9,18],secretary:[5,10],admissions:[5,7],teacher:[2,11],surveillant_general:[4,7],parent:[2,6],finance:[3,5],staff:[5,5],student:[2,5],hr:[4,2],communication:[3,2],transport_manager:[3,2],canteen_manager:[2,2],librarian:[2,2],nurse:[3,2],surveillant:[2,2]};
+let current=roles[0],selectedPath=current[3];
+const $=id=>document.getElementById(id);
+function labelFor(path){for(const list of Object.values(spaceRoutes)){const found=list.find(x=>x[1]===path);if(found)return found[0]}return path}
+function renderRoles(){ $("roles").innerHTML=roles.map(r=>'<button class="role-btn '+(r===current?'active':'')+'" data-code="'+r[0]+'">'+r[1]+'<span>'+r[2]+'</span></button>').join("");document.querySelectorAll(".role-btn").forEach(b=>b.onclick=()=>{current=roles.find(r=>r[0]===b.dataset.code);selectedPath=current[3];render()})}
+function renderPages(){const list=spaceRoutes[current[2]]||[];$("sidePages").innerHTML=list.map(p=>'<button class="page-btn '+(p[1]===selectedPath?'active':'')+'" data-path="'+p[1]+'">'+p[0]+'</button>').join("");$("pages").innerHTML=list.map(p=>'<button class="page-card" data-path="'+p[1]+'"><strong>'+p[0]+'</strong><code>'+p[1]+'</code><small>Route répertoriée dans l’inventaire de l’espace</small></button>').join("");document.querySelectorAll("[data-path]").forEach(b=>b.onclick=()=>{selectedPath=b.dataset.path;renderPages();renderRoute()})}
+function renderRoute(){$("routeTitle").textContent=labelFor(selectedPath);$("routePath").textContent=selectedPath;$("routeMeta").innerHTML='<span class="pill">Route présente dans l’inventaire officiel</span><span class="pill warn">Accès effectif à contrôler par permissions</span>'}
+function render(){renderRoles();renderPages();$("space").textContent=current[2];$("spaceBadge").textContent=current[2];$("roleTitle").textContent=current[1];$("roleCode").textContent="Rôle canonique : "+current[0];$("roleDescription").textContent=current[5];$("landing").textContent=current[3];$("menuCount").textContent=current[4]?current[4]+" éléments observés":"Non détaillé dans la matrice";const f=roleFeatures[current[0]];$("permissionsNote").textContent=f?"Responsabilités documentées : "+f[0]+" groupes de fonctionnalités et "+f[1]+" permissions fines dans l’École Démonstration. Les noms des actions autorisées doivent être lus dans les permissions effectives; aucun droit CRUD n’est déduit ici.":"La matrice documente l’espace et la route d’arrivée. Le détail des menus et permissions fines de ce rôle doit être confirmé dans la source RBAC avant d’afficher des actions.";renderRoute()}
+render();
+</script>
+</body>
+</html>
