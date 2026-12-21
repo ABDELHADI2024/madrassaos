@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMS PRO — Tableau de bord</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              300: '#a5b4fc',
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            },
+            surface: {
+              50:  '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#020617',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 2px 15px -3px rgba(0,0,0,0.07), 0 4px 6px -2px rgba(0,0,0,0.05)',
+            'card': '0 0 0 1px rgba(0,0,0,0.03), 0 2px 8px rgba(0,0,0,0.04)',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .sidebar-scroll::-webkit-scrollbar { width: 4px; }
+    .sidebar-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .dark .sidebar-scroll::-webkit-scrollbar-thumb { background: #475569; }
+    .nav-item.active { background: linear-gradient(90deg, rgba(99,102,241,0.12), transparent); border-right: 3px solid #6366f1; }
+    .dark .nav-item.active { background: linear-gradient(90deg, rgba(99,102,241,0.2), transparent); }
+    .stat-card { transition: transform 0.2s, box-shadow 0.2s; }
+    .stat-card:hover { transform: translateY(-2px); box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08); }
+    .glass { backdrop-filter: blur(12px); background: rgba(255,255,255,0.8); }
+    .dark .glass { background: rgba(15,23,42,0.8); }
+  </style>
+</head>
+<body class="h-full bg-surface-50 dark:bg-surface-950 text-slate-800 dark:text-slate-100 antialiased">
+
+  <div class="flex h-full">
+    <!-- ========== SIDEBAR ========== -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-white dark:bg-surface-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transition-transform duration-300 lg:translate-x-0 -translate-x-full">
+      <!-- Logo -->
+      <div class="flex items-center gap-3 px-6 py-5 border-b border-slate-100 dark:border-slate-800">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center shadow-lg shadow-brand-500/30">
+          <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">SMS <span class="text-brand-600">PRO</span></h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Gestion scolaire SaaS</p>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 overflow-y-auto sidebar-scroll px-3 py-4 space-y-1">
+        <p class="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Principal</p>
+        <a href="index.html" class="nav-item active flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-brand-700 dark:text-brand-300">
+          <i data-lucide="layout-dashboard" class="w-4.5 h-4.5"></i> Tableau de bord
+        </a>
+        <p class="px-3 mt-5 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Scolarité</p>
+        <a href="students.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+          <i data-lucide="users" class="w-4.5 h-4.5"></i> Élèves
+        </a>
+        <a href="admissions.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+          <i data-lucide="user-plus" class="w-4.5 h-4.5"></i> Admissions
+        </a>
+        <a href="classes.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+          <i data-lucide="layout-grid" class="w-4.5 h-4.5"></i> Classes & Niveaux
+        </a>
+        <a href="staff.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+          <i data-lucide="graduation-cap" class="w-4.5 h-4.5"></i> Personnel
+        </a>
+        <p class="px-3 mt-5 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Gestion</p>
+        <a href="finance.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+          <i data-lucide="wallet" class="w-4.5 h-4.5"></i> Finance
+        </a>
+        <a href="communication.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+          <i data-lucide="message-square" class="w-4.5 h-4.5"></i> Communication
+        </a>
+        <a href="modules.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+          <i data-lucide="blocks" class="w-4.5 h-4.5"></i> Modules
+        </a>
+        <a href="settings.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60">
+          <i data-lucide="settings" class="w-4.5 h-4.5"></i> Paramètres
+        </a>
+      </nav>
+
+      <!-- User footer -->
+      <div class="p-4 border-t border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-3 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center text-white text-sm font-semibold">
+            AD
+          </div>
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-semibold truncate">Admin Démo</p>
+            <p class="text-[11px] text-slate-500 truncate">Directeur · École Démonstration</p>
+          </div>
+          <button class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Overlay mobile -->
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+    <!-- ========== MAIN ========== -->
+    <div class="flex-1 flex flex-col min-w-0 lg:pl-72">
+      <!-- Top bar -->
+      <header class="sticky top-0 z-20 glass border-b border-slate-200/80 dark:border-slate-800">
+        <div class="flex items-center justify-between px-4 sm:px-6 py-3">
+          <div class="flex items-center gap-3">
+            <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+            <div>
+              <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Tableau de bord</h2>
+              <p class="text-xs text-slate-500">École Démonstration · Année 2026-2027</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Search -->
+            <div class="hidden md:flex items-center gap-2 bg-slate-100 dark:bg-slate-800 rounded-xl px-3 py-2 w-64">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400"></i>
+              <input type="text" placeholder="Rechercher élève, classe..." class="bg-transparent text-sm outline-none w-full placeholder:text-slate-400">
+            </div>
+
+            <!-- Notifications -->
+            <button class="relative p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+              <i data-lucide="bell" class="w-5 h-5 text-slate-600 dark:text-slate-300"></i>
+              <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-white dark:ring-surface-900"></span>
+            </button>
+
+            <!-- Theme toggle -->
+            <button onclick="toggleTheme()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+              <i data-lucide="sun" class="w-5 h-5 text-slate-600 dark:hidden"></i>
+              <i data-lucide="moon" class="w-5 h-5 text-slate-300 hidden dark:block"></i>
+            </button>
+
+            <!-- Avatar -->
+            <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center text-white text-sm font-semibold cursor-pointer ring-2 ring-white dark:ring-surface-900 shadow">
+              AD
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content -->
+      <main class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+        <!-- Welcome banner -->
+        <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-brand-600 via-brand-500 to-indigo-500 p-6 sm:p-8 text-white shadow-lg shadow-brand-500/20">
+          <div class="relative z-10">
+            <p class="text-brand-100 text-sm font-medium mb-1">Bonjour, Admin 👋</p>
+            <h3 class="text-2xl sm:text-3xl font-bold mb-2">Bienvenue sur SMS PRO</h3>
+            <p class="text-brand-100 max-w-xl text-sm sm:text-base">Plateforme de gestion scolaire SaaS — 4 espaces, 27 rôles, 56 modules. Voici un aperçu de l'activité de votre établissement aujourd'hui.</p>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <button class="px-4 py-2 bg-white text-brand-700 rounded-xl text-sm font-semibold shadow hover:bg-brand-50 transition">
+                Nouvelle inscription
+              </button>
+              <button class="px-4 py-2 bg-white/15 backdrop-blur border border-white/30 rounded-xl text-sm font-medium hover:bg-white/25 transition">
+                Voir les rapports
+              </button>
+            </div>
+          </div>
+          <div class="absolute right-0 top-0 bottom-0 w-1/3 opacity-20 pointer-events-none hidden sm:block">
+            <svg viewBox="0 0 200 200" class="w-full h-full">
+              <circle cx="150" cy="50" r="80" fill="white"/>
+              <circle cx="180" cy="140" r="50" fill="white"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Stats grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- Élèves -->
+          <div class="stat-card bg-white dark:bg-surface-900 rounded-2xl p-5 shadow-card border border-slate-100 dark:border-slate-800">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Élèves inscrits</p>
+                <p class="text-3xl font-bold mt-1 tracking-tight">1 248</p>
+                <p class="text-xs text-emerald-600 dark:text-emerald-400 mt-2 flex items-center gap-1">
+                  <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+                  +4.2% vs mois dernier
+                </p>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center">
+                <i data-lucide="users" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Enseignants -->
+          <div class="stat-card bg-white dark:bg-surface-900 rounded-2xl p-5 shadow-card border border-slate-100 dark:border-slate-800">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Enseignants</p>
+                <p class="text-3xl font-bold mt-1 tracking-tight">86</p>
+                <p class="text-xs text-emerald-600 dark:text-emerald-400 mt-2 flex items-center gap-1">
+                  <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+                  +2 nouveaux
+                </p>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-violet-50 dark:bg-violet-900/30 flex items-center justify-center">
+                <i data-lucide="graduation-cap" class="w-5 h-5 text-violet-600 dark:text-violet-400"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Classes -->
+          <div class="stat-card bg-white dark:bg-surface-900 rounded-2xl p-5 shadow-card border border-slate-100 dark:border-slate-800">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Classes actives</p>
+                <p class="text-3xl font-bold mt-1 tracking-tight">42</p>
+                <p class="text-xs text-slate-500 mt-2">Toutes niveaux</p>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-900/30 flex items-center justify-center">
+                <i data-lucide="layout-grid" class="w-5 h-5 text-amber-600 dark:text-amber-400"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- Finance -->
+          <div class="stat-card bg-white dark:bg-surface-900 rounded-2xl p-5 shadow-card border border-slate-100 dark:border-slate-800">
+            <div class="flex items-start justify-between">
+              <div>
+                <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Encaissements (mois)</p>
+                <p class="text-3xl font-bold mt-1 tracking-tight">284 k</p>
+                <p class="text-xs text-emerald-600 dark:text-emerald-400 mt-2 flex items-center gap-1">
+                  <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+                  +12% vs objectif
+                </p>
+              </div>
+              <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 flex items-center justify-center">
+                <i data-lucide="wallet" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts + Activity -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+          <!-- Chart admissions -->
+          <div class="xl:col-span-2 bg-white dark:bg-surface-900 rounded-2xl p-5 shadow-card border border-slate-100 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <h3 class="font-semibold text-slate-900 dark:text-white">Admissions & inscriptions</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Évolution sur les 8 derniers mois</p>
+              </div>
+              <select class="text-xs bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2.5 py-1.5 outline-none">
+                <option>2026-2027</option>
+                <option>2025-2026</option>
+              </select>
+            </div>
+            <div class="h-64">
+              <canvas id="admissionsChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Quick stats / Presence -->
+          <div class="bg-white dark:bg-surface-900 rounded-2xl p-5 shadow-card border border-slate-100 dark:border-slate-800">
+            <h3 class="font-semibold text-slate-900 dark:text-white mb-1">Présence aujourd'hui</h3>
+            <p class="text-xs text-slate-500 mb-5">Mise à jour en temps réel</p>
+            
+            <div class="flex items-center justify-center mb-6">
+              <div class="relative w-36 h-36">
+                <canvas id="presenceChart"></canvas>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span class="text-2xl font-bold">94.2%</span>
+                  <span class="text-[10px] text-slate-500">Présents</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-sm">
+                <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Présents</span>
+                <span class="font-semibold">1 176</span>
+              </div>
+              <div class="flex items-center justify-between text-sm">
+                <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Retards</span>
+                <span class="font-semibold">38</span>
+              </div>
+              <div class="flex items-center justify-between text-sm">
+                <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Absents</span>
+                <span class="font-semibold">34</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom section: Activity + Modules -->
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+          <!-- Recent activity -->
+          <div class="xl:col-span-2 bg-white dark:bg-surface-900 rounded-2xl p-5 shadow-card border border-slate-100 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-5">
+              <h3 class="font-semibold text-slate-900 dark:text-white">Activité récente</h3>
+              <a href="#" class="text-xs font-medium text-brand-600 hover:text-brand-700">Tout voir</a>
+            </div>
+            <div class="space-y-4">
+              <div class="flex gap-3">
+                <div class="w-9 h-9 rounded-full bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center shrink-0">
+                  <i data-lucide="user-plus" class="w-4 h-4 text-blue-600"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm"><span class="font-medium">Nouvelle inscription</span> — Amina Benali (6e A)</p>
+                  <p class="text-xs text-slate-500">Il y a 12 min · Admissions</p>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <div class="w-9 h-9 rounded-full bg-emerald-50 dark:bg-emerald-900/30 flex items-center justify-center shrink-0">
+                  <i data-lucide="banknote" class="w-4 h-4 text-emerald-600"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm"><span class="font-medium">Paiement reçu</span> — 3 500 MAD · Famille El Amrani</p>
+                  <p class="text-xs text-slate-500">Il y a 28 min · Finance</p>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <div class="w-9 h-9 rounded-full bg-amber-50 dark:bg-amber-900/30 flex items-center justify-center shrink-0">
+                  <i data-lucide="clipboard-check" class="w-4 h-4 text-amber-600"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm"><span class="font-medium">Notes publiées</span> — Contrôle Mathématiques · 3e B</p>
+                  <p class="text-xs text-slate-500">Il y a 1 h · Pédagogie</p>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <div class="w-9 h-9 rounded-full bg-violet-50 dark:bg-violet-900/30 flex items-center justify-center shrink-0">
+                  <i data-lucide="message-circle" class="w-4 h-4 text-violet-600"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm"><span class="font-medium">Message parents</span> — Réunion parents d'élèves (12 jan)</p>
+                  <p class="text-xs text-slate-500">Il y a 2 h · Communication</p>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <div class="w-9 h-9 rounded-full bg-rose-50 dark:bg-rose-900/30 flex items-center justify-center shrink-0">
+                  <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm"><span class="font-medium">Absence signalée</span> — Youssef K. · Terminale S</p>
+                  <p class="text-xs text-slate-500">Il y a 3 h · Vie scolaire</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modules status -->
+          <div class="bg-white dark:bg-surface-900 rounded-2xl p-5 shadow-card border border-slate-100 dark:border-slate-800">
+            <h3 class="font-semibold text-slate-900 dark:text-white mb-1">Modules actifs</h3>
+            <p class="text-xs text-slate-500 mb-5">Configuration de l'établissement</p>
+            
+            <div class="space-y-3">
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="book-open" class="w-4 h-4 text-brand-600"></i>
+                  <span class="text-sm font-medium">Pédagogie</span>
+                </div>
+                <span class="text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-full">Actif</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="wallet" class="w-4 h-4 text-brand-600"></i>
+                  <span class="text-sm font-medium">Finance</span>
+                </div>
+                <span class="text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-full">Actif</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="clipboard-list" class="w-4 h-4 text-brand-600"></i>
+                  <span class="text-sm font-medium">Vie scolaire</span>
+                </div>
+                <span class="text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-full">Actif</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="truck" class="w-4 h-4 text-slate-400"></i>
+                  <span class="text-sm font-medium text-slate-500">Transport</span>
+                </div>
+                <span class="text-[10px] font-semibold bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full">Inactif</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="utensils" class="w-4 h-4 text-slate-400"></i>
+                  <span class="text-sm font-medium text-slate-500">Cantine</span>
+                </div>
+                <span class="text-[10px] font-semibold bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-0.5 rounded-full">Inactif</span>
+              </div>
+              <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="message-square" class="w-4 h-4 text-brand-600"></i>
+                  <span class="text-sm font-medium">Communication</span>
+                </div>
+                <span class="text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-full">Actif</span>
+              </div>
+            </div>
+
+            <button class="w-full mt-4 py-2.5 text-sm font-medium text-brand-600 hover:bg-brand-50 dark:hover:bg-brand-900/20 rounded-xl transition">
+              Gérer les modules →
+            </button>
+          </div>
+        </div>
+
+        <!-- Roles quick view -->
+        <div class="bg-white dark:bg-surface-900 rounded-2xl p-5 shadow-card border border-slate-100 dark:border-slate-800">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h3 class="font-semibold text-slate-900 dark:text-white">Rôles & accès</h3>
+              <p class="text-xs text-slate-500 mt-0.5">27 rôles uniques · Répartition par espace</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="p-4 rounded-xl bg-gradient-to-br from-brand-50 to-indigo-50 dark:from-brand-900/20 dark:to-indigo-900/20 border border-brand-100 dark:border-brand-800/40">
+              <p class="text-2xl font-bold text-brand-700 dark:text-brand-300">1</p>
+              <p class="text-sm font-medium mt-1">Super Admin</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">Gouvernance plateforme</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
+              <p class="text-2xl font-bold">7</p>
+              <p class="text-sm font-medium mt-1">Groupe scolaire</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">Owner, Directeur…</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
+              <p class="text-2xl font-bold">19</p>
+              <p class="text-sm font-medium mt-1">Établissement</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">Directeur, Enseignant…</p>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700">
+              <p class="text-2xl font-bold">3</p>
+              <p class="text-sm font-medium mt-1">Portails</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">Enseignant · Parent · Élève</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center text-xs text-slate-400 py-4">
+          SMS PRO · Document maître v1.0 · 20 décembre 2026 · Environnement de démonstration
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Icons
+    lucide.createIcons();
+
+    // Theme
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+    }
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    }
+
+    // Sidebar mobile
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebar-overlay');
+      sidebar.classList.toggle('-translate-x-full');
+      overlay.classList.toggle('hidden');
+    }
+
+    // Charts
+    const isDark = () => document.documentElement.classList.contains('dark');
+
+    // Admissions line chart
+    const admCtx = document.getElementById('admissionsChart').getContext('2d');
+    new Chart(admCtx, {
+      type: 'line',
+      data: {
+        labels: ['Mai', 'Juin', 'Juil', 'Août', 'Sept', 'Oct', 'Nov', 'Déc'],
+        datasets: [
+          {
+            label: 'Demandes',
+            data: [42, 58, 75, 120, 185, 95, 68, 52],
+            borderColor: '#6366f1',
+            backgroundColor: 'rgba(99,102,241,0.08)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 3,
+            pointBackgroundColor: '#6366f1',
+          },
+          {
+            label: 'Inscriptions',
+            data: [28, 35, 48, 90, 142, 78, 55, 41],
+            borderColor: '#10b981',
+            backgroundColor: 'rgba(16,185,129,0.06)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 3,
+            pointBackgroundColor: '#10b981',
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+            align: 'end',
+            labels: { boxWidth: 10, usePointStyle: true, pointStyle: 'circle', font: { size: 11 } }
+          }
+        },
+        scales: {
+          x: { grid: { display: false }, ticks: { font: { size: 11 } } },
+          y: { grid: { color: 'rgba(148,163,184,0.15)' }, ticks: { font: { size: 11 } }, beginAtZero: true }
+        }
+      }
+    });
+
+    // Presence doughnut
+    const presCtx = document.getElementById('presenceChart').getContext('2d');
+    new Chart(presCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Présents', 'Retards', 'Absents'],
+        datasets: [{
+          data: [1176, 38, 34],
+          backgroundColor: ['#10b981', '#fbbf24', '#f43f5e'],
+          borderWidth: 0,
+          cutout: '75%'
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } }
+      }
+    });
+  </script>
+</body>
+</html>

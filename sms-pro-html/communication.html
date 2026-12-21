@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMS PRO — Communication</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50:'#eef2ff',100:'#e0e7ff',500:'#6366f1',600:'#4f46e5',700:'#4338ca' },
+            surface: { 50:'#f8fafc',100:'#f1f5f9',800:'#1e293b',900:'#0f172a',950:'#020617' }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          boxShadow: { card: '0 0 0 1px rgba(0,0,0,0.03), 0 2px 8px rgba(0,0,0,0.04)' }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .sidebar-scroll::-webkit-scrollbar { width: 4px; }
+    .sidebar-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .nav-item.active { background: linear-gradient(90deg, rgba(99,102,241,0.12), transparent); border-right: 3px solid #6366f1; }
+    .glass { backdrop-filter: blur(12px); background: rgba(255,255,255,0.8); }
+    .dark .glass { background: rgba(15,23,42,0.8); }
+  </style>
+</head>
+<body class="h-full bg-surface-50 dark:bg-surface-950 text-slate-800 dark:text-slate-100 antialiased">
+  <div class="flex h-full">
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-white dark:bg-surface-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transition-transform duration-300 lg:translate-x-0 -translate-x-full">
+      <div class="flex items-center gap-3 px-6 py-5 border-b border-slate-100 dark:border-slate-800">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center shadow-lg shadow-brand-500/30">
+          <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-slate-900 dark:text-white">SMS <span class="text-brand-600">PRO</span></h1>
+          <p class="text-[11px] text-slate-500 font-medium">Gestion scolaire SaaS</p>
+        </div>
+      </div>
+      <nav class="flex-1 overflow-y-auto sidebar-scroll px-3 py-4 space-y-1">
+        <p class="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Principal</p>
+        <a href="index.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="layout-dashboard" class="w-4.5 h-4.5"></i> Tableau de bord</a>
+        <p class="px-3 mt-5 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Scolarité</p>
+        <a href="students.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="users" class="w-4.5 h-4.5"></i> Élèves</a>
+        <a href="admissions.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="user-plus" class="w-4.5 h-4.5"></i> Admissions</a>
+        <a href="classes.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="layout-grid" class="w-4.5 h-4.5"></i> Classes & Niveaux</a>
+        <a href="staff.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="graduation-cap" class="w-4.5 h-4.5"></i> Personnel</a>
+        <p class="px-3 mt-5 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Gestion</p>
+        <a href="finance.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="wallet" class="w-4.5 h-4.5"></i> Finance</a>
+        <a href="communication.html" class="nav-item active flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-brand-700 dark:text-brand-300"><i data-lucide="message-square" class="w-4.5 h-4.5"></i> Communication</a>
+        <a href="modules.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="blocks" class="w-4.5 h-4.5"></i> Modules</a>
+        <a href="settings.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="settings" class="w-4.5 h-4.5"></i> Paramètres</a>
+      </nav>
+      <div class="p-4 border-t border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-3 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center text-white text-sm font-semibold">AD</div>
+          <div class="flex-1 min-w-0"><p class="text-sm font-semibold truncate">Admin Démo</p><p class="text-[11px] text-slate-500 truncate">Directeur</p></div>
+        </div>
+      </div>
+    </aside>
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+    <div class="flex-1 flex flex-col min-w-0 lg:pl-72">
+      <header class="sticky top-0 z-20 glass border-b border-slate-200/80 dark:border-slate-800">
+        <div class="flex items-center justify-between px-4 sm:px-6 py-3">
+          <div class="flex items-center gap-3">
+            <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="menu" class="w-5 h-5"></i></button>
+            <div>
+              <h2 class="text-lg font-semibold">Communication</h2>
+              <p class="text-xs text-slate-500">Messages · Annonces · Notifications</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleTheme()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+              <i data-lucide="sun" class="w-5 h-5 dark:hidden"></i><i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+            </button>
+            <button class="inline-flex items-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-xl">
+              <i data-lucide="send" class="w-4 h-4"></i> Nouveau message
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Compose / Channels -->
+          <div class="bg-white dark:bg-surface-900 rounded-2xl p-5 shadow-card border border-slate-100 dark:border-slate-800">
+            <h3 class="font-semibold mb-4">Canaux</h3>
+            <div class="space-y-2">
+              <button class="w-full flex items-center gap-3 p-3 rounded-xl bg-brand-50 dark:bg-brand-900/20 text-left">
+                <div class="w-9 h-9 rounded-lg bg-brand-100 dark:bg-brand-800/40 flex items-center justify-center"><i data-lucide="users" class="w-4 h-4 text-brand-600"></i></div>
+                <div>
+                  <p class="text-sm font-medium">Parents</p>
+                  <p class="text-[11px] text-slate-500">1 102 destinataires</p>
+                </div>
+              </button>
+              <button class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 text-left">
+                <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center"><i data-lucide="graduation-cap" class="w-4 h-4 text-slate-600"></i></div>
+                <div>
+                  <p class="text-sm font-medium">Enseignants</p>
+                  <p class="text-[11px] text-slate-500">86 destinataires</p>
+                </div>
+              </button>
+              <button class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 text-left">
+                <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center"><i data-lucide="layout-grid" class="w-4 h-4 text-slate-600"></i></div>
+                <div>
+                  <p class="text-sm font-medium">Par classe</p>
+                  <p class="text-[11px] text-slate-500">Sélectionner une classe</p>
+                </div>
+              </button>
+              <button class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 text-left">
+                <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center"><i data-lucide="megaphone" class="w-4 h-4 text-slate-600"></i></div>
+                <div>
+                  <p class="text-sm font-medium">Annonce générale</p>
+                  <p class="text-[11px] text-slate-500">Toute l'école</p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Messages list -->
+          <div class="lg:col-span-2 bg-white dark:bg-surface-900 rounded-2xl shadow-card border border-slate-100 dark:border-slate-800 overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+              <h3 class="font-semibold">Messages récents</h3>
+            </div>
+            <div class="divide-y divide-slate-100 dark:divide-slate-800">
+              <div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex gap-3">
+                    <div class="w-10 h-10 rounded-full bg-violet-100 dark:bg-violet-900/40 flex items-center justify-center text-violet-700 text-xs font-bold shrink-0">AD</div>
+                    <div>
+                      <p class="text-sm font-medium">Réunion parents d'élèves — 12 janvier</p>
+                      <p class="text-xs text-slate-500 mt-0.5">Envoyé à Tous les parents · Il y a 2 h</p>
+                      <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 line-clamp-1">Chers parents, nous vous invitons à la réunion du 12 janvier à 18h...</p>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 px-2 py-0.5 rounded-full shrink-0">Envoyé</span>
+                </div>
+              </div>
+              <div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex gap-3">
+                    <div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center text-blue-700 text-xs font-bold shrink-0">VS</div>
+                    <div>
+                      <p class="text-sm font-medium">Absence signalée — Youssef K.</p>
+                      <p class="text-xs text-slate-500 mt-0.5">Vie scolaire → Famille Kabbaj · Il y a 3 h</p>
+                      <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 line-clamp-1">Votre enfant a été signalé absent ce matin. Merci de justifier...</p>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 px-2 py-0.5 rounded-full shrink-0">Envoyé</span>
+                </div>
+              </div>
+              <div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex gap-3">
+                    <div class="w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center text-amber-700 text-xs font-bold shrink-0">PE</div>
+                    <div>
+                      <p class="text-sm font-medium">Notes de contrôle — Mathématiques 3e B</p>
+                      <p class="text-xs text-slate-500 mt-0.5">Pédagogie → Parents 3e B · Il y a 1 jour</p>
+                      <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 line-clamp-1">Les notes du contrôle de mathématiques sont désormais disponibles...</p>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 px-2 py-0.5 rounded-full shrink-0">Envoyé</span>
+                </div>
+              </div>
+              <div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex gap-3">
+                    <div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 text-xs font-bold shrink-0">DR</div>
+                    <div>
+                      <p class="text-sm font-medium">Brouillon — Calendrier examens semestriels</p>
+                      <p class="text-xs text-slate-500 mt-0.5">Brouillon · Modifié hier</p>
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-semibold bg-slate-200 dark:bg-slate-700 text-slate-600 px-2 py-0.5 rounded-full shrink-0">Brouillon</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    lucide.createIcons();
+    function toggleTheme(){document.documentElement.classList.toggle('dark');localStorage.setItem('theme',document.documentElement.classList.contains('dark')?'dark':'light');}
+    if(localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}
+    function toggleSidebar(){document.getElementById('sidebar').classList.toggle('-translate-x-full');document.getElementById('sidebar-overlay').classList.toggle('hidden');}
+  </script>
+</body>
+</html>

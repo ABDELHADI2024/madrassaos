@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMS PRO — Finance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50:'#eef2ff',100:'#e0e7ff',500:'#6366f1',600:'#4f46e5',700:'#4338ca' },
+            surface: { 50:'#f8fafc',100:'#f1f5f9',800:'#1e293b',900:'#0f172a',950:'#020617' }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          boxShadow: { card: '0 0 0 1px rgba(0,0,0,0.03), 0 2px 8px rgba(0,0,0,0.04)' }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .sidebar-scroll::-webkit-scrollbar { width: 4px; }
+    .sidebar-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .nav-item.active { background: linear-gradient(90deg, rgba(99,102,241,0.12), transparent); border-right: 3px solid #6366f1; }
+    .glass { backdrop-filter: blur(12px); background: rgba(255,255,255,0.8); }
+    .dark .glass { background: rgba(15,23,42,0.8); }
+  </style>
+</head>
+<body class="h-full bg-surface-50 dark:bg-surface-950 text-slate-800 dark:text-slate-100 antialiased">
+  <div class="flex h-full">
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-white dark:bg-surface-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transition-transform duration-300 lg:translate-x-0 -translate-x-full">
+      <div class="flex items-center gap-3 px-6 py-5 border-b border-slate-100 dark:border-slate-800">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center shadow-lg shadow-brand-500/30">
+          <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-slate-900 dark:text-white">SMS <span class="text-brand-600">PRO</span></h1>
+          <p class="text-[11px] text-slate-500 font-medium">Gestion scolaire SaaS</p>
+        </div>
+      </div>
+      <nav class="flex-1 overflow-y-auto sidebar-scroll px-3 py-4 space-y-1">
+        <p class="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Principal</p>
+        <a href="index.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="layout-dashboard" class="w-4.5 h-4.5"></i> Tableau de bord</a>
+        <p class="px-3 mt-5 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Scolarité</p>
+        <a href="students.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="users" class="w-4.5 h-4.5"></i> Élèves</a>
+        <a href="admissions.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="user-plus" class="w-4.5 h-4.5"></i> Admissions</a>
+        <a href="classes.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="layout-grid" class="w-4.5 h-4.5"></i> Classes & Niveaux</a>
+        <a href="staff.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="graduation-cap" class="w-4.5 h-4.5"></i> Personnel</a>
+        <p class="px-3 mt-5 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Gestion</p>
+        <a href="finance.html" class="nav-item active flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-brand-700 dark:text-brand-300"><i data-lucide="wallet" class="w-4.5 h-4.5"></i> Finance</a>
+        <a href="communication.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="message-square" class="w-4.5 h-4.5"></i> Communication</a>
+        <a href="modules.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="blocks" class="w-4.5 h-4.5"></i> Modules</a>
+        <a href="settings.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="settings" class="w-4.5 h-4.5"></i> Paramètres</a>
+      </nav>
+      <div class="p-4 border-t border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-3 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center text-white text-sm font-semibold">AD</div>
+          <div class="flex-1 min-w-0"><p class="text-sm font-semibold truncate">Admin Démo</p><p class="text-[11px] text-slate-500 truncate">Directeur</p></div>
+        </div>
+      </div>
+    </aside>
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden" onclick="toggleSidebar()"></div>
+
+    <div class="flex-1 flex flex-col min-w-0 lg:pl-72">
+      <header class="sticky top-0 z-20 glass border-b border-slate-200/80 dark:border-slate-800">
+        <div class="flex items-center justify-between px-4 sm:px-6 py-3">
+          <div class="flex items-center gap-3">
+            <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="menu" class="w-5 h-5"></i></button>
+            <div>
+              <h2 class="text-lg font-semibold">Finance</h2>
+              <p class="text-xs text-slate-500">Facturation · Encaissements · Dépenses</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleTheme()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
+              <i data-lucide="sun" class="w-5 h-5 dark:hidden"></i><i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
+            </button>
+            <button class="inline-flex items-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-xl">
+              <i data-lucide="file-plus" class="w-4 h-4"></i> Nouvelle facture
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
+        <!-- KPI -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white dark:bg-surface-900 rounded-2xl p-4 shadow-card border border-slate-100 dark:border-slate-800">
+            <p class="text-xs font-medium text-slate-500">Encaissements (mois)</p>
+            <p class="text-2xl font-bold mt-1">284 500 <span class="text-sm font-normal">MAD</span></p>
+            <p class="text-[11px] text-emerald-600 mt-1">+12% vs objectif</p>
+          </div>
+          <div class="bg-white dark:bg-surface-900 rounded-2xl p-4 shadow-card border border-slate-100 dark:border-slate-800">
+            <p class="text-xs font-medium text-slate-500">En attente</p>
+            <p class="text-2xl font-bold mt-1">67 200 <span class="text-sm font-normal">MAD</span></p>
+            <p class="text-[11px] text-amber-600 mt-1">42 factures</p>
+          </div>
+          <div class="bg-white dark:bg-surface-900 rounded-2xl p-4 shadow-card border border-slate-100 dark:border-slate-800">
+            <p class="text-xs font-medium text-slate-500">Impayés</p>
+            <p class="text-2xl font-bold mt-1">18 400 <span class="text-sm font-normal">MAD</span></p>
+            <p class="text-[11px] text-rose-600 mt-1">9 dossiers</p>
+          </div>
+          <div class="bg-white dark:bg-surface-900 rounded-2xl p-4 shadow-card border border-slate-100 dark:border-slate-800">
+            <p class="text-xs font-medium text-slate-500">Dépenses (mois)</p>
+            <p class="text-2xl font-bold mt-1">95 800 <span class="text-sm font-normal">MAD</span></p>
+            <p class="text-[11px] text-slate-500 mt-1">Budget respecté</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
+          <div class="xl:col-span-2 bg-white dark:bg-surface-900 rounded-2xl p-5 shadow-card border border-slate-100 dark:border-slate-800">
+            <h3 class="font-semibold mb-4">Encaissements vs Objectif</h3>
+            <div class="h-64"><canvas id="financeChart"></canvas></div>
+          </div>
+          <div class="bg-white dark:bg-surface-900 rounded-2xl p-5 shadow-card border border-slate-100 dark:border-slate-800">
+            <h3 class="font-semibold mb-4">Répartition</h3>
+            <div class="h-48 mb-4"><canvas id="pieChart"></canvas></div>
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span>Frais scolarité</span><span class="font-medium">72%</span></div>
+              <div class="flex justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Cantine</span><span class="font-medium">15%</span></div>
+              <div class="flex justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Transport</span><span class="font-medium">8%</span></div>
+              <div class="flex justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>Autres</span><span class="font-medium">5%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Invoices table -->
+        <div class="bg-white dark:bg-surface-900 rounded-2xl shadow-card border border-slate-100 dark:border-slate-800 overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <h3 class="font-semibold">Factures récentes</h3>
+            <a href="#" class="text-xs font-medium text-brand-600">Voir tout</a>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="text-left text-xs uppercase tracking-wider text-slate-500 border-b border-slate-100 dark:border-slate-800">
+                  <th class="px-5 py-3 font-semibold">N° Facture</th>
+                  <th class="px-5 py-3 font-semibold">Famille</th>
+                  <th class="px-5 py-3 font-semibold">Montant</th>
+                  <th class="px-5 py-3 font-semibold">Échéance</th>
+                  <th class="px-5 py-3 font-semibold">Statut</th>
+                  <th class="px-5 py-3 font-semibold text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="px-5 py-3.5 font-medium">FAC-2026-0847</td>
+                  <td class="px-5 py-3.5">Famille El Amrani</td>
+                  <td class="px-5 py-3.5">3 500 MAD</td>
+                  <td class="px-5 py-3.5 text-slate-500">15 jan. 2027</td>
+                  <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700">Payée</span></td>
+                  <td class="px-5 py-3.5 text-right"><button class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="eye" class="w-4 h-4 text-slate-500"></i></button></td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="px-5 py-3.5 font-medium">FAC-2026-0846</td>
+                  <td class="px-5 py-3.5">Famille Benali</td>
+                  <td class="px-5 py-3.5">4 200 MAD</td>
+                  <td class="px-5 py-3.5 text-slate-500">10 jan. 2027</td>
+                  <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 dark:bg-amber-900/40 text-amber-700">En attente</span></td>
+                  <td class="px-5 py-3.5 text-right"><button class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="eye" class="w-4 h-4 text-slate-500"></i></button></td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="px-5 py-3.5 font-medium">FAC-2026-0845</td>
+                  <td class="px-5 py-3.5">Famille Kabbaj</td>
+                  <td class="px-5 py-3.5">5 800 MAD</td>
+                  <td class="px-5 py-3.5 text-slate-500">05 jan. 2027</td>
+                  <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 dark:bg-rose-900/40 text-rose-700">Impayée</span></td>
+                  <td class="px-5 py-3.5 text-right"><button class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="eye" class="w-4 h-4 text-slate-500"></i></button></td>
+                </tr>
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                  <td class="px-5 py-3.5 font-medium">FAC-2026-0844</td>
+                  <td class="px-5 py-3.5">Famille Lahlou</td>
+                  <td class="px-5 py-3.5">3 200 MAD</td>
+                  <td class="px-5 py-3.5 text-slate-500">28 déc. 2026</td>
+                  <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700">Payée</span></td>
+                  <td class="px-5 py-3.5 text-right"><button class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="eye" class="w-4 h-4 text-slate-500"></i></button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    lucide.createIcons();
+    function toggleTheme(){document.documentElement.classList.toggle('dark');localStorage.setItem('theme',document.documentElement.classList.contains('dark')?'dark':'light');}
+    if(localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}
+    function toggleSidebar(){document.getElementById('sidebar').classList.toggle('-translate-x-full');document.getElementById('sidebar-overlay').classList.toggle('hidden');}
+
+    new Chart(document.getElementById('financeChart'), {
+      type: 'bar',
+      data: {
+        labels: ['Juil', 'Août', 'Sept', 'Oct', 'Nov', 'Déc'],
+        datasets: [
+          { label: 'Encaissements', data: [180, 210, 245, 260, 275, 284], backgroundColor: '#6366f1', borderRadius: 6 },
+          { label: 'Objectif', data: [200, 220, 240, 250, 260, 270], backgroundColor: 'rgba(148,163,184,0.3)', borderRadius: 6 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: 'top', align: 'end', labels: { boxWidth: 10, usePointStyle: true, font: { size: 11 } } } },
+        scales: { x: { grid: { display: false } }, y: { grid: { color: 'rgba(148,163,184,0.15)' }, beginAtZero: true } }
+      }
+    });
+
+    new Chart(document.getElementById('pieChart'), {
+      type: 'doughnut',
+      data: {
+        labels: ['Scolarité', 'Cantine', 'Transport', 'Autres'],
+        datasets: [{ data: [72, 15, 8, 5], backgroundColor: ['#6366f1', '#10b981', '#fbbf24', '#94a3b8'], borderWidth: 0, cutout: '65%' }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+    });
+  </script>
+</body>
+</html>
