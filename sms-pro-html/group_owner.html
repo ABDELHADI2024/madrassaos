@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark">
-<head>
+<html lang="fr" class="dark" data-sms-scope="group" data-sms-required-role="group_owner">
+<head><style>html:not([data-sms-authenticated]) body{visibility:hidden!important}</style>
+<script>if(location.protocol!=='file:' && /^\/(group|school|portal|platform)\//.test(location.pathname)){const base=document.createElement('base');base.href='/';document.head.append(base)}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SMS PRO — Propriétaire du groupe (group_owner)</title>
@@ -35,9 +36,7 @@
       border-right: 3px solid #6366f1;
       font-weight: 600;
     }
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-client.js"></script>
-    .dark .nav-item.active {
+.dark .nav-item.active {
       color: #a5b4fc;
       background: linear-gradient(90deg, rgba(99, 102, 241, 0.22), rgba(79, 70, 229, 0.05));
     }
@@ -57,6 +56,11 @@
       text-transform: uppercase;
     }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="routes.js"></script>
+  <script src="auth-guard.js"></script>
 </head>
 <body class="bg-slate-50 dark:bg-[#0b1120] text-slate-800 dark:text-slate-100 min-h-screen flex">
 

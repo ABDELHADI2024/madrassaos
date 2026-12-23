@@ -1,3 +1,88 @@
-<!DOCTYPE html><html lang="fr" class="dark"><head><meta charset="UTF-8"/><title>SMS PRO — 27 Rôles</title><script src="https://cdn.tailwindcss.com"></script>  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!doctype html>
+<html lang="fr">
+<head>
+<script>if(location.protocol!=='file:' && /^\/(group|school|portal|platform)\//.test(location.pathname)){const base=document.createElement('base');base.href='/';document.head.append(base)}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fc">
+  <meta name="description" content="SMS PRO — plateforme de gestion scolaire pour les établissements, les groupes et leurs communautés.">
+  <title>SMS PRO — Plateforme de gestion scolaire</title>
+  <style>
+    :root{color-scheme:light;--page:#f4f7fc;--ink:#07091b;--muted:#64748b;--line:#e2e8f0;--white:#fff;--teal:#20d6c2;--indigo:#4f46e5;--shadow:0 18px 48px rgba(15,23,42,.07)}
+    *{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}.shell{width:min(1180px,100% - 48px);margin:auto}.topbar{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.015em}.mark{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--ink);color:#fff;font-size:13px;letter-spacing:.04em}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:650;letter-spacing:.11em;text-transform:uppercase}.top-link{display:inline-flex;align-items:center;gap:9px;padding:10px 15px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:13px;font-weight:700;transition:.16s}.top-link:hover{border-color:#a5b4fc;color:var(--indigo)}.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.15fr .85fr;gap:42px;align-items:center;padding:68px 0 54px}.hero:after{content:"";position:absolute;width:420px;height:420px;right:2%;top:-38%;border-radius:50%;background:radial-gradient(circle,rgba(32,214,194,.16),rgba(79,70,229,.05) 50%,transparent 70%);pointer-events:none}.eyebrow{display:flex;align-items:center;gap:9px;color:var(--indigo);font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.eyebrow:before{content:"";width:23px;height:2px;background:var(--teal)}h1{max-width:650px;font-size:clamp(38px,5.3vw,66px);line-height:1.02;letter-spacing:-.055em;margin:18px 0}.lead{max-width:590px;margin:0;color:#526176;font-size:17px}.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:30px}.primary{display:inline-flex;justify-content:center;align-items:center;gap:11px;min-height:50px;padding:0 21px;border:0;border-radius:12px;background:var(--teal);color:#062b2a;font-weight:800;box-shadow:0 8px 20px rgba(32,214,194,.2);transition:transform .16s,box-shadow .16s}.primary:hover{transform:translateY(-1px);box-shadow:0 12px 25px rgba(32,214,194,.28)}.security-note{color:var(--muted);font-size:12px}.visual{position:relative;z-index:1;min-height:300px;display:grid;place-items:center}.orb{position:absolute;width:260px;height:260px;border-radius:50%;background:linear-gradient(145deg,#e8fbf8,#e8eaff);border:1px solid rgba(79,70,229,.12)}.dashboard{position:relative;width:min(390px,100%);padding:20px;border:1px solid rgba(226,232,240,.95);border-radius:20px;background:rgba(255,255,255,.94);box-shadow:var(--shadow);transform:rotate(-2deg)}.dash-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:19px}.dash-title{font-weight:800;font-size:13px}.status{display:flex;align-items:center;gap:6px;padding:5px 9px;border-radius:99px;background:#ecfdf5;color:#047857;font-size:10px;font-weight:750}.status:before{content:"";width:6px;height:6px;background:#10b981;border-radius:50%}.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{padding:14px;border:1px solid var(--line);border-radius:13px;background:#fbfcff}.metric b{display:block;font-size:20px;letter-spacing:-.04em}.metric span{color:var(--muted);font-size:11px}.dash-line{height:7px;margin-top:9px;border-radius:10px;background:linear-gradient(90deg,var(--teal) 65%,#e2e8f0 65%)}.dash-foot{display:flex;align-items:center;gap:9px;margin-top:14px;padding:12px;background:#f8fafc;border-radius:12px;color:#536176;font-size:11px}.dash-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#eef2ff;color:var(--indigo);font-weight:800}.access{padding:23px 0 38px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:16px}.section-head h2{margin:0;font-size:20px;letter-spacing:-.025em}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}.access-count{color:var(--muted);font-size:12px}.search{width:100%;height:45px;padding:0 14px;border:1px solid var(--line);border-radius:11px;background:#fff;font:inherit;outline:none}.search:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(79,70,229,.12)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:14px}.access-card{display:flex;align-items:center;gap:13px;min-height:84px;padding:15px;border:1px solid var(--line);border-radius:14px;background:#fff;transition:.16s}.access-card:hover,.access-card:focus-visible{border-color:#a5b4fc;box-shadow:var(--shadow);transform:translateY(-1px);outline:none}.access-icon{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#eef2ff;color:var(--indigo);font-size:12px;font-weight:850}.access-copy{min-width:0;flex:1}.access-copy b{display:block;font-size:13px}.access-copy span{display:block;overflow:hidden;color:var(--muted);font-size:11px;text-overflow:ellipsis;white-space:nowrap}.access-arrow{color:#94a3b8;font-size:18px}.state{margin-top:16px;padding:19px;border:1px dashed #cbd5e1;border-radius:14px;background:rgba(255,255,255,.65);color:var(--muted);font-size:13px}.state strong{display:block;margin-bottom:3px;color:var(--ink);font-size:14px}.state.error{border-color:#fecaca;background:#fff7f7}.skeleton{height:84px;border-radius:14px;background:linear-gradient(90deg,#fff 25%,#eef2f7 45%,#fff 65%);background-size:200% 100%;animation:shimmer 1.5s infinite}@keyframes shimmer{to{background-position:-200% 0}}.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:26px 0 42px;border-top:1px solid var(--line)}.principle{padding:17px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.65)}.principle b{display:block;margin-bottom:4px;font-size:13px}.principle span{color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:19px 0 28px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}.hidden{display:none!important}
+    @media(max-width:820px){.hero{grid-template-columns:1fr;gap:8px;padding-top:52px}.visual{min-height:270px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.shell{width:min(100% - 32px,1180px)}.topbar{height:70px}.brand small{display:none}.top-link{padding:9px 11px;font-size:12px}.hero{padding:42px 0 30px}.lead{font-size:15px}.visual{min-height:240px}.orb{width:205px;height:205px}.dashboard{width:min(350px,100%);padding:15px}.cards,.principles{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.foot{flex-direction:column}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
   <script src="supabase-client.js"></script>
-</head><body class="bg-[#0b1120] text-slate-100 p-8 font-sans"><h1 class="text-2xl font-bold mb-6">SMS PRO — Navigation des 27 rôles</h1><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"><a href="super_admin.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">super_admin.html</a><a href="group_owner.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">group_owner.html</a><a href="group_director.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">group_director.html</a><a href="group_pedagogy.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">group_pedagogy.html</a><a href="group_finance.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">group_finance.html</a><a href="group_administration.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">group_administration.html</a><a href="group_auditor.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">group_auditor.html</a><a href="group_secretary.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">group_secretary.html</a><a href="owner.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">owner.html</a><a href="director.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">director.html</a><a href="pedagogic_director.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">pedagogic_director.html</a><a href="finance.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">finance.html</a><a href="school_admin.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">school_admin.html</a><a href="secretary.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">secretary.html</a><a href="admissions.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">admissions.html</a><a href="hr.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">hr.html</a><a href="communication.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">communication.html</a><a href="surveillant_general.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">surveillant_general.html</a><a href="surveillant.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">surveillant.html</a><a href="staff.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">staff.html</a><a href="transport_manager.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">transport_manager.html</a><a href="canteen_manager.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">canteen_manager.html</a><a href="librarian.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">librarian.html</a><a href="nurse.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">nurse.html</a><a href="teacher.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">teacher.html</a><a href="parent.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">parent.html</a><a href="student.html" class="p-4 rounded-xl bg-[#111827] border border-slate-800 hover:border-indigo-500 transition font-medium">student.html</a></div></body></html>
+  <script src="routes.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="SMS PRO, accueil"><span class="mark">SMS<br>PRO</span><span>SMS PRO<small>School Management System</small></span></a>
+      <a class="top-link" id="login-link" href="login.html">Connexion <span aria-hidden="true">↗</span></a>
+    </header>
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <div class="eyebrow">La plateforme de gestion scolaire</div>
+        <h1 id="page-title">Toute votre école, mieux organisée.</h1>
+        <p class="lead">Une plateforme pour coordonner les établissements, les équipes et la vie scolaire, avec un accès adapté aux responsabilités de chacun.</p>
+        <div class="hero-actions"><a class="primary" id="hero-login" href="login.html">Accéder à mon espace <span aria-hidden="true">→</span></a><span class="security-note">Connexion sécurisée avec votre compte attribué</span></div>
+      </div>
+      <div class="visual" aria-hidden="true"><div class="orb"></div><div class="dashboard"><div class="dash-top"><span class="dash-title">Vue d’ensemble</span><span class="status">Espaces organisés</span></div><div class="dash-grid"><div class="metric"><b>27</b><span>rôles prévus</span><div class="dash-line"></div></div><div class="metric"><b>9</b><span>pôles métier</span><div class="dash-line" style="background:linear-gradient(90deg,#4f46e5 55%,#e2e8f0 55%)"></div></div><div class="metric"><b>56</b><span>modules</span><div class="dash-line" style="background:linear-gradient(90deg,#20d6c2 72%,#e2e8f0 72%)"></div></div><div class="metric"><b>20</b><span>circuits métier</span><div class="dash-line" style="background:linear-gradient(90deg,#4f46e5 62%,#e2e8f0 62%)"></div></div></div><div class="dash-foot"><span class="dash-icon">✓</span><span>Les accès dépendent des rôles actifs du compte.</span></div></div></div>
+    </section>
+    <section class="state hidden" id="loading-state" aria-live="polite"><strong>Vérification de vos accès…</strong>Nous recherchons vos rôles actifs dans SMS PRO.</section>
+    <section class="state hidden" id="no-access" role="status"><strong>Aucun accès actif trouvé</strong>Votre compte est connecté, mais aucun rôle actif ne lui est associé. Contactez l’administrateur de votre établissement.</section>
+    <section class="state hidden" id="config-error" role="status"><strong>Connexion indisponible</strong>Le service de connexion n’est pas configuré pour cette page. Réessayez plus tard ou contactez l’administrateur.</section>
+    <section class="principles" aria-label="Principes de la plateforme"><div class="principle"><b>Un accès par responsabilité</b><span>Chaque espace correspond à un rôle attribué au compte.</span></div><div class="principle"><b>Un espace ouvert automatiquement</b><span>Après connexion, votre rôle actif vous conduit directement à votre espace.</span></div><div class="principle"><b>Des droits contrôlés</b><span>Les pages et les données restent protégées par les permissions.</span></div></section>
+    <footer class="foot"><span>SMS PRO · Plateforme de gestion scolaire</span><span>Accès réservé aux comptes autorisés</span></footer>
+  </main>
+  <script>
+    (function () {
+      const loading = document.getElementById('loading-state');
+      const noAccess = document.getElementById('no-access');
+      const configError = document.getElementById('config-error');
+      const loginLinks = [document.getElementById('login-link'), document.getElementById('hero-login')];
+      const R = window.SMSRoutes;
+      const isLocal = R ? R.isLocalStatic() : (location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1');
+
+      if (isLocal) {
+        loginLinks.forEach(link => {
+          if (link) link.href = 'login.html';
+        });
+        document.querySelectorAll('a.brand[href="/"]').forEach(a => a.setAttribute('href', 'index.html'));
+      }
+
+      const client = window.SMS?.client;
+
+      async function loadAccesses() {
+        // Page publique : si pas de session, on reste sur l’accueil marketing
+        if (!client || !R) return;
+
+        const { data: { user } = {}, error: authError } = await client.auth.getUser();
+        if (authError || !user) return;
+
+        loading.classList.remove('hidden');
+        const status = await R.redirectToBestRole(client);
+        loading.classList.add('hidden');
+
+        if (status === 'no-access') {
+          noAccess.classList.remove('hidden');
+          return;
+        }
+        if (status === 'error') {
+          configError.classList.remove('hidden');
+        }
+        // status === 'ok' → redirection déjà lancée
+      }
+
+      loadAccesses().catch(() => {
+        loading.classList.add('hidden');
+        configError.classList.remove('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>

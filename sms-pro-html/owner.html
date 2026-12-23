@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark">
-<head>
+<html lang="fr" class="dark" data-sms-scope="school" data-sms-required-role="owner">
+<head><style>html:not([data-sms-authenticated]) body{visibility:hidden!important}</style>
+<script>if(location.protocol!=='file:' && /^\/(group|school|portal|platform)\//.test(location.pathname)){const base=document.createElement('base');base.href='/';document.head.append(base)}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SMS PRO — École Atlas (Interface Simplifiée)</title>
+  <title>SMS PRO — Établissement (Interface Simplifiée)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -35,7 +36,10 @@
     .drawer-panel { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
   <script src="supabase-client.js"></script>
+  <script src="routes.js"></script>
+  <script src="auth-guard.js"></script>
 </head>
 <body class="bg-slate-50 dark:bg-[#0b1120] text-slate-800 dark:text-slate-100 flex h-screen overflow-hidden">
 
@@ -48,7 +52,7 @@
         </div>
         <div class="min-w-0">
           <div class="font-bold text-base leading-tight"><span class="text-brand-600 dark:text-brand-500">SMS</span> PRO</div>
-          <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">École Atlas</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate"><span data-school>Mon établissement</span></div>
         </div>
       </div>
 
@@ -95,7 +99,7 @@
       <div class="flex items-center gap-3 px-3 py-2 bg-slate-50 dark:bg-[#0b1120] rounded-lg border border-slate-200 dark:border-slate-800">
         <div class="w-8 h-8 rounded-full bg-brand-600 text-white font-semibold flex items-center justify-center text-xs shrink-0">OW</div>
         <div class="overflow-hidden min-w-0">
-          <div class="text-sm font-semibold truncate">M. El Amrani</div>
+          <div class="text-sm font-semibold truncate"><span id="identity"></span></div>
           <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Propriétaire</div>
         </div>
       </div>
@@ -106,7 +110,7 @@
   <div class="flex-1 flex flex-col overflow-hidden min-w-0">
     <header class="glass h-16 border-b border-slate-200 dark:border-slate-800 px-8 flex items-center justify-between shrink-0 z-30">
       <div class="flex items-center gap-3">
-        <h1 class="text-lg font-bold text-slate-900 dark:text-slate-100">École Atlas</h1>
+        <h1 class="text-lg font-bold text-slate-900 dark:text-slate-100"><span data-school>Mon établissement</span></h1>
         <span class="text-slate-300 dark:text-slate-600">|</span>
         <span class="text-sm text-slate-500 dark:text-slate-400">Année scolaire 2026-2027</span>
         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
@@ -134,7 +138,8 @@
       <!-- ========================================================= -->
       <!-- VUE 1 : TABLEAU DE BORD                                   -->
       <!-- ========================================================= -->
-      <section id="view-dashboard" class="space-y-6">
+      <p class="text-xs p-2">Démonstration · Équipe, tâches et validations illustratives</p><section id="view-dashboard" class="space-y-6">
+<details class="rounded-xl border border-slate-500 p-4"><summary class="cursor-pointer font-semibold" id="moduleCount">Modules de mon établissement</summary><ul id="moduleNames" class="grid gap-2 sm:grid-cols-2 mt-3 text-sm"></ul><button onclick="refreshModules()" class="text-indigo-400 mt-3">Actualiser</button></details>
 
         <!-- Assistant de rentrée -->
         <div class="hero-gradient rounded-2xl p-6 text-white relative overflow-hidden shadow-lg">
@@ -255,7 +260,7 @@
         <div class="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100">Équipe & Organigramme</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Gérez les services, les postes et les affectations de l'École Atlas.</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Gérez les services, les postes et les affectations de l'Établissement.</p>
           </div>
           <div class="flex items-center gap-3">
             <select id="filter-service" onchange="renderTeamTable()" class="bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-700 dark:text-slate-200 outline-none focus:border-brand-500">
@@ -315,7 +320,7 @@
                 <th class="py-3.5 px-6 text-right">Action</th>
               </tr>
             </thead>
-            <tbody id="delegations-table-body" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm"></tbody>
+            <caption id="register" class="p-2 text-left"></caption><tbody id="delegations-table-body" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm"></tbody>
           </table>
         </div>
       </section>
@@ -365,7 +370,7 @@
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
             <div>
               <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Nom de l'établissement</label>
-              <input type="text" value="École Atlas" class="w-full bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-slate-100 focus:border-brand-500 outline-none" />
+              <input type="text" id="schoolLabel" readonly class="w-full bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-slate-100 focus:border-brand-500 outline-none" />
             </div>
             <div>
               <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Année scolaire active</label>
@@ -491,10 +496,10 @@
       </form>
 
       <!-- Formulaire 2 : Nouvelle délégation -->
-      <form id="form-delegation" onsubmit="handleAddDelegation(event)" class="hidden p-6 space-y-4 text-sm">
+      <p id="delStatus" role="status" class="px-4 text-sm"></p><form id="form-delegation" onsubmit="handleAddDelegation(event)" class="hidden p-6 space-y-4 text-sm">
         <div>
           <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Collaborateur *</label>
-          <input id="input-del-person" type="text" required placeholder="Ex : S. Bennani" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2.5 text-slate-900 dark:text-slate-100 focus:border-brand-500 outline-none" />
+          <select required id="input-del-person" class="w-full bg-slate-100 text-black p-2"></select>
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Périmètre délégué *</label>
@@ -569,11 +574,7 @@
       { id: 4, service: "Direction", role: "Directeur général", holder: "M. Chraibi", status: "Cumul (Site 2)" }
     ];
 
-    let delegationsData = [
-      { id: 1, person: "Mme K. Alami", scope: "Validation notes & bulletins", date: "2027-06-30", active: true },
-      { id: 2, person: "S. Bennani", scope: "Validations finance (< 10 000 MAD)", date: "2027-06-30", active: true }
-    ];
-
+    let delegationsData=[];
     let validationsData = [
       { id: 1, title: "Achat matériel informatique - Labo", amount: "14 500 MAD", requester: "S. Bennani (Finance)" },
       { id: 2, title: "Validation bulletins trimestriels T1", amount: "Collège & Lycée", requester: "Mme K. Alami (Pédagogie)" },
@@ -669,18 +670,6 @@
       showToast(`Poste « ${role} » ajouté`);
     }
 
-    function handleAddDelegation(e) {
-      e.preventDefault();
-      const person = document.getElementById('input-del-person').value.trim();
-      const scope = document.getElementById('input-del-scope').value;
-      const date = document.getElementById('input-del-date').value;
-      delegationsData.unshift({ id: Date.now(), person, scope, date, active: true });
-      document.getElementById('input-del-person').value = '';
-      renderAll();
-      closeDrawer();
-      showToast(`Délégation activée pour ${person}`);
-    }
-
     function handleAddTask(e) {
       e.preventDefault();
       const title = document.getElementById('input-task-title').value.trim();
@@ -697,12 +686,6 @@
       validationsData = validationsData.filter(v => v.id !== id);
       renderAll();
       showToast(approved ? 'Demande approuvée' : 'Demande refusée');
-    }
-
-    function revokeDelegation(id) {
-      delegationsData = delegationsData.filter(d => d.id !== id);
-      renderAll();
-      showToast('Délégation révoquée');
     }
 
     function renderAll() {
@@ -742,12 +725,12 @@
 
       document.getElementById('delegations-table-body').innerHTML = delegationsData.map(d => `
         <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-          <td class="py-3.5 px-6 font-medium text-slate-900 dark:text-slate-100">${d.person}</td>
-          <td class="py-3.5 px-6 text-slate-600 dark:text-slate-300">${d.scope}</td>
+          <td class="py-3.5 px-6 font-medium text-slate-900 dark:text-slate-100">${escapeCell(d.person)}</td>
+          <td class="py-3.5 px-6 text-slate-600 dark:text-slate-300">${escapeCell(d.scope)}</td>
           <td class="py-3.5 px-6 text-slate-500 dark:text-slate-400">${d.date}</td>
           <td class="py-3.5 px-6"><span class="px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Active</span></td>
           <td class="py-3.5 px-6 text-right">
-            <button onclick="revokeDelegation(${d.id})" class="text-xs text-red-600 dark:text-red-400 hover:underline font-medium">Révoquer</button>
+            <button onclick="revokeDelegation('${d.id}')" class="text-xs text-red-600 dark:text-red-400 hover:underline font-medium">Révoquer</button>
           </td>
         </tr>
       `).join('');
@@ -800,5 +783,5 @@
     renderAll();
     lucide.createIcons();
   </script>
-</body>
+<script src="catalogue.js"></script><script src="owner-access.js"></script></body>
 </html>
