@@ -1,197 +1,892 @@
 <!DOCTYPE html>
-<html lang="fr" class="h-full">
+<html lang="fr" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SMS PRO — Communication</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: { 50:'#eef2ff',100:'#e0e7ff',500:'#6366f1',600:'#4f46e5',700:'#4338ca' },
-            surface: { 50:'#f8fafc',100:'#f1f5f9',800:'#1e293b',900:'#0f172a',950:'#020617' }
-          },
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-          boxShadow: { card: '0 0 0 1px rgba(0,0,0,0.03), 0 2px 8px rgba(0,0,0,0.04)' }
-        }
-      }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <title>SMS PRO — Responsable communication</title>
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; }
-    .sidebar-scroll::-webkit-scrollbar { width: 4px; }
-    .sidebar-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-    .nav-item.active { background: linear-gradient(90deg, rgba(99,102,241,0.12), transparent); border-right: 3px solid #6366f1; }
-    .glass { backdrop-filter: blur(12px); background: rgba(255,255,255,0.8); }
-    .dark .glass { background: rgba(15,23,42,0.8); }
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --sidebar: #ffffff;
+      --surface-2: #f8fafc;
+      --hover: #f1f5f9;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --glass: rgba(255, 255, 255, 0.82);
+      --brand-500: #6366f1;
+      --brand-600: #4f46e5;
+      --brand-700: #4338ca;
+    }
+    html.dark {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --surface: #111827;
+      --sidebar: #0f172a;
+      --surface-2: #0b1120;
+      --hover: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --glass: rgba(15, 23, 42, 0.82);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 3px solid rgba(99, 102, 241, 0.35);
+      outline-offset: 2px;
+    }
+    .hidden { display: none !important; }
+    .icon {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .app { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: 288px;
+      flex: 0 0 288px;
+      height: 100vh;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      background: var(--sidebar);
+      border-right: 1px solid var(--border);
+      transition: width 0.2s ease, flex-basis 0.2s ease, transform 0.2s ease;
+    }
+    body.sidebar-collapsed .sidebar { width: 80px; flex-basis: 80px; }
+    .sidebar-top { min-width: 0; }
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js"></script>
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--brand-600);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+    .brand-text { min-width: 0; }
+    .brand-name { font-size: 16px; font-weight: 700; line-height: 1.2; }
+    .brand-name span { color: var(--brand-500); }
+    .brand-sub {
+      max-width: 190px;
+      margin-top: 2px;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    body.sidebar-collapsed .brand { justify-content: center; padding: 20px 12px; }
+    body.sidebar-collapsed .brand-text,
+    body.sidebar-collapsed .nav-label,
+    body.sidebar-collapsed .nav-code,
+    body.sidebar-collapsed .section-title,
+    body.sidebar-collapsed .user-info { display: none; }
+    .nav-section { padding: 16px 12px 8px; }
+    .nav-section-bordered { margin-top: 8px; border-top: 1px solid var(--border); }
+    .section-title {
+      padding: 0 12px 8px;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .section-title-brand { color: var(--brand-500); }
+    .section-count { float: right; }
+    .nav-list { display: flex; flex-direction: column; gap: 2px; }
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: left;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-item:hover { background: var(--hover); color: var(--text); }
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.16), rgba(79, 70, 229, 0.04));
+      color: var(--brand-600);
+      box-shadow: inset 3px 0 0 var(--brand-500);
+      font-weight: 600;
+    }
+    html.dark .nav-item.active {
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.22), rgba(79, 70, 229, 0.05));
+      color: #a5b4fc;
+    }
+    .nav-code { margin-left: auto; font-size: 10px; opacity: 0.65; }
+    body.sidebar-collapsed .nav-item { justify-content: center; padding: 10px; }
+    body.sidebar-collapsed .nav-section { padding: 16px 8px 8px; }
+    .sidebar-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .user { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--brand-600);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .user-info { min-width: 0; }
+    .user-name { font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .user-status { color: #d97706; font-size: 11px; white-space: nowrap; }
+    body.sidebar-collapsed .sidebar-footer { justify-content: center; padding: 12px; }
+    body.sidebar-collapsed .user { justify-content: center; }
+    .icon-button {
+      width: 36px;
+      height: 36px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--muted);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .icon-button:hover { background: var(--hover); color: var(--text); }
+    .sidebar-footer .icon-button { width: 32px; height: 32px; border: 0; background: transparent; }
+    .sidebar-footer .icon-button:hover { color: #ef4444; background: rgba(239, 68, 68, 0.08); }
+    .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    .topbar {
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 0 24px;
+      background: var(--glass);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .topbar h1 {
+      margin: 0;
+      overflow: hidden;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .topbar p {
+      margin: 2px 0 0;
+      overflow: hidden;
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; flex: none; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-warning { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+    .badge-info { background: #e0e7ff; color: #4338ca; border-color: #c7d2fe; }
+    html.dark .badge-warning { background: rgba(120, 53, 15, 0.4); color: #fcd34d; border-color: #92400e; }
+    html.dark .badge-info { background: rgba(49, 46, 129, 0.4); color: #a5b4fc; border-color: #3730a3; }
+    .theme-sun { display: none; }
+    html.dark .theme-moon { display: none; }
+    html.dark .theme-sun { display: block; }
+    .content {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .page { display: flex; flex-direction: column; gap: 24px; }
+    .hero {
+      padding: 24px;
+      border-radius: 16px;
+      background: linear-gradient(125deg, #4338ca 0%, #5b21b6 50%, #4f46e5 100%);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(67, 56, 202, 0.18);
+    }
+    .hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .hero-text { max-width: 680px; }
+    .hero-eyebrow { margin: 0 0 4px; color: #c7d2fe; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+    .hero h2 { margin: 0 0 4px; font-size: 24px; }
+    .hero p:last-child { margin: 0; color: #e0e7ff; font-size: 14px; line-height: 1.5; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--brand-600); color: #fff; }
+    .btn-primary:hover { background: var(--brand-500); }
+    .btn-light { background: #fff; color: var(--brand-700); }
+    .btn-light:hover { background: #eef2ff; }
+    .alert {
+      padding: 16px;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      background: #fffbeb;
+      color: #92400e;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    html.dark .alert { background: rgba(120, 53, 15, 0.25); border-color: #92400e; color: #fde68a; }
+    .card {
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .card h3 { margin: 0 0 4px; font-size: 14px; }
+    .card-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .meta { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .kpi { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    .kpi:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
+    .kpi-label { margin: 0; color: var(--muted); font-size: 12px; }
+    .kpi-value { margin: 4px 0 0; font-size: 24px; font-weight: 700; }
+    .kpi-icon { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 12px; }
+    .tone-indigo { background: #e0e7ff; color: #4f46e5; }
+    .tone-emerald { background: #d1fae5; color: #059669; }
+    .tone-amber { background: #fef3c7; color: #d97706; }
+    .tone-sky { background: #e0f2fe; color: #0284c7; }
+    html.dark .tone-indigo { background: rgba(49, 46, 129, 0.4); color: #a5b4fc; }
+    html.dark .tone-emerald { background: rgba(6, 78, 59, 0.4); color: #6ee7b7; }
+    html.dark .tone-amber { background: rgba(120, 53, 15, 0.4); color: #fcd34d; }
+    html.dark .tone-sky { background: rgba(7, 89, 133, 0.4); color: #7dd3fc; }
+    .link-button { margin-top: 4px; padding: 0; border: 0; background: none; color: var(--brand-500); font-size: 11px; }
+    .link-button:hover { text-decoration: underline; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      align-items: end;
+      margin: 16px 0;
+      padding: 16px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-2);
+    }
+    .field { min-width: 0; display: flex; flex-direction: column; }
+    .field label { color: var(--muted); font-size: 12px; }
+    .input, .select {
+      width: 100%;
+      margin-top: 4px;
+      padding: 9px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .input-custom { margin-top: 8px; border-color: var(--brand-500); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+    th { padding: 8px 8px 8px 0; border-bottom: 1px solid var(--border); color: var(--muted); font-size: 12px; font-weight: 500; }
+    td { padding: 10px 8px 10px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tbody tr:last-child td { border-bottom: 0; }
+    .status { display: inline-flex; padding: 3px 8px; border-radius: 999px; font-size: 11px; white-space: nowrap; }
+    .status-warning { background: #fef3c7; color: #92400e; }
+    .status-success { background: #d1fae5; color: #047857; }
+    .status-info { background: #e0e7ff; color: #4338ca; }
+    html.dark .status-warning { background: rgba(120, 53, 15, 0.4); color: #fcd34d; }
+    html.dark .status-success { background: rgba(6, 78, 59, 0.4); color: #6ee7b7; }
+    html.dark .status-info { background: rgba(49, 46, 129, 0.4); color: #a5b4fc; }
+    .empty { padding: 24px 0; color: var(--muted); text-align: center; }
+    .survey-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); }
+    .survey-title { font-size: 14px; font-weight: 500; }
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 100;
+      max-width: min(420px, calc(100vw - 40px));
+      padding: 12px 16px;
+      border: 1px solid;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+    }
+    .toast.success { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
+    .toast.error { background: #fef2f2; color: #991b1b; border-color: #fecaca; }
+    html.dark .toast.success { background: #022c22; color: #a7f3d0; border-color: #065f46; }
+    html.dark .toast.error { background: #450a0a; color: #fecaca; border-color: #991b1b; }
+    .sidebar-overlay { display: none; }
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 900px) {
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 288px;
+        flex-basis: 288px;
+        transform: translateX(-100%);
+        box-shadow: 12px 0 30px rgba(15, 23, 42, 0.18);
+      }
+      body.sidebar-open .sidebar { transform: translateX(0); }
+      body.sidebar-collapsed .sidebar { width: 288px; flex-basis: 288px; }
+      body.sidebar-collapsed .brand { justify-content: flex-start; padding: 20px; }
+      body.sidebar-collapsed .brand-text { display: block; }
+      body.sidebar-collapsed .nav-label, body.sidebar-collapsed .nav-code { display: inline; }
+      body.sidebar-collapsed .section-title { display: block; }
+      body.sidebar-collapsed .user-info { display: block; }
+      body.sidebar-collapsed .nav-item { justify-content: flex-start; padding: 10px 12px; }
+      body.sidebar-collapsed .nav-section { padding: 16px 12px 8px; }
+      body.sidebar-collapsed .sidebar-footer { justify-content: space-between; padding: 16px; }
+      .sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 35;
+        border: 0;
+        background: rgba(15, 23, 42, 0.5);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+      body.sidebar-open .sidebar-overlay { opacity: 1; pointer-events: auto; }
+      .topbar { padding: 0 16px; }
+      .content { padding: 16px; }
+      .hide-small { display: none; }
+    }
+    @media (max-width: 600px) {
+      .kpi-grid, .form-grid { grid-template-columns: 1fr; }
+      .topbar-actions .badge-warning { display: none; }
+      .topbar p { display: none; }
+      .hero { padding: 20px; }
+      .hero h2 { font-size: 20px; }
+      .card { padding: 16px; }
+      .survey-row { align-items: flex-start; flex-direction: column; }
+    }
   </style>
 </head>
-<body class="h-full bg-surface-50 dark:bg-surface-950 text-slate-800 dark:text-slate-100 antialiased">
-  <div class="flex h-full">
-    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-white dark:bg-surface-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transition-transform duration-300 lg:translate-x-0 -translate-x-full">
-      <div class="flex items-center gap-3 px-6 py-5 border-b border-slate-100 dark:border-slate-800">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center shadow-lg shadow-brand-500/30">
-          <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/></symbol>
+    <symbol id="i-layout-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-presentation" viewBox="0 0 24 24"><path d="M2 3h20M4 3v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3M8 21l4-5 4 5M12 16v5"/></symbol>
+    <symbol id="i-message-square" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/></symbol>
+    <symbol id="i-bell-ring" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0M2 6c.5-1 1.5-2 3-3M22 6c-.5-1-1.5-2-3-3"/></symbol>
+    <symbol id="i-calendar-days" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></symbol>
+    <symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
+    <symbol id="i-log-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-panel-left" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></symbol>
+  </svg>
+
+  <div class="app">
+    <aside id="sidebar" class="sidebar" aria-label="Navigation principale">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-graduation-cap"></use></svg></div>
+          <div class="brand-text">
+            <div class="brand-name"><span>SMS</span> PRO</div>
+            <div class="brand-sub">École Atlas · /school/communication</div>
+          </div>
         </div>
-        <div>
-          <h1 class="text-lg font-bold text-slate-900 dark:text-white">SMS <span class="text-brand-600">PRO</span></h1>
-          <p class="text-[11px] text-slate-500 font-medium">Gestion scolaire SaaS</p>
+
+        <div class="nav-section">
+          <div class="section-title">Pilotage communication</div>
+          <nav class="nav-list">
+            <button type="button" onclick="switchPage('dashboard')" id="nav-dashboard" class="nav-item active" title="Vue d'ensemble" aria-label="Vue d'ensemble">
+              <svg class="icon" aria-hidden="true"><use href="#i-layout-dashboard"></use></svg><span class="nav-label">Vue d'ensemble</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="nav-section nav-section-bordered">
+          <div class="section-title section-title-brand">Pôle 4 · Communication <span class="section-count">7 / 29</span></div>
+          <nav class="nav-list">
+            <button type="button" onclick="switchPage('prt')" id="nav-prt" class="nav-item" title="Portail parents" aria-label="Portail parents">
+              <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg><span class="nav-label">Portail parents</span><span class="nav-code">COM-PRT</span>
+            </button>
+            <button type="button" onclick="switchPage('spo')" id="nav-spo" class="nav-item" title="Portail élèves" aria-label="Portail élèves">
+              <svg class="icon" aria-hidden="true"><use href="#i-graduation-cap"></use></svg><span class="nav-label">Portail élèves</span><span class="nav-code">COM-SPO</span>
+            </button>
+            <button type="button" onclick="switchPage('tpo')" id="nav-tpo" class="nav-item" title="Portail enseignants" aria-label="Portail enseignants">
+              <svg class="icon" aria-hidden="true"><use href="#i-presentation"></use></svg><span class="nav-label">Portail enseignants</span><span class="nav-code">COM-TPO</span>
+            </button>
+            <button type="button" onclick="switchPage('msg')" id="nav-msg" class="nav-item" title="Messagerie" aria-label="Messagerie">
+              <svg class="icon" aria-hidden="true"><use href="#i-message-square"></use></svg><span class="nav-label">Messagerie</span><span class="nav-code">COM-MSG</span>
+            </button>
+            <button type="button" onclick="switchPage('ntf')" id="nav-ntf" class="nav-item" title="Notifications" aria-label="Notifications">
+              <svg class="icon" aria-hidden="true"><use href="#i-bell-ring"></use></svg><span class="nav-label">Notifications</span><span class="nav-code">COM-NTF</span>
+            </button>
+            <button type="button" onclick="switchPage('cal')" id="nav-cal" class="nav-item" title="Agenda et événements" aria-label="Agenda et événements">
+              <svg class="icon" aria-hidden="true"><use href="#i-calendar-days"></use></svg><span class="nav-label">Agenda & événements</span><span class="nav-code">COM-CAL</span>
+            </button>
+            <button type="button" onclick="switchPage('srv')" id="nav-srv" class="nav-item" title="Enquêtes et sondages" aria-label="Enquêtes et sondages">
+              <svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"></use></svg><span class="nav-label">Enquêtes & sondages</span><span class="nav-code">COM-SRV</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="nav-section nav-section-bordered">
+          <a href="index.html" class="nav-item" title="Tous les rôles" aria-label="Tous les rôles">
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg><span class="nav-label">Tous les rôles (index)</span>
+          </a>
         </div>
       </div>
-      <nav class="flex-1 overflow-y-auto sidebar-scroll px-3 py-4 space-y-1">
-        <p class="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Principal</p>
-        <a href="index.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="layout-dashboard" class="w-4.5 h-4.5"></i> Tableau de bord</a>
-        <p class="px-3 mt-5 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Scolarité</p>
-        <a href="students.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="users" class="w-4.5 h-4.5"></i> Élèves</a>
-        <a href="admissions.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="user-plus" class="w-4.5 h-4.5"></i> Admissions</a>
-        <a href="classes.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="layout-grid" class="w-4.5 h-4.5"></i> Classes & Niveaux</a>
-        <a href="staff.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="graduation-cap" class="w-4.5 h-4.5"></i> Personnel</a>
-        <p class="px-3 mt-5 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Gestion</p>
-        <a href="finance.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="wallet" class="w-4.5 h-4.5"></i> Finance</a>
-        <a href="communication.html" class="nav-item active flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-brand-700 dark:text-brand-300"><i data-lucide="message-square" class="w-4.5 h-4.5"></i> Communication</a>
-        <a href="modules.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="blocks" class="w-4.5 h-4.5"></i> Modules</a>
-        <a href="settings.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="settings" class="w-4.5 h-4.5"></i> Paramètres</a>
-      </nav>
-      <div class="p-4 border-t border-slate-100 dark:border-slate-800">
-        <div class="flex items-center gap-3 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50">
-          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center text-white text-sm font-semibold">AD</div>
-          <div class="flex-1 min-w-0"><p class="text-sm font-semibold truncate">Admin Démo</p><p class="text-[11px] text-slate-500 truncate">Directeur</p></div>
+
+      <div class="sidebar-footer">
+        <div class="user">
+          <div class="avatar">CM</div>
+          <div class="user-info"><div class="user-name">Communication</div><div class="user-status">communication · À confirmer</div></div>
         </div>
+        <button type="button" onclick="notify('Session locale clôturée.')" class="icon-button" title="Déconnexion" aria-label="Déconnexion">
+          <svg class="icon" aria-hidden="true"><use href="#i-log-out"></use></svg>
+        </button>
       </div>
     </aside>
-    <div id="sidebar-overlay" class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden" onclick="toggleSidebar()"></div>
 
-    <div class="flex-1 flex flex-col min-w-0 lg:pl-72">
-      <header class="sticky top-0 z-20 glass border-b border-slate-200/80 dark:border-slate-800">
-        <div class="flex items-center justify-between px-4 sm:px-6 py-3">
-          <div class="flex items-center gap-3">
-            <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="menu" class="w-5 h-5"></i></button>
-            <div>
-              <h2 class="text-lg font-semibold">Communication</h2>
-              <p class="text-xs text-slate-500">Messages · Annonces · Notifications</p>
-            </div>
+    <button type="button" id="sidebar-overlay" class="sidebar-overlay" onclick="closeMobileSidebar()" aria-label="Fermer la navigation"></button>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" onclick="toggleSidebar()" class="icon-button" title="Réduire ou afficher la barre latérale" aria-label="Basculer la barre latérale">
+            <svg class="icon" aria-hidden="true"><use href="#i-panel-left"></use></svg>
+          </button>
+          <div>
+            <h1 id="page-title">Communication — Vue d'ensemble</h1>
+            <p id="page-route">/school/communication · Pôle 4 Communication</p>
           </div>
-          <div class="flex items-center gap-2">
-            <button onclick="toggleTheme()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
-              <i data-lucide="sun" class="w-5 h-5 dark:hidden"></i><i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
-            </button>
-            <button class="inline-flex items-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-xl">
-              <i data-lucide="send" class="w-4 h-4"></i> Nouveau message
-            </button>
-          </div>
+        </div>
+        <div class="topbar-actions">
+          <span class="badge badge-warning">PERMS À CONFIRMER</span>
+          <span class="badge badge-info hide-small">PROD UI · PÔLE 4</span>
+          <button type="button" onclick="toggleTheme()" class="icon-button" title="Changer de thème" aria-label="Changer de thème">
+            <svg class="icon theme-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+            <svg class="icon theme-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          </button>
         </div>
       </header>
 
-      <main class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-          <!-- Compose / Channels -->
-          <div class="bg-white dark:bg-surface-900 rounded-2xl p-5 shadow-card border border-slate-100 dark:border-slate-800">
-            <h3 class="font-semibold mb-4">Canaux</h3>
-            <div class="space-y-2">
-              <button class="w-full flex items-center gap-3 p-3 rounded-xl bg-brand-50 dark:bg-brand-900/20 text-left">
-                <div class="w-9 h-9 rounded-lg bg-brand-100 dark:bg-brand-800/40 flex items-center justify-center"><i data-lucide="users" class="w-4 h-4 text-brand-600"></i></div>
-                <div>
-                  <p class="text-sm font-medium">Parents</p>
-                  <p class="text-[11px] text-slate-500">1 102 destinataires</p>
-                </div>
-              </button>
-              <button class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 text-left">
-                <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center"><i data-lucide="graduation-cap" class="w-4 h-4 text-slate-600"></i></div>
-                <div>
-                  <p class="text-sm font-medium">Enseignants</p>
-                  <p class="text-[11px] text-slate-500">86 destinataires</p>
-                </div>
-              </button>
-              <button class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 text-left">
-                <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center"><i data-lucide="layout-grid" class="w-4 h-4 text-slate-600"></i></div>
-                <div>
-                  <p class="text-sm font-medium">Par classe</p>
-                  <p class="text-[11px] text-slate-500">Sélectionner une classe</p>
-                </div>
-              </button>
-              <button class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800/50 text-left">
-                <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center"><i data-lucide="megaphone" class="w-4 h-4 text-slate-600"></i></div>
-                <div>
-                  <p class="text-sm font-medium">Annonce générale</p>
-                  <p class="text-[11px] text-slate-500">Toute l'école</p>
-                </div>
-              </button>
+      <main class="content">
+        <section id="page-dashboard" class="page">
+          <div class="hero">
+            <div class="hero-inner">
+              <div class="hero-text">
+                <p class="hero-eyebrow">Communication · École Atlas</p>
+                <h2>Centre de communication & portails</h2>
+                <p>7 modules et 29 sous-modules : portails parents, élèves et enseignants, messagerie, notifications multicanales, agenda et enquêtes. Les permissions exactes d'envoi et de publication restent à confirmer.</p>
+              </div>
+              <button type="button" onclick="switchPage('ntf')" class="btn btn-light">+ Nouvelle campagne</button>
             </div>
           </div>
 
-          <!-- Messages list -->
-          <div class="lg:col-span-2 bg-white dark:bg-surface-900 rounded-2xl shadow-card border border-slate-100 dark:border-slate-800 overflow-hidden">
-            <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
-              <h3 class="font-semibold">Messages récents</h3>
-            </div>
-            <div class="divide-y divide-slate-100 dark:divide-slate-800">
-              <div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer">
-                <div class="flex items-start justify-between gap-3">
-                  <div class="flex gap-3">
-                    <div class="w-10 h-10 rounded-full bg-violet-100 dark:bg-violet-900/40 flex items-center justify-center text-violet-700 text-xs font-bold shrink-0">AD</div>
-                    <div>
-                      <p class="text-sm font-medium">Réunion parents d'élèves — 12 janvier</p>
-                      <p class="text-xs text-slate-500 mt-0.5">Envoyé à Tous les parents · Il y a 2 h</p>
-                      <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 line-clamp-1">Chers parents, nous vous invitons à la réunion du 12 janvier à 18h...</p>
-                    </div>
-                  </div>
-                  <span class="text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 px-2 py-0.5 rounded-full shrink-0">Envoyé</span>
-                </div>
-              </div>
-              <div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer">
-                <div class="flex items-start justify-between gap-3">
-                  <div class="flex gap-3">
-                    <div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center text-blue-700 text-xs font-bold shrink-0">VS</div>
-                    <div>
-                      <p class="text-sm font-medium">Absence signalée — Youssef K.</p>
-                      <p class="text-xs text-slate-500 mt-0.5">Vie scolaire → Famille Kabbaj · Il y a 3 h</p>
-                      <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 line-clamp-1">Votre enfant a été signalé absent ce matin. Merci de justifier...</p>
-                    </div>
-                  </div>
-                  <span class="text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 px-2 py-0.5 rounded-full shrink-0">Envoyé</span>
-                </div>
-              </div>
-              <div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer">
-                <div class="flex items-start justify-between gap-3">
-                  <div class="flex gap-3">
-                    <div class="w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center text-amber-700 text-xs font-bold shrink-0">PE</div>
-                    <div>
-                      <p class="text-sm font-medium">Notes de contrôle — Mathématiques 3e B</p>
-                      <p class="text-xs text-slate-500 mt-0.5">Pédagogie → Parents 3e B · Il y a 1 jour</p>
-                      <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 line-clamp-1">Les notes du contrôle de mathématiques sont désormais disponibles...</p>
-                    </div>
-                  </div>
-                  <span class="text-[10px] font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 px-2 py-0.5 rounded-full shrink-0">Envoyé</span>
-                </div>
-              </div>
-              <div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800/40 cursor-pointer">
-                <div class="flex items-start justify-between gap-3">
-                  <div class="flex gap-3">
-                    <div class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 text-xs font-bold shrink-0">DR</div>
-                    <div>
-                      <p class="text-sm font-medium">Brouillon — Calendrier examens semestriels</p>
-                      <p class="text-xs text-slate-500 mt-0.5">Brouillon · Modifié hier</p>
-                    </div>
-                  </div>
-                  <span class="text-[10px] font-semibold bg-slate-200 dark:bg-slate-700 text-slate-600 px-2 py-0.5 rounded-full shrink-0">Brouillon</span>
-                </div>
-              </div>
+          <div class="alert"><strong>Garde-fou spec canonique :</strong> les actions d'envoi multicanal (SMS, e-mail, push) et de publication globale pour le rôle <code>communication</code> sont affichées avec la mention « À confirmer » avant raccordement production RLS.</div>
+
+          <div class="kpi-grid">
+            <article class="card kpi">
+              <div><p class="kpi-label">Conversations actives</p><p class="kpi-value">18</p><button type="button" onclick="switchPage('msg')" class="link-button">COM-MSG →</button></div>
+              <div class="kpi-icon tone-indigo"><svg class="icon" aria-hidden="true"><use href="#i-message-square"></use></svg></div>
+            </article>
+            <article class="card kpi">
+              <div><p class="kpi-label">Notifications envoyées</p><p id="kpi-ntf" class="kpi-value">2</p><button type="button" onclick="switchPage('ntf')" class="link-button">COM-NTF →</button></div>
+              <div class="kpi-icon tone-emerald"><svg class="icon" aria-hidden="true"><use href="#i-bell-ring"></use></svg></div>
+            </article>
+            <article class="card kpi">
+              <div><p class="kpi-label">Événements à venir</p><p id="kpi-cal" class="kpi-value">2</p><button type="button" onclick="switchPage('cal')" class="link-button">COM-CAL →</button></div>
+              <div class="kpi-icon tone-amber"><svg class="icon" aria-hidden="true"><use href="#i-calendar-days"></use></svg></div>
+            </article>
+            <article class="card kpi">
+              <div><p class="kpi-label">Sondages actifs</p><p class="kpi-value">1</p><button type="button" onclick="switchPage('srv')" class="link-button">COM-SRV →</button></div>
+              <div class="kpi-icon tone-sky"><svg class="icon" aria-hidden="true"><use href="#i-clipboard-list"></use></svg></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="page-prt" class="page hidden">
+          <div class="card">
+            <h3>COM-PRT — Portail parents (4 sous-modules)</h3>
+            <p class="meta">COM-PRT-01 Tableau de bord enfants · COM-PRT-02 Suivi scolaire · COM-PRT-03 Factures et paiements · COM-PRT-04 Autorisations parentales</p>
+            <p class="meta" style="margin-top:16px">Taux d'activation parents : <strong style="color:#059669">84,5 %</strong> (608 / 720 familles connectées).</p>
+          </div>
+        </section>
+
+        <section id="page-spo" class="page hidden">
+          <div class="card">
+            <h3>COM-SPO — Portail élèves (4 sous-modules)</h3>
+            <p class="meta">COM-SPO-01 Emploi du temps · COM-SPO-02 Devoirs et ressources · COM-SPO-03 Résultats publiés · COM-SPO-04 Demandes autorisées</p>
+            <p class="meta" style="margin-top:16px">Élèves actifs ce mois-ci : <strong style="color:var(--brand-500)">590</strong>.</p>
+          </div>
+        </section>
+
+        <section id="page-tpo" class="page hidden">
+          <div class="card">
+            <h3>COM-TPO — Portail enseignants (4 sous-modules)</h3>
+            <p class="meta">COM-TPO-01 Classes attribuées · COM-TPO-02 Appel et notes · COM-TPO-03 Devoirs et contenus · COM-TPO-04 Communication autorisée</p>
+            <p class="meta" style="margin-top:16px">Enseignants actifs : <strong style="color:#059669">48 / 50</strong>.</p>
+          </div>
+        </section>
+
+        <section id="page-msg" class="page hidden">
+          <div class="card">
+            <div class="card-header"><h3>COM-MSG — Messagerie (4 sous-modules)</h3><span class="status status-warning">À confirmer</span></div>
+            <p class="meta">COM-MSG-01 Conversations internes · COM-MSG-02 Échanges parents-école · COM-MSG-03 Modération & signalement · COM-MSG-04 Pièces jointes</p>
+            <div class="table-wrap" style="margin-top:16px">
+              <table>
+                <thead><tr><th>Sujet</th><th>Canal</th><th>Statut</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Sortie pédagogique Lycée</strong></td><td>Parents-école</td><td><span class="status status-success">Ouverte</span></td></tr>
+                  <tr><td><strong>Coordination conseil de classe 3AC</strong></td><td>Interne</td><td><span class="status status-info">En cours</span></td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
-        </div>
+        </section>
+
+        <section id="page-ntf" class="page hidden">
+          <div class="card">
+            <div class="card-header">
+              <div><h3>COM-NTF — Notifications multicanales (5 sous-modules)</h3><p class="meta">COM-NTF-01 E-mails · COM-NTF-02 SMS · COM-NTF-03 Push · COM-NTF-04 Préférences & consentements · COM-NTF-05 Journal d'envoi</p></div>
+              <span class="status status-warning">Envoi : À confirmer</span>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="ntf-channel-select">Canal</label>
+                <select id="ntf-channel-select" onchange="toggleCustomInput('ntf-channel-select','ntf-channel-custom')" class="select">
+                  <option value="E-mail transactionnel">E-mail transactionnel</option><option value="SMS">SMS</option><option value="Notification push">Notification push</option><option value="Multi-canal (E-mail + Push)">Multi-canal (E-mail + Push)</option><option value="__custom__">➕ Autre / Personnalisé...</option>
+                </select>
+                <input id="ntf-channel-custom" placeholder="Canal personnalisé" class="input input-custom hidden" />
+              </div>
+              <div class="field">
+                <label for="ntf-aud-select">Audience cible</label>
+                <select id="ntf-aud-select" onchange="toggleCustomInput('ntf-aud-select','ntf-aud-custom')" class="select">
+                  <option value="Tous les parents">Tous les parents</option><option value="Parents Lycée">Parents Lycée</option><option value="Parents Collège">Parents Collège</option><option value="Enseignants">Enseignants</option><option value="Élèves">Élèves</option><option value="__custom__">➕ Autre / Personnalisé...</option>
+                </select>
+                <input id="ntf-aud-custom" placeholder="Audience personnalisée" class="input input-custom hidden" />
+              </div>
+              <div class="field">
+                <label for="ntf-title">Objet du message</label>
+                <input id="ntf-title" placeholder="Ex. Réunion parents-profs" class="input" />
+              </div>
+              <button type="button" onclick="addNotification()" class="btn btn-primary">+ Préparer l'envoi</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Date</th><th>Objet</th><th>Canal</th><th>Audience</th><th>Statut</th></tr></thead>
+                <tbody id="ntf-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-cal" class="page hidden">
+          <div class="card">
+            <h3>COM-CAL — Agenda et événements (4 sous-modules)</h3>
+            <p class="meta">COM-CAL-01 Calendrier scolaire · COM-CAL-02 Réunions parents-enseignants · COM-CAL-03 Sorties & événements · COM-CAL-04 Inscriptions</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="cal-type-select">Type d'événement</label>
+                <select id="cal-type-select" onchange="toggleCustomInput('cal-type-select','cal-type-custom')" class="select">
+                  <option value="Réunion parents-enseignants">Réunion parents-enseignants</option><option value="Sortie pédagogique">Sortie pédagogique</option><option value="Journée portes ouvertes">Journée portes ouvertes</option><option value="Événement sportif / culturel">Événement sportif / culturel</option><option value="__custom__">➕ Autre / Personnalisé...</option>
+                </select>
+                <input id="cal-type-custom" placeholder="Type personnalisé" class="input input-custom hidden" />
+              </div>
+              <div class="field">
+                <label for="cal-title">Titre</label>
+                <input id="cal-title" placeholder="Ex. Remise des bulletins S1" class="input" />
+              </div>
+              <div class="field">
+                <label for="cal-date">Date</label>
+                <input id="cal-date" type="date" class="input" />
+              </div>
+              <button type="button" onclick="addEvent()" class="btn btn-primary">+ Planifier</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Date</th><th>Événement</th><th>Type</th></tr></thead>
+                <tbody id="cal-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="page-srv" class="page hidden">
+          <div class="card">
+            <div class="card-header"><h3>COM-SRV — Enquêtes et sondages (4 sous-modules)</h3><span class="status status-warning">À confirmer</span></div>
+            <p class="meta">COM-SRV-01 Questionnaires · COM-SRV-02 Campagnes & ciblage · COM-SRV-03 Résultats agrégés · COM-SRV-04 Anonymisation</p>
+            <div class="survey-row">
+              <div><div class="survey-title">Satisfaction cantine & transport — T1</div><div class="meta">Anonymisé · 312 réponses reçues</div></div>
+              <span class="status status-success">Actif</span>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   </div>
+
+  <div id="toast" class="toast success hidden" role="status" aria-live="polite"></div>
+
   <script>
-    lucide.createIcons();
-    function toggleTheme(){document.documentElement.classList.toggle('dark');localStorage.setItem('theme',document.documentElement.classList.contains('dark')?'dark':'light');}
-    if(localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}
-    function toggleSidebar(){document.getElementById('sidebar').classList.toggle('-translate-x-full');document.getElementById('sidebar-overlay').classList.toggle('hidden');}
+    const PAGES = {
+      dashboard: ["Communication — Vue d'ensemble", "/school/communication · Pôle 4 Communication"],
+      prt: ["Portail parents", "/school/communication/parents · COM-PRT (4 sous-modules)"],
+      spo: ["Portail élèves", "/school/communication/students · COM-SPO (4 sous-modules)"],
+      tpo: ["Portail enseignants", "/school/communication/teachers · COM-TPO (4 sous-modules)"],
+      msg: ["Messagerie", "/school/communication/messages · COM-MSG (4 sous-modules)"],
+      ntf: ["Notifications multicanales", "/school/communication/notifications · COM-NTF (5 sous-modules)"],
+      cal: ["Agenda & événements", "/school/communication/calendar · COM-CAL (4 sous-modules)"],
+      srv: ["Enquêtes & sondages", "/school/communication/surveys · COM-SRV (4 sous-modules)"]
+    };
+
+    const DEFAULT_NOTIFS = [
+      { date: "2026-12-21", title: "Rappel remise des bulletins S1", channel: "Multi-canal (E-mail + Push)", aud: "Tous les parents", status: "Brouillon" },
+      { date: "2026-12-19", title: "Réunion pédagogique interne", channel: "E-mail transactionnel", aud: "Enseignants", status: "Simulé" }
+    ];
+    const DEFAULT_EVENTS = [
+      { date: "2027-01-12", title: "Réunion parents-enseignants Lycée", type: "Réunion parents-enseignants" },
+      { date: "2027-01-24", title: "Sortie Musée des Sciences (3AC)", type: "Sortie pédagogique" }
+    ];
+
+    function loadList(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : fallback;
+      } catch (error) {
+        return fallback;
+      }
+    }
+    function saveList(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (error) { /* stockage local indisponible */ }
+    }
+    let NOTIFS = loadList("smspro_notifs", DEFAULT_NOTIFS);
+    let EVENTS = loadList("smspro_events", DEFAULT_EVENTS);
+    let toastTimer;
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      })[character]);
+    }
+    function notify(message, type = "success") {
+      const element = document.getElementById("toast");
+      element.textContent = message;
+      element.className = `toast ${type}`;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => element.classList.add("hidden"), 3000);
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      try { localStorage.setItem("smspro_theme", isDark ? "dark" : "light"); } catch (error) { /* stockage local indisponible */ }
+    }
+    function isMobile() { return window.matchMedia("(max-width: 900px)").matches; }
+    function toggleSidebar() {
+      if (isMobile()) document.body.classList.toggle("sidebar-open");
+      else document.body.classList.toggle("sidebar-collapsed");
+    }
+    function closeMobileSidebar() { document.body.classList.remove("sidebar-open"); }
+    function switchPage(key) {
+      if (!PAGES[key]) return;
+      document.querySelectorAll(".page").forEach(page => page.classList.toggle("hidden", page.id !== `page-${key}`));
+      document.querySelectorAll('.nav-item[id^="nav-"]').forEach(item => {
+        const active = item.id === `nav-${key}`;
+        item.classList.toggle("active", active);
+        if (active) item.setAttribute("aria-current", "page");
+        else item.removeAttribute("aria-current");
+      });
+      document.getElementById("page-title").textContent = PAGES[key][0];
+      document.getElementById("page-route").textContent = PAGES[key][1];
+      document.title = `${PAGES[key][0]} — SMS PRO`;
+      closeMobileSidebar();
+    }
+    function toggleCustomInput(selectId, customInputId) {
+      const select = document.getElementById(selectId);
+      const input = document.getElementById(customInputId);
+      const isCustom = select.value === "__custom__";
+      input.classList.toggle("hidden", !isCustom);
+      if (isCustom) input.focus();
+    }
+    function getSelectOrCustom(selectId, customInputId) {
+      const select = document.getElementById(selectId);
+      return select.value === "__custom__" ? document.getElementById(customInputId).value.trim() : select.value;
+    }
+    function renderNotifs() {
+      document.getElementById("kpi-ntf").textContent = NOTIFS.length;
+      document.getElementById("ntf-tbody").innerHTML = NOTIFS.length ? NOTIFS.map(item => `
+        <tr>
+          <td class="meta">${escapeHtml(item.date)}</td>
+          <td><strong>${escapeHtml(item.title)}</strong></td>
+          <td>${escapeHtml(item.channel)}</td>
+          <td>${escapeHtml(item.aud)}</td>
+          <td><span class="status status-warning">${escapeHtml(item.status)}</span></td>
+        </tr>`).join("") : '<tr><td colspan="5" class="empty">Aucune notification préparée.</td></tr>';
+      saveList("smspro_notifs", NOTIFS);
+    }
+    function addNotification() {
+      const channel = getSelectOrCustom("ntf-channel-select", "ntf-channel-custom");
+      const aud = getSelectOrCustom("ntf-aud-select", "ntf-aud-custom");
+      const titleInput = document.getElementById("ntf-title");
+      const title = titleInput.value.trim();
+      if (!channel || !aud || !title) return notify("Canal, audience et objet sont requis.", "error");
+      NOTIFS.unshift({ date: new Date().toISOString().slice(0, 10), title, channel, aud, status: "Brouillon" });
+      titleInput.value = "";
+      renderNotifs();
+      notify(`Campagne « ${title} » enregistrée en brouillon.`);
+    }
+    function renderEvents() {
+      document.getElementById("kpi-cal").textContent = EVENTS.length;
+      document.getElementById("cal-tbody").innerHTML = EVENTS.length ? EVENTS.map(item => `
+        <tr>
+          <td class="meta">${escapeHtml(item.date)}</td>
+          <td><strong>${escapeHtml(item.title)}</strong></td>
+          <td>${escapeHtml(item.type)}</td>
+        </tr>`).join("") : '<tr><td colspan="3" class="empty">Aucun événement planifié.</td></tr>';
+      saveList("smspro_events", EVENTS);
+    }
+    function addEvent() {
+      const type = getSelectOrCustom("cal-type-select", "cal-type-custom");
+      const titleInput = document.getElementById("cal-title");
+      const title = titleInput.value.trim();
+      const date = document.getElementById("cal-date").value || new Date().toISOString().slice(0, 10);
+      if (!type || !title) return notify("Type et titre sont requis.", "error");
+      EVENTS.unshift({ date, title, type });
+      titleInput.value = "";
+      document.getElementById("cal-date").value = "";
+      renderEvents();
+      notify(`Événement « ${title} » planifié.`);
+    }
+
+    try {
+      if (localStorage.getItem("smspro_theme") === "light") document.documentElement.classList.remove("dark");
+    } catch (error) { /* conservation du thème sombre par défaut */ }
+    window.addEventListener("resize", () => { if (!isMobile()) closeMobileSidebar(); });
+    renderNotifs();
+    renderEvents();
   </script>
+<style>
+.nav-search{margin:12px 16px}.nav-search input{width:100%;padding:9px 12px;border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;color:#1e293b;font-size:12px}.dark .nav-search input{background:#0b1120;border-color:#1e293b;color:#f1f5f9}.quick-card{margin-top:24px;padding:20px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04)}.dark .quick-card{background:#111827;border-color:#1e293b}.quick-title{margin:0 0 12px;font-size:14px;font-weight:600}.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.quick-action{display:flex;align-items:center;gap:8px;padding:11px 12px;border:1px solid #e2e8f0;border-radius:9px;background:#f8fafc;color:#1e293b;font-size:12px;text-align:left}.quick-action:hover{border-color:#6366f1;color:#4f46e5}.dark .quick-action{background:#0b1120;border-color:#1e293b;color:#f1f5f9}.dark .quick-action:hover{border-color:#818cf8;color:#a5b4fc}#sidebar.collapsed{width:80px!important;min-width:80px}#sidebar.collapsed .nav-item{font-size:0;justify-content:center;gap:0}#sidebar.collapsed .nav-item span{display:none}#sidebar.collapsed .p-5>div:last-child,#sidebar.collapsed .brand-text,#sidebar.collapsed .nav-search{display:none}#sidebar.collapsed>div:last-child .min-w-0{display:none}@media(max-width:900px){#sidebar.collapsed{width:18rem!important;min-width:18rem}#sidebar.collapsed .nav-item{font-size:13px;justify-content:flex-start;gap:12px}#sidebar.collapsed .nav-item span{display:inline}#sidebar.collapsed .p-5>div:last-child,#sidebar.collapsed .brand-text,#sidebar.collapsed .nav-search{display:block}}@media(max-width:600px){.quick-grid{grid-template-columns:1fr}}
+</style><script>(function(){
+  var sidebar = document.getElementById('sidebar');
+  var legacy = sidebar && sidebar.classList.contains('w-72');
+  if (legacy) {
+    window.toggleSidebar = function() {
+      if (window.matchMedia('(max-width: 900px)').matches) sidebar.classList.toggle('hidden');
+      else sidebar.classList.toggle('collapsed');
+    };
+  }
+  window.toggleTheme = function() {
+    var dark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('smspro_theme', dark ? 'dark' : 'light'); } catch (e) {}
+    if (window.lucide) window.lucide.createIcons();
+  };
+  if (!sidebar) return;
+  if (!document.getElementById('nav-search')) {
+    var search = document.createElement('div'); search.id = 'nav-search'; search.className = 'nav-search';
+    var input = document.createElement('input'); input.type = 'search'; input.placeholder = 'Rechercher un module…'; input.setAttribute('aria-label','Rechercher un module');
+    search.appendChild(input);
+    var brand = sidebar.querySelector('.brand') || sidebar.querySelector('.p-5');
+    if (brand && brand.parentNode) brand.parentNode.insertBefore(search, brand.nextSibling); else sidebar.insertBefore(search, sidebar.firstChild);
+    input.addEventListener('input', function() {
+      var query = input.value.trim().toLowerCase();
+      sidebar.querySelectorAll('nav button').forEach(function(button) { button.style.display = button.textContent.toLowerCase().indexOf(query) >= 0 ? '' : 'none'; });
+    });
+  }
+  var dashboard = document.getElementById('page-dashboard');
+  if (dashboard && !document.getElementById('quick-actions')) {
+    var buttons = Array.from(sidebar.querySelectorAll('nav button')).filter(function(button) { return button.id !== 'nav-dashboard'; });
+    if (buttons.length) {
+      var card = document.createElement('div'); card.id = 'quick-actions'; card.className = 'quick-card';
+      var title = document.createElement('h3'); title.className = 'quick-title'; title.textContent = 'Actions rapides';
+      var grid = document.createElement('div'); grid.className = 'quick-grid';
+      buttons.slice(0,4).forEach(function(button) {
+        var label = '';
+        var navLabel = button.querySelector('.nav-label');
+        if (navLabel) label = navLabel.textContent.trim();
+        else { var clone = button.cloneNode(true); clone.querySelectorAll('span,i,svg').forEach(function(el) { el.remove(); }); label = clone.textContent.trim(); }
+        var action = document.createElement('button'); action.type = 'button'; action.className = 'quick-action'; action.textContent = label || button.id;
+        action.addEventListener('click', function() { window.switchPage(button.id.replace('nav-','')); });
+        grid.appendChild(action);
+      });
+      card.appendChild(title); card.appendChild(grid); dashboard.appendChild(card);
+    }
+  }
+})();
+
+</script>
 </body>
 </html>

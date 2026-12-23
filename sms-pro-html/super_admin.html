@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMS PRO — Console Super Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="supabase-client.js"></script>
+  <style>
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .hero-gradient { background: linear-gradient(125deg, #4338ca 0%, #5b21b6 48%, #4f46e5 100%); }
+    .nav-active {
+      background-color: rgba(79, 70, 229, 0.10);
+      color: #4f46e5;
+      border-right: 3px solid #4f46e5;
+      font-weight: 600;
+    }
+    .dark .nav-active {
+      background-color: rgba(99, 102, 241, 0.18);
+      color: #a5b4fc;
+      border-right: 3px solid #6366f1;
+    }
+    .stat-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .stat-card:hover { transform: translateY(-3px); }
+  </style>
+</head>
+<body class="bg-[#f4f6fb] dark:bg-[#0b1020] text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl text-sm font-medium shadow-xl border"></div>
+
+  <!-- ÉCRAN DE CONNEXION -->
+  <div id="login-view" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-2xl p-8 w-full max-w-md shadow-xl">
+      <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-md">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21.5a12.083 12.083 0 01-6.16-10.922L12 14z"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg font-bold tracking-tight"><span class="text-indigo-600 dark:text-indigo-400">SMS</span> PRO</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Administration SaaS</p>
+          </div>
+        </div>
+        <button onclick="toggleTheme()" title="Changer le thème"
+          class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <span class="dark:hidden">🌙</span>
+          <span class="hidden dark:inline">☀️</span>
+        </button>
+      </div>
+
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">Connectez-vous à la console Super Admin.</p>
+      <div id="login-error" class="hidden bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-200 text-sm rounded-lg p-3 mb-4"></div>
+
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Email</label>
+          <input id="login-email" type="email" value="aroulasi366@gmail.com" required
+            class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Mot de passe</label>
+          <input id="login-password" type="password" required placeholder="••••••••"
+            class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <button type="submit"
+          class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 rounded-lg text-sm transition shadow-sm">
+          Se connecter
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- APPLICATION PRINCIPALE -->
+  <div id="app-view" class="hidden min-h-screen flex">
+
+    <!-- SIDEBAR -->
+    <aside class="w-72 shrink-0 bg-white dark:bg-[#0f1629] border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between sticky top-0 h-screen overflow-y-auto">
+      <div>
+        <div class="p-5 flex items-center gap-3 border-b border-slate-100 dark:border-slate-800/80">
+          <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-md shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21.5a12.083 12.083 0 01-6.16-10.922L12 14z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-bold text-base leading-tight"><span class="text-indigo-600 dark:text-indigo-400">SMS</span> PRO</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Administration SaaS</div>
+          </div>
+        </div>
+
+        <div class="px-3 pt-4 pb-2">
+          <div class="px-3 text-[10px] font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase mb-2">INT1 · Plateforme</div>
+          <nav class="space-y-0.5 text-[13px]">
+            <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn nav-active w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left transition"><span class="w-4 h-4">▦</span> Tableau de bord</button>
+            <button onclick="switchTab('prospects')" id="nav-prospects" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><span class="w-4 h-4">👤</span> Prospects</button>
+            <button onclick="switchTab('clients')" id="nav-clients" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><span class="w-4 h-4">💼</span> Clients</button>
+            <button onclick="switchTab('modules')" id="nav-modules" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><span class="w-4 h-4">⊞</span> Offres & modules</button>
+            <button onclick="switchTab('agreements')" id="nav-agreements" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><span class="w-4 h-4">📄</span> Accords commerciaux</button>
+            <button onclick="switchTab('subscriptions')" id="nav-subscriptions" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><span class="w-4 h-4">⇄</span> Abonnements</button>
+            <button onclick="switchTab('billing')" id="nav-billing" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><span class="w-4 h-4">▤</span> Facturation SaaS</button>
+            <button onclick="switchTab('groups')" id="nav-groups" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><span class="w-4 h-4">⌘</span> Groupes scolaires</button>
+            <button onclick="switchTab('support')" id="nav-support" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><span class="w-4 h-4">◎</span> Support</button>
+            <button onclick="switchTab('audit')" id="nav-audit" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><span class="w-4 h-4">⛨</span> Audit & sécurité</button>
+            <button onclick="switchTab('settings')" id="nav-settings" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><span class="w-4 h-4">⚙</span> Paramètres plateforme</button>
+          </nav>
+        </div>
+
+        <div class="px-3 pt-3 pb-2 border-t border-slate-100 dark:border-slate-800/80 mt-2">
+          <div class="px-3 text-[10px] font-bold tracking-wider text-slate-400 dark:text-slate-500 uppercase mb-2">INT2 · Établissements</div>
+          <nav class="space-y-0.5 text-[13px]">
+            <button onclick="switchTab('schools')" id="nav-schools" class="nav-btn w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><span class="w-4 h-4">◫</span> Établissements</button>
+          </nav>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0">SA</div>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold truncate">Admin plateforme</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Super Admin · SaaS</div>
+          </div>
+        </div>
+        <button onclick="logout()" title="Déconnexion" class="p-2 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h5a2 2 0 012 2v1"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- CONTENU PRINCIPAL -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-16 bg-white dark:bg-[#0f1629] border-b border-slate-200 dark:border-slate-800 px-6 flex items-center justify-between sticky top-0 z-30">
+        <div>
+          <h2 id="page-title" class="text-base font-bold leading-tight">Console plateforme</h2>
+          <p id="page-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400">INT1 · /platform</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800">DÉMONSTRATION</span>
+          <button onclick="toggleTheme()" title="Basculer Clair / Sombre" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm transition">
+            <span class="dark:hidden">🌙</span>
+            <span class="hidden dark:inline">☀️</span>
+          </button>
+          <div class="w-8 h-8 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center">SA</div>
+        </div>
+      </header>
+
+      <main class="p-6 max-w-7xl w-full mx-auto space-y-6">
+        <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs text-slate-600 dark:text-slate-300">
+            <strong class="text-slate-900 dark:text-white">Séparation claire :</strong>
+            INT1 gère l'activité commerciale SaaS. INT2 crée et administre le cycle de vie des établissements.
+          </p>
+          <div class="flex gap-2">
+            <button onclick="switchTab('dashboard')" class="px-3 py-1 rounded-full text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-indigo-500 transition">INT1 · /platform</button>
+            <button onclick="switchTab('schools')" class="px-3 py-1 rounded-full text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-indigo-500 transition">INT2 · /platform/schools</button>
+          </div>
+        </div>
+
+        <!-- 1. TABLEAU DE BORD -->
+        <section id="panel-dashboard" class="space-y-6">
+          <div class="hero-gradient rounded-2xl p-7 text-white relative overflow-hidden shadow-lg">
+            <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-white/10 blur-sm"></div>
+            <div class="absolute right-24 -bottom-16 w-44 h-44 rounded-full bg-white/10"></div>
+            <div class="relative z-10 max-w-xl">
+              <p class="text-xs uppercase tracking-wider text-indigo-200 font-semibold mb-1">Console opérateur plateforme</p>
+              <h1 class="text-2xl md:text-3xl font-bold mb-2">Pilotage de SMS PRO</h1>
+              <p class="text-sm text-indigo-100/90 mb-5">Suivez les prospects, les offres, les abonnements, les factures SaaS et les groupes scolaires depuis un seul espace.</p>
+              <div class="flex flex-wrap gap-3">
+                <button onclick="switchTab('prospects')" class="bg-white text-indigo-700 hover:bg-indigo-50 font-semibold px-4 py-2 rounded-lg text-sm shadow-sm transition">Ajouter un prospect</button>
+                <button onclick="switchTab('schools')" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white font-medium px-4 py-2 rounded-lg text-sm transition">Voir les établissements</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex items-start justify-between shadow-sm">
+              <div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Établissements actifs</p>
+                <p id="kpi-schools-active" class="text-2xl font-bold mt-1">0</p>
+                <button onclick="switchTab('schools')" class="text-[11px] text-indigo-600 dark:text-indigo-400 mt-2 hover:underline">Ouvrir la liste INT2 →</button>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-lg">◫</div>
+            </div>
+            <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex items-start justify-between shadow-sm">
+              <div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Essais en cours</p>
+                <p id="kpi-trials" class="text-2xl font-bold mt-1">2</p>
+                <button onclick="switchTab('subscriptions')" class="text-[11px] text-indigo-600 dark:text-indigo-400 mt-2 hover:underline">Abonnements SaaS →</button>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-lg">◷</div>
+            </div>
+            <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex items-start justify-between shadow-sm">
+              <div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Encaissements SaaS</p>
+                <p class="text-2xl font-bold mt-1">126 500 MAD</p>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400 block mt-2">Montants de démonstration</span>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-lg">▤</div>
+            </div>
+            <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex items-start justify-between shadow-sm">
+              <div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Tickets ouverts</p>
+                <p id="kpi-tickets" class="text-2xl font-bold mt-1">3</p>
+                <button onclick="switchTab('support')" class="text-[11px] text-indigo-600 dark:text-indigo-400 mt-2 hover:underline">Consulter le support →</button>
+              </div>
+              <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-300 flex items-center justify-center text-lg">◎</div>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3 shadow-sm">
+              <div>
+                <h3 class="font-semibold text-sm">À traiter</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Raccourcis vers les prochaines actions plateforme</p>
+              </div>
+              <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                <div class="py-3 flex items-center justify-between gap-4">
+                  <div>
+                    <div class="text-sm font-medium">Nouveaux prospects</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Qualifier puis convertir en brouillon d'établissement</div>
+                  </div>
+                  <button onclick="switchTab('prospects')" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">Ouvrir →</button>
+                </div>
+                <div class="py-3 flex items-center justify-between gap-4">
+                  <div>
+                    <div class="text-sm font-medium">Accords en attente</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Valider les conditions commerciales et les tarifs SaaS</div>
+                  </div>
+                  <button onclick="switchTab('agreements')" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">Ouvrir →</button>
+                </div>
+                <div class="py-3 flex items-center justify-between gap-4">
+                  <div>
+                    <div class="text-sm font-medium">Pilotage technique & modules</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400">Activer ou désactiver les modules par école (Supabase)</div>
+                  </div>
+                  <button onclick="switchTab('schools')" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline shrink-0">Ouvrir →</button>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+              <h3 class="font-semibold text-sm">Activité récente</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">Exemples visuels & dernières traces d'audit</p>
+              <div id="recent-activity" class="space-y-3 text-xs"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. PROSPECTS -->
+        <section id="panel-prospects" class="hidden space-y-4">
+          <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+              <div>
+                <h3 class="font-semibold text-sm">Pipeline Prospects</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Qualification commerciale avant conversion en établissement INT2</p>
+              </div>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">Données de démonstration</span>
+            </div>
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                <tr><th class="py-2">Établissement</th><th>Ville</th><th>Contact</th><th>Statut</th><th>Offre visée</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr><td class="py-2.5 font-medium">École Atlas</td><td>Casablanca</td><td>M. Benali</td><td><span class="px-2 py-0.5 rounded-full text-xs bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">Qualifié</span></td><td>Pro + Transport</td></tr>
+                <tr><td class="py-2.5 font-medium">Groupe Al Amal</td><td>Rabat</td><td>Mme Tazi</td><td><span class="px-2 py-0.5 rounded-full text-xs bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">En négociation</span></td><td>Enterprise</td></tr>
+                <tr><td class="py-2.5 font-medium">Institution Les Oliviers</td><td>Marrakech</td><td>M. El Fassi</td><td><span class="px-2 py-0.5 rounded-full text-xs bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">Nouveau</span></td><td>Essentiel</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. CLIENTS -->
+        <section id="panel-clients" class="hidden space-y-4">
+          <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+            <h3 class="font-semibold text-sm mb-1">Clients SaaS</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Groupes scolaires et écoles indépendantes sous contrat actif.</p>
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                <tr><th class="py-2">Client</th><th>Type</th><th>Écoles</th><th>MRR estimé</th><th>Statut</th></tr>
+              </thead>
+              <tbody id="clients-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 4. OFFRES & MODULES -->
+        <section id="panel-modules" class="hidden space-y-6">
+          <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <h3 class="font-semibold text-sm">Catalogue complet des modules SMS PRO</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Tous les modules classés par domaine — activables par école depuis <strong>INT2 · Établissements</strong>.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="modules-count-badge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300"></span>
+              <button onclick="switchTab('schools')" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 transition">Gérer par école →</button>
+            </div>
+          </div>
+          <div id="modules-catalog-grid" class="space-y-6"></div>
+        </section>
+
+        <!-- 5. ACCORDS COMMERCIAUX -->
+        <section id="panel-agreements" class="hidden space-y-4">
+          <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+            <h3 class="font-semibold text-sm mb-1">Accords commerciaux</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Devis validés, remises groupe et conditions particulières.</p>
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                <tr><th class="py-2">Réf.</th><th>Client</th><th>Remise</th><th>Validité</th><th>Statut</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr><td class="py-2.5 font-medium">ACC-2026-014</td><td>Groupe Al Amal</td><td>-15% (Multi-sites)</td><td>31/12/2027</td><td><span class="px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Validé</span></td></tr>
+                <tr><td class="py-2.5 font-medium">ACC-2026-015</td><td>École Atlas</td><td>-5% (Annuel)</td><td>30/06/2027</td><td><span class="px-2 py-0.5 rounded-full text-xs bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">En attente</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. ABONNEMENTS -->
+        <section id="panel-subscriptions" class="hidden space-y-4">
+          <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+            <h3 class="font-semibold text-sm mb-1">Abonnements SaaS</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Suivi des essais en cours, renouvellements et périodes de grâce (14 jours).</p>
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                <tr><th class="py-2">Organisation</th><th>Offre</th><th>Cycle</th><th>Échéance</th><th>Statut</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr><td class="py-2.5 font-medium">Groupe Test Alpha</td><td>Enterprise</td><td>Annuel</td><td>21/12/2027</td><td><span class="px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Actif</span></td></tr>
+                <tr><td class="py-2.5 font-medium">École Atlas</td><td>Pro</td><td>Mensuel</td><td>05/01/2027</td><td><span class="px-2 py-0.5 rounded-full text-xs bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">Essai 14j</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 7. FACTURATION SAAS -->
+        <section id="panel-billing" class="hidden space-y-4">
+          <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+            <h3 class="font-semibold text-sm mb-1">Facturation SaaS</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Factures émises et encaissements plateforme (données de démonstration).</p>
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                <tr><th class="py-2">N° Facture</th><th>Client</th><th>Montant</th><th>Date</th><th>Statut</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                <tr><td class="py-2.5 font-medium">FAC-2026-101</td><td>Groupe Al Amal</td><td>72 000 MAD</td><td>01/12/2026</td><td><span class="px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Payée</span></td></tr>
+                <tr><td class="py-2.5 font-medium">FAC-2026-102</td><td>Groupe Test Alpha</td><td>54 500 MAD</td><td>15/12/2026</td><td><span class="px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Payée</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 8. GROUPES SCOLAIRES -->
+        <section id="panel-groups" class="hidden space-y-6">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3 shadow-sm">
+              <h3 class="font-semibold text-sm text-indigo-600 dark:text-indigo-400">Créer un groupe scolaire</h3>
+              <input id="org-name" placeholder="Nom (ex. Groupe Horizon)" class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm" />
+              <input id="org-code" placeholder="Code unique (ex. GRP-HORIZON)" class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm" />
+              <button onclick="createOrg()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm font-medium w-full transition">Créer le groupe</button>
+            </div>
+            <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-3 shadow-sm">
+              <h3 class="font-semibold text-sm text-emerald-600 dark:text-emerald-400">Nommer un group_owner</h3>
+              <select id="go-org-id" class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm"></select>
+              <input id="go-email" type="email" placeholder="Email existant dans Supabase Auth" class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm" />
+              <button onclick="assignGroupOwner()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm font-medium w-full transition">Nommer group_owner</button>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 overflow-x-auto shadow-sm">
+            <h3 class="font-semibold text-sm mb-3">Groupes enregistrés</h3>
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                <tr><th class="py-2">Nom</th><th>Code</th><th>Statut</th><th>Créé le</th></tr>
+              </thead>
+              <tbody id="orgs-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 9. SUPPORT -->
+        <section id="panel-support" class="hidden space-y-6">
+          <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 grid md:grid-cols-4 gap-3 items-end shadow-sm">
+            <div>
+              <label class="text-xs text-slate-500 dark:text-slate-400">École</label>
+              <select id="sup-school-id" class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1"></select>
+            </div>
+            <div>
+              <label class="text-xs text-slate-500 dark:text-slate-400">Réf. ticket</label>
+              <input id="sup-ticket" placeholder="TCK-002" class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-500 dark:text-slate-400">Motif</label>
+              <input id="sup-reason" placeholder="Diagnostic écran notes" class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1" />
+            </div>
+            <button onclick="startSupport()" class="bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition">Ouvrir session (30 min)</button>
+          </div>
+          <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 overflow-x-auto shadow-sm">
+            <h3 class="font-semibold text-sm mb-3">Sessions support récentes</h3>
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                <tr><th class="py-2">Ticket</th><th>Motif</th><th>Lecture seule</th><th>Modules masqués</th><th>Expire le</th></tr>
+              </thead>
+              <tbody id="support-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 10. AUDIT & SÉCURITÉ -->
+        <section id="panel-audit" class="hidden">
+          <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 overflow-x-auto shadow-sm">
+            <h3 class="font-semibold text-sm mb-3">Journal d'audit (50 dernières actions)</h3>
+            <table class="w-full text-xs text-left">
+              <thead class="text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                <tr><th class="py-2">Date</th><th>Scope</th><th>Action</th><th>Cible</th><th>Motif</th><th>Détails</th></tr>
+              </thead>
+              <tbody id="audit-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 11. PARAMÈTRES PLATEFORME -->
+        <section id="panel-settings" class="hidden space-y-4">
+          <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-4">
+            <h3 class="font-semibold text-sm">Paramètres plateforme</h3>
+            <div class="grid md:grid-cols-2 gap-4 text-sm">
+              <div><label class="text-xs text-slate-500 dark:text-slate-400">Nom de la plateforme</label><input value="SMS PRO" class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 mt-1" /></div>
+              <div><label class="text-xs text-slate-500 dark:text-slate-400">Devise par défaut</label><input value="MAD" class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 mt-1" /></div>
+              <div><label class="text-xs text-slate-500 dark:text-slate-400">Durée période de grâce (jours)</label><input type="number" value="14" class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 mt-1" /></div>
+              <div><label class="text-xs text-slate-500 dark:text-slate-400">Durée max session support (minutes)</label><input type="number" value="30" class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 mt-1" /></div>
+            </div>
+            <button onclick="notify('Paramètres enregistrés (local).')" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition">Enregistrer</button>
+          </div>
+        </section>
+
+        <!-- INT2 : ÉTABLISSEMENTS -->
+        <section id="panel-schools" class="hidden space-y-6">
+          <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 grid md:grid-cols-5 gap-3 items-end shadow-sm">
+            <div><label class="text-xs text-slate-500 dark:text-slate-400">Nom de l'école</label><input id="sch-name" placeholder="École Atlas" class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1" /></div>
+            <div><label class="text-xs text-slate-500 dark:text-slate-400">Code unique</label><input id="sch-code" placeholder="SCH-ATLAS-2" class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1" /></div>
+            <div><label class="text-xs text-slate-500 dark:text-slate-400">Ville</label><input id="sch-city" placeholder="Casablanca" class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1" /></div>
+            <div><label class="text-xs text-slate-500 dark:text-slate-400">Groupe (optionnel)</label><select id="sch-org-id" class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1"></select></div>
+            <button onclick="createSchool()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition">+ Créer l'école</button>
+          </div>
+          <div id="schools-list" class="space-y-4"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function initTheme() {
+      const saved = localStorage.getItem('smspro_theme');
+      if (saved === 'light') document.documentElement.classList.remove('dark');
+      else document.documentElement.classList.add('dark');
+    })();
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('smspro_theme', isDark ? 'dark' : 'light');
+    }
+
+    const SUPABASE_URL = window.ENV?.SUPABASE_URL || '';
+    const SUPABASE_ANON_KEY = window.ENV?.SUPABASE_ANON_KEY || '';
+    const sb = (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY)
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : (window.SMS?.client || null);
+
+    const MODULES_CATALOG = [
+      { code: 'ACA-STU', label: 'Élèves & Inscriptions', cat: 'Académique & Vie scolaire', desc: 'Dossiers élèves, réinscriptions et tuteurs' },
+      { code: 'ACA-CLS', label: 'Classes & Niveaux', cat: 'Académique & Vie scolaire', desc: 'Cycles, filières, groupes et capacités' },
+      { code: 'ACA-GRD', label: 'Notes & Bulletins', cat: 'Académique & Vie scolaire', desc: 'Saisie des notes, moyennes et bulletins PDF' },
+      { code: 'ACA-TTB', label: 'Emploi du temps', cat: 'Académique & Vie scolaire', desc: 'Plannings classes, salles et professeurs' },
+      { code: 'ACA-ATT', label: 'Présences & Absences', cat: 'Académique & Vie scolaire', desc: 'Appel, retards, justificatifs et discipline' },
+      { code: 'ACA-HWK', label: 'Cahier de texte', cat: 'Académique & Vie scolaire', desc: 'Cours, devoirs et suivi pédagogique' },
+      { code: 'ACA-EXM', label: 'Examens & Concours', cat: 'Académique & Vie scolaire', desc: 'Calendriers, convocations et délibérations' },
+      { code: 'FIN-FEE', label: 'Frais de scolarité', cat: 'Finance & Facturation école', desc: 'Grilles tarifaires, remises et bourses' },
+      { code: 'FIN-INV', label: 'Facturation & Reçus', cat: 'Finance & Facturation école', desc: 'Génération factures, reçus et avoirs' },
+      { code: 'FIN-PAY', label: 'Paiements & Relances', cat: 'Finance & Facturation école', desc: 'Encaissements, échéanciers et impayés' },
+      { code: 'FIN-ACC', label: 'Comptabilité & Caisse', cat: 'Finance & Facturation école', desc: 'Journaux, dépenses et rapprochements' },
+      { code: 'LOG-TRN', label: 'Transport', cat: 'Logistique & Services', desc: 'Circuits, bus et ramassage' },
+      { code: 'LOG-CNT', label: 'Cantine', cat: 'Logistique & Services', desc: 'Repas, abonnements et menus' },
+      { code: 'LOG-LIB', label: 'Bibliothèque', cat: 'Logistique & Services', desc: 'Ouvrages et prêts élèves' },
+      { code: 'LOG-HLT', label: 'Infirmerie', cat: 'Logistique & Services', desc: 'Dossiers santé (masqué en support)' },
+      { code: 'LOG-DOR', label: 'Internat & Dortoirs', cat: 'Logistique & Services', desc: 'Chambres, lits et présence internat' },
+      { code: 'HR-STF',  label: 'Personnel & Enseignants', cat: 'RH & Administration', desc: 'Contrats, matières et dossiers RH' },
+      { code: 'HR-PAYR', label: 'Paie RH', cat: 'RH & Administration', desc: 'Salaires personnel (masqué en support)' },
+      { code: 'HR-LVE',  label: 'Congés & Pointage', cat: 'RH & Administration', desc: 'Demandes d’absence et horaires' },
+      { code: 'ADM-DOC', label: 'Gestion documentaire', cat: 'RH & Administration', desc: 'Certificats, attestations et archives' },
+      { code: 'COM-SMS', label: 'Communication SMS', cat: 'Communication & Portails', desc: 'Notifications et alertes parents' },
+      { code: 'COM-MSG', label: 'Messagerie & Annonces', cat: 'Communication & Portails', desc: 'Circulaires, emails et discussions' },
+      { code: 'PRT-PAR', label: 'Portail Parents', cat: 'Communication & Portails', desc: 'Suivi notes, absences et paiements' },
+      { code: 'PRT-STU', label: 'Portail Élèves', cat: 'Communication & Portails', desc: 'Emploi du temps, devoirs et résultats' },
+      { code: 'PRT-TCH', label: 'Portail Enseignants', cat: 'Communication & Portails', desc: 'Appel, notes et cahier de texte' },
+      { code: 'BI-RPT',  label: 'Analytique & Rapports', cat: 'Pilotage & Sécurité', desc: 'Tableaux de bord et exports Excel/PDF' },
+      { code: 'SYS-GRP', label: 'Multi-sites / Groupes', cat: 'Pilotage & Sécurité', desc: 'Consolidation et pilotage groupe' },
+      { code: 'SYS-AUD', label: 'Audit & Sécurité', cat: 'Pilotage & Sécurité', desc: 'Traçabilité des actions et accès' },
+      { code: 'SYS-API', label: 'API & Intégrations', cat: 'Pilotage & Sécurité', desc: 'Webhooks, paiements et connecteurs' }
+    ];
+
+    const TAB_META = {
+      dashboard:     { title: 'Console plateforme', subtitle: 'INT1 · /platform' },
+      prospects:     { title: 'Prospects', subtitle: 'INT1 · /platform/prospects' },
+      clients:       { title: 'Clients', subtitle: 'INT1 · /platform/clients' },
+      modules:       { title: 'Offres & modules', subtitle: 'INT1 · /platform/modules' },
+      agreements:    { title: 'Accords commerciaux', subtitle: 'INT1 · /platform/agreements' },
+      subscriptions: { title: 'Abonnements', subtitle: 'INT1 · /platform/subscriptions' },
+      billing:       { title: 'Facturation SaaS', subtitle: 'INT1 · /platform/billing' },
+      groups:        { title: 'Groupes scolaires', subtitle: 'INT1 · /platform/groups' },
+      support:       { title: 'Support', subtitle: 'INT1 · /platform/support' },
+      audit:         { title: 'Audit & sécurité', subtitle: 'INT1 · /platform/audit' },
+      settings:      { title: 'Paramètres plateforme', subtitle: 'INT1 · /platform/settings' },
+      schools:       { title: 'Établissements', subtitle: 'INT2 · /platform/schools' }
+    };
+
+    let orgsCache = [];
+    let schoolsCache = [];
+
+    function notify(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl text-sm font-medium shadow-xl border ${
+        isError
+          ? 'bg-red-50 text-red-800 border-red-200 dark:bg-red-950 dark:text-red-100 dark:border-red-800'
+          : 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950 dark:text-emerald-100 dark:border-emerald-800'
+      }`;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 4000);
+    }
+
+    function switchTab(name) {
+      Object.keys(TAB_META).forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const nav = document.getElementById(`nav-${t}`);
+        if (panel) panel.classList.toggle('hidden', t !== name);
+        if (nav) nav.classList.toggle('nav-active', t === name);
+      });
+      document.getElementById('page-title').textContent = TAB_META[name].title;
+      document.getElementById('page-subtitle').textContent = TAB_META[name].subtitle;
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('login-error');
+      errBox.classList.add('hidden');
+      if (!sb) {
+        errBox.textContent = 'Supabase non initialisé. Vérifiez config.js et supabase-client.js.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        errBox.textContent = error.message;
+        errBox.classList.remove('hidden');
+        return;
+      }
+      await initApp(data.user);
+    });
+
+    async function logout() {
+      if (sb) await sb.auth.signOut();
+      document.getElementById('app-view').classList.add('hidden');
+      document.getElementById('login-view').classList.remove('hidden');
+    }
+
+    async function initApp() {
+      const { data: isSA, error } = await sb.rpc('is_super_admin');
+      if (error || !isSA) {
+        notify('Ce compte n’a pas le rôle super_admin actif.', true);
+        await sb.auth.signOut();
+        return;
+      }
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('app-view').classList.remove('hidden');
+      renderModulesCatalog();
+      renderRecentActivity();
+      await loadAll();
+    }
+
+    function renderModulesCatalog() {
+      document.getElementById('modules-count-badge').textContent = `${MODULES_CATALOG.length} modules disponibles`;
+      const cats = [...new Set(MODULES_CATALOG.map(m => m.cat))];
+      document.getElementById('modules-catalog-grid').innerHTML = cats.map(cat => {
+        const items = MODULES_CATALOG.filter(m => m.cat === cat);
+        return `
+          <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-3">${cat} (${items.length})</h4>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${items.map(m => `
+                <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0b1020]">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="font-semibold text-sm">${m.label}</span>
+                    <code class="text-[10px] px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-300 shrink-0">${m.code}</code>
+                  </div>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">${m.desc}</p>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function loadAll() {
+      await Promise.all([loadOrgs(), loadSchools(), loadSupport(), loadAudit()]);
+    }
+
+    async function loadOrgs() {
+      const { data, error } = await sb.from('organizations').select('*').order('created_at', { ascending: false });
+      if (error) return notify(error.message, true);
+      orgsCache = data || [];
+
+      const orgsTbody = document.getElementById('orgs-tbody');
+      if (orgsTbody) {
+        orgsTbody.innerHTML = orgsCache.map(o => `
+          <tr>
+            <td class="py-2.5 font-medium">${o.name}</td>
+            <td class="text-slate-500 dark:text-slate-400">${o.code}</td>
+            <td><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 text-xs font-medium">${o.status}</span></td>
+            <td class="text-slate-500 dark:text-slate-400 text-xs">${new Date(o.created_at).toLocaleString()}</td>
+          </tr>`).join('') || '<tr><td colspan="4" class="py-4 text-slate-500">Aucun groupe</td></tr>';
+      }
+
+      document.getElementById('clients-tbody').innerHTML = orgsCache.map(o => `
+        <tr>
+          <td class="py-2.5 font-medium">${o.name}</td>
+          <td>Groupe scolaire</td>
+          <td>—</td>
+          <td>Sur devis</td>
+          <td><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 text-xs">${o.status}</span></td>
+        </tr>`).join('') || '<tr><td colspan="5" class="py-4 text-slate-500">Aucun client</td></tr>';
+
+      const opts = orgsCache.map(o => `<option value="${o.id}">${o.name} (${o.code})</option>`).join('');
+      document.getElementById('go-org-id').innerHTML = opts || '<option value="">Aucun groupe</option>';
+      document.getElementById('sch-org-id').innerHTML = '<option value="">— École indépendante —</option>' + opts;
+    }
+
+    async function createOrg() {
+      const name = document.getElementById('org-name').value.trim();
+      const code = document.getElementById('org-code').value.trim();
+      if (!name || !code) return notify('Nom et code requis.', true);
+      if (!confirm(`Confirmer la création du groupe "${name}" (${code}) ?`)) return;
+      const { error } = await sb.rpc('sa_create_organization', { p_name: name, p_code: code });
+      if (error) return notify(error.message, true);
+      notify(`Groupe "${name}" créé.`);
+      document.getElementById('org-name').value = '';
+      document.getElementById('org-code').value = '';
+      await loadAll();
+    }
+
+    async function assignGroupOwner() {
+      const orgId = document.getElementById('go-org-id').value;
+      const email = document.getElementById('go-email').value.trim();
+      if (!orgId || !email) return notify('Groupe et email requis.', true);
+      if (!confirm(`Confirmer la nomination de "${email}" comme group_owner ?`)) return;
+      const { error } = await sb.rpc('sa_assign_group_owner', { p_organization_id: orgId, p_user_email: email });
+      if (error) return notify(error.message, true);
+      notify(`${email} nommé group_owner.`);
+      document.getElementById('go-email').value = '';
+      await loadAudit();
+    }
+
+    async function loadSchools() {
+      const { data, error } = await sb.from('schools').select('*').order('created_at', { ascending: false });
+      if (error) return notify(error.message, true);
+      schoolsCache = data || [];
+
+      document.getElementById('kpi-schools-active').textContent = schoolsCache.filter(s => s.status === 'active').length;
+      document.getElementById('sup-school-id').innerHTML = schoolsCache.map(s => `<option value="${s.id}">${s.name} (${s.code})</option>`).join('');
+
+      document.getElementById('schools-list').innerHTML = schoolsCache.map(s => {
+        const activeMods = Array.isArray(s.active_modules) ? s.active_modules : [];
+        const badgeColor = s.status === 'active'
+          ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300'
+          : s.status === 'grace'
+          ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300'
+          : 'bg-red-100 text-red-700 dark:bg-red-900/60 dark:text-red-300';
+
+        const safeName = (s.name || '').replace(/'/g, "\\'");
+
+        return `
+        <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4 shadow-sm">
+          <div class="flex flex-wrap justify-between items-start gap-2">
+            <div>
+              <h3 class="font-semibold text-base">${s.name}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">${s.code}${s.city ? ' • ' + s.city : ''} • ${activeMods.length}/${MODULES_CATALOG.length} modules actifs</p>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${badgeColor}">${s.status}</span>
+              ${['active', 'grace', 'suspended', 'archived'].map(st => `
+                <button onclick="setSchoolStatus('${s.id}', '${safeName}', '${st}')"
+                  class="px-2.5 py-1 rounded-md text-xs border transition ${
+                    s.status === st
+                      ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-200 font-semibold'
+                      : 'border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
+                  }">${st}</button>`).join('')}
+            </div>
+          </div>
+        </div>`;
+      }).join('') || '<div class="text-sm text-slate-500">Aucune école trouvée.</div>';
+    }
+
+    async function createSchool() {
+      const name = document.getElementById('sch-name').value.trim();
+      const code = document.getElementById('sch-code').value.trim();
+      const city = document.getElementById('sch-city').value.trim();
+      const orgId = document.getElementById('sch-org-id').value || null;
+      if (!name || !code) return notify('Nom et code requis.', true);
+      const { error } = await sb.from('schools').insert({ name, code, city, organization_id: orgId, status: 'active' });
+      if (error) return notify(error.message, true);
+      notify(`École "${name}" créée.`);
+      document.getElementById('sch-name').value = '';
+      document.getElementById('sch-code').value = '';
+      document.getElementById('sch-city').value = '';
+      await loadSchools();
+    }
+
+    async function setSchoolStatus(schoolId, schoolName, status) {
+      if (!confirm(`Changer le statut de "${schoolName}" en "${status}" ?`)) return;
+      const { error } = await sb.rpc('sa_set_school_status', { p_school_id: schoolId, p_status: status, p_reason: 'Changement depuis console', p_grace_days: 14 });
+      if (error) return notify(error.message, true);
+      notify(`Statut mis à jour en ${status}.`);
+      await loadSchools();
+      await loadAudit();
+    }
+
+    async function loadSupport() {
+      const tbody = document.getElementById('support-tbody');
+      if (!tbody) return;
+      const { data, error } = await sb.from('support_sessions').select('*').order('created_at', { ascending: false }).limit(20);
+      if (error || !data) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-4 text-slate-500">Aucune session support.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = data.map(s => `
+        <tr>
+          <td class="py-2 font-medium">${s.ticket_ref || '—'}</td>
+          <td>${s.reason || '—'}</td>
+          <td>Oui</td>
+          <td>LOG-HLT, HR-PAYR</td>
+          <td class="text-xs text-slate-500">${s.expires_at ? new Date(s.expires_at).toLocaleString() : '—'}</td>
+        </tr>`).join('') || '<tr><td colspan="5" class="py-4 text-slate-500">Aucune session support.</td></tr>';
+    }
+
+    async function startSupport() {
+      const schoolId = document.getElementById('sup-school-id').value;
+      const ticket = document.getElementById('sup-ticket').value.trim();
+      const reason = document.getElementById('sup-reason').value.trim();
+      if (!schoolId || !ticket || !reason) return notify('École, ticket et motif requis.', true);
+      const { error } = await sb.rpc('sa_start_support_session', { p_school_id: schoolId, p_ticket_ref: ticket, p_reason: reason, p_duration_minutes: 30 });
+      if (error) return notify(error.message, true);
+      notify('Session support ouverte (30 min, lecture seule).');
+      await loadSupport();
+      await loadAudit();
+    }
+
+    async function loadAudit() {
+      const tbody = document.getElementById('audit-tbody');
+      if (!tbody) return;
+      const { data, error } = await sb.from('audit_logs').select('*').order('created_at', { ascending: false }).limit(50);
+      if (error || !data) {
+        tbody.innerHTML = '<tr><td colspan="6" class="py-4 text-slate-500">Aucun événement d’audit.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = data.map(l => `
+        <tr>
+          <td class="py-2 text-slate-500">${new Date(l.created_at).toLocaleString()}</td>
+          <td>${l.scope || '—'}</td>
+          <td class="font-medium">${l.action || '—'}</td>
+          <td>${l.entity || l.target || '—'}</td>
+          <td>${l.reason || '—'}</td>
+          <td class="text-slate-500">${l.details ? JSON.stringify(l.details) : '—'}</td>
+        </tr>`).join('') || '<tr><td colspan="6" class="py-4 text-slate-500">Aucun événement d’audit.</td></tr>';
+    }
+
+    function renderRecentActivity() {
+      const activities = [
+        { action: 'Nouveau prospect', time: '15m', actor: 'Super Admin' },
+        { action: 'Modification statut école', time: '2h', actor: 'Super Admin' },
+        { action: 'Session support clôturée', time: '4h', actor: 'Super Admin' }
+      ];
+      const container = document.getElementById('recent-activity');
+      if (!container) return;
+      container.innerHTML = activities.map(a => `
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-xs font-bold shrink-0">${a.time}</div>
+          <div class="flex-1 min-w-0">
+            <p class="text-xs text-slate-600 dark:text-slate-300 font-medium">${a.action}</p>
+            <p class="text-[10px] text-slate-400 dark:text-slate-500">${a.actor}</p>
+          </div>
+        </div>`).join('');
+    }
+  </script>
+</body>
+</html>

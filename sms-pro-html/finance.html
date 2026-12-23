@@ -1,223 +1,693 @@
 <!DOCTYPE html>
-<html lang="fr" class="h-full">
+<html lang="fr" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SMS PRO — Finance</title>
+  <title>SMS PRO — Responsable finance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          colors: {
-            brand: { 50:'#eef2ff',100:'#e0e7ff',500:'#6366f1',600:'#4f46e5',700:'#4338ca' },
-            surface: { 50:'#f8fafc',100:'#f1f5f9',800:'#1e293b',900:'#0f172a',950:'#020617' }
-          },
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-          boxShadow: { card: '0 0 0 1px rgba(0,0,0,0.03), 0 2px 8px rgba(0,0,0,0.04)' }
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: { brand: { 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca' } }
         }
       }
-    }
+    };
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; }
-    .sidebar-scroll::-webkit-scrollbar { width: 4px; }
-    .sidebar-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-    .nav-item.active { background: linear-gradient(90deg, rgba(99,102,241,0.12), transparent); border-right: 3px solid #6366f1; }
-    .glass { backdrop-filter: blur(12px); background: rgba(255,255,255,0.8); }
-    .dark .glass { background: rgba(15,23,42,0.8); }
+    body { font-family: 'Inter', sans-serif; }
+    .glass { background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .dark .glass { background: rgba(15, 23, 42, 0.82); }
+    .nav-item.active { background: linear-gradient(90deg, rgba(99, 102, 241, 0.16), rgba(79, 70, 229, 0.04)); color: #4f46e5; border-right: 3px solid #6366f1; font-weight: 600; }
+    .dark .nav-item.active { color: #a5b4fc; background: linear-gradient(90deg, rgba(99, 102, 241, 0.22), rgba(79, 70, 229, 0.05)); }
+    .stat-card { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    .stat-card:hover { transform: translateY(-2px); }
+    .hero-gradient { background: linear-gradient(125deg, #4338ca 0%, #5b21b6 50%, #4f46e5 100%); }
+    .nav-group-collapsed .nav-group-items { display: none; }
+    .nav-group-collapsed .nav-group-chevron { transform: rotate(-90deg); }
+    .nav-group-chevron { transition: transform 0.2s ease; }
   </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
 </head>
-<body class="h-full bg-surface-50 dark:bg-surface-950 text-slate-800 dark:text-slate-100 antialiased">
-  <div class="flex h-full">
-    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-white dark:bg-surface-900 border-r border-slate-200 dark:border-slate-800 flex flex-col transition-transform duration-300 lg:translate-x-0 -translate-x-full">
-      <div class="flex items-center gap-3 px-6 py-5 border-b border-slate-100 dark:border-slate-800">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center shadow-lg shadow-brand-500/30">
-          <i data-lucide="graduation-cap" class="w-5 h-5 text-white"></i>
+<body class="bg-slate-50 dark:bg-[#0b1120] text-slate-800 dark:text-slate-100 min-h-screen flex">
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl text-sm font-medium shadow-xl border"></div>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="w-72 shrink-0 bg-white dark:bg-[#0f172a] border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between sticky top-0 h-screen overflow-y-auto z-40">
+    <div>
+      <div class="p-5 flex items-center gap-3 border-b border-slate-200/70 dark:border-slate-800">
+        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md shrink-0">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
         </div>
+        <div class="min-w-0">
+          <div class="font-bold text-base leading-tight"><span class="text-brand-600 dark:text-brand-500">SMS</span> PRO</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">École Atlas · Finance</div>
+        </div>
+      </div>
+
+      <!-- Recherche de module -->
+      <div class="px-3 pt-3">
+        <div class="relative">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5"></i>
+          <input id="nav-search" oninput="filterNav()" type="text" placeholder="Rechercher un module…"
+            class="w-full pl-8 pr-3 py-1.5 bg-slate-100 dark:bg-[#111827] border border-transparent dark:border-slate-700 focus:border-brand-500 rounded-lg text-[13px] outline-none text-slate-800 dark:text-slate-100 transition" />
+        </div>
+      </div>
+
+      <div class="px-3 pt-3 pb-2">
+        <nav class="space-y-0.5 text-[13px]" id="nav-root">
+          <button onclick="switchPage('dashboard')" data-key="vue ensemble pilotage financier" id="nav-dashboard" class="nav-item active w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Vue d'ensemble
+          </button>
+        </nav>
+      </div>
+
+      <div class="px-3 pt-2 pb-2 border-t border-slate-200/70 dark:border-slate-800 mt-1" id="nav-groups">
+
+        <div class="nav-group" data-group="Recettes">
+          <button onclick="toggleGroup(this)" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-indigo-500 hover:text-brand-600 transition">
+            <span>Recettes</span><i data-lucide="chevron-down" class="nav-group-chevron w-3.5 h-3.5"></i>
+          </button>
+          <div class="nav-group-items space-y-0.5 text-[13px]">
+            <button onclick="switchPage('fee')" data-key="tarifs frais grilles mensualités bourses remises" id="nav-fee" title="FIN-FEE" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><i data-lucide="tags" class="w-4 h-4"></i> Tarifs et frais</button>
+            <button onclick="switchPage('inv')" data-key="facturation factures élèves échéanciers reçus" id="nav-inv" title="FIN-INV" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><i data-lucide="file-text" class="w-4 h-4"></i> Facturation scolaire</button>
+            <button onclick="switchPage('pay')" data-key="encaissements espèces chèques virements paiements" id="nav-pay" title="FIN-PAY" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><i data-lucide="credit-card" class="w-4 h-4"></i> Encaissements</button>
+          </div>
+        </div>
+
+        <div class="nav-group mt-2" data-group="Suivi & recouvrement">
+          <button onclick="toggleGroup(this)" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-indigo-500 hover:text-brand-600 transition">
+            <span>Suivi & recouvrement</span><i data-lucide="chevron-down" class="nav-group-chevron w-3.5 h-3.5"></i>
+          </button>
+          <div class="nav-group-items space-y-0.5 text-[13px]">
+            <button onclick="switchPage('dun')" data-key="impayés relances soldes apurement litiges" id="nav-dun" title="FIN-DUN" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><i data-lucide="alert-circle" class="w-4 h-4"></i> Impayés & relances</button>
+            <button onclick="switchPage('csh')" data-key="caisse trésorerie dépenses rapprochements" id="nav-csh" title="FIN-CSH" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><i data-lucide="vault" class="w-4 h-4"></i> Caisse & trésorerie</button>
+          </div>
+        </div>
+
+        <div class="nav-group mt-2" data-group="Comptabilité & budgets">
+          <button onclick="toggleGroup(this)" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-indigo-500 hover:text-brand-600 transition">
+            <span>Comptabilité & budgets</span><i data-lucide="chevron-down" class="nav-group-chevron w-3.5 h-3.5"></i>
+          </button>
+          <div class="nav-group-items space-y-0.5 text-[13px]">
+            <button onclick="switchPage('acc')" data-key="comptabilité journaux écritures bilans exports" id="nav-acc" title="FIN-ACC" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><i data-lucide="calculator" class="w-4 h-4"></i> Comptabilité gén.</button>
+            <button onclick="switchPage('bud')" data-key="budgets achats enveloppes fournisseurs dépenses" id="nav-bud" title="FIN-BUD" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><i data-lucide="piggy-bank" class="w-4 h-4"></i> Budgets & achats <span id="nav-bud-badge" class="ml-auto bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-[10px] font-semibold px-1.5 rounded-full">2</span></button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="px-3 pt-2 pb-2 border-t border-slate-200/70 dark:border-slate-800 mt-1">
+        <a href="index.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs text-slate-500 hover:text-brand-600 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Tous les rôles (index)
+        </a>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0">FI</div>
+        <div class="min-w-0">
+          <div class="text-xs font-semibold truncate">S. Bennani</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Responsable finance</div>
+        </div>
+      </div>
+      <button onclick="notify('Session locale clôturée.')" class="p-2 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition" title="Déconnexion">
+        <i data-lucide="log-out" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="glass h-16 border-b border-slate-200 dark:border-slate-800 px-6 flex items-center justify-between sticky top-0 z-30">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleSidebar()" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="panel-left" class="w-4 h-4"></i>
+        </button>
         <div>
-          <h1 class="text-lg font-bold text-slate-900 dark:text-white">SMS <span class="text-brand-600">PRO</span></h1>
-          <p class="text-[11px] text-slate-500 font-medium">Gestion scolaire SaaS</p>
+          <nav id="breadcrumb" class="text-[10px] text-slate-400 mb-0.5">Accueil <span class="mx-1">/</span> <span class="text-brand-600 dark:text-indigo-400 font-medium">Finance</span></nav>
+          <h1 id="page-title" class="text-base font-bold leading-tight">Vue d'ensemble</h1>
         </div>
       </div>
-      <nav class="flex-1 overflow-y-auto sidebar-scroll px-3 py-4 space-y-1">
-        <p class="px-3 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Principal</p>
-        <a href="index.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="layout-dashboard" class="w-4.5 h-4.5"></i> Tableau de bord</a>
-        <p class="px-3 mt-5 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Scolarité</p>
-        <a href="students.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="users" class="w-4.5 h-4.5"></i> Élèves</a>
-        <a href="admissions.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="user-plus" class="w-4.5 h-4.5"></i> Admissions</a>
-        <a href="classes.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="layout-grid" class="w-4.5 h-4.5"></i> Classes & Niveaux</a>
-        <a href="staff.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="graduation-cap" class="w-4.5 h-4.5"></i> Personnel</a>
-        <p class="px-3 mt-5 mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Gestion</p>
-        <a href="finance.html" class="nav-item active flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-brand-700 dark:text-brand-300"><i data-lucide="wallet" class="w-4.5 h-4.5"></i> Finance</a>
-        <a href="communication.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="message-square" class="w-4.5 h-4.5"></i> Communication</a>
-        <a href="modules.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="blocks" class="w-4.5 h-4.5"></i> Modules</a>
-        <a href="settings.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60"><i data-lucide="settings" class="w-4.5 h-4.5"></i> Paramètres</a>
-      </nav>
-      <div class="p-4 border-t border-slate-100 dark:border-slate-800">
-        <div class="flex items-center gap-3 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50">
-          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-brand-400 to-brand-600 flex items-center justify-center text-white text-sm font-semibold">AD</div>
-          <div class="flex-1 min-w-0"><p class="text-sm font-semibold truncate">Admin Démo</p><p class="text-[11px] text-slate-500 truncate">Directeur</p></div>
-        </div>
+      <div class="flex items-center gap-2.5">
+        <button onclick="exportFinanceCSV()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-600 hover:bg-brand-500 text-white transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV
+        </button>
+        <button onclick="toggleTheme()" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Thème clair / sombre">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:inline"></i>
+        </button>
       </div>
-    </aside>
-    <div id="sidebar-overlay" class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden" onclick="toggleSidebar()"></div>
+    </header>
 
-    <div class="flex-1 flex flex-col min-w-0 lg:pl-72">
-      <header class="sticky top-0 z-20 glass border-b border-slate-200/80 dark:border-slate-800">
-        <div class="flex items-center justify-between px-4 sm:px-6 py-3">
-          <div class="flex items-center gap-3">
-            <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="menu" class="w-5 h-5"></i></button>
+    <main class="p-6 max-w-7xl w-full mx-auto space-y-6">
+
+      <!-- DASHBOARD -->
+      <section id="page-dashboard" class="space-y-6">
+        <div class="hero-gradient rounded-2xl p-6 text-white relative overflow-hidden shadow-lg">
+          <div class="relative z-10 flex flex-wrap justify-between items-center gap-4">
+            <div class="max-w-xl">
+              <p class="text-[11px] uppercase tracking-wider text-indigo-200 font-semibold mb-1">Finance scolaire · École Atlas</p>
+              <h2 class="text-2xl font-bold mb-1">Pilotage financier de l'établissement</h2>
+              <p class="text-sm text-indigo-100/90">Année scolaire 2026-2027 · Suivi des recettes, impayés et budgets en temps réel.</p>
+            </div>
+            <button onclick="switchPage('pay')" class="bg-white text-brand-700 hover:bg-indigo-50 font-semibold px-4 py-2 rounded-lg text-sm shadow-sm transition">
+              + Nouvel encaissement
+            </button>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div onclick="switchPage('inv')" class="cursor-pointer stat-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+            <div><p class="text-xs text-slate-500">Facturé (Scolarité)</p><p id="kpi-billed" class="text-2xl font-bold mt-1">1 450 000 <span class="text-xs font-normal text-slate-500">MAD</span></p><span class="text-[11px] text-brand-600 dark:text-indigo-400 mt-1 inline-block hover:underline">Voir les factures →</span></div>
+            <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-brand-600 flex items-center justify-center"><i data-lucide="file-text" class="w-5 h-5"></i></div>
+          </div>
+          <div class="stat-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+            <div><p class="text-xs text-slate-500">Encaissé</p><p id="kpi-collected" class="text-2xl font-bold mt-1">1 320 000 <span class="text-xs font-normal text-slate-500">MAD</span></p><p id="kpi-rate" class="text-[11px] text-emerald-600 mt-1">91,0 % recouvert</p></div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 flex items-center justify-center"><i data-lucide="credit-card" class="w-5 h-5"></i></div>
+          </div>
+          <div onclick="switchPage('dun')" class="cursor-pointer stat-card bg-white dark:bg-[#111827] border border-amber-200 dark:border-amber-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
             <div>
-              <h2 class="text-lg font-semibold">Finance</h2>
-              <p class="text-xs text-slate-500">Facturation · Encaissements · Dépenses</p>
+              <p class="text-xs text-slate-500">Impayés / Soldes</p><p id="kpi-unpaid" class="text-2xl font-bold mt-1">130 000 <span class="text-xs font-normal text-slate-500">MAD</span></p>
+              <button onclick="runDunning(event)" class="text-[11px] font-semibold text-amber-600 mt-1 hover:underline">⚡ Relancer les familles</button>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 flex items-center justify-center"><i data-lucide="alert-circle" class="w-5 h-5"></i></div>
+          </div>
+          <div onclick="switchPage('bud')" class="cursor-pointer stat-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+            <div>
+              <p class="text-xs text-slate-500">Dépenses à approuver</p><p id="kpi-bud" class="text-2xl font-bold mt-1">2</p>
+              <button onclick="approveAll(event)" id="btn-quick-approve" class="text-[11px] font-semibold text-brand-600 dark:text-indigo-400 mt-1 hover:underline">✓ Tout approuver</button>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-900/40 text-sky-600 flex items-center justify-center"><i data-lucide="piggy-bank" class="w-5 h-5"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TARIFS & FRAIS -->
+      <section id="page-fee" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-4">
+          <div>
+            <h3 class="font-semibold text-sm">Tarifs et frais</h3>
+            <p class="text-xs text-slate-500">Grilles tarifaires · Frais d'inscription · Mensualités · Bourses & remises · Règle fratrie</p>
+          </div>
+          <div class="grid md:grid-cols-4 gap-3 items-end bg-slate-50 dark:bg-[#0b1120] p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div>
+              <label class="text-xs text-slate-500">Type de frais / Grille</label>
+              <select id="fee-type-select" onchange="toggleCustomInput('fee-type-select','fee-type-custom')" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1">
+                <option value="Frais d'inscription annuels">Frais d'inscription annuels</option>
+                <option value="Mensualité Primaire">Mensualité Primaire</option>
+                <option value="Mensualité Collège">Mensualité Collège</option>
+                <option value="Mensualité Lycée">Mensualité Lycée</option>
+                <option value="Assurance scolaire">Assurance scolaire</option>
+                <option value="Transport scolaire">Transport scolaire</option>
+                <option value="Cantine scolaire">Cantine scolaire</option>
+                <option value="__custom__">➕ Autre / Personnalisé…</option>
+              </select>
+              <input id="fee-type-custom" placeholder="Libellé du tarif personnalisé" class="hidden w-full bg-white dark:bg-[#111827] border border-indigo-400 rounded-lg px-3 py-2 text-sm mt-2" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-500">Montant (MAD)</label>
+              <input id="fee-amount" type="number" placeholder="Ex. 1800" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-500">Règle fratrie / remise</label>
+              <select id="fee-rule" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1">
+                <option value="Standard (0%)">Standard (0%)</option>
+                <option value="Fratrie 2e enfant (-10%)">Fratrie 2e enfant (-10%)</option>
+                <option value="Fratrie 3e enfant (-15%)">Fratrie 3e enfant (-15%)</option>
+                <option value="Bourse mérite (-25%)">Bourse mérite (-25%)</option>
+              </select>
+            </div>
+            <button onclick="addFee()" class="bg-brand-600 hover:bg-brand-500 text-white px-4 py-2 rounded-lg text-sm font-medium">+ Ajouter le tarif</button>
+          </div>
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs text-slate-500 border-b border-slate-200 dark:border-slate-800"><tr><th class="py-2">Tarif</th><th>Montant</th><th>Règle</th><th class="text-right">Action</th></tr></thead>
+            <tbody id="fee-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FACTURATION -->
+      <section id="page-inv" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <h3 class="font-semibold text-sm">Facturation scolaire</h3>
+            <div class="flex items-center gap-2">
+              <input id="inv-search" oninput="renderInvoices()" placeholder="Rechercher un élève ou une facture…" class="bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs outline-none focus:border-brand-500 w-56" />
+              <select id="inv-filter" onchange="renderInvoices()" class="bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs outline-none focus:border-brand-500">
+                <option value="all">Tous les statuts</option>
+                <option value="Payée">Payée</option>
+                <option value="En attente">En attente</option>
+                <option value="En retard">En retard</option>
+              </select>
+              <button onclick="newInvoice()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-600 hover:bg-brand-500 text-white">+ Nouvelle facture</button>
             </div>
           </div>
-          <div class="flex items-center gap-2">
-            <button onclick="toggleTheme()" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800">
-              <i data-lucide="sun" class="w-5 h-5 dark:hidden"></i><i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
-            </button>
-            <button class="inline-flex items-center gap-2 px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-xl">
-              <i data-lucide="file-plus" class="w-4 h-4"></i> Nouvelle facture
-            </button>
-          </div>
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs text-slate-500 border-b border-slate-200 dark:border-slate-800"><tr><th class="py-2">Réf. Facture</th><th>Élève</th><th>Échéance</th><th>Montant</th><th>Statut</th><th class="text-right">Action</th></tr></thead>
+            <tbody id="inv-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
         </div>
-      </header>
+      </section>
 
-      <main class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5">
-        <!-- KPI -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="bg-white dark:bg-surface-900 rounded-2xl p-4 shadow-card border border-slate-100 dark:border-slate-800">
-            <p class="text-xs font-medium text-slate-500">Encaissements (mois)</p>
-            <p class="text-2xl font-bold mt-1">284 500 <span class="text-sm font-normal">MAD</span></p>
-            <p class="text-[11px] text-emerald-600 mt-1">+12% vs objectif</p>
+      <!-- ENCAISSEMENTS -->
+      <section id="page-pay" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-4">
+          <div>
+            <h3 class="font-semibold text-sm">Encaissements</h3>
+            <p class="text-xs text-slate-500">Espèces & chèques · Virements · Paiement en ligne · Affectation · Remboursements</p>
           </div>
-          <div class="bg-white dark:bg-surface-900 rounded-2xl p-4 shadow-card border border-slate-100 dark:border-slate-800">
-            <p class="text-xs font-medium text-slate-500">En attente</p>
-            <p class="text-2xl font-bold mt-1">67 200 <span class="text-sm font-normal">MAD</span></p>
-            <p class="text-[11px] text-amber-600 mt-1">42 factures</p>
-          </div>
-          <div class="bg-white dark:bg-surface-900 rounded-2xl p-4 shadow-card border border-slate-100 dark:border-slate-800">
-            <p class="text-xs font-medium text-slate-500">Impayés</p>
-            <p class="text-2xl font-bold mt-1">18 400 <span class="text-sm font-normal">MAD</span></p>
-            <p class="text-[11px] text-rose-600 mt-1">9 dossiers</p>
-          </div>
-          <div class="bg-white dark:bg-surface-900 rounded-2xl p-4 shadow-card border border-slate-100 dark:border-slate-800">
-            <p class="text-xs font-medium text-slate-500">Dépenses (mois)</p>
-            <p class="text-2xl font-bold mt-1">95 800 <span class="text-sm font-normal">MAD</span></p>
-            <p class="text-[11px] text-slate-500 mt-1">Budget respecté</p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
-          <div class="xl:col-span-2 bg-white dark:bg-surface-900 rounded-2xl p-5 shadow-card border border-slate-100 dark:border-slate-800">
-            <h3 class="font-semibold mb-4">Encaissements vs Objectif</h3>
-            <div class="h-64"><canvas id="financeChart"></canvas></div>
-          </div>
-          <div class="bg-white dark:bg-surface-900 rounded-2xl p-5 shadow-card border border-slate-100 dark:border-slate-800">
-            <h3 class="font-semibold mb-4">Répartition</h3>
-            <div class="h-48 mb-4"><canvas id="pieChart"></canvas></div>
-            <div class="space-y-2 text-sm">
-              <div class="flex justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-brand-500"></span>Frais scolarité</span><span class="font-medium">72%</span></div>
-              <div class="flex justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>Cantine</span><span class="font-medium">15%</span></div>
-              <div class="flex justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>Transport</span><span class="font-medium">8%</span></div>
-              <div class="flex justify-between"><span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>Autres</span><span class="font-medium">5%</span></div>
+          <div class="grid md:grid-cols-4 gap-3 items-end bg-slate-50 dark:bg-[#0b1120] p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div>
+              <label class="text-xs text-slate-500">Élève / Famille</label>
+              <input id="pay-student" placeholder="Ex. Salma Benali" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1" />
             </div>
+            <div>
+              <label class="text-xs text-slate-500">Mode de paiement</label>
+              <select id="pay-mode-select" onchange="toggleCustomInput('pay-mode-select','pay-mode-custom')" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1">
+                <option value="Espèces">Espèces</option>
+                <option value="Chèque">Chèque</option>
+                <option value="Virement bancaire">Virement bancaire</option>
+                <option value="Carte / En ligne">Carte / En ligne</option>
+                <option value="__custom__">➕ Autre / Personnalisé…</option>
+              </select>
+              <input id="pay-mode-custom" placeholder="Mode personnalisé" class="hidden w-full bg-white dark:bg-[#111827] border border-indigo-400 rounded-lg px-3 py-2 text-sm mt-2" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-500">Montant (MAD)</label>
+              <input id="pay-amount" type="number" placeholder="1600" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1" />
+            </div>
+            <button onclick="addPayment()" class="bg-brand-600 hover:bg-brand-500 text-white px-4 py-2 rounded-lg text-sm font-medium">+ Encaisser</button>
           </div>
+          <div class="text-xs text-slate-500">Total encaissé affiché : <strong id="pay-total" class="text-emerald-600">0 MAD</strong></div>
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs text-slate-500 border-b border-slate-200 dark:border-slate-800"><tr><th class="py-2">Date</th><th>Élève</th><th>Mode</th><th>Montant</th></tr></thead>
+            <tbody id="pay-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
         </div>
+      </section>
 
-        <!-- Invoices table -->
-        <div class="bg-white dark:bg-surface-900 rounded-2xl shadow-card border border-slate-100 dark:border-slate-800 overflow-hidden">
-          <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-            <h3 class="font-semibold">Factures récentes</h3>
-            <a href="#" class="text-xs font-medium text-brand-600">Voir tout</a>
+      <!-- IMPAYÉS & RELANCES -->
+      <section id="page-dun" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <h3 class="font-semibold text-sm">Impayés et relances</h3>
+            <button onclick="runDunning()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-amber-600 hover:bg-amber-500 text-white">⚡ Lancer une relance groupée</button>
           </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm">
-              <thead>
-                <tr class="text-left text-xs uppercase tracking-wider text-slate-500 border-b border-slate-100 dark:border-slate-800">
-                  <th class="px-5 py-3 font-semibold">N° Facture</th>
-                  <th class="px-5 py-3 font-semibold">Famille</th>
-                  <th class="px-5 py-3 font-semibold">Montant</th>
-                  <th class="px-5 py-3 font-semibold">Échéance</th>
-                  <th class="px-5 py-3 font-semibold">Statut</th>
-                  <th class="px-5 py-3 font-semibold text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                  <td class="px-5 py-3.5 font-medium">FAC-2026-0847</td>
-                  <td class="px-5 py-3.5">Famille El Amrani</td>
-                  <td class="px-5 py-3.5">3 500 MAD</td>
-                  <td class="px-5 py-3.5 text-slate-500">15 jan. 2027</td>
-                  <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700">Payée</span></td>
-                  <td class="px-5 py-3.5 text-right"><button class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="eye" class="w-4 h-4 text-slate-500"></i></button></td>
-                </tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                  <td class="px-5 py-3.5 font-medium">FAC-2026-0846</td>
-                  <td class="px-5 py-3.5">Famille Benali</td>
-                  <td class="px-5 py-3.5">4 200 MAD</td>
-                  <td class="px-5 py-3.5 text-slate-500">10 jan. 2027</td>
-                  <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 dark:bg-amber-900/40 text-amber-700">En attente</span></td>
-                  <td class="px-5 py-3.5 text-right"><button class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="eye" class="w-4 h-4 text-slate-500"></i></button></td>
-                </tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                  <td class="px-5 py-3.5 font-medium">FAC-2026-0845</td>
-                  <td class="px-5 py-3.5">Famille Kabbaj</td>
-                  <td class="px-5 py-3.5">5 800 MAD</td>
-                  <td class="px-5 py-3.5 text-slate-500">05 jan. 2027</td>
-                  <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 dark:bg-rose-900/40 text-rose-700">Impayée</span></td>
-                  <td class="px-5 py-3.5 text-right"><button class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="eye" class="w-4 h-4 text-slate-500"></i></button></td>
-                </tr>
-                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
-                  <td class="px-5 py-3.5 font-medium">FAC-2026-0844</td>
-                  <td class="px-5 py-3.5">Famille Lahlou</td>
-                  <td class="px-5 py-3.5">3 200 MAD</td>
-                  <td class="px-5 py-3.5 text-slate-500">28 déc. 2026</td>
-                  <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700">Payée</span></td>
-                  <td class="px-5 py-3.5 text-right"><button class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="eye" class="w-4 h-4 text-slate-500"></i></button></td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="grid sm:grid-cols-3 gap-3 text-sm">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800"><div class="text-xs text-slate-500">Familles concernées</div><div class="text-xl font-bold mt-1" id="dun-families">—</div></div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800"><div class="text-xs text-slate-500">Montant total impayé</div><div class="text-xl font-bold mt-1 text-amber-600" id="dun-amount">—</div></div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800"><div class="text-xs text-slate-500">Plans d'apurement actifs</div><div class="text-xl font-bold mt-1 text-brand-600">3</div></div>
+          </div>
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs text-slate-500 border-b border-slate-200 dark:border-slate-800"><tr><th class="py-2">Élève</th><th>Facture</th><th>Échéance</th><th>Solde</th><th>Relances</th><th class="text-right">Action</th></tr></thead>
+            <tbody id="dun-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CAISSE & TRÉSORERIE -->
+      <section id="page-csh" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <h3 class="font-semibold text-sm">Caisse et trésorerie</h3>
+            <span id="csh-status" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">Caisse ouverte</span>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-3 text-sm">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800"><div class="text-xs text-slate-500">Solde caisse du jour</div><div class="text-xl font-bold mt-1 text-emerald-600" id="csh-balance">18 450 MAD</div></div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800"><div class="text-xs text-slate-500">Encaissements du jour</div><div class="text-xl font-bold mt-1" id="csh-day">—</div></div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800"><div class="text-xs text-slate-500">Petites dépenses</div><div class="text-xl font-bold mt-1 text-rose-600">1 240 MAD</div></div>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button onclick="closeCash()" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800">Clôturer la caisse</button>
+            <button onclick="notify('Rapprochement bancaire exécuté : aucun écart détecté.')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-600 hover:bg-brand-500 text-white">Lancer le rapprochement</button>
           </div>
         </div>
-      </main>
+      </section>
+
+      <!-- COMPTABILITÉ -->
+      <section id="page-acc" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
+          <h3 class="font-semibold text-sm">Comptabilité générale</h3>
+          <p class="text-xs text-slate-500">Plan comptable localisé · Journaux · Écritures & clôtures · Bilans & états · Exports expert-comptable</p>
+          <div class="grid sm:grid-cols-3 gap-3 text-sm">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800"><div class="text-xs text-slate-500">Écritures du mois</div><div class="text-xl font-bold mt-1">312</div></div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800"><div class="text-xs text-slate-500">Journaux actifs</div><div class="text-xl font-bold mt-1">4</div></div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800"><div class="text-xs text-slate-500">Dernière clôture</div><div class="text-xl font-bold mt-1">Nov. 2026</div></div>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button onclick="exportFinanceCSV()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-600 hover:bg-brand-500 text-white">Exporter le journal (CSV)</button>
+            <button onclick="notify('Clôture mensuelle simulée avec succès.')" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800">Clôturer le mois</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- BUDGETS & ACHATS -->
+      <section id="page-bud" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <h3 class="font-semibold text-sm">Budgets et achats</h3>
+            <button onclick="newPurchaseRequest()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-600 hover:bg-brand-500 text-white">+ Demande d'achat</button>
+          </div>
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs text-slate-500 border-b border-slate-200 dark:border-slate-800"><tr><th class="py-2">Demande d'achat</th><th>Service</th><th>Montant</th><th>Statut</th><th class="text-right">Action</th></tr></thead>
+            <tbody id="bud-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODALE : nouvelle facture / demande d'achat -->
+  <div id="modal-overlay" onclick="closeModal()" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-[2px] z-50 flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-4">
+      <h3 id="modal-title" class="font-semibold text-base">Nouvelle facture</h3>
+      <div>
+        <label class="text-xs text-slate-500" id="modal-label-1">Élève / Famille</label>
+        <input id="modal-input-1" class="w-full mt-1 bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-brand-500" />
+      </div>
+      <div>
+        <label class="text-xs text-slate-500" id="modal-label-2">Montant (MAD)</label>
+        <input id="modal-input-2" type="number" class="w-full mt-1 bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-brand-500" />
+      </div>
+      <div>
+        <label class="text-xs text-slate-500" id="modal-label-3">Échéance</label>
+        <input id="modal-input-3" type="date" value="2027-01-05" class="w-full mt-1 bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-brand-500" />
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button onclick="closeModal()" class="px-3 py-2 rounded-lg text-sm border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800">Annuler</button>
+        <button id="modal-submit" onclick="submitModal()" class="px-4 py-2 rounded-lg text-sm font-medium bg-brand-600 hover:bg-brand-500 text-white">Créer</button>
+      </div>
     </div>
   </div>
+
   <script>
-    lucide.createIcons();
-    function toggleTheme(){document.documentElement.classList.toggle('dark');localStorage.setItem('theme',document.documentElement.classList.contains('dark')?'dark':'light');}
-    if(localStorage.getItem('theme')==='dark'||(!localStorage.getItem('theme')&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}
-    function toggleSidebar(){document.getElementById('sidebar').classList.toggle('-translate-x-full');document.getElementById('sidebar-overlay').classList.toggle('hidden');}
+    const PAGES = {
+      dashboard: ['Vue d\'ensemble', 'Accueil / Finance'],
+      fee: ['Tarifs et frais', 'Accueil / Finance / Recettes / Tarifs'],
+      inv: ['Facturation scolaire', 'Accueil / Finance / Recettes / Facturation'],
+      pay: ['Encaissements', 'Accueil / Finance / Recettes / Encaissements'],
+      dun: ['Impayés & relances', 'Accueil / Finance / Suivi / Impayés'],
+      csh: ['Caisse & trésorerie', 'Accueil / Finance / Suivi / Caisse'],
+      acc: ['Comptabilité générale', 'Accueil / Finance / Comptabilité'],
+      bud: ['Budgets & achats', 'Accueil / Finance / Budgets']
+    };
 
-    new Chart(document.getElementById('financeChart'), {
-      type: 'bar',
-      data: {
-        labels: ['Juil', 'Août', 'Sept', 'Oct', 'Nov', 'Déc'],
-        datasets: [
-          { label: 'Encaissements', data: [180, 210, 245, 260, 275, 284], backgroundColor: '#6366f1', borderRadius: 6 },
-          { label: 'Objectif', data: [200, 220, 240, 250, 260, 270], backgroundColor: 'rgba(148,163,184,0.3)', borderRadius: 6 }
-        ]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { position: 'top', align: 'end', labels: { boxWidth: 10, usePointStyle: true, font: { size: 11 } } } },
-        scales: { x: { grid: { display: false } }, y: { grid: { color: 'rgba(148,163,184,0.15)' }, beginAtZero: true } }
+    const fmt = n => Number(n).toLocaleString('fr-FR') + ' MAD';
+
+    // ===== Données persistées (localStorage) =====
+    const DEFAULT_STATE = {
+      FEES: [
+        { type: 'Frais d\'inscription annuels', amount: 2500, rule: 'Standard (0%)' },
+        { type: 'Mensualité Lycée', amount: 1800, rule: 'Fratrie 2e enfant (-10%)' }
+      ],
+      INVOICES: [
+        { ref: 'FAC-2026-0412', student: 'Amine El Idrissi', due: '2027-01-05', amount: 1800, status: 'Payée' },
+        { ref: 'FAC-2026-0413', student: 'Salma Benali', due: '2027-01-05', amount: 1600, status: 'En attente' },
+        { ref: 'FAC-2026-0414', student: 'Yassine Tazi', due: '2026-12-15', amount: 1600, status: 'En retard' }
+      ],
+      PAYMENTS: [
+        { date: '2026-12-21', student: 'Amine El Idrissi', mode: 'Virement bancaire', amount: 1800 },
+        { date: '2026-12-20', student: 'Yassine Tazi', mode: 'Espèces', amount: 1600 }
+      ],
+      BUDGETS: [
+        { label: 'Matériel laboratoire sciences', service: 'Pédagogie', amount: 14500, status: 'En attente' },
+        { label: 'Fournitures administratives Q1', service: 'Administration', amount: 4200, status: 'En attente' }
+      ]
+    };
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('smspro_fin_state');
+        const data = raw ? JSON.parse(raw) : DEFAULT_STATE;
+        return { ...structuredClone(DEFAULT_STATE), ...data };
+      } catch (e) { return structuredClone(DEFAULT_STATE); }
+    }
+    function saveState() {
+      try { localStorage.setItem('smspro_fin_state', JSON.stringify({ FEES, INVOICES, PAYMENTS, BUDGETS })); } catch (e) {}
+    }
+    const S = loadState();
+    let FEES = S.FEES, INVOICES = S.INVOICES, PAYMENTS = S.PAYMENTS, BUDGETS = S.BUDGETS;
+    let invoiceSeq = INVOICES.length ? Math.max(...INVOICES.map(i => parseInt(i.ref.split('-').pop()) || 0)) + 1 : 1;
+
+    // ===== UI de base =====
+    function notify(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl text-sm font-medium shadow-xl border bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950 dark:text-emerald-100 dark:border-emerald-800';
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+    function toggleTheme() { const d = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('smspro_theme', d ? 'dark' : 'light'); } catch (e) {} lucide.createIcons(); }
+    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('hidden'); }
+    function toggleGroup(btn) { btn.parentElement.classList.toggle('nav-group-collapsed'); }
+
+    function switchPage(k) {
+      Object.keys(PAGES).forEach(p => {
+        document.getElementById(`page-${p}`).classList.toggle('hidden', p !== k);
+        const nav = document.getElementById(`nav-${p}`);
+        if (nav) nav.classList.toggle('active', p === k);
+      });
+      document.getElementById('page-title').textContent = PAGES[k][0];
+      document.getElementById('breadcrumb').innerHTML = PAGES[k][1].split('/').map((s, i, arr) =>
+        i === arr.length - 1 ? `<span class="text-brand-600 dark:text-indigo-400 font-medium">${s.trim()}</span>` : `${s.trim()}`
+      ).join(' <span class="mx-1 text-slate-300 dark:text-slate-600">/</span> ');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterNav() {
+      const q = document.getElementById('nav-search').value.trim().toLowerCase();
+      document.querySelectorAll('#nav-groups .nav-group').forEach(group => {
+        let visible = 0;
+        group.querySelectorAll('.nav-item').forEach(btn => {
+          const hay = (btn.dataset.key + ' ' + btn.textContent).toLowerCase();
+          const show = !q || hay.includes(q);
+          btn.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+        group.classList.toggle('hidden', visible === 0);
+        if (q && visible > 0) group.classList.remove('nav-group-collapsed');
+      });
+    }
+
+    function toggleCustomInput(selectId, customInputId) {
+      const sel = document.getElementById(selectId);
+      const inp = document.getElementById(customInputId);
+      const isCustom = sel.value === '__custom__';
+      inp.classList.toggle('hidden', !isCustom);
+      if (isCustom) inp.focus();
+    }
+    function getSelectOrCustom(selectId, customInputId) {
+      const sel = document.getElementById(selectId);
+      return sel.value === '__custom__' ? document.getElementById(customInputId).value.trim() : sel.value;
+    }
+
+    // ===== Tarifs =====
+    function renderFees() {
+      document.getElementById('fee-tbody').innerHTML = FEES.map((f, i) => `
+        <tr>
+          <td class="py-2.5 font-medium">${f.type}</td><td>${fmt(f.amount)}</td><td class="text-slate-500">${f.rule}</td>
+          <td class="text-right"><button onclick="deleteFee(${i})" class="text-xs text-red-600 dark:text-red-400 hover:underline">Supprimer</button></td>
+        </tr>`).join('') || '<tr><td colspan="4" class="py-4 text-center text-slate-400 text-sm">Aucun tarif configuré.</td></tr>';
+    }
+    function addFee() {
+      const type = getSelectOrCustom('fee-type-select', 'fee-type-custom');
+      const amount = document.getElementById('fee-amount').value;
+      const rule = document.getElementById('fee-rule').value;
+      if (!type || !amount) return notify('Libellé et montant requis.');
+      FEES.push({ type, amount: Number(amount), rule });
+      document.getElementById('fee-amount').value = '';
+      saveState(); renderFees(); notify(`Tarif « ${type} » ajouté.`);
+    }
+    function deleteFee(i) {
+      if (confirm(`Supprimer le tarif « ${FEES[i].type} » ?`)) {
+        FEES.splice(i, 1); saveState(); renderFees(); notify('Tarif supprimé.');
       }
-    });
+    }
 
-    new Chart(document.getElementById('pieChart'), {
-      type: 'doughnut',
-      data: {
-        labels: ['Scolarité', 'Cantine', 'Transport', 'Autres'],
-        datasets: [{ data: [72, 15, 8, 5], backgroundColor: ['#6366f1', '#10b981', '#fbbf24', '#94a3b8'], borderWidth: 0, cutout: '65%' }]
-      },
-      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
-    });
+    // ===== Facturation =====
+    function renderInvoices() {
+      const q = (document.getElementById('inv-search').value || '').trim().toLowerCase();
+      const fs = document.getElementById('inv-filter').value;
+      const rows = INVOICES.map((v, i) => ({ ...v, i })).filter(v =>
+        (fs === 'all' || v.status === fs) &&
+        (!q || v.student.toLowerCase().includes(q) || v.ref.toLowerCase().includes(q)));
+      const badge = { 'Payée': 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300', 'En attente': 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300', 'En retard': 'bg-red-100 dark:bg-red-900/40 text-red-700 dark:text-red-300' };
+      document.getElementById('inv-tbody').innerHTML = rows.map(v => `
+        <tr>
+          <td class="py-2.5 font-medium">${v.ref}</td><td>${v.student}</td><td class="text-slate-500">${v.due}</td><td>${fmt(v.amount)}</td>
+          <td><span class="px-2 py-0.5 rounded-full text-xs ${badge[v.status] || ''}">${v.status}</span></td>
+          <td class="text-right">${v.status !== 'Payée' ? `<button onclick="markPaid(${v.i})" class="text-xs text-emerald-600 hover:underline">Marquer payée</button>` : '—'}</td>
+        </tr>`).join('') || '<tr><td colspan="6" class="py-4 text-center text-slate-400 text-sm">Aucune facture ne correspond aux filtres.</td></tr>';
+      updateKpis();
+    }
+    function markPaid(i) {
+      INVOICES[i].status = 'Payée';
+      PAYMENTS.unshift({ date: new Date().toISOString().slice(0, 10), student: INVOICES[i].student, mode: 'Espèces', amount: INVOICES[i].amount });
+      saveState(); renderInvoices(); renderPayments();
+      notify(`Facture ${INVOICES[i].ref} payée · encaissement enregistré.`);
+    }
+    function newInvoice() {
+      document.getElementById('modal-title').textContent = 'Nouvelle facture';
+      document.getElementById('modal-label-1').textContent = 'Élève / Famille';
+      document.getElementById('modal-input-1').value = '';
+      document.getElementById('modal-input-2').value = '';
+      document.getElementById('modal-input-3').value = '2027-01-05';
+      document.getElementById('modal-submit').onclick = submitInvoice;
+      document.getElementById('modal-overlay').classList.remove('hidden');
+    }
+    function submitInvoice() {
+      const student = document.getElementById('modal-input-1').value.trim();
+      const amount = Number(document.getElementById('modal-input-2').value);
+      const due = document.getElementById('modal-input-3').value;
+      if (!student || !amount) return notify('Élève et montant requis.');
+      const ref = `FAC-2026-0${invoiceSeq++}`;
+      INVOICES.unshift({ ref, student, due, amount, status: 'En attente' });
+      closeModal(); saveState(); renderInvoices();
+      notify(`Facture ${ref} créée pour ${student}.`);
+    }
+
+    // ===== Encaissements =====
+    function renderPayments() {
+      const total = PAYMENTS.reduce((s, p) => s + Number(p.amount), 0);
+      document.getElementById('pay-total').textContent = fmt(total);
+      document.getElementById('pay-tbody').innerHTML = PAYMENTS.map(p => `
+        <tr><td class="py-2.5 text-slate-500">${p.date}</td><td class="font-medium">${p.student}</td><td>${p.mode}</td><td>${fmt(p.amount)}</td></tr>`).join('');
+      updateKpis();
+    }
+    function addPayment() {
+      const student = document.getElementById('pay-student').value.trim();
+      const mode = getSelectOrCustom('pay-mode-select', 'pay-mode-custom');
+      const amount = Number(document.getElementById('pay-amount').value);
+      if (!student || !mode || !amount) return notify('Élève, mode et montant requis.');
+      PAYMENTS.unshift({ date: new Date().toISOString().slice(0, 10), student, mode, amount });
+      const inv = INVOICES.find(v => v.student === student && v.status !== 'Payée');
+      if (inv && amount >= inv.amount) inv.status = 'Payée';
+      document.getElementById('pay-student').value = '';
+      document.getElementById('pay-amount').value = '';
+      saveState(); renderPayments(); renderInvoices();
+      notify(`Encaissement enregistré pour ${student}.`);
+    }
+
+    // ===== Impayés =====
+    function unpaidInvoices() { return INVOICES.filter(v => v.status !== 'Payée'); }
+    function renderDunning() {
+      const unpaid = unpaidInvoices();
+      const total = unpaid.reduce((s, v) => s + v.amount, 0);
+      document.getElementById('dun-families').textContent = new Set(unpaid.map(v => v.student)).size;
+      document.getElementById('dun-amount').textContent = fmt(total);
+      document.getElementById('dun-tbody').innerHTML = unpaid.map(v => `
+        <tr>
+          <td class="py-2.5 font-medium">${v.student}</td><td>${v.ref}</td><td class="text-slate-500">${v.due}</td><td>${fmt(v.amount)}</td>
+          <td><span class="text-xs font-medium ${v.status === 'En retard' ? 'text-red-600' : 'text-slate-400'}">${v.status === 'En retard' ? '2 envoyées' : '—'}</span></td>
+          <td class="text-right"><button onclick="sendReminder('${v.ref}')" class="text-xs text-amber-600 hover:underline">Relancer</button></td>
+        </tr>`).join('') || '<tr><td colspan="6" class="py-4 text-center text-slate-400 text-sm">Aucun impayé. Tout est recouvré !</td></tr>';
+      updateKpis();
+    }
+    function sendReminder(ref) { notify(`Relance envoyée à la famille (${ref}).`); }
+    function runDunning(e) {
+      if (e) e.stopPropagation();
+      const unpaid = unpaidInvoices();
+      if (!unpaid.length) return notify('Aucun impayé à relancer.');
+      if (confirm(`Envoyer une relance groupée aux ${new Set(unpaid.map(v => v.student)).size} famille(s) concernée(s) ?`))
+        notify(`${unpaid.length} relance(s) envoyée(s) avec succès.`);
+    }
+
+    // ===== Caisse =====
+    function renderCash() {
+      const today = new Date().toISOString().slice(0, 10);
+      const day = PAYMENTS.filter(p => p.date === today).reduce((s, p) => s + Number(p.amount), 0);
+      document.getElementById('csh-day').textContent = fmt(day);
+    }
+    function closeCash() {
+      const el = document.getElementById('csh-status');
+      el.textContent = 'Caisse clôturée';
+      el.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-500';
+      notify('Caisse clôturée (simulation).');
+    }
+
+    // ===== Budgets =====
+    function pendingBudgets() { return BUDGETS.filter(b => b.status === 'En attente').length; }
+    function renderBudgets() {
+      const n = pendingBudgets();
+      document.getElementById('kpi-bud').textContent = n;
+      const badge = document.getElementById('nav-bud-badge');
+      badge.textContent = n;
+      badge.classList.toggle('hidden', n === 0);
+      document.getElementById('btn-quick-approve').classList.toggle('hidden', n === 0);
+      document.getElementById('bud-tbody').innerHTML = BUDGETS.map((b, i) => `
+        <tr>
+          <td class="py-2.5 font-medium">${b.label}</td><td>${b.service}</td><td>${fmt(b.amount)}</td>
+          <td><span class="px-2 py-0.5 rounded-full text-xs ${b.status === 'Approuvé' ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300' : 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300'}">${b.status}</span></td>
+          <td class="text-right">${b.status === 'En attente' ? `<button onclick="approveBudget(${i})" class="text-xs text-emerald-600 hover:underline">Approuver</button>` : '—'}</td>
+        </tr>`).join('');
+    }
+    function approveBudget(i) {
+      BUDGETS[i].status = 'Approuvé'; saveState(); renderBudgets();
+      notify(`Dépense « ${BUDGETS[i].label} » approuvée.`);
+    }
+    function approveAll(e) {
+      if (e) e.stopPropagation();
+      const n = pendingBudgets();
+      if (!n) return notify('Aucune dépense en attente.');
+      BUDGETS.forEach(b => b.status = 'Approuvé');
+      saveState(); renderBudgets(); notify(`${n} dépense(s) approuvée(s).`);
+    }
+    function newPurchaseRequest() {
+      document.getElementById('modal-title').textContent = 'Nouvelle demande d\'achat';
+      document.getElementById('modal-label-1').textContent = 'Objet de la dépense';
+      document.getElementById('modal-input-1').value = '';
+      document.getElementById('modal-input-2').value = '';
+      document.getElementById('modal-input-3').value = '';
+      document.getElementById('modal-submit').onclick = submitPurchase;
+      document.getElementById('modal-overlay').classList.remove('hidden');
+    }
+    function submitPurchase() {
+      const label = document.getElementById('modal-input-1').value.trim();
+      const amount = Number(document.getElementById('modal-input-2').value);
+      const service = document.getElementById('modal-input-3').value.trim() || 'Administration';
+      if (!label || !amount) return notify('Objet et montant requis.');
+      BUDGETS.unshift({ label, service, amount, status: 'En attente' });
+      closeModal(); saveState(); renderBudgets();
+      notify(`Demande d'achat « ${label} » créée.`);
+    }
+    function closeModal() { document.getElementById('modal-overlay').classList.add('hidden'); }
+
+    // ===== KPIs calculés =====
+    function updateKpis() {
+      const billed = INVOICES.reduce((s, v) => s + v.amount, 0);
+      const paid = INVOICES.filter(v => v.status === 'Payée').reduce((s, v) => s + v.amount, 0);
+      const unpaid = billed - paid;
+      const rate = billed ? Math.round((paid / billed) * 1000) / 10 : 0;
+      document.getElementById('kpi-billed').innerHTML = `${billed.toLocaleString('fr-FR')} <span class="text-xs font-normal text-slate-500">MAD</span>`;
+      document.getElementById('kpi-collected').innerHTML = `${paid.toLocaleString('fr-FR')} <span class="text-xs font-normal text-slate-500">MAD</span>`;
+      document.getElementById('kpi-rate').textContent = `${rate.toLocaleString('fr-FR')} % recouvert`;
+      document.getElementById('kpi-unpaid').innerHTML = `${unpaid.toLocaleString('fr-FR')} <span class="text-xs font-normal text-slate-500">MAD</span>`;
+    }
+
+    function exportFinanceCSV() {
+      const csv = ['Date,Referance,Eleve,Mode,Montant', ...PAYMENTS.map(p => `${p.date},,"${p.student}","${p.mode}",${p.amount}`)].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'sms-pro-finance-encaissements.csv';
+      a.click();
+      notify('Export CSV financier téléchargé.');
+    }
+
+    // ===== Init =====
+    try { if (localStorage.getItem('smspro_theme') === 'light') document.documentElement.classList.remove('dark'); } catch (e) {}
+    renderFees(); renderInvoices(); renderPayments(); renderDunning(); renderCash(); renderBudgets();
+    lucide.createIcons();
   </script>
 </body>
 </html>

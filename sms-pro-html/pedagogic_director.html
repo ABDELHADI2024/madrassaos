@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMS PRO — Directeur pédagogique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: { brand: { 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca' } }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .glass { background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .dark .glass { background: rgba(15, 23, 42, 0.82); }
+    .nav-item.active { background: linear-gradient(90deg, rgba(99, 102, 241, 0.16), rgba(79, 70, 229, 0.04)); color: #4f46e5; border-right: 3px solid #6366f1; font-weight: 600; }
+    .dark .nav-item.active { color: #a5b4fc; background: linear-gradient(90deg, rgba(99, 102, 241, 0.22), rgba(79, 70, 229, 0.05)); }
+    .stat-card { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    .stat-card:hover { transform: translateY(-2px); }
+    .hero-gradient { background: linear-gradient(125deg, #4338ca 0%, #5b21b6 50%, #4f46e5 100%); }
+    .nav-group-collapsed .nav-group-items { display: none; }
+    .nav-group-collapsed .nav-group-chevron { transform: rotate(-90deg); }
+    .nav-group-chevron { transition: transform 0.2s ease; }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+</head>
+<body class="bg-slate-50 dark:bg-[#0b1120] text-slate-800 dark:text-slate-100 min-h-screen flex">
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl text-sm font-medium shadow-xl border"></div>
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="w-72 shrink-0 bg-white dark:bg-[#0f172a] border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between sticky top-0 h-screen overflow-y-auto z-40">
+    <div>
+      <div class="p-5 flex items-center gap-3 border-b border-slate-200/70 dark:border-slate-800">
+        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md shrink-0">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="font-bold text-base leading-tight"><span class="text-brand-600 dark:text-brand-500">SMS</span> PRO</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">École Atlas · Pédagogie</div>
+        </div>
+      </div>
+
+      <!-- Recherche de module -->
+      <div class="px-3 pt-3">
+        <div class="relative">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5"></i>
+          <input id="nav-search" oninput="filterNav()" type="text" placeholder="Rechercher un module…"
+            class="w-full pl-8 pr-3 py-1.5 bg-slate-100 dark:bg-[#111827] border border-transparent dark:border-slate-700 focus:border-brand-500 rounded-lg text-[13px] outline-none text-slate-800 dark:text-slate-100 transition" />
+        </div>
+      </div>
+
+      <div class="px-3 pt-3 pb-2">
+        <nav class="space-y-0.5 text-[13px]" id="nav-root">
+          <button onclick="switchPage('dashboard')" data-key="Vue d'ensemble pilotage" id="nav-dashboard" class="nav-item active w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Vue d'ensemble
+          </button>
+        </nav>
+      </div>
+
+      <div class="px-3 pt-2 pb-2 border-t border-slate-200/70 dark:border-slate-800 mt-1" id="nav-groups">
+
+        <div class="nav-group" data-group="Scolarité">
+          <button onclick="toggleGroup(this)" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-indigo-500 hover:text-brand-600 transition">
+            <span>Scolarité</span><i data-lucide="chevron-down" class="nav-group-chevron w-3.5 h-3.5"></i>
+          </button>
+          <div class="nav-group-items space-y-0.5 text-[13px]">
+            <button onclick="switchPage('stu')" data-key="élèves familles dossiers responsables" id="nav-stu" title="PED-STU" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><i data-lucide="users" class="w-4 h-4"></i> Élèves & familles</button>
+            <button onclick="switchPage('cls')" data-key="classes scolarité niveaux affectation" id="nav-cls" title="PED-CLS" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><i data-lucide="layers" class="w-4 h-4"></i> Classes & scolarité</button>
+            <button onclick="switchPage('tim')" data-key="emplois du temps salles créneaux" id="nav-tim" title="PED-TIM" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><i data-lucide="calendar-clock" class="w-4 h-4"></i> Emplois du temps</button>
+            <button onclick="switchPage('att')" data-key="présences retards absences appel" id="nav-att" title="PED-ATT" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><i data-lucide="check-square" class="w-4 h-4"></i> Présences & retards</button>
+            <button onclick="switchPage('adm')" data-key="admissions inscriptions candidatures lecture" id="nav-adm" title="PED-ADM" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><i data-lucide="user-plus" class="w-4 h-4"></i> Admissions <span class="ml-auto text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">Lect.</span></button>
+          </div>
+        </div>
+
+        <div class="nav-group mt-2" data-group="Évaluations">
+          <button onclick="toggleGroup(this)" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-indigo-500 hover:text-brand-600 transition">
+            <span>Évaluations</span><i data-lucide="chevron-down" class="nav-group-chevron w-3.5 h-3.5"></i>
+          </button>
+          <div class="nav-group-items space-y-0.5 text-[13px]">
+            <button onclick="switchPage('grd')" data-key="notes bulletins moyennes validation publication" id="nav-grd" title="PED-GRD" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><i data-lucide="award" class="w-4 h-4"></i> Notes & bulletins <span id="nav-grd-badge" class="ml-auto bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 text-[10px] font-semibold px-1.5 rounded-full">2</span></button>
+            <button onclick="switchPage('hom')" data-key="cahier texte devoirs leçons rendus" id="nav-hom" title="PED-HOM" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><i data-lucide="notebook-pen" class="w-4 h-4"></i> Cahier de texte</button>
+            <button onclick="switchPage('cmp')" data-key="compétences grilles bilans" id="nav-cmp" title="PED-CMP" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><i data-lucide="target" class="w-4 h-4"></i> Compétences</button>
+            <button onclick="switchPage('exm')" data-key="examens calendrier convocations anonymat" id="nav-exm" title="PED-EXM" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Examens</button>
+          </div>
+        </div>
+
+        <div class="nav-group mt-2" data-group="Vie scolaire">
+          <button onclick="toggleGroup(this)" class="w-full flex items-center justify-between px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-indigo-500 hover:text-brand-600 transition">
+            <span>Vie scolaire</span><i data-lucide="chevron-down" class="nav-group-chevron w-3.5 h-3.5"></i>
+          </button>
+          <div class="nav-group-items space-y-0.5 text-[13px]">
+            <button onclick="switchPage('dis')" data-key="discipline incidents sanctions récompenses valorisation" id="nav-dis" title="PED-DIS" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><i data-lucide="shield-alert" class="w-4 h-4"></i> Discipline & valorisation</button>
+            <button onclick="switchPage('ori')" data-key="orientation entretiens parcours accompagnement" id="nav-ori" title="PED-ORI" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><i data-lucide="compass" class="w-4 h-4"></i> Orientation</button>
+            <button onclick="switchPage('lms')" data-key="apprentissage numérique ressources quiz lms" id="nav-lms" title="PED-LMS" class="nav-item w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition"><i data-lucide="laptop" class="w-4 h-4"></i> Apprentissage num.</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="px-3 pt-2 pb-2 border-t border-slate-200/70 dark:border-slate-800 mt-1">
+        <a href="index.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs text-slate-500 hover:text-brand-600 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Tous les rôles (index)
+        </a>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0">DP</div>
+        <div class="min-w-0">
+          <div class="text-xs font-semibold truncate">Mme K. Alami</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Directrice pédagogique</div>
+        </div>
+      </div>
+      <button onclick="notify('Session locale clôturée.')" class="p-2 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition" title="Déconnexion">
+        <i data-lucide="log-out" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="glass h-16 border-b border-slate-200 dark:border-slate-800 px-6 flex items-center justify-between sticky top-0 z-30">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleSidebar()" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="panel-left" class="w-4 h-4"></i>
+        </button>
+        <div>
+          <nav id="breadcrumb" class="text-[10px] text-slate-400 mb-0.5">Accueil <span class="mx-1">/</span> <span class="text-brand-600 dark:text-indigo-400 font-medium">Pédagogie</span></nav>
+          <h1 id="page-title" class="text-base font-bold leading-tight">Vue d'ensemble</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <button onclick="toggleTheme()" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Thème clair / sombre">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:inline"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="p-6 max-w-7xl w-full mx-auto space-y-6">
+
+      <!-- DASHBOARD -->
+      <section id="page-dashboard" class="space-y-6">
+        <div class="hero-gradient rounded-2xl p-6 text-white relative overflow-hidden shadow-lg">
+          <div class="relative z-10 flex flex-wrap justify-between items-center gap-4">
+            <div class="max-w-xl">
+              <p class="text-[11px] uppercase tracking-wider text-indigo-200 font-semibold mb-1">Pédagogie · École Atlas</p>
+              <h2 class="text-2xl font-bold mb-1">Pilotage académique</h2>
+              <p class="text-sm text-indigo-100/90">Année 2026-2027 · Semestre 1 en cours.</p>
+            </div>
+            <button onclick="switchPage('grd')" class="bg-white text-brand-700 hover:bg-indigo-50 font-semibold px-4 py-2 rounded-lg text-sm shadow-sm transition">
+              Valider les bulletins
+            </button>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div onclick="switchPage('cls')" class="cursor-pointer stat-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+            <div><p class="text-xs text-slate-500">Classes actives</p><p id="kpi-classes" class="text-2xl font-bold mt-1">3</p><span class="text-[11px] text-brand-600 dark:text-indigo-400 mt-1 inline-block hover:underline">Gérer les classes →</span></div>
+            <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-brand-600 flex items-center justify-center"><i data-lucide="layers" class="w-5 h-5"></i></div>
+          </div>
+          <div onclick="switchPage('cur')" class="cursor-pointer stat-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+            <div><p class="text-xs text-slate-500">Matières configurées</p><p id="kpi-subjects" class="text-2xl font-bold mt-1">3</p><span class="text-[11px] text-brand-600 dark:text-indigo-400 mt-1 inline-block hover:underline">Voir les matières →</span></div>
+            <div class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-900/40 text-sky-600 flex items-center justify-center"><i data-lucide="book-open" class="w-5 h-5"></i></div>
+          </div>
+          <div class="stat-card bg-white dark:bg-[#111827] border border-amber-200 dark:border-amber-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+            <div>
+              <p class="text-xs text-slate-500">Bulletins à valider</p><p id="kpi-grades" class="text-2xl font-bold mt-1">2</p>
+              <button onclick="validateAllGrades()" id="btn-quick-validate" class="mt-1 text-[11px] font-semibold text-amber-600 hover:underline">✓ Tout valider maintenant</button>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 flex items-center justify-center"><i data-lucide="award" class="w-5 h-5"></i></div>
+          </div>
+          <div class="stat-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+            <div>
+              <p class="text-xs text-slate-500">Incidents / Discipline</p><p id="kpi-dis" class="text-2xl font-bold mt-1">2</p>
+              <button onclick="openIncidentModal()" class="mt-1 text-[11px] font-semibold text-brand-600 dark:text-indigo-400 hover:underline">+ Signaler un incident</button>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-rose-100 dark:bg-rose-900/40 text-rose-600 flex items-center justify-center"><i data-lucide="shield-alert" class="w-5 h-5"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ÉLÈVES & FAMILLES -->
+      <section id="page-stu" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
+          <h3 class="font-semibold text-sm">Élèves et familles</h3>
+          <div class="relative max-w-xs">
+            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5"></i>
+            <input oninput="filterStudents(this.value)" placeholder="Rechercher un élève ou une classe…" class="w-full pl-8 pr-3 py-1.5 bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-lg text-sm outline-none focus:border-brand-500" />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs text-slate-500 border-b border-slate-200 dark:border-slate-800">
+                <tr><th class="py-2">Élève</th><th>Classe</th><th>Responsable légal</th><th>Fratrie</th><th>Statut</th></tr>
+              </thead>
+              <tbody id="stu-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLASSES -->
+      <section id="page-cls" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-4">
+          <div>
+            <h3 class="font-semibold text-sm">Classes et scolarité</h3>
+            <p class="text-xs text-slate-500">Niveaux & filières · Classes · Affectation · Passage/redoublement · Changement de classe</p>
+          </div>
+          <div class="grid md:grid-cols-4 gap-3 items-end bg-slate-50 dark:bg-[#0b1120] p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div>
+              <label class="text-xs text-slate-500">Niveau / Filière</label>
+              <select id="cls-level-select" onchange="toggleCustomInput('cls-level-select','cls-level-custom')" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1">
+                <option value="Primaire — CM2">Primaire — CM2</option>
+                <option value="Collège — 3AC">Collège — 3AC</option>
+                <option value="Lycée — 1BAC Sciences">Lycée — 1BAC Sciences</option>
+                <option value="Lycée — 2BAC Sciences Maths">Lycée — 2BAC Sciences Maths</option>
+                <option value="__custom__">➕ Autre / Personnalisé…</option>
+              </select>
+              <input id="cls-level-custom" placeholder="Niveau personnalisé" class="hidden w-full bg-white dark:bg-[#111827] border border-indigo-400 rounded-lg px-3 py-2 text-sm mt-2" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-500">Nom de la classe</label>
+              <input id="cls-name" placeholder="Ex. 2BAC-SM-A" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-500">Capacité</label>
+              <input id="cls-cap" type="number" value="28" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1" />
+            </div>
+            <button onclick="addClass()" class="bg-brand-600 hover:bg-brand-500 text-white px-4 py-2 rounded-lg text-sm font-medium">+ Créer la classe</button>
+          </div>
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs text-slate-500 border-b border-slate-200 dark:border-slate-800"><tr><th class="py-2">Classe</th><th>Niveau / Filière</th><th>Professeur principal</th><th class="w-56">Remplissage</th></tr></thead>
+            <tbody id="cls-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- EMPLOIS DU TEMPS -->
+      <section id="page-tim" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <h3 class="font-semibold text-sm">Emplois du temps</h3>
+            <button onclick="notify('Contrôle anti-conflits exécuté : 0 conflit détecté.')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-600 hover:bg-brand-500 text-white">Vérifier les conflits</button>
+          </div>
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs text-slate-500 border-b border-slate-200 dark:border-slate-800"><tr><th class="py-2">Classe</th><th>Créneaux / semaine</th><th>Salles</th><th>Statut</th></tr></thead>
+            <tbody id="tim-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PRÉSENCES -->
+      <section id="page-att" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
+          <h3 class="font-semibold text-sm">Présences et retards</h3>
+          <div class="grid sm:grid-cols-3 gap-3 text-sm">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800"><div class="text-xs text-slate-500">Taux de présence du jour</div><div class="text-xl font-bold mt-1 text-emerald-600">96,2 %</div></div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800"><div class="text-xs text-slate-500">Absences non justifiées</div><div class="text-xl font-bold mt-1 text-rose-600">7</div></div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800"><div class="text-xs text-slate-500">Justificatifs en attente</div><div class="text-xl font-bold mt-1 text-amber-600">14</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADMISSIONS (lecture seule) -->
+      <section id="page-adm" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+          <div class="flex justify-between items-center mb-2">
+            <h3 class="font-semibold text-sm">Admissions et inscriptions</h3>
+            <span class="px-2 py-0.5 rounded-full text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-500">Lecture seule</span>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-3 text-sm mt-3">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800"><div class="text-xs text-slate-500">Candidatures</div><div class="text-xl font-bold mt-1">118</div></div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800"><div class="text-xs text-slate-500">Admises</div><div class="text-xl font-bold mt-1 text-emerald-600">94</div></div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800"><div class="text-xs text-slate-500">Réinscriptions</div><div class="text-xl font-bold mt-1 text-brand-600">412</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- NOTES & BULLETINS -->
+      <section id="page-grd" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <h3 class="font-semibold text-sm">Notes et bulletins</h3>
+            <div class="flex items-center gap-2">
+              <select id="grd-filter-cls" onchange="renderGrades()" class="bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs outline-none focus:border-brand-500"><option value="all">Toutes les classes</option></select>
+              <select id="grd-filter-status" onchange="renderGrades()" class="bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs outline-none focus:border-brand-500">
+                <option value="all">Tous les statuts</option>
+                <option value="À valider">À valider</option>
+                <option value="Validé">Validé</option>
+              </select>
+              <button id="btn-validate-all" onclick="validateAllGrades()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white">✓ Tout valider</button>
+              <button onclick="publishGrades()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-600 hover:bg-brand-500 text-white">Publier en PDF</button>
+            </div>
+          </div>
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs text-slate-500 border-b border-slate-200 dark:border-slate-800"><tr><th class="py-2">Classe</th><th>Période</th><th>Moyenne</th><th>Statut</th><th class="text-right">Action</th></tr></thead>
+            <tbody id="grd-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- CAHIER DE TEXTE -->
+      <section id="page-hom" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
+          <h3 class="font-semibold text-sm">Cahier de texte et devoirs</h3>
+          <div id="hom-list" class="space-y-2"></div>
+        </div>
+      </section>
+
+      <!-- COMPÉTENCES -->
+      <section id="page-cmp" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
+          <h3 class="font-semibold text-sm">Compétences</h3>
+          <div id="cmp-list" class="grid sm:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- EXAMENS -->
+      <section id="page-exm" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
+          <h3 class="font-semibold text-sm">Examens — Calendrier du semestre 1</h3>
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs text-slate-500 border-b border-slate-200 dark:border-slate-800"><tr><th class="py-2">Date</th><th>Épreuve</th><th>Classes</th><th>Salle</th><th>Statut</th></tr></thead>
+            <tbody id="exm-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- APPRENTISSAGE NUMÉRIQUE -->
+      <section id="page-lms" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
+          <h3 class="font-semibold text-sm">Apprentissage numérique</h3>
+          <div id="lms-list" class="grid sm:grid-cols-3 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- DISCIPLINE -->
+      <section id="page-dis" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <h3 class="font-semibold text-sm">Discipline et valorisation</h3>
+            <button onclick="openIncidentModal()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-600 hover:bg-brand-500 text-white">+ Signaler un incident / récompense</button>
+          </div>
+          <div id="dis-list" class="space-y-2 text-sm"></div>
+        </div>
+      </section>
+
+      <!-- ORIENTATION -->
+      <section id="page-ori" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-3">
+          <h3 class="font-semibold text-sm">Orientation et accompagnement</h3>
+          <div id="ori-list" class="space-y-2"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODALE INCIDENT / RÉCOMPENSE -->
+  <div id="modal-overlay" onclick="closeIncidentModal()" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-[2px] z-50 flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-md p-6 space-y-4">
+      <h3 class="font-semibold text-base">Signaler un incident / une récompense</h3>
+      <div>
+        <label class="text-xs text-slate-500">Type</label>
+        <select id="inc-type" class="w-full mt-1 bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-brand-500">
+          <option value="Incident">Incident</option>
+          <option value="Sanction">Sanction</option>
+          <option value="Récompense">Récompense</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-xs text-slate-500">Classe concernée</label>
+        <select id="inc-cls" class="w-full mt-1 bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-brand-500"></select>
+      </div>
+      <div>
+        <label class="text-xs text-slate-500">Description</label>
+        <textarea id="inc-text" rows="3" placeholder="Ex : Retards répétés cette semaine (suivi éducatif)" class="w-full mt-1 bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-brand-500"></textarea>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button onclick="closeIncidentModal()" class="px-3 py-2 rounded-lg text-sm border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800">Annuler</button>
+        <button onclick="submitIncident()" class="px-4 py-2 rounded-lg text-sm font-medium bg-brand-600 hover:bg-brand-500 text-white">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PAGES = {
+      dashboard: ['Vue d\'ensemble', 'Accueil / Pédagogie'],
+      stu: ['Élèves & familles', 'Accueil / Pédagogie / Scolarité / Élèves'],
+      cls: ['Classes & scolarité', 'Accueil / Pédagogie / Scolarité / Classes'],
+      tim: ['Emplois du temps', 'Accueil / Pédagogie / Scolarité / Emplois du temps'],
+      att: ['Présences & retards', 'Accueil / Pédagogie / Scolarité / Présences'],
+      adm: ['Admissions (lecture)', 'Accueil / Pédagogie / Scolarité / Admissions'],
+      grd: ['Notes & bulletins', 'Accueil / Pédagogie / Évaluations / Bulletins'],
+      hom: ['Cahier de texte & devoirs', 'Accueil / Pédagogie / Évaluations / Cahier de texte'],
+      cmp: ['Compétences', 'Accueil / Pédagogie / Évaluations / Compétences'],
+      exm: ['Examens', 'Accueil / Pédagogie / Évaluations / Examens'],
+      dis: ['Discipline & valorisation', 'Accueil / Pédagogie / Vie scolaire / Discipline'],
+      ori: ['Orientation', 'Accueil / Pédagogie / Vie scolaire / Orientation'],
+      lms: ['Apprentissage numérique', 'Accueil / Pédagogie / Vie scolaire / LMS']
+    };
+
+    // ===== Données persistées (localStorage) =====
+    const DEFAULT_STATE = {
+      CLASSES: [
+        { name: '2BAC-SM-A', level: 'Lycée — 2BAC Sciences Maths', cap: 26, filled: 24, teacher: 'M. Berrada' },
+        { name: '3AC-B', level: 'Collège — 3AC', cap: 28, filled: 27, teacher: 'Mme Fassi' },
+        { name: 'CM2-A', level: 'Primaire — CM2', cap: 25, filled: 19, teacher: 'Mme Naciri' }
+      ],
+      SUBJECTS: [
+        { name: 'Mathématiques', coef: 7, ref: 'National' },
+        { name: 'Physique-Chimie', coef: 5, ref: 'National' },
+        { name: 'Français', coef: 4, ref: 'National' }
+      ],
+      GRADES: [
+        { cls: '2BAC-SM-A', period: 'Semestre 1', avg: '14.8 / 20', status: 'À valider' },
+        { cls: '3AC-B', period: 'Semestre 1', avg: '13.4 / 20', status: 'À valider' },
+        { cls: 'CM2-A', period: 'Semestre 1', avg: '15.6 / 20', status: 'Validé' }
+      ],
+      DIS: [
+        { type: 'Récompense', cls: '2BAC-SM-A', text: 'Félicitations du conseil de classe' },
+        { type: 'Incident', cls: '3AC-B', text: 'Retards répétés (suivi éducatif)' }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('smspro_pd_state');
+        const data = raw ? JSON.parse(raw) : DEFAULT_STATE;
+        return { ...structuredClone(DEFAULT_STATE), ...data };
+      } catch (e) { return structuredClone(DEFAULT_STATE); }
+    }
+    function saveState() {
+      try { localStorage.setItem('smspro_pd_state', JSON.stringify({ CLASSES, SUBJECTS, GRADES, DIS })); } catch (e) {}
+    }
+    const S = loadState();
+    let CLASSES = S.CLASSES, SUBJECTS = S.SUBJECTS, GRADES = S.GRADES, DIS = S.DIS;
+
+    const STUDENTS = [
+      { name: 'Amine El Idrissi', cls: '2BAC-SM-A', resp: 'M. El Idrissi', sib: '1 frère', status: 'Actif' },
+      { name: 'Salma Benali', cls: '3AC-B', resp: 'Mme Benali', sib: '—', status: 'Actif' },
+      { name: 'Youssef Naciri', cls: 'CM2-A', resp: 'Mme Naciri', sib: '1 sœur', status: 'Actif' },
+      { name: 'Lina Chraibi', cls: '2BAC-SM-A', resp: 'M. Chraibi', sib: '—', status: 'Actif' }
+    ];
+
+    const TIMETABLE = [
+      { cls: '2BAC-SM-A', slots: 32, rooms: 'Salle 12, Labo 2', status: 'Publié' },
+      { cls: '3AC-B', slots: 30, rooms: 'Salle 8', status: 'Publié' },
+      { cls: 'CM2-A', slots: 28, rooms: 'Salle 3', status: 'Brouillon' }
+    ];
+
+    const HOMEWORK = [
+      { cls: '2BAC-SM-A', subject: 'Mathématiques', text: 'Chapitre 4 : suites numériques — exercices 12 à 18', due: 'Demain', returned: '26 / 28' },
+      { cls: '3AC-B', subject: 'Français', text: 'Lecture : « Le Dernier Jour d\'un condamné » — fiche de lecture', due: 'Vendredi', returned: '19 / 27' },
+      { cls: 'CM2-A', subject: 'SVT', text: 'Exposé : la chaîne alimentaire (binômes)', due: 'Lundi', returned: '—' }
+    ];
+
+    const COMPETENCIES = [
+      { cls: '2BAC-SM-A', comp: 'Raisonnement scientifique', level: 'Acquis — 82 %' },
+      { cls: '3AC-B', comp: 'Expression écrite', level: 'En cours — 64 %' },
+      { cls: 'CM2-A', comp: 'Autonomie & méthode', level: 'Acquis — 78 %' },
+      { cls: '3AC-B', comp: 'Résolution de problèmes', level: 'Fragile — 48 %' }
+    ];
+
+    const EXAMS = [
+      { date: '2027-01-12', subject: 'Mathématiques', cls: '2BAC-SM-A', room: 'Salle 12', status: 'Planifié' },
+      { date: '2027-01-14', subject: 'Physique-Chimie', cls: '2BAC-SM-A', room: 'Labo 2', status: 'Planifié' },
+      { date: '2027-01-15', subject: 'Français', cls: '3AC-B', room: 'Salle 8', status: 'Convocations envoyées' }
+    ];
+
+    const LMS = [
+      { title: 'Ressources & vidéos', detail: '142 ressources · 38 vidéos' },
+      { title: 'Quiz interactifs', detail: '27 quiz · taux de réussite moyen 71 %' },
+      { title: 'Dépôt de travaux', detail: '56 dépôts ce mois · 4 en retard' }
+    ];
+
+    const ORIENTATION = [
+      { date: '2026-12-15', text: 'Entretien d\'orientation — 2BAC-SM-A (filières scientifiques)', who: 'Mme K. Alami' },
+      { date: '2026-12-18', text: 'Point de suivi individualisé — 3AC-B', who: 'Professeur principal 3AC-B' }
+    ];
+
+    // ===== UI de base =====
+    function notify(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl text-sm font-medium shadow-xl border bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950 dark:text-emerald-100 dark:border-emerald-800';
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+    function toggleTheme() { const d = document.documentElement.classList.toggle('dark'); try { localStorage.setItem('smspro_theme', d ? 'dark' : 'light'); } catch (e) {} lucide.createIcons(); }
+    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('hidden'); }
+    function toggleGroup(btn) { btn.parentElement.classList.toggle('nav-group-collapsed'); }
+
+    function switchPage(k) {
+      Object.keys(PAGES).forEach(p => {
+        document.getElementById(`page-${p}`).classList.toggle('hidden', p !== k);
+        const nav = document.getElementById(`nav-${p}`);
+        if (nav) nav.classList.toggle('active', p === k);
+      });
+      document.getElementById('page-title').textContent = PAGES[k][0];
+      document.getElementById('breadcrumb').innerHTML = PAGES[k][1].split('/').map((s, i, arr) =>
+        i === arr.length - 1 ? `<span class="text-brand-600 dark:text-indigo-400 font-medium">${s.trim()}</span>` : `${s.trim()}`
+      ).join(' <span class="mx-1 text-slate-300 dark:text-slate-600">/</span> ');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function filterNav() {
+      const q = document.getElementById('nav-search').value.trim().toLowerCase();
+      document.querySelectorAll('#nav-groups .nav-group').forEach(group => {
+        let visible = 0;
+        group.querySelectorAll('.nav-item').forEach(btn => {
+          const hay = (btn.dataset.key + ' ' + btn.textContent).toLowerCase();
+          const show = !q || hay.includes(q);
+          btn.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+        group.classList.toggle('hidden', visible === 0);
+        if (q && visible > 0) group.classList.remove('nav-group-collapsed');
+      });
+    }
+
+    function toggleCustomInput(selectId, customInputId) {
+      const sel = document.getElementById(selectId);
+      const inp = document.getElementById(customInputId);
+      const isCustom = sel.value === '__custom__';
+      inp.classList.toggle('hidden', !isCustom);
+      if (isCustom) inp.focus();
+    }
+    function getSelectOrCustom(selectId, customInputId) {
+      const sel = document.getElementById(selectId);
+      return sel.value === '__custom__' ? document.getElementById(customInputId).value.trim() : sel.value;
+    }
+
+    // ===== Rendus =====
+    function renderClasses() {
+      document.getElementById('kpi-classes').textContent = CLASSES.length;
+      document.getElementById('cls-tbody').innerHTML = CLASSES.map(c => {
+        const pct = Math.min(100, Math.round((c.filled / c.cap) * 100));
+        const color = pct >= 95 ? 'bg-rose-500' : pct >= 70 ? 'bg-emerald-500' : 'bg-amber-500';
+        return `<tr>
+          <td class="py-2.5 font-medium">${c.name}</td><td>${c.level}</td><td>${c.teacher || '—'}</td>
+          <td>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden"><div class="h-full ${color} rounded-full" style="width:${pct}%"></div></div>
+              <span class="text-xs text-slate-500 w-14">${c.filled}/${c.cap}</span>
+            </div>
+          </td></tr>`;
+      }).join('');
+      renderIncidentClassOptions();
+    }
+    function addClass() {
+      const level = getSelectOrCustom('cls-level-select', 'cls-level-custom');
+      const name = document.getElementById('cls-name').value.trim();
+      const cap = parseInt(document.getElementById('cls-cap').value) || 25;
+      if (!level || !name) return notify('Niveau et nom de classe requis.');
+      if (CLASSES.some(c => c.name === name)) return notify('Une classe porte déjà ce nom.');
+      CLASSES.push({ name, level, cap, filled: 0, teacher: '—' });
+      document.getElementById('cls-name').value = '';
+      saveState(); renderClasses(); notify(`Classe « ${name} » créée.`);
+    }
+
+    function renderSubjects() {
+      document.getElementById('kpi-subjects').textContent = SUBJECTS.length;
+      renderClasses();
+    }
+
+    function renderStudents(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const rows = STUDENTS.filter(s => !q || s.name.toLowerCase().includes(q) || s.cls.toLowerCase().includes(q));
+      document.getElementById('stu-tbody').innerHTML = rows.map(s => `
+        <tr><td class="py-2.5 font-medium">${s.name}</td><td>${s.cls}</td><td>${s.resp}</td><td>${s.sib}</td>
+        <td><span class="px-2 py-0.5 rounded-full text-xs bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">${s.status}</span></td></tr>`).join('')
+        || '<tr><td colspan="5" class="py-4 text-center text-slate-400 text-sm">Aucun élève trouvé.</td></tr>';
+    }
+    function filterStudents(v) { renderStudents(v); }
+
+    function renderTimetable() {
+      document.getElementById('tim-tbody').innerHTML = TIMETABLE.map(t => `
+        <tr><td class="py-2.5 font-medium">${t.cls}</td><td>${t.slots}</td><td>${t.rooms}</td>
+        <td><span class="px-2 py-0.5 rounded-full text-xs ${t.status === 'Publié' ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}">${t.status}</span></td></tr>`).join('');
+    }
+
+    function renderHomework() {
+      document.getElementById('hom-list').innerHTML = HOMEWORK.map(h => `
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 flex flex-wrap justify-between items-center gap-2">
+          <div><div class="font-medium">${h.subject} · ${h.cls}</div><div class="text-xs text-slate-500">${h.text}</div></div>
+          <div class="text-right"><span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300">${h.due}</span><div class="text-[11px] text-slate-400 mt-1">Rendus : ${h.returned}</div></div>
+        </div>`).join('');
+    }
+
+    function renderCompetencies() {
+      document.getElementById('cmp-list').innerHTML = COMPETENCIES.map(c => `
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800">
+          <div class="text-xs text-slate-500">${c.cls}</div>
+          <div class="font-medium text-sm mt-0.5">${c.comp}</div>
+          <div class="text-xs mt-1 font-medium ${c.level.startsWith('Acquis') ? 'text-emerald-600' : c.level.startsWith('Fragile') ? 'text-rose-600' : 'text-amber-600'}">${c.level}</div>
+        </div>`).join('');
+    }
+
+    function renderExams() {
+      document.getElementById('exm-tbody').innerHTML = EXAMS.map(e => `
+        <tr><td class="py-2.5 font-medium">${e.date}</td><td>${e.subject}</td><td>${e.cls}</td><td>${e.room}</td>
+        <td><span class="px-2 py-0.5 rounded-full text-xs bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300">${e.status}</span></td></tr>`).join('');
+    }
+
+    function renderLms() {
+      document.getElementById('lms-list').innerHTML = LMS.map(l => `
+        <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800">
+          <div class="font-medium text-sm">${l.title}</div><div class="text-xs text-slate-500 mt-1">${l.detail}</div>
+        </div>`).join('');
+    }
+
+    function renderOrientation() {
+      document.getElementById('ori-list').innerHTML = ORIENTATION.map(o => `
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 flex flex-wrap justify-between items-center gap-2 text-sm">
+          <span>${o.text}</span>
+          <span class="text-xs text-slate-500">${o.date} · ${o.who}</span>
+        </div>`).join('');
+    }
+
+    function pendingGrades() { return GRADES.filter(g => g.status === 'À valider').length; }
+
+    function renderGrades() {
+      const pending = pendingGrades();
+      document.getElementById('kpi-grades').textContent = pending;
+      const badge = document.getElementById('nav-grd-badge');
+      badge.textContent = pending;
+      badge.classList.toggle('hidden', pending === 0);
+      document.getElementById('btn-validate-all').classList.toggle('hidden', pending === 0);
+      document.getElementById('btn-quick-validate').classList.toggle('hidden', pending === 0);
+
+      const fc = document.getElementById('grd-filter-cls').value;
+      const fs = document.getElementById('grd-filter-status').value;
+      const rows = GRADES.map((g, i) => ({ ...g, i })).filter(g =>
+        (fc === 'all' || g.cls === fc) && (fs === 'all' || g.status === fs));
+      document.getElementById('grd-tbody').innerHTML = rows.map(g => `
+        <tr>
+          <td class="py-2.5 font-medium">${g.cls}</td><td>${g.period}</td><td>${g.avg}</td>
+          <td><span class="px-2 py-0.5 rounded-full text-xs ${g.status === 'Validé' ? 'bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300' : 'bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300'}">${g.status}</span></td>
+          <td class="text-right">${g.status === 'À valider' ? `<button onclick="validateGrade(${g.i})" class="text-xs text-emerald-600 hover:underline">Valider</button>` : '—'}</td>
+        </tr>`).join('') || '<tr><td colspan="5" class="py-4 text-center text-slate-400 text-sm">Aucun bulletin ne correspond aux filtres.</td></tr>';
+    }
+    function validateGrade(i) {
+      GRADES[i].status = 'Validé'; saveState(); renderGrades(); notify(`Bulletins « ${GRADES[i].cls} » validés.`);
+    }
+    function validateAllGrades() {
+      const n = pendingGrades();
+      if (!n) return notify('Tous les bulletins sont déjà validés.');
+      GRADES.forEach(g => g.status = 'Validé');
+      saveState(); renderGrades(); notify(`${n} bulletin(s) validé(s).`);
+    }
+    function publishGrades() {
+      const pending = pendingGrades();
+      if (pending > 0) return notify(`Impossible de publier : ${pending} bulletin(s) encore à valider.`);
+      if (confirm('Publier les bulletins du semestre 1 en PDF pour les familles ?')) notify('Bulletins publiés en PDF (simulation).');
+    }
+
+    function renderDis() {
+      document.getElementById('kpi-dis').textContent = DIS.length;
+      const colors = { 'Incident': 'text-rose-600', 'Sanction': 'text-amber-600', 'Récompense': 'text-emerald-600' };
+      document.getElementById('dis-list').innerHTML = DIS.map(d => `
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800 flex flex-wrap justify-between items-center gap-2">
+          <span>${d.text}</span>
+          <span class="flex items-center gap-2"><span class="text-xs text-slate-400">${d.cls}</span><span class="text-xs font-medium ${colors[d.type] || 'text-indigo-500'}">${d.type}</span></span>
+        </div>`).join('');
+    }
+
+    function renderIncidentClassOptions() {
+      const sel = document.getElementById('inc-cls');
+      const cur = sel.value;
+      sel.innerHTML = CLASSES.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+      if (cur && CLASSES.some(c => c.name === cur)) sel.value = cur;
+    }
+
+    // ===== Modale incident =====
+    function openIncidentModal() { document.getElementById('modal-overlay').classList.remove('hidden'); }
+    function closeIncidentModal() { document.getElementById('modal-overlay').classList.add('hidden'); }
+    function submitIncident() {
+      const type = document.getElementById('inc-type').value;
+      const cls = document.getElementById('inc-cls').value;
+      const text = document.getElementById('inc-text').value.trim();
+      if (!text) return notify('La description est requise.');
+      DIS.unshift({ type, cls, text });
+      document.getElementById('inc-text').value = '';
+      closeIncidentModal();
+      saveState(); renderDis();
+      notify(`${type} enregistré pour ${cls}.`);
+    }
+
+    // ===== Init =====
+    document.getElementById('grd-filter-cls').innerHTML =
+      '<option value="all">Toutes les classes</option>' + CLASSES.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+    try { if (localStorage.getItem('smspro_theme') === 'light') document.documentElement.classList.remove('dark'); } catch (e) {}
+    renderClasses(); renderSubjects(); renderStudents(); renderTimetable(); renderHomework();
+    renderCompetencies(); renderExams(); renderLms(); renderOrientation(); renderGrades(); renderDis();
+    lucide.createIcons();
+  </script>
+</body>
+</html>

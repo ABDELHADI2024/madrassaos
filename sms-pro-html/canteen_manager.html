@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMS PRO — Gestionnaire cantine (canteen_manager)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca' },
+            surface: { light: '#f8fafc', dark: '#0b1120', cardLight: '#ffffff', cardDark: '#111827' }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .glass {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .dark .glass {
+      background: rgba(15, 23, 42, 0.82);
+    }
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.16), rgba(79, 70, 229, 0.04));
+      color: #4f46e5;
+      border-right: 3px solid #6366f1;
+      font-weight: 600;
+    }
+    .dark .nav-item.active {
+      color: #a5b4fc;
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.22), rgba(79, 70, 229, 0.05));
+    }
+    .stat-card {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+    }
+    .confirm-badge {
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid rgba(14, 165, 233, 0.3);
+      color: #3b82f6;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-[#0b1120] text-slate-800 dark:text-slate-100 min-h-screen flex">
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl text-sm font-medium shadow-xl border"></div>
+
+  <!-- SIDEBAR w-72 -->
+  <aside id="sidebar" class="w-72 shrink-0 bg-white dark:bg-[#0f172a] border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between sticky top-0 h-screen overflow-y-auto z-40 transition-all duration-200">
+    <div>
+      <div class="p-5 flex items-center gap-3 border-b border-slate-200/70 dark:border-slate-800">
+        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md">
+          <i data-lucide "utensils" class="w-5 h-5"></i>
+</div>
+        <div class="min-w-0">
+          <div class="font-bold text-base leading-tight"><span class="text-brand-600 dark:text-brand-500">SMS</span> PRO</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">École · CM-001</div>
+        </div>
+      </div>
+
+      <div class="px-3 pt-4 pb-2">
+        <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Espace Établissement · /school/logistics/canteen</div>
+        <nav class="space-y-0.5 text-[13px]">
+          <button onclick="switchPage('overview')" id="nav-overview" class="nav-item active w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition">
+            <i data-lucide "utensils" class="w-4 h-4"></i> Vue d'ensemble
+          </button>
+          <button onclick="switchPage('reservations')" id="nav-reservations" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+            <i data-lucide "calendar" class="w-4 h-4"></i> Reservations
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0">CM</div>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold truncate">Gestionnaire cantine</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">canteen_manager · CM-001</div>
+          </div>
+        </div>
+        <button onclick="notify('Session locale clôturée (maquette).')" class="p-2 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition" title="Déconnexion">
+          <i data-lucide "log-out" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </aside>
+
+  <!-- MAIN -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- GLASS HEADER -->
+    <header class="glass h-16 border-b border-slate-200 dark:border-slate-800 px-6 flex items-center justify-between sticky top-0 z-30">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleSidebar()" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Afficher/masquer le menu">
+          <i data-lucide "panel-left" class="w-4 h-4"></i>
+</div>
+        <div>
+          <h1 id="page-title" class="text-base font-bold leading-tight">Gestionnaire Cantine</h1>
+          <p id="page-route" class="text-[11px] text-slate-500 dark:text-slate-400">/school/logistics/canteen · Gestionnaire cantine (canteen_manager)</p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800">MAQUETTE</span>
+          <button onclick="toggleTheme()" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Clair / Sombre">
+            <i data-lucide "moon" class="w-4 h-4 dark:hidden"></i>
+            <i data-lucide "sun" class="w-4 h-4 hidden dark:inline"></i>
+</div>
+</header>
+
+  <!-- MAIN -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- VUE D'ENSEMBLE -->
+    <section id="page-overview" class="space-y-6">
+      <div class="hero-gradient rounded-2xl p-6 text-white relative overflow-hidden shadow-lg">
+        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-white/10"></div>
+        <div class="relative z-10 flex flex-wrap justify-between items-center gap-4">
+          <div class="max-w-xl">
+            <p class="text-[11px] uppercase tracking-wider text-indigo-200 font-semibold mb-1">Périmètre école : CM-001</p>
+            <h2 class="text-2xl font-bold mb-1">Gestionnaire de cantine</h2>
+            <p class="text-sm text-indigo-100/90">Menus, régimes, réservations et consommation. Périmètre à confirmer selon spec canonique.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="stat-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+          <div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Régimes spéciaux</p>
+            <p id="kpi-diets" class="text-2xl font-bold mt-1">0</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 flex items-center justify-center"><i data-lucide "droplet" class="w-5 h-5"></i></div>
+        </div>
+        <div class="stat-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+          <div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Réservations en cours</p>
+            <p id="kpi-reservations" class="text-2xl font-bold mt-1">0</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl:bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300 flex items-center justify-center"><i data-lucide "calendar-check" class="w-5 h-5"></i></div>
+        </div>
+        <div class="stat-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+          <div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Consommation journalière</p>
+            <p class="text-2xl font-bold mt-1">0</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl:bg-sky-100 dark:bg-sky-900/40 text-sky-600 dark:text-sky-300 flex items-center justify-center"><i data-lucide "shopping-basket" class="w-5 h-5"></i></div>
+        </div>
+        <div class="stat-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+          <div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Taux de satisfaction</p>
+            <p id="kpi-satisfaction" class="text-2xl font-bold mt-1">100 %</p>
+          </div>
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300 flex items-center justify-center"><i data-lucide "smile" class="w-5 h-5"></i></div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-3">
+          <div>
+            <h3 class="font-semibold text-sm">Permissions canteen_manager (à confirmer)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Menus, régimes, réservations et consommation. Périmètre à confirmer selon spec canonique.</p>
+            <ul class="list-disc pl-3 text-xs text-slate-500 dark:text-slate-400">
+              <li>Menus — <span class="confirm-badge">À confirmer</span></li>
+              <li>Régimes — <span class="confirm-badge">À confirmer</span></li>
+              <li>Réservations — <span class="confirm-badge">À confirmer</span></li>
+              <li>Consommation — <span class="confirm-badge">À confirmer</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-semibold text-sm">Codes de permissions (à confirmer)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Les codes exacts suivants sont en attente de validation canonique :</p>
+            <ul class="list-disc pl-3 text-xs text-slate-500 dark:text-slate-400">
+              <li>DIET-001 → DIET-020 : Types de régimes en attente</li>
+              <li>RES-001 → RES-010 : Réservations en attente</li>
+              <li>CONS-001 → CONS-005 : Consommation en attente</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATALOGUE -->
+      <section id="page-catalog" class="hidden">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+          <h3 class="font-semibold text-sm mb-1">Catalogue canonique SMS PRO — 9 pôles, 56 modules, 244 sous-modules</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Vue de référence issue de <code>packages/types/src/catalog.ts</code>.</p>
+          <div id="catalog-poles" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let SCHOOLS = [
+      { name: 'École Atlas', code: 'CM-001' }
+    ];
+
+    let AUDIT = [
+      { date: '2026-12-21 12:00', actor: 'canteen_manager', action: 'overview.view', target: 'CM-001', detail: 'Canteen manager overview' }
+    ];
+
+    const POLES = [
+      { name: 'Gouvernance', mods: 6, subs: 26, codes: 'GOV-ORG, GOV-NOM, GOV-APR, GOV-EST, GOV-GRP, GOV-TSK' },
+      { name: 'Pédagogie', mods: 13, subs: 60, codes: 'PED-ADM, PED-STU, PED-CLS, PED-CUR, PED-TIM, PED-ATT, PED-HOM, PED-GRD, PED-CMP, PED-EXM, PED-LMS, PED-DIS, PED-ORI' },
+      { name: 'Finance', mods: 7, subs: 31, codes: 'FIN-FEE, FIN-INV, FIN-PAY, FIN-DUN, FIN-CSH, FIN-ACC, FIN-BUD' },
+      { name: 'Communication', mods: 7, subs: 29, codes: 'COM-PRT, COM-SPO, COM-TPO, COM-MSG, COM-NTF, COM-CAL, COM-SRV' },
+      { name: 'Logistique', mods: 7, subs: 30, codes: 'LOG-CAN, LOG-TRN, LOG-LIB, LOG-HLT, LOG-ACT, LOG-AST, LOG-FAC' },
+      { name: 'Ressources humaines', mods: 4, subs: 16, codes: 'HR-EMP, HR-WRK, HR-PAYR, HR-HRD' },
+      { name: 'Pilotage', mods: 4, subs: 17, codes: 'PIL-DAS, PIL-REP, PIL-OBJ, PIL-RSK' },
+      { name: 'Documents', mods: 4, subs: 17, codes: 'DOC-DMS, DOC-MSS, DOC-API, DOC-MIG' },
+      { name: 'Sécurité', mods: 4, subs: 18, codes: 'SEC-IAM, SEC-AUD, SEC-PRV, SEC-BCP' }
+    ];
+
+    const PAGES = {
+      overview:      ['Gestionnaire Cantine', '/school/logistics/canteen · Gestionnaire cantine (canteen_manager)'],
+      catalog:       ['Catalogue canonique', '9 pôles · 56 modules · 244 sous-modules']
+    };
+
+    function notify(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl text-sm font-medium shadow-xl border bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950 dark:text-emerald-100 dark:border-emerald-800';
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('smspro_theme', isDark ? 'dark' : 'light');
+      lucide.createIcons();
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('hidden');
+    }
+
+    function switchPage(key) {
+      Object.keys(PAGES).forEach(k => {
+        document.getElementById(`page-${k}`).classList.toggle('hidden', k !== key);
+        document.getElementById(`nav-${k}`).classList.toggle('active', k === key);
+      });
+      document.getElementById('page-title').textContent = PAGES[key][0];
+      document.getElementById('page-route').textContent = PAGES[key][1];
+    }
+
+    if (localStorage.getItem('smspro_theme') === 'light') document.documentElement.classList.remove('dark');
+    lucide.createIcons();
+  </script>
+</body>
+</html>

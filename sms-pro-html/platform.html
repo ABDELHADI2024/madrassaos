@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMS PRO — Plateforme, Sécurité & Intégrations (Pôle 9)</title>
+<script>
+window.lucide = { createIcons: function() {
+  var paths = {
+    'graduation-cap':'<path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/><path d="M22 10v6"/>',
+    'layout-dashboard':'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+    'users':'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    'building':'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+    'shield-check':'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',
+    'plug-zap':'<path d="M12 22v-5M9 8V2M15 8V2M18 8v3a6 6 0 0 1-12 0V8Z"/><path d="m13 2-3 6h4l-3 6"/>',
+    'settings-2':'<path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.12.38.37.72.72 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>',
+    'arrow-left':'<path d="m12 19-7-7 7-7M19 12H5"/>','log-out':'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>',
+    'panel-left':'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/>','moon':'<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/>',
+    'sun':'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/>',
+    'download':'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>','life-buoy':'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.2 3.2M15.2 15.2l3.2 3.2M18.4 5.6l-3.2 3.2M8.8 15.2l-3.2 3.2"/>',
+    'folder-lock':'<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10.5 11V9.5a1.5 1.5 0 0 1 3 0V11"/>',
+    'file-plus-2':'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M12 18v-6M9 15h6"/>',
+    'pen-tool':'<path d="m12 19 7-7 3 3-7 7-3-3Z M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5Z M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/>',
+    'archive':'<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4"/>',
+    'bar-chart-3':'<path d="M3 3v18h18M7 16v-5M12 16V8M17 16v-8"/>','file-bar-chart-2':'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 17v-3M12 17v-6M16 17v-4"/>',
+    'check-circle-2':'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>','sparkles':'<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/>',
+    'trending-up':'<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>','pie-chart':'<path d="M21.2 15.9A10 10 0 1 1 8.1 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10Z"/>',
+    'message-square':'<path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/>','bell-ring':'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0M2 6c.5-1 1.5-2 3-3M22 6c-.5-1-1.5-2-3-3"/>',
+    'calendar-days':'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/>',
+    'clipboard-list':'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h6"/>',
+    'presentation':'<path d="M2 3h20M4 3v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3M8 21l4-5 4 5M12 16v5"/>',
+    'utensils':'<path d="M3 2v7a3 3 0 0 0 6 0V2M6 2v20M15 2v20M15 2c4 2 6 5 6 9h-6"/>','bus':'<path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12H4Z M4 11h16M8 18v3M16 18v3"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/>',
+    'library':'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>',
+    'heart-pulse':'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/><path d="M8 12h2l1-3 2 6 1-3h2"/>',
+    'trophy':'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z M7 6H4v2a4 4 0 0 0 4 4M17 6h3v2a4 4 0 0 1-4 4"/>',
+    'package':'<path d="m12 3 9 5-9 5-9-5 9-5Z M3 8v8l9 5 9-5V8M12 13v8"/>','wrench':'<path d="M14.7 6.3a4 4 0 0 0-5-5L12 3.3 9.7 5.6 7.4 3.3a4 4 0 0 0 5 5L4 17a2.1 2.1 0 0 0 3 3l7.7-7.7a4 4 0 0 0 5-5L17.4 9.6 15.1 7.3l2.3-2.3a4 4 0 0 0-2.7 1.3Z"/>'
+  };
+  document.querySelectorAll('i[data-lucide]').forEach(function(el) {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 24 24'); svg.setAttribute('class',(el.getAttribute('class')||'')+' lucide-icon'); svg.setAttribute('aria-hidden','true'); svg.innerHTML = paths[el.getAttribute('data-lucide')] || paths['layout-dashboard'];
+    el.replaceWith(svg);
+  });
+} }; 
+</script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .glass { background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .dark .glass { background: rgba(15, 23, 42, 0.82); }
+    .nav-item.active { background: linear-gradient(90deg, rgba(99, 102, 241, 0.16), rgba(79, 70, 229, 0.04)); color: #4f46e5; border-right: 3px solid #6366f1; font-weight: 600; }
+    .dark .nav-item.active { color: #a5b4fc; background: linear-gradient(90deg, rgba(99, 102, 241, 0.22), rgba(79, 70, 229, 0.05)); }
+    .stat-card { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    .stat-card:hover { transform: translateY(-2px); }
+    .hero-gradient { background: linear-gradient(125deg, #4338ca 0%, #5b21b6 50%, #4f46e5 100%); }
+  
+*,*::before,*::after{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}h1,h2,h3,p{margin:0}button,input,select{font:inherit}button{border:0;background:transparent;color:inherit;cursor:pointer}a{color:inherit;text-decoration:none}table{border-collapse:collapse}th,td{text-align:left}.flex{display:flex}.flex-1{flex:1}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.grid{display:grid;grid-template-columns:minmax(0,1fr)}.hidden{display:none}.items-center{align-items:center}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.min-w-0{min-width:0}.shrink-0{flex-shrink:0}.w-full{width:100%}.w-72{width:18rem}.w-10{width:2.5rem}.w-9{width:2.25rem}.w-5{width:1.25rem}.w-4{width:1rem}.w-3\.5{width:.875rem}.h-screen{height:100vh}.h-16{height:4rem}.h-10{height:2.5rem}.h-9{height:2.25rem}.h-5{height:1.25rem}.h-4{height:1rem}.h-3\.5{height:.875rem}.min-h-screen{min-height:100vh}.sticky{position:sticky}.fixed{position:fixed}.relative{position:relative}.top-0{top:0}.right-5{right:1.25rem}.bottom-5{bottom:1.25rem}.z-10{z-index:10}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.p-2{padding:.5rem}.p-3{padding:.75rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.pt-3{padding-top:.75rem}.pt-4{padding-top:1rem}.pb-2{padding-bottom:.5rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mx-auto{margin-left:auto;margin-right:auto}.ml-auto{margin-left:auto}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.space-y-0\.5> :not(:last-child){margin-bottom:.125rem}.space-y-1> :not(:last-child){margin-bottom:.25rem}.space-y-2> :not(:last-child){margin-bottom:.5rem}.space-y-3> :not(:last-child){margin-bottom:.75rem}.space-y-4> :not(:last-child){margin-bottom:1rem}.space-y-6> :not(:last-child){margin-bottom:1.5rem}.divide-y> :not(:last-child){border-bottom-width:1px}.divide-slate-100> :not(:last-child){border-color:#f1f5f9}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-r{border-right-width:1px}.border-slate-200{border-color:#e2e8f0}.border-slate-200\/70{border-color:rgba(226,232,240,.7)}.border-slate-300{border-color:#cbd5e1}.border-amber-200{border-color:#fde68a}.border-indigo-200{border-color:#c7d2fe}.border-indigo-400{border-color:#818cf8}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.shadow-sm{box-shadow:0 1px 2px rgba(15,23,42,.05)}.shadow-md{box-shadow:0 4px 6px rgba(15,23,42,.1)}.shadow-lg{box-shadow:0 10px 15px rgba(15,23,42,.1)}.shadow-xl{box-shadow:0 20px 25px rgba(15,23,42,.1)}.text-left{text-align:left}.text-right{text-align:right}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-bold{font-weight:700}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}.text-xs{font-size:.75rem}.text-\[10px\]{font-size:.625rem}.text-\[11px\]{font-size:.6875rem}.text-\[13px\]{font-size:.8125rem}.text-sm{font-size:.875rem}.text-base{font-size:1rem}.text-xl{font-size:1.25rem}.text-2xl{font-size:1.5rem}.leading-tight{line-height:1.25}.tracking-wider{letter-spacing:.05em}.uppercase{text-transform:uppercase}.opacity-60{opacity:.6}.bg-white{background-color:#fff}.bg-slate-50{background-color:#f8fafc}.bg-brand-600{background-color:#4f46e5}.bg-indigo-100{background-color:#e0e7ff}.bg-emerald-100{background-color:#d1fae5}.bg-emerald-50{background-color:#ecfdf5}.bg-amber-100{background-color:#fef3c7}.bg-amber-50{background-color:#fffbeb}.bg-rose-100{background-color:#ffe4e6}.bg-sky-100{background-color:#e0f2fe}.text-slate-800{color:#1e293b}.text-slate-600{color:#475569}.text-slate-500{color:#64748b}.text-slate-400{color:#94a3b8}.text-white{color:#fff}.text-brand-600{color:#4f46e5}.text-brand-700{color:#4338ca}.text-indigo-500{color:#6366f1}.text-indigo-700{color:#4338ca}.text-indigo-200{color:#c7d2fe}.text-indigo-100\/90{color:rgba(224,231,255,.9)}.text-emerald-500{color:#10b981}.text-emerald-600{color:#059669}.text-emerald-700{color:#047857}.text-emerald-800{color:#065f46}.text-amber-500{color:#f59e0b}.text-amber-600{color:#d97706}.text-amber-700{color:#b45309}.text-amber-800{color:#92400e}.text-rose-600{color:#e11d48}.text-rose-700{color:#be123c}.text-sky-600{color:#0284c7}[class~="hover:bg-slate-100"]:hover{background-color:#f1f5f9}[class~="hover:bg-indigo-50"]:hover{background-color:#eef2ff}[class~="hover:bg-red-50"]:hover{background-color:#fef2f2}[class~="hover:bg-brand-500"]:hover{background-color:#6366f1}[class~="hover:text-brand-600"]:hover{color:#4f46e5}[class~="hover:text-red-500"]:hover{color:#ef4444}[class~="hover:underline"]:hover{text-decoration:underline}.lucide-icon{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.dark body{background-color:#0b1120;color:#f1f5f9}.dark aside.bg-white{background-color:#0f172a}.dark .bg-white{background-color:#111827}.dark .bg-slate-50{background-color:#0b1120}.dark .bg-amber-50{background-color:rgba(120,53,15,.25)}.dark .bg-emerald-50{background-color:#022c22}.dark .bg-indigo-100{background-color:rgba(49,46,129,.4)}.dark .bg-emerald-100{background-color:rgba(6,78,59,.4)}.dark .bg-amber-100{background-color:rgba(120,53,15,.4)}.dark .bg-rose-100{background-color:rgba(136,19,55,.4)}.dark .bg-sky-100{background-color:rgba(7,89,133,.4)}.dark .text-slate-800,.dark .text-slate-100{color:#f1f5f9}.dark .text-slate-600{color:#cbd5e1}.dark .text-slate-500,.dark .text-slate-400{color:#94a3b8}.dark .text-brand-600{color:#818cf8}.dark .text-indigo-500,.dark .text-indigo-700{color:#a5b4fc}.dark .text-emerald-600,.dark .text-emerald-700{color:#6ee7b7}.dark .text-amber-600,.dark .text-amber-700,.dark .text-amber-800{color:#fcd34d}.dark .text-rose-600,.dark .text-rose-700{color:#fda4af}.dark .text-sky-600{color:#7dd3fc}.dark .border-slate-200,.dark .border-slate-200\/70,.dark .border-slate-800{ border-color:#1e293b}.dark .border-slate-300,.dark .border-slate-700{border-color:#334155}.dark .border-amber-200{border-color:#92400e}.dark .border-indigo-200{border-color:#3730a3}.dark .divide-y> :not(:last-child){border-color:#1e293b}.dark [class~="hover:bg-slate-100"]:hover,.dark [class~="hover:bg-slate-800"]:hover,.dark [class~="hover:bg-slate-800/70"]:hover{background-color:#1e293b}.dark [class~="hover:bg-red-50"]:hover{background-color:rgba(127,29,29,.4)}.dark [class~="hover:text-brand-600"]:hover{color:#a5b4fc}.dark [class~="hover:text-red-500"]:hover{color:#f87171}
+@media(min-width:640px){[class~="sm:grid-cols-2"]{grid-template-columns:repeat(2,minmax(0,1fr))}[class~="sm:grid-cols-3"]{grid-template-columns:repeat(3,minmax(0,1fr))}[class~="sm:inline"]{display:inline}[class~="sm:inline-flex"]{display:inline-flex}}
+@media(min-width:768px){[class~="md:grid-cols-3"]{grid-template-columns:repeat(3,minmax(0,1fr))}[class~="md:grid-cols-4"]{grid-template-columns:repeat(4,minmax(0,1fr))}[class~="md:col-span-2"]{grid-column:span 2}}
+@media(min-width:1024px){[class~="lg:grid-cols-4"]{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.dark [class~="dark:hidden"]{display:none}.dark [class~="dark:inline"]{display:inline}
+
+</style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-client.js"></script>
+</head>
+<body class="bg-slate-50 dark:bg-[#0b1120] text-slate-800 dark:text-slate-100 min-h-screen flex">
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl text-sm font-medium shadow-xl border"></div>
+
+  <!-- SIDEBAR w-72 -->
+  <aside id="sidebar" class="w-72 shrink-0 bg-white dark:bg-[#0f172a] border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between sticky top-0 h-screen overflow-y-auto z-40">
+    <div>
+      <div class="p-5 flex items-center gap-3 border-b border-slate-200/70 dark:border-slate-800">
+        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md shrink-0">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="font-bold text-base leading-tight"><span class="text-brand-600 dark:text-brand-500">SMS</span> PRO</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Console SaaS · /platform</div>
+        </div>
+      </div>
+
+      <div class="px-3 pt-4 pb-2">
+        <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Administration SaaS</div>
+        <nav class="space-y-0.5 text-[13px]">
+          <button onclick="switchPage('dashboard')" id="nav-dashboard" class="nav-item active w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Vue d'ensemble
+          </button>
+        </nav>
+      </div>
+
+      <div class="px-3 pt-3 pb-2 border-t border-slate-200/70 dark:border-slate-800 mt-2">
+        <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-indigo-500 mb-2">Pôle 9 · Plateforme (4 / 17)</div>
+        <nav class="space-y-0.5 text-[13px]">
+          <button onclick="switchPage('ten')" id="nav-ten" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+            <i data-lucide="building" class="w-4 h-4"></i> Tenants & SaaS <span class="ml-auto text-[10px] opacity-60">PLT-TEN</span>
+          </button>
+          <button onclick="switchPage('sec')" id="nav-sec" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+            <i data-lucide="shield-check" class="w-4 h-4"></i> Sécurité & audit <span class="ml-auto text-[10px] opacity-60">PLT-SEC</span>
+          </button>
+          <button onclick="switchPage('int')" id="nav-int" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+            <i data-lucide="plug-zap" class="w-4 h-4"></i> Intégrations & API <span class="ml-auto text-[10px] opacity-60">PLT-INT</span>
+          </button>
+          <button onclick="switchPage('sys')" id="nav-sys" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+            <i data-lucide="settings-2" class="w-4 h-4"></i> Système & support <span class="ml-auto text-[10px] opacity-60">PLT-SYS</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="px-3 pt-3 pb-2 border-t border-slate-200/70 dark:border-slate-800 mt-2">
+        <a href="index.html" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-xs text-slate-500 hover:text-brand-600 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Tous les rôles (index)
+        </a>
+      </div>
+    </div>
+
+    <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0">SA</div>
+        <div class="min-w-0">
+          <div class="text-xs font-semibold truncate">Super Admin</div>
+          <div class="text-[11px] text-emerald-500 truncate">super_admin · /platform</div>
+        </div>
+      </div>
+      <button onclick="notify('Session locale clôturée.')" class="p-2 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition" title="Déconnexion">
+        <i data-lucide="log-out" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- GLASS HEADER -->
+    <header class="glass h-16 border-b border-slate-200 dark:border-slate-800 px-6 flex items-center justify-between sticky top-0 z-30">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleSidebar()" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="panel-left" class="w-4 h-4"></i>
+        </button>
+        <div>
+          <h1 id="page-title" class="text-base font-bold leading-tight">Plateforme — Vue d'ensemble</h1>
+          <p id="page-route" class="text-[11px] text-slate-500 dark:text-slate-400">/platform · Pôle 9 Plateforme, Sécurité & Intégrations (4 modules / 17 sous-modules)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">PROD UI · PÔLE 9</span>
+        <button onclick="exportAuditCSV()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-600 hover:bg-brand-500 text-white transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i> Export Audit CSV
+        </button>
+        <button onclick="toggleTheme()" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:inline"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="p-6 max-w-7xl w-full mx-auto space-y-6">
+
+      <!-- DASHBOARD -->
+      <section id="page-dashboard" class="space-y-6">
+        <div class="hero-gradient rounded-2xl p-6 text-white relative overflow-hidden shadow-lg">
+          <div class="relative z-10 flex flex-wrap justify-between items-center gap-4">
+            <div class="max-w-xl">
+              <p class="text-[11px] uppercase tracking-wider text-indigo-200 font-semibold mb-1">Console SaaS MadrassaOS · /platform</p>
+              <h2 class="text-2xl font-bold mb-1">Plateforme, sécurité & intégrations</h2>
+              <p class="text-sm text-indigo-100/90">4 modules et 17 sous-modules : gestion des tenants et abonnements SaaS (strictement distincte de FIN-*), sécurité/MFA/audit immuable, API/webhooks et supervision système.</p>
+            </div>
+            <button onclick="switchPage('ten')" class="bg-white text-brand-700 hover:bg-indigo-50 font-semibold px-4 py-2 rounded-lg text-sm shadow-sm transition">
+              + Provisionner une école
+            </button>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="stat-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+            <div><p class="text-xs text-slate-500">Tenants actifs</p><p id="kpi-ten" class="text-2xl font-bold mt-1">3</p><button onclick="switchPage('ten')" class="text-[11px] text-brand-600 dark:text-indigo-400 mt-1 hover:underline">PLT-TEN →</button></div>
+            <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-brand-600 flex items-center justify-center"><i data-lucide="building" class="w-5 h-5"></i></div>
+          </div>
+          <div class="stat-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+            <div><p class="text-xs text-slate-500">Politiques sécurité</p><p id="kpi-sec" class="text-2xl font-bold mt-1">3</p><button onclick="switchPage('sec')" class="text-[11px] text-emerald-600 mt-1 hover:underline">PLT-SEC →</button></div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 flex items-center justify-center"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+          </div>
+          <div class="stat-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+            <div><p class="text-xs text-slate-500">Connecteurs / API</p><p id="kpi-int" class="text-2xl font-bold mt-1">3</p><button onclick="switchPage('int')" class="text-[11px] text-sky-600 mt-1 hover:underline">PLT-INT →</button></div>
+            <div class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-900/40 text-sky-600 flex items-center justify-center"><i data-lucide="plug-zap" class="w-5 h-5"></i></div>
+          </div>
+          <div class="stat-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+            <div><p class="text-xs text-slate-500">Tickets support</p><p class="text-2xl font-bold mt-1">2</p><button onclick="switchPage('sys')" class="text-[11px] text-amber-600 mt-1 hover:underline">PLT-SYS →</button></div>
+            <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 flex items-center justify-center"><i data-lucide="life-buoy" class="w-5 h-5"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLT-TEN (5 sous-modules) — Liste préremplie + Personnalisé -->
+      <section id="page-ten" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-4">
+          <div>
+            <h3 class="font-semibold text-sm">PLT-TEN — Tenants et abonnements SaaS (5 sous-modules)</h3>
+            <p class="text-xs text-slate-500">PLT-TEN-01 Tenants & isolation · PLT-TEN-02 Plans & quotas · PLT-TEN-03 Facturation SaaS · PLT-TEN-04 Essais & suspensions · PLT-TEN-05 Provisioning</p>
+          </div>
+          <div class="grid md:grid-cols-4 gap-3 items-end bg-slate-50 dark:bg-[#0b1120] p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div>
+              <label class="text-xs text-slate-500">Nom de l'école (tenant)</label>
+              <input id="ten-name" placeholder="Ex. Lycée Ibn Sina" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-500">Plan SaaS</label>
+              <select id="ten-plan-select" onchange="toggleCustomInput('ten-plan-select','ten-plan-custom')" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1">
+                <option value="Starter (jusqu'à 250 élèves)">Starter (jusqu'à 250 élèves)</option>
+                <option value="Pro (jusqu'à 1 000 élèves)">Pro (jusqu'à 1 000 élèves)</option>
+                <option value="Enterprise / Groupe">Enterprise / Groupe</option>
+                <option value="Essai gratuit 14j">Essai gratuit 14j</option>
+                <option value="__custom__">➕ Autre / Personnalisé...</option>
+              </select>
+              <input id="ten-plan-custom" placeholder="Plan sur mesure" class="hidden w-full bg-white dark:bg-[#111827] border border-indigo-400 rounded-lg px-3 py-2 text-sm mt-2" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-500">Code tenant</label>
+              <input id="ten-code" placeholder="Ex. SCH-SINA" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1" />
+            </div>
+            <button onclick="addTenant()" class="bg-brand-600 hover:bg-brand-500 text-white px-4 py-2 rounded-lg text-sm font-medium">+ Provisionner</button>
+          </div>
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs text-slate-500 border-b border-slate-200 dark:border-slate-800"><tr><th class="py-2">Code</th><th>Établissement</th><th>Plan SaaS</th><th>Statut</th></tr></thead>
+            <tbody id="ten-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PLT-SEC (4 sous-modules) — Liste préremplie + Personnalisé -->
+      <section id="page-sec" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-4">
+          <div>
+            <h3 class="font-semibold text-sm">PLT-SEC — Sécurité, accès et audit (4 sous-modules)</h3>
+            <p class="text-xs text-slate-500">PLT-SEC-01 Auth, SSO & MFA · PLT-SEC-02 Sessions & mots de passe · PLT-SEC-03 Journal d'audit immuable · PLT-SEC-04 RGPD & protection données</p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-3 items-end bg-slate-50 dark:bg-[#0b1120] p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div>
+              <label class="text-xs text-slate-500">Règle de sécurité</label>
+              <select id="sec-rule-select" onchange="toggleCustomInput('sec-rule-select','sec-rule-custom')" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1">
+                <option value="MFA obligatoire (direction & finance)">MFA obligatoire (direction & finance)</option>
+                <option value="Expiration de session (8h d'inactivité)">Expiration de session (8h d'inactivité)</option>
+                <option value="Verrouillage compte après 5 échecs">Verrouillage compte après 5 échecs</option>
+                <option value="Journalisation IP & exports sensibles">Journalisation IP & exports sensibles</option>
+                <option value="__custom__">➕ Autre / Personnalisé...</option>
+              </select>
+              <input id="sec-rule-custom" placeholder="Règle personnalisée" class="hidden w-full bg-white dark:bg-[#111827] border border-indigo-400 rounded-lg px-3 py-2 text-sm mt-2" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-500">Périmètre</label>
+              <input id="sec-scope" value="Global (/platform + écoles)" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1" />
+            </div>
+            <button onclick="addSecRule()" class="bg-brand-600 hover:bg-brand-500 text-white px-4 py-2 rounded-lg text-sm font-medium">+ Activer la règle</button>
+          </div>
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs text-slate-500 border-b border-slate-200 dark:border-slate-800"><tr><th class="py-2">Politique</th><th>Périmètre</th><th>Statut</th></tr></thead>
+            <tbody id="sec-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PLT-INT (4 sous-modules) — Liste préremplie + Personnalisé -->
+      <section id="page-int" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-4">
+          <div>
+            <h3 class="font-semibold text-sm">PLT-INT — Intégrations et API (4 sous-modules)</h3>
+            <p class="text-xs text-slate-500">PLT-INT-01 Clés API & tokens · PLT-INT-02 Webhooks & retries · PLT-INT-03 Connecteurs tiers · PLT-INT-04 Imports/Exports de masse</p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-3 items-end bg-slate-50 dark:bg-[#0b1120] p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+            <div>
+              <label class="text-xs text-slate-500">Connecteur tiers</label>
+              <select id="int-conn-select" onchange="toggleCustomInput('int-conn-select','int-conn-custom')" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1">
+                <option value="Passerelle paiement en ligne">Passerelle paiement en ligne</option>
+                <option value="Passerelle SMS transactionnel">Passerelle SMS transactionnel</option>
+                <option value="Service e-mail (SMTP / API)">Service e-mail (SMTP / API)</option>
+                <option value="Visioconférence (Zoom / Meet)">Visioconférence (Zoom / Meet)</option>
+                <option value="__custom__">➕ Autre / Personnalisé...</option>
+              </select>
+              <input id="int-conn-custom" placeholder="Nom du connecteur" class="hidden w-full bg-white dark:bg-[#111827] border border-indigo-400 rounded-lg px-3 py-2 text-sm mt-2" />
+            </div>
+            <div>
+              <label class="text-xs text-slate-500">Endpoint / Mode</label>
+              <input id="int-mode" placeholder="Ex. Webhook / REST API" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1" />
+            </div>
+            <button onclick="addIntegration()" class="bg-brand-600 hover:bg-brand-500 text-white px-4 py-2 rounded-lg text-sm font-medium">+ Connecter</button>
+          </div>
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs text-slate-500 border-b border-slate-200 dark:border-slate-800"><tr><th class="py-2">Connecteur</th><th>Mode</th><th>Statut</th></tr></thead>
+            <tbody id="int-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PLT-SYS (4 sous-modules) -->
+      <section id="page-sys" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-4">
+          <div>
+            <h3 class="font-semibold text-sm">PLT-SYS — Paramètres système et support (4 sous-modules)</h3>
+            <p class="text-xs text-slate-500">PLT-SYS-01 Langues, devises & fuseaux · PLT-SYS-02 Santé & sauvegardes · PLT-SYS-03 Maintenance & feature flags · PLT-SYS-04 Support & SLA</p>
+          </div>
+          <div class="grid sm:grid-cols-3 gap-3 text-sm">
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800">
+              <div class="text-xs text-slate-500">Langue / Devise / Fuseau</div>
+              <div class="font-semibold mt-1">FR · MAD · UTC+0</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800">
+              <div class="text-xs text-slate-500">Dernière sauvegarde</div>
+              <div class="font-semibold mt-1 text-emerald-600">OK (quotidienne)</div>
+            </div>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800">
+              <div class="text-xs text-slate-500">Tickets support ouverts</div>
+              <div class="font-semibold mt-1 text-amber-600">2 tickets (SLA normal)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const PAGES = {
+      dashboard: ['Plateforme — Vue d\'ensemble', '/platform · Pôle 9 Plateforme, Sécurité & Intégrations'],
+      ten: ['Tenants & abonnements SaaS', '/platform/tenants · PLT-TEN (5 sous-modules)'],
+      sec: ['Sécurité, accès & audit', '/platform/security · PLT-SEC (4 sous-modules)'],
+      int: ['Intégrations & API', '/platform/integrations · PLT-INT (4 sous-modules)'],
+      sys: ['Système & support', '/platform/system · PLT-SYS (4 sous-modules)']
+    };
+
+    let TENANTS = [
+      { code: 'SCH-ATLAS', name: 'École Atlas', plan: 'Pro (jusqu\'à 1 000 élèves)', status: 'Actif' },
+      { code: 'SCH-NOOR', name: 'Groupe Scolaire Noor', plan: 'Enterprise / Groupe', status: 'Actif' },
+      { code: 'SCH-RIVA', name: 'Collège La Rive', plan: 'Starter (jusqu\'à 250 élèves)', status: 'Essai' }
+    ];
+    let SEC_RULES = [
+      { rule: 'MFA obligatoire (direction & finance)', scope: 'Global (/platform + écoles)', status: 'Actif' },
+      { rule: 'Expiration de session (8h d\'inactivité)', scope: 'Global (/platform + écoles)', status: 'Actif' },
+      { rule: 'Journalisation IP & exports sensibles', scope: 'Audit immuable', status: 'Actif' }
+    ];
+    let INTEGRATIONS = [
+      { name: 'Service e-mail (SMTP / API)', mode: 'API REST', status: 'Connecté' },
+      { name: 'Passerelle SMS transactionnel', mode: 'Webhook', status: 'Connecté' },
+      { name: 'Passerelle paiement en ligne', mode: 'Sandbox', status: 'En test' }
+    ];
+
+    function notify(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl text-sm font-medium shadow-xl border bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950 dark:text-emerald-100 dark:border-emerald-800';
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+    function toggleTheme() { const d = document.documentElement.classList.toggle('dark'); localStorage.setItem('smspro_theme', d ? 'dark' : 'light'); lucide.createIcons(); }
+    function toggleSidebar() { document.getElementById('sidebar').classList.toggle('hidden'); }
+    function switchPage(k) {
+      Object.keys(PAGES).forEach(p => {
+        document.getElementById(`page-${p}`).classList.toggle('hidden', p !== k);
+        document.getElementById(`nav-${p}`).classList.toggle('active', p === k);
+      });
+      document.getElementById('page-title').textContent = PAGES[k][0];
+      document.getElementById('page-route').textContent = PAGES[k][1];
+    }
+
+    function toggleCustomInput(selectId, customInputId) {
+      const sel = document.getElementById(selectId);
+      const inp = document.getElementById(customInputId);
+      const isCustom = sel.value === '__custom__';
+      inp.classList.toggle('hidden', !isCustom);
+      if (isCustom) inp.focus();
+    }
+    function getSelectOrCustom(selectId, customInputId) {
+      const sel = document.getElementById(selectId);
+      return sel.value === '__custom__' ? document.getElementById(customInputId).value.trim() : sel.value;
+    }
+
+    function renderTenants() {
+      document.getElementById('kpi-ten').textContent = TENANTS.length;
+      document.getElementById('ten-tbody').innerHTML = TENANTS.map(t => `<tr><td class="py-2.5 font-mono text-xs">${t.code}</td><td class="font-medium">${t.name}</td><td>${t.plan}</td><td><span class="px-2 py-0.5 rounded-full text-xs ${t.status === 'Actif' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${t.status}</span></td></tr>`).join('');
+    }
+    function addTenant() {
+      const name = document.getElementById('ten-name').value.trim();
+      const plan = getSelectOrCustom('ten-plan-select', 'ten-plan-custom');
+      const code = document.getElementById('ten-code').value.trim().toUpperCase() || 'SCH-' + Math.floor(100 + Math.random() * 900);
+      if (!name || !plan) return notify('Nom et plan requis.');
+      TENANTS.unshift({ code, name, plan, status: 'Actif' });
+      document.getElementById('ten-name').value = '';
+      document.getElementById('ten-code').value = '';
+      renderTenants(); notify(`Tenant "${name}" (${code}) provisionné.`);
+    }
+
+    function renderSecRules() {
+      document.getElementById('kpi-sec').textContent = SEC_RULES.length;
+      document.getElementById('sec-tbody').innerHTML = SEC_RULES.map(s => `<tr><td class="py-2.5 font-medium">${s.rule}</td><td>${s.scope}</td><td><span class="px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-700">${s.status}</span></td></tr>`).join('');
+    }
+    function addSecRule() {
+      const rule = getSelectOrCustom('sec-rule-select', 'sec-rule-custom');
+      const scope = document.getElementById('sec-scope').value.trim() || 'Global';
+      if (!rule) return notify('Règle requise.');
+      SEC_RULES.unshift({ rule, scope, status: 'Actif' });
+      renderSecRules(); notify(`Politique "${rule}" activée.`);
+    }
+
+    function renderIntegrations() {
+      document.getElementById('kpi-int').textContent = INTEGRATIONS.length;
+      document.getElementById('int-tbody').innerHTML = INTEGRATIONS.map(i => `<tr><td class="py-2.5 font-medium">${i.name}</td><td>${i.mode}</td><td><span class="px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-700">${i.status}</span></td></tr>`).join('');
+    }
+    function addIntegration() {
+      const name = getSelectOrCustom('int-conn-select', 'int-conn-custom');
+      const mode = document.getElementById('int-mode').value.trim() || 'API REST';
+      if (!name) return notify('Connecteur requis.');
+      INTEGRATIONS.unshift({ name, mode, status: 'Connecté' });
+      document.getElementById('int-mode').value = '';
+      renderIntegrations(); notify(`Connecteur "${name}" ajouté.`);
+    }
+
+    function exportAuditCSV() {
+      const csv = ['Code,Etablissement,Plan,Statut', ...TENANTS.map(t => `"${t.code}","${t.name}","${t.plan}","${t.status}"`)].join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = 'sms-pro-platform-tenants.csv';
+      a.click();
+      notify('Export CSV plateforme téléchargé.');
+    }
+
+    try { if (localStorage.getItem('smspro_theme') === 'light') document.documentElement.classList.remove('dark'); } catch (e) {}
+    renderTenants(); renderSecRules(); renderIntegrations();
+    lucide.createIcons();
+  </script>
+<style>
+.nav-search{margin:12px 16px}.nav-search input{width:100%;padding:9px 12px;border:1px solid #e2e8f0;border-radius:8px;background:#f8fafc;color:#1e293b;font-size:12px}.dark .nav-search input{background:#0b1120;border-color:#1e293b;color:#f1f5f9}.quick-card{margin-top:24px;padding:20px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04)}.dark .quick-card{background:#111827;border-color:#1e293b}.quick-title{margin:0 0 12px;font-size:14px;font-weight:600}.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.quick-action{display:flex;align-items:center;gap:8px;padding:11px 12px;border:1px solid #e2e8f0;border-radius:9px;background:#f8fafc;color:#1e293b;font-size:12px;text-align:left}.quick-action:hover{border-color:#6366f1;color:#4f46e5}.dark .quick-action{background:#0b1120;border-color:#1e293b;color:#f1f5f9}.dark .quick-action:hover{border-color:#818cf8;color:#a5b4fc}#sidebar.collapsed{width:80px!important;min-width:80px}#sidebar.collapsed .nav-item{font-size:0;justify-content:center;gap:0}#sidebar.collapsed .nav-item span{display:none}#sidebar.collapsed .p-5>div:last-child,#sidebar.collapsed .brand-text,#sidebar.collapsed .nav-search,#sidebar.collapsed .px-3.pt-4>div:first-child,#sidebar.collapsed .px-3.pt-3>div:first-child{display:none}#sidebar.collapsed>div:last-child .min-w-0{display:none}@media(max-width:900px){#sidebar.collapsed{width:18rem!important;min-width:18rem}#sidebar.collapsed .nav-item{font-size:13px;justify-content:flex-start;gap:12px}#sidebar.collapsed .nav-item span{display:inline}#sidebar.collapsed .p-5>div:last-child,#sidebar.collapsed .brand-text,#sidebar.collapsed .nav-search,#sidebar.collapsed .px-3.pt-4>div:first-child,#sidebar.collapsed .px-3.pt-3>div:first-child{display:block}}@media(max-width:600px){.quick-grid{grid-template-columns:1fr}}
+</style><script>(function(){
+  var sidebar = document.getElementById('sidebar');
+  var legacy = sidebar && sidebar.classList.contains('w-72');
+  if (legacy) {
+    window.toggleSidebar = function() {
+      if (window.matchMedia('(max-width: 900px)').matches) sidebar.classList.toggle('hidden');
+      else sidebar.classList.toggle('collapsed');
+    };
+  }
+  window.toggleTheme = function() {
+    var dark = document.documentElement.classList.toggle('dark');
+    try { localStorage.setItem('smspro_theme', dark ? 'dark' : 'light'); } catch (e) {}
+    if (window.lucide) window.lucide.createIcons();
+  };
+  if (!sidebar) return;
+  if (!document.getElementById('nav-search')) {
+    var search = document.createElement('div'); search.id = 'nav-search'; search.className = 'nav-search';
+    var input = document.createElement('input'); input.type = 'search'; input.placeholder = 'Rechercher un module…'; input.setAttribute('aria-label','Rechercher un module');
+    search.appendChild(input);
+    var brand = sidebar.querySelector('.brand') || sidebar.querySelector('.p-5');
+    if (brand && brand.parentNode) brand.parentNode.insertBefore(search, brand.nextSibling); else sidebar.insertBefore(search, sidebar.firstChild);
+    input.addEventListener('input', function() {
+      var query = input.value.trim().toLowerCase();
+      sidebar.querySelectorAll('nav button').forEach(function(button) { button.style.display = button.textContent.toLowerCase().indexOf(query) >= 0 ? '' : 'none'; });
+    });
+  }
+  var dashboard = document.getElementById('page-dashboard');
+  if (dashboard && !document.getElementById('quick-actions')) {
+    var buttons = Array.from(sidebar.querySelectorAll('nav button')).filter(function(button) { return button.id !== 'nav-dashboard'; });
+    if (buttons.length) {
+      var card = document.createElement('div'); card.id = 'quick-actions'; card.className = 'quick-card';
+      var title = document.createElement('h3'); title.className = 'quick-title'; title.textContent = 'Actions rapides';
+      var grid = document.createElement('div'); grid.className = 'quick-grid';
+      buttons.slice(0,4).forEach(function(button) {
+        var label = '';
+        var navLabel = button.querySelector('.nav-label');
+        if (navLabel) label = navLabel.textContent.trim();
+        else { var clone = button.cloneNode(true); clone.querySelectorAll('span,i,svg').forEach(function(el) { el.remove(); }); label = clone.textContent.trim(); }
+        var action = document.createElement('button'); action.type = 'button'; action.className = 'quick-action'; action.textContent = label || button.id;
+        action.addEventListener('click', function() { window.switchPage(button.id.replace('nav-','')); });
+        grid.appendChild(action);
+      });
+      card.appendChild(title); card.appendChild(grid); dashboard.appendChild(card);
+    }
+  }
+})();
+const smsproCollections = [
+      {key:'smspro_tenants',get:function(){return TENANTS;},set:function(v){TENANTS=v;},refresh:renderTenants},
+      {key:'smspro_sec_rules',get:function(){return SEC_RULES;},set:function(v){SEC_RULES=v;},refresh:renderSecRules},
+      {key:'smspro_integrations',get:function(){return INTEGRATIONS;},set:function(v){INTEGRATIONS=v;},refresh:renderIntegrations}
+    ];
+smsproCollections.forEach(function(c){try{var saved=JSON.parse(localStorage.getItem(c.key));if(Array.isArray(saved)){c.set(saved);c.refresh();}}catch(e){}});document.addEventListener('click',function(){setTimeout(function(){smsproCollections.forEach(function(c){try{localStorage.setItem(c.key,JSON.stringify(c.get()));}catch(e){}});},0);});
+</script>
+</body>
+</html>
