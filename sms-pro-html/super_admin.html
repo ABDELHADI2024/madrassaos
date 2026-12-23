@@ -1,6 +1,7 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark">
-<head>
+<html lang="fr" class="dark" data-sms-scope="platform" data-sms-required-role="super_admin">
+<head><style>html:not([data-sms-authenticated]) body{visibility:hidden!important}</style>
+<script>if(location.protocol!=='file:' && /^\/(group|school|portal|platform)\//.test(location.pathname)){const base=document.createElement('base');base.href='/';document.head.append(base)}</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SMS PRO — Console Super Admin</title>
@@ -43,56 +44,11 @@
     .stat-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
     .stat-card:hover { transform: translateY(-3px); }
   </style>
-</head>
+<script src="routes.js"></script><script src="auth-guard.js"></script><script src="catalogue.js"></script></head>
 <body class="bg-[#f4f6fb] dark:bg-[#0b1020] text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
 
   <!-- TOAST -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl text-sm font-medium shadow-xl border"></div>
-
-  <!-- ÉCRAN DE CONNEXION -->
-  <div id="login-view" class="min-h-screen flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-2xl p-8 w-full max-w-md shadow-xl">
-      <div class="flex items-center justify-between mb-6">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-md">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 21.5a12.083 12.083 0 01-6.16-10.922L12 14z"/>
-            </svg>
-          </div>
-          <div>
-            <h1 class="text-lg font-bold tracking-tight"><span class="text-indigo-600 dark:text-indigo-400">SMS</span> PRO</h1>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Administration SaaS</p>
-          </div>
-        </div>
-        <button onclick="toggleTheme()" title="Changer le thème"
-          class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <span class="dark:hidden">🌙</span>
-          <span class="hidden dark:inline">☀️</span>
-        </button>
-      </div>
-
-      <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">Connectez-vous à la console Super Admin.</p>
-      <div id="login-error" class="hidden bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-200 text-sm rounded-lg p-3 mb-4"></div>
-
-      <form id="login-form" class="space-y-4">
-        <div>
-          <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Email</label>
-          <input id="login-email" type="email" value="aroulasi366@gmail.com" required
-            class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Mot de passe</label>
-          <input id="login-password" type="password" required placeholder="••••••••"
-            class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-        </div>
-        <button type="submit"
-          class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-2.5 rounded-lg text-sm transition shadow-sm">
-          Se connecter
-        </button>
-      </form>
-    </div>
-  </div>
 
   <!-- APPLICATION PRINCIPALE -->
   <div id="app-view" class="hidden min-h-screen flex">
@@ -211,7 +167,7 @@
             <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex items-start justify-between shadow-sm">
               <div>
                 <p class="text-xs text-slate-500 dark:text-slate-400">Essais en cours</p>
-                <p id="kpi-trials" class="text-2xl font-bold mt-1">2</p>
+                <p id="kpi-trials" class="text-2xl font-bold mt-1">—</p>
                 <button onclick="switchTab('subscriptions')" class="text-[11px] text-indigo-600 dark:text-indigo-400 mt-2 hover:underline">Abonnements SaaS →</button>
               </div>
               <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-lg">◷</div>
@@ -219,15 +175,15 @@
             <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex items-start justify-between shadow-sm">
               <div>
                 <p class="text-xs text-slate-500 dark:text-slate-400">Encaissements SaaS</p>
-                <p class="text-2xl font-bold mt-1">126 500 MAD</p>
-                <span class="text-[11px] text-slate-500 dark:text-slate-400 block mt-2">Montants de démonstration</span>
+                <p id="kpi-saas-revenue" class="text-2xl font-bold mt-1">— MAD</p>
+                <span id="kpi-saas-revenue-note" class="text-[11px] text-slate-500 dark:text-slate-400 block mt-2">Aucune table d’encaissements SaaS disponible</span>
               </div>
               <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-lg">▤</div>
             </div>
             <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex items-start justify-between shadow-sm">
               <div>
                 <p class="text-xs text-slate-500 dark:text-slate-400">Tickets ouverts</p>
-                <p id="kpi-tickets" class="text-2xl font-bold mt-1">3</p>
+                <p id="kpi-tickets" class="text-2xl font-bold mt-1">—</p>
                 <button onclick="switchTab('support')" class="text-[11px] text-indigo-600 dark:text-indigo-400 mt-2 hover:underline">Consulter le support →</button>
               </div>
               <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-300 flex items-center justify-center text-lg">◎</div>
@@ -466,7 +422,21 @@
             <div><label class="text-xs text-slate-500 dark:text-slate-400">Groupe (optionnel)</label><select id="sch-org-id" class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1"></select></div>
             <button onclick="createSchool()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition">+ Créer l'école</button>
           </div>
-          <div id="schools-list" class="space-y-4"></div>
+          <form id="invitation" class="p-5 space-y-3"><h3>Inviter un nouvel Owner par e-mail</h3><select required class="text-black" id="schoolInvite"></select> <input class="text-black" required type="email" placeholder="Adresse réelle" id="mailInvite"> <button class="bg-indigo-600 p-2 rounded">Envoyer l’invitation</button></form>
+<div id="schools-list"  class="space-y-4"></div>
+          <div class="bg-white dark:bg-[#11182c] border border-indigo-200 dark:border-indigo-900 rounded-xl p-5 space-y-4 shadow-sm">
+            <div>
+              <h3 class="font-semibold">Démo DEMO1 · Définir ou modifier le mot de passe Owner</h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Pas besoin d’ouvrir une boîte mail. Choisis un mot de passe de démonstration : le compte Owner déjà créé sera activé directement dans Supabase.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-3 items-end">
+              <div><label for="owner-school-id" class="text-xs text-slate-500 dark:text-slate-400">École</label><select id="owner-school-id" class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1"></select></div>
+              <div><label for="owner-email" class="text-xs text-slate-500 dark:text-slate-400">Adresse de démonstration</label><input id="owner-email" type="email" value="owner.demo1@ecole.ma" readonly class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1" /></div>
+              <div><label for="owner-demo-password" class="text-xs text-slate-500 dark:text-slate-400">Mot de passe de démo (12 caractères minimum)</label><input id="owner-demo-password" type="password" minlength="12" autocomplete="new-password" placeholder="Choisis un mot de passe" class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1" /></div>
+            </div>
+            <button id="owner-invite-button" onclick="activateDemoOwner()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-lg text-sm font-semibold transition">Activer l’accès Owner</button>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Le mot de passe est transmis à Supabase de façon sécurisée et n’est pas enregistré dans la page.</p>
+          </div>
         </section>
       </main>
     </div>
@@ -484,43 +454,15 @@
       localStorage.setItem('smspro_theme', isDark ? 'dark' : 'light');
     }
 
-    const SUPABASE_URL = window.ENV?.SUPABASE_URL || '';
-    const SUPABASE_ANON_KEY = window.ENV?.SUPABASE_ANON_KEY || '';
-    const sb = (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY)
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-      : (window.SMS?.client || null);
+    const sb=window.SMS.client;
 
-    const MODULES_CATALOG = [
-      { code: 'ACA-STU', label: 'Élèves & Inscriptions', cat: 'Académique & Vie scolaire', desc: 'Dossiers élèves, réinscriptions et tuteurs' },
-      { code: 'ACA-CLS', label: 'Classes & Niveaux', cat: 'Académique & Vie scolaire', desc: 'Cycles, filières, groupes et capacités' },
-      { code: 'ACA-GRD', label: 'Notes & Bulletins', cat: 'Académique & Vie scolaire', desc: 'Saisie des notes, moyennes et bulletins PDF' },
-      { code: 'ACA-TTB', label: 'Emploi du temps', cat: 'Académique & Vie scolaire', desc: 'Plannings classes, salles et professeurs' },
-      { code: 'ACA-ATT', label: 'Présences & Absences', cat: 'Académique & Vie scolaire', desc: 'Appel, retards, justificatifs et discipline' },
-      { code: 'ACA-HWK', label: 'Cahier de texte', cat: 'Académique & Vie scolaire', desc: 'Cours, devoirs et suivi pédagogique' },
-      { code: 'ACA-EXM', label: 'Examens & Concours', cat: 'Académique & Vie scolaire', desc: 'Calendriers, convocations et délibérations' },
-      { code: 'FIN-FEE', label: 'Frais de scolarité', cat: 'Finance & Facturation école', desc: 'Grilles tarifaires, remises et bourses' },
-      { code: 'FIN-INV', label: 'Facturation & Reçus', cat: 'Finance & Facturation école', desc: 'Génération factures, reçus et avoirs' },
-      { code: 'FIN-PAY', label: 'Paiements & Relances', cat: 'Finance & Facturation école', desc: 'Encaissements, échéanciers et impayés' },
-      { code: 'FIN-ACC', label: 'Comptabilité & Caisse', cat: 'Finance & Facturation école', desc: 'Journaux, dépenses et rapprochements' },
-      { code: 'LOG-TRN', label: 'Transport', cat: 'Logistique & Services', desc: 'Circuits, bus et ramassage' },
-      { code: 'LOG-CNT', label: 'Cantine', cat: 'Logistique & Services', desc: 'Repas, abonnements et menus' },
-      { code: 'LOG-LIB', label: 'Bibliothèque', cat: 'Logistique & Services', desc: 'Ouvrages et prêts élèves' },
-      { code: 'LOG-HLT', label: 'Infirmerie', cat: 'Logistique & Services', desc: 'Dossiers santé (masqué en support)' },
-      { code: 'LOG-DOR', label: 'Internat & Dortoirs', cat: 'Logistique & Services', desc: 'Chambres, lits et présence internat' },
-      { code: 'HR-STF',  label: 'Personnel & Enseignants', cat: 'RH & Administration', desc: 'Contrats, matières et dossiers RH' },
-      { code: 'HR-PAYR', label: 'Paie RH', cat: 'RH & Administration', desc: 'Salaires personnel (masqué en support)' },
-      { code: 'HR-LVE',  label: 'Congés & Pointage', cat: 'RH & Administration', desc: 'Demandes d’absence et horaires' },
-      { code: 'ADM-DOC', label: 'Gestion documentaire', cat: 'RH & Administration', desc: 'Certificats, attestations et archives' },
-      { code: 'COM-SMS', label: 'Communication SMS', cat: 'Communication & Portails', desc: 'Notifications et alertes parents' },
-      { code: 'COM-MSG', label: 'Messagerie & Annonces', cat: 'Communication & Portails', desc: 'Circulaires, emails et discussions' },
-      { code: 'PRT-PAR', label: 'Portail Parents', cat: 'Communication & Portails', desc: 'Suivi notes, absences et paiements' },
-      { code: 'PRT-STU', label: 'Portail Élèves', cat: 'Communication & Portails', desc: 'Emploi du temps, devoirs et résultats' },
-      { code: 'PRT-TCH', label: 'Portail Enseignants', cat: 'Communication & Portails', desc: 'Appel, notes et cahier de texte' },
-      { code: 'BI-RPT',  label: 'Analytique & Rapports', cat: 'Pilotage & Sécurité', desc: 'Tableaux de bord et exports Excel/PDF' },
-      { code: 'SYS-GRP', label: 'Multi-sites / Groupes', cat: 'Pilotage & Sécurité', desc: 'Consolidation et pilotage groupe' },
-      { code: 'SYS-AUD', label: 'Audit & Sécurité', cat: 'Pilotage & Sécurité', desc: 'Traçabilité des actions et accès' },
-      { code: 'SYS-API', label: 'API & Intégrations', cat: 'Pilotage & Sécurité', desc: 'Webhooks, paiements et connecteurs' }
-    ];
+
+    const TAB_ROUTES = {
+      dashboard: '/platform', prospects: '/platform/prospects', clients: '/platform/clients',
+      modules: '/platform/modules', agreements: '/platform/agreements', subscriptions: '/platform/subscriptions',
+      billing: '/platform/billing', groups: '/platform/groups', support: '/platform/support',
+      audit: '/platform/audit', settings: '/platform/settings', schools: '/platform/schools'
+    };
 
     const TAB_META = {
       dashboard:     { title: 'Console plateforme', subtitle: 'INT1 · /platform' },
@@ -561,48 +503,25 @@
       });
       document.getElementById('page-title').textContent = TAB_META[name].title;
       document.getElementById('page-subtitle').textContent = TAB_META[name].subtitle;
+      const route = TAB_ROUTES[name];
+      if (route && !SMSRoutes.isLocalStatic() && location.pathname !== route) history.pushState({ tab: name }, '', route);
     }
 
-    document.getElementById('login-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const errBox = document.getElementById('login-error');
-      errBox.classList.add('hidden');
-      if (!sb) {
-        errBox.textContent = 'Supabase non initialisé. Vérifiez config.js et supabase-client.js.';
-        errBox.classList.remove('hidden');
-        return;
-      }
-      const email = document.getElementById('login-email').value.trim();
-      const password = document.getElementById('login-password').value;
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) {
-        errBox.textContent = error.message;
-        errBox.classList.remove('hidden');
-        return;
-      }
-      await initApp(data.user);
+    window.addEventListener('popstate', () => {
+      const tab = Object.keys(TAB_ROUTES).find(key => TAB_ROUTES[key] === location.pathname) || 'dashboard';
+      switchTab(tab);
     });
 
-    async function logout() {
-      if (sb) await sb.auth.signOut();
-      document.getElementById('app-view').classList.add('hidden');
-      document.getElementById('login-view').classList.remove('hidden');
-    }
-
-    async function initApp() {
-      const { data: isSA, error } = await sb.rpc('is_super_admin');
-      if (error || !isSA) {
-        notify('Ce compte n’a pas le rôle super_admin actif.', true);
-        await sb.auth.signOut();
-        return;
-      }
-      document.getElementById('login-view').classList.add('hidden');
+    async function logout(){await SMS.signOut();location.replace(new URL('login.html',document.baseURI))}
+    async function initApp(){
       document.getElementById('app-view').classList.remove('hidden');
       renderModulesCatalog();
-      renderRecentActivity();
       await loadAll();
+      const initialTab = Object.keys(TAB_ROUTES).find(key => TAB_ROUTES[key] === location.pathname) || 'dashboard';
+      switchTab(initialTab);
     }
 
+    document.addEventListener('sms:authenticated',initApp,{once:true});
     function renderModulesCatalog() {
       document.getElementById('modules-count-badge').textContent = `${MODULES_CATALOG.length} modules disponibles`;
       const cats = [...new Set(MODULES_CATALOG.map(m => m.cat))];
@@ -626,7 +545,21 @@
     }
 
     async function loadAll() {
-      await Promise.all([loadOrgs(), loadSchools(), loadSupport(), loadAudit()]);
+      await Promise.all([loadOrgs(), loadSchools(), loadSupport(), loadAudit(), loadDashboardMetrics()]);
+    }
+
+    async function loadDashboardMetrics() {
+      const trialsElement = document.getElementById('kpi-trials');
+      const ticketsElement = document.getElementById('kpi-tickets');
+      if (!trialsElement || !ticketsElement) return;
+
+      const [trialsResult, ticketsResult] = await Promise.all([
+        sb.from('saas_subscriptions').select('id', { count: 'exact', head: true }).eq('status', 'trial'),
+        sb.from('support_tickets').select('id', { count: 'exact', head: true }).in('status', ['open', 'in_progress'])
+      ]);
+
+      trialsElement.textContent = trialsResult.error ? '—' : String(trialsResult.count ?? 0);
+      ticketsElement.textContent = ticketsResult.error ? '—' : String(ticketsResult.count ?? 0);
     }
 
     async function loadOrgs() {
@@ -638,23 +571,23 @@
       if (orgsTbody) {
         orgsTbody.innerHTML = orgsCache.map(o => `
           <tr>
-            <td class="py-2.5 font-medium">${o.name}</td>
-            <td class="text-slate-500 dark:text-slate-400">${o.code}</td>
-            <td><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 text-xs font-medium">${o.status}</span></td>
+            <td class="py-2.5 font-medium">${safeText(o.name)}</td>
+            <td class="text-slate-500 dark:text-slate-400">${safeText(o.code)}</td>
+            <td><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 text-xs font-medium">${safeText(o.status)}</span></td>
             <td class="text-slate-500 dark:text-slate-400 text-xs">${new Date(o.created_at).toLocaleString()}</td>
           </tr>`).join('') || '<tr><td colspan="4" class="py-4 text-slate-500">Aucun groupe</td></tr>';
       }
 
       document.getElementById('clients-tbody').innerHTML = orgsCache.map(o => `
         <tr>
-          <td class="py-2.5 font-medium">${o.name}</td>
+          <td class="py-2.5 font-medium">${safeText(o.name)}</td>
           <td>Groupe scolaire</td>
           <td>—</td>
           <td>Sur devis</td>
-          <td><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 text-xs">${o.status}</span></td>
+          <td><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 text-xs">${safeText(o.status)}</span></td>
         </tr>`).join('') || '<tr><td colspan="5" class="py-4 text-slate-500">Aucun client</td></tr>';
 
-      const opts = orgsCache.map(o => `<option value="${o.id}">${o.name} (${o.code})</option>`).join('');
+      const opts = orgsCache.map(o => `<option value="${o.id}">${safeText(o.name)} (${safeText(o.code)})</option>`).join('');
       document.getElementById('go-org-id').innerHTML = opts || '<option value="">Aucun groupe</option>';
       document.getElementById('sch-org-id').innerHTML = '<option value="">— École indépendante —</option>' + opts;
     }
@@ -684,13 +617,54 @@
       await loadAudit();
     }
 
+    document.getElementById('invitation').onsubmit=async e=>{
+      e.preventDefault();const f=e.currentTarget,b=f.querySelector('button'),email=f.querySelector('input').value.trim(),school_id=f.querySelector('select').value;
+      if(!confirm('Inviter '+email+' pour '+f.querySelector('select').selectedOptions[0].text+' ?'))return;
+      b.disabled=true;
+      try{const {data,error}=await sb.functions.invoke('sa-invite-school-owner',{body:{email,school_id}});
+      if(error||!data?.ok)throw Error((await error?.context?.json())?.error||'Invitation refusée');
+      notify('Invitation envoyée');f.reset()}catch(err){notify(err.message,true)}finally{b.disabled=false}
+    };
+    function safeText(value){const el=document.createElement('span');el.textContent=value??'';return el.innerHTML}
+    async function changeModule(button,id,code,enabled){
+      const school=schoolsCache.find(s=>s.id===id),mod=MODULES_CATALOG.find(m=>m.code===code);
+      if(!school||!mod||!confirm((enabled?'Activer ':'Désactiver ')+mod.label+' pour '+school.name+' ?'))return;
+      const section=button.closest('details');
+      if(section.dataset.pending)return;
+      section.dataset.pending='1';button.disabled=true;
+      try{
+        const {error}=await sb.rpc('sa_toggle_school_module',{p_school_id:id,p_module_code:code,p_enabled:enabled});
+        if(error)throw error;
+        const check=await sb.from('schools').select('active_modules').eq('id',id).single();
+        if(check.error||!Array.isArray(check.data?.active_modules)||check.data.active_modules.includes(code)!==enabled)throw Error('Modification non confirmée. Actualisez la page.');
+        await loadSchools();
+        const again=document.getElementById('modules-'+id);
+        if(again){again.open=true;again.querySelector('[data-code="'+code+'"]')?.focus()}
+        notify(mod.label+(enabled?' activé':' désactivé'));
+        await loadAudit()
+      }catch(e){notify(e.message,true)}finally{button.disabled=false;delete section.dataset.pending}
+    }
     async function loadSchools() {
       const { data, error } = await sb.from('schools').select('*').order('created_at', { ascending: false });
       if (error) return notify(error.message, true);
       schoolsCache = data || [];
+      document.getElementById('schoolInvite').replaceChildren(...schoolsCache.filter(x=>x.status==='active').map(x=>new Option(x.name,x.id)));
 
       document.getElementById('kpi-schools-active').textContent = schoolsCache.filter(s => s.status === 'active').length;
-      document.getElementById('sup-school-id').innerHTML = schoolsCache.map(s => `<option value="${s.id}">${s.name} (${s.code})</option>`).join('');
+      document.getElementById('sup-school-id').innerHTML = schoolsCache.map(s => `<option value="${s.id}">${safeText(s.name)} (${safeText(s.code)})</option>`).join('');
+
+      const ownerSchool = document.getElementById('owner-school-id');
+      if (ownerSchool) {
+        ownerSchool.disabled=true;
+        
+        const selectedId='606caab4-1ca5-450f-955e-02e559d119fb';
+        ownerSchool.innerHTML = schoolsCache.map(s => `<option value="${s.id}">${safeText(s.name)} (${safeText(s.code)})</option>`).join('') || '<option value="">Aucune école</option>';
+        if (schoolsCache.some(s => s.id === selectedId)) ownerSchool.value = selectedId;
+        else {
+          const demo1 = schoolsCache.find(s => s.code?.toUpperCase() === 'DEMO1');
+          if (demo1) ownerSchool.value = demo1.id;
+        }
+      }
 
       document.getElementById('schools-list').innerHTML = schoolsCache.map(s => {
         const activeMods = Array.isArray(s.active_modules) ? s.active_modules : [];
@@ -700,19 +674,19 @@
           ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300'
           : 'bg-red-100 text-red-700 dark:bg-red-900/60 dark:text-red-300';
 
-        const safeName = (s.name || '').replace(/'/g, "\\'");
+
 
         return `
         <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4 shadow-sm">
           <div class="flex flex-wrap justify-between items-start gap-2">
             <div>
-              <h3 class="font-semibold text-base">${s.name}</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">${s.code}${s.city ? ' • ' + s.city : ''} • ${activeMods.length}/${MODULES_CATALOG.length} modules actifs</p>
+              <h3 class="font-semibold text-base">${safeText(s.name)}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">${safeText(s.code)}${s.city ? ' • ' + safeText(s.city) : ''} • ${activeMods.length}/${MODULES_CATALOG.length} modules actifs</p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${badgeColor}">${s.status}</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${badgeColor}">${safeText(s.status)}</span>
               ${['active', 'grace', 'suspended', 'archived'].map(st => `
-                <button onclick="setSchoolStatus('${s.id}', '${safeName}', '${st}')"
+                <button onclick="setSchoolStatus('${s.id}', schoolsCache.find(x=>x.id==='${s.id}').name, '${st}')"
                   class="px-2.5 py-1 rounded-md text-xs border transition ${
                     s.status === st
                       ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-200 font-semibold'
@@ -720,8 +694,43 @@
                   }">${st}</button>`).join('')}
             </div>
           </div>
+          <details id="modules-${s.id}"><summary class="cursor-pointer text-sm font-semibold text-indigo-400">Gérer les modules</summary>
+          <div class="grid md:grid-cols-2 gap-2 mt-3">${MODULES_CATALOG.map(m=>{
+            const on=activeMods.includes(m.code);
+            return `<button type="button" data-code="${m.code}" aria-pressed="${on}" class="flex justify-between border border-slate-500 rounded-lg p-3 text-sm text-left gap-3" onclick="changeModule(this,'${s.id}','${m.code}',${!on})"><span>${m.label}</span><b class="${on?'text-emerald-500':'text-indigo-400'}">${on?'Désactiver':'Activer'}</b></button>`
+          }).join('')}</div></details>
         </div>`;
       }).join('') || '<div class="text-sm text-slate-500">Aucune école trouvée.</div>';
+    }
+
+    async function activateDemoOwner() {
+      if (!sb?.functions?.invoke) return notify('Le client Supabase est indisponible. Reconnecte-toi au Super Admin.', true);
+      const schoolId = document.getElementById('owner-school-id').value;
+      const email = document.getElementById('owner-email').value.trim().toLowerCase();
+      const password = document.getElementById('owner-demo-password').value;
+      if (schoolId!=='606caab4-1ca5-450f-955e-02e559d119fb' || !email) return notify('Choisis une école.', true);
+      if (password.length < 12) return notify('Choisis un mot de passe de 12 caractères minimum.', true);
+      const school = schoolsCache.find(s => s.id === schoolId);
+      if (!confirm(`Activer le compte Owner de démonstration pour ${school?.name || 'cette école'} ?`)) return;
+
+      const button = document.getElementById('owner-invite-button');
+      button.disabled = true;
+      button.textContent = 'Activation en cours…';
+      try {
+        const { data, error } = await sb.functions.invoke('sa-invite-school-owner', {
+          body: { action: 'activate_demo', school_id: schoolId, email, password }
+        });
+        if (error) throw error;
+        if (!data?.ok) throw new Error(data?.error || 'L’activation n’a pas été confirmée.');
+        document.getElementById('owner-demo-password').value = '';
+        notify(`Accès Owner activé pour ${email}. Tu peux maintenant tester sa connexion.`);
+        await loadSchools();
+      } catch (error) {
+        notify(error?.context?.error || error?.message || 'Échec de l’activation.', true);
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Activer l’accès Owner';
+      }
     }
 
     async function createSchool() {
@@ -730,9 +739,15 @@
       const city = document.getElementById('sch-city').value.trim();
       const orgId = document.getElementById('sch-org-id').value || null;
       if (!name || !code) return notify('Nom et code requis.', true);
-      const { error } = await sb.from('schools').insert({ name, code, city, organization_id: orgId, status: 'active' });
+      const { error } = await sb.rpc('sa_create_school', {
+        p_name: name,
+        p_code: code,
+        p_city: city || null,
+        p_organization_id: orgId,
+        p_plan_code: 'standard'
+      });
       if (error) return notify(error.message, true);
-      notify(`École "${name}" créée.`);
+      notify(`École "${name}" créée et journalisée.`);
       document.getElementById('sch-name').value = '';
       document.getElementById('sch-code').value = '';
       document.getElementById('sch-city').value = '';
@@ -784,6 +799,7 @@
       const { data, error } = await sb.from('audit_logs').select('*').order('created_at', { ascending: false }).limit(50);
       if (error || !data) {
         tbody.innerHTML = '<tr><td colspan="6" class="py-4 text-slate-500">Aucun événement d’audit.</td></tr>';
+        renderRecentActivity([]);
         return;
       }
       tbody.innerHTML = data.map(l => `
@@ -795,22 +811,40 @@
           <td>${l.reason || '—'}</td>
           <td class="text-slate-500">${l.details ? JSON.stringify(l.details) : '—'}</td>
         </tr>`).join('') || '<tr><td colspan="6" class="py-4 text-slate-500">Aucun événement d’audit.</td></tr>';
+      renderRecentActivity(data);
     }
 
-    function renderRecentActivity() {
-      const activities = [
-        { action: 'Nouveau prospect', time: '15m', actor: 'Super Admin' },
-        { action: 'Modification statut école', time: '2h', actor: 'Super Admin' },
-        { action: 'Session support clôturée', time: '4h', actor: 'Super Admin' }
-      ];
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[character]);
+    }
+
+    function relativeActivityTime(value) {
+      const timestamp = new Date(value).getTime();
+      if (!Number.isFinite(timestamp)) return '—';
+      const minutes = Math.max(0, Math.floor((Date.now() - timestamp) / 60000));
+      if (minutes < 1) return 'maintenant';
+      if (minutes < 60) return `${minutes} min`;
+      const hours = Math.floor(minutes / 60);
+      if (hours < 24) return `${hours} h`;
+      return `${Math.floor(hours / 24)} j`;
+    }
+
+    function renderRecentActivity(rows) {
       const container = document.getElementById('recent-activity');
       if (!container) return;
-      container.innerHTML = activities.map(a => `
+      const activities = Array.isArray(rows) ? rows.slice(0, 5) : [];
+      if (!activities.length) {
+        container.innerHTML = '<p class="text-xs text-slate-500">Aucune activité enregistrée dans l’audit.</p>';
+        return;
+      }
+      container.innerHTML = activities.map(activity => `
         <div class="flex items-start gap-3">
-          <div class="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-xs font-bold shrink-0">${a.time}</div>
+          <div class="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-[10px] font-bold shrink-0">${escapeHtml(relativeActivityTime(activity.created_at))}</div>
           <div class="flex-1 min-w-0">
-            <p class="text-xs text-slate-600 dark:text-slate-300 font-medium">${a.action}</p>
-            <p class="text-[10px] text-slate-400 dark:text-slate-500">${a.actor}</p>
+            <p class="text-xs text-slate-600 dark:text-slate-300 font-medium">${escapeHtml(activity.action || 'Action enregistrée')}</p>
+            <p class="text-[10px] text-slate-400 dark:text-slate-500">${escapeHtml(activity.scope || 'Plateforme')}</p>
           </div>
         </div>`).join('');
     }

@@ -1,4 +1,5 @@
-window.ENV = {
+// Public Supabase client settings. Never put a service_role or secret key here.
+window.ENV = Object.freeze({
   SUPABASE_URL: 'https://kvncfhvalheiyahyrlzd.supabase.co',
-  SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt2bmNmaHZhbGhlaXlhaHlybHpkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc3Njg2ODIsImV4cCI6MjExMzM0NDY4Mn0.rFEDpYMXZUWPdFuiMHxzE-yQaempDu2-nJGBV-zDUZA'
-};
+  SUPABASE_ANON_KEY: 'sb_publishable_BO7SPQUj5r-enTIA9TljjQ_DwYLkhRo'
+});
