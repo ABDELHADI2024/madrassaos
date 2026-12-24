@@ -1,0 +1,5 @@
+# SMS PRO
+Extraire tout le ZIP. Ouvrir ui/login.html dans Edge avec Internet. Déconnectez-vous pour changer de compte. Ne pas exécuter les migrations historiques sur la base existante.
+Le bouton de démo modifie le mot de passe du compte DEMO1 existant. Pour les invitations réelles, configurer au préalable la destination HTTPS dans Supabase.
+Les délégations sont enregistrées dans gov_delegations pour des membres actifs. Les collaborateurs sont identifiés par rôle et début d’identifiant. L’enregistrement ne confère pas encore de permissions métier. Les autres listes Owner (équipe, validations, tâches) sont illustratives. Les règles actuelles de la base permettent des accès par établissement et doivent être resserrées avant usage réel.
+Les anciens rapports et tests sont historiques. Pour les tests réels, installer les dépendances Playwright et Chromium, définir les variables ROLE_EMAIL et ROLE_PASSWORD (ex. OWNER_EMAIL et OWNER_PASSWORD) puis npm run test:headed. Les comptes absents sont ignorés. Aucun mot de passe inclus.

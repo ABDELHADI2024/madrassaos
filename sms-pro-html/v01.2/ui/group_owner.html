@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark" data-sms-scope="group" data-sms-required-role="group_owner">
+<head><style>html:not([data-sms-authenticated]) body{visibility:hidden!important}</style>
+<script>if(location.protocol!=='file:' && /^\/(group|school|portal|platform)\//.test(location.pathname)){const base=document.createElement('base');base.href='/';document.head.append(base)}</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMS PRO — Propriétaire du groupe (group_owner)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca' },
+            surface: { light: '#f8fafc', dark: '#0b1120', cardLight: '#ffffff', cardDark: '#111827' }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .glass {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .dark .glass {
+      background: rgba(15, 23, 42, 0.82);
+    }
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.16), rgba(79, 70, 229, 0.04));
+      color: #4f46e5;
+      border-right: 3px solid #6366f1;
+      font-weight: 600;
+    }
+.dark .nav-item.active {
+      color: #a5b4fc;
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.22), rgba(79, 70, 229, 0.05));
+    }
+    .stat-card {
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .stat-card:hover {
+      transform: translateY(-2px);
+    }
+    .guard-badge {
+      background: rgba(254, 226, 88, 0.4);
+      border: 1px solid rgba(254, 226, 88, 0.5);
+      color: #f59e0b;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="routes.js"></script>
+  <script src="auth-guard.js"></script>
+</head>
+<body class="bg-slate-50 dark:bg-[#0b1120] text-slate-800 dark:text-slate-100 min-h-screen flex">
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl text-sm font-medium shadow-xl border"></div>
+
+  <!-- SIDEBAR w-72 -->
+  <aside id="sidebar" class="w-72 shrink-0 bg-white dark:bg-[#0f172a] border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between sticky top-0 h-screen overflow-y-auto z-40 transition-all duration-200">
+    <div>
+      <div class="p-5 flex items-center gap-3 border-b border-slate-200/70 dark:border-slate-800">
+        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="font-bold text-base leading-tight"><span class="text-brand-600 dark:text-brand-500">SMS</span> PRO</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Groupe · GRP-EXC</div>
+        </div>
+      </div>
+
+      <div class="px-3 pt-4 pb-2">
+        <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Espace Groupe · /group</div>
+        <nav class="space-y-0.5 text-[13px]">
+          <button onclick="switchPage('overview')" id="nav-overview" class="nav-item active w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left transition">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Vue d'ensemble
+          </button>
+          <button onclick="switchPage('admissions')" id="nav-admissions" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+            <i data-lucide="user-plus" class="w-4 h-4"></i> Admissions
+          </button>
+          <button onclick="switchPage('communication')" id="nav-communication" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+            <i data-lucide="megaphone" class="w-4 h-4"></i> Communication
+          </button>
+          <button onclick="switchPage('finance')" id="nav-finance" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+            <i data-lucide="wallet" class="w-4 h-4"></i> Finance scolaire
+          </button>
+          <button onclick="switchPage('hr')" id="nav-hr" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+            <i data-lucide="users" class="w-4 h-4"></i> Ressources humaines
+          </button>
+          <button onclick="switchPage('pedagogy')" id="nav-pedagogy" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+            <i data-lucide="book-open" class="w-4 h-4"></i> Pédagogie
+          </button>
+          <button onclick="switchPage('policies')" id="nav-policies" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+            <i data-lucide="shield-check" class="w-4 h-4"></i> Politiques communes
+          </button>
+          <button onclick="switchPage('mandates')" id="nav-mandates" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+            <i data-lucide="key-round" class="w-4 h-4"></i> Mandats &amp; membres
+          </button>
+          <button onclick="switchPage('links')" id="nav-links" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+            <i data-lucide="link-2" class="w-4 h-4"></i> Rattachements consentis
+          </button>
+          <button onclick="switchPage('audit')" id="nav-audit" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+            <i data-lucide="scroll-text" class="w-4 h-4"></i> Audit du groupe
+          </button>
+          <button onclick="switchPage('catalog')" id="nav-catalog" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+            <i data-lucide="blocks" class="w-4 h-4"></i> Catalogue (56 / 244)
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-brand-600 text-white text-xs font-bold flex items-center justify-center shrink-0">GO</div>
+          <div class="min-w-0">
+            <div class="text-xs font-semibold truncate">Propriétaire du groupe</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">group_owner · GRP-EXC</div>
+          </div>
+        </div>
+        <button onclick="notify('Session locale clôturée (maquette).')" class="p-2 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition" title="Déconnexion">
+          <i data-lucide="log-out" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+  <!-- MAIN -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- GLASS HEADER -->
+    <header class="glass h-16 border-b border-slate-200 dark:border-slate-800 px-6 flex items-center justify-between sticky top-0 z-30">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleSidebar()" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Afficher/masquer le menu">
+          <i data-lucide="panel-left" class="w-4 h-4"></i>
+        </button>
+        <div>
+          <h1 id="page-title" class="text-base font-bold leading-tight">Gouvernance de Groupe Scolaire</h1>
+          <p id="page-route" class="text-[11px] text-slate-500 dark:text-slate-400">/group · Espace Propriétaire (group_owner)</p>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800">MAQUETTE</span>
+          <button onclick="exportOverviewCSV()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-600 hover:bg-brand-500 text-white transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Export CSV
+          </button>
+          <button onclick="toggleTheme()" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Clair / Sombre">
+            <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:inline"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-6 max-w-7xl w-full mx-auto space-y-6">
+
+      <!-- VUE D'ENSEMBLE -->
+      <section id="page-overview" class="space-y-6">
+        <div class="hero-gradient rounded-2xl p-6 text-white relative overflow-hidden shadow-lg">
+          <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-white/10"></div>
+          <div class="relative z-10 flex flex-wrap justify-between items-center gap-4">
+            <div class="max-w-xl">
+              <p class="text-[11px] uppercase tracking-wider text-indigo-200 font-semibold mb-1">Groupe autorisé : GRP-EXC</p>
+              <h2 class="text-2xl font-bold mb-1">Gouvernance suprême du groupe</h2>
+              <p class="text-sm text-indigo-100/90">Supervisez vos établissements rattachés, les mandats fonctionnels et l'audit du groupe. Aucun accès à /platform ni à la facturation SaaS MadrassaOS.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="switchPage('mandates')" class="bg-white text-brand-700 hover:bg-indigo-50 font-semibold px-4 py-2 rounded-lg text-sm shadow-sm transition">
+                Gérer les mandats
+              </button>
+              <button onclick="switchPage('links')" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white font-medium px-4 py-2 rounded-lg text-sm transition">
+                Rattachements
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="stat-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+            <div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Établissements rattachés</p>
+              <p id="kpi-schools" class="text-2xl font-bold mt-1">3</p>
+              <span class="text-[11px] text-emerald-600 dark:text-emerald-400">Consentement requis</span>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-brand-600 dark:text-indigo-300 flex items-center justify-center"><i data-lucide="building-2" class="w-5 h-5"></i></div>
+          </div>
+          <div class="stat-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+            <div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Effectif total élèves</p>
+              <p class="text-2xl font-bold mt-1">1 840</p>
+              <span class="text-[11px] text-slate-500">Sans détail personnel</span>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-900/40 text-sky-600 dark:text-sky-300 flex items-center justify-center"><i data-lucide="users" class="w-5 h-5"></i></div>
+          </div>
+          <div class="stat-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+            <div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Assiduité consolidée</p>
+              <p class="text-2xl font-bold mt-1">95,2 %</p>
+              <span class="text-[11px] text-emerald-600 dark:text-emerald-400">Seuil cible : 94 %</span>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300 flex items-center justify-center"><i data-lucide="check-circle-2" class="w-5 h-5"></i></div>
+          </div>
+          <div class="stat-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+            <div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Recouvrement scolaire</p>
+              <p class="text-2xl font-bold mt-1">88,5 %</p>
+              <span class="text-[11px] text-slate-500">Hors facturation SaaS</span>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-300 flex items-center justify-center"><i data-lucide="banknote" class="w-5 h-5"></i></div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <h3 class="font-semibold text-sm">Tableau consolidé des écoles du groupe</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Indicateurs agrégés uniquement — aucune donnée personnelle d'élèves.</p>
+            </div>
+            <input id="school-filter" oninput="renderSchoolsTable()" placeholder="Rechercher nom, code, statut..."
+              class="bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-1.5 text-xs w-64 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                <tr><th class="py-2">Établissement</th><th>Code</th><th>Statut</th><th>Élèves</th><th>Assiduité</th><th>Facturé</th><th>Encaissé</th></tr>
+              </thead>
+              <tbody id="schools-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- MANDATS & MEMBRES -->
+      <section id="page-mandates" class="hidden space-y-6">
+        <div class="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200 rounded-xl p-4 text-xs">
+          <strong>Garde-fou sécurité :</strong> l'auto-attribution et l'attribution du rôle <code>group_owner</code> sont désactivées depuis cet écran. Seuls les 6 autres mandats fonctionnels Groupe peuvent être attribués ou retirés ici. <span class="guard-badge">À confirmer dans la spec canonique</span>
+        </div>
+
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm grid md:grid-cols-4 gap-3 items-end">
+          <div>
+            <label class="text-xs text-slate-500 dark:text-slate-400">Nom complet</label>
+            <input id="m-name" placeholder="Ex. Nadia El Amrani" class="w-full bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-500 dark:text-slate-400">Email</label>
+            <input id="m-email" type="email" placeholder="nom@groupe.ma" class="w-full bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-500 dark:text-slate-400">Mandat fonctionnel</label>
+            <select id="m-role" class="w-full bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm mt-1">
+              <option value="group_director">group_director — Directeur de groupe</option>
+              <option value="group_pedagogy">group_pedagogy — Pédagogie groupe</option>
+              <option value="group_finance">group_finance — Finance groupe</option>
+              <option value="group_administration">group_administration — Admin groupe</option>
+              <option value="group_auditor">group_auditor — Auditeur groupe</option>
+              <option value="group_secretary">group_secretary — Secrétaire groupe</option>
+            </select>
+          </div>
+          <button onclick="addMandate()" class="bg-brand-600 hover:bg-brand-500 text-white px-4 py-2 rounded-lg text-sm font-medium transition">+ Attribuer le mandat</button>
+        </div>
+
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm overflow-x-auto">
+          <h3 class="font-semibold text-sm mb-3">Membres et mandats actifs du groupe</h3>
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+              <tr><th class="py-2">Membre</th><th>Email</th><th>Rôle</th><th>Statut</th><th class="text-right">Action</th></tr>
+            </thead>
+            <tbody id="mandates-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- RATTACHEMENTS CONSENTIS -->
+      <section id="page-links" class="hidden space-y-6">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+          <h3 class="font-semibold text-sm mb-1">Rattachements consentis & détachement d'écoles</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Tout rattachement requiert le consentement explicite du propriétaire de l'école (<code>owner</code>). <span class="guard-badge">Action soumise validation canonique</span></p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="text-xs text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                <tr><th class="py-2">Établissement</th><th>Code</th><th>Consentement propriétaire</th><th>Statut</th><th class="text-right">Action</th></tr>
+              </thead>
+              <tbody id="links-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- AUDIT DU GROUPE -->
+      <section id="page-audit" class="hidden space-y-4">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm overflow-x-auto">
+          <div class="flex flex-wrap justify-between items-center gap-3 mb-3">
+            <h3 class="font-semibold text-sm">Journal d'audit du groupe (GRP-EXC)</h3>
+            <button onclick="exportAuditCSV()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-brand-600 hover:bg-brand-500 text-white transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i> Exporter audit CSV
+            </button>
+          </div>
+          <table class="w-full text-xs text-left">
+            <thead class="text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+              <tr><th class="py-2">Date</th><th>Acteur</th><th>Action</th><th>Cible</th><th>Détails</th></tr>
+            </thead>
+            <tbody id="audit-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- AUTRES PAGES DOMAINE M02 -->
+      <section id="page-admissions" class="hidden">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+          <h3 class="font-semibold text-sm mb-2">Admissions consolidées (/group/admissions)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">312 candidatures · 248 dossiers validés · 41 en liste d'attente.</p>
+        </div>
+      </section>
+      <section id="page-communication" class="hidden">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+          <h3 class="font-semibold text-sm mb-2">Communication du groupe (/group/communication)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Historique des annonces publiées et brouillons destinés aux établissements rattachés.</p>
+        </div>
+      </section>
+      <section id="page-finance" class="hidden">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+          <h3 class="font-semibold text-sm mb-2">Finance scolaire consolidée (/group/finance)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Total facturé : 3 720 000 MAD · Total encaissé : 3 290 000 MAD (distinct de la facturation SaaS).</p>
+        </div>
+      </section>
+      <section id="page-hr" class="hidden">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+          <h3 class="font-semibold text-sm mb-2">Ressources humaines consolidées (/group/hr)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">142 collaborateurs actifs · 6 demandes de congés en attente.</p>
+        </div>
+      </section>
+      <section id="page-pedagogy" class="hidden">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+          <h3 class="font-semibold text-sm mb-2">Pédagogie du groupe (/group/pedagogy)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">76 classes actives · 184 évaluations ce trimestre · assiduité moyenne 95,2 %.</p>
+        </div>
+      </section>
+      <section id="page-policies" class="hidden">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+          <h3 class="font-semibold text-sm mb-2">Politiques communes (/group/policies)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Charte d'assiduité, règles d'évaluation et politique de communication inter-écoles.</p>
+        </div>
+      </section>
+
+      <!-- CATALOGUE 56 / 244 -->
+      <section id="page-catalog" class="hidden">
+        <div class="bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
+          <h3 class="font-semibold text-sm mb-1">Catalogue canonique SMS PRO — 9 pôles, 56 modules, 244 sous-modules</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Vue de référence issue de <code>packages/types/src/catalog.ts</code>.</p>
+          <div id="catalog-poles" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let SCHOOLS = [
+      { name: 'École Atlas', code: 'SCH-ATLAS', status: 'active', consent: 'Approuvé', students: 720, attendance: '96.1%', billed: 1450000, paid: 1320000 },
+      { name: 'Lycée Horizon', code: 'SCH-HORIZ', status: 'active', consent: 'Approuvé', students: 680, attendance: '94.8%', billed: 1380000, paid: 1210000 },
+      { name: 'Collège Al Amal', code: 'SCH-AMAL', status: 'grace', consent: 'Approuvé', students: 440, attendance: '94.5%', billed: 890000, paid: 760000 }
+    ];
+
+    let MANDATES = [
+      { name: 'Karim Benjelloun', email: 'k.benjelloun@grp-exc.ma', role: 'group_director', status: 'active' },
+      { name: 'Salma Idrissi', email: 's.idrissi@grp-exc.ma', role: 'group_finance', status: 'active' },
+      { name: 'Youssef Tazi', email: 'y.tazi@grp-exc.ma', role: 'group_pedagogy', status: 'active' },
+      { name: 'Imane Alaoui', email: 'i.alaoui@grp-exc.ma', role: 'group_auditor', status: 'active' }
+    ];
+
+    let AUDIT = [
+      { date: '2026-12-21 09:12', actor: 'group_owner', action: 'mandate.grant', target: 'group_director', detail: 'Attribution mandat opérationnel' },
+      { date: '2026-12-20 16:40', actor: 'group_owner', action: 'link.approved', target: 'SCH-AMAL', detail: 'Consentement owner confirmé' },
+      { date: '2026-12-19 11:05', actor: 'group_finance', action: 'finance.export', target: 'GRP-EXC', detail: 'Export CSV consolidé' }
+    ];
+
+    const POLES = [
+      { name: 'Gouvernance', mods: 6, subs: 26, codes: 'GOV-ORG, GOV-NOM, GOV-APR, GOV-EST, GOV-GRP, GOV-TSK' },
+      { name: 'Pédagogie', mods: 13, subs: 60, codes: 'PED-ADM, PED-STU, PED-CLS, PED-CUR, PED-TIM, PED-ATT, PED-HOM, PED-GRD, PED-CMP, PED-EXM, PED-LMS, PED-DIS, PED-ORI' },
+      { name: 'Finance', mods: 7, subs: 31, codes: 'FIN-FEE, FIN-INV, FIN-PAY, FIN-DUN, FIN-CSH, FIN-ACC, FIN-BUD' },
+      { name: 'Communication', mods: 7, subs: 29, codes: 'COM-PRT, COM-SPO, COM-TPO, COM-MSG, COM-NTF, COM-CAL, COM-SRV' },
+      { name: 'Logistique', mods: 7, subs: 30, codes: 'LOG-CAN, LOG-TRN, LOG-LIB, LOG-HLT, LOG-ACT, LOG-AST, LOG-FAC' },
+      { name: 'Ressources humaines', mods: 4, subs: 16, codes: 'HR-EMP, HR-WRK, HR-PAYR, HR-HRD' },
+      { name: 'Pilotage', mods: 4, subs: 17, codes: 'PIL-DAS, PIL-REP, PIL-OBJ, PIL-RSK' },
+      { name: 'Documents', mods: 4, subs: 17, codes: 'DOC-DMS, DOC-MSS, DOC-API, DOC-MIG' },
+      { name: 'Sécurité', mods: 4, subs: 18, codes: 'SEC-IAM, SEC-AUD, SEC-PRV, SEC-BCP' }
+    ];
+
+    const PAGES = {
+      overview:      ['Gouvernance de Groupe Scolaire', '/group · Espace Propriétaire (group_owner)'],
+      admissions:    ['Admissions du groupe', '/group/admissions'],
+      communication: ['Communication du groupe', '/group/communication'],
+      finance:       ['Finance scolaire consolidée', '/group/finance'],
+      hr:            ['Ressources humaines consolidées', '/group/hr'],
+      pedagogy:      ['Pédagogie du groupe', '/group/pedagogy'],
+      policies:      ['Politiques communes', '/group/policies'],
+      mandates:      ['Mandats &amp; membres', '/group · Attribution / retrait (hors group_owner)'],
+      links:         ['Rattachements consentis', '/group · Consentement propriétaire & détachement'],
+      audit:         ['Audit du groupe', '/group · Journal &amp; export CSV'],
+      catalog:       ['Catalogue canonique', '9 pôles · 56 modules · 244 sous-modules']
+    };
+
+    function notify(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = 'fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl text-sm font-medium shadow-xl border bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950 dark:text-emerald-100 dark:border-emerald-800';
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('smspro_theme', isDark ? 'dark' : 'light');
+      lucide.createIcons();
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('hidden');
+    }
+
+    function switchPage(key) {
+      Object.keys(PAGES).forEach(k => {
+        document.getElementById(`page-${k}`).classList.toggle('hidden', k !== key);
+        document.getElementById(`nav-${k}`).classList.toggle('active', k === key);
+      });
+      document.getElementById('page-title').textContent = PAGES[key][0];
+      document.getElementById('page-route').textContent = PAGES[key][1];
+    }
+
+    function renderSchoolsTable() {
+      const q = (document.getElementById('school-filter').value || '').toLowerCase();
+      const rows = SCHOOLS.filter(s => `${s.name} ${s.code} ${s.status}`.toLowerCase().includes(q));
+      document.getElementById('kpi-schools').textContent = SCHOOLS.length;
+      document.getElementById('schools-tbody').innerHTML = rows.map(s => `
+        <tr>
+          <td class="py-2.5 font-medium">${s.name}</td>
+          <td class="text-slate-500">${s.code}</td>
+          <td><span class="px-2 py-0.5 rounded-full text-xs ${s.status === 'active' ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'}">${s.status}</span></td>
+          <td>${s.students}</td>
+          <td>${s.attendance}</td>
+          <td>${s.billed.toLocaleString()} MAD</td>
+          <td>${s.paid.toLocaleString()} MAD</td>
+        </tr>`).join('') || '<tr><td colspan="7" class="py-4 text-slate-500">Aucun établissement</td></tr>';
+    }
+
+    function renderMandates() {
+      document.getElementById('mandates-tbody').innerHTML = MANDATES.map((m, idx) => `
+        <tr>
+          <td class="py-2.5 font-medium">${m.name}</td>
+          <td class="text-slate-500">${m.email}</td>
+          <td><code class="text-xs px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">${m.role}</code></td>
+          <td><span class="px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">${m.status}</span></td>
+          <td class="text-right"><button onclick="removeMandate(${idx})" class="text-xs font-medium text-red-600 dark:text-red-400 hover:underline">Retirer</button></td>
+        </tr>`).join('') || '<tr><td colspan="5" class="py-4 text-slate-500">Aucun mandat</td></tr>';
+    }
+
+    function addMandate() {
+      const name = document.getElementById('m-name').value.trim();
+      const email = document.getElementById('m-email').value.trim();
+      const role = document.getElementById('m-role').value;
+      if (!name || !email) return notify('Nom et email requis.');
+      MANDATES.unshift({ name, email, role, status: 'active' });
+      AUDIT.unshift({ date: new Date().toISOString().slice(0, 16).replace('T', ' '), actor: 'group_owner', action: 'mandate.grant', target: email, detail: `Rôle attribué : ${role}` });
+      document.getElementById('m-name').value = '';
+      document.getElementById('m-email').value = '';
+      renderMandates();
+      renderAudit();
+      notify(`Mandat ${role} attribué à ${name}.`);
+    }
+
+    function removeMandate(idx) {
+      const m = MANDATES[idx];
+      if (!confirm(`Retirer le mandat ${m.role} de ${m.name} ?`)) return;
+      MANDATES.splice(idx, 1);
+      AUDIT.unshift({ date: new Date().toISOString().slice(0, 16).replace('T', ' '), actor: 'group_owner', action: 'mandate.revoke', target: m.email, detail: `Rôle retiré : ${m.role}` });
+      renderMandates();
+      renderAudit();
+      notify(`Mandat retiré pour ${m.name}.`);
+    }
+
+    function renderLinks() {
+      document.getElementById('links-tbody').innerHTML = SCHOOLS.map((s, idx) => `
+        <tr>
+          <td class="py-2.5 font-medium">${s.name}</td>
+          <td class="text-slate-500">${s.code}</td>
+          <td><span class="px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">${s.consent}</span></td>
+          <td>${s.status}</td>
+          <td class="text-right"><button onclick="detachSchool(${idx})" class="text-xs font-medium text-red-600 dark:text-red-400 hover:underline">Détacher</button></td>
+        </tr>`).join('') || '<tr><td colspan="5" class="py-4 text-slate-500">Aucun établissement rattaché</td></tr>';
+    }
+
+    function detachSchool(idx) {
+      const s = SCHOOLS[idx];
+      const reason = prompt(`Motif obligatoire du détachement de "${s.name}" (${s.code}) :`);
+      if (!reason || !reason.trim()) return;
+      SCHOOLS.splice(idx, 1);
+      AUDIT.unshift({ date: new Date().toISOString().slice(0, 16).replace('T', ' '), actor: 'group_owner', action: 'school.detach', target: s.code, detail: reason.trim() });
+      renderSchoolsTable();
+      renderLinks();
+      renderAudit();
+      notify(`École "${s.name}" détachée (maquette).`);
+    }
+
+    function renderAudit() {
+      document.getElementById('audit-tbody').innerHTML = AUDIT.map(a => `
+        <tr>
+          <td class="py-2 text-slate-500 whitespace-nowrap">${a.date}</td>
+          <td>${a.actor}</td>
+          <td class="font-medium text-brand-600 dark:text-indigo-400">${a.action}</td>
+          <td>${a.target}</td>
+          <td class="text-slate-500">${a.detail}</td>
+        </tr>`).join('');
+    }
+
+    function downloadCSV(filename, content) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type: 'text/csv' }));
+      a.download = filename;
+      a.click();
+    }
+
+    function exportOverviewCSV() {
+      const csv = ['Etablissement,Code,Statut,Eleves,Assiduite,Facture,Encaisse', ...SCHOOLS.map(s => `${s.name},${s.code},${s.status},${s.students},${s.attendance},${s.billed},${s.paid}`)].join('\n');
+      downloadCSV('sms-pro-group-owner-synthese.csv', csv);
+      notify('Export CSV de synthèse téléchargé.');
+    }
+
+    function exportAuditCSV() {
+      const csv = ['Date,Acteur,Action,Cible,Detail', ...AUDIT.map(a => `${a.date},${a.actor},${a.action},${a.target},"${a.detail}"`)].join('\n');
+      downloadCSV('sms-pro-group-owner-audit.csv', csv);
+      notify('Export CSV d’audit téléchargé.');
+    }
+
+    if (localStorage.getItem('smspro_theme') === 'light') document.documentElement.classList.remove('dark');
+    renderSchoolsTable();
+    renderMandates();
+    renderLinks();
+    renderAudit();
+    document.getElementById('catalog-poles').innerHTML = POLES.map(p => `
+      <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#0b1120] border border-slate-200 dark:border-slate-800">
+        <div class="font-semibold text-sm">${p.name}</div>
+        <div class="text-brand-600 dark:text-indigo-400 font-medium my-1">${p.mods} modules · ${p.subs} sous-modules</div>
+        <div class="text-[11px] text-slate-500 leading-relaxed">${p.codes}</div>
+      </div>`).join('');
+    lucide.createIcons();
+  </script>
+</body>
+</html>
