@@ -82,33 +82,28 @@
    * Résout le meilleur rôle actif de l'utilisateur connecté.
    * @returns {{ roleCode, route, file, label, space, membership } | null}
    */
-  async function resolveBestRole(client) {
+  async function resolveBestRole(client, preferredNext = '') {
     if (!client) return null;
 
-    // 1. Super Admin (RPC dédiée)
-    try {
-      const { data: isSA, error } = await client.rpc('is_super_admin');
-      if (!error && isSA) {
-        return {
-          roleCode: 'super_admin',
-          route: ROLE_ROUTES.super_admin.route,
-          file: ROLE_ROUTES.super_admin.file,
-          label: ROLE_ROUTES.super_admin.label,
-          space: ROLE_ROUTES.super_admin.space,
-          membership: null
-        };
-      }
-    } catch (_) { /* ignore */ }
+    const { data: { user } = {}, error: authError } = await client.auth.getUser();
+    if (authError) throw authError;
+    if (!user) return null;
 
-    // 2. Adhésions actives sur les 3 périmètres
+    // Utiliser la même vérification que la page Super Admin.
+    const accesses = [];
+    let platformError;
+    try {
+      const { data, error } = await client.rpc('is_super_admin');
+      platformError = error;
+      if (!error && data === true) {
+        accesses.push({ roleCode: 'super_admin', def: ROLE_ROUTES.super_admin, membership: null });
+      }
+    } catch (error) { platformError = error; }
+
     const scopes = [
-      { scope: 'platform', table: 'platform_memberships', columns: 'role_code,status' },
       { scope: 'group',    table: 'group_memberships',    columns: 'role_code,organization_id,status' },
       { scope: 'school',   table: 'school_memberships',   columns: 'role_code,school_id,status' }
     ];
-
-    const { data: { user } = {} } = await client.auth.getUser();
-    if (!user) return null;
 
     const responses = await Promise.all(
       scopes.map(async ({ scope, table, columns }) => {
@@ -121,7 +116,6 @@
       console.warn('[SMS routes] Erreur lecture adhésions', responses.filter(r => r.error));
     }
 
-    const accesses = [];
     for (const response of responses) {
       for (const membership of response.data || []) {
         const def = ROLE_ROUTES[membership.role_code];
@@ -130,7 +124,7 @@
       }
     }
 
-    if (!accesses.length && responses.some(r=>r.error)) throw Error('Lecture impossible');
+    if (!accesses.length && (platformError || responses.some(r=>r.error))) throw Error('Lecture impossible');
     if (!accesses.length) return null;
 
     // Déduplication + tri par priorité
@@ -146,7 +140,9 @@
       return pb - pa || a.def.route.localeCompare(b.def.route);
     });
 
-    const best = sorted[0];
+    // Rediriger uniquement vers une destination connue et autorisée.
+    const path = String(preferredNext).split(/[?#]/, 1)[0];
+    const best = sorted.find(({ def }) => path === def.route || path === def.file) || sorted[0];
     return {
       roleCode: best.roleCode,
       route: best.def.route,
@@ -166,7 +162,7 @@
    */
   async function redirectToBestRole(client, options = {}) {
     try {
-      const best = await resolveBestRole(client);
+      const best = await resolveBestRole(client, options.preferredNext);
       if (!best) return 'no-access';
 
       const target = isLocalStatic() ? best.file : best.route;
