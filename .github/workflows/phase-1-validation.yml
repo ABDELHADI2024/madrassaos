@@ -256,3 +256,48 @@ jobs:
             cd "$FACTORY_DIR"
             supabase stop
           fi
+
+  html-auth:
+    name: HTML • 27 connexions Supabase isolées
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4.4.0
+        with:
+          version: 11.2.2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 2.39.2
+      - name: Start disposable Auth and PostgREST
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/html-auth"
+          cd "$RUNNER_TEMP/html-auth"
+          supabase init
+          sed -i -e 's/^port = 54322$/port = 25422/' -e 's/^port = 54321$/port = 25421/' supabase/config.toml
+          python3 - <<'PY'
+          import re, pathlib
+          path = pathlib.Path('supabase/config.toml')
+          s = path.read_text()
+          for flag in ['enroll_enabled','verify_enabled']:
+              s, n = re.subn(r'(?ms)(^\[auth\.mfa\.totp\]\s*[^\[]*?^'+flag+r' = )(true|false)',r'\g<1>true',s)
+              assert n == 1, flag
+          path.write_text(s)
+          PY
+          supabase start -x studio,analytics,vector,imgproxy,edge-runtime,logflare,realtime,inbucket,storage-api
+          psql 'postgresql://postgres:postgres@127.0.0.1:25422/postgres' -X -v ON_ERROR_STOP=1 \
+            -c "SET sms.html_test = 'on'" -f "$GITHUB_WORKSPACE/supabase/tests/html-access-isolated.sql"
+      - name: Chrome with Supabase Auth
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/html-auth"
+          supabase status -o json | CHROME_PATH="$(command -v google-chrome)" node "$GITHUB_WORKSPACE/apps/web/html-auth.mjs"
+      - name: Remove test stack
+        if: always()
+        run: cd "$RUNNER_TEMP/html-auth" && supabase stop --no-backup
