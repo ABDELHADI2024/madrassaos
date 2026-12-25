@@ -34,6 +34,7 @@ export async function getTeacherPortalContext(schoolId?: string, yearId?: string
       assignedClasses: [] as TeacherClassSummary[],
       assignedSubjects: [] as TeacherSubjectSummary[],
       slots: [] as TeacherSlotSummary[],
+      timetableError: false,
       roomNames: new Map<string, string>(),
     };
   }
@@ -54,7 +55,7 @@ export async function getTeacherPortalContext(schoolId?: string, yearId?: string
 
   const currentSchoolId = ctx.school.id;
 
-  const [{ data: memberships }, { data: coeffRows }, { data: slotRows }, { data: homeroomRows }] = await Promise.all([
+  const [{ data: memberships }, { data: coeffRows }, { data: slotRows, error: slotError }, { data: homeroomRows }] = await Promise.all([
     ctx.db
       .from('memberships')
       .select('assigned_class_ids, assigned_subject_ids')
@@ -66,13 +67,14 @@ export async function getTeacherPortalContext(schoolId?: string, yearId?: string
       .select('class_id, subject_id')
       .eq('school_id', currentSchoolId)
       .eq('teacher_user_id', ctx.user.id),
-    ctx.db
+    ctx.activeYear && authorized ? ctx.db
       .from('timetable_slots')
       .select('id, class_id, subject_id, day_of_week, start_time, end_time, room_id')
+      .eq('academic_year_id', ctx.activeYear.id)
       .eq('school_id', currentSchoolId)
       .eq('teacher_user_id', ctx.user.id)
       .order('day_of_week', { ascending: true })
-      .order('start_time', { ascending: true }),
+      .order('start_time', { ascending: true }) : { data: [], error: null },
     ctx.db
       .from('classes')
       .select('id, name, level_name')
@@ -130,6 +132,7 @@ export async function getTeacherPortalContext(schoolId?: string, yearId?: string
     assignedClasses,
     assignedSubjects,
     slots: (slotRows ?? []) as TeacherSlotSummary[],
+    timetableError: Boolean(slotError),
     roomNames,
   };
 }

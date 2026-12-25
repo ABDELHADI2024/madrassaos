@@ -53,3 +53,6 @@ export default async function OrgPage({searchParams}:{searchParams:Promise<{scho
  {canManage&&<form action={saveAssignment} className="flex gap-2"><input type="hidden" name="school_id" value={school.id}/><input type="hidden" name="id" value={x.id}/><label>Fin<input type="date" name="ends_on" required defaultValue={x.ends_on??''}/></label><Button type="submit">Enregistrer la fin</Button></form>}</div>)}
  </CardContent></Card></div>;
 }
+
+
+

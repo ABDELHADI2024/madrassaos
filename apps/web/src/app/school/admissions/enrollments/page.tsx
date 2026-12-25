@@ -47,3 +47,6 @@ export default async function EnrollmentsPage({ searchParams }: { searchParams: 
  {rows.length===0 && <p>Aucune inscription pour cette année.</p>}</>}
  </main>;
 }
+
+
+

@@ -146,6 +146,43 @@ export function computeCashReconciliation(
 
 export type ExpenseStatus = 'pending' | 'approved' | 'paid' | 'rejected';
 
+/**
+ * DEV02 — Mandat de validation de dépense borné (ex. Ahmed, directeur DEMO1) :
+ * un approbateur agissant sous délégation plafonnée ne peut approuver que les
+ * demandes de TIERS strictement inférieures au plafond du mandat
+ * (montant en centimes >= plafond ⇒ refus, transmission au titulaire).
+ * Le plafond ne s'applique pas au détenteur direct du rôle finance.
+ * Même règle que le contrôle SQL de sms_approve_school_expense (migration DEV02).
+ */
+export function evaluateExpenseApprovalMandate(params: {
+  amountCents: number;
+  requestedBy: string;
+  approverId: string;
+  /** Plafond exclusif en centimes, ou null = aucun plafond de délégation. */
+  mandateLimitCents: number | null;
+  hasDirectFinanceRole: boolean;
+  currentStatus?: ExpenseStatus;
+}): { allowed: boolean; reason?: string } {
+  const transition = validateExpenseTransition(
+    params.currentStatus ?? 'pending',
+    'approved',
+    params.requestedBy,
+    params.approverId,
+  );
+  if (!transition.valid) return { allowed: false, reason: transition.reason };
+  if (!Number.isInteger(params.amountCents) || params.amountCents <= 0) {
+    return { allowed: false, reason: 'INVALID_EXPENSE_AMOUNT' };
+  }
+  if (
+    params.mandateLimitCents != null &&
+    !params.hasDirectFinanceRole &&
+    params.amountCents >= params.mandateLimitCents
+  ) {
+    return { allowed: false, reason: 'AMOUNT_EXCEEDS_MANDATE_LIMIT' };
+  }
+  return { allowed: true };
+}
+
 export function validateExpenseTransition(
   currentStatus: ExpenseStatus,
   nextStatus: ExpenseStatus,

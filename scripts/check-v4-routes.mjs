@@ -26,7 +26,13 @@ for (const route of ordered) {
   try {
     const response = await fetch(baseUrl + route, { redirect: 'manual' });
     const publicRoute = route === '/' || route.startsWith('/auth/');
-    const valid = publicRoute ? response.status === 200 : response.status === 307 || response.status === 308;
+    // Pages d'auth qui redirigent par conception vers /auth/login sans session
+    // (307 attendu sans session, pas un échec) — DEV01 :
+    // /auth/continue, /auth/owner-invitation, /auth/accept-invitation, /auth/set-password.
+    const redirectByDesign = ['/auth/continue', '/auth/owner-invitation', '/auth/accept-invitation', '/auth/set-password'].includes(route);
+    const valid = redirectByDesign
+      ? response.status === 307 || response.status === 308
+      : publicRoute ? response.status === 200 : response.status === 307 || response.status === 308;
     console.log(`${valid ? 'PASS' : 'FAIL'} ${response.status} ${route}`);
     if (!valid) failures.push({ route, status: response.status });
   } catch (error) {

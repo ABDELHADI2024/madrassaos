@@ -27,3 +27,14 @@ describe('SF003-L04 feature catalog', () => {
     expect(enabledFeatures([]).length).toBeGreaterThan(0); // M01/M02
   });
 });
+
+import { SUBMODULE_CATALOG } from './catalog';
+it('each historical identity retains its canonical label and module',()=>{
+  const historical=FEATURE_CATALOG.filter(f=>f.source==='historique-244');
+  for (const entry of SUBMODULE_CATALOG) {
+    const actual=historical.find(f=>f.id===entry.id);
+    expect(actual?.labelFr.trim().length).toBeGreaterThan(0);
+    expect(actual?.moduleCode).toBe(entry.moduleCode);
+    expect(actual?.labelFr).toBe(entry.labelFr);
+  }
+});

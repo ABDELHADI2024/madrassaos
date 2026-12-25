@@ -36,6 +36,7 @@ async function verifyParentOfStudent(
     .from('students')
     .select('id')
     .eq('id', studentId)
+    .eq('is_active', true)
     .eq('school_id', schoolId)
     .maybeSingle();
   if (studentError || !student) return false;
@@ -44,6 +45,7 @@ async function verifyParentOfStudent(
     .from('student_guardians')
     .select('id')
     .eq('student_id', studentId)
+    .eq('school_id', schoolId)
     .in('guardian_id', guardianIds)
     .limit(1)
     .maybeSingle();

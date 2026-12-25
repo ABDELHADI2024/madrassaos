@@ -28,11 +28,12 @@ export async function submitHomework(formData: FormData) {
     .from('students')
     .select('id, school_id, class_id, status')
     .eq('user_id', user.id)
+    .eq('is_active', true)
     .eq('school_id', school_id)
     .maybeSingle();
 
   if (!student) {
-    redirect(`/portal/student?school=${encodeURIComponent(school_id)}&error=Student+not+found`);
+    redirect(`/portal/student?school=${encodeURIComponent(school_id)}&error=Dossier+introuvable`);
   }
 
   // Withdraw / transfer students must not submit even if a legacy class_id remains.
@@ -43,25 +44,23 @@ export async function submitHomework(formData: FormData) {
   const [{ data: enrollments, error: enrollmentError }, { data: assignment, error: assignmentError }] = await Promise.all([
     db
       .from('enrollments')
-      .select('class_id')
+      .select('class_id, academic_year_id')
       .eq('school_id', student.school_id)
       .eq('student_id', student.id)
       .in('status', ['enrolled', 'active']),
     db
       .from('homework_assignments')
-      .select('id, class_id, is_published')
+      .select('id, class_id, academic_year_id, is_published')
       .eq('id', assignment_id)
       .eq('school_id', student.school_id)
       .maybeSingle(),
   ]);
 
-  const activeClassIds = (enrollments ?? []).map((e) => e.class_id);
-  // Only trust current class_id when the student still has an active enrollment.
-  if (student.class_id && activeClassIds.length > 0 && !activeClassIds.includes(student.class_id)) {
-    activeClassIds.push(student.class_id);
-  }
+  const activeClassIds = (enrollments ?? [])
+    .filter(e => assignment?.academic_year_id && e.academic_year_id === assignment.academic_year_id)
+    .map(e => e.class_id);
 
-  if (activeClassIds.length === 0) {
+  if (!enrollmentError && !assignmentError && assignment && activeClassIds.length === 0) {
     redirect(`/portal/student?school=${encodeURIComponent(school_id)}&error=%C3%89l%C3%A8ve+sans+inscription+active`);
   }
 
@@ -125,11 +124,12 @@ export async function createStudentRequest(formData: FormData) {
     .from('students')
     .select('id, school_id, status')
     .eq('user_id', user.id)
+    .eq('is_active', true)
     .eq('school_id', school_id)
     .maybeSingle();
 
   if (!student) {
-    redirect(`/portal/student?school=${encodeURIComponent(school_id)}&error=Student+not+found`);
+    redirect(`/portal/student?school=${encodeURIComponent(school_id)}&error=Dossier+introuvable`);
   }
 
   if (student.status && ['withdrawn', 'archived', 'inactive'].includes(String(student.status))) {

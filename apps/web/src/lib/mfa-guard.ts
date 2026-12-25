@@ -17,29 +17,33 @@ export async function userRequiresAal2(
   supabase: SupabaseClient<any, any, any>,
   userId: string,
 ): Promise<boolean> {
-  const { data: isAdmin } = await supabase.rpc('is_platform_admin');
-  if (isAdmin === true) return true;
+  // DEV01 : autorité plateforme unique = RPC is_platform_admin() (même source que
+  // middleware/session-view). La requête directe redondante sur platform_admins est retirée.
+  const { data: isAdmin, error: adminError } = await supabase.rpc('is_platform_admin');
+  if (adminError || isAdmin !== false) return true;
 
-  const { data: platformAdmin } = await supabase
-    .from('platform_admins')
-    .select('user_id')
-    .eq('user_id', userId)
-    .maybeSingle();
-  if (platformAdmin) return true;
+  // A direct owner may have no membership row. Check both sources before
+  // exempting a session from MFA, even when its selected role is unrelated.
+  const [schools, groups, mandates, memberships] = await Promise.all([
+    supabase.from('schools').select('id').eq('owner_user_id', userId).limit(1),
+    supabase.from('school_groups').select('id').eq('owner_user_id', userId).limit(1),
+    supabase.from('group_memberships').select('role_code').eq('user_id', userId)
+      .eq('status', 'active').in('role_code', ['group_owner', 'group_director', 'group_finance']).limit(1),
+    supabase.from('memberships').select('role_id').eq('user_id', userId).eq('status', 'active'),
+  ]);
+  if ([schools, groups, mandates].some(result =>
+    result.error || !Array.isArray(result.data) || result.data.length > 0)) return true;
+  if (memberships.error || !memberships.data) return true;
+  if (!memberships.data.length) return false;
 
-  const { data: memberships } = await supabase
-    .from('memberships')
-    .select('role_id')
-    .eq('user_id', userId)
-    .eq('status', 'active');
-  if (!memberships?.length) return false;
-
-  const roleIds = memberships.map((m: { role_id: string }) => m.role_id);
-  const { data: roles } = await supabase
+  const roleIds = memberships.data.map((m: { role_id: string }) => m.role_id);
+  const { data: roles, error: roleError } = await supabase
     .from('school_roles')
-    .select('id, is_sensitive')
+    .select('id, code, is_sensitive')
     .in('id', roleIds);
-  return (roles || []).some((r: { is_sensitive: boolean }) => r.is_sensitive);
+  if (roleError || !roles || roles.length !== new Set(roleIds).size) return true;
+  return roles.some((r: { code: string; is_sensitive: boolean }) =>
+    r.is_sensitive !== false || ['owner', 'director', 'finance'].includes(r.code));
 }
 
 export async function needsMfaChallenge(
@@ -47,7 +51,8 @@ export async function needsMfaChallenge(
   userId: string,
 ): Promise<boolean> {
   const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-  if (!assurance || assurance.currentLevel === 'aal2') return false;
+  if (!assurance?.currentLevel) return true;
+  if (assurance.currentLevel === 'aal2') return false;
   if (assurance.nextLevel === 'aal2') return true;
   return userRequiresAal2(supabase, userId);
 }

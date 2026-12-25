@@ -94,7 +94,7 @@ export async function createLeave(formData: FormData) {
   });
 
   if (!error) {
-    await startCircuitInstance(db, school_id, 'rh_conges', `Congé ${starts_on} → ${ends_on} : ${reason.slice(0, 60)}`, null, { employee_id, starts_on, ends_on });
+    await startCircuitInstance(db, school_id, 'rh_conges', `Congé ${starts_on} → ${ends_on}`, null, { employee_id, starts_on, ends_on });
   }
 
   revalidatePath('/school/hr');
@@ -104,7 +104,8 @@ export async function createLeave(formData: FormData) {
 export async function approveLeave(formData: FormData) {
   const school_id = field(formData, 'school_id');
   const id = field(formData, 'id');
-  const status = field(formData, 'status') === 'rejected' ? 'rejected' : 'approved';
+  const status = field(formData, 'status');
+  if (status !== 'approved' && status !== 'rejected') throw new Error('Décision invalide');
   const { db, user, school } = await requireSchoolPermission(school_id, 'hr.manage', 'mutation');
   assertModuleM12(school.enabled_modules);
 
@@ -113,7 +114,7 @@ export async function approveLeave(formData: FormData) {
     .update({ status, approved_by: user.id })
     .eq('id', id)
     .eq('school_id', school_id)
-    .eq('status', 'pending');
+    .eq('status', 'pending').select('id').single();
 
   revalidatePath('/school/hr');
   redirectHr('/school/hr', school_id, error ? { error: error.message } : { saved: '1' });

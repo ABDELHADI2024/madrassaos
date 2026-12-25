@@ -12,3 +12,6 @@ export default async function SchoolPage({
   const suffix = query.toString();
   redirect(`/school/dashboard${suffix ? `?${suffix}` : ''}`);
 }
+
+
+

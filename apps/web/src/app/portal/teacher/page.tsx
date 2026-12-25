@@ -63,6 +63,8 @@ export default async function TeacherPortalPage({
           <Link href={`/portal/teacher/resources?${qs}`} className="rounded-lg border bg-white px-3 py-2 text-sm hover:bg-slate-50">
             Cours &amp; ressources
           </Link>
+          <Link href={`/portal/teacher/documents?${qs}`} className="rounded-lg border bg-white px-3 py-2 text-sm">Mes documents</Link>
+          <Link href={`/portal/teacher/profile?${qs}`} className="rounded-lg border bg-white px-3 py-2 text-sm">Mon profil</Link>
           <Link href={`/portal/teacher/agenda?${qs}`} className="rounded-lg border bg-white px-3 py-2 text-sm hover:bg-slate-50">
             Agenda
           </Link>
@@ -139,7 +141,8 @@ export default async function TeacherPortalPage({
 
       <section className="rounded-xl border bg-white p-5 shadow-sm">
         <h2 className="mb-3 text-lg font-semibold text-slate-900">Mon emploi du temps personnel</h2>
-        {ctx.slots.length === 0 ? (
+        <Link className="text-sm text-teal-700 underline" href={`/portal/teacher/timetable?${qs}`}>Consulter et filtrer les séances</Link>
+        {ctx.timetableError ? <p role="alert">Chargement des séances impossible.</p> : !ctx.activeYear ? <p>Aucune année scolaire disponible.</p> : ctx.slots.length === 0 ? (
           <p className="text-sm text-slate-500">Aucun créneau planifié.</p>
         ) : (
           <div className="divide-y">
@@ -163,3 +166,6 @@ export default async function TeacherPortalPage({
     </div>
   );
 }
+
+
+

@@ -185,6 +185,10 @@ export default async function SchoolDashboardPage({
         ))}
       </nav>
 
+      <nav aria-label="Mes demandes" className="flex flex-wrap gap-4 text-teal-800 underline">
+        {school.enabled_modules?.includes("M12") && <Link href={"/school/hr/leaves/personal?school="+school.id}>Mes congés</Link>}
+        {school.enabled_modules?.includes("M05") && <Link href={"/school/finance/expenses/personal?school="+school.id}>Mes dépenses</Link>}
+      </nav>
       {isOwner && !activeYear && <section className="rounded-2xl border border-teal-200 bg-white p-6 shadow-sm"><p className="text-xs font-semibold uppercase tracking-widest text-teal-700">Premiers pas</p><h2 className="mt-2 text-xl font-bold">Bienvenue dans votre établissement</h2><p className="mt-2 text-sm text-slate-600">Configurez votre année scolaire avant de créer les classes et les inscriptions.</p><div className="mt-5 grid gap-3 md:grid-cols-3">{[{title:'01 · Année scolaire',href:'/school/academics/years'},{title:'02 · Classes et groupes',href:'/school/academics/classes'},{title:'03 · Admissions',href:'/school/admissions'}].map(step=><Link key={step.href} href={`${step.href}?school=${school.id}`} className="rounded-xl border border-slate-200 p-4 font-semibold text-teal-800 hover:bg-teal-50">{step.title} →</Link>)}</div></section>}
       {availableWorkspaces.length > 1 && <nav aria-label="Espaces métier disponibles" className="flex flex-wrap gap-2">{availableWorkspaces.map(role => <Link key={role} aria-current={referenceRole===role?'page':undefined} href={'?'+new URLSearchParams({school:school.id,...(year?{year}:{}),workspace:role}).toString()} className={referenceRole===role?'rounded-lg bg-[#087F78] px-3 py-2 text-white':'rounded-lg border bg-white px-3 py-2'}>{ROLE_WORKSPACES[role].title}</Link>)}</nav>}
       {referenceRole ? (disabledError ? <p role="alert">Configuration des fonctionnalités indisponible.</p> : <RoleWorkspace role={referenceRole} schoolId={school.id} yearId={year} permissions={[...effective.permissions].filter(p=>allowed(p))} disabledRoutes={disabledRoutes} metrics={referenceMetrics}/>) : <>
@@ -296,3 +300,6 @@ export default async function SchoolDashboardPage({
     </div>
   );
 }
+
+
+

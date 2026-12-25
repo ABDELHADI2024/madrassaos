@@ -12,6 +12,8 @@ export default async function AcceptInvitationPage({
   searchParams: Promise<{ school_id?: string; error?: string }>;
 }) {
   const params = await searchParams;
+  // DEV01 : sans configuration Supabase, aucune session possible → login (pas de 500).
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) redirect('/auth/login');
   const db = await createSupabaseServerClient();
   const {
     data: { user },
@@ -96,3 +98,6 @@ export default async function AcceptInvitationPage({
     </div>
   );
 }
+
+
+

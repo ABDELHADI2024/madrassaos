@@ -6,6 +6,13 @@ import { needsMfaChallenge } from '@/lib/mfa-guard';
 
 export async function middleware(request: NextRequest) {
   const path = request.nextUrl.pathname;
+  // Exact, public static entry points. Data access stays subject to Supabase RLS.
+  if (/^\/(sms|recette)\/[a-z_-]+\.(html|js)$/.test(path)) return NextResponse.next();
+  if (path==='/login' || path==='/login.html' || path==='/index.html') {
+    const url=request.nextUrl.clone();
+    url.pathname=path==='/index.html'?'/sms/index.html':'/sms/login.html';
+    return NextResponse.redirect(url);
+  }
   if (path === '/' || path.startsWith('/auth/')) return NextResponse.next();
   // Routes API : meme session rafraichie ici, mais reponses JSON (401/403),
   // jamais de redirection HTML vers /auth/login (M01-008 : exports SaaS).

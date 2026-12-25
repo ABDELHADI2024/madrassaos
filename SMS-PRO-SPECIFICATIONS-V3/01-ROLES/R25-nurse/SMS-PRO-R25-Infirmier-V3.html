@@ -1,0 +1,133 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SMS PRO — R25 · Infirmier</title><style>
+*{box-sizing:border-box}body{background:#f4f7fb;color:#10243a;margin:0;font:16px/1.6 system-ui,sans-serif}aside{width:315px;position:fixed;inset:0 auto 0 0;overflow:auto;background:white;border-right:1px solid #dce4ed}header{position:sticky;top:0;background:#fff;padding:20px 16px 9px;border-bottom:1px solid #dce4ed}strong,small,nav b,a{color:#087f78}strong{font-size:20px}small,nav b{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}header span{float:right;padding:4px 8px;background:#edf0ff;color:#4338ca;border-radius:6px;font-size:12px}input,button{border:1px solid #dce4ed;border-radius:8px;font:inherit;font-size:14px;padding:10px;background:white;color:inherit}input{width:100%;margin-top:12px}button{cursor:pointer}nav{padding:0 12px 36px}nav b{display:block;margin:20px 8px 8px}nav a{display:block;font-size:14px;text-decoration:none;padding:8px;border-radius:6px;color:#35465d}nav a.active,nav a:hover,button:hover{color:#075b56;background:#e1f5ef}nav a.active{font-weight:bold}main{margin-left:315px;padding:24px 4vw}article,footer,section{max-width:1050px;margin:auto}article{border:1px solid #dce4ed;border-radius:16px;background:white;padding:clamp(19px,4vw,52px);overflow-wrap:anywhere;display:none}article.on{display:block}h1{margin:10px 0;font-size:clamp(29px,3vw,42px);letter-spacing:-1px;line-height:1.2}h2{font-size:21px;line-height:1.35;margin:32px 0 10px;border-top:1px solid #dce4ed;padding-top:20px}p{margin:9px 0}code{font-size:14px;background:#edf2f8;padding:5px 9px;border-radius:6px}.lead{background:#effaf7;border-left:3px solid #087f78;padding:15px;font-size:18px;font-weight:600}.tbl{overflow:auto;margin:16px 0}table{border-collapse:collapse;font-size:14px;line-height:1.45;text-align:left;width:100%}th{background:#164456;color:white}td,th{padding:11px;vertical-align:top;min-width:93px;border:1px solid #dce4ed}td:first-child{font-weight:600}tr:nth-child(odd){background:#f4f7fb}section,footer{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px 0;flex-wrap:wrap;font-size:14px}#open{display:none}
+@media(max-width:850px){aside{display:none;width:100%;height:85vh;z-index:1;box-shadow:0 20px 50px #1234}aside.open{display:block}main{margin:0;padding:8px}#open{display:block}td,th{min-width:103px}header{padding:10px}}
+@media print{aside,section,footer,button{display:none!important}main{padding:0;margin:0}article{border:0;padding:0;max-width:none}body.all article{display:block;break-before:page}article:first-child{break-before:auto!important}.tbl{overflow:visible}body{font-size:11pt;background:white}tr{break-inside:avoid}h1,h2{break-after:avoid}table{font-size:9pt}td,th{min-width:0}th{color:black;background:#eee}a{text-decoration:none;color:inherit}}
+</style></head><body><aside><header><span>Pour examen</span><strong>SMS PRO</strong><input type="search" aria-label="Rechercher dans les fiches" placeholder="Rechercher une page, un mot."></header><nav></nav></aside><main><section><button id="open">Sommaire</button><div id="count"></div><div><button id="one">Imprimer la fiche</button> <button id="all">Imprimer tout</button></div></section>
+<article id="guide0"><small>SMS PRO　 / 　R25　 / 　Repères　 / 　V3</small><h1>Infirmier</h1><p>R25 · nurse · Espace établissement · Version 3 pour examen</p>
+<p>L’infirmier tient le dossier de santé des élèves dans le logiciel, sous habilitation sanitaire valide : contacts d’urgence vérifiés, passages et soins consignés en confidentialité, plans d’accueil individualisés suivis, stock de médicaments tracé par mouvements. Le produit décrit le fonctionnement logiciel et documentaire ; il n’invente aucun protocole médical et ne pose aucun diagnostic.</p>
+<h2>Identité du rôle</h2>
+<div class="tbl"><table><tr><th>Élément</th><th>Définition pour R25</th></tr><tr><td>Numéro et identifiant</td><td>R25 · <code>nurse</code></td></tr><tr><td>Espace</td><td>Établissement (<code>/school/logistics/infirmary</code>)</td></tr><tr><td>Objectif principal</td><td>Des passages tracés, des contacts d’urgence à jour, des PAI suivis — dans la confidentialité la plus stricte du produit</td></tr><tr><td>Supérieur éventuel</td><td>Directeur (R10) pour l’organisation ; habilitation sanitaire indépendante pour le contenu clinique</td></tr><tr><td>Collaborateurs</td><td>Surveillant général (transmissions d’élèves), secrétaire (contacts), familles, services de santé externes via les familles</td></tr><tr><td>Relations externes</td><td>Familles et personnels de santé extérieurs uniquement par les transmissions prévues au dossier</td></tr></table></div>
+<h2>Responsabilités</h2>
+<p class="bullet">•&ensp;<strong>Principales</strong> : vérifier identité de l’élève et personnes habilitées à être contactées ; consigner passages et soins dans le dossier confidentiel ; transmettre uniquement le message nécessaire au destinataire nommé ; suivre les PAI et leurs échéances ; tenir le stock de médicaments par entrées/sorties datées ; maintenir les habilitations sanitaires à jour.</p><p class="bullet">•&ensp;<strong>Interdits</strong> : poser un diagnostic médical (réservé au médecin), laisser le contenu clinique visible sans habilitation santé, accéder aux finances complètes, gérer notes et RH, communiquer un dossier de santé à un destinataire non habilité.</p>
+<h2>Cycle de vie du rôle</h2>
+<p>Nomination par le directeur avec habilitation sanitaire valide exigée à l’activation ; suspension immédiate à l’expiration de l’habilitation ou sur décision ; les passages en cours sont transmis à l’infirmier suivant habilité, jamais laissés sans responsable nommé.</p>
+<h2>Première connexion</h2>
+<p>Arrivée sur l’infirmerie : passages du jour, urgences ouvertes, PAI actifs et échéances, stock bas, contacts d’urgence manquants. Aucun contenu clinique n’est affiché dans les listes au-delà du besoin immédiat.</p>
+<h2>Navigation complète</h2>
+<p>Tableau de bord, Infirmerie (urgences, passages et soins, PAI, médicaments, habilitations).</p>
+<h2>Organisation selon la taille de l’école</h2>
+<p class="bullet">•&ensp;<strong>Petite école</strong> : infirmier à temps partiel ou fonction exercée par une personne habilitée désignée.</p><p class="bullet">•&ensp;<strong>École moyenne</strong> : infirmerie dédiée, PAI suivis par cycle.</p><p class="bullet">•&ensp;<strong>Grande école</strong> : plusieurs sites avec dossiers cloisonnés par école.</p>
+<h2>Le cas filé DEMO1</h2>
+<p>Un élève se présente à 10 h 15 avec un mal de tête. L’infirmier vérifie son identité et les personnes habilitées à être contactées, consigne le passage dans le dossier confidentiel, transmet uniquement le message nécessaire à la famille (contact d’urgence vérifié), programme le suivi du lendemain et trace le destinataire de la communication. Le personnel sans habilitation santé ne voit que « passage à l’infirmerie — suivi en cours », jamais le contenu clinique.</p></article>
+<article id="guide1"><small>SMS PRO　 / 　R25　 / 　Repères　 / 　V3</small><h1>Droits et décisions</h1><h2>Matrice des permissions</h2>
+<div class="tbl"><table><tr><th>Objet</th><th>Consulter</th><th>Créer</th><th>Modifier</th><th>Valider</th><th>Supprimer</th><th>Exporter</th></tr><tr><td>Contacts d’urgence</td><td>AUTORISÉ (habilité santé)</td><td>Mettre à jour : AUTORISÉ (vérifié)</td><td>AUTORISÉ (daté)</td><td>Valider un contact : selon la règle</td><td>INTERDIT (remplacer daté)</td><td>INTERDIT</td></tr><tr><td>Passages et soins consignés</td><td>AUTORISÉ (habilité santé)</td><td>Consigner : AUTORISÉ</td><td>CONDITIONNEL (correction tracée)</td><td>Clore un passage : AUTORISÉ</td><td>INTERDIT</td><td>INTERDIT</td></tr><tr><td>Plans d’accueil individualisés</td><td>AUTORISÉ (habilité santé)</td><td>Tenir : AUTORISÉ (d’après pièce transmise)</td><td>CONDITIONNEL (nouvelles versions)</td><td>Activer un PAI : selon la règle de l’école</td><td>INTERDIT (archiver à échéance)</td><td>INTERDIT</td></tr><tr><td>Stock de médicaments</td><td>AUTORISÉ</td><td>Mouvements : AUTORISÉ</td><td>CONDITIONNEL (inventaire)</td><td>Valider une sortie sensible : selon la règle</td><td>INTERDIT</td><td>CONDITIONNEL (états de stock)</td></tr><tr><td>Habilitations sanitaires</td><td>AUTORISÉ (siennes)</td><td>Déclarer : AUTORISÉ</td><td>CONDITIONNEL</td><td>INTERDIT (autorité externe)</td><td>INTERDIT</td><td>NON APPLICABLE</td></tr><tr><td>Hors santé (finances, notes, RH)</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td></tr><tr><td>Personnel sans habilitation santé</td><td>INTERDIT sur le contenu clinique</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td></tr></table></div>
+<h2>Deux interrupteurs par opération</h2>
+<p>Aucun visa métier général dans le produit : les activations de PAI et les transmissions structurantes suivent la règle configurée de l’école quand elle existe. La consignation d’un passage est directe, horodatée et confidentielle.</p>
+<h2>Décision, exécution et notification</h2>
+<p>Passage → consignation → transmission minimale nécessaire → suivi programmé → clôture. Chaque destinataire d’une communication de santé est tracé nommément ; le contenu transmis est le minimum nécessaire à la situation.</p></article>
+<article id="guide2"><small>SMS PRO　 / 　R25　 / 　Repères　 / 　V3</small><h1>Règles de lecture et de recette</h1><p>Contrat commun et cinq essais : dossier R02, article « Règles de lecture et de recette », avec une règle de confidentialité renforcée : sur chaque écran, une session sans habilitation santé voit des états neutres (« passage en cours ») sans aucun contenu clinique, y compris par URL directe.</p>
+<h2>Arbitrages propres à R25</h2>
+<p>Aucun protocole médical n’est défini par ce dossier. Les durées de conservation et les seuils d’alerte de stock sont des paramètres de l’école.</p>
+<h2>Origine et suivi</h2>
+<p>Blueprint §05-R25, §09 ; V2 fiche « Infirmier » et parcours « Assurer le suivi d’un passage ». Suivi V3 : R25 produit pour examen après R24.</p>
+<h2>Grille des 30 critères de revue</h2>
+<div class="tbl"><table><tr><th>Critère</th><th>Où vérifier</th></tr><tr><td>01 Définition</td><td>Question en tête de page</td></tr><tr><td>02 Utilité</td><td>Décision attendue par page</td></tr><tr><td>03 Acteurs</td><td>Matrice ; Habilitation</td></tr><tr><td>04 Prérequis</td><td>Règle de décision</td></tr><tr><td>05 Exemple</td><td>Exemple de travail ; cas filé passage</td></tr><tr><td>06 Petite école</td><td>Variantes des pages</td></tr><tr><td>07 Grande école</td><td>Variantes des pages</td></tr><tr><td>08 Groupe</td><td>Aucun accès groupe</td></tr><tr><td>09 Menu</td><td>Navigation complète</td></tr><tr><td>10 Pages</td><td>Les pages INF ci-dessous + annexe</td></tr><tr><td>11 Présentation</td><td>Parcours des pages</td></tr><tr><td>12 Indicateurs</td><td>Page Infirmerie du jour</td></tr><tr><td>13 Colonnes</td><td>Tableaux de champs</td></tr><tr><td>14 Recherche</td><td>Recherche et ordre</td></tr><tr><td>15 Formulaires</td><td>Tableaux de champs</td></tr><tr><td>16 Obligations</td><td>Colonne Requis</td></tr><tr><td>17 Boutons</td><td>Tableaux Boutons et effets</td></tr><tr><td>18 Panneaux</td><td>Confirmations de transmission</td></tr><tr><td>19 Calculs</td><td>Seuils de stock et échéances PAI</td></tr><tr><td>20 Permissions</td><td>Matrice</td></tr><tr><td>21 Cumul</td><td>Rubrique Permissions</td></tr><tr><td>22 Validation</td><td>Rubrique Validation</td></tr><tr><td>23 Circuit</td><td>Circuits du dossier rôle</td></tr><tr><td>24 Relations</td><td>Destinataires nommés tracés</td></tr><tr><td>25 Notifications</td><td>Transmissions minimales tracées</td></tr><tr><td>26 Erreurs</td><td>Colonne « Si le contrôle échoue »</td></tr><tr><td>27 Historique</td><td>Dossiers confidentiels versionnés</td></tr><tr><td>28 Exports</td><td>États de stock seulement</td></tr><tr><td>29 Mobile</td><td>Rubrique mobile</td></tr><tr><td>30 Recette</td><td>Contrôles de recette ; Tests-Acceptation</td></tr></table></div></article>
+<article id="INF-01"><small>SMS PRO　 / 　R25　 / 　Pages infirmerie　 / 　V3</small><h1>Infirmerie du jour</h1><p><code>/school/logistics/infirmary</code></p>
+<p>Qui est passé, quelles urgences suivent, quels PAI et stocks demandent une action ?</p>
+<h2>Définition et objectif</h2>
+<p>Pilotage confidentiel du jour : passages en cours, urgences ouvertes, PAI actifs et échéances, stock bas, contacts d’urgence manquants — affichés au seul niveau nécessaire par rôle.</p>
+<h2>Parcours et présentation</h2>
+<p>Files par état (en cours, à transmettre, suivi programmé), alertes d’échéance et de stock, contacts manquants nommés.</p>
+<p>Recherche et ordre • Heure croissante pour les passages ; urgence d’abord.</p>
+<p>Informations à afficher • Passages du jour, urgences, PAI actifs, stock, alertes.</p>
+<p>Téléphone • Cartes par passage, contenu clinique jamais en liste.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Habilitation santé</td><td>Oui pour ouvrir</td><td>Valide et non expirée</td><td>Expirée : accès clinique refusé, états neutres seuls</td></tr><tr><td>Élève passé</td><td>Oui pour consigner</td><td>Identité vérifiée</td><td>Non identifié : passage non consignable nominativement dans le produit (procédure de l’école hors produit)</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Ouvrir un passage</td><td>Dossier confidentiel de l’élève</td><td>Habilitation santé exigée</td></tr><tr><td>Transmettre le nécessaire</td><td>Message minimal au destinataire nommé</td><td>Destinataire tracé</td></tr><tr><td>Programmer un suivi</td><td>Échéance dans le dossier</td><td>Visible au seul habilité</td></tr><tr><td>Voir les stocks bas</td><td>Mouvements récents</td><td>Commande selon la règle de l’école</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Vérifier l’identité de l’élève et les personnes habilitées à être contactées avant toute consignation nominative.</p>
+<p>Habilitation • Contenu clinique : habilitation santé valide uniquement.</p>
+<p>Destinataires • Familles et services nommés, au minimum nécessaire, tracés.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>Aucun cumul ne donne le contenu clinique sans l’habilitation santé.</p>
+<h2>Validation directe et par email</h2>
+<p>NON APPLICABLE — consignation directe confidentielle.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : infirmerie à temps partiel du désigné habilité. Grande école : sites cloisonnés.</p>
+<h2>Exemple de travail</h2>
+<p>10 h 15 : passage mal de tête consigné, famille jointe au numéro vérifié, suivi programmé le lendemain ; les enseignants ne voient que « sorti pour l’infirmerie, suivi en cours ».</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Habilitation expirée : fermetures des contenus avec transmission au suivant habilité. Historique confidentiel conservé. Mobile : états neutres en liste, détail sur demande habilitée.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Session sans habilitation santé : aucun contenu clinique par URL directe.</p><p>2. Passage consigné : destinataire de la transmission nommé au dossier.</p><p>3. PAI expirant sous 7 jours en alerte datée.</p><p>4. Rejouer les cinq essais communs.</p></article>
+<article id="ext4"><small>SMS PRO　 / 　R25　 / 　Pages infirmerie　 / 　V3</small><h1>Champs obligatoires, facultatifs et conditionnels</h1><p>Cette section documente, pour chaque formulaire de l ecran de Infirmier (nurse), les champs classes par nature de saisie :</p>
+<p class="bullet">•&ensp;O = Obligatoire : le formulaire ne peut etre soumis sans ce champ.</p>
+<p class="bullet">•&ensp;F = Facultatif : le champ peut etre laisse vide.</p>
+<p class="bullet">•&ensp;C = Conditionnel : obligatoire uniquement dans certaines situations precisees.</p>
+<h2>Visite infirmerie</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Nature</th><th>Regle</th></tr></table></div>
+<p>| Eleve | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Date | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Motif | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Constat | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Traitement | Facultatif | Saisie optionnelle |</p>
+<p>| Contact famille | Facultatif | Saisie optionnelle |</p>
+<h2>Medicament</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Nature</th><th>Regle</th></tr></table></div>
+<p>| Eleve | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Produit | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Posologie | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Date | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Prescription | Facultatif | Saisie optionnelle |</p>
+<h2>Dossier sante</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Nature</th><th>Regle</th></tr></table></div>
+<p>| Eleve | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Vaccinations | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Allergies | Facultatif | Saisie optionnelle |</p>
+<p>| Pathologies | Facultatif | Saisie optionnelle |</p>
+<h2>Regle de saisie commune</h2>
+<p>Un champ obligatoire manquant bloque la soumission et affiche une erreur pres du champ concerne, sans effacer les autres saisies. Le premier champ fautif est indique par le focus et un libelle derreur explicite.</p>
+<p>Champs conditionnels : leur obligatoire ou facultatif depend de la valeur dun autre champ du meme formulaire (exemple : reference bancaire obligatoire si le mode de paiement est Virement).</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;INF-02 · Passages, PAI et stock</p></article>
+<article id="INF-02"><small>SMS PRO　 / 　R25　 / 　Pages infirmerie　 / 　V3</small><h1>Passages, PAI et stock</h1><p><code>/school/logistics/infirmary</code></p>
+<p>Le passage est-il consigné, le PAI à jour, le stock tracé — sans jamais exposer le clinique au-delà du besoin ?</p>
+<h2>Définition et objectif</h2>
+<p>Exploitation du dossier de santé logiciel : contacts d’urgence vérifiés et datés, passages et soins consignés (sans protocole médical du produit), plans d’accueil individualisés versionnés d’après les pièces transmises, stock de médicaments tenu par mouvements, habilitations sanitaires suivies.</p>
+<h2>Parcours et présentation</h2>
+<p>Dossiers élèves en accès habilité seulement, PAI par échéance, stock par produit avec mouvements, habilitations du personnel soignant.</p>
+<p>Recherche et ordre • Échéance PAI croissante ; produit pour le stock.</p>
+<p>Informations à afficher • Contact d’urgence, passage horodaté, soin consigné, PAI et version, produit, quantité, mouvement, habilitation et échéance.</p>
+<p>Téléphone • Cartes par passage et produit ; contenus cliniques masqués hors détail habilité.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Contact d’urgence</td><td>Oui pour transmettre</td><td>Personne habilitée nommée, vérifiée le cas échéant</td><td>Non vérifiée : transmission bloquée nommée</td></tr><tr><td>Passage</td><td>Oui</td><td>Date/heure, motif consigné sobrement, suite</td><td>Motif inventé refusé en conception</td></tr><tr><td>Soin consigné</td><td>Si applicable</td><td>Acte réalisé et heure, d’après la pratique de l’infirmier</td><td>Aucun protocole du produit</td></tr><tr><td>PAI</td><td>Si applicable</td><td>Pièce source, version, échéance, consignes du service</td><td>PAI sans pièce source signalé comme incomplet</td></tr><tr><td>Mouvement de stock</td><td>Oui</td><td>Entrée/sortie datée, quantité</td><td>Stock négatif refusé</td></tr><tr><td>Habilitation</td><td>Oui pour soigner</td><td>Autorité et échéance</td><td>Expirée : consignation bloquée</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Enregistrer un passage</td><td>Consigne et programme le suivi</td><td>Habilitation valide exigée</td></tr><tr><td>Mettre à jour un contact</td><td>Nouvelle vérification datée</td><td>L’ancien contact reste à l’historique</td></tr><tr><td>Activer / réviser un PAI</td><td>Versionne les consignes du service</td><td>Pièce source jointe</td></tr><tr><td>Mouvement de stock</td><td>Entrée ou sortie tracée</td><td>Seuil bas signalé</td></tr><tr><td>Transmettre</td><td>Message minimal au nommé</td><td>Destinataire et contenu tracés au dossier</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Consigner le passage dans le dossier confidentiel et transmettre uniquement le message nécessaire ; programmer le suivi et tracer le destinataire de la communication.</p>
+<p>Habilitation • Contenu clinique réservé aux habilitations santé valides ; personnel sans habilitation : états neutres seulement.</p>
+<p>Destinataires • Familles et services nommés, au minimum nécessaire.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>Aucune délégation de contenu clinique hors habilitation ; les transmissions d’urgence suivent les personnes habilitées du dossier.</p>
+<h2>Validation directe et par email</h2>
+<p>NON APPLICABLE — consignation directe ; les PAI structurants peuvent suivre la règle de l’école si elle est configurée.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : dossier tenu par le désigné habilité. Grande école : PAI par site, stocks par infirmerie.</p>
+<h2>Exemple de travail</h2>
+<p>PAI d’un élève asthmatique (pièce transmise par la famille) versionné avec consignes du service et échéance de révision au 01/03/2027 ; en janvier, alerte d’échéance et stock du produit concerné suivi par mouvements.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Contact d’urgence manquant nommé avant toute transmission nominative. Historique confidentiel des versions. Mobile : masquage par défaut, détail seulement en session habilitée.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Élève sans contact d’urgence vérifié : transmission nominative bloquée avec le motif.</p><p>2. Sortie de stock rendant la quantité négative : refusée.</p><p>3. Habilitation expirée de l’infirmier : consignation bloquée, transmission au suivant.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;INF-01 · Infirmerie du jour</p></article>
+<article id="INF-ANNEXE"><small>SMS PRO　 / 　R25　 / 　Pages infirmerie　 / 　V3</small><h1>Annexe — Écran infirmerie et points de vue R25</h1><div class="tbl"><table><tr><th>Code</th><th>Écran</th><th>Point de vue Infirmerie</th></tr><tr><td>BP-SCH-001</td><td>Tableau de bord établissement</td><td>Page INF-01 ; états neutres hors habilitation</td></tr><tr><td>BP-SCH-052</td><td>Infirmerie et santé scolaire</td><td>Page INF-02</td></tr></table></div>
+<p>Les autres écrans BP-SCH relèvent des dossiers de leurs rôles.</p></article>
+<footer><button id="prev">‹ Précédente</button><a href="#guide0">Retour au rôle</a><button id="next">Suivante ›</button></footer></main><script>
+const pages=[["Repères","Infirmier","guide0"],["Repères","Droits et décisions","guide1"],["Repères","Règles de lecture et de recette","guide2"],["Pages infirmerie","01 · Infirmerie du jour","INF-01"],["Pages infirmerie","02 · Champs obligatoires, facultatifs et conditionnels","ext4"],["Pages infirmerie","03 · Passages, PAI et stock","INF-02"],["Pages infirmerie","04 · Annexe — Écran infirmerie et points de vue R25","INF-ANNEXE"]],q=x=>document.querySelector(x),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let active=0;const words=pages.map(([g,t,k])=>norm(g+' '+t+' '+q('#'+k).textContent));
+function menu(){let nav=q('nav'),last='';nav.replaceChildren();pages.forEach(([g,t,k],i)=>{if(!words[i].includes(norm(q('input').value.trim())))return;if(g!==last){let b=document.createElement('b');b.textContent=g;nav.append(b);last=g}let a=document.createElement('a');a.href='#'+k;a.textContent=t;if(i===active)a.className='active';a.onclick=()=>q('aside').classList.remove('open');nav.append(a)});if(!last)nav.textContent='Aucun résultat. Modifier la recherche.'}
+function show(){active=Math.max(0,pages.findIndex(x=>x[2]===location.hash.slice(1)));document.querySelectorAll('article').forEach((a,i)=>a.classList.toggle('on',i===active));q('#count').textContent=active<3?'R25 · Repères '+(active+1)+' / 3':'R25 · Écran '+(active-3+1)+' / 4';q('#prev').disabled=!active;q('#next').disabled=active===pages.length-1;menu();window.scrollTo(0,0);let a=q('nav a.active');if(a&&a.offsetParent){let p=q('aside'),y=a.getBoundingClientRect().top;if(y<120||y>innerHeight-60)p.scrollTop+=y-155}}
+q('input').oninput=menu;q('#prev').onclick=()=>location.hash=pages[active-1][2];q('#next').onclick=()=>location.hash=pages[active+1][2];q('#one').onclick=()=>{document.body.classList.remove('all');print()};q('#all').onclick=()=>{document.body.classList.add('all');print()};window.onafterprint=()=>document.body.classList.remove('all');q('#open').onclick=()=>q('aside').classList.toggle('open');window.onhashchange=show;show()
+</script></body></html>

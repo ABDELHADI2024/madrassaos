@@ -401,7 +401,7 @@ export async function createInfirmaryVisit(formData: FormData) {
   });
 
   if (!error) {
-    await startCircuitInstance(db, school_id, 'sante', `Visite infirmerie ${field(formData, 'visit_date') || new Date().toISOString().slice(0, 10)}`, user.id, { student_id: field(formData, 'student_id') || null, reason: field(formData, 'reason') });
+    await startCircuitInstance(db, school_id, 'sante', `Visite infirmerie ${field(formData, 'visit_date') || new Date().toISOString().slice(0, 10)}`, user.id, { student_id: field(formData, 'student_id') || null });
   }
 
   revalidatePath('/school/logistics/infirmary');

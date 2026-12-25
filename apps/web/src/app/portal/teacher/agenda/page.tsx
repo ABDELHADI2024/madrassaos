@@ -27,7 +27,7 @@ export default async function TeacherAgendaPage({
       <header>
         <p className="text-sm font-semibold text-teal-700">MadrassaOS · Portail Enseignant (COM-TPO)</p>
         <h1 className="mt-1 text-2xl font-bold text-slate-900">Mon agenda</h1>
-        <Link href={`/portal/teacher?school=${ctx.school.id}`} className="text-sm text-teal-700 underline">← Tableau de bord enseignant</Link>
+        <Link href={`/portal/teacher?school=${ctx.school.id}${ctx.activeYear ? "&year="+ctx.activeYear.id : ""}`} className="text-sm text-teal-700 underline">← Tableau de bord enseignant</Link>
       </header>
       <section className="grid gap-4 md:grid-cols-2">
         {[...byDay.entries()].sort((a, b) => a[0] - b[0]).map(([day, slots]) => (
@@ -43,7 +43,7 @@ export default async function TeacherAgendaPage({
             </ul>
           </div>
         ))}
-        {byDay.size === 0 && <p className="text-sm text-slate-500">Aucun créneau dans votre agenda.</p>}
+        {ctx.timetableError ? <p role="alert">Impossible de charger les séances.</p> : !ctx.activeYear ? <p>Aucune année scolaire disponible.</p> : byDay.size === 0 && <p className="text-sm text-slate-500">Aucun créneau dans votre agenda.</p>}
       </section>
     </div>
   );

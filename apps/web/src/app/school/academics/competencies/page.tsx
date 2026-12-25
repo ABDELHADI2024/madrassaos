@@ -80,3 +80,6 @@ export default async function CompetenciesPage({
     </div>
   );
 }
+
+
+

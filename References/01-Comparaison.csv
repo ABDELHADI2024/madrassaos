@@ -1,0 +1,17 @@
+﻿Fichier GitHub,Relation publique,Champs demandés,Catalogue constaté,Manquants dans une relation existante
+apps/web/src/lib/school-context.ts,schools,"id, name, commercial_name, official_name, code, slug, owner_user_id, status, enabled_modules, primary_color, secondary_color, opening_review_required",COLONNES ABSENTES,"commercial_name, official_name, slug, owner_user_id, enabled_modules, primary_color, secondary_color, opening_review_required"
+apps/web/src/lib/school-context.ts,platform_admins,"role_code, is_active",RELATION ABSENTE,
+apps/web/src/lib/school-context.ts,profiles,"id, email, full_name, role, preferred_locale",COLONNES ABSENTES,"role, preferred_locale"
+apps/web/src/lib/school-context.ts,academic_years,"id, school_id, name, label, starts_on, ends_on, status, is_current",RELATION ABSENTE,
+apps/web/src/lib/group-context.ts,school_groups,"id, code, name, owner_user_id, shared_policies, created_at",COLONNES ABSENTES,"owner_user_id, shared_policies"
+apps/web/src/lib/group-context.ts,group_memberships,"group_id, role_code, status",COLONNES ABSENTES,group_id
+apps/web/src/lib/group-context.ts,schools,"id, code, name, commercial_name, status, enabled_modules",COLONNES ABSENTES,"commercial_name, enabled_modules"
+apps/web/src/app/platform/schools/page.tsx,schools,"id, name, commercial_name, code, city, status, is_active, group_id, enabled_modules, created_at",COLONNES ABSENTES,"commercial_name, is_active, enabled_modules"
+apps/web/src/app/platform/schools/page.tsx,saas_owner_invitations,"id, school_id, email, first_name, last_name, status, resend_count, expires_at",RELATION ABSENTE,
+apps/web/src/app/platform/schools/page.tsx,school_groups,"id, code, name, created_at",NOMS PRÉSENTS,
+apps/web/src/app/group/page.tsx,group_school_links,"id, group_id, school_id, status",RELATION ABSENTE,
+apps/web/src/app/group/page.tsx,group_memberships,"id, user_id, role_code, status",NOMS PRÉSENTS,
+apps/web/src/app/group/page.tsx,schools,"id, name, commercial_name",COLONNES ABSENTES,commercial_name
+apps/web/src/app/group/page.tsx,audit_logs,"id, domain, school_id, action_code, entity_type, entity_id, created_at",COLONNES ABSENTES,"domain, action_code, entity_type, entity_id"
+apps/web/src/app/page.tsx,saas_plans,"id, code, name, price_cents, billing_cycle_months, included_modules, max_students, is_trial_plan",RELATION ABSENTE,
+sms-pro-html/supabase-client.js,schools,"id, code, name",NOMS PRÉSENTS,

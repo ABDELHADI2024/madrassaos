@@ -31,6 +31,11 @@ jobs:
       - name: Unit tests
         if: success() || failure()
         run: pnpm test
+      - name: HTML navigation (mock Supabase, Chrome)
+        run: |
+          node --test scripts/html-access.test.cjs
+          node scripts/check-delivery.mjs
+          CHROME_PATH="$(command -v google-chrome)" node apps/web/html-smoke.mjs
       - name: Next.js build
         if: success() || failure()
         run: pnpm build:web
@@ -120,11 +125,13 @@ jobs:
 
           assert count == 1, "Cannot configure PostgreSQL 17"
 
+          # Keep the factory outside the Linux ephemeral port range.
+          content = re.sub(r"(?m)^port = 54322$", "port = 25422", content)
           p.write_text(content)
           config = tomllib.loads(content)
 
           assert config["db"]["major_version"] == 17
-          assert config["db"]["port"] == 54322
+          assert config["db"]["port"] == 25422
 
           print("PostgreSQL 17 configuration verified")
           PY
@@ -140,7 +147,7 @@ jobs:
       - name: Verify PostgreSQL connectivity
         run: |
           set -euo pipefail
-          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -X -v ON_ERROR_STOP=1 \
+          psql "postgresql://postgres:postgres@127.0.0.1:25422/postgres" -X -v ON_ERROR_STOP=1 \
             -c 'SHOW server_version'
 
       - name: Execute strict SQL preflight
@@ -148,7 +155,7 @@ jobs:
           set -euo pipefail
           SQL_FILE="$GITHUB_WORKSPACE/supabase/tests/factory_preflight.sql"
           test -s "$SQL_FILE"
-          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -X -v ON_ERROR_STOP=1 \
+          psql "postgresql://postgres:postgres@127.0.0.1:25422/postgres" -X -v ON_ERROR_STOP=1 \
             -f "$SQL_FILE" \
             2>&1 | tee preflight-results.txt
           grep -Fxq FACTORY_PREFLIGHT_PASS preflight-results.txt
@@ -156,12 +163,12 @@ jobs:
       - name: Restore unmodified catalog snapshot (isolated diagnostic)
         run: |
           set -euo pipefail
-          DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+          DSN='postgresql://postgres:postgres@127.0.0.1:25422/postgres'
           psql "$DSN" -X -v ON_ERROR_STOP=1 --single-transaction -f "$GITHUB_WORKSPACE/supabase/live-baseline/restore-dev-v2.sql"
       - name: Replay verified post-checkpoint migrations
         run: |
           set -euo pipefail
-          DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+          DSN='postgresql://postgres:postgres@127.0.0.1:25422/postgres'
           PLAN="$GITHUB_WORKSPACE/supabase/baseline/verified-post-checkpoint.txt"
           if [ ! -s "$PLAN" ]; then
             echo '::error::No verified snapshot-to-migration reconciliation plan; historical replay is blocked.'
@@ -184,7 +191,7 @@ jobs:
       - name: Execute catalog, ACL and RBAC matrix tests
         run: |
           set -euo pipefail
-          DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+          DSN='postgresql://postgres:postgres@127.0.0.1:25422/postgres'
           for file in \
             supabase/tests/sec_eleve_04_grants.sql \
             supabase/tests/sec_eleve_catalog_guards.sql \
@@ -207,7 +214,7 @@ jobs:
       - name: Execute functional student security tests (LOT B bootstrap + T01-T12 + C01-C03)
         run: |
           set -euo pipefail
-          DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+          DSN='postgresql://postgres:postgres@127.0.0.1:25422/postgres'
           WS="$GITHUB_WORKSPACE"
           COMMON=(-X -v ON_ERROR_STOP=1 -c "SET madrassaos.isolated_test = 'on'")
           echo '==> bootstrap.sql'
@@ -228,10 +235,13 @@ jobs:
             # fixtures.sql; each psql invocation is a distinct session, so the
             # fixtures (temp table + helpers) must be loaded in the same
             # session as every test file.
-            cat /tmp/sec_ids.psql "$WS/supabase/tests/sec_eleve_functional/fixtures.sql" "$WS/$file" | psql "$DSN" "${COMMON[@]}" -f -
+            cat /tmp/sec_ids.psql "$WS/supabase/tests/sec_eleve_functional/fixtures.sql" "$WS/$file" | psql "$DSN" "${COMMON[@]}" --single-transaction -f -
           done
           # 04_actor_profiles defines its own pg_temp helpers and only needs
           # the id variables (the sec_bootstrap_ids SELECT grant persists).
+          psql "$DSN" "${COMMON[@]}" -f "$WS/supabase/tests/personal_requests.sql"
+          psql "$DSN" "${COMMON[@]}" -f "$WS/supabase/tests/workflow_scope.sql"
+          psql "$DSN" "${COMMON[@]}" -f "$WS/supabase/tests/governance_register.sql"
           echo '==> 04_actor_profiles.sql'
           cat /tmp/sec_ids.psql "$WS/supabase/tests/rbac_matrix/04_actor_profiles.sql" | psql "$DSN" "${COMMON[@]}" -f -
       - name: Collect failure diagnostics
@@ -249,3 +259,82 @@ jobs:
             cd "$FACTORY_DIR"
             supabase stop
           fi
+
+  html-auth:
+    name: HTML • 27 connexions Supabase isolées
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4.4.0
+        with:
+          version: 11.2.2
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 2.39.2
+      - name: Start disposable Auth and PostgREST
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/html-auth"
+          cd "$RUNNER_TEMP/html-auth"
+          supabase init
+          sed -i -e 's/^port = 54322$/port = 25422/' -e 's/^port = 54321$/port = 25421/' supabase/config.toml
+          python3 - <<'PY'
+          import re, pathlib
+          path = pathlib.Path('supabase/config.toml')
+          s = path.read_text()
+          for flag in ['enroll_enabled','verify_enabled']:
+              s, n = re.subn(r'(?ms)(^\[auth\.mfa\.totp\]\s*[^\[]*?^'+flag+r' = )(true|false)',r'\g<1>true',s)
+              assert n == 1, flag
+          path.write_text(s)
+          PY
+          supabase start -x studio,analytics,vector,imgproxy,edge-runtime,logflare,realtime,inbucket,storage-api
+          psql 'postgresql://postgres:postgres@127.0.0.1:25422/postgres' -X -v ON_ERROR_STOP=1 \
+            -c "SET sms.html_test = 'on'" -f "$GITHUB_WORKSPACE/supabase/tests/html-access-isolated.sql"
+      - name: Chrome with Supabase Auth
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/html-auth"
+          supabase status -o json | CHROME_PATH="$(command -v google-chrome)" node "$GITHUB_WORKSPACE/apps/web/html-auth.mjs"
+      - name: Remove test stack
+        if: always()
+        run: cd "$RUNNER_TEMP/html-auth" && supabase stop --no-backup
+
+  review-local-docs:
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 52
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 717eee95d21469b633b1316bc81f0acd31077abd
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Inspect the local contribution without executing its contents
+        run: |
+          python3 - <<'PY'
+          import collections, pathlib, re, subprocess
+          def git(*args):
+              return subprocess.check_output(['git',*args])
+          assert git('rev-parse','HEAD^').strip()==b'21937a046f2f39ba01cf2c60f44e552fdff70f8c'
+          changes=git('diff','--name-status','--no-renames','-z','HEAD^','HEAD').decode().strip('\0').split('\0')
+          assert len(changes)==1040
+          counts=collections.Counter()
+          alerts=[]
+          for status,name in zip(changes[::2],changes[1::2]):
+              path=pathlib.Path(name)
+              counts[(path.parts[0],path.suffix)]+=1
+              if status!='A' or path.is_symlink() or path.suffix.lower() not in ('.md','.html','.csv','.sql','.txt','.json') or path.parts[0] not in ('References','SMS-PRO-SPECIFICATIONS-V3','Suivi'):
+                  alerts.append(('unexpected',name))
+                  continue
+              data=path.read_bytes()
+              if re.search(rb'github_pat_|ghp_[a-zA-Z0-9]{25}|sb_secret_|BEGIN [A-Z ]*PRIVATE KEY|eyJ[a-zA-Z0-9_-]{25}\.',data):
+                  alerts.append(('credential pattern',name))
+          print('Inventory',counts)
+          print('Review required',len(alerts),alerts[:20])
+          assert not alerts
+          PY

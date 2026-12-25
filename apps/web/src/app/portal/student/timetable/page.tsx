@@ -15,6 +15,7 @@ export default async function StudentTimetablePage({
     .from('students')
     .select('id, school_id, first_name, last_name, class_id')
     .eq('user_id', ctx.user.id)
+    .eq('is_active', true)
     .eq('school_id', ctx.school.id)
     .maybeSingle() : { data: null, error: null };
 
@@ -29,15 +30,15 @@ export default async function StudentTimetablePage({
 
   const { data: enrollment } = await ctx.db
     .from('enrollments')
-    .select('class_id, classes(name)')
+    .select('class_id, academic_year_id, classes(name)')
     .eq('school_id', student.school_id)
     .eq('student_id', student.id)
     .in('status', ['enrolled', 'active'])
-    .order('created_at', { ascending: false })
+    .order('enrolled_at', { ascending: false })
     .limit(1)
     .maybeSingle();
 
-  const activeClassId = enrollment?.class_id ?? student.class_id;
+  const activeClassId = enrollment?.class_id ?? null;
   const classRaw = enrollment?.classes as unknown as { name: string } | { name: string }[] | null;
   const className = Array.isArray(classRaw) ? classRaw[0]?.name : classRaw?.name;
 
@@ -47,6 +48,7 @@ export default async function StudentTimetablePage({
         .select('id, day_of_week, start_time, end_time, subjects(name), rooms(name), profiles!timetable_slots_teacher_user_id_fkey(full_name)')
         .eq('school_id', student.school_id)
         .eq('class_id', activeClassId)
+        .eq('academic_year_id', enrollment!.academic_year_id)
         .order('day_of_week', { ascending: true })
         .order('start_time', { ascending: true })
     : { data: [] };
@@ -91,3 +93,6 @@ export default async function StudentTimetablePage({
     </div>
   );
 }
+
+
+

@@ -2,7 +2,7 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { selectAuthorizedChild, type AuthorizedParentChild } from '@sms-pro/domain';
 import { redirect } from 'next/navigation';
 
-export async function getParentPortalContext(requestedStudentId?: string) {
+export async function getParentPortalContext(requestedStudentId?: string, school?: string) {
   const db = await createSupabaseServerClient();
   const {
     data: { user },
@@ -21,14 +21,15 @@ export async function getParentPortalContext(requestedStudentId?: string) {
     const { data: links } = await db
       .from('student_guardians')
       .select(
-        'student_id, students!inner(id, school_id, first_name, last_name, student_number, class_id, schools(name, commercial_name))'
+        'guardian_id, school_id, student_id, students!inner(id, is_active, school_id, first_name, last_name, student_number, class_id, schools(name, commercial_name))'
       )
       .in('guardian_id', guardianIds);
 
     const seen = new Set<string>();
     for (const row of links ?? []) {
       const st = Array.isArray(row.students) ? row.students[0] : row.students;
-      if (!st || seen.has(st.id)) continue;
+      if (!st?.is_active || seen.has(st.id) || row.school_id !== st.school_id) continue;
+      if (!guardianRows?.some(g => g.id === row.guardian_id && g.school_id === st.school_id)) continue;
       seen.add(st.id);
       const schRaw = st.schools as unknown as { name: string; commercial_name: string | null } | { name: string; commercial_name: string | null }[] | null;
       const sch = Array.isArray(schRaw) ? schRaw[0] : schRaw;
@@ -48,13 +49,15 @@ export async function getParentPortalContext(requestedStudentId?: string) {
     `${a.last_name} ${a.first_name}`.localeCompare(`${b.last_name} ${b.first_name}`, 'fr')
   );
 
-  const { selected, unauthorizedRequest } = selectAuthorizedChild(linkedChildren, requestedStudentId);
+  const { selected, unauthorizedRequest } = selectAuthorizedChild(
+    school === undefined ? linkedChildren : linkedChildren.filter(c => c.school_id === school), requestedStudentId
+  );
 
   return {
     db,
     user,
     children: linkedChildren,
-    selectedChild: selected,
+    selectedChild: unauthorizedRequest ? null : selected,
     unauthorizedRequest,
   };
 }

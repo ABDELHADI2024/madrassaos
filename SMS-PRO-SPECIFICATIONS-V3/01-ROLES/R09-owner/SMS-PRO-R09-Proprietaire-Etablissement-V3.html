@@ -1,0 +1,704 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SMS PRO — R09 · Propriétaire d’établissement</title><style>
+*{box-sizing:border-box}body{background:#f4f7fb;color:#10243a;margin:0;font:16px/1.6 system-ui,sans-serif}aside{width:315px;position:fixed;inset:0 auto 0 0;overflow:auto;background:white;border-right:1px solid #dce4ed}header{position:sticky;top:0;background:#fff;padding:20px 16px 9px;border-bottom:1px solid #dce4ed}strong,small,nav b,a{color:#087f78}strong{font-size:20px}small,nav b{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}header span{float:right;padding:4px 8px;background:#edf0ff;color:#4338ca;border-radius:6px;font-size:12px}input,button{border:1px solid #dce4ed;border-radius:8px;font:inherit;font-size:14px;padding:10px;background:white;color:inherit}input{width:100%;margin-top:12px}button{cursor:pointer}nav{padding:0 12px 36px}nav b{display:block;margin:20px 8px 8px}nav a{display:block;font-size:14px;text-decoration:none;padding:8px;border-radius:6px;color:#35465d}nav a.active,nav a:hover,button:hover{color:#075b56;background:#e1f5ef}nav a.active{font-weight:bold}main{margin-left:315px;padding:24px 4vw}article,footer,section{max-width:1050px;margin:auto}article{border:1px solid #dce4ed;border-radius:16px;background:white;padding:clamp(19px,4vw,52px);overflow-wrap:anywhere;display:none}article.on{display:block}h1{margin:10px 0;font-size:clamp(29px,3vw,42px);letter-spacing:-1px;line-height:1.2}h2{font-size:21px;line-height:1.35;margin:32px 0 10px;border-top:1px solid #dce4ed;padding-top:20px}p{margin:9px 0}code{font-size:14px;background:#edf2f8;padding:5px 9px;border-radius:6px}.lead{background:#effaf7;border-left:3px solid #087f78;padding:15px;font-size:18px;font-weight:600}.tbl{overflow:auto;margin:16px 0}table{border-collapse:collapse;font-size:14px;line-height:1.45;text-align:left;width:100%}th{background:#164456;color:white}td,th{padding:11px;vertical-align:top;min-width:93px;border:1px solid #dce4ed}td:first-child{font-weight:600}tr:nth-child(odd){background:#f4f7fb}section,footer{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px 0;flex-wrap:wrap;font-size:14px}#open{display:none}
+@media(max-width:850px){aside{display:none;width:100%;height:85vh;z-index:1;box-shadow:0 20px 50px #1234}aside.open{display:block}main{margin:0;padding:8px}#open{display:block}td,th{min-width:103px}header{padding:10px}}
+@media print{aside,section,footer,button{display:none!important}main{padding:0;margin:0}article{border:0;padding:0;max-width:none}body.all article{display:block;break-before:page}article:first-child{break-before:auto!important}.tbl{overflow:visible}body{font-size:11pt;background:white}tr{break-inside:avoid}h1,h2{break-after:avoid}table{font-size:9pt}td,th{min-width:0}th{color:black;background:#eee}a{text-decoration:none;color:inherit}}
+</style></head><body><aside><header><span>Pour examen</span><strong>SMS PRO</strong><input type="search" aria-label="Rechercher dans les fiches" placeholder="Rechercher une page, un mot."></header><nav></nav></aside><main><section><button id="open">Sommaire</button><div id="count"></div><div><button id="one">Imprimer la fiche</button> <button id="all">Imprimer tout</button></div></section>
+<article id="guide0"><small>SMS PRO　 / 　R09　 / 　Repères　 / 　V3</small><h1>Propriétaire d’établissement</h1><p>R09 · owner · Espace établissement · Version 3 pour examen</p>
+<p>Le propriétaire de l’établissement pilote son école seul, en partageant progressivement le travail. Avec un seul compte, il peut exercer lui-même les fonctions professionnelles des modules activés — direction, administration, secrétariat, finance, admissions, gestion du personnel — puis nommer des responsables et leur déléguer des décisions bornées. Il reste responsable des mandats, des accès, des validations et du suivi des résultats, sans jamais pouvoir usurper l’identité d’un parent ou d’un élève.</p>
+<h2>Identité du rôle</h2>
+<div class="tbl"><table><tr><th>Élément</th><th>Définition pour R09</th></tr><tr><td>Numéro et identifiant</td><td>R09 · <code>owner</code></td></tr><tr><td>Nom affiché</td><td>Propriétaire d’établissement</td></tr><tr><td>Espace</td><td>Établissement (<code>/school/dashboard</code>)</td></tr><tr><td>Objectif principal</td><td>Gouverner son école : confirmer l’ouverture, exercer ou déléguer chaque fonction, nommer les responsables, définir les autorisations, contrôler l’usage des délégations</td></tr><tr><td>Place dans l’organisation</td><td>Sommet de l’école ; relève du Super Admin plateforme et, si l’école est rattachée, du propriétaire du groupe pour les seules portées consenties</td></tr><tr><td>Supérieur éventuel</td><td>Aucun dans l’école</td></tr><tr><td>Collaborateurs</td><td>Directeur (R10), directeur pédagogique (R11), finance (R12), administrateur scolaire (R13), secrétaire (R14), admissions (R15), RH (R16) et tous les responsables de service</td></tr><tr><td>Personnes supervisées</td><td>Tous les titulaires de fonctions de l’école, dans leurs nominations et délégations</td></tr><tr><td>Relations externes</td><td>Super Admin (ouverture, modules, abonnement), propriétaire du groupe (rattachement et consentements), familles indirectement</td></tr></table></div>
+<h2>Responsabilités</h2>
+<h3>Principales</h3>
+<p class="bullet">•&ensp;Confirmer l’ouverture de l’école après les contrôles de préparation et choisir le mode de gestion : seul, partagé ou délégué.</p><p class="bullet">•&ensp;Exercer soi-même les fonctions des modules activés quand l’effectif est réduit ; créer des postes vacants, nommer des titulaires identifiés, définir leurs autorisations par personne, module et action.</p><p class="bullet">•&ensp;Déléguer des décisions bornées (montant, dates, périmètre) et révoquer sans supprimer ni le poste ni le compte du collaborateur.</p><p class="bullet">•&ensp;Configurer les validations obligatoires (canaux email/directe, seuils, valideurs, suppléants) et veiller à ce qu’une séparation obligatoire ne soit jamais contournée par un cumul.</p><p class="bullet">•&ensp;Suivre pilotage financier et pédagogique, documents officiels, communication de l’école et historique de sécurité.</p>
+<h3>Secondaires</h3>
+<p class="bullet">•&ensp;Consentir ou refuser un rattachement au groupe et ses portées par domaine.</p><p class="bullet">•&ensp;Demander une extension de modules au Super Admin et suivre la réponse.</p><p class="bullet">•&ensp;Arbitrer les conflits d’habilitation entre rôles cumulés.</p>
+<h3>Cumul, délégation, interdits</h3>
+<p class="bullet">•&ensp;<strong>Cumulables sur le même compte</strong> : direction, secrétariat, finance, admissions, RH, administration scolaire — selon les modules activés et les habilitations sensibles. L’Owner seul est le cas normal de la petite école.</p><p class="bullet">•&ensp;<strong>Délégables</strong> : décisions bornées et datées avec plafond éventuel ; jamais le transfert de propriété, jamais une délégation qui dépasserait les droits transmissibles du délégant.</p><p class="bullet">•&ensp;<strong>Non délégables</strong> : céder la propriété (transfert contrôlé par la plateforme), s’auto-valider une opération soumise à séparation, consentir un rattachement au titre du seul rôle d’Owner sans décision tracée comme telle.</p><p class="bullet">•&ensp;<strong>Interdits</strong> : se connecter comme un parent ou un élève, lire un dossier de santé nominatif sans l’habilitation de santé requise, accéder à une autre école, obtenir les droits Super Admin, effacer une trace.</p>
+<h2>Cycle de vie du rôle</h2>
+<p>1. <strong>Création</strong> : le Super Admin crée l’école en préparation et désigne ou active le premier Owner (activation directe ou email selon la politique plateforme) ; aucune donnée scolaire n’existe encore.</p><p>2. <strong>Prise en charge</strong> : l’Owner confirme la prise en charge sans ouvrir les portails des familles ; la confirmation de prise en charge et le visa d’ouverture de la plateforme sont deux décisions distinctes.</p><p>3. <strong>Exercice solitaire</strong> : l’école fonctionne avec lui seul ; « Mes rôles » ouvre les fonctions professionnelles des modules actifs.</p><p>4. <strong>Nomination progressive</strong> : postes créés (vacants possibles), personnes retrouvées ou comptes créés, affectations, nominations datées, autorisations définies et comparées avant application.</p><p>5. <strong>Délégations</strong> : décisions bornées soumises au visa configuré, exercées, contrôlées, suspendues ou révoquées ; la nomination survit à la révocation de la délégation.</p><p>6. <strong>Modification</strong> : changement de titulaire avec transfert daté ; l’ancien titulaire sortant ne perd que les droits de cette nomination.</p><p>7. <strong>Suspension</strong> : compte ou école suspendus par la plateforme ou selon les règles du groupe ; les sessions ouvertes cessent d’écrire.</p><p>8. <strong>Remplacement et transfert de propriété</strong> : successeur désigné, confirmé, activé en une seule opération avec l’ancien ; jamais d’école sans responsable.</p><p>9. <strong>Fin et archivage</strong> : les décisions et délégations passées restent au journal avec le rôle exercé à l’époque.</p>
+<h2>Première connexion et démarrage seul</h2>
+<p>1. Arrivée sur <code>/school/dashboard</code> : étapes de démarrage (identité de l’école à compléter, année à ouvrir, modules actifs, règle de validation à choisir), alertes et actions prioritaires selon l’état réel — jamais de chiffres inventés.</p><p>2. Sans collaborateur, le menu Délégations affiche « Aucun collaborateur actif » avec les accès vers Personnel et Comptes ; le formulaire de délégation le répète et propose « Affecter un collaborateur » ou « Exercer moi-même ».</p><p>3. L’Owner peut créer un poste vacant ou s’attribuer une tâche immédiatement ; travailler seul n’est jamais un état d’erreur.</p><p>4. Les portails des familles restent fermés tant que l’ouverture aux familles n’est pas confirmée séparément, même si la gestion interne est prête.</p>
+<h2>Navigation complète</h2>
+<p>Menu de l’Owner : Tableau de bord, Mon établissement, Modules et abonnement, Organisation scolaire, Organigramme et nominations, Recrutement, Personnel, Comptes utilisateurs, Rôles et autorisations, Délégations, Validations, Tâches et échéances, Pilotage financier, Pilotage pédagogique, Documents, Communication, Groupe scolaire, Rapports et statistiques, Historique et sécurité, Paramètres. Barre supérieure : nom et code de l’école, année scolaire, sélecteur « Mes rôles », notifications, profil, déconnexion.</p>
+<h2>Organisation selon la taille de l’école</h2>
+<p class="bullet">•&ensp;<strong>Petite école</strong> : l’Owner exerce direction, secrétariat, admissions, finance et RH selon les modules. Les validations obligatoires restent configurées : quand le valideur distinct n’existe pas encore, la demande reste en attente avec l’indication de qui peut désigner un suppléant — jamais de double signature de la même personne sous deux rôles.</p><p class="bullet">•&ensp;<strong>École moyenne</strong> : l’Owner conserve les décisions structurantes (ouvertures, mandats, seuils) et délègue l’opérationnel par nominations et délégations datées.</p><p class="bullet">•&ensp;<strong>Grande école</strong> : chaque service a titulaire, collaborateurs et suppléants ; l’Owner ne lit que les synthèses, les validations réservées et le journal, et révoque les délégations devenues injustifiées.</p>
+<h2>Le cas filé DEMO1</h2>
+<p>Le Super Admin ouvre DEMO1 en préparation et active Admissions, Pédagogie et Finance. Ahmed, Owner, confirme la prise en charge, gère seul une première candidature, puis nomme une directrice et affecte une secrétaire : la secrétaire prépare le dossier suivant, la directrice reçoit la demande de décision. Ahmed délègue ensuite les admissions courantes à la directrice dans une borne datée ; la révocation de cette délégation laisse son poste et ses autres droits intacts. Une seconde école est rattachée au groupe après son consentement, avec des portées distinctes.</p></article>
+<article id="guide1"><small>SMS PRO　 / 　R09　 / 　Repères　 / 　V3</small><h1>Droits et décisions</h1><h2>Matrice des permissions</h2>
+<div class="tbl"><table><tr><th>Objet</th><th>Consulter</th><th>Créer</th><th>Modifier</th><th>Valider</th><th>Supprimer</th><th>Exporter</th></tr><tr><td>Établissement et organisation</td><td>AUTORISÉ</td><td>AUTORISÉ</td><td>AUTORISÉ</td><td>CONFIRMER l’ouverture : AUTORISÉ</td><td>Archiver : CONDITIONNEL (sans dépendance)</td><td>AUTORISÉ</td></tr><tr><td>Postes, nominations, comptes</td><td>AUTORISÉ</td><td>AUTORISÉ</td><td>AUTORISÉ</td><td>CONDITIONNEL (visa configuré pour les mandats sensibles)</td><td>Suspendre/révoquer un mandat : AUTORISÉ avec motif</td><td>NON APPLICABLE (aucun secret)</td></tr><tr><td>Rôles et autorisations</td><td>AUTORISÉ (détail par source)</td><td>Exceptions : CONDITIONNEL (justification obligatoire)</td><td>CONDITIONNEL (comparaison avant application)</td><td>SUR VALIDATION selon la règle</td><td>Retirer une exception : AUTORISÉ</td><td>NON APPLICABLE</td></tr><tr><td>Délégations</td><td>AUTORISÉ</td><td>AUTORISÉ</td><td>Élargir : CONDITIONNEL (nouvelle validation)</td><td>SUR VALIDATION</td><td>Révoquer : AUTORISÉ</td><td>NON APPLICABLE</td></tr><tr><td>Validations et seuils</td><td>AUTORISÉ</td><td>Règles : AUTORISÉ</td><td>CONDITIONNEL (au moins un canal si visa obligatoire)</td><td>Décider ses demandes : CONDITIONNEL (jamais sa propre demande sensible)</td><td>NON APPLICABLE</td><td>NON APPLICABLE</td></tr><tr><td>Tâches</td><td>AUTORISÉ</td><td>AUTORISÉ</td><td>AUTORISÉ</td><td>Accepter le résultat : AUTORISÉ</td><td>Clore : AUTORISÉ</td><td>NON APPLICABLE</td></tr><tr><td>Pilotage financier</td><td>AUTORISÉ</td><td>Via la fonction finance exercée</td><td>Via la fonction exercée</td><td>Via la fonction exercée (séparation respectée)</td><td>Via la fonction exercée</td><td>CONDITIONNEL (habilitation financière)</td></tr><tr><td>Pilotage pédagogique</td><td>AUTORISÉ</td><td>Via la fonction exercée</td><td>Via la fonction exercée</td><td>Via la fonction exercée</td><td>Via la fonction exercée</td><td>CONDITIONNEL (habilitation)</td></tr><tr><td>Santé et paie individuelles</td><td>CONDITIONNEL (habilitation sensible distincte)</td><td>INTERDIT sans l’habilitation</td><td>INTERDIT sans l’habilitation</td><td>INTERDIT sans l’habilitation</td><td>INTERDIT</td><td>CONDITIONNEL (habilitation + motif)</td></tr><tr><td>Documents officiels</td><td>AUTORISÉ</td><td>AUTORISÉ</td><td>CONDITIONNEL (nouvelle version)</td><td>Signer selon la règle : AUTORISÉ</td><td>Archiver : AUTORISÉ</td><td>AUTORISÉ</td></tr><tr><td>Communication</td><td>AUTORISÉ</td><td>AUTORISÉ</td><td>CONDITIONNEL (avant envoi)</td><td>Publier après destinataires vérifiés : AUTORISÉ</td><td>Archiver : AUTORISÉ</td><td>NON APPLICABLE</td></tr><tr><td>Groupe scolaire (rattachement)</td><td>AUTORISÉ</td><td>Consentir : AUTORISÉ</td><td>Modifier la portée : CONDITIONNEL (nouvelle version consentie)</td><td>Refuser/retirer : AUTORISÉ</td><td>Révoquer le consentement : AUTORISÉ</td><td>NON APPLICABLE</td></tr><tr><td>Historique et sécurité</td><td>AUTORISÉ (lecture seule)</td><td>INTERDIT</td><td>INTERDIT</td><td>NON APPLICABLE</td><td>INTERDIT</td><td>CONDITIONNEL (extrait masqué)</td></tr></table></div>
+<h2>Deux interrupteurs par opération</h2>
+<p>Chaque opération soumise à visa possède deux interrupteurs indépendants (email, directe), configurables par l’Owner dans son périmètre sous réserve des règles imposées par la plateforme. Les quatre combinaisons sont décrites dans le dossier R02 ; les deux désactivés ensemble sont refusés pour une validation obligatoire. Le canal ne change ni le décideur ni la séparation : une personne ne signe jamais deux fois sous deux rôles différents, et la validation directe ne contourne ni plafond ni séparation.</p>
+<h2>Nommer, autoriser, déléguer : l’atelier Owner</h2>
+<p>Les trois fiches de référence du V2 fixent la profondeur attendue et sont reprises ici en substance :</p>
+<p class="bullet">•&ensp;<strong>Nommer</strong> : le poste peut être vacant ; la nomination exige une personne identifiable (jamais un nom libre seul). Le registre affiche Poste · Service · Titulaire · Rôle · Début · Fin · État · Actions. Ahmed nommé directeur de DEMO1 le 01/09/2026 conserve son affectation d’enseignant et voit les deux responsabilités dans « Mes rôles ».</p><p class="bullet">•&ensp;<strong>Autoriser</strong> : chaque droit affiche sa source (poste, rôle, exception, délégation). La matrice d’exemple d’Ahmed distingue Consulter/Créer/Modifier/Valider/Supprimer/Exporter par domaine ; un droit retiré sur un rôle mais conservé par un autre mandat affiche la source restante ; un blocage explicite prime sur une autorisation générale ; un module coupé reste bloqué.</p><p class="bullet">•&ensp;<strong>Déléguer</strong> : le délégant conserve ses droits ; la délégation est bornée (domaine, actions transmissibles, dates inclusives ou fin exclusive explicite, plafond avec opérateur strict ou inclusif, devise, sous-délégation désactivée par défaut). Exemple borné : délégation financière strictement inférieure à 10 000 MAD du 01/10 au 15/10/2026 inclus (fin exclusive le 16/10 à 00 h locale) — 9 999 MAD passe si le délégataire est habilité et indépendant du demandeur ; 10 000 MAD exactement remonte à l’Owner ; une dépense avant le début ou après la fin est impossible au titre de la délégation ; une demande soumise par le délégataire lui-même ne peut pas être validée par lui ; une révocation le 08/10 pendant sa consultation fait échouer sa tentative de validation et rend la demande à l’Owner, Ahmed restant directeur.</p>
+<h2>Cumul des rôles côté école</h2>
+<p>L’Owner peut cumuler les fonctions professionnelles de son école. Restrictions dures : jamais deux signatures de la même personne prise en deux rôles ; jamais l’accès parent/élève par procuration de rôle ; les habilitations sensibles (santé, paie) restent distinctes de la propriété ; en cas de conflit entre deux sources de droits sur le même objet, le blocage le plus restrictif gagne jusqu’à décision de l’Owner lui-même — tracée comme telle.</p></article>
+<article id="guide2"><small>SMS PRO　 / 　R09　 / 　Repères　 / 　V3</small><h1>Règles de lecture et de recette</h1><p>Contrat commun et cinq essais transversaux : dossier R02, article « Règles de lecture et de recette », appliqués aux écrans de l’école avec le contexte école/année toujours visible.</p>
+<h2>Arbitrages propres à R09</h2>
+<p class="bullet">•&ensp;Le contrat source décrit l’Owner en « accès total » : V3 le précise — étendu dans son école et les modules actifs, mais les habilitations sensibles, la séparation des validations et l’interdiction d’usurpation parent/élève restent applicables. Décision propriétaire souhaitée sur le périmètre exact des données de santé lisibles par l’Owner sans habilitation distincte.</p><p class="bullet">•&ensp;Les 60 écrans d’établissement sont partagés entre Owner et les autres rôles : fiche canonique unique en phase 4 (<code>02-ECRANS/ETABLISSEMENT/</code>), différences par rôle décrites dans les dossiers de rôle et dans l’annexe ci-dessous.</p>
+<h2>Origine et suivi</h2>
+<p>Blueprint §05-R09, §09 (BP-SCH-001 à 060), §14 ; V2 fiche « Propriétaire d’établissement » (20 pages), fiches atelier Owner (Nommer / Autoriser / Déléguer) ; décisions mission §06. Suivi V3 : R09 produit pour examen après R08.</p>
+<h2>Grille des 30 critères de revue</h2>
+<div class="tbl"><table><tr><th>Critère</th><th>Où vérifier</th></tr><tr><td>01 Définition</td><td>Question en tête de chaque page</td></tr><tr><td>02 Utilité</td><td>Décision attendue par page</td></tr><tr><td>03 Acteurs</td><td>Matrice ; Habilitation des pages</td></tr><tr><td>04 Prérequis</td><td>Règle de décision des pages</td></tr><tr><td>05 Exemple</td><td>Exemple de travail par page ; cas filé DEMO1</td></tr><tr><td>06 Petite école</td><td>Organisation selon la taille ; Variantes</td></tr><tr><td>07 Grande école</td><td>Organisation selon la taille ; Variantes</td></tr><tr><td>08 Groupe</td><td>Page Groupe scolaire ; consentements</td></tr><tr><td>09 Menu</td><td>Navigation complète</td></tr><tr><td>10 Pages</td><td>Les 20 pages OW-01 à OW-20 + Mes rôles</td></tr><tr><td>11 Présentation</td><td>Parcours des pages</td></tr><tr><td>12 Indicateurs</td><td>Page Tableau de bord (formules)</td></tr><tr><td>13 Colonnes</td><td>Tableaux de champs et de l’annexe</td></tr><tr><td>14 Recherche</td><td>Recherche et ordre des pages</td></tr><tr><td>15 Formulaires</td><td>Tableaux de champs</td></tr><tr><td>16 Obligations</td><td>Colonne Requis</td></tr><tr><td>17 Boutons</td><td>Tableaux Boutons et effets</td></tr><tr><td>18 Panneaux</td><td>Modales et confirmations</td></tr><tr><td>19 Calculs</td><td>Plafonds bornés ; indicateurs</td></tr><tr><td>20 Permissions</td><td>Matrice ; rubrique Permissions</td></tr><tr><td>21 Cumul</td><td>Rubrique Cumul ; page Mes rôles</td></tr><tr><td>22 Validation</td><td>Deux interrupteurs ; rubrique Validation</td></tr><tr><td>23 Circuit</td><td>Circuits du dossier rôle</td></tr><tr><td>24 Relations</td><td>Destinataires des pages</td></tr><tr><td>25 Notifications</td><td>Rubriques notifications</td></tr><tr><td>26 Erreurs</td><td>Colonne « Si le contrôle échoue »</td></tr><tr><td>27 Historique</td><td>Page Historique et sécurité</td></tr><tr><td>28 Exports</td><td>Boutons Exporter conditionnels</td></tr><tr><td>29 Mobile</td><td>Rubrique mobile des pages</td></tr><tr><td>30 Recette</td><td>Contrôles de recette ; Tests-Acceptation</td></tr></table></div></article>
+<article id="OW-MES-ROLES"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Mes rôles</h1><p><code>/school/dashboard</code> (accès par le sélecteur permanent)</p>
+<p>Comment passer d’une fonction à l’autre sans déconnexion, sans perdre un brouillon et sans jamais mélanger les périmètres ?</p>
+<h2>Définition et objectif</h2>
+<p>« Mes rôles » est le sélecteur permanent des contextes valides d’une même personne : fonctions professionnelles de son école, contexte de groupe éventuel, portails famille si le lien personnel vérifié existe. Il rend visible ce qui est actif, ce qui est indisponible et pourquoi, et il journalise chaque changement de contexte.</p>
+<h2>Parcours et présentation</h2>
+<p>Liste des contextes avec école ou groupe, rôle, état (actif, suspendu, module désactivé, habilitation manquante) et motif d’indisponibilité lisible. Le contexte actif est toujours affiché en barre supérieure avec l’année scolaire.</p>
+<p>Recherche et ordre • Contexte actif en tête, puis ordre des espaces.</p>
+<p>Informations à afficher • Rôles visibles, rôles indisponibles et motifs, modules inactifs, délégations en cours avec échéances.</p>
+<p>Téléphone • Liste en cartes, changement en deux touches maximum.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Contexte choisi</td><td>Oui</td><td>Parmi les contextes valides de la personne</td><td>Contexte suspendu ou révoqué : choix refusé avec le motif</td></tr><tr><td>Brouillon en cours</td><td>À la proposition</td><td>Enregistré, abandonné ou conservé pour reprise selon la page</td><td>Perte silencieuse interdite : confirmation exigée</td></tr><tr><td>Motif de retour</td><td>Non</td><td>Retour au contexte précédent après une action</td><td>Aucun effet sur les droits</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Changer de contexte</td><td>Propose de sauver le brouillon, puis recharge listes, indicateurs, boutons et notifications du nouveau périmètre</td><td>Refusé si le contexte cible vient d’être révoqué ; confirmation affichée</td></tr><tr><td>Voir les délégations actives</td><td>Liste bornée avec dates et plafonds</td><td>Lecture seule depuis le sélecteur</td></tr><tr><td>Retour</td><td>Revient au contexte précédent</td><td>Les brouillons du contexte quitté restent conservés selon leur page</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Changer de rôle ne crée aucun droit : il active seulement un contexte déjà attribué, avec ses limites propres. La révocation d’un rôle pendant une session retire immédiatement ses boutons et ses exports et fait échouer l’envoi d’un brouillon ouvert à ce titre ; les autres contextes valides sont conservés. Les notifications du nouveau contexte remplacent celles de l’ancien ; les non-lues de l’ancien contexte restent comptées dans leur propre espace.</p>
+<p>Habilitation • Chaque contexte revérifié au changement et à chaque action sensible.</p>
+<p>Destinataires • Aucun envoi au simple changement ; le changement est journalisé.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>L’Owner seul voit ses fonctions professionnelles dans le même sélecteur, sans second compte. Un cumul n’additionne jamais les périmètres : la trace cite le contexte exercé. Les délégations reçues apparaissent avec leur délégant, leur borne et leur échéance.</p>
+<h2>Validation directe et par email</h2>
+<p>NON APPLICABLE — le sélecteur ne valide rien ; il active des contextes déjà accordés.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : fonctions de l’Owner seul listées comme contexte unique. Grande école : contextes par service avec suppléances. Groupe : contextes groupe et école séparés même pour la même personne.</p>
+<h2>Exemple de travail</h2>
+<p>Ahmed, Owner de DEMO1 et directeur nommé, ouvre « Mes rôles » : contexte Owner (décisions structurantes), contexte Directeur (opérationnel). Il passe en Directeur avec un brouillon de délégation enregistré ; revenu en Owner, il retrouve le brouillon à l’identique.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Contexte révoqué pendant l’affichage : la liste se rafraîchit avec le motif. Historique des changements de contexte au journal. Mobile : cartes.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Changer de contexte avec un formulaire modifié non enregistré : proposition de sauvegarde, aucune perte silencieuse.</p><p>2. Révoquer un rôle pendant la session : boutons et liens refusés sans donnée du rôle retiré.</p><p>3. Retour par le lien précédent après changement : contexte revérifié avant affichage.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;OW-01 · Tableau de bord</p></article>
+<article id="OW-01"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Tableau de bord</h1><p><code>/school/dashboard</code></p>
+<p>Quels sont les effectifs, les alertes et les décisions en attente de mon école aujourd’hui ?</p>
+<h2>Définition et objectif</h2>
+<p>Page d’atterrissage de l’Owner : effectifs, admissions, résultats publiés, finances, présences, alertes, demandes en attente et tâches urgentes — chaque chiffre ouvrant la liste qui l’explique. En démarrage seul, elle présente les étapes et les données à compléter au lieu de zéros trompeurs.</p>
+<h2>Parcours et présentation</h2>
+<p>Étapes de démarrage en premier si l’école n’est pas ouverte aux familles, puis cartes de synthèse, files décisions/tâches/alertes et tableau des classes.</p>
+<p>Recherche et ordre • Année, période / décisions et alertes en tête.</p>
+<p>Informations à afficher • Élèves inscrits, personnel actif, admissions, réussite publiée, facturé/encaissé, présences, échéances.</p>
+<p>Téléphone • Cartes empilées datées par indicateur.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Année scolaire</td><td>Oui</td><td>Année ouverte ou en préparation signalée</td><td>Année absente : étapes de démarrage affichées</td></tr><tr><td>Période des indicateurs</td><td>Oui</td><td>Bornes incluses</td><td>Incohérente refusée</td></tr><tr><td>Devise des totaux financiers</td><td>Oui</td><td>Une par total</td><td>Multi-devises sans règle refusé</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Ouvrir une carte</td><td>Liste filtrée expliquant le chiffre</td><td>Même période, même périmètre</td></tr><tr><td>Valider l’ouverture</td><td>Décide l’ouverture interne puis séparément aux familles</td><td>Prérequis revérifiés ; confirmation du périmètre</td></tr><tr><td>Désigner le directeur</td><td>Page Organigramme pré-remplie poste directeur</td><td>Personne identifiée exigée</td></tr><tr><td>Gérer l’abonnement</td><td>Modules et échéances</td><td>Lecture ; extension demandée au Super Admin</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Effectifs = élèves inscrits à la date choisie ; personnel = collaborateurs actifs ; réussite = taux publiés des classes sur la période ; facturé/encaissé par devise. Une source indisponible garde son dernier horodatage et se nomme.</p>
+<p>Habilitation • Lecture du pilotage de son école ; les exports suivent les droits des domaines.</p>
+<p>Destinataires • Interne ; aucune notification à la consultation.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>Vue transversale de son école ; l’accès nominatif aux données sensibles reste soumis aux habilitations distinctes. En exercice solitaire, l’Owner décide avec ses fonctions professionnelles dans « Mes rôles », jamais en doublant sa signature.</p>
+<h2>Validation directe et par email</h2>
+<p>NON APPLICABLE — consultation ; l’ouverture et les décisions liées suivent leurs canaux.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : étapes de démarrage et fonctions de l’Owner seul. Grande école : files par service et délégations de l’Owner.</p>
+<h2>Exemple de travail</h2>
+<p>DEMO1 au 05/09/2026 : 412 élèves, 38 personnel actif, 24 admissions en cours, facturé septembre 210 000 MAD dont 160 000 MAD encaissés. La carte cliquée ouvre la liste des factures du mois.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Données absentes distinguées des zéros. Alertes d’effectif en baisse, d’impayés et de sécurité selon seuils configurés. Historique des ouvertures de listes sensibles journalisé selon la politique. Mobile : cartes empilées.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Cliquer chaque carte : liste concordante à période égale.</p><p>2. Source en panne : horodatage conservé, reste de la page utilisable.</p><p>3. Première utilisation sans année : étapes proposées, aucun zéro affiché comme réel.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;OW-11 · Validations</p><p class="bullet">•&ensp;OW-13 · Pilotage financier</p></article>
+<article id="OW-02"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Mon établissement</h1><p><code>/school/governance</code> (fiche d’identité) · ROUTE CIBLE PROPOSÉE pour l’identité commerciale détaillée</p>
+<p>Quelle est l’identité officielle et commerciale de mon école, ses sites et ses capacités ?</p>
+<h2>Définition et objectif</h2>
+<p>Fiche d’identité de l’école : nom officiel et commercial, code stable, contacts, sites et bâtiments, logo, capacités. Les changements de propriété et d’identifiant relèvent de la plateforme ; les changements ordinaires sont proposés puis appliqués selon la règle configurée.</p>
+<h2>Parcours et présentation</h2>
+<p>Sections identité, contacts, sites/locaux, capacités ; historique des modifications avec auteur et motifs.</p>
+<p>Recherche et ordre • Sections fixes / modifications en attente en tête.</p>
+<p>Informations à afficher • Nom officiel, nom commercial, code, ville, contacts, sites, capacités, fuseau, devise.</p>
+<p>Téléphone • Sections empilées.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Nom officiel</td><td>Oui</td><td>2 à 120 caractères</td><td>« Le nom officiel est requis (2 à 120 caractères) »</td></tr><tr><td>Nom commercial</td><td>Non</td><td>2 à 120 caractères</td><td>Nom commercial invalide refusé</td></tr><tr><td>Code école</td><td>Lecture</td><td>Stable après création</td><td>Modification par la page : interdite</td></tr><tr><td>Ville / adresse</td><td>Ville oui si site déclaré</td><td>Formats contrôlés</td><td>Adresse invalide refusée</td></tr><tr><td>Fuseau / devise</td><td>Oui à l’ouverture</td><td>Listes de la plateforme</td><td>Valeur indisponible refusée</td></tr><tr><td>Logo</td><td>Non</td><td>Image selon la politique de l’école</td><td>Format non accepté signalé avant envoi</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Modifier l’identité</td><td>Propose une nouvelle version datée</td><td>Changement de propriété : renvoi plateforme</td></tr><tr><td>Enregistrer</td><td>Applique après comparaison avant/après</td><td>Motif pour les champs structurants</td></tr><tr><td>Gérer les sites</td><td>Sites et bâtiments de l’écran Organisation</td><td>Capacités revérifiées avant ouverture d’année</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Le code et l’identifiant interne ne changent pas avec le nom. Une modification touchant les portails ouverts est annoncée aux familles concernées avant effet.</p>
+<p>Habilitation • Identité modifiable par l’Owner ; propriété et code par la plateforme.</p>
+<p>Destinataires • Équipe de l’école sur les changements effectifs ; familles si l’affichage public change.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>L’Owner modifie l’identité ; il peut déléguer la saisie à l’administrateur scolaire sans lui donner la propriété.</p>
+<h2>Validation directe et par email</h2>
+<p>Changements structurants : visa selon la configuration de l’école. Corrections ordinaires : confirmation directe dans la page.</p>
+<h2>Variantes selon la taille</h2>
+<p>École unique mono-site : fiche simple. Multi-sites : capacités par site revérifiées avant chaque rentrée.</p>
+<h2>Exemple de travail</h2>
+<p>DEMO1 corrige son nom commercial et ajoute un second site de primaire : les capacités du nouveau site sont vérifiées avant l’ouverture de l’année suivante.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Doublon de code impossible par construction. Historique des versions conservé. Mobile : sections empilées.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Tenter de modifier le code : refus, champ en lecture.</p><p>2. Changement après ouverture : notification aux portails concernés avant effet.</p><p>3. Comparaison avant/après exacte au journal.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;OW-04 · Organisation scolaire</p><p class="bullet">•&ensp;OW-20 · Paramètres</p></article>
+<article id="OW-03"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Modules et abonnement</h1><p><code>/school/subscriptions</code> · ROUTE CIBLE PROPOSÉE (lecture de l’abonnement côté école)</p>
+<p>Quels modules sont actifs, couverts par quel contrat et jusqu’à quand puis-je les utiliser ?</p>
+<h2>Définition et objectif</h2>
+<p>Lecture par l’Owner de la couverture commerciale de son école : modules fonctionnels activés, échéances, alertes d’abonnement. L’activation relève du Super Admin dans la limite du contrat ; l’écran école demande et suit, il ne s’active pas lui-même.</p>
+<h2>Parcours et présentation</h2>
+<p>Résumé de couverture par domaine avec état contractuel, sélection demandée et disponibilité effective ; échéance et alertes ; bouton de demande d’extension.</p>
+<p>Recherche et ordre • Échéance croissante, modules désactivés en tête.</p>
+<p>Informations à afficher • Module, couverture, activation, dépendances, échéance.</p>
+<p>Téléphone • Cartes par domaine avec cause de blocage.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Module demandé</td><td>Pour une demande</td><td>Catalogue des modules activables</td><td>Module inconnu refusé</td></tr><tr><td>Motif de la demande</td><td>Oui pour une extension</td><td>10 à 1 000 caractères</td><td>Motif requis</td></tr><tr><td>Date souhaitée</td><td>Non</td><td>JJ/MM/AAAA future</td><td>Passée refusée</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Demander une extension</td><td>Transmet la demande motivée au Super Admin</td><td>Aucune activation automatique</td></tr><tr><td>Voir le détail</td><td>Dépendances et impacts sur les rôles</td><td>Lecture seule</td></tr><tr><td>Suivre la demande</td><td>État de la demande et réponse</td><td>Historique conservé</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Un module actif ouvre la possibilité d’usage, jamais un droit individuel automatique. Un module désactivé bloque les nouvelles opérations sans supprimer les données historiques. La couverture se lit école par école, jamais déduite du groupe.</p>
+<p>Habilitation • Lecture et demande par l’Owner ; activation par le Super Admin dans le contrat.</p>
+<p>Destinataires • Super Admin à la demande ; Owner et responsables touchés à l’application.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>L’Owner seul ou le directeur par délégation peut demander ; l’activation ne suit jamais une délégation école.</p>
+<h2>Validation directe et par email</h2>
+<p>La demande est directe et tracée ; la décision commerciale suit les canaux de la plateforme, hors périmètre de cette fiche.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : modules essentiels seuls, zéro module superflu imposé. Grande école : dépendances vérifiées avant chaque rentrée.</p>
+<h2>Exemple de travail</h2>
+<p>DEMO1 demande le module Admissions déjà couvert : le Super Admin l’active, l’Owner et le responsable admissions sont informés, les fonctions apparaissent dans « Mes rôles ».</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Prestation non couverte : renvoi commercial proposé, rien n’est appliqué partiellement. Historique des demandes conservé. Mobile : cartes avec motifs de blocage.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Module retiré : usage bloqué, données historiques lisibles selon les règles de conservation.</p><p>2. Demande hors couverture : aucune activation silencieuse.</p><p>3. École témoin inchangée après une demande sur DEMO1.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;OW-01 · Tableau de bord</p><p class="bullet">•&ensp;OW-20 · Paramètres</p></article>
+<article id="OW-04"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Organisation scolaire</h1><p><code>/school/academics</code> (années, classes, salles)</p>
+<p>Comment préparer l’année — cycles, niveaux, classes, salles, calendrier — sans conflit avant ouverture ?</p>
+<h2>Définition et objectif</h2>
+<p>Préparation de la structure scolaire : année en cours ou en préparation, cycles et niveaux, classes et capacités, salles, calendrier. Les conflits (capacité dépassée, salle double) sont signalés avant l’ouverture de l’année.</p>
+<h2>Parcours et présentation</h2>
+<p>Assistant de rentrée par étapes : année, cycles/niveaux, classes, salles, calendrier ; contrôles de conflits en continu.</p>
+<p>Recherche et ordre • Étapes par dépendance / anomalies en tête.</p>
+<p>Informations à afficher • Année, cycles, classes, effectifs prévus, capacités, salles, conflits.</p>
+<p>Téléphone • Étapes empilées, anomalies toujours visibles.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Année scolaire</td><td>Oui</td><td>Libellé et dates de début/fin</td><td>Dates incohérentes refusées</td></tr><tr><td>Cycle / niveau</td><td>Oui</td><td>Référentiel de l’école</td><td>Doublon de niveau refusé</td></tr><tr><td>Classe</td><td>Oui</td><td>Nom, niveau, capacité &gt; 0</td><td>Capacité nulle refusée</td></tr><tr><td>Salle</td><td>Non</td><td>Sites de l’école</td><td>Salle d’un autre site signalée</td></tr><tr><td>Calendrier</td><td>Oui pour ouvrir</td><td>Périodes et vacances déclarées</td><td>Chevauchement de périodes refusé</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Préparer l’année suivante</td><td>Copie la structure en brouillon daté</td><td>L’année en cours n’est jamais réécrite</td></tr><tr><td>Vérifier les conflits</td><td>Liste capacités, salles et chevauchements</td><td>Bloquant ou avertissement nommé</td></tr><tr><td>Ouvrir l’année</td><td>Rend la structure opposable</td><td>Conflits bloquants levés exigés</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Une année ouverte ne se modifie qu’en nouvelle version datée ; les affectations d’élèves déjà réalisées ne sont pas déplacées silencieusement.</p>
+<p>Habilitation • Préparer et ouvrir par l’Owner ou le directeur pédagogique selon les mandats ; l’ouverture annuelle est un visa structurant.</p>
+<p>Destinataires • Équipe pédagogique à l’ouverture ; familles sur les changements qui les concernent.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>L’Owner peut tout préparer seul ; la préparation déléguée au R11 reste sans ouverture automatique.</p>
+<h2>Validation directe et par email</h2>
+<p>Ouverture d’année : confirmation directe avec récapitulatif des conflits levés ; visa email seulement si la politique de l’école l’impose.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : une année, peu de classes, préparation par l’Owner. Grande école : cycles et sites multiples, conflits vérifiés par site.</p>
+<h2>Exemple de travail</h2>
+<p>Rentrée 2027-2028 préparée à partir de 2026-2027 : la 6e A affiche 32 élèves prévus pour une capacité de 30 — conflit bloquant nommé avant ouverture.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Capacité dépassée et salle en double nommées ligne par ligne. Historique des ouvertures conservé. Mobile : anomalies en tête sur chaque étape.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Ouvrir avec un conflit bloquant : refus avec la ligne fautive.</p><p>2. Copie d’année : l’année source inchangée.</p><p>3. Modification après ouverture : nouvelle version datée.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;OW-05 · Organigramme et nominations</p><p class="bullet">•&ensp;OW-14 · Pilotage pédagogique</p></article>
+<article id="OW-05"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Organigramme et nominations</h1><p><code>/school/governance</code> (organigramme)</p>
+<p>Qui occupe quel poste, depuis quand, sous l’autorité de qui — et qui peut prendre le relais ?</p>
+<h2>Définition et objectif</h2>
+<p>Registre des services et postes, vacants compris, avec titulaires, dates et historiques. La nomination lie une personne identifiée à un poste ; elle est distincte du compte, de l’affectation, du rôle et de la délégation.</p>
+<h2>Parcours et présentation</h2>
+<p>Arborescence services/postes, registre des titulaires actuels et passés, panneau de nomination avec vérification des droits.</p>
+<p>Recherche et ordre • Service, poste / postes vacants en tête.</p>
+<p>Informations à afficher • Poste, service, titulaire, rôle lié, début, fin, état.</p>
+<p>Téléphone • Cartes par service.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Service</td><td>Oui</td><td>Services actifs de l’école</td><td>Service inconnu refusé</td></tr><tr><td>Poste</td><td>Oui</td><td>Filtré par service, places affichées</td><td>Poste à titulaire unique déjà occupé sur les dates : conflit proposé en remplacement daté</td></tr><tr><td>Titulaire</td><td>Oui pour nommer</td><td>Personne identifiée, jamais du texte libre</td><td>Compte introuvable : proposer création ou rattachement</td></tr><tr><td>Début / fin</td><td>Début oui</td><td>JJ/MM/AAAA, fin postérieure ou indéterminée</td><td>Fin avant début refusée</td></tr><tr><td>Supérieur</td><td>Non</td><td>Dans l’organigramme</td><td>Cycle de rattachement refusé</td></tr><tr><td>Rôle lié</td><td>À confirmer séparément</td><td>Proposition du poste</td><td>Aucune activation automatique d’un compte suspendu</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Créer un poste vacant</td><td>Enregistre la vacance sans compte</td><td>Toujours possible, même seul</td></tr><tr><td>Nommer</td><td>Vérifie les droits ajoutés puis soumet au visa prévu</td><td>Conflit de titulaire unique affiché</td></tr><tr><td>Remplacer</td><td>Fixe le dernier jour du sortant et le début du suivant</td><td>Chaîne datée sans recouvrement indu</td></tr><tr><td>Terminer</td><td>Retire les seuls droits de cette nomination</td><td>Tâches réaffectées, trace conservée</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Vacant → Proposition → En attente de visa → Planifiée ou active → Terminée ; refus → brouillon à corriger. Une nomination approuvée ne rend pas utilisable un compte suspendu.</p>
+<p>Habilitation • Nommer et terminer : Owner ; préparer : administrateur scolaire selon mandat.</p>
+<p>Destinataires • Titulaire (fonction, école, dates), secrétariat, journal des droits recalculés.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>L’Owner se nomme lui-même (« Moi-même ») pour travailler seul ; il nomme ensuite les collaborateurs. Le cumul est visible avec les autres affectations de la personne.</p>
+<h2>Validation directe et par email</h2>
+<p>Nomination sensible : visa selon la configuration (directe ou email). Préparation d’un poste vacant : aucune validation.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : postes vacants et nominations de l’Owner sur lui-même. Grande école : titulaires, suppléants et historiques par service.</p>
+<h2>Exemple de travail</h2>
+<p>Ahmed est nommé directeur de DEMO1 le 01/09/2026 sans date de fin, en conservant son affectation d’enseignant : « Mes rôles » montre les deux contextes.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Second titulaire sur un poste unique aux mêmes dates : conflit affiché, nomination actuelle conservée jusqu’à confirmation. Notifications aux titulaires sortant et entrant. Mobile : cartes par service.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Nommer une personne sans compte : création ou rattachement proposé, poste et dates conservés.</p><p>2. Remplacement daté sans trou ni doublon de titulaire unique.</p><p>3. Terminer une nomination : seuls ses droits disparaissent.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;OW-08 · Comptes utilisateurs</p><p class="bullet">•&ensp;OW-10 · Délégations</p></article>
+<article id="OW-06"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Recrutement</h1><p><code>/school/hr/recruitment</code></p>
+<p>Quels besoins sont ouverts, où en sont les candidatures et qui passe en entretien ?</p>
+<h2>Définition et objectif</h2>
+<p>Suivi des recrutements de l’école : besoins déclarés, candidatures, entretiens, offres. La candidature acceptée devient un dossier salarié sans double saisie ; le recrutement ne crée aucun accès tant que l’embauche et la nomination ne sont pas décidées.</p>
+<h2>Parcours et présentation</h2>
+<p>Besoins ouverts, pipeline par étape, entretiens datés, offres émises.</p>
+<p>Recherche et ordre • Étape, échéance / besoins urgents en tête.</p>
+<p>Informations à afficher • Besoin, poste, candidatures, entretiens, offre, étape.</p>
+<p>Téléphone • Cartes par besoin.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Besoin</td><td>Oui</td><td>Poste ou fonction, service</td><td>Besoin sans poste refusé ou poste vacant créé</td></tr><tr><td>Candidat</td><td>Oui</td><td>Personne identifiée, jamais un simple nom libre pour un accès</td><td>Compte créé seulement à l’embauche décidée</td></tr><tr><td>Étape</td><td>Calculé</td><td>Déclaré → présélection → entretien → offre → accepté/refusé</td><td>Transition interdite refusée</td></tr><tr><td>Entretien</td><td>Si programmer</td><td>Date et participants</td><td>Date passée refusée</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Déclarer un besoin</td><td>Ouvre le recrutement rattaché au poste</td><td>Poste vacant proposé</td></tr><tr><td>Programmer un entretien</td><td>Invite les participants nommés</td><td>Aucun accès créé par l’invitation</td></tr><tr><td>Émettre une offre</td><td>Fige les conditions proposées</td><td>Visa selon la règle de l’école</td></tr><tr><td>Convertir en dossier salarié</td><td>Crée le dossier sans ressaisie</td><td>Décision d’embauche exigée</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Recruter, enregistrer le collaborateur, créer son compte, l’affecter, le nommer : cinq décisions distinctes, jamais fusionnées en un clic.</p>
+<p>Habilitation • Déclarer et suivre : RH (R16) ou Owner exerçant la fonction ; embaucher : visa configuré.</p>
+<p>Destinataires • Candidats sur leurs étapes ; service demandeur sur les décisions.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>L’Owner seul peut mener un recrutement de bout en bout dans la petite école ; la conversion en accès passe par les pages Comptes et nominations.</p>
+<h2>Validation directe et par email</h2>
+<p>Offre et embauche : visa selon la configuration. Suivi courant : directe dans la page.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : Owner-RH unique. Grande école : RH dédiée, entretiens par service.</p>
+<h2>Exemple de travail</h2>
+<p>Besoin « enseignant de mathématiques » : 9 candidatures, 3 entretiens programmés, 1 offre émise le 12/01/2027 ; l’acceptation crée le dossier salarié, pas encore l’accès.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Candidat sans dossier complet : étape bloquée nommée. Notifications aux candidats et au service. Historique des étapes conservé. Mobile : cartes par besoin.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Accepter une candidature : dossier créé, aucun compte activé automatiquement.</p><p>2. Entretien sans participant : refus.</p><p>3. Besoin urgent en tête de liste après rechargement.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;OW-07 · Personnel</p><p class="bullet">•&ensp;OW-08 · Comptes utilisateurs</p></article>
+<article id="OW-07"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Personnel</h1><p><code>/school/hr/employees</code></p>
+<p>Qui est employé, sous quel contrat, jusqu’à quand — et que faut-il réaffecter avant un départ ?</p>
+<h2>Définition et objectif</h2>
+<p>Dossiers du personnel : identité et pièces RH, contrats et avenants, qualifications, affectations, absences liées, départs préparés. Les éléments de paie suivent leur habilitation distincte.</p>
+<h2>Parcours et présentation</h2>
+<p>Registre du personnel par service, échéances de contrats et de pièces, préparation des départs avec liste de réaffectation.</p>
+<p>Recherche et ordre • Échéance croissante, service.</p>
+<p>Informations à afficher • Personne, fonction, contrat, début/fin, pièces, état.</p>
+<p>Téléphone • Cartes par personne (données non sensibles en liste).</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Personne</td><td>Oui</td><td>Dossier existant ou converti du recrutement</td><td>Doublon proposé en rapprochement, jamais fusionné en silence</td></tr><tr><td>Contrat</td><td>Oui pour un salarié actif</td><td>Type, dates, avenants versionnés</td><td>Dates incohérentes refusées</td></tr><tr><td>Pièces RH</td><td>Selon le contrat</td><td>Documents datés</td><td>Pièce expirée signalée à l’échéance</td></tr><tr><td>Fin de contrat / départ</td><td>Si départ</td><td>Date, motif, réaffectations</td><td>Départ sans réaffectation des responsabilités bloqué</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Nouveau dossier</td><td>Crée le dossier salarié</td><td>Aucun accès automatique</td></tr><tr><td>Ajouter un avenant</td><td>Nouvelle version datée</td><td>L’ancienne version reste consultable</td></tr><tr><td>Préparer un départ</td><td>Liste responsabilités, tâches et accès à fermer</td><td>Validation de la chaîne de départ exigée</td></tr><tr><td>Fermer les accès</td><td>Termine les affectations visées</td><td>Comptes personnels conservés hors école</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Le départ suit la chaîne complète : fin de contrat → réaffectation des responsabilités → fermeture des accès de l’école → conservation de l’historique. Un avenant ne réécrit jamais le contrat passé.</p>
+<p>Habilitation • Dossiers RH par R16 ou Owner exerçant la fonction ; paie : habilitation distincte.</p>
+<p>Destinataires • Personne concernée sur son dossier ; direction sur les échéances.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>La fonction RH peut être exercée par l’Owner seul dans la petite école ; les pièces sensibles restent bornées par habilitation.</p>
+<h2>Validation directe et par email</h2>
+<p>Embauche et départ : visa selon la configuration ; suivi courant : directe.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : dossiers tenus par l’Owner. Grande école : RH dédiée avec échéanciers par service.</p>
+<h2>Exemple de travail</h2>
+<p>Départ d’une enseignante le 31/08/2027 : ses classes, sa délégation et son accès école sont listés, réaffectés, puis fermés à la date ; son historique de décisions subsiste au journal.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Pièce expirée et contrat arrivant à échéance en alertes datées. Notifications à la personne et à la direction. Mobile : cartes sans données sensibles en clair sur la liste.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Départ sans réaffectation : blocage nommé.</p><p>2. Avenant : ancienne version retrouvée à l’identique.</p><p>3. Fermeture d’accès : poste et compte personnels inchangés hors école.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;OW-08 · Comptes utilisateurs</p><p class="bullet">•&ensp;OW-06 · Recrutement</p></article>
+<article id="OW-08"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Comptes utilisateurs</h1><p><code>/school/members</code></p>
+<p>Comment retrouver ou créer le compte d’une personne, l’activer et le suspendre sans jamais créer de doublon d’identité ?</p>
+<h2>Définition et objectif</h2>
+<p>Comptes et adhésions de l’école : une personne, un compte ; plusieurs affectations possibles. L’écran distingue le compte personnel (connexion), l’affectation à l’école (où elle travaille) et le rôle exercé.</p>
+<h2>Parcours et présentation</h2>
+<p>Recherche de personnes, fiches compte avec affectations listées, activation directe ou par email, suspension et rétablissement bornés à l’école.</p>
+<p>Recherche et ordre • Nom, référence interne / comptes sans affectation en tête.</p>
+<p>Informations à afficher • Personne, contact vérifié, affectations, états, dernières décisions d’accès.</p>
+<p>Téléphone • Cartes par personne.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Personne</td><td>Oui</td><td>Recherche par nom ou référence ; sélection obligatoire</td><td>Texte libre seul refusé</td></tr><tr><td>Email de contact</td><td>Si activation email</td><td>Format email vérifié</td><td>« L\'email de contact est invalide »</td></tr><tr><td>Mode d’activation</td><td>Oui</td><td>Directe après vérification, ou email personnel à usage unique</td><td>Canal désactivé par la règle : refus avec la règle applicable</td></tr><tr><td>Motif de suspension</td><td>Oui si suspension</td><td>10 à 1 000 caractères</td><td>Motif requis</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Créer ou rattacher un compte</td><td>Crée ou retrouve l’identité unique</td><td>Correspondance proposée, jamais de fusion automatique</td></tr><tr><td>Activer directement</td><td>Attribue l’affectation après vérification d’identité</td><td>Aucun email d’invitation émis</td></tr><tr><td>Inviter par email</td><td>Lien personnel limité et à usage unique</td><td>Renvoi = nouveau lien, ancien caduc</td></tr><tr><td>Suspendre / rétablir</td><td>Coupe ou rétablit les contextes de l’école</td><td>Confirmation avec résumé d’impact</td></tr><tr><td>Révoquer une invitation</td><td>Ferme le lien non utilisé</td><td>Aucun compte supprimé</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Une invitation en attente n’attribue aucun rôle. L’activation ne crée les droits qu’après l’affectation et les autorisations correspondantes. La suspension école ne touche ni le compte personnel ni les autres affectations valides.</p>
+<p>Habilitation • Gestion des comptes de l’école par l’Owner ou l’administrateur scolaire selon mandat ; jamais de secret exporté.</p>
+<p>Destinataires • La personne sur son activation ; l’Owner sur les suspensions.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>L’Owner seul peut créer ses premiers comptes puis déléguer la gestion courante à R13. Les liens parent/élève vérifiés relèvent des admissions, jamais de cet écran seul.</p>
+<h2>Validation directe et par email</h2>
+<p>Remise d’accès : directe ou email selon la politique configurée ; les deux canaux ne se cumulent jamais en deux activations.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : comptes créés par l’Owner au fil des nominations. Grande école : gestion déléguée avec revue des comptes sans affectation.</p>
+<h2>Exemple de travail</h2>
+<p>Ahmed possède déjà un compte enseignant ; il reçoit l’affectation Owner d’une seconde école sur le même compte : les deux contextes coexistent dans « Mes rôles », cloisonnés.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Email échoué : état « Envoi échoué », jamais de bascule automatique en directe. Lien consommé : refus d’une seconde activation. Historique des remises sans secret. Mobile : cartes par personne.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Activer directement : aucun email d’invitation ne part.</p><p>2. Renvoyer un lien : l’ancien ne fonctionne plus.</p><p>3. Suspendre l’école : les autres contextes restent utilisables.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;OW-05 · Organigramme et nominations</p><p class="bullet">•&ensp;OW-09 · Rôles et autorisations</p></article>
+<article id="OW-09"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Rôles et autorisations</h1><p><code>/school/permissions</code> · ROUTE CIBLE PROPOSÉE (détail par personne)</p>
+<p>Quels droits effectifs chaque personne détient-elle, de quelle source, et que changerait une modification ?</p>
+<h2>Définition et objectif</h2>
+<p>Lecture et modification des autorisations par personne et par fonction : chaque action (consulter, créer, modifier, valider, supprimer, exporter, publier, encaisser…) possède sa case, son périmètre et sa source. La comparaison avant/après est obligatoire avant application.</p>
+<h2>Parcours et présentation</h2>
+<p>Sélection d’une personne et d’une affectation, matrice des droits par domaine avec provenance, exceptions séparées, simulation d’impact.</p>
+<p>Recherche et ordre • Personne, fonction / droits sans source valable en tête.</p>
+<p>Informations à afficher • Module, action, périmètre, source, restriction, dates, décision.</p>
+<p>Téléphone • Matrice en cartes par domaine.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Personne / fonction</td><td>Oui</td><td>Affectation sélectionnée</td><td>Sans affectation : droits vides expliqués</td></tr><tr><td>Actions</td><td>Au moins une case lue</td><td>Par action, jamais en bloc</td><td>Export déduit de la lecture : refus de conception signalé</td></tr><tr><td>Périmètre</td><td>Selon l’action</td><td>École, site, classe, service, dossier</td><td>Périmètre hors mandat refusé</td></tr><tr><td>Plafond</td><td>Si financier</td><td>Montant, devise, opérateur strict/inclusif</td><td>Sans devise : refus</td></tr><tr><td>Justification</td><td>Oui pour une exception</td><td>10 à 1 000 caractères</td><td>Exception non motivée impossible</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Afficher les droits effectifs</td><td>Explique chaque case par sa source</td><td>Lecture seule</td></tr><tr><td>Comparer</td><td>Gains et pertes avant validation</td><td>Aucune écriture</td></tr><tr><td>Soumettre</td><td>Envoie les changements au décideur prévu</td><td>Modification concurrente = relecture exigée</td></tr><tr><td>Appliquer</td><td>Recalcule les accès après accord</td><td>Visa selon la règle ; notification à la personne</td></tr><tr><td>Retirer une exception</td><td>Revient aux autres sources valides</td><td>Le rôle lui-même est conservé</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Un blocage explicite dans le même périmètre prime sur une autorisation générale. Un module désactivé reste bloqué même si la case est cochée. Consulter ne donne jamais modifier, exporter ou supprimer par implication.</p>
+<p>Habilitation • Définir les autorisations : Owner ; exercer : la personne selon ses sources effectives.</p>
+<p>Destinataires • La personne reçoit le résumé de ses changements, sans données d’autres collaborateurs.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>Les droits de plusieurs rôles cumulés se composent par source affichée ; la séparation des validations prime sur le cumul. Déléguer ne remplace pas une autorisation durable : la délégation est bornée et datée.</p>
+<h2>Validation directe et par email</h2>
+<p>Attribution ou élargissement sensible : visa selon la configuration. Restriction urgente : effet immédiat après confirmation, notification ensuite.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : l’Owner définit ses propres fonctions exercées sans se créer de comptes. Grande école : exceptions rares et revues datées.</p>
+<h2>Exemple de travail</h2>
+<p>Matrice d’Ahmed sur DEMO1 (ordre Consulter, Créer, Modifier, Valider, Supprimer, Exporter) : Admissions Oui/Oui/Oui/Oui/Non/Oui ; Élèves Oui/Oui/Oui/Non/Non/Oui ; Finance Oui/Non/Non/Oui/Non/Non — exemple local sans effet sur les autres écoles.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Droit indisponible : motif affiché (module coupé, hors mandat, séparation). Historique avant/après conservé. Mobile : matrice en cartes par domaine.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Retirer un droit sur un rôle alors qu’un autre mandat le donne : source restante expliquée à l’écran.</p><p>2. Comparer puis annuler : aucun droit modifié.</p><p>3. Module coupé : usage refusé malgré la case cochée.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;OW-10 · Délégations</p><p class="bullet">•&ensp;OW-08 · Comptes utilisateurs</p></article>
+<article id="OW-10"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Délégations</h1><p><code>/school/governance/delegations</code> · ROUTE CIBLE PROPOSÉE (registre délégué)</p>
+<p>Quelle décision bornée confier, à qui, jusqu’à quand, avec quel plafond — et comment la reprendre ?</p>
+<h2>Définition et objectif</h2>
+<p>Registre des délégations de l’école : délégant, bénéficiaire actif distinct, domaine et actions transmissibles, périmètre, dates, plafond éventuel, sous-délégation, suppléant, motif et décisions. La délégation ajoute un droit délimité ; le délégant conserve les siens et la nomination du bénéficiaire reste indépendante.</p>
+<h2>Parcours et présentation</h2>
+<p>Registre avec statuts (brouillon, soumise, approuvée, planifiée, active, suspendue, expirée, révoquée), création guidée avec simulation sur un cas concret.</p>
+<p>Recherche et ordre • Échéance croissante / délégations actives en tête.</p>
+<p>Informations à afficher • Collaborateur, délégant, domaine, actions, plafond, dates, statut, dernière décision.</p>
+<p>Téléphone • Cartes par délégation.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Délégant</td><td>Lecture seule</td><td>Personne connectée et fonction exercée</td><td>Non modifiable</td></tr><tr><td>Bénéficiaire</td><td>Oui</td><td>Collaborateur actif de l’école, distinct du délégant</td><td>Sans collaborateur : « Aucun collaborateur actif », proposer affectation ou exercice par soi-même</td></tr><tr><td>Domaine et actions</td><td>Oui</td><td>Transmissibles seulement</td><td>Action non transmissible listée et refusée</td></tr><tr><td>Début / fin</td><td>Oui</td><td>Fuseau de l’école, fin exclusive explicite</td><td>Fin avant début refusée</td></tr><tr><td>Plafond</td><td>Si financier</td><td>Montant par opération, devise, opérateur strict ou inclusif</td><td>Sans opérateur explicite : refus</td></tr><tr><td>Sous-délégation</td><td>Non</td><td>Désactivée par défaut, jamais plus large</td><td>Extension refusée</td></tr><tr><td>Motif</td><td>Oui</td><td>Raison et référence éventuelle</td><td>Motif requis</td></tr><tr><td>Suppléant</td><td>Non</td><td>Personne habilitée compatible</td><td>Identique au bénéficiaire refusé</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Vérifier</td><td>Simule le droit sur un cas concret chiffré</td><td>Aucune écriture</td></tr><tr><td>Soumettre</td><td>Crée une seule demande dans Validations</td><td>Visa selon la règle ; lien personnel si canal email</td></tr><tr><td>Approuver / refuser</td><td>Décide avec motif de refus obligatoire</td><td>Notification des deux côtés</td></tr><tr><td>Suspendre / reprendre</td><td>Recalcule immédiatement les accès</td><td>Dates revérifiées</td></tr><tr><td>Révoquer</td><td>Retire le mandat et ses sous-délégations</td><td>La nomination du bénéficiaire est conservée</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Brouillon → Soumise → Validation → Approuvée → Planifiée ou active → Expirée ou révoquée. Une suspension bloque les droits sans effacer le mandat. Un élargissement crée une nouvelle version à valider.</p>
+<p>Habilitation • Déléguer et révoquer : détenteur du droit délégable ; exercer : le bénéficiaire dans la borne seulement.</p>
+<p>Destinataires • Bénéficiaire, délégant et responsables des dossiers transférés, sur les seuls changements utiles.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>Exemple borné du § « Nommer, autoriser, déléguer » : 9 999 MAD passe sous un plafond strict &lt; 10 000 MAD ; 10 000 MAD remonte ; la révocation en session ouverte fait échouer la validation en cours.</p>
+<h2>Validation directe et par email</h2>
+<p>Selon la configuration de l’école pour cette opération ; une seule décision valable ; modification significative = nouvelle version.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : « Exercer moi-même » ou poste vacant ; aucune délégation fictive. Grande école : suppléances et revues par service.</p>
+<h2>Exemple de travail</h2>
+<p>Délégation admissions à la directrice du 01/09 au 31/12/2026 : préparation et décision des admissions courantes ; la décision d’exception tarifaire reste à l’Owner.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Bénéficiaire désactivé en cours de mandat : droits suspendus au recalcul. Historique des versions et décisions conservé. Mobile : cartes, révocation en panneau de confirmation.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Simuler 9 999 / 10 000 / 10 001 MAD sous plafond strict : passe, remonte, refuse hors délégation.</p><p>2. Révoquer pendant la consultation du bénéficiaire : sa validation échoue, sa nomination subsiste.</p><p>3. Sans collaborateur actif : message dédié et chemin « Exercer moi-même ».</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;OW-09 · Rôles et autorisations</p><p class="bullet">•&ensp;OW-11 · Validations</p></article>
+<article id="OW-11"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Validations</h1><p><code>/school/approvals</code> · ROUTE CIBLE PROPOSÉE (file des demandes de l’école)</p>
+<p>Quelles demandes attendent une décision, qui doit signer, et par quel canal ?</p>
+<h2>Définition et objectif</h2>
+<p>File unique des demandes soumises à visa dans l’école : à examiner, à compléter, refusées, approuvées, à exécuter, exécutées. La page configure aussi, par opération, les deux canaux, les seuils, le décideur et le suppléant.</p>
+<h2>Parcours et présentation</h2>
+<p>Onglets par état, détail de demande avec version et pièces, panneau de configuration des règles par opération.</p>
+<p>Recherche et ordre • Échéance de décision croissante / en attente en tête.</p>
+<p>Informations à afficher • Demande, demandeur, objet, version, montant le cas échéant, décideur, canal, délais.</p>
+<p>Téléphone • Cartes par demande avec action principale visible.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Opération</td><td>Oui (configuration)</td><td>Liste des opérations soumises à visa</td><td>Opération inconnue refusée</td></tr><tr><td>Email activé / directe activée</td><td>Au moins un si visa obligatoire</td><td>Deux interrupteurs indépendants</td><td>Les deux désactivés : « Une validation obligatoire conserve au moins un canal »</td></tr><tr><td>Décideur et suppléant</td><td>Oui</td><td>Personnes habilitées distinctes du demandeur quand la séparation l’exige</td><td>Même personne des deux côtés d’une séparation : refus</td></tr><tr><td>Seuil</td><td>Configurable</td><td>Montant strict/inclusif et devise si financier</td><td>Seuil sans devise refusé</td></tr><tr><td>Motif de refus / complément</td><td>Oui pour ces décisions</td><td>Texte daté</td><td>Décision non motivée impossible</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Examiner</td><td>Ouvre la version exacte soumise</td><td>Pièces et historique joints</td></tr><tr><td>Approuver</td><td>Fait passer la demande à « À exécuter »</td><td>Droits revérifiés au clic, y compris depuis un lien</td></tr><tr><td>Refuser</td><td>Renvoie au demandeur avec motif</td><td>Aucune exécution</td></tr><tr><td>Demander un complément</td><td>Liste les points attendus avec échéance</td><td>La version reste figée</td></tr><tr><td>Exécuter / reprendre</td><td>Applique la décision une seule fois</td><td>Échec = « À exécuter », reprise sans doublon</td></tr><tr><td>Configurer un canal</td><td>Prévisualise les demandes touchées puis enregistre</td><td>Bascule les deux canaux d’une opération obligatoire : refus</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Approuvé ne signifie pas exécuté : les trois états restent distincts. Une modification significative invalide la demande précédente et ses liens. Si aucun suppléant n’est disponible pour une séparation obligatoire, la demande reste en attente avec l’indication de qui peut désigner le suppléant.</p>
+<p>Habilitation • Décider : le décideur configuré de l’opération ; configurer : l’Owner.</p>
+<p>Destinataires • Demandeur à chaque décision ; décideur et suppléant à la soumission ; responsables touchés à l’exécution.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>L’Owner décide ses demandes réservées ; il ne valide jamais sa propre demande sensible en cumulant les rôles. Une délégation de décision est bornée comme à la page Délégations.</p>
+<h2>Validation directe et par email</h2>
+<p>Cœur de la page : directe dans l’écran ou lien personnel par email selon les interrupteurs de l’opération ; première décision valable seule ; lien ouvert ≠ accord.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : file courte, décideur souvent l’Owner, suppléant désigné dès que quelqu’un est nommé. Grande école : seuils par service et files par domaine.</p>
+<h2>Exemple de travail</h2>
+<p>Dépense de 9 999 MAD sous délégation &lt; 10 000 MAD : validée par la délégataire. Dépense de 10 000 MAD : file de l’Owner, canal directe choisi, décision rendue sans email.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Lien expiré, déjà utilisé ou périmé par une nouvelle version : refus expliqué avec la version en vigueur. Notifications à chaque transition. Historique complet des versions. Mobile : cartes avec décision en panneau.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Désactiver les deux canaux d’une opération obligatoire : refus, configuration précédente conservée.</p><p>2. Approuver puis simuler un échec d’exécution : reprise sans doublon de la pièce créée.</p><p>3. Double validation sur deux appareils : une seule décision, l’autre rend le même résultat.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;OW-10 · Délégations</p><p class="bullet">•&ensp;OW-12 · Tâches et échéances</p></article>
+<article id="OW-12"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Tâches et échéances</h1><p><code>/school/tasks</code></p>
+<p>Quel travail est attribué, à qui, pour quand — et qu’est-ce qui bloque ?</p>
+<h2>Définition et objectif</h2>
+<p>Tâches manuelles et automatiques de l’école avec responsable, échéance, pièces et réception du résultat. Une tâche attribue un travail ; elle ne modifie aucun droit. Si le responsable ne peut pas l’exécuter, il signale le blocage au demandeur.</p>
+<h2>Parcours et présentation</h2>
+<p>Listes par état (à faire, en cours, bloquée, à réceptionner, terminée), échéances visibles, escalades datées.</p>
+<p>Recherche et ordre • Échéance croissante / urgentes en tête.</p>
+<p>Informations à afficher • Titre, responsable, échéance, état, pièces, demandeur.</p>
+<p>Téléphone • Cartes par tâche.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Titre</td><td>Oui</td><td>4 à 200 caractères</td><td>Titre requis</td></tr><tr><td>Responsable</td><td>Oui</td><td>Personne identifiée ou soi-même</td><td>Texte libre refusé</td></tr><tr><td>Échéance</td><td>Oui</td><td>JJ/MM/AAAA, future pour une création</td><td>Passée refusée hors rattrapage motivé</td></tr><tr><td>Pièces</td><td>Non</td><td>Documents autorisés au responsable</td><td>Pièce hors périmètre refusée</td></tr><tr><td>Compte rendu</td><td>À la clôture</td><td>Texte et résultat</td><td>Clôture sans rendu refusée si exigée</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Créer une tâche</td><td>Attribue sans aucun droit nouveau</td><td>Responsable identifié exigé</td></tr><tr><td>Signaler un blocage</td><td>Renvoie au demandeur avec motif</td><td>La tâche reste ouverte et datée</td></tr><tr><td>Réaffecter</td><td>Change le responsable avec motif</td><td>Historique conservé</td></tr><tr><td>Réceptionner</td><td>Valide le compte rendu ou le renvoie</td><td>Seul le demandeur réceptionne</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Une tâche échue sans réception reste en tête des files avec son ancien responsable nommé ; l’escalade ne change ni l’échéance initiale ni l’historique.</p>
+<p>Habilitation • Créer pour soi ou autrui selon le mandat ; réceptionner : le demandeur.</p>
+<p>Destinataires • Responsable à l’attribution, demandeur aux blocages et clôtures.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>L’Owner se désigne lui-même en école solitaire. Déléguer une tâche ne délègue aucun droit métier.</p>
+<h2>Validation directe et par email</h2>
+<p>NON APPLICABLE — travail attribué, pas un visa. Les décisions liées restent dans leurs écrans.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : tâches de l’Owner seul. Grande école : files par service avec escalades.</p>
+<h2>Exemple de travail</h2>
+<p>« Préparer la visite de rentrée » attribuée à la secrétaire pour le 28/08/2027 avec pièces jointes ; blocage signalé le 25/08, réaffecté à l’administrateur scolaire, réceptionné par l’Owner.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Échéance dépassée visible, jamais masquée. Notifications à l’attribution, au blocage et à la clôture. Historique complet. Mobile : cartes par tâche.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Attribution à une personne sans compte : refus avec proposition de rattachement.</p><p>2. Blocage puis réaffectation : historique enchaîné sans perte.</p><p>3. Tâche terminée sans compte rendu exigé : refus de clôture.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;OW-01 · Tableau de bord</p><p class="bullet">•&ensp;OW-05 · Organigramme et nominations</p></article>
+<article id="OW-13"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Pilotage financier</h1><p><code>/school/finance</code></p>
+<p>Quels sont les soldes, les impayés et les écarts de mon école — et qui doit agir ?</p>
+<h2>Définition et objectif</h2>
+<p>Synthèse financière de l’Owner : créances, encaissements, dépenses, trésorerie et écarts, avec ouverture vers le détail autorisé de la fonction finance. La synthèse ne remplace ni la caisse ni la comptabilité de l’école.</p>
+<h2>Parcours et présentation</h2>
+<p>Cartes par devise (facturé, encaissé, impayé, dépenses du mois), écarts signalés, échéances de relance et de budgets.</p>
+<p>Recherche et ordre • Écart décroissant, période.</p>
+<p>Informations à afficher • Devise, facturé, encaissé, impayé, dépenses, budgets, écarts.</p>
+<p>Téléphone • Cartes par devise.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Période</td><td>Oui</td><td>Bornes incluses</td><td>Incohérente refusée</td></tr><tr><td>Devise</td><td>Oui</td><td>Une par total</td><td>Multi-devises refusé sans règle</td></tr><tr><td>Seuil d’écart</td><td>Configurable</td><td>Montant ou pourcentage</td><td>Sans seuil : écarts tous signalés</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Ouvrir le détail</td><td>Vue de la fonction finance même période</td><td>Habilitation financière exigée</td></tr><tr><td>Demander une justification</td><td>Transmet l’écart au responsable finance</td><td>Réponse datée versée</td></tr><tr><td>Exporter</td><td>État daté filtré</td><td>Droit d’export financier distinct</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Les montants de synthèse sont ceux des pièces confirmées de l’école, par devise ; une période non arrêtée est marquée provisoire.</p>
+<p>Habilitation • Lire la synthèse : Owner ; exporter et détail nominatif famille : habilitation finance.</p>
+<p>Destinataires • Responsable finance sur les écarts ; Owner sur les seuils dépassés.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>L’Owner exerçant la finance cumule la lecture et l’exécution dans des contextes tracés séparément ; la séparation des validations reste applicable.</p>
+<h2>Validation directe et par email</h2>
+<p>NON APPLICABLE — pilotage en lecture ; les validations financières vivent dans la fonction finance.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : l’Owner tient la synthèse depuis ses écritures. Grande école : synthèse relue, détail délégué au R12.</p>
+<h2>Exemple de travail</h2>
+<p>Septembre 2026 : facturé 210 000 MAD, encaissé 160 000 MAD, impayé 50 000 MAD ; écart de trésorerie signalé avec les 12 familles concernées en volume, détail ouvert en contexte finance.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Source indisponible : dernier arrêté horodaté. Alertes selon seuils. Exports journalisés. Mobile : cartes par devise.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Total multi-devises refusé sans règle.</p><p>2. Détail sans habilitation finance : refus sans montant nominatif.</p><p>3. Écart égal au seuil : signalé selon l’opérateur configuré (strict ou inclusif affiché).</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;OW-01 · Tableau de bord</p><p class="bullet">•&ensp;OW-18 · Rapports et statistiques</p></article>
+<article id="OW-14"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Pilotage pédagogique</h1><p><code>/school/academics</code> (indicateurs)</p>
+<p>Quels cycles, classes ou matières demandent un plan d’action — et avec quel indicateur de suivi ?</p>
+<h2>Définition et objectif</h2>
+<p>Synthèse pédagogique de l’Owner : assiduité, résultats publiés, alertes par cycle. Elle sert à demander à la direction pédagogique un plan daté ; elle ne modifie aucune note.</p>
+<h2>Parcours et présentation</h2>
+<p>Indicateurs par cycle et période avec bases publiées, baisses signalées, plans en cours avec échéances.</p>
+<p>Recherche et ordre • Baisse décroissante, cycle.</p>
+<p>Informations à afficher • Cycle, classe, matière, moyenne publiée, base, assiduité, plans.</p>
+<p>Téléphone • Cartes par cycle.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Période</td><td>Oui</td><td>Publications incluses</td><td>Non publié exclu</td></tr><tr><td>Seuil de base</td><td>Configurable</td><td>Minimum de publications</td><td>Sous le seuil : « Base insuffisante »</td></tr><tr><td>Plan demandé</td><td>Pour un plan</td><td>Indicateur visé, échéance, responsable R11</td><td>Sans échéance : refus</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Demander un plan d’action</td><td>Transmet la commande datée au R11</td><td>Aucune note modifiée</td></tr><tr><td>Ouvrir le détail</td><td>Indicateurs de la fonction pédagogie</td><td>Publications seulement</td></tr><tr><td>Exporter</td><td>Synthèse datée filtrée</td><td>Droit d’export pédagogique</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Les moyennes sont calculées sur les publications avec bases affichées. Un plan se suit aux périodes suivantes sur le même indicateur.</p>
+<p>Habilitation • Lire la synthèse : Owner ; détail et exports : habilitations des domaines.</p>
+<p>Destinataires • Directeur pédagogique sur les plans ; équipe de direction sur les synthèses.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>L’Owner peut exercer la fonction pédagogique dans la petite école ; en grande école il demande et suit, le R11 instruit.</p>
+<h2>Validation directe et par email</h2>
+<p>NON APPLICABLE — pilotage ; les publications restent décidées dans la fonction pédagogie.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : l’Owner suit directement ses cycles. Grande école : plans par cycle avec R11.</p>
+<h2>Exemple de travail</h2>
+<p>Mathématiques collège T1 en baisse de 0,6 point sur base suffisante : plan demandé au R11 avec relecture T2 ; T2 stable puis en hausse, base affichée.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Base insuffisante masquée avec motif. Plans suivis datés. Mobile : cartes par cycle.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Brouillon exclu des moyennes de synthèse.</p><p>2. Plan sans échéance refusé.</p><p>3. Suivi à période suivante sur le même indicateur.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;OW-04 · Organisation scolaire</p><p class="bullet">•&ensp;OW-18 · Rapports et statistiques</p></article>
+<article id="OW-15"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Documents</h1><p><code>/school/documents</code></p>
+<p>Quels documents officiels existent, en quelle version, signés par qui, partagés à qui ?</p>
+<h2>Définition et objectif</h2>
+<p>Gestion documentaire de l’école : modèles et attestations, génération PDF, archivage et versionnage, signatures et validations, partages bornés par destinataire.</p>
+<h2>Parcours et présentation</h2>
+<p>Registre par type et état (brouillon, validé, signé, archivé), aperçu versionné, panneau de partage avec destinataires nommés.</p>
+<p>Recherche et ordre • Type, date / documents à signer en tête.</p>
+<p>Informations à afficher • Titre, type, version, auteur, signataire, destinataires, état.</p>
+<p>Téléphone • Cartes par document.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Titre / type</td><td>Oui</td><td>Modèles de l’école</td><td>Type inconnu refusé</td></tr><tr><td>Version</td><td>Calculé</td><td>Nouvelle version à chaque modification publiée</td><td>Réécriture d’une version signée interdite</td></tr><tr><td>Destinataires</td><td>Oui pour partager</td><td>Personnes ou groupes nommés avec motif</td><td>Partage collectif nominatif refusé</td></tr><tr><td>Signature</td><td>Si officiel</td><td>Par la personne habilitée désignée</td><td>Signature par un tiers non habilité refusée</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Nouveau document</td><td>Brouillon versionné</td><td>Jamais visible avant validation</td></tr><tr><td>Générer le PDF</td><td>Rendu de la version figée</td><td>Filigrane école/auteur/date sur les officiels</td></tr><tr><td>Partager</td><td>Donne accès aux seuls destinataires nommés</td><td>Révocation immédiate possible</td></tr><tr><td>Archiver</td><td>Retire de l’usage courant</td><td>Historique et versions conservés</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Un document signé ne se modifie pas : on publie une nouvelle version liée. Un partage suit les habilitations du destinataire, pas seulement l’intention de l’émetteur.</p>
+<p>Habilitation • Créer/valider/partager selon les types ; signer : personne désignée.</p>
+<p>Destinataires • Destinataires nommés à chaque partage ; auteur à la signature.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>L’Owner peut tout produire seul ; la signature peut être déléguée par type de document, bornée et datée.</p>
+<h2>Validation directe et par email</h2>
+<p>Validation de document officiel : selon la configuration de l’école pour ce type. Partage courant : confirmation directe avec destinataires affichés.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : documents tenus par l’Owner-secrétaire. Grande école : modèles par service, signatures par fonction.</p>
+<h2>Exemple de travail</h2>
+<p>Attestation de scolarité générée en v2 après correction d’une date ; la v1 signée reste consultable, la v2 est partagée à la famille concernée nommément.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Partage à un groupe incluant une personne hors école : refus nommé. Versions toutes retrouvables. Mobile : cartes, aperçu en plein écran.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Modifier un document signé : nouvelle version exigée, v1 intacte.</p><p>2. Partager puis révoquer : accès coupé immédiatement, trace conservée.</p><p>3. Destinataire hors périmètre refusé au partage.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;OW-16 · Communication</p><p class="bullet">•&ensp;OW-19 · Historique et sécurité</p></article>
+<article id="OW-16"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Communication</h1><p><code>/school/communication</code></p>
+<p>Quels messages partirent, à qui, avec quel résultat — sans jamais exposer une donnée individuelle à une liste collective ?</p>
+<h2>Définition et objectif</h2>
+<p>Messagerie et annonces de l’école : destinataires nommés ou groupes autorisés, canaux configurés, suivi des envois et des échecs, respect des consentements.</p>
+<h2>Parcours et présentation</h2>
+<p>Conversations et annonces, composition avec aperçu des destinataires par groupe, suivi d’envoi par canal.</p>
+<p>Recherche et ordre • Date décroissante, état d’envoi.</p>
+<p>Informations à afficher • Objet, destinataires comptés, canal, date, résultat, consentements.</p>
+<p>Téléphone • Cartes par envoi ; composition en une colonne.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Objet / contenu</td><td>Oui</td><td>Longueurs contrôlées par canal</td><td>Trop court ou trop long refusé au champ</td></tr><tr><td>Destinataires</td><td>Oui</td><td>Groupes nommés, jamais d’adresses libres en masse</td><td>Groupe incluant un destinataire sans consentement au canal : signalé avant envoi</td></tr><tr><td>Canal</td><td>Oui</td><td>Portail, email, SMS selon configuration</td><td>Canal désactivé pour un groupe : envoi bloqué pour ce groupe</td></tr><tr><td>Pièces</td><td>Non</td><td>Documents partagés selon droits</td><td>Pièce hors droit du destinataire refusée</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Composer</td><td>Prépare sans envoyer</td><td>Aperçu des destinataires obligatoire</td></tr><tr><td>Envoyer</td><td>Émet après récapitulatif lu</td><td>Échec par destinataire visible, relance ciblée</td></tr><tr><td>Programmer</td><td>Envoi à date choisie</td><td>Révocable avant l’heure</td></tr><tr><td>Modérer / archiver</td><td>Retire des fils courants</td><td>Historique conservé</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Aucune donnée individuelle (note, solde, santé) ne part vers une liste collective : ces contenus restent dans les conversations ou documents nominatifs autorisés.</p>
+<p>Habilitation • Envoyer selon le domaine et le canal ; modérer : fonction communication ou Owner.</p>
+<p>Destinataires • Groupes nommés affichés avant envoi ; auteur sur les échecs.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>L’Owner publie seul en petite école ; il délègue la communication courante à R17 sans lui donner les dossiers nominatifs.</p>
+<h2>Validation directe et par email</h2>
+<p>Envoi direct après récapitulatif ; visa seulement si la politique de l’école l’impose pour certains canaux ou priorités.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : annonces de l’Owner. Grande école : campagnes par R17 avec suivi d’échecs.</p>
+<h2>Exemple de travail</h2>
+<p>Annonce de rentrée aux familles des classes de 6e : 96 destinataires comptés, 2 échecs email relancés sans republier, aucun bulletin joint.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Échec par destinataire nommé. Consentement absent au canal : destinataire exclu avec motif visible avant envoi. Historique complet. Mobile : composition empilée.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Joindre un bulletin à une liste collective : refus avec l’alternative nominative.</p><p>2. Groupe sans consentement email : envoi bloqué pour les concernés, motif affiché.</p><p>3. Relance ciblée sans doublon pour les autres destinataires.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;OW-15 · Documents</p><p class="bullet">•&ensp;OW-12 · Tâches et échéances</p></article>
+<article id="OW-17"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Groupe scolaire</h1><p><code>/school/group</code> · ROUTE CIBLE PROPOSÉE</p>
+<p>Suis-je rattaché, à quelle portée ai-je consenti, et que reçoit exactement le groupe ?</p>
+<h2>Définition et objectif</h2>
+<p>Page de consentement de l’école : propositions de rattachement du groupe, portées par domaine, durée, personnes destinataires des consolidations, retrait et historique. Le rattachement ne transfère ni la propriété ni la gestion locale.</p>
+<h2>Parcours et présentation</h2>
+<p>État courant du rattachement, demandes en attente avec portée détaillée, historique des consentements et retraits.</p>
+<p>Recherche et ordre • Demandes en attente en tête.</p>
+<p>Informations à afficher • Groupe, domaines consentis/refusés, durée, destinataires, état.</p>
+<p>Téléphone • Cartes par demande.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Domaines</td><td>Oui pour consentir</td><td>Acceptés et refusés nommés</td><td>Consentement global flou refusé : domaine par domaine</td></tr><tr><td>Durée</td><td>Oui</td><td>Dates incluses ou reconduction explicite</td><td>Sans échéance ni revue : refus</td></tr><tr><td>Motif de refus/retrait</td><td>Oui</td><td>10 à 1 000 caractères</td><td>Motif requis</td></tr><tr><td>Destinataires</td><td>Lu</td><td>Fonctions de groupe couvertes</td><td>Fonction nouvelle : nouveau consentement requis</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Consulter la demande</td><td>Portée complète avant décision</td><td>Aucun effet</td></tr><tr><td>Consenter (total ou partiel)</td><td>Active la remontée des seuls domaines acceptés</td><td>Visa selon la configuration (directe ou email)</td></tr><tr><td>Refuser</td><td>Clôt avec motif</td><td>L’école reste indépendante</td></tr><tr><td>Retirer un domaine</td><td>Arrête sa remontée immédiatement</td><td>Confirmation ; historique conservé</td></tr><tr><td>Quitter le groupe</td><td>Termine le rattachement</td><td>Motif ; effet immédiat sur les consolidations futures</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Sans consentement explicite versionné, rien ne remonte. Un retrait arrête les remontées futures et les diffusions programmées ; les données déjà consolidées ne sont pas réécrites mais leur origine reste traçable.</p>
+<p>Habilitation • Consenter et retirer : l’Owner dans son contexte école ; lire : direction informée selon les règles de l’école.</p>
+<p>Destinataires • Propriétaire du groupe à chaque décision ; équipe de l’école sur les portées actives.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>Si la même personne est Owner et propriétaire du groupe, demande et consentement sont deux décisions tracées dans leurs contextes respectifs. La préparation peut être déléguée ; le consentement ne se délègue pas sans délégation expresse bornée.</p>
+<h2>Validation directe et par email</h2>
+<p>Consentement selon les interrupteurs configurés pour cette opération côté école ; première décision valable sur la version présentée.</p>
+<h2>Variantes selon la taille</h2>
+<p>École indépendante : aucune demande, état « Non rattachée » simple. École rattachée multi-domaines : portées par domaine suivies séparément.</p>
+<h2>Exemple de travail</h2>
+<p>Atlas consent les effectifs et refuse les finances : la page affiche « Effectifs : consentis jusqu’au 31/08/2027 — Finances : refusés le … (motif) ». Aucun montant d’Atlas n’apparaît côté groupe.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Demande expirée : nouvelle version requise. Historique complet des consentements. Mobile : cartes par demande.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Consentir partiellement : seul le domaine accepté remonte côté groupe.</p><p>2. Retirer un domaine : disparition immédiate des consolidations suivantes.</p><p>3. Demande sur ancienne portée après modification : refus, nouvelle version exigée.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;OW-02 · Mon établissement</p><p class="bullet">•&ensp;OW-19 · Historique et sécurité</p></article>
+<article id="OW-18"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Rapports et statistiques</h1><p><code>/school/reports</code> · ROUTE CIBLE PROPOSÉE</p>
+<p>Quels états datés produire, avec quels filtres écrits en en-tête, sans jamais contourner une habilitation ?</p>
+<h2>Définition et objectif</h2>
+<p>Production d’états de gestion de l’école : synthèses datées, exports autorisés avec filtres et périmètre en en-tête, diffusions programmées vers des destinataires figés.</p>
+<h2>Parcours et présentation</h2>
+<p>Catalogue de rapports, constructeur filtré avec aperçu, historique des générations et diffusions.</p>
+<p>Recherche et ordre • Date de génération décroissante.</p>
+<p>Informations à afficher • Rapport, période, filtres, périmètre, auteur, date, destinataires.</p>
+<p>Téléphone • Cartes par rapport.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Rapport</td><td>Oui</td><td>Catalogue de l’école</td><td>Rapport inconnu refusé</td></tr><tr><td>Filtres</td><td>Selon le rapport</td><td>Périodes et périmètres bornés</td><td>Source hors habilitation : rapport refusé en bloc</td></tr><tr><td>Destinataires programmés</td><td>Si diffusion</td><td>Personnes nommées figées</td><td>Modification de liste = nouvelle diffusion à valider</td></tr><tr><td>Format</td><td>Oui</td><td>PDF ou CSV selon le rapport</td><td>Format non défini refusé</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Aperçu</td><td>Premières lignes du périmètre exact</td><td>Aucun fichier créé</td></tr><tr><td>Générer</td><td>Produit le fichier daté avec en-tête</td><td>Droits de chaque source vérifiés</td></tr><tr><td>Exporter</td><td>Télécharge le fichier généré</td><td>Journalisé avec périmètre et lignes</td></tr><tr><td>Programmer une diffusion</td><td>Envoie aux destinataires figés aux dates choisies</td><td>Liste modifiée = nouvelle programmation</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Un rapport croisant plusieurs sources hérite de l’habilitation de chacune : une source interdite refuse le rapport entier, jamais un résultat tronqué en silence.</p>
+<p>Habilitation • Générer et exporter selon les droits des sources ; PDFs officiels selon leurs règles.</p>
+<p>Destinataires • Destinataires nommés des diffusions ; auteur sur les échecs.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>L’Owner génère les états de son école ; il délègue la préparation sans élargir les sources accessibles au délégué.</p>
+<h2>Validation directe et par email</h2>
+<p>NON APPLICABLE — génération confirmée dans la page ; les diffusions programmées sont tracées.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : états simples de l’Owner. Grande école : diffusions programmées aux directions de service.</p>
+<h2>Exemple de travail</h2>
+<p>État mensuel de novembre généré avec en-tête « DEMO1 · novembre 2026 · filtres… · 48 lignes » ; la source santé est absente car hors habilitation du demandeur — le rapport est refusé en bloc, pas amputé.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Source indisponible : génération refusée avec la source nommée. Historique des générations conservé. Mobile : aperçu en cartes.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Rapport multi-sources avec une source interdite : refus global expliqué.</p><p>2. Diffusion programmée puis changement de destinataire : nouvelle validation exigée.</p><p>3. Fichier égal à l’aperçu relu, en-tête présent.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;OW-13 · Pilotage financier</p><p class="bullet">•&ensp;OW-14 · Pilotage pédagogique</p></article>
+<article id="OW-19"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Historique et sécurité</h1><p><code>/school/audit</code></p>
+<p>Qui a fait quoi dans mon école, avec quel rôle, quel résultat — et quelle anomalie signaler ?</p>
+<h2>Définition et objectif</h2>
+<p>Journal de l’école en lecture seule : actions sensibles et courantes tracées (auteur réel, fonction exercée, délégation, objet, version, motif, résultat), signaux de sécurité et exports d’audit masqués.</p>
+<h2>Parcours et présentation</h2>
+<p>Filtres période, personne, fonction, domaine, type ; chronologie récente ; détail d’une entrée avec avant/après autorisés.</p>
+<p>Recherche et ordre • Date décroissante.</p>
+<p>Informations à afficher • Auteur, rôle, mandat/délégation, heure, objet, résultat, canal.</p>
+<p>Téléphone • Chronologie en cartes.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Période</td><td>Non</td><td>Bornes incluses</td><td>Incohérente refusée</td></tr><tr><td>Personne / fonction</td><td>Non</td><td>Acteurs de l’école</td><td>Hors périmètre absent</td></tr><tr><td>Domaine / type</td><td>Non</td><td>Familles d’événements</td><td>Valeur invalide refusée</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Voir la preuve</td><td>Détail en lecture seule</td><td>Secrets jamais affichés</td></tr><tr><td>Signaler une anomalie</td><td>Transmet à la plateforme ou au groupe selon le périmètre</td><td>Aucune correction ici</td></tr><tr><td>Exporter un extrait</td><td>CSV masqué du filtre</td><td>Droit distinct ; lignes confirmées</td></tr><tr><td>Filtrer</td><td>Reconstitue la chronologie</td><td>Aucune écriture</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Le journal prouve et ne se réécrit pas. Une correction se fait par une nouvelle décision tracée sur l’écran métier. L’identité de l’auteur subsiste après son départ.</p>
+<p>Habilitation • Lire : Owner ; exporter : droit distinct tracé.</p>
+<p>Destinataires • Plateforme ou groupe uniquement sur signalement explicite ; aucun envoi à la consultation.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>Lecture de son école seulement. La trace distingue le contexte exercé en cas de cumul.</p>
+<h2>Validation directe et par email</h2>
+<p>NON APPLICABLE — lecture seule.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : journal court relu par l’Owner. Grande école : filtres par service et revues périodiques.</p>
+<h2>Exemple de travail</h2>
+<p>Revue du 10/01/2027 : restriction d’une délégation à 09:14 retrouvée avec auteur, rôle, motif et résultat ; export masqué généré sans aucun secret.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Période vide distincte d’un refus. Tentatives d’écriture au journal refusées et signalées. L’export crée sa propre trace. Mobile : chronologie en cartes.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Modifier une entrée par URL : refus.</p><p>2. Action d’un collaborateur parti : preuve lisible avec rôle d’époque.</p><p>3. Export témoin sans secret ni lien.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;OW-09 · Rôles et autorisations</p><p class="bullet">•&ensp;OW-20 · Paramètres</p></article>
+<article id="OW-20"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Paramètres</h1><p><code>/school/settings</code></p>
+<p>Quelles règles de l’école appliquer — validations, notifications, remplacements — avec quel aperçu d’impact ?</p>
+<h2>Définition et objectif</h2>
+<p>Configuration de l’école : politiques de validation par opération (canaux, seuils, décideurs), notifications et préférences, suppléances, confidentialité. Tout changement est prévisualisé (demandes et personnes touchées) avant enregistrement versionné.</p>
+<h2>Parcours et présentation</h2>
+<p>Rubriques par domaine avec valeur en vigueur, valeur proposée et impact ; comparaison avant/après en pied de page.</p>
+<p>Recherche et ordre • Rubrique / changements non enregistrés en tête.</p>
+<p>Informations à afficher • Paramètre, périmètre, valeur en vigueur, auteur, date, impact.</p>
+<p>Téléphone • Sections empilées, résumé d’impact avant confirmation.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Canal email / directe par opération</td><td>Au moins un si visa obligatoire</td><td>Deux interrupteurs</td><td>Les deux désactivés : refus avec l’opération concernée</td></tr><tr><td>Seuil par opération</td><td>Configurable</td><td>Montant strict/inclusif + devise si financier</td><td>Sans devise refusé</td></tr><tr><td>Décideur / suppléant</td><td>Oui si visa</td><td>Personnes habilitées</td><td>Séparation impossible nommée</td></tr><tr><td>Préférences de notification</td><td>Non</td><td>Par type d’événement</td><td>Canal indisponible signalé</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Prévisualiser</td><td>Liste demandes et personnes touchées</td><td>Aucune écriture</td></tr><tr><td>Enregistrer</td><td>Applique la nouvelle version datée</td><td>Confirmation du résumé d’impact</td></tr><tr><td>Annuler</td><td>Conserve la configuration en vigueur</td><td>Brouillon perdu seulement après confirmation</td></tr><tr><td>Restaurer une version</td><td>Prépare une copie d’une ancienne configuration</td><td>Nouvelle validation si applicable</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Une configuration globale ne se propage pas silencieusement : l’aperçu nomme l’école et les opérations touchées. Une valeur par défaut de la plateforme s’applique aux nouvelles configurations, pas rétroactivement sans décision.</p>
+<p>Habilitation • Configurer : l’Owner ; paramètres imposés par la plateforme : lecture et motif affichés.</p>
+<p>Destinataires • Responsables touchés par un changement effectif de règle.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>La configuration peut être préparée par l’administrateur scolaire ; l’enregistrement des règles structurantes reste à l’Owner ou à son délégué borné.</p>
+<h2>Validation directe et par email</h2>
+<p>Les changements de règles suivent eux-mêmes la configuration en vigueur pour les opérations sensibles ; l’aperçu et la confirmation sont directs dans la page.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : règles simples portées par l’Owner. Grande école : seuils et suppléances par service.</p>
+<h2>Exemple de travail</h2>
+<p>Activer le canal direct pour les validations de dépenses &lt; 10 000 MAD : l’aperçu liste 3 demandes en attente qui basculeront ; l’enregistrement conserve l’historique des décisions déjà rendues par email.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Impact mal compris : l’aperçu est obligatoire avant Enregistrer. Historique des versions de configuration consultable. Mobile : résumé d’impact avant confirmation.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Désactiver les deux canaux d’un visa obligatoire : refus, version précédente conservée.</p><p>2. Aperçu puis annulation : aucune règle modifiée.</p><p>3. Restauration : nouvelle version datée, anciennes décisions inchangées.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;OW-11 · Validations</p><p class="bullet">•&ensp;OW-19 · Historique et sécurité</p></article>
+<article id="OW-ANNEXE"><small>SMS PRO　 / 　R09　 / 　Pages du propriétaire　 / 　V3</small><h1>Annexe — Les 60 écrans d’établissement et le point de vue Owner</h1><p>La fiche canonique de chaque écran BP-SCH est produite une seule fois en phase transverse (<code>02-ECRANS/ETABLISSEMENT/</code>) et partagée par tous les rôles de l’école. Le tableau ci-dessous donne, pour chaque écran, la spécificité du point de vue Owner (lecture transversale, exercice solitaire, validation réservée) afin d’éviter toute copie contradictoire. Les rôles R10 à R25 décrivent leurs différences dans leurs dossiers.</p>
+<div class="tbl"><table><tr><th>Code</th><th>Écran</th><th>Point de vue Owner</th></tr><tr><td>BP-SCH-001</td><td>Tableau de bord établissement</td><td>Page OW-01 ci-dessus ; lecture transversale et décisions structurantes</td></tr><tr><td>BP-SCH-002</td><td>Classes</td><td>Structure relue ; préparation déléguée au directeur pédagogique</td></tr><tr><td>BP-SCH-003</td><td>Matières</td><td>Référentiels relus ; coefficients validés selon la règle</td></tr><tr><td>BP-SCH-004</td><td>Programmes scolaires</td><td>Suivi par les indicateurs publiés</td></tr><tr><td>BP-SCH-005</td><td>Évaluations</td><td>Lecture des publications ; aucune saisie au titre de propriétaire</td></tr><tr><td>BP-SCH-006</td><td>Examens</td><td>Calendrier (OW-04) et résultats publiés suivis</td></tr><tr><td>BP-SCH-007</td><td>Emplois du temps</td><td>Conflits relus avant ouverture d’année</td></tr><tr><td>BP-SCH-008</td><td>Années scolaires</td><td>Page OW-04 ; ouverture structurante</td></tr><tr><td>BP-SCH-009</td><td>Compétences</td><td>Indicateurs de synthèse seulement</td></tr><tr><td>BP-SCH-010</td><td>Admissions</td><td>Exercée seul en petite école ; sinon demande de décision réservée</td></tr><tr><td>BP-SCH-011</td><td>Réinscriptions</td><td>Campagnes relues ; volumes et exceptions</td></tr><tr><td>BP-SCH-012</td><td>Présences et absences</td><td>Synthèses et escalades ; appel aux rôles de vie scolaire</td></tr><tr><td>BP-SCH-013</td><td>Catalogue des services et articles</td><td>Tarifs des services relus avant publication</td></tr><tr><td>BP-SCH-014</td><td>Communication et annonces</td><td>Page OW-16 ; publication de l’Owner</td></tr><tr><td>BP-SCH-015</td><td>Messagerie interne</td><td>Conversations de l’Owner seulement</td></tr><tr><td>BP-SCH-016</td><td>Centre de notifications</td><td>Alertes de l’école et de ses délégations</td></tr><tr><td>BP-SCH-017</td><td>Tâches de communication</td><td>Suivi des campagnes de l’école</td></tr><tr><td>BP-SCH-018</td><td>Discipline et vie scolaire</td><td>Escalades relues ; sanctions aux rôles compétents</td></tr><tr><td>BP-SCH-019</td><td>Documents et attestations</td><td>Page OW-15</td></tr><tr><td>BP-SCH-020</td><td>Tarifs et frais scolaires</td><td>Grilles relues et validées selon les seuils</td></tr><tr><td>BP-SCH-021</td><td>Factures scolaires</td><td>Exercée en fonction finance ; jamais en usurpation familiale</td></tr><tr><td>BP-SCH-022</td><td>Paiements et encaissements</td><td>Encaissements de l’école ; séparation respectée</td></tr><tr><td>BP-SCH-023</td><td>Caisses</td><td>Ouvertures/clôtures relues ; écarts suivis en OW-13</td></tr><tr><td>BP-SCH-024</td><td>Dépenses</td><td>Validations selon seuils et délégations</td></tr><tr><td>BP-SCH-025</td><td>Budgets</td><td>Enveloppes relues ; écarts arbitrés</td></tr><tr><td>BP-SCH-026</td><td>Comptabilité générale</td><td>États arrêtés relus ; exports comptables habilités</td></tr><tr><td>BP-SCH-027</td><td>Gouvernance</td><td>Page OW-05 ; organigramme et nominations</td></tr><tr><td>BP-SCH-028</td><td>Approbations</td><td>Page OW-11</td></tr><tr><td>BP-SCH-029</td><td>Audit établissement</td><td>Page OW-19</td></tr><tr><td>BP-SCH-030</td><td>Délégations</td><td>Page OW-10</td></tr><tr><td>BP-SCH-031</td><td>Fonctionnalités (Modules actifs)</td><td>Page OW-03 ; lecture et demandes</td></tr><tr><td>BP-SCH-032</td><td>Membres</td><td>Page OW-08</td></tr><tr><td>BP-SCH-033</td><td>Organisation</td><td>Page OW-04</td></tr><tr><td>BP-SCH-034</td><td>Permissions et attribution des responsabilités</td><td>Page OW-09</td></tr><tr><td>BP-SCH-035</td><td>Privacy et confidentialité</td><td>Classifications relues ; habilitations sensibles</td></tr><tr><td>BP-SCH-036</td><td>Rôles de l’établissement</td><td>Catalogue lu ; attributions via OW-09</td></tr><tr><td>BP-SCH-037</td><td>Sécurité</td><td>Page OW-19 et paramètres OW-20</td></tr><tr><td>BP-SCH-038</td><td>Workflows de validation</td><td>Page OW-11 ; configuration des canaux</td></tr><tr><td>BP-SCH-039</td><td>Notes et bulletins</td><td>Publications relues ; saisie aux enseignants</td></tr><tr><td>BP-SCH-040</td><td>Devoirs</td><td>Suivi par les rôles pédagogiques</td></tr><tr><td>BP-SCH-041</td><td>Tableau de bord RH</td><td>Synthèse OW-07</td></tr><tr><td>BP-SCH-042</td><td>Carrière et évolutions</td><td>Dossiers RH ; habilitation requise</td></tr><tr><td>BP-SCH-043</td><td>Dossiers du personnel</td><td>Page OW-07</td></tr><tr><td>BP-SCH-044</td><td>Congés et absences RH</td><td>Validations selon les règles RH</td></tr><tr><td>BP-SCH-045</td><td>Paie du personnel</td><td>Habilitation paie distincte, même pour l’Owner</td></tr><tr><td>BP-SCH-046</td><td>Qualifications et diplômes</td><td>Pièces RH relues par échéance</td></tr><tr><td>BP-SCH-047</td><td>Recrutement</td><td>Page OW-06</td></tr><tr><td>BP-SCH-048</td><td>Logistique et équipements</td><td>Inventaire relu ; incidents suivis</td></tr><tr><td>BP-SCH-049</td><td>Activités parascolaires</td><td>Inscriptions et tarifs relus</td></tr><tr><td>BP-SCH-050</td><td>Cantine scolaire</td><td>Consommation et facturation relues</td></tr><tr><td>BP-SCH-051</td><td>Installations et salles</td><td>Capacités et réservations relues</td></tr><tr><td>BP-SCH-052</td><td>Infirmerie et santé scolaire</td><td>Habilitation santé distincte ; aucun accès nominatif par défaut</td></tr><tr><td>BP-SCH-053</td><td>Bibliothèque et CDI</td><td>Prêts et retards en volumes relus</td></tr><tr><td>BP-SCH-054</td><td>Transport scolaire</td><td>Lignes et affectations relues</td></tr><tr><td>BP-SCH-055</td><td>Import/Export Massar</td><td>Imports validés ; exports selon habilitation</td></tr><tr><td>BP-SCH-056</td><td>Identité visuelle (Branding)</td><td>Page OW-02</td></tr><tr><td>BP-SCH-057</td><td>Élèves</td><td>Registre relu ; dossiers nominatifs selon les fonctions exercées</td></tr><tr><td>BP-SCH-058</td><td>Tâches de l’établissement</td><td>Page OW-12</td></tr><tr><td>BP-SCH-059</td><td>Espace de travail (Workspace)</td><td>Tâches et missions des collaborateurs suivies</td></tr><tr><td>BP-SCH-060</td><td>Rentrée et passage d’année</td><td>Assistant OW-04 ; passage validé avec contrôles</td></tr></table></div>
+<h2>Règle de l’annexe</h2>
+<p>Si une fiche canonique BP-SCH et le présent point de vue divergent sur un comportement, la fiche canonique fait foi pour l’écran et le présent dossier est corrigé en conséquence ; la divergence est consignée au registre des contradictions du pilotage.</p></article>
+<footer><button id="prev">‹ Précédente</button><a href="#guide0">Retour au rôle</a><button id="next">Suivante ›</button></footer></main><script>
+const pages=[["Repères","Propriétaire d’établissement","guide0"],["Repères","Droits et décisions","guide1"],["Repères","Règles de lecture et de recette","guide2"],["Pages du propriétaire","01 · Mes rôles","OW-MES-ROLES"],["Pages du propriétaire","02 · Tableau de bord","OW-01"],["Pages du propriétaire","03 · Mon établissement","OW-02"],["Pages du propriétaire","04 · Modules et abonnement","OW-03"],["Pages du propriétaire","05 · Organisation scolaire","OW-04"],["Pages du propriétaire","06 · Organigramme et nominations","OW-05"],["Pages du propriétaire","07 · Recrutement","OW-06"],["Pages du propriétaire","08 · Personnel","OW-07"],["Pages du propriétaire","09 · Comptes utilisateurs","OW-08"],["Pages du propriétaire","10 · Rôles et autorisations","OW-09"],["Pages du propriétaire","11 · Délégations","OW-10"],["Pages du propriétaire","12 · Validations","OW-11"],["Pages du propriétaire","13 · Tâches et échéances","OW-12"],["Pages du propriétaire","14 · Pilotage financier","OW-13"],["Pages du propriétaire","15 · Pilotage pédagogique","OW-14"],["Pages du propriétaire","16 · Documents","OW-15"],["Pages du propriétaire","17 · Communication","OW-16"],["Pages du propriétaire","18 · Groupe scolaire","OW-17"],["Pages du propriétaire","19 · Rapports et statistiques","OW-18"],["Pages du propriétaire","20 · Historique et sécurité","OW-19"],["Pages du propriétaire","21 · Paramètres","OW-20"],["Pages du propriétaire","22 · Annexe — Les 60 écrans d’établissement et le point de vue Owner","OW-ANNEXE"]],q=x=>document.querySelector(x),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let active=0;const words=pages.map(([g,t,k])=>norm(g+' '+t+' '+q('#'+k).textContent));
+function menu(){let nav=q('nav'),last='';nav.replaceChildren();pages.forEach(([g,t,k],i)=>{if(!words[i].includes(norm(q('input').value.trim())))return;if(g!==last){let b=document.createElement('b');b.textContent=g;nav.append(b);last=g}let a=document.createElement('a');a.href='#'+k;a.textContent=t;if(i===active)a.className='active';a.onclick=()=>q('aside').classList.remove('open');nav.append(a)});if(!last)nav.textContent='Aucun résultat. Modifier la recherche.'}
+function show(){active=Math.max(0,pages.findIndex(x=>x[2]===location.hash.slice(1)));document.querySelectorAll('article').forEach((a,i)=>a.classList.toggle('on',i===active));q('#count').textContent=active<3?'R09 · Repères '+(active+1)+' / 3':'R09 · Écran '+(active-3+1)+' / 22';q('#prev').disabled=!active;q('#next').disabled=active===pages.length-1;menu();window.scrollTo(0,0);let a=q('nav a.active');if(a&&a.offsetParent){let p=q('aside'),y=a.getBoundingClientRect().top;if(y<120||y>innerHeight-60)p.scrollTop+=y-155}}
+q('input').oninput=menu;q('#prev').onclick=()=>location.hash=pages[active-1][2];q('#next').onclick=()=>location.hash=pages[active+1][2];q('#one').onclick=()=>{document.body.classList.remove('all');print()};q('#all').onclick=()=>{document.body.classList.add('all');print()};window.onafterprint=()=>document.body.classList.remove('all');q('#open').onclick=()=>q('aside').classList.toggle('open');window.onhashchange=show;show()
+</script></body></html>
