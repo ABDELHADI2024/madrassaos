@@ -11,7 +11,7 @@ try {
     const url = route.request().url();
     if (!url.startsWith(origin)) return route.abort();
     const name = url.slice(origin.length);
-    if (!/^[a-z_]+\.(html|js)$/.test(name)) return route.abort();
+    if (!/^[a-z_-]+\.(html|js)$/.test(name)) return route.abort();
     const body = await readFile(new URL('../../sms-pro-html/'+name,import.meta.url));
     return route.fulfill({body,contentType:name.endsWith('.js')?'application/javascript':'text/html; charset=utf-8'});
   });

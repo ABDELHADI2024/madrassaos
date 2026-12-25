@@ -139,7 +139,8 @@ export default async function TeacherPortalPage({
 
       <section className="rounded-xl border bg-white p-5 shadow-sm">
         <h2 className="mb-3 text-lg font-semibold text-slate-900">Mon emploi du temps personnel</h2>
-        {ctx.slots.length === 0 ? (
+        <Link className="text-sm text-teal-700 underline" href={`/portal/teacher/timetable?${qs}`}>Consulter et filtrer les séances</Link>
+        {ctx.timetableError ? <p role="alert">Chargement des séances impossible.</p> : !ctx.activeYear ? <p>Aucune année scolaire disponible.</p> : ctx.slots.length === 0 ? (
           <p className="text-sm text-slate-500">Aucun créneau planifié.</p>
         ) : (
           <div className="divide-y">

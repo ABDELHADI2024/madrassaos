@@ -1,6 +1,6 @@
 /**
  * DEV01 — Réconciliation statique des écarts DEV00 (01-Comparaison.csv / 03-Controle-lecture.sql)
- * contre le catalogue produit par les migrations locales (supabase/migrations, ordre lexical).
+ * contre le snapshot et le plan vérifié par défaut. Avec un dossier explicite, migrations seules.
  * Lecture seule : aucun SQL exécuté. Sortie : tableau des couples attendus avec présence
  * (table, colonne), première migration qui les introduit, et écart éventuel.
  * Usage : node scripts/dev01-reconcile-ecarts.mjs [dossierMigrations] [fichierControleSql]
@@ -11,14 +11,19 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const migDir = process.argv[2] ?? join(root, 'supabase', 'migrations');
-const controlPath = process.argv[3] ?? join(root, '..', 'DEV00-extrait', '03-Controle-lecture.sql');
+const controlPath = process.argv[3] ?? join(root, 'Suivi', '03-Controle-lecture.sql');
 
 const controlSql = readFileSync(controlPath, 'utf8');
 const attendus = [...controlSql.matchAll(/\('([a-z_]+)','([a-z_]+)'\)/g)].map((m) => [m[1], m[2]]);
 const uniq = [...new Map(attendus.map(([t, c]) => [`${t}.${c}`, [t, c]])).values()];
 console.error(`Couples attendus (DEV00) : ${uniq.length}`);
 
-const files = readdirSync(migDir).filter((f) => f.endsWith('.sql')).sort();
+if (!uniq.length) throw new Error('Contrôle vide ou format inconnu');
+const files = process.argv[2]
+  ? readdirSync(migDir).filter((f) => f.endsWith('.sql')).sort()
+  : ['../live-baseline/restore-dev-v2.sql',
+    ...readFileSync(join(root, 'supabase/baseline/verified-post-checkpoint.txt'), 'utf8')
+      .split(/\r?\n/).map(s => s.trim()).filter(Boolean)];
 const tables = new Map(); // table -> Map(col -> firstFile)
 const ensure = (t) => { if (!tables.has(t)) tables.set(t, new Map()); return tables.get(t); };
 const addCol = (t, c, f) => { const m = ensure(t); if (!m.has(c)) m.set(c, f); };
@@ -69,16 +74,16 @@ for (const file of files) {
 const rows = [];
 for (const [table, col] of uniq) {
   const cols = tables.get(table);
-  if (!cols) rows.push({ table, col, statut: 'RELATION ABSENTE (migrations locales)', source: '' });
+  if (!cols) rows.push({ table, col, statut: 'RELATION ABSENTE (sources SQL)', source: '' });
   else if (cols.has(col)) rows.push({ table, col, statut: 'PRESENT', source: cols.get(col) });
-  else rows.push({ table, col, statut: 'COLONNE ABSENTE (migrations locales)', source: '' });
+  else rows.push({ table, col, statut: 'COLONNE ABSENTE (sources SQL)', source: '' });
 }
 
 const absentRel = [...new Set(rows.filter((r) => r.statut.startsWith('RELATION')).map((r) => r.table))];
 const absentCol = rows.filter((r) => r.statut.startsWith('COLONNE'));
-console.log('relation,colonne,statut,premiere_migration_ou_vide');
+console.log('relation,colonne,statut,premiere_source_ou_vide');
 for (const r of rows) console.log(`${r.table},${r.col},${r.statut},${r.source}`);
-console.error(`\nRelations absentes des migrations locales : ${absentRel.length} (${absentRel.join(', ') || 'aucune'})`);
-console.error(`Colonnes absentes des migrations locales : ${absentCol.length}`);
+console.error(`\nRelations absentes des sources SQL : ${absentRel.length} (${absentRel.join(', ') || 'aucune'})`);
+console.error(`Colonnes absentes des sources SQL : ${absentCol.length}`);
 for (const r of absentCol) console.error(`  ${r.table}.${r.col}`);
 console.error(`Répartition : ${rows.filter((r) => r.statut === 'PRESENT').length} PRESENT / ${rows.length} couples`);

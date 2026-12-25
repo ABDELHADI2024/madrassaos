@@ -232,7 +232,7 @@ jobs:
             # fixtures.sql; each psql invocation is a distinct session, so the
             # fixtures (temp table + helpers) must be loaded in the same
             # session as every test file.
-            cat /tmp/sec_ids.psql "$WS/supabase/tests/sec_eleve_functional/fixtures.sql" "$WS/$file" | psql "$DSN" "${COMMON[@]}" -f -
+            cat /tmp/sec_ids.psql "$WS/supabase/tests/sec_eleve_functional/fixtures.sql" "$WS/$file" | psql "$DSN" "${COMMON[@]}" --single-transaction -f -
           done
           # 04_actor_profiles defines its own pg_temp helpers and only needs
           # the id variables (the sec_bootstrap_ids SELECT grant persists).
