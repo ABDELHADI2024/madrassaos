@@ -7,10 +7,10 @@ export const dynamic = 'force-dynamic';
 export default async function ParentBulletinsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ student?: string }>;
+  searchParams: Promise<{ school?: string; student?: string }>;
 }) {
   const q = await searchParams;
-  const ctx = await getParentPortalContext(q.student);
+  const ctx = await getParentPortalContext(q.student, q.school);
   if (!ctx.selectedChild) {
     return (
       <main className="mx-auto max-w-4xl p-6">
@@ -55,3 +55,6 @@ export default async function ParentBulletinsPage({
     </main>
   );
 }
+
+
+

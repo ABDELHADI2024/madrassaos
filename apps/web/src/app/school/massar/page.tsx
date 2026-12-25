@@ -20,3 +20,6 @@ export default async function MassarPage({searchParams}:{searchParams:Promise<{s
  {selected&&canWrite&&selected.status!=='closed'&&<Card><CardHeader><CardTitle>Import CSV strict</CardTitle></CardHeader><CardContent className="space-y-3"><p>Colonnes : massarCode, firstName, lastName, classCode (nom exact de la classe). Maximum 1000 lignes, 750 Ko. Les identités existantes sont refusées. Aucun rattachement familial automatique.</p><form action={importMassar} className="space-y-3"><input type="hidden" name="school" value={school.id}/><input type="hidden" name="year" value={selected.id}/><input type="file" name="file" accept=".csv" required/><label className="block"><input type="checkbox" required/> Je confirme la création des élèves et inscriptions.</label><Button type="submit">Importer</Button></form></CardContent></Card>}
  <Card><CardHeader><CardTitle>Derniers lots</CardTitle></CardHeader><CardContent>{batches.error?<p role="alert">Historique indisponible.</p>:(batches.data??[]).map(b=><p key={b.id}>{b.created_at} · {b.status} · {b.valid_rows}/{b.total_rows}</p>)}</CardContent></Card></div>;
 }
+
+
+

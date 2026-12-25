@@ -17,29 +17,26 @@ export async function userRequiresAal2(
   supabase: SupabaseClient<any, any, any>,
   userId: string,
 ): Promise<boolean> {
-  const { data: isAdmin } = await supabase.rpc('is_platform_admin');
-  if (isAdmin === true) return true;
+  // DEV01 : autorité plateforme unique = RPC is_platform_admin() (même source que
+  // middleware/session-view). La requête directe redondante sur platform_admins est retirée.
+  const { data: isAdmin, error: adminError } = await supabase.rpc('is_platform_admin');
+  if (adminError || isAdmin !== false) return true;
 
-  const { data: platformAdmin } = await supabase
-    .from('platform_admins')
-    .select('user_id')
-    .eq('user_id', userId)
-    .maybeSingle();
-  if (platformAdmin) return true;
-
-  const { data: memberships } = await supabase
+  const { data: memberships, error: membershipError } = await supabase
     .from('memberships')
     .select('role_id')
     .eq('user_id', userId)
     .eq('status', 'active');
-  if (!memberships?.length) return false;
+  if (membershipError || !memberships) return true;
+  if (!memberships.length) return false;
 
   const roleIds = memberships.map((m: { role_id: string }) => m.role_id);
-  const { data: roles } = await supabase
+  const { data: roles, error: roleError } = await supabase
     .from('school_roles')
     .select('id, is_sensitive')
     .in('id', roleIds);
-  return (roles || []).some((r: { is_sensitive: boolean }) => r.is_sensitive);
+  if (roleError || !roles || roles.length !== new Set(roleIds).size) return true;
+  return roles.some((r: { is_sensitive: boolean }) => r.is_sensitive);
 }
 
 export async function needsMfaChallenge(
@@ -47,7 +44,8 @@ export async function needsMfaChallenge(
   userId: string,
 ): Promise<boolean> {
   const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-  if (!assurance || assurance.currentLevel === 'aal2') return false;
+  if (!assurance?.currentLevel) return true;
+  if (assurance.currentLevel === 'aal2') return false;
   if (assurance.nextLevel === 'aal2') return true;
   return userRequiresAal2(supabase, userId);
 }

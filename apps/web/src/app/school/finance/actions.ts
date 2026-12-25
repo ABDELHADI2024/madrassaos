@@ -2,6 +2,7 @@
 import { startCircuitInstance } from '@/lib/workflows';
 
 import { requireSchoolPermission } from '@/lib/rbac';
+import { requireSchoolContext } from '@/lib/school-context';
 import { parseMadToCents } from '@sms-pro/domain';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
@@ -599,4 +600,44 @@ export async function payExpense(formData: FormData) {
   revalidatePath('/school/finance/cash');
   revalidatePath('/school/finance');
   redirectWithParams('/school/finance/expenses', school_id, academic_year_id, error ? { error: error.message } : { saved: '1' });
+}
+
+/**
+ * DEV02 — Demande personnelle de dépense (ex. R21 staff) : aucun droit finance
+ * global requis ; le RPC sms_create_personal_school_expense impose une
+ * affiliation active (ou propriété) et force requested_by = utilisateur.
+ * Le demandeur ne voit ensuite que ses propres demandes (page /expenses/personal).
+ */
+export async function createPersonalExpense(formData: FormData) {
+  const school_id = field(formData, 'school_id');
+  const academic_year_id = field(formData, 'academic_year_id');
+  const { db, school } = await requireSchoolContext(school_id, academic_year_id || undefined, 'mutation');
+  if (!school) throw new Error('Explicit authorized school required');
+  assertModuleM05(school.enabled_modules);
+
+  let amount_cents = 0;
+  try {
+    amount_cents = parseMadToCents(field(formData, 'amount_mad'));
+  } catch {
+    redirectWithParams('/school/finance/expenses/personal', school_id, academic_year_id, { error: 'Montant MAD invalide' });
+  }
+
+  const label = field(formData, 'label');
+  const category = field(formData, 'category');
+  if (amount_cents <= 0 || label.length < 2 || category.length < 2) {
+    redirectWithParams('/school/finance/expenses/personal', school_id, academic_year_id, {
+      error: 'Catégorie, libellé et montant positif requis',
+    });
+  }
+
+  const { error } = await db.rpc('sms_create_personal_school_expense', {
+    p_school_id: school_id,
+    p_academic_year_id: academic_year_id || null,
+    p_category: category,
+    p_label: label,
+    p_amount_cents: amount_cents,
+  });
+
+  revalidatePath('/school/finance/expenses/personal');
+  redirectWithParams('/school/finance/expenses/personal', school_id, academic_year_id, error ? { error: error.message } : { saved: '1' });
 }

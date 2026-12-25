@@ -1,0 +1,7 @@
+import { PortalView, type PortalSearch } from '../../portal-view';
+
+export const dynamic = 'force-dynamic';
+
+export default async function Page({searchParams}: {searchParams: Promise<PortalSearch>}) {
+  return PortalView({role: 'parent', view: 'calendar', query: await searchParams});
+}

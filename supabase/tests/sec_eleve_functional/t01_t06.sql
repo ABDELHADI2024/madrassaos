@@ -12,3 +12,18 @@ SELECT pg_temp.expect_denied('T05', $$UPDATE public.homework_submissions SET sta
 SELECT pg_temp.expect_denied('T06 feedback', $$UPDATE public.homework_submissions SET teacher_feedback='Forbidden' WHERE id=pg_temp.f('submission')$$);
 SELECT pg_temp.expect_denied('T06 grader', $$UPDATE public.homework_submissions SET graded_by=pg_temp.f('teacher'),graded_at=now() WHERE id=pg_temp.f('submission')$$);
 RESET ROLE;
+
+-- La même session perd le droit de modifier son devoir après retrait.
+SAVEPOINT retrait_inscription;
+SET ROLE authenticated;
+SELECT pg_temp.actor('student_user');
+SELECT pg_temp.expect_one('T06 avant retrait', $$UPDATE public.homework_submissions SET content='Avant retrait' WHERE id=pg_temp.f('submission')$$);
+RESET ROLE;
+SELECT pg_temp.expect_one('T06 retrait', $$UPDATE public.enrollments SET status='withdrawn'
+ WHERE student_id=pg_temp.f('student') AND school_id=pg_temp.f('school')
+ AND academic_year_id=pg_temp.f('year') AND class_id=pg_temp.f('class')$$);
+SET ROLE authenticated;
+SELECT pg_temp.expect_denied('T06 après retrait', $$UPDATE public.homework_submissions SET content='Après retrait' WHERE id=pg_temp.f('submission')$$,true);
+RESET ROLE;
+ROLLBACK TO SAVEPOINT retrait_inscription;
+RELEASE SAVEPOINT retrait_inscription;

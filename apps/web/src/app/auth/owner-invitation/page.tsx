@@ -22,3 +22,6 @@ export default async function OwnerInvitationPage({
   const qs = target.toString();
   redirect(qs ? `/auth/accept-invitation?${qs}` : '/auth/accept-invitation');
 }
+
+
+

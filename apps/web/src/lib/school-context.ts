@@ -32,17 +32,15 @@ export async function requireSchoolContext(selectedSchoolId?: string, selectedYe
   const { data: { user } } = await db.auth.getUser();
   if (!user) redirect('/auth/login');
 
-  const [{ data: schools }, { data: platformAdmin }, { data: profile }] = await Promise.all([
+  // DEV01 (DEV00 §écarts) : autorité plateforme unique = RPC is_platform_admin()
+  // (même source que middleware/session-view/group-context). Un champ de profil
+  // (profiles.role) ne confère jamais un privilège à lui seul.
+  const [{ data: schools }, { data: isPlatformAdminRpc }, { data: profile }] = await Promise.all([
     db
       .from('schools')
       .select('id, name, commercial_name, official_name, code, slug, owner_user_id, status, enabled_modules, primary_color, secondary_color, opening_review_required')
       .order('name'),
-    db
-      .from('platform_admins')
-      .select('role_code, is_active')
-      .eq('user_id', user.id)
-      .eq('is_active', true)
-      .maybeSingle(),
+    db.rpc('is_platform_admin'),
     db
       .from('profiles')
       .select('id, email, full_name, role, preferred_locale')
@@ -54,8 +52,8 @@ export async function requireSchoolContext(selectedSchoolId?: string, selectedYe
   const school = selectedSchoolId
     ? schoolList.find((s) => s.id === selectedSchoolId) ?? null
     : mode === 'read' ? schoolList[0] ?? null : null;
-  if (mode === 'mutation' && !school) throw new Error('Explicit authorized school required');
   if (selectedSchoolId && !school) throw new Error('School unavailable or unauthorized');
+  if (mode === 'mutation' && !school) throw new Error('Explicit authorized school required');
 
   let years: AcademicYearSummary[] = [];
   if (school) {
@@ -75,7 +73,7 @@ export async function requireSchoolContext(selectedSchoolId?: string, selectedYe
     years[0] ??
     null;
 
-  const isPlatformAdmin = Boolean(platformAdmin) || profile?.role === 'super_admin';
+  const isPlatformAdmin = isPlatformAdminRpc === true;
   const isOwner = Boolean(school && (school.owner_user_id === user.id || isPlatformAdmin));
 
   return {

@@ -7,6 +7,7 @@ import {
   deriveInvoiceStatus,
   parseMadToCents,
   splitInstallmentsCents,
+  evaluateExpenseApprovalMandate,
   validateExpenseTransition,
   validateSchoolPayment,
 } from './finance';
@@ -114,5 +115,21 @@ describe('LOT-08 Finance Domain', () => {
     expect(validateExpenseTransition('approved', 'paid', 'u1', 'u3')).toEqual({
       valid: true,
     });
+  });
+
+  it('enforces the Ahmed mandate cap: strictly below 10 000 MAD for third-party expenses (DEV02)', () => {
+    const cap = 1_000_000; // 10 000 MAD en centimes, plafond exclusif
+    const base = { requestedBy: 'r21-user', approverId: 'ahmed-director', mandateLimitCents: cap, hasDirectFinanceRole: false };
+    expect(evaluateExpenseApprovalMandate({ ...base, amountCents: 999_900 })).toEqual({ allowed: true }); // 9 999 MAD
+    expect(evaluateExpenseApprovalMandate({ ...base, amountCents: 1_000_000 })).toEqual({ allowed: false, reason: 'AMOUNT_EXCEEDS_MANDATE_LIMIT' }); // 10 000 MAD → titulaire
+    expect(evaluateExpenseApprovalMandate({ ...base, amountCents: 1_000_100 })).toEqual({ allowed: false, reason: 'AMOUNT_EXCEEDS_MANDATE_LIMIT' }); // 10 001 MAD
+    // Détenteur direct du rôle finance : le plafond de délégation ne s'applique pas.
+    expect(evaluateExpenseApprovalMandate({ ...base, amountCents: 1_000_100, hasDirectFinanceRole: true })).toEqual({ allowed: true });
+    // Sans plafond de délégation : pas de limite de montant.
+    expect(evaluateExpenseApprovalMandate({ ...base, amountCents: 5_000_000, mandateLimitCents: null })).toEqual({ allowed: true });
+    // Auto-approbation interdite même sous le plafond (demandeur = approbateur, autre fonction incluse).
+    expect(evaluateExpenseApprovalMandate({ ...base, amountCents: 100, requestedBy: 'ahmed-director' })).toEqual({ allowed: false, reason: 'SELF_APPROVAL_FORBIDDEN' });
+    // Dépense déjà traitée : refus.
+    expect(evaluateExpenseApprovalMandate({ ...base, amountCents: 100, currentStatus: 'approved' })).toEqual({ allowed: false, reason: 'EXPENSE_NOT_PENDING' });
   });
 });

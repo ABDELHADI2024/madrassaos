@@ -31,6 +31,9 @@ END $$;
 -- 1. Acteurs (auth.users + profiles) ----------------------------------------
 CREATE TABLE IF NOT EXISTS sec_bootstrap_ids (key text PRIMARY KEY, id uuid NOT NULL);
 DELETE FROM sec_bootstrap_ids;
+ALTER TABLE public.sec_bootstrap_ids ENABLE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS fixture_keys ON public.sec_bootstrap_ids;
+CREATE POLICY fixture_keys ON public.sec_bootstrap_ids FOR SELECT TO authenticated,anon USING (true);
 
 INSERT INTO auth.users (id, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 SELECT gen_random_uuid(), u.key || '@sec-test.local', 'x', now(), now(), now()
@@ -71,6 +74,11 @@ INSERT INTO public.schools (id, name, commercial_name, code, slug, status, is_ac
 SELECT gen_random_uuid(), 'Synthetic School A', 'École Test A', 'SYNA', lower('SYNA'), 'draft'::school_status, FALSE
 UNION ALL
 SELECT gen_random_uuid(), 'Synthetic School B', 'École Test B', 'SYNB', lower('SYNB'), 'draft'::school_status, FALSE;
+-- Synthetic approved schools for the isolated access tests only.
+DO $fixture$ BEGIN IF to_regclass('public.school_opening_requests') IS NOT NULL THEN
+ INSERT INTO public.school_opening_requests(school_id,version,status,families_open)
+ SELECT id,1,'approved',true FROM public.schools WHERE code IN ('SYNA','SYNB');
+END IF; END $fixture$;
 
 INSERT INTO public.saas_plans (id, code, name, price_cents, is_trial_plan)
 VALUES ('00000000-0000-4000-8000-00000000a001', 'SEC_TEST_TRIAL', 'Trial test', 0, TRUE)

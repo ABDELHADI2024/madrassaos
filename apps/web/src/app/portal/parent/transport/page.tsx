@@ -4,9 +4,9 @@ import { getParentPortalContext } from '../lib';
 export const dynamic = 'force-dynamic';
 
 /** SF003-L12 : transport scolaire de l'enfant (circuit configuré, lecture famille). */
-export default async function ParentTransportPage({ searchParams }: { searchParams: Promise<{ student?: string }> }) {
+export default async function ParentTransportPage({ searchParams }: { searchParams: Promise<{ school?: string; student?: string }> }) {
   const q = await searchParams;
-  const ctx = await getParentPortalContext(q.student);
+  const ctx = await getParentPortalContext(q.student, q.school);
   if (!ctx.selectedChild) return <main className="mx-auto max-w-4xl p-6"><div className="rounded-xl border bg-white p-8"><h1 className="text-xl font-bold">Transport scolaire</h1><p className="mt-2 text-sm text-slate-500">Aucun enfant rattaché à votre compte.</p></div></main>;
   const child = ctx.selectedChild;
   const { data: enrollments } = await ctx.db
@@ -29,3 +29,6 @@ export default async function ParentTransportPage({ searchParams }: { searchPara
     </main>
   );
 }
+
+
+

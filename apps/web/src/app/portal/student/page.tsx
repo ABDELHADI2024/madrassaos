@@ -1,3 +1,4 @@
+import { PortalNav } from '../portal-view';
 import { requireSchoolContext } from '@/lib/school-context';
 import { canStudentViewGrade } from '@sms-pro/domain';
 import Link from 'next/link';
@@ -17,6 +18,7 @@ export default async function StudentPortalPage({
     .from('students')
     .select('id, school_id, first_name, last_name, student_number, class_id')
     .eq('user_id', ctx.user.id)
+    .eq('is_active', true)
     .eq('school_id', ctx.school.id)
     .maybeSingle() : { data: null, error: null };
 
@@ -35,11 +37,11 @@ export default async function StudentPortalPage({
     .eq('school_id', student.school_id)
     .eq('student_id', student.id)
     .in('status', ['enrolled', 'active'])
-    .order('created_at', { ascending: false })
+    .order('enrolled_at', { ascending: false })
     .limit(1);
 
   const activeEnrollment = enrollments?.[0] ?? null;
-  const activeClassId = activeEnrollment?.class_id ?? student.class_id ?? null;
+  const activeClassId = activeEnrollment?.class_id ?? null;
   const activeYearId = activeEnrollment?.academic_year_id ?? ctx.activeYear?.id ?? null;
   const enrolledClassRaw = activeEnrollment?.classes as unknown as { name: string } | { name: string }[] | null;
   const activeClassName = Array.isArray(enrolledClassRaw) ? enrolledClassRaw[0]?.name : enrolledClassRaw?.name;
@@ -52,6 +54,7 @@ export default async function StudentPortalPage({
             .select('id, title, instructions, due_at, is_published, subjects(name)')
             .eq('school_id', student.school_id)
             .eq('class_id', activeClassId)
+            .eq('academic_year_id', activeEnrollment!.academic_year_id)
             .eq('is_published', true)
             .order('due_at', { ascending: false })
             .limit(15)
@@ -92,6 +95,7 @@ export default async function StudentPortalPage({
 
   return (
     <div className="mx-auto max-w-6xl space-y-6 p-4 md:p-6">
+      <PortalNav role="student" id={student.school_id}/>
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <p className="text-sm font-semibold text-[#087F78]">MadrassaOS · Portail Élève (COM-SPO)</p>
@@ -123,7 +127,7 @@ export default async function StudentPortalPage({
 
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="space-y-3 rounded-xl border border-[#DCE4ED] bg-white p-5">
-          <h2 className="font-semibold text-[#10243A]">Devoirs publiés ({(homeworks ?? []).length})</h2>
+          <h2 id="homework" className="font-semibold text-[#10243A]">Devoirs publiés ({(homeworks ?? []).length})</h2>
           {(homeworks ?? []).map((h) => {
             const sub = submissionMap.get(h.id);
             const subjRaw = h.subjects as unknown as { name: string } | { name: string }[] | null;
@@ -163,7 +167,7 @@ export default async function StudentPortalPage({
 
         <section className="space-y-4">
           <div className="space-y-2 rounded-xl border border-[#DCE4ED] bg-white p-5">
-            <h2 className="font-semibold text-[#10243A]">Résultats publiés ({publishedGrades.length})</h2>
+            <h2 id="grades" className="font-semibold text-[#10243A]">Résultats publiés ({publishedGrades.length})</h2>
             {publishedGrades.length === 0 && <p className="text-sm text-slate-400">Aucune note publiée.</p>}
             {publishedGrades.map((g) => {
               const ev = Array.isArray(g.evaluations) ? g.evaluations[0] : g.evaluations;
@@ -186,7 +190,7 @@ export default async function StudentPortalPage({
           </div>
 
           <div className="space-y-2 rounded-xl border border-[#DCE4ED] bg-white p-5">
-            <h2 className="font-semibold text-[#10243A]">Mon Assiduité ({attendance?.length ?? 0})</h2>
+            <h2 id="attendance" className="font-semibold text-[#10243A]">Mon Assiduité ({attendance?.length ?? 0})</h2>
             {(attendance ?? []).length === 0 && <p className="text-sm text-slate-400">Aucun relevé.</p>}
             {(attendance ?? []).map((a) => (
               <div key={a.id} className="flex justify-between border-b border-slate-100 py-1.5 text-sm">
@@ -200,7 +204,7 @@ export default async function StudentPortalPage({
           </div>
 
           <div className="space-y-3 rounded-xl border border-[#DCE4ED] bg-white p-5">
-            <h2 className="font-semibold text-[#10243A]">Mes Demandes (COM-SPO-04)</h2>
+            <h2 id="requests" className="font-semibold text-[#10243A]">Mes Demandes (COM-SPO-04)</h2>
             <form action={createStudentRequest} className="grid gap-2 text-sm">
               <input type="hidden" name="school_id" value={student.school_id} />
               {activeYearId && <input type="hidden" name="academic_year_id" value={activeYearId} />}
@@ -232,3 +236,6 @@ export default async function StudentPortalPage({
     </div>
   );
 }
+
+
+

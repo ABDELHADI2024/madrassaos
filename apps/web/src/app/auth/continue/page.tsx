@@ -1,3 +1,4 @@
+import { sessionDestination } from '@/lib/session-destination';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { ShieldAlert, LogOut } from 'lucide-react';
@@ -21,9 +22,8 @@ export default async function ContinuePage() {
       redirect('/auth/mfa');
     }
   }
-  if (session.code === 'platform') redirect('/platform');
-  if (['teacher', 'parent', 'student'].includes(session.code)) redirect('/portal/' + session.code);
-  if (session.code.startsWith('group_')) redirect('/group');
+  const destination = sessionDestination(session);
+  if (destination) redirect(destination);
 
   if (session.code === 'unknown') {
     const db = await createSupabaseServerClient();
@@ -85,5 +85,8 @@ export default async function ContinuePage() {
     );
   }
 
-  redirect(session.landingRoute ?? '/school/dashboard');
+  redirect('/school/dashboard');
 }
+
+
+

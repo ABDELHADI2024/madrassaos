@@ -1,3 +1,4 @@
+import { PortalNav } from '../portal-view';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { canStudentViewGrade, computeParentFinanceSummary } from '@sms-pro/domain';
@@ -13,12 +14,12 @@ const DAY_NAMES = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 
 export default async function ParentPortalPage({
   searchParams,
 }: {
-  searchParams: Promise<{ student?: string; saved?: string; error?: string }>;
+  searchParams: Promise<{ school?: string; student?: string; saved?: string; error?: string }>;
 }) {
   const q = await searchParams;
-  const ctx = await getParentPortalContext(q.student);
+  const ctx = await getParentPortalContext(q.student, q.school);
 
-  if (!ctx.selectedChild) {
+  if (ctx.unauthorizedRequest || !ctx.selectedChild) {
     return (
       <main className="mx-auto max-w-4xl p-6">
         <div className="rounded-xl border border-[#DCE4ED] bg-white p-8">
@@ -39,11 +40,11 @@ export default async function ParentPortalPage({
     .eq('school_id', child.school_id)
     .eq('student_id', child.id)
     .in('status', ['enrolled', 'active'])
-    .order('created_at', { ascending: false })
+    .order('enrolled_at', { ascending: false })
     .limit(1)
     .maybeSingle();
 
-  const activeClassId = enrollment?.class_id ?? child.class_id;
+  const activeClassId = enrollment?.class_id ?? null;
   const classRaw = enrollment?.classes as unknown as { name: string } | { name: string }[] | null;
   const activeClassName = Array.isArray(classRaw) ? classRaw[0]?.name : classRaw?.name;
 
@@ -70,6 +71,7 @@ export default async function ParentPortalPage({
           .select('id, title, instructions, due_at, subjects(name)')
           .eq('school_id', child.school_id)
           .eq('class_id', activeClassId)
+          .eq('academic_year_id', enrollment!.academic_year_id)
           .eq('is_published', true)
           .order('due_at', { ascending: false })
           .limit(10)
@@ -80,6 +82,7 @@ export default async function ParentPortalPage({
           .select('id, day_of_week, start_time, end_time, subjects(name), rooms(name)')
           .eq('school_id', child.school_id)
           .eq('class_id', activeClassId)
+          .eq('academic_year_id', enrollment!.academic_year_id)
           .order('day_of_week', { ascending: true })
           .order('start_time', { ascending: true })
           .limit(30)
@@ -150,6 +153,7 @@ export default async function ParentPortalPage({
 
   return (
     <main className="mx-auto max-w-6xl space-y-6 p-4 md:p-6">
+      <PortalNav role="parent" id={child.id}/>
       <header className="space-y-2">
         <p className="text-sm font-semibold text-[#087F78]">MadrassaOS · Portail Parents &amp; Familles (M14)</p>
         <h1 className="text-2xl font-bold text-slate-900">
@@ -222,7 +226,7 @@ export default async function ParentPortalPage({
       {/* Pédagogie : Notes publiées, Devoirs, Emploi du temps */}
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="space-y-2 rounded-xl border bg-white p-5">
-          <h2 className="font-semibold text-slate-900">Résultats publiés ({publishedGrades.length})</h2>
+          <h2 id="grades" className="font-semibold text-slate-900">Résultats publiés ({publishedGrades.length})</h2>
           {publishedGrades.length === 0 && <p className="text-sm text-slate-400">Aucune note publiée.</p>}
           {publishedGrades.map((g) => {
             const ev = Array.isArray(g.evaluations) ? g.evaluations[0] : g.evaluations;
@@ -243,7 +247,7 @@ export default async function ParentPortalPage({
         </section>
 
         <section className="space-y-2 rounded-xl border bg-white p-5">
-          <h2 className="font-semibold text-slate-900">Devoirs publiés ({(homeworks ?? []).length})</h2>
+          <h2 id="homework" className="font-semibold text-slate-900">Devoirs publiés ({(homeworks ?? []).length})</h2>
           {(homeworks ?? []).length === 0 && <p className="text-sm text-slate-400">Aucun devoir en cours.</p>}
           {(homeworks ?? []).map((h) => {
             const subjRaw = h.subjects as unknown as { name: string } | { name: string }[] | null;
@@ -264,7 +268,7 @@ export default async function ParentPortalPage({
       {/* Emploi du temps & Assiduité + Justificatif */}
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="space-y-2 rounded-xl border bg-white p-5">
-          <h2 className="font-semibold text-slate-900">Emploi du temps ({(timetable ?? []).length})</h2>
+          <h2 id="timetable" className="font-semibold text-slate-900">Emploi du temps ({(timetable ?? []).length})</h2>
           {(timetable ?? []).length === 0 && <p className="text-sm text-slate-400">Aucun créneau publié.</p>}
           {(timetable ?? []).map((s) => {
             const subj = Array.isArray(s.subjects) ? s.subjects[0] : s.subjects;
@@ -284,7 +288,7 @@ export default async function ParentPortalPage({
         </section>
 
         <section className="space-y-3 rounded-xl border bg-white p-5">
-          <h2 className="font-semibold text-slate-900">Assiduité &amp; Justificatifs</h2>
+          <h2 id="attendance" className="font-semibold text-slate-900">Assiduité &amp; Justificatifs</h2>
           {(attendance ?? []).length === 0 && <p className="text-sm text-slate-400">Aucun relevé.</p>}
           {(attendance ?? []).slice(0, 8).map((a) => (
             <div key={a.id} className="flex justify-between border-b border-slate-100 py-1 text-sm">
@@ -336,7 +340,7 @@ export default async function ParentPortalPage({
       {/* Finance détaillée (Factures & Reçus) */}
       <section className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-2 rounded-xl border bg-white p-5">
-          <h2 className="font-semibold text-slate-900">Factures ({(invoices ?? []).length})</h2>
+          <h2 id="finance" className="font-semibold text-slate-900">Factures ({(invoices ?? []).length})</h2>
           {(invoices ?? []).length === 0 && <p className="text-sm text-slate-400">Aucune facture.</p>}
           {(invoices ?? []).map((inv) => {
             const net = Math.max(0, (inv.total_cents ?? 0) - (inv.credit_cents ?? 0));
@@ -373,7 +377,7 @@ export default async function ParentPortalPage({
       {/* Autorisations & Messagerie parent-école */}
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="space-y-3 rounded-xl border bg-white p-5">
-          <h2 className="font-semibold text-slate-900">Autorisations parentales ({(authorizations ?? []).length})</h2>
+          <h2 id="authorizations" className="font-semibold text-slate-900">Autorisations parentales ({(authorizations ?? []).length})</h2>
           <form action={submitAuthorizationRequest} className="grid gap-2 text-xs">
             <input type="hidden" name="school_id" value={child.school_id} />
             <input type="hidden" name="student_id" value={child.id} />
@@ -397,7 +401,7 @@ export default async function ParentPortalPage({
         </section>
 
         <section className="space-y-3 rounded-xl border bg-white p-5">
-          <h2 className="font-semibold text-slate-900">Messagerie avec l&apos;établissement</h2>
+          <h2 id="messages" className="font-semibold text-slate-900">Messagerie avec l&apos;établissement</h2>
           <form action={sendParentMessage} className="grid gap-2 text-xs">
             <input type="hidden" name="school_id" value={child.school_id} />
             <input type="hidden" name="student_id" value={child.id} />
@@ -418,3 +422,6 @@ export default async function ParentPortalPage({
     </main>
   );
 }
+
+
+

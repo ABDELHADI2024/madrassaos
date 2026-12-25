@@ -35,3 +35,6 @@ export default async function ExamsPage({searchParams}:{searchParams:Promise<{sc
  <Card><CardHeader><CardTitle>Placements enregistrés</CardTitle></CardHeader><CardContent>{(seating.data??[]).map(x=><p key={x.id}>{x.exam_id} · {x.room_id} · {x.assigned}/{x.capacity} · {x.status}</p>)}</CardContent></Card>
  <p>Les convocations générées sont des brouillons non envoyés. Anonymat, diffusion et procès-verbaux restent à compléter.</p></div>;
 }
+
+
+

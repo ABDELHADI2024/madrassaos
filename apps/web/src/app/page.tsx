@@ -12,12 +12,16 @@ export default async function Home({
   searchParams: Promise<{ prospect_saved?: string; prospect_error?: string }>;
 }) {
   const q = await searchParams;
-  const db = await createSupabaseServerClient();
-  const { data: plans, error: plansError } = await db
-    .from('saas_plans')
-    .select('id, code, name, price_cents, billing_cycle_months, included_modules, max_students, is_trial_plan')
-    .eq('is_active', true)
-    .order('price_cents');
+  // DEV01 : base indisponible/non configurée → page publique dégradée
+  // (plansError géré ci-dessous), jamais de 500 ni de repli silencieux.
+  const supabaseConfigured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+  const { data: plans, error: plansError } = supabaseConfigured
+    ? await (await createSupabaseServerClient())
+        .from('saas_plans')
+        .select('id, code, name, price_cents, billing_cycle_months, included_modules, max_students, is_trial_plan')
+        .eq('is_active', true)
+        .order('price_cents')
+    : { data: null, error: { message: 'SUPABASE_NOT_CONFIGURED' } as never };
 
   return (
     <main className="mx-auto max-w-7xl space-y-16 py-4 px-4 sm:px-6">
@@ -194,3 +198,6 @@ export default async function Home({
     </main>
   );
 }
+
+
+
