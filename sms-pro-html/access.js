@@ -11,14 +11,20 @@
         for (const row of assignments) {
           if (row.role_code !== code || row.status !== 'active') continue;
           if (scope && row[scope]?.status !== 'active') continue;
-          result.push({code, schoolId:row.school_id, groupId:row.organization_id});
+          result.push({code, schoolId:row.school_id, groupId:row.organization_id, label:scope ? row[scope].name : null});
         }
       }
     }
     return result;
   }
+  const key = r => JSON.stringify([r.code,r.schoolId||null,r.groupId||null]);
+  function choose(roles, saved, page, aliases=[]) {
+    const candidates = roles.filter(r=>r.code===page || aliases.includes(r.code));
+    const list = candidates.length ? candidates : roles;
+    return list.find(r=>key(r)===saved) || list[0];
+  }
   if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {destinations,platform,group,school};
+    module.exports = {destinations,platform,group,school,choose,key};
     return;
   }
   const el = id => document.getElementById(id);
@@ -37,8 +43,8 @@
       .eq('user_id',id).eq('status','active').order('id'));
     return destinations(await Promise.all([
       get('platform_memberships',''),
-      get('group_memberships',',organization_id,organizations!inner(status)'),
-      get('school_memberships',',school_id,schools!inner(status)')
+      get('group_memberships',',organization_id,organizations!inner(status,name)'),
+      get('school_memberships',',school_id,schools!inner(status,name)')
     ]));
   }
   async function route() {
@@ -71,11 +77,49 @@
       ['classes',['owner','director','pedagogic_director']],['students',['owner','director','admissions','school_admin']],
       ['modules',['super_admin','owner']],['settings',['owner','school_admin']],['pilotage',['owner','director']],
       ['logistics',['owner','director','transport_manager','canteen_manager']],['documents',['owner','director','secretary']]]);
-    const allowed = roles.find(r=>r.code===page || aliases.get(page)?.includes(r.code));
-    if (!allowed) return location.replace(roles[0].code+'.html');
+    const preference = 'sms.assignment.'+user.id;
+    const options = aliases.get(page) || [];
+    const allowed = choose(roles,sessionStorage.getItem(preference),page,options);
+    if (allowed.code!==page && !options.includes(allowed.code)) return location.replace(allowed.code+'.html');
+    sessionStorage.setItem(preference,key(allowed));
     window.SMS.schoolId = allowed.schoolId || null;
+    window.SMS.organizationId = allowed.groupId || null;
     if (page === 'super_admin') await window.initApp();
     el('pending').remove();
+    if (roles.length>1) {
+      const picker = document.createElement('select');
+      picker.setAttribute('aria-label','Mes rôles');
+      picker.style.cssText='position:fixed;bottom:8px;left:8px;max-width:46vw;z-index:9999;background:white;color:#10243a;padding:8px;border:1px solid #dce4ed;border-radius:8px';
+      roles.forEach((role,i)=>{
+        const name = role.code.replaceAll('_',' ');
+        picker.add(new Option(name+' · '+(role.label || (i+1)),key(role),false,key(role)===key(allowed)));
+      });
+      picker.onchange = () => {
+        const target = roles.find(r=>key(r)===picker.value);
+        if (!target) return;
+        sessionStorage.setItem(preference,key(target));
+        location.replace(target.code+'.html');
+      };
+      document.body.append(picker);
+    }
+    let checking=false;
+    const recheck = async () => {
+      if (checking || document.hidden) return;
+      checking=true;
+      try {
+        const current = unwrap(await db.auth.getUser()).user;
+        if (current.id!==user.id) return back();
+        const updated = await permissions(user.id);
+        if (JSON.stringify(updated.map(key))!==JSON.stringify(roles.map(key))) return location.reload();
+        const assurance = unwrap(await db.auth.mfa.getAuthenticatorAssuranceLevel());
+        if (!assurance.currentLevel || (assurance.currentLevel!=='aal2' &&
+          (assurance.nextLevel==='aal2' || updated.some(r=>sensitive.has(r.code))))) back();
+      } catch { back(); }
+      finally { checking=false; }
+    };
+    addEventListener('focus',recheck);
+    document.addEventListener('visibilitychange',recheck);
+    setInterval(recheck,60000);
     const exit = document.createElement('button');
     exit.textContent = 'Se déconnecter';
     exit.style.cssText='position:fixed;bottom:8px;right:10px;z-index:9999;background:#075b56;color:white;padding:8px;border-radius:8px';

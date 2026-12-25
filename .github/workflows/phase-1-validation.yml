@@ -301,3 +301,37 @@ jobs:
       - name: Remove test stack
         if: always()
         run: cd "$RUNNER_TEMP/html-auth" && supabase stop --no-backup
+
+  review-local-docs:
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 52
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: 717eee95d21469b633b1316bc81f0acd31077abd
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Inspect the local contribution without executing its contents
+        run: |
+          python3 - <<'PY'
+          import collections, pathlib, re, subprocess
+          def git(*args):
+              return subprocess.check_output(['git',*args])
+          assert git('rev-parse','HEAD^').strip()==b'21937a046f2f39ba01cf2c60f44e552fdff70f8c'
+          changes=git('diff','--name-status','--no-renames','-z','HEAD^','HEAD').decode().strip('\0').split('\0')
+          assert len(changes)==1040
+          counts=collections.Counter()
+          alerts=[]
+          for status,name in zip(changes[::2],changes[1::2]):
+              path=pathlib.Path(name)
+              counts[(path.parts[0],path.suffix)]+=1
+              if status!='A' or path.is_symlink() or path.suffix.lower() not in ('.md','.html','.csv','.sql','.txt','.json') or path.parts[0] not in ('References','SMS-PRO-SPECIFICATIONS-V3','Suivi'):
+                  alerts.append(('unexpected',name))
+                  continue
+              data=path.read_bytes()
+              if re.search(rb'github_pat_|ghp_[a-zA-Z0-9]{25}|sb_secret_|BEGIN [A-Z ]*PRIVATE KEY|eyJ[a-zA-Z0-9_-]{25}\.',data):
+                  alerts.append(('credential pattern',name))
+          print('Inventory',counts)
+          print('Review required',len(alerts),alerts[:20])
+          assert not alerts
+          PY

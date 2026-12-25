@@ -1,6 +1,5 @@
 import Link from 'next/link';
-import { redirect } from 'next/navigation';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { getTeacherPortalContext } from '../lib';
 import { User, Mail, Phone, Building2, Clock } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
@@ -8,31 +7,24 @@ export const dynamic = 'force-dynamic';
 export default async function TeacherProfilePage({
   searchParams,
 }: {
-  searchParams: Promise<{ school?: string; saved?: string; error?: string }>;
+  searchParams: Promise<{ school?: string; year?: string; saved?: string; error?: string }>;
 }) {
   const q = await searchParams;
-  const ctx = await createSupabaseServerClient();
-  const {
-    data: { user },
-    error: authError,
-  } = await ctx.auth.getUser();
-
-  if (!user || authError) {
-    return redirect('/auth/login');
-  }
-
-  const { data: profile, error } = await ctx
+  const ctx = await getTeacherPortalContext(q.school,q.year);
+  if (!ctx.authorized || !ctx.school) return <main className="p-6">Accès refusé.</main>;
+  const back = '/portal/teacher?school='+ctx.school.id+(ctx.activeYear?'&year='+ctx.activeYear.id:'');
+  const { data: profile, error } = await ctx.db
     .from('profiles')
-    .select('id, email, full_name, phone, role, preferred_locale, created_at, updated_at, school_id, schools(name, code)')
-    .eq('id', user.id)
+    .select('id, email, full_name, phone, role, preferred_locale, created_at, updated_at')
+    .eq('id', ctx.user.id)
     .single();
 
   if (error) {
     return (
       <div className="mx-auto max-w-4xl rounded-xl border border-[#DCE4ED] bg-white p-8 text-center">
         <h1 className="text-xl font-bold text-[#10243A]">Erreur de chargement</h1>
-        <p className="mt-2 text-sm text-slate-500">{error.message}</p>
-        <Link href="/portal/teacher" className="text-sm text-teal-700 underline">
+        <p className="mt-2 text-sm text-slate-500">Impossible de charger le profil.</p>
+        <Link href={back} className="text-sm text-teal-700 underline">
           ← Retour au tableau de bord enseignant
         </Link>
       </div>
@@ -71,7 +63,7 @@ export default async function TeacherProfilePage({
               <label className="block text-sm font-medium text-slate-700 mb-1">
                 Rôle
               </label>
-              <p className="text-sm text-slate-600">{profile?.role || '—'}</p>
+              <p className="text-sm text-slate-600">{ctx.isManagement ? 'Direction' : 'Enseignant'}</p>
             </div>
             <div>
               <label className="block text-sm font-medium text-slate-700 mb-1">
@@ -84,7 +76,7 @@ export default async function TeacherProfilePage({
                 École
               </label>
               <p className="text-sm text-slate-600">
-                {((profile?.schools as any)?.[0]?.name ?? (profile?.schools as any)?.name) || ((profile?.schools as any)?.[0]?.code ?? (profile?.schools as any)?.code) || '—'}
+                {ctx.school.commercial_name || ctx.school.name}
               </p>
             </div>
           </div>
@@ -108,7 +100,7 @@ export default async function TeacherProfilePage({
           </div>
           <div className="pt-6 border-t border-slate-100">
             <Link
-              href="/portal/teacher"
+              href={back}
               className="text-sm text-teal-700 underline flex items-center gap-1"
             >
               <Clock className="w-3 h-3" /> Retour au tableau de bord

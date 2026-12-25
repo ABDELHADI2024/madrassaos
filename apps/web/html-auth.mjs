@@ -10,7 +10,7 @@ for await (const chunk of process.stdin) input+=chunk;
 const {API_URL,ANON_KEY,SERVICE_ROLE_KEY}=JSON.parse(input);
 if(API_URL!=='http://127.0.0.1:25421'||!ANON_KEY||!SERVICE_ROLE_KEY) throw Error('Expected local test stack');
 const admin=createClient(API_URL,SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
-const origin='http://127.0.0.1:3100/';
+const origin=API_URL+'/ui/';
 const root=new URL('../../sms-pro-html/',import.meta.url);
 const sdk=await readFile(new URL('./node_modules/@supabase/supabase-js/dist/umd/supabase.js',import.meta.url));
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH});
@@ -32,7 +32,7 @@ async function run(code,table){
   page.setDefaultTimeout(12000);
   await page.route('**/*',async route=>{
     const url=route.request().url();
-    if(url.startsWith(API_URL+'/')) return route.continue();
+    if(url.startsWith(API_URL+'/auth/') || url.startsWith(API_URL+'/rest/')) return route.continue();
     if(url==='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2') return route.fulfill({body:sdk,contentType:'application/javascript'});
     if(!url.startsWith(origin)) return route.abort();
     const name=url.slice(origin.length);
@@ -42,10 +42,16 @@ async function run(code,table){
     return route.fulfill({body,contentType:name.endsWith('.js')?'application/javascript':'text/html; charset=utf-8'});
   });
   await page.addInitScript(()=>{window.lucide={createIcons(){}};window.tailwind={};});
+  const requests=[];
+  page.on('response',r=>{
+    const path=new URL(r.url()).pathname;
+    if (path.startsWith('/auth/')||path.startsWith('/rest/')) requests.push(path.replace(/[a-f0-9-]{32,}/gi,'id')+'='+r.status());
+  });
+  try{
   await page.goto(origin+'login.html');
   await page.fill('#email',email);
   await page.fill('#password',password);
-  const enrollment=sensitive.includes(code)?page.waitForResponse(r=>r.url()===API_URL+'/auth/v1/factors' && r.request().method()==='POST'):null;
+  const enrollment=sensitive.includes(code)?page.waitForResponse(r=>new URL(r.url()).pathname==='/auth/v1/factors' && r.request().method()==='POST'):null;
   await page.click('#access button');
   if(enrollment){
     const {totp:factor}=await (await enrollment).json();
@@ -65,19 +71,38 @@ async function run(code,table){
   assert.deepEqual(own,[code]);
   if(code==='teacher'){
     check(await admin.from(table).update({status:'suspended'}).eq('user_id',user.id));
-    await page.reload();
+    await page.evaluate(()=>window.dispatchEvent(new Event('focus')));
     await page.waitForURL(origin+'login.html');
     await page.waitForSelector('#notice:has-text("Aucune affectation")');
     await page.click('#exit');
+  } else if(code==='parent'){
+    check(await admin.from(table).insert({user_id:user.id,role_code:'teacher',status:'active'}));
+    await page.reload();
+    const picker=page.getByLabel('Mes rôles');
+    await picker.waitFor();
+    assert.equal(await picker.locator('option').count(),2);
+    await picker.selectOption({index:0});
+    await page.waitForURL(origin+'teacher.html');
+    await logout.waitFor();
+    check(await admin.from(table).update({status:'suspended'}).eq('user_id',user.id).eq('role_code','teacher'));
+    await page.evaluate(()=>window.dispatchEvent(new Event('focus')));
+    await page.waitForURL(origin+'parent.html');
+    await logout.waitFor();
+    assert.equal(await picker.count(),0);
+    await logout.click();
+    console.log('PASS multi-role parent + teacher, targeted withdrawal on focus');
   }else await logout.click();
   await page.waitForURL(origin+'login.html');
   await page.waitForSelector('#access button:enabled');
-  await page.close();
-  console.log('PASS',code,enrollment?'MFA':'password');
+  }catch(error){
+    console.error('HTTP status',code,requests.join(' '));
+    throw error;
+  } finally {await page.close();}
+  console.log('PASS',code,sensitive.includes(code)?'MFA':'password');
 }
 try{
   const errors=[];
-  for(const scope of ['platform','group','school']){
+  for(const scope of ['school','group','platform']){
     for(const code of roles[scope]){
       try {await run(code,scope+'_memberships');}
       catch(err){console.error('FAIL',code,err.name,err.message.split('\n')[0].slice(0,110));errors.push(code);if(errors.length>=3) throw Error('Repeated failures');}
