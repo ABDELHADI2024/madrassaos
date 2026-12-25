@@ -31,6 +31,10 @@ jobs:
       - name: Unit tests
         if: success() || failure()
         run: pnpm test
+      - name: HTML navigation (mock Supabase, Chrome)
+        run: |
+          node --test scripts/html-access.test.cjs
+          CHROME_PATH="$(command -v google-chrome)" node apps/web/html-smoke.mjs
       - name: Next.js build
         if: success() || failure()
         run: pnpm build:web
@@ -232,6 +236,7 @@ jobs:
           done
           # 04_actor_profiles defines its own pg_temp helpers and only needs
           # the id variables (the sec_bootstrap_ids SELECT grant persists).
+          psql "$DSN" "${COMMON[@]}" -f "$WS/supabase/tests/personal_requests.sql"
           echo '==> 04_actor_profiles.sql'
           cat /tmp/sec_ids.psql "$WS/supabase/tests/rbac_matrix/04_actor_profiles.sql" | psql "$DSN" "${COMMON[@]}" -f -
       - name: Collect failure diagnostics
