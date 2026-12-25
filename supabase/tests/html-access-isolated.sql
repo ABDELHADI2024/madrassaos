@@ -45,7 +45,7 @@ GRANT SELECT ON public.saas_subscriptions,public.support_tickets TO authenticate
 CREATE POLICY admin ON public.saas_subscriptions FOR SELECT TO authenticated USING(public.is_super_admin());
 CREATE POLICY admin ON public.support_tickets FOR SELECT TO authenticated USING(public.is_super_admin());
 CREATE POLICY admin ON public.audit_logs FOR SELECT TO authenticated USING(public.is_super_admin());
-CREATE POLICY admin ON public.audit_logs FOR INSERT TO authenticated WITH CHECK(public.is_super_admin());
+CREATE POLICY audit_append ON public.audit_logs FOR INSERT TO authenticated WITH CHECK(public.is_super_admin());
 GRANT INSERT ON public.audit_logs TO authenticated;
 CREATE POLICY admin ON public.schools FOR UPDATE TO authenticated USING(public.is_super_admin()) WITH CHECK(public.is_super_admin());
 GRANT UPDATE(active_modules) ON public.schools TO authenticated;
