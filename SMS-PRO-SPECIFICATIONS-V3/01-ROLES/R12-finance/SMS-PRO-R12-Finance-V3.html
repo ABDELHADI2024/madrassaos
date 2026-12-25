@@ -1,0 +1,309 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SMS PRO — R12 · Responsable financier</title><style>
+*{box-sizing:border-box}body{background:#f4f7fb;color:#10243a;margin:0;font:16px/1.6 system-ui,sans-serif}aside{width:315px;position:fixed;inset:0 auto 0 0;overflow:auto;background:white;border-right:1px solid #dce4ed}header{position:sticky;top:0;background:#fff;padding:20px 16px 9px;border-bottom:1px solid #dce4ed}strong,small,nav b,a{color:#087f78}strong{font-size:20px}small,nav b{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}header span{float:right;padding:4px 8px;background:#edf0ff;color:#4338ca;border-radius:6px;font-size:12px}input,button{border:1px solid #dce4ed;border-radius:8px;font:inherit;font-size:14px;padding:10px;background:white;color:inherit}input{width:100%;margin-top:12px}button{cursor:pointer}nav{padding:0 12px 36px}nav b{display:block;margin:20px 8px 8px}nav a{display:block;font-size:14px;text-decoration:none;padding:8px;border-radius:6px;color:#35465d}nav a.active,nav a:hover,button:hover{color:#075b56;background:#e1f5ef}nav a.active{font-weight:bold}main{margin-left:315px;padding:24px 4vw}article,footer,section{max-width:1050px;margin:auto}article{border:1px solid #dce4ed;border-radius:16px;background:white;padding:clamp(19px,4vw,52px);overflow-wrap:anywhere;display:none}article.on{display:block}h1{margin:10px 0;font-size:clamp(29px,3vw,42px);letter-spacing:-1px;line-height:1.2}h2{font-size:21px;line-height:1.35;margin:32px 0 10px;border-top:1px solid #dce4ed;padding-top:20px}p{margin:9px 0}code{font-size:14px;background:#edf2f8;padding:5px 9px;border-radius:6px}.lead{background:#effaf7;border-left:3px solid #087f78;padding:15px;font-size:18px;font-weight:600}.tbl{overflow:auto;margin:16px 0}table{border-collapse:collapse;font-size:14px;line-height:1.45;text-align:left;width:100%}th{background:#164456;color:white}td,th{padding:11px;vertical-align:top;min-width:93px;border:1px solid #dce4ed}td:first-child{font-weight:600}tr:nth-child(odd){background:#f4f7fb}section,footer{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px 0;flex-wrap:wrap;font-size:14px}#open{display:none}
+@media(max-width:850px){aside{display:none;width:100%;height:85vh;z-index:1;box-shadow:0 20px 50px #1234}aside.open{display:block}main{margin:0;padding:8px}#open{display:block}td,th{min-width:103px}header{padding:10px}}
+@media print{aside,section,footer,button{display:none!important}main{padding:0;margin:0}article{border:0;padding:0;max-width:none}body.all article{display:block;break-before:page}article:first-child{break-before:auto!important}.tbl{overflow:visible}body{font-size:11pt;background:white}tr{break-inside:avoid}h1,h2{break-after:avoid}table{font-size:9pt}td,th{min-width:0}th{color:black;background:#eee}a{text-decoration:none;color:inherit}}
+</style></head><body><aside><header><span>Pour examen</span><strong>SMS PRO</strong><input type="search" aria-label="Rechercher dans les fiches" placeholder="Rechercher une page, un mot."></header><nav></nav></aside><main><section><button id="open">Sommaire</button><div id="count"></div><div><button id="one">Imprimer la fiche</button> <button id="all">Imprimer tout</button></div></section>
+<article id="guide0"><small>SMS PRO　 / 　R12　 / 　Repères　 / 　V3</small><h1>Responsable financier</h1><p>R12 · finance · Espace établissement · Version 3 pour examen</p>
+<p>Le responsable financier tient l’argent de l’école : grilles tarifaires et frais, réductions, bourses et fratries, factures et avoirs, encaissements de toutes natures, impayés et relances, caisse et rapprochements, dépenses et budgets, comptabilité et clôtures. Il encaisse et comptabilise sans jamais valider sa propre demande sensible, et ne touche aucune donnée pédagogique individuelle.</p>
+<h2>Identité du rôle</h2>
+<div class="tbl"><table><tr><th>Élément</th><th>Définition pour R12</th></tr><tr><td>Numéro et identifiant</td><td>R12 · <code>finance</code></td></tr><tr><td>Espace</td><td>Établissement (<code>/school/finance</code>)</td></tr><tr><td>Objectif principal</td><td>Des créances exactes, des encaissements rapprochés une seule fois, une caisse équilibrée et des états arrêtables</td></tr><tr><td>Supérieur éventuel</td><td>Directeur (R10) pour l’opérationnel ; Owner pour les seuils et arrêtés</td></tr><tr><td>Collaborateurs</td><td>Secrétaire (R14), admissions (R15), directeur, Owner, comptable externe via exports autorisés</td></tr><tr><td>Personnes supervisées</td><td>Caissier opérationnel le cas échéant</td></tr><tr><td>Relations externes</td><td>Familles (factures, reçus, relances), banques et prestataires de paiement via les connecteurs configurés</td></tr></table></div>
+<h2>Responsabilités</h2>
+<p class="bullet">•&ensp;<strong>Principales</strong> : maintenir grilles tarifaires par niveau/classe et frais annexes ; appliquer réductions, bourses et règles de fratrie datées ; émettre les factures et corrections par avoirs liés ; enregistrer les encaissements (espèces, chèques, virements, paiement en ligne) avec imputation exacte et blocage des doublons de référence ; suivre les impayés, relancer selon les campagnes configurées et proposer des plans d’apurement ; ouvrir et clôturer la caisse, rapprocher les mouvements ; préparer dépenses et budgets ; tenir la comptabilité et les clôtures avec exports comptables.</p><p class="bullet">•&ensp;<strong>Secondaires</strong> : transmission mensuelle au groupe des agrégats consentis (R05) ; circulation des pièces justificatives.</p><p class="bullet">•&ensp;<strong>Cumulable</strong> avec directeur ou secrétaire : séparation demandeur/valideur toujours applicable ; jamais d’auto-validation d’une dépense sensible.</p><p class="bullet">•&ensp;<strong>Interdits</strong> : modifier une archive comptable clôturée, encaisser deux fois la même référence, payer sa propre demande, consulter les notes nominatives, exporter une paie nominative hors habilitation conjointe.</p>
+<h2>Cycle de vie du rôle</h2>
+<p>Nomination par l’Owner ou le directeur ; activation directe ou email ; plafonds et délégations de caisse datés ; suspension immédiate possible (la caisse en cours est reprise par un autre habilité avec comptage contradictoire tracé) ; révocation avec transmission des rapprochements ouverts.</p>
+<h2>Première connexion</h2>
+<p>Arrivée sur <code>/school/finance</code> : facturé, encaissé, impayés, taux de recouvrement, solde de caisse, factures du jour, relances à envoyer. Une caisse non ouverte est nommée comme telle avant tout encaissement en espèces.</p>
+<h2>Navigation complète</h2>
+<p>Tableau de bord financier, Tarifs et frais scolaires, Factures scolaires, Paiements et encaissements, Caisses, Dépenses, Budgets, Comptabilité générale, Paie du personnel (jointure limitée, voir page dédiée).</p>
+<h2>Organisation selon la taille de l’école</h2>
+<p class="bullet">•&ensp;<strong>Petite école</strong> : l’Owner ou le directeur-secrétaire exerce la finance de bout en bout, avec les mêmes règles de doublon et de séparation.</p><p class="bullet">•&ensp;<strong>École moyenne</strong> : R12 tient facturation et caisse ; le directeur valide les dépenses dans les enveloppes.</p><p class="bullet">•&ensp;<strong>Grande école</strong> : caissiers par site, rapprochements quotidiens, comptabilité arrêtée par période avec R05 en consolidation.</p>
+<h2>Le cas filé DEMO1</h2>
+<p>Grille 2026-2027 (exemples fictifs) : inscription 1 500 MAD, scolarité annuelle 24 000 MAD payable en 3 échéances de 8 000 MAD, cantine optionnelle. Famille Haddad, 2 enfants : fratrie −10 % sur le second, bourse 25 % sur la scolarité du premier selon décision datée. Facture F-2026-1187 de la famille : 31 500 MAD après réductions ; encaissement partiel de 20 000 MAD par virement (référence bancaire …4821), solde 11 500 MAD, reçu émis ; un second clic sur la même référence est bloqué. Avoir de 1 500 MAD pour un trop-perçu d’inscription porté au grand livre, solde ramené à 10 000 MAD. Plan d’apurement sur 2 mois pour le solde, relance programmée au 05 du mois.</p></article>
+<article id="guide1"><small>SMS PRO　 / 　R12　 / 　Repères　 / 　V3</small><h1>Droits et décisions</h1><h2>Matrice des permissions</h2>
+<div class="tbl"><table><tr><th>Objet</th><th>Consulter</th><th>Créer</th><th>Modifier</th><th>Valider</th><th>Supprimer</th><th>Exporter</th></tr><tr><td>Grilles tarifaires et frais</td><td>AUTORISÉ</td><td>AUTORISÉ</td><td>CONDITIONNEL (nouvelle version datée)</td><td>Publier : SUR VALIDATION selon les seuils</td><td>INTERDIT une grille publiée</td><td>AUTORISÉ</td></tr><tr><td>Factures scolaires</td><td>AUTORISÉ</td><td>AUTORISÉ (brouillon)</td><td>CONDITIONNEL (avant émission)</td><td>Émettre : AUTORISÉ</td><td>Après émission : avoir lié seulement</td><td>AUTORISÉ</td></tr><tr><td>Avoirs et corrections</td><td>AUTORISÉ</td><td>AUTORISÉ</td><td>CONDITIONNEL (brouillon)</td><td>Valider : CONDITIONNEL (hors demande propre si sensible)</td><td>INTERDIT après validation</td><td>AUTORISÉ</td></tr><tr><td>Encaissements</td><td>AUTORISÉ</td><td>AUTORISÉ</td><td>CONDITIONNEL (avant rapprochement)</td><td>Confirmer le rapprochement : AUTORISÉ</td><td>Contrepasser avec motif : CONDITIONNEL</td><td>AUTORISÉ</td></tr><tr><td>Impayés, relances, plans</td><td>AUTORISÉ</td><td>Relances : AUTORISÉ (campagnes)</td><td>Plans : CONDITIONNEL (accord)</td><td>Accorder un plan : SUR VALIDATION selon seuil</td><td>Annuler une relance programmée : AUTORISÉ</td><td>AUTORISÉ</td></tr><tr><td>Caisse et rapprochements</td><td>AUTORISÉ</td><td>Mouvements : AUTORISÉ</td><td>CONDITIONNEL (avant clôture du jour)</td><td>Clôturer la journée : AUTORISÉ</td><td>Contrepasser : CONDITIONNEL</td><td>AUTORISÉ</td></tr><tr><td>Dépenses et budgets</td><td>AUTORISÉ</td><td>Préparer : AUTORISÉ</td><td>CONDITIONNEL</td><td>Valider : CONDITIONNEL (enveloppe et séparation)</td><td>INTERDIT après paiement</td><td>AUTORISÉ</td></tr><tr><td>Comptabilité et clôtures</td><td>AUTORISÉ</td><td>Écritures : AUTORISÉ</td><td>CONDITIONNEL (période ouverte)</td><td>Arrêter une période : SUR VALIDATION</td><td>Période close : INTERDIT</td><td>AUTORISÉ (export comptable)</td></tr><tr><td>Paie du personnel</td><td>CONDITIONNEL (états et variables jointes, voir page)</td><td>Variables : CONDITIONNEL (avec RH)</td><td>CONDITIONNEL</td><td>Valider le paiement : SUR VALIDATION conjointe</td><td>INTERDIT</td><td>CONDITIONNEL (habilitation paie)</td></tr><tr><td>Données pédagogiques individuelles</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td></tr></table></div>
+<h2>Deux interrupteurs par opération</h2>
+<p>Émission d’une facture en masse, validation d’un avoir sensible, accord d’un plan d’apurement au-delà du seuil, arrêté de période : canaux configurés par l’école. L’encaissement courant confirmé dans la page n’est pas un visa ; son rapprochement est tracé.</p>
+<h2>Décision, exécution et notification</h2>
+<p>Référence unique par pièce (facture, avoir, encaissement, écriture) ; états Brouillon → Émis/Enregistré → Confirmé → Rapproché → Clôturé ; correction par pièce liée, jamais par réécriture ; reprise après panne sans doublon d’encaissement ; journal complet.</p>
+<h2>Règles de calcul (exemples fictifs configurables)</h2>
+<p class="bullet">•&ensp;Total d’une facture = somme des lignes (quantité × prix unitaire − remise ligne) + taxes éventuelles selon le paramétrage de l’école, arrondi à la précision de la devise.</p><p class="bullet">•&ensp;Solde = total émis − avoirs validés − encaissements nets imputés, par famille et devise. Un trop-perçu ne devient pas un solde négatif silencieux : blocage de l’imputation excédentaire et traitement séparé (avoir ou remboursement).</p><p class="bullet">•&ensp;Fratrie et bourses : pourcentages datés appliqués dans un ordre fixe documenté à l’écran (exemple : bourse, puis fratrie), jamais deux fois la même réduction.</p><p class="bullet">•&ensp;Taux de recouvrement = encaissé confirmé / facturé échu sur la période ; base nulle : « Non calculable ».</p></article>
+<article id="guide2"><small>SMS PRO　 / 　R12　 / 　Repères　 / 　V3</small><h1>Règles de lecture et de recette</h1><p>Contrat commun et cinq essais : dossier R02, article « Règles de lecture et de recette ».</p>
+<h2>Arbitrages propres à R12</h2>
+<p class="bullet">•&ensp;Paie : l’écran BP-SCH-045 figure dans le périmètre finance des sources alors que les variables relèvent de la RH (R16). V3 tranche : R16 saisit les variables, R12 contrôle et paie dans le circuit joint décrit en page Paie ; validation conjointe pour les montants sensibles. Décision propriétaire souhaitée sur les seuils.</p><p class="bullet">•&ensp;Seuils de validation (avoirs, plans, arrêtés) : valeurs configurables par l’école, jamais codées en dur dans les exemples.</p>
+<h2>Origine et suivi</h2>
+<p>Blueprint §05-R12, §09 ; V2 fiche « Responsable financier » et parcours « Encaisser un règlement partiel ». Suivi V3 : R12 produit pour examen après R11.</p>
+<h2>Grille des 30 critères de revue</h2>
+<div class="tbl"><table><tr><th>Critère</th><th>Où vérifier</th></tr><tr><td>01 Définition</td><td>Question en tête de page</td></tr><tr><td>02 Utilité</td><td>Décision attendue par page</td></tr><tr><td>03 Acteurs</td><td>Matrice ; Habilitation</td></tr><tr><td>04 Prérequis</td><td>Règle de décision</td></tr><tr><td>05 Exemple</td><td>Exemples chiffrés MAD par page</td></tr><tr><td>06 Petite école</td><td>Variantes des pages</td></tr><tr><td>07 Grande école</td><td>Variantes des pages</td></tr><tr><td>08 Groupe</td><td>Agrégats consentis vers R05</td></tr><tr><td>09 Menu</td><td>Navigation complète</td></tr><tr><td>10 Pages</td><td>Les pages FIN ci-dessous + annexe</td></tr><tr><td>11 Présentation</td><td>Parcours des pages</td></tr><tr><td>12 Indicateurs</td><td>Page Tableau financier (formules)</td></tr><tr><td>13 Colonnes</td><td>Tableaux de champs</td></tr><tr><td>14 Recherche</td><td>Recherche et ordre</td></tr><tr><td>15 Formulaires</td><td>Tableaux de champs</td></tr><tr><td>16 Obligations</td><td>Colonne Requis</td></tr><tr><td>17 Boutons</td><td>Tableaux Boutons et effets</td></tr><tr><td>18 Panneaux</td><td>Confirmations d’émission/validation</td></tr><tr><td>19 Calculs</td><td>Factures, soldes, fratrie, recouvrement</td></tr><tr><td>20 Permissions</td><td>Matrice</td></tr><tr><td>21 Cumul</td><td>Rubrique Permissions</td></tr><tr><td>22 Validation</td><td>Deux interrupteurs ; rubrique Validation</td></tr><tr><td>23 Circuit</td><td>Circuits du dossier rôle</td></tr><tr><td>24 Relations</td><td>Destinataires (familles, groupe)</td></tr><tr><td>25 Notifications</td><td>Reçus et relances</td></tr><tr><td>26 Erreurs</td><td>Colonne « Si le contrôle échoue »</td></tr><tr><td>27 Historique</td><td>Pièces liées et clôtures</td></tr><tr><td>28 Exports</td><td>Exports comptables et états</td></tr><tr><td>29 Mobile</td><td>Rubrique mobile</td></tr><tr><td>30 Recette</td><td>Contrôles de recette ; Tests-Acceptation</td></tr></table></div></article>
+<article id="FIN-00"><small>SMS PRO　 / 　R12　 / 　Pages finance　 / 　V3</small><h1>Tableau financier</h1><p><code>/school/finance</code></p>
+<p>Quel est le recouvrement du mois, quels impayés relancer et la caisse est-elle équilibrée ?</p>
+<h2>Définition et objectif</h2>
+<p>Synthèse du jour : facturé, encaissé, impayés échus, taux de recouvrement, solde de caisse, factures et relances en attente.</p>
+<h2>Parcours et présentation</h2>
+<p>Cartes par devise, file des impayés échus, état de caisse du jour.</p>
+<p>Recherche et ordre • Échéance des impayés croissante.</p>
+<p>Informations à afficher • Facturé, encaissé, impayés, recouvrement, caisse, alertes.</p>
+<p>Téléphone • Cartes empilées.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Période</td><td>Oui</td><td>Bornes incluses</td><td>Incohérente refusée</td></tr><tr><td>Devise</td><td>Oui</td><td>Une par total</td><td>Mixte refusé</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Ouvrir les impayés</td><td>Liste échue même période</td><td>Relance préparée depuis la liste</td></tr><tr><td>Ouvrir la caisse</td><td>État du jour</td><td>Caisse non ouverte nommée</td></tr><tr><td>Exporter la synthèse</td><td>État daté par devise</td><td>Droit d’export financier</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Recouvrement = encaissé confirmé / facturé échu ; les montants provisoires sont marqués.</p>
+<p>Habilitation • Lire la synthèse financière de l’école.</p>
+<p>Destinataires • Interne ; familles uniquement via leurs factures et reçus.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>Le cumul avec direction ne change ni les seuils ni la séparation.</p>
+<h2>Validation directe et par email</h2>
+<p>NON APPLICABLE — lecture de synthèse.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : synthèse quotidienne de l’Owner-financier. Grande école : synthèses par site avant consolidation.</p>
+<h2>Exemple de travail</h2>
+<p>Novembre 2026 : facturé échu 812 000 MAD, encaissé 690 000 MAD, recouvrement 85,0 %, 23 familles en impayé échus en volume.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Source indisponible : dernier arrêté horodaté. Alertes de caisse basse selon seuils. Mobile : cartes.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Base échue nulle : « Non calculable ».</p><p>2. Caisse fermée : encaissement espèces proposé vers l’ouverture, jamais en fraude.</p><p>3. Carte impayés = liste concordante.</p><p>4. Rejouer les cinq essais communs.</p></article>
+<article id="ext4"><small>SMS PRO　 / 　R12　 / 　Pages finance　 / 　V3</small><h1>Champs obligatoires, facultatifs et conditionnels</h1><p>Cette section documente, pour chaque formulaire de l ecran de Responsable financier (finance), les champs classes par nature de saisie :</p>
+<p class="bullet">•&ensp;O = Obligatoire : le formulaire ne peut etre soumis sans ce champ.</p>
+<p class="bullet">•&ensp;F = Facultatif : le champ peut etre laisse vide.</p>
+<p class="bullet">•&ensp;C = Conditionnel : obligatoire uniquement dans certaines situations precisees.</p>
+<h2>Grilles tarifaires</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Nature</th><th>Regle</th></tr></table></div>
+<p>| Niveau/Classe | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Libellé | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Montant | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Devise | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Date d application | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Reduction fratrie | Facultatif | Saisie optionnelle |</p>
+<p>| Bourse | Facultatif | Saisie optionnelle |</p>
+<h2>Facture scolaire</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Nature</th><th>Regle</th></tr></table></div>
+<p>| Reference | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Eleve/famille | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Annee scolaire | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Lignes | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Montant total | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Echeance | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Avoir lie | Facultatif | Saisie optionnelle |</p>
+<h2>Encaissement</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Nature</th><th>Regle</th></tr></table></div>
+<p>| Reference unique | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Montant | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Mode de paiement | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Date | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Facture imputee | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Reference bancaire | Facultatif | Saisie optionnelle |</p>
+<h2>Caisse</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Nature</th><th>Regle</th></tr></table></div>
+<p>| Solde ouverture | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Mouvement | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Montant | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Justificatif | Facultatif | Saisie optionnelle |</p>
+<p>| Cloture du jour | Obligatoire | Saisie requise avant soumission |</p>
+<h2>Depense</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Nature</th><th>Regle</th></tr></table></div>
+<p>| Libelle | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Montant | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Categorie | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Justificatif | Obligatoire | Saisie requise avant soumission |</p>
+<p>| Validation (C selon seuil) | Conditionnel | Saisie requise selon le contexte metier |</p>
+<h2>Regle de saisie commune</h2>
+<p>Un champ obligatoire manquant bloque la soumission et affiche une erreur pres du champ concerne, sans effacer les autres saisies. Le premier champ fautif est indique par le focus et un libelle derreur explicite.</p>
+<p>Champs conditionnels : leur obligatoire ou facultatif depend de la valeur dun autre champ du meme formulaire (exemple : reference bancaire obligatoire si le mode de paiement est Virement).</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;FIN-02 · Facturation</p><p class="bullet">•&ensp;FIN-04 · Impayés et relances</p></article>
+<article id="FIN-01"><small>SMS PRO　 / 　R12　 / 　Pages finance　 / 　V3</small><h1>Tarifs et frais</h1><p><code>/school/finance/fees</code></p>
+<p>Quelles grilles, réductions, bourses et fratries s’appliquent à cette famille cette année ?</p>
+<h2>Définition et objectif</h2>
+<p>Construction des grilles par niveau ou classe : frais d’inscription, scolarité et échéanciers, frais annexes (cantine, transport, activités), réductions et bourses datées, règles de fratrie.</p>
+<h2>Parcours et présentation</h2>
+<p>Grilles versionnées par année, simulateur par famille avec détail des réductions appliquées dans l’ordre documenté.</p>
+<p>Recherche et ordre • Année, niveau / versions à venir en tête.</p>
+<p>Informations à afficher • Grille, ligne, montant, échéance, remise, source de la décision.</p>
+<p>Téléphone • Cartes par grille.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Grille</td><td>Oui</td><td>Année + niveau/classe</td><td>Niveau inconnu refusé</td></tr><tr><td>Prix unitaire</td><td>Oui</td><td>MAD, 2 décimales, ≥ 0</td><td>Prix négatif refusé</td></tr><tr><td>Échéancier</td><td>Oui si scolarité</td><td>Dates et montants sommant au total</td><td>Somme incohérente refusée avec l’écart</td></tr><tr><td>Réduction / bourse</td><td>Si applicable</td><td>Pourcentage ou montant, dates, décision source</td><td>Sans décision datée : refus</td></tr><tr><td>Fratrie</td><td>Configurable</td><td>Rang et pourcentage, ordre d’application affiché</td><td>Double application bloquée</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Nouvelle grille</td><td>Brouillon versionné pour l’année</td><td>Année publiée inchangée</td></tr><tr><td>Simuler une famille</td><td>Détail ligne par ligne avant émission</td><td>Aucune écriture</td></tr><tr><td>Publier la grille</td><td>Rend la version opposable aux nouvelles factures</td><td>Visa selon seuil ; effet daté</td></tr><tr><td>Exporter</td><td>Grilles et décisions datées</td><td>Droit d’export financier</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Ordre d’application affiché (exemple fictif : frais d’inscription, scolarité, bourse, fratrie, annexes) ; le simulateur montre chaque ligne. Une grille publiée ne se réécrit pas : nouvelle version pour la période suivante.</p>
+<p>Habilitation • Établir et publier les grilles selon les seuils de l’école.</p>
+<p>Destinataires • Familles sur leurs montants via factures ; direction sur les publications.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>La publication d’une grille est un visa structurant : jamais l’auteur seul si la séparation l’exige.</p>
+<h2>Validation directe et par email</h2>
+<p>Publication selon le canal configuré ; simulation sans effet.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : grille unique par niveau. Grande école : grilles par site et filière, versions par année.</p>
+<h2>Exemple de travail</h2>
+<p>Famille Haddad : scolarité 24 000 MAD, bourse 25 % (−6 000 MAD) sur le premier enfant, fratrie −10 % sur le second (−2 400 MAD de scolarité), inscription 1 500 MAD × 2 — détail ligne par ligne au simulateur, total 31 500 MAD hors annexes.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Échéancier incohérent nommé avec l’écart. Historique des grilles et décisions conservé. Mobile : cartes par grille.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Échéances ne sommant pas au total : refus avec l’écart chiffré.</p><p>2. Bourse sans décision datée : impossible à appliquer.</p><p>3. Grille publiée modifiée : nouvelle version exigée.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;FIN-02 · Facturation</p></article>
+<article id="FIN-02"><small>SMS PRO　 / 　R12　 / 　Pages finance　 / 　V3</small><h1>Facturation</h1><p><code>/school/finance/invoices</code></p>
+<p>Que doit cette famille, au titre de quelles lignes, avec quel solde après avoirs et paiements ?</p>
+<h2>Définition et objectif</h2>
+<p>Émission et suivi des factures scolaires par élève ou par famille selon la règle de l’école : lignes de grille, réductions appliquées, avoirs liés, échéances, documents et reçus.</p>
+<h2>Parcours et présentation</h2>
+<p>Registre des factures filtré par famille, statut et échéance ; détail avec lignes, imputations et avoirs ; émission en brouillon puis émission figée.</p>
+<p>Recherche et ordre • Échéance croissante, retard décroissant.</p>
+<p>Informations à afficher • Numéro, famille, lignes, total, avoirs, encaissé, solde, échéance, statut.</p>
+<p>Téléphone • Cartes facture avec solde en premier.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Famille / élève</td><td>Oui</td><td>Fiches liées aux inscriptions</td><td>Élève non inscrit refusé</td></tr><tr><td>Lignes</td><td>Au moins une</td><td>Grille publiée, quantité, prix, remise</td><td>Ligne hors grille refusée</td></tr><tr><td>Échéance</td><td>Oui</td><td>≥ émission</td><td>Antérieure refusée</td></tr><tr><td>Avoir lié</td><td>Si correction</td><td>Facture d’origine et motif</td><td>Avoir sans origine refusé</td></tr><tr><td>Référence</td><td>Lecture</td><td>Séquence unique de l’école</td><td>Jamais ressaisie</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Préparer</td><td>Brouillon avec simulation des réductions</td><td>Aucun envoi</td></tr><tr><td>Émettre</td><td>Fige la pièce et sa référence</td><td>Doublon de période même famille signalé</td></tr><tr><td>Créer un avoir</td><td>Pièce liée négative motivée</td><td>Solde recalculé, origine intacte</td></tr><tr><td>Envoyer le document</td><td>À la famille par le canal choisi</td><td>Destinataires vérifiés</td></tr><tr><td>Exporter</td><td>Registre filtré</td><td>Droit d’export factures</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Solde = total émis − avoirs validés − encaissements nets imputés. Une facture émise ne se supprime pas : elle se corrige par avoir lié. Une période déjà facturée pour la même famille et le même objet appelle un avoir, jamais une seconde facture identique.</p>
+<p>Habilitation • Préparer et émettre : R12 ; avoir sensible : séparation selon les seuils.</p>
+<p>Destinataires • Famille à l’émission et à chaque avoir ; direction sur les volumes.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>L’émission en masse est préparée depuis les grilles publiées ; chaque facture reste une pièce référencée.</p>
+<h2>Validation directe et par email</h2>
+<p>Émission courante directe après aperçu ; campagnes et avoirs sensibles selon les canaux configurés.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : factures par trimestre de l’Owner-financier. Grande école : campagnes par niveau avec contrôles avant émission.</p>
+<h2>Exemple de travail</h2>
+<p>Facture F-2026-1187 : 31 500 MAD émis ; avoir AV-2026-041 de 1 500 MAD (trop-perçu inscription) ; encaissement de 20 000 MAD ; solde 10 000 MAD affiché partout à l’identique.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Échéance avant émission refusée. Double émission même période bloquée avec la pièce existante proposée. Notifications à la famille à chaque pièce. Historique complet. Mobile : cartes facture, détail en panneau.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Émettre deux fois la même période : seconde bloquée, première proposée.</p><p>2. Avoir : solde recalculé, facture d’origine inchangée.</p><p>3. Trop-perçu : imputation excédentaire bloquée, traitement séparé proposé.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;FIN-03 · Encaissements</p><p class="bullet">•&ensp;FIN-04 · Impayés et relances</p></article>
+<article id="FIN-03"><small>SMS PRO　 / 　R12　 / 　Pages finance　 / 　V3</small><h1>Encaissements</h1><p><code>/school/finance/payments</code></p>
+<p>Comment imputer ce versement à la bonne facture, une seule fois, avec le reçu juste ?</p>
+<h2>Définition et objectif</h2>
+<p>Enregistrement des règlements partiels ou complets de toutes natures (espèces, chèques, virements, paiement en ligne), imputation aux factures, reçus, annulations et remboursements tracés.</p>
+<h2>Parcours et présentation</h2>
+<p>Saisie guidée par famille avec solde avant/après, journal des encaissements rapprochés ou en attente, reçus consultables.</p>
+<p>Recherche et ordre • Date décroissante, référence externe.</p>
+<p>Informations à afficher • Référence, payeur, facture, moyen, date, montant, solde après.</p>
+<p>Téléphone • Saisie en une colonne, solde toujours visible.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Famille / facture</td><td>Oui</td><td>Facture ouverte avec solde</td><td>Facture soldée refusée avec son solde</td></tr><tr><td>Montant</td><td>Oui</td><td>&gt; 0, ≤ solde sauf trop-perçu traité séparément</td><td>« Le montant dépasse le reste dû »</td></tr><tr><td>Moyen</td><td>Oui</td><td>Espèces, chèque, virement, en ligne</td><td>Moyen invalide refusé</td></tr><tr><td>Référence externe</td><td>Si virement/chèque/en ligne</td><td>Unique dans l’école</td><td>« Cette référence est déjà enregistrée » avec la pièce existante</td></tr><tr><td>Date de valeur</td><td>Oui</td><td>JJ/MM/AAAA</td><td>Future injustifiée refusée selon la règle</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Enregistrer</td><td>Impute et calcule le solde après</td><td>Double clic = même encaissement rendu</td></tr><tr><td>Émettre le reçu</td><td>Document au payeur avec solde</td><td>Aucun reçu pour un encaissement non confirmé</td></tr><tr><td>Annuler / contrepasser</td><td>Écriture inverse motivée</td><td>Le solde est recalculé, jamais réécrit</td></tr><tr><td>Rembourser</td><td>Sortie d’argent tracée vers le payeur</td><td>Visa selon seuil</td></tr><tr><td>Exporter le journal</td><td>Mouvements rapprochés et en attente séparés</td><td>Droit d’export paiements</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Un versement en attente de rapprochement ne réduit pas le solde familial. La même référence externe ne peut pas être encaissée deux fois : la recherche propose le mouvement existant. Un paiement partiel de 20 000 MAD sur 31 500 MAD laisse 11 500 MAD, puis l’avoir de 1 500 MAD ramène le solde à 10 000 MAD.</p>
+<p>Habilitation • Encaisser : R12 ou caissier habilité ; contrepasser et rembourser : seuils et séparation.</p>
+<p>Destinataires • Payeur avec son reçu ; famille sur son solde dans son portail si activé.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>Le caissier encaisse sans pouvoir valider ses propres contrepassations sensibles.</p>
+<h2>Validation directe et par email</h2>
+<p>Encaissement confirmé dans la page ; remboursements et contrepassations sensibles selon les canaux configurés.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : encaissements de l’Owner-caissier unique avec mêmes contrôles de doublon. Grande école : caisse par site, rapprochements quotidiens.</p>
+<h2>Exemple de travail</h2>
+<p>Virement de 20 000 MAD (réf. …4821) déjà saisi en espèces par erreur : la seconde saisie est bloquée par la référence, le mouvement existant est proposé, un seul reçu subsiste.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Référence en doublon nommée avec la pièce. Reçu réémissible sans nouvel encaissement. Historique complet. Mobile : saisie guidée, erreurs près des champs.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Même référence deux fois : un seul encaissement, un seul reçu, soldes concordants.</p><p>2. Montant supérieur au solde : blocage avec le reste dû exact.</p><p>3. Contrepassation : solde revenu à l’état antérieur, trace conservée.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;FIN-02 · Facturation</p><p class="bullet">•&ensp;FIN-05 · Caisse, dépenses et budgets</p></article>
+<article id="FIN-04"><small>SMS PRO　 / 　R12　 / 　Pages finance　 / 　V3</small><h1>Impayés et relances</h1><p><code>/school/finance</code> (file impayés)</p>
+<p>Qui relancer, quand, avec quel plan d’apurement — sans jamais écrire à une mauvaise famille ?</p>
+<h2>Définition et objectif</h2>
+<p>Suivi des soldes échus : campagnes de relance configurables par canal, plans d’apurement datés avec échéances, litiges tracés. Les relances partent aux seules familles concernées, avec leurs montants exacts.</p>
+<h2>Parcours et présentation</h2>
+<p>File des impayés échus par ancienneté, campagnes programmées, plans en cours avec prochaines échéances.</p>
+<p>Recherche et ordre • Retard décroissant, montant.</p>
+<p>Informations à afficher • Famille, facture, solde, retard, dernière relance, plan éventuel.</p>
+<p>Téléphone • Cartes impayé avec solde et retard.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Campagne</td><td>Oui pour relancer</td><td>Canal, modèle, dates configurés</td><td>Canal sans consentement famille signalé</td></tr><tr><td>Plan d’apurement</td><td>Si accord</td><td>Échéances sommant au solde, dates futures</td><td>Somme incohérente refusée avec l’écart</td></tr><tr><td>Motif de litige</td><td>Si litige</td><td>Texte et pièces</td><td>Litige sans pièce accepté seulement comme déclaration datée</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Relancer</td><td>Envoie aux seules familles échues du filtre</td><td>Aperçu des destinataires comptés avant envoi</td></tr><tr><td>Proposer un plan</td><td>Échéancier daté à la famille</td><td>Acceptation tracée avant effet sur le solde</td></tr><tr><td>Suspendre une relance</td><td>Arrête les campagnes du dossier</td><td>Litige ou plan en cours</td></tr><tr><td>Exporter les impayés</td><td>Liste datée filtrée</td><td>Droit d’export financier</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Un plan d’apurement accepté remplace les relances courantes par ses propres échéances ; un défaut sur une échéance du plan est signalé avant toute nouvelle relance globale. Les montants relancés sont ceux du solde à la date d’envoi, jamais recalculés en silence après préparation.</p>
+<p>Habilitation • Relancer : R12 ; accorder un plan au-delà du seuil : visa.</p>
+<p>Destinataires • Familles concernées nommément ; direction sur les volumes et plans majeurs.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>Les campagnes sont préparées par R12 ; les plans sensibles suivent les seuils de l’école.</p>
+<h2>Validation directe et par email</h2>
+<p>Relances directes après récapitulatif ; plans au-delà du seuil selon les canaux configurés. L’acceptation familiale du plan est tracée par son canal propre.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : relances manuelles de l’Owner. Grande école : campagnes par ancienneté avec plans par famille.</p>
+<h2>Exemple de travail</h2>
+<p>Solde de 10 000 MAD : plan accepté en 2 échéances de 5 000 MAD les 05/02/2027 et 05/03/2027 ; relance globale suspendue pour ce dossier ; défaut le 05/02 signalé avec reprise du solde intact.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Mauvaise famille en destinataires : aperçu nominatif avant envoi obligatoire. Échecs d’envoi par destinataire relançables. Historique des relances et plans. Mobile : cartes impayés.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Campagne incluant une famille non échue : exclue au récapitulatif, jamais relancée.</p><p>2. Plan dont les échéances ne somment pas au solde : refus avec l’écart.</p><p>3. Défaut sur plan : alerte avant nouvelle campagne.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;FIN-02 · Facturation</p><p class="bullet">•&ensp;FIN-05 · Caisse, dépenses et budgets</p></article>
+<article id="FIN-05"><small>SMS PRO　 / 　R12　 / 　Pages finance　 / 　V3</small><h1>Caisse, dépenses et budgets</h1><p><code>/school/finance/cash</code> · <code>/school/finance/expenses</code> · <code>/school/finance/budgets</code></p>
+<p>La caisse du jour est-elle équilibrée, les dépenses justifiées dans les enveloppes, les budgets tenus ?</p>
+<h2>Définition et objectif</h2>
+<p>Trésorerie opérationnelle : ouverture et clôture de caisse avec comptage, petites dépenses justifiées, demandes d’achat et commandes fournisseurs, budgets et enveloppes, validation des dépenses par un approbateur distinct du demandeur.</p>
+<h2>Parcours et présentation</h2>
+<p>État de caisse du jour, mouvements justifiés, enveloppes budgétaires avec consommé/restant, file des dépenses à valider.</p>
+<p>Recherche et ordre • Date décroissante, enveloppe.</p>
+<p>Informations à afficher • Caisse, mouvements, justificatifs, enveloppe, consommé, restant, demandeur, valideur.</p>
+<p>Téléphone • Cartes par enveloppe et mouvement.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Ouverture de caisse</td><td>Oui pour espèces</td><td>Fonds d’ouverture compté</td><td>Déjà ouverte : état affiché</td></tr><tr><td>Mouvement / dépense</td><td>Oui</td><td>Montant, objet, justificatif</td><td>Sans justificatif au-delà du seuil refusé</td></tr><tr><td>Enveloppe</td><td>Oui</td><td>Budget ouvert avec restant</td><td>Dépassement : transmission au valideur supérieur</td></tr><tr><td>Fournisseur</td><td>Si achat</td><td>Fiche fournisseur de l’école</td><td>Fournisseur inconnu proposé en création tracée</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Ouvrir / clôturer la caisse</td><td>Fige le comptage du jour avec écart éventuel</td><td>Écart non expliqué : clôture refusée</td></tr><tr><td>Enregistrer une dépense</td><td>Prépare la demande justifiée</td><td>Aucun paiement avant validation</td></tr><tr><td>Valider une dépense</td><td>Engage l’enveloppe</td><td>Jamais sa propre demande sensible</td></tr><tr><td>Rapprocher</td><td>Compare mouvements et pièces bancaires</td><td>Écarts nommés ligne par ligne</td></tr><tr><td>Exporter</td><td>Journaux et budgets datés</td><td>Droit d’export financier</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Une dépense valide son enveloppe au moment de la validation (restant revérifié), pas à la préparation. La clôture de caisse compare comptage physique et mouvements : tout écart est expliqué ou la journée reste ouverte en anomalie tracée.</p>
+<p>Habilitation • Caisse : caissier/R12 ; valider les dépenses : approbateur distinct selon les enveloppes et seuils.</p>
+<p>Destinataires • Demandeur sur la décision ; direction sur les écarts majeurs ; consolidation groupe mensuelle si consentie.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>Les plafonds de caisse et de validation sont datés et affichés ; le cumul ne supprime pas la séparation.</p>
+<h2>Validation directe et par email</h2>
+<p>Validation de dépense selon les canaux configurés au-delà des seuils ; dans les enveloppes courantes, directe tracée.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : caisse unique de l’Owner. Grande école : caisses par site, rapprochements quotidiens, budgets par service.</p>
+<h2>Exemple de travail</h2>
+<p>Clôture du 15/01/2027 : comptage 12 340 MAD, mouvements attendus 12 390 MAD, écart −50 MAD expliqué par un justificatif de frais bancaires joint ; journée clôturée avec l’écart documenté.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Écart de caisse non expliqué bloquant la clôture. Double validation impossible (même résultat rendu). Historique complet. Mobile : cartes, clôture en panneau guidé.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Clôturer avec écart inexpliqué : refus.</p><p>2. Valider sa propre dépense : refus de séparation.</p><p>3. Dépasser l’enveloppe entre préparation et validation : blocage au restant réel.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;FIN-06 · Comptabilité et paie</p></article>
+<article id="FIN-06"><small>SMS PRO　 / 　R12　 / 　Pages finance　 / 　V3</small><h1>Comptabilité et paie</h1><p><code>/school/finance/accounting</code> · Paie du personnel (écran joint)</p>
+<p>Les journaux sont-ils arrêtés par période, et la paie préparée avec la RH puis payée sans doublon ?</p>
+<h2>Définition et objectif</h2>
+<p>Comptabilité de l’école : plan comptable localisé, journaux, écritures issues des pièces confirmées, bilans et états, exports pour l’expert-comptable, arrêtés de période. La paie y est traitée en jointure : variables de la RH (R16), contrôle et paiement par la finance, bulletins et exports déclaratifs selon les habilitations.</p>
+<h2>Parcours et présentation</h2>
+<p>Journaux par période ouverte, écritures avec pièces sources, arrêtés datés ; paie par période avec variables importées de la RH, contrôles d’écarts et bulletins.</p>
+<p>Recherche et ordre • Période décroissante, journal.</p>
+<p>Informations à afficher • Écriture, compte, débit/crédit, pièce source, période, état ; paie : personne (habilitée), variable, montant, état.</p>
+<p>Téléphone • Cartes par écriture et par période de paie.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Écriture</td><td>Oui</td><td>Compte du plan localisé, montants équilibrés</td><td>Déséquilibre refusé avec l’écart</td></tr><tr><td>Pièce source</td><td>Oui</td><td>Facture, encaissement, dépense validée</td><td>Écriture orpheline refusée</td></tr><tr><td>Période</td><td>Oui</td><td>Ouverte pour écrire</td><td>Close : écriture refusée, contrepassation par période ouverte</td></tr><tr><td>Variable de paie</td><td>Import RH</td><td>Heures, primes, absences datées</td><td>Variable sans source RH signalée</td></tr><tr><td>Arrêté</td><td>Décision</td><td>Contrôles d’équilibre réussis</td><td>Déséquilibre bloquant nommé</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Comptabiliser</td><td>Écrit la pièce confirmée au journal</td><td>Jamais une pièce non confirmée</td></tr><tr><td>Arrêter la période</td><td>Fige les journaux de la période</td><td>Déséquilibres levés exigés</td></tr><tr><td>Exporter pour l’expert-comptable</td><td>Fichier du format configuré</td><td>Périmètre et période en en-tête</td></tr><tr><td>Préparer la paie</td><td>Rapproche les variables RH</td><td>Écarts de présence nommés</td></tr><tr><td>Valider et payer</td><td>Émet les bulletins et le paiement</td><td>Validation conjointe au-delà des seuils ; doublon bloqué par référence</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Une période arrêtée ne se réécrit jamais : correction par écriture de contrepassation en période ouverte suivante, liée à l’originale. La paie d’une période ne se paie qu’une fois : la même référence de période bloque tout second paiement, y compris après un correctif qui exige une nouvelle période de régularisation.</p>
+<p>Habilitation • Comptabiliser et exporter : R12 ; arrêter : visa selon les seuils ; paie nominative : habilitation distincte conjointe RH/finance.</p>
+<p>Destinataires • Expert-comptable désigné sur les exports ; salariés sur leurs bulletins ; direction sur les arrêtés.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>R12 ne saisit pas les variables RH à la place de R16 ; il les contrôle. En petite école, l’Owner cumulant les deux fonctions garde les deux traces distinctes.</p>
+<h2>Validation directe et par email</h2>
+<p>Arrêté de période et paiement de paie : visa selon la configuration (directe ou email) ; comptabilisation courante directe tracée.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : journaux simples arrêtés par l’Owner. Grande école : arrêtés mensuels, exports comptables périodiques vers l’expert-comptable.</p>
+<h2>Exemple de travail</h2>
+<p>Janvier 2027 arrêté le 05/02/2027 : journaux équilibrés, export transmis ; une erreur de 2 000 MAD découverte ensuite est contrepassée en février avec référence à l’écriture de janvier, janvier restant inchangé. Paie de janvier payée une fois (référence PAY-2027-01) ; la tentative de second paiement est bloquée avant tout bulletin doublon.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Écriture déséquilibrée refusée au champ. Période close protégée. Notifications aux salariés sur les bulletins seuls. Historique complet des arrêtés et correctifs. Mobile : états et arrêtés en cartes, saisie comptable complète au desktop.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Écrire en période close : refus, contrepassation proposée en période ouverte.</p><p>2. Second paiement de la même période de paie : bloqué par référence.</p><p>3. Arrêté avec déséquilibre : refus avec l’écart par journal.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;FIN-00 · Tableau financier</p></article>
+<article id="FIN-ANNEXE"><small>SMS PRO　 / 　R12　 / 　Pages finance　 / 　V3</small><h1>Annexe — Écrans financiers et points de vue R12</h1><div class="tbl"><table><tr><th>Code</th><th>Écran</th><th>Point de vue Finance</th></tr><tr><td>BP-SCH-001</td><td>Tableau de bord établissement</td><td>Page FIN-00 ; synthèse financière</td></tr><tr><td>BP-SCH-013</td><td>Catalogue des services et articles</td><td>Articles tarifables des grilles FIN-01</td></tr><tr><td>BP-SCH-020</td><td>Tarifs et frais scolaires</td><td>Page FIN-01</td></tr><tr><td>BP-SCH-021</td><td>Factures scolaires</td><td>Page FIN-02</td></tr><tr><td>BP-SCH-022</td><td>Paiements et encaissements</td><td>Page FIN-03</td></tr><tr><td>BP-SCH-023</td><td>Caisses</td><td>Page FIN-05</td></tr><tr><td>BP-SCH-024</td><td>Dépenses</td><td>Page FIN-05</td></tr><tr><td>BP-SCH-025</td><td>Budgets</td><td>Page FIN-05</td></tr><tr><td>BP-SCH-026</td><td>Comptabilité générale</td><td>Page FIN-06</td></tr><tr><td>BP-SCH-045</td><td>Paie du personnel</td><td>Page FIN-06 ; jointure RH/finance, habilitation distincte</td></tr></table></div>
+<p>Les autres écrans BP-SCH relèvent des dossiers de leurs rôles (R09 à R11 pour le pilotage et la structure, R13 et suivants pour leurs domaines).</p></article>
+<footer><button id="prev">‹ Précédente</button><a href="#guide0">Retour au rôle</a><button id="next">Suivante ›</button></footer></main><script>
+const pages=[["Repères","Responsable financier","guide0"],["Repères","Droits et décisions","guide1"],["Repères","Règles de lecture et de recette","guide2"],["Pages finance","01 · Tableau financier","FIN-00"],["Pages finance","02 · Champs obligatoires, facultatifs et conditionnels","ext4"],["Pages finance","03 · Tarifs et frais","FIN-01"],["Pages finance","04 · Facturation","FIN-02"],["Pages finance","05 · Encaissements","FIN-03"],["Pages finance","06 · Impayés et relances","FIN-04"],["Pages finance","07 · Caisse, dépenses et budgets","FIN-05"],["Pages finance","08 · Comptabilité et paie","FIN-06"],["Pages finance","09 · Annexe — Écrans financiers et points de vue R12","FIN-ANNEXE"]],q=x=>document.querySelector(x),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let active=0;const words=pages.map(([g,t,k])=>norm(g+' '+t+' '+q('#'+k).textContent));
+function menu(){let nav=q('nav'),last='';nav.replaceChildren();pages.forEach(([g,t,k],i)=>{if(!words[i].includes(norm(q('input').value.trim())))return;if(g!==last){let b=document.createElement('b');b.textContent=g;nav.append(b);last=g}let a=document.createElement('a');a.href='#'+k;a.textContent=t;if(i===active)a.className='active';a.onclick=()=>q('aside').classList.remove('open');nav.append(a)});if(!last)nav.textContent='Aucun résultat. Modifier la recherche.'}
+function show(){active=Math.max(0,pages.findIndex(x=>x[2]===location.hash.slice(1)));document.querySelectorAll('article').forEach((a,i)=>a.classList.toggle('on',i===active));q('#count').textContent=active<3?'R12 · Repères '+(active+1)+' / 3':'R12 · Écran '+(active-3+1)+' / 9';q('#prev').disabled=!active;q('#next').disabled=active===pages.length-1;menu();window.scrollTo(0,0);let a=q('nav a.active');if(a&&a.offsetParent){let p=q('aside'),y=a.getBoundingClientRect().top;if(y<120||y>innerHeight-60)p.scrollTop+=y-155}}
+q('input').oninput=menu;q('#prev').onclick=()=>location.hash=pages[active-1][2];q('#next').onclick=()=>location.hash=pages[active+1][2];q('#one').onclick=()=>{document.body.classList.remove('all');print()};q('#all').onclick=()=>{document.body.classList.add('all');print()};window.onafterprint=()=>document.body.classList.remove('all');q('#open').onclick=()=>q('aside').classList.toggle('open');window.onhashchange=show;show()
+</script></body></html>

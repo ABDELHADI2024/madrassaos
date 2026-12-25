@@ -1,0 +1,70 @@
+relation,colonne,statut,premiere_migration_ou_vide
+academic_years,ends_on,PRESENT,00_missing_tables_stub.sql
+academic_years,id,PRESENT,00_missing_tables_stub.sql
+academic_years,is_current,PRESENT,schema.sql
+academic_years,label,PRESENT,schema.sql
+academic_years,name,PRESENT,00_missing_tables_stub.sql
+academic_years,school_id,PRESENT,00_missing_tables_stub.sql
+academic_years,starts_on,PRESENT,00_missing_tables_stub.sql
+academic_years,status,PRESENT,00_missing_tables_stub.sql
+audit_logs,action_code,PRESENT,schema.sql
+audit_logs,created_at,PRESENT,schema.sql
+audit_logs,domain,PRESENT,schema.sql
+audit_logs,entity_id,PRESENT,schema.sql
+audit_logs,entity_type,PRESENT,schema.sql
+audit_logs,id,PRESENT,schema.sql
+audit_logs,school_id,PRESENT,schema.sql
+group_memberships,group_id,RELATION ABSENTE (migrations locales),
+group_memberships,id,RELATION ABSENTE (migrations locales),
+group_memberships,role_code,RELATION ABSENTE (migrations locales),
+group_memberships,status,RELATION ABSENTE (migrations locales),
+group_memberships,user_id,RELATION ABSENTE (migrations locales),
+group_school_links,group_id,RELATION ABSENTE (migrations locales),
+group_school_links,id,RELATION ABSENTE (migrations locales),
+group_school_links,school_id,RELATION ABSENTE (migrations locales),
+group_school_links,status,RELATION ABSENTE (migrations locales),
+platform_admins,is_active,PRESENT,schema.sql
+platform_admins,role_code,PRESENT,schema.sql
+profiles,email,PRESENT,00_missing_tables_stub.sql
+profiles,full_name,PRESENT,schema.sql
+profiles,id,PRESENT,00_missing_tables_stub.sql
+profiles,preferred_locale,PRESENT,schema.sql
+profiles,role,PRESENT,00_missing_tables_stub.sql
+saas_owner_invitations,email,PRESENT,schema.sql
+saas_owner_invitations,expires_at,PRESENT,schema.sql
+saas_owner_invitations,first_name,PRESENT,schema.sql
+saas_owner_invitations,id,PRESENT,schema.sql
+saas_owner_invitations,last_name,PRESENT,schema.sql
+saas_owner_invitations,resend_count,PRESENT,schema.sql
+saas_owner_invitations,school_id,PRESENT,schema.sql
+saas_owner_invitations,status,PRESENT,schema.sql
+saas_plans,billing_cycle_months,PRESENT,schema.sql
+saas_plans,code,PRESENT,schema.sql
+saas_plans,id,PRESENT,schema.sql
+saas_plans,included_modules,PRESENT,schema.sql
+saas_plans,is_trial_plan,PRESENT,schema.sql
+saas_plans,max_students,PRESENT,schema.sql
+saas_plans,name,PRESENT,schema.sql
+saas_plans,price_cents,PRESENT,schema.sql
+school_groups,code,PRESENT,schema.sql
+school_groups,created_at,PRESENT,schema.sql
+school_groups,id,PRESENT,schema.sql
+school_groups,name,PRESENT,schema.sql
+school_groups,owner_user_id,PRESENT,schema.sql
+school_groups,shared_policies,PRESENT,schema.sql
+schools,city,COLONNE ABSENTE (migrations locales),
+schools,code,PRESENT,schema.sql
+schools,commercial_name,PRESENT,schema.sql
+schools,created_at,PRESENT,00_missing_tables_stub.sql
+schools,enabled_modules,PRESENT,schema.sql
+schools,group_id,PRESENT,schema.sql
+schools,id,PRESENT,00_missing_tables_stub.sql
+schools,is_active,PRESENT,00_missing_tables_stub.sql
+schools,name,PRESENT,00_missing_tables_stub.sql
+schools,official_name,PRESENT,schema.sql
+schools,opening_review_required,COLONNE ABSENTE (migrations locales),
+schools,owner_user_id,PRESENT,schema.sql
+schools,primary_color,PRESENT,00_missing_tables_stub.sql
+schools,secondary_color,PRESENT,00_missing_tables_stub.sql
+schools,slug,PRESENT,00_missing_tables_stub.sql
+schools,status,PRESENT,schema.sql

@@ -1,0 +1,105 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SMS PRO — R24 · Bibliothécaire</title><style>
+*{box-sizing:border-box}body{background:#f4f7fb;color:#10243a;margin:0;font:16px/1.6 system-ui,sans-serif}aside{width:315px;position:fixed;inset:0 auto 0 0;overflow:auto;background:white;border-right:1px solid #dce4ed}header{position:sticky;top:0;background:#fff;padding:20px 16px 9px;border-bottom:1px solid #dce4ed}strong,small,nav b,a{color:#087f78}strong{font-size:20px}small,nav b{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}header span{float:right;padding:4px 8px;background:#edf0ff;color:#4338ca;border-radius:6px;font-size:12px}input,button{border:1px solid #dce4ed;border-radius:8px;font:inherit;font-size:14px;padding:10px;background:white;color:inherit}input{width:100%;margin-top:12px}button{cursor:pointer}nav{padding:0 12px 36px}nav b{display:block;margin:20px 8px 8px}nav a{display:block;font-size:14px;text-decoration:none;padding:8px;border-radius:6px;color:#35465d}nav a.active,nav a:hover,button:hover{color:#075b56;background:#e1f5ef}nav a.active{font-weight:bold}main{margin-left:315px;padding:24px 4vw}article,footer,section{max-width:1050px;margin:auto}article{border:1px solid #dce4ed;border-radius:16px;background:white;padding:clamp(19px,4vw,52px);overflow-wrap:anywhere;display:none}article.on{display:block}h1{margin:10px 0;font-size:clamp(29px,3vw,42px);letter-spacing:-1px;line-height:1.2}h2{font-size:21px;line-height:1.35;margin:32px 0 10px;border-top:1px solid #dce4ed;padding-top:20px}p{margin:9px 0}code{font-size:14px;background:#edf2f8;padding:5px 9px;border-radius:6px}.lead{background:#effaf7;border-left:3px solid #087f78;padding:15px;font-size:18px;font-weight:600}.tbl{overflow:auto;margin:16px 0}table{border-collapse:collapse;font-size:14px;line-height:1.45;text-align:left;width:100%}th{background:#164456;color:white}td,th{padding:11px;vertical-align:top;min-width:93px;border:1px solid #dce4ed}td:first-child{font-weight:600}tr:nth-child(odd){background:#f4f7fb}section,footer{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px 0;flex-wrap:wrap;font-size:14px}#open{display:none}
+@media(max-width:850px){aside{display:none;width:100%;height:85vh;z-index:1;box-shadow:0 20px 50px #1234}aside.open{display:block}main{margin:0;padding:8px}#open{display:block}td,th{min-width:103px}header{padding:10px}}
+@media print{aside,section,footer,button{display:none!important}main{padding:0;margin:0}article{border:0;padding:0;max-width:none}body.all article{display:block;break-before:page}article:first-child{break-before:auto!important}.tbl{overflow:visible}body{font-size:11pt;background:white}tr{break-inside:avoid}h1,h2{break-after:avoid}table{font-size:9pt}td,th{min-width:0}th{color:black;background:#eee}a{text-decoration:none;color:inherit}}
+</style></head><body><aside><header><span>Pour examen</span><strong>SMS PRO</strong><input type="search" aria-label="Rechercher dans les fiches" placeholder="Rechercher une page, un mot."></header><nav></nav></aside><main><section><button id="open">Sommaire</button><div id="count"></div><div><button id="one">Imprimer la fiche</button> <button id="all">Imprimer tout</button></div></section>
+<article id="guide0"><small>SMS PRO　 / 　R24　 / 　Repères　 / 　V3</small><h1>Bibliothécaire</h1><p>R24 · librarian · Espace établissement · Version 3 pour examen</p>
+<p>Le bibliothécaire tient le catalogue et les exemplaires, prête et récupère les ouvrages par codes-barres, gère réservations et relances, suit pertes et retards, et fait l’inventaire du CDI. Un exemplaire déjà prêté ne peut pas être attribué une deuxième fois.</p>
+<h2>Identité du rôle</h2>
+<div class="tbl"><table><tr><th>Élément</th><th>Définition pour R24</th></tr><tr><td>Numéro et identifiant</td><td>R24 · <code>librarian</code></td></tr><tr><td>Espace</td><td>Établissement (<code>/school/logistics/library</code>)</td></tr><tr><td>Objectif principal</td><td>Chaque exemplaire a un état unique ; chaque prêt et chaque retour est horodaté et relançable</td></tr><tr><td>Supérieur éventuel</td><td>Directeur pédagogique (R11) pour le CDI</td></tr><tr><td>Collaborateurs</td><td>Enseignants, élèves lecteurs, secrétaire pour les relances</td></tr><tr><td>Relations externes</td><td>Aucune hors l’école</td></tr></table></div>
+<h2>Responsabilités</h2>
+<p class="bullet">•&ensp;<strong>Principales</strong> : cataloguer ouvrages et exemplaires avec codes-barres uniques ; enregistrer prêts et retours (lecteur identifié, échéance datée) ; gérer réservations FIFO datées et relances de retard ; consigner pertes et dommages avec procédure de l’école ; conduire les inventaires et rapports.</p><p class="bullet">•&ensp;<strong>Interdits</strong> : prêter un exemplaire déjà prêté, accéder aux finances complètes hors frais de perte éventuels transmis à la finance, gérer notes et RH, divulguer l’historique de lecture d’un élève au-delà du besoin du service.</p>
+<h2>Cycle de vie du rôle</h2>
+<p>Nomination par le directeur ; activation ; suspension/révocation avec transmission des prêts en cours ; champs obligatoires (code unique, échéance) exigés.</p>
+<h2>Première connexion</h2>
+<p>Arrivée sur la bibliothèque : exemplaires disponibles, prêts en cours, retards, réservations, relances à envoyer.</p>
+<h2>Navigation complète</h2>
+<p>Tableau de bord, Bibliothèque et CDI (catalogue, exemplaires, prêts, retours, réservations, inventaire).</p>
+<h2>Organisation selon la taille de l’école</h2>
+<p class="bullet">•&ensp;<strong>Petite école</strong> : CDI simple tenu par un enseignant-bibliothécaire.</p><p class="bullet">•&ensp;<strong>École moyenne</strong> : R24 dédié.</p><p class="bullet">•&ensp;<strong>Grande école</strong> : CDI central et satellites par site, inventaires tournants.</p>
+<h2>Le cas filé DEMO1</h2>
+<p>Prêt d’un exemplaire du « Petit Prince » (code EX-000412) à un élève de 6e : scan du code, prêt enregistré avec échéance au 26/01/2027 ; le même exemplaire tenté pour un second lecteur est refusé avec l’état « prêté jusqu’au 26/01 ». Retour le 25/01 : l’exemplaire repasse disponible et le premier réservataire est averti le jour même.</p></article>
+<article id="guide1"><small>SMS PRO　 / 　R24　 / 　Repères　 / 　V3</small><h1>Droits et décisions</h1><h2>Matrice des permissions</h2>
+<div class="tbl"><table><tr><th>Objet</th><th>Consulter</th><th>Créer</th><th>Modifier</th><th>Valider</th><th>Supprimer</th><th>Exporter</th></tr><tr><td>Catalogue et exemplaires</td><td>AUTORISÉ</td><td>AUTORISÉ</td><td>AUTORISÉ</td><td>Publier au catalogue : AUTORISÉ</td><td>Retirer du catalogue : CONDITIONNEL (inventaire)</td><td>AUTORISÉ</td></tr><tr><td>Prêts et retours</td><td>AUTORISÉ</td><td>Enregistrer : AUTORISÉ</td><td>CONDITIONNEL (corrections tracées)</td><td>Valider un prêt sensible : selon la règle</td><td>INTERDIT (retour ou perte)</td><td>AUTORISÉ</td></tr><tr><td>Réservations</td><td>AUTORISÉ</td><td>Enregistrer : AUTORISÉ</td><td>CONDITIONNEL (annulations datées)</td><td>Servir dans l’ordre : AUTORISÉ</td><td>Expirer avec motif : CONDITIONNEL</td><td>AUTORISÉ</td></tr><tr><td>Relances et retards</td><td>AUTORISÉ</td><td>Relancer : AUTORISÉ</td><td>CONDITIONNEL</td><td>INTERDIT (sanction hors bibliothèque)</td><td>INTERDIT</td><td>CONDITIONNEL</td></tr><tr><td>Pertes et inventaire</td><td>AUTORISÉ</td><td>Consigner : AUTORISÉ</td><td>CONDITIONNEL</td><td>Valider l’inventaire : CONDITIONNEL</td><td>INTERDIT</td><td>AUTORISÉ</td></tr><tr><td>Finances, notes, RH</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td></tr></table></div>
+<h2>Deux interrupteurs par opération</h2>
+<p>NON APPLICABLE — circulation quotidienne directe et horodatée. Les frais de perte éventuels sont transmis à la finance, jamais facturés ici hors droit.</p>
+<h2>Décision, exécution et notification</h2>
+<p>Prêt/scanner → échéance → relance si retard → retour ou perte consignée → réservataire suivant averti. Un exemplaire n’a qu’un état à la fois.</p></article>
+<article id="guide2"><small>SMS PRO　 / 　R24　 / 　Repères　 / 　V3</small><h1>Règles de lecture et de recette</h1><p>Contrat commun et cinq essais : dossier R02, article « Règles de lecture et de recette ».</p>
+<h2>Arbitrages propres à R24</h2>
+<p>Aucun arbitrage nouveau ; les durées de prêt et relances sont des paramètres de l’école.</p>
+<h2>Origine et suivi</h2>
+<p>Blueprint §05-R24, §09 ; V2 fiche « Bibliothécaire » et parcours « Prêter puis récupérer un ouvrage ». Suivi V3 : R24 produit pour examen après R23.</p>
+<h2>Grille des 30 critères de revue</h2>
+<div class="tbl"><table><tr><th>Critère</th><th>Où vérifier</th></tr><tr><td>01 Définition</td><td>Question en tête de page</td></tr><tr><td>02 Utilité</td><td>Décision attendue par page</td></tr><tr><td>03 Acteurs</td><td>Matrice ; Habilitation</td></tr><tr><td>04 Prérequis</td><td>Règle de décision</td></tr><tr><td>05 Exemple</td><td>Exemple de travail ; cas filé prêt</td></tr><tr><td>06 Petite école</td><td>Variantes des pages</td></tr><tr><td>07 Grande école</td><td>Variantes des pages</td></tr><tr><td>08 Groupe</td><td>Aucun accès groupe</td></tr><tr><td>09 Menu</td><td>Navigation complète</td></tr><tr><td>10 Pages</td><td>Les pages BIB ci-dessous + annexe</td></tr><tr><td>11 Présentation</td><td>Parcours des pages</td></tr><tr><td>12 Indicateurs</td><td>Page CDI du jour</td></tr><tr><td>13 Colonnes</td><td>Tableaux de champs</td></tr><tr><td>14 Recherche</td><td>Recherche et ordre</td></tr><tr><td>15 Formulaires</td><td>Tableaux de champs</td></tr><tr><td>16 Obligations</td><td>Colonne Requis</td></tr><tr><td>17 Boutons</td><td>Tableaux Boutons et effets</td></tr><tr><td>18 Panneaux</td><td>Confirmations de prêt/retour</td></tr><tr><td>19 Calculs</td><td>Échéances et retards</td></tr><tr><td>20 Permissions</td><td>Matrice</td></tr><tr><td>21 Cumul</td><td>Rubrique Permissions</td></tr><tr><td>22 Validation</td><td>Rubrique Validation</td></tr><tr><td>23 Circuit</td><td>Circuits du dossier rôle</td></tr><tr><td>24 Relations</td><td>Destinataires</td></tr><tr><td>25 Notifications</td><td>Rubriques notifications</td></tr><tr><td>26 Erreurs</td><td>Colonne « Si le contrôle échoue »</td></tr><tr><td>27 Historique</td><td>Prêts et retours horodatés</td></tr><tr><td>28 Exports</td><td>Listes de prêts et catalogue</td></tr><tr><td>29 Mobile</td><td>Rubrique mobile</td></tr><tr><td>30 Recette</td><td>Contrôles de recette ; Tests-Acceptation</td></tr></table></div></article>
+<article id="BIB-01"><small>SMS PRO　 / 　R24　 / 　Pages bibliothèque　 / 　V3</small><h1>CDI du jour</h1><p><code>/school/logistics/library</code></p>
+<p>Quels exemplaires sont disponibles, quels prêts sont en retard et quelles réservations servir aujourd’hui ?</p>
+<h2>Définition et objectif</h2>
+<p>Pilotage du CDI : disponibles par code unique, prêts en cours avec échéances, retards à relancer, réservations à servir dans l’ordre, documents endommagés signalés.</p>
+<h2>Parcours et présentation</h2>
+<p>Cartes disponibles/prêts/retards/réservations, file des retards par ancienneté.</p>
+<p>Recherche et ordre • Retard décroissant, échéance.</p>
+<p>Informations à afficher • Exemplaires disponibles, prêts en cours, retours en retard, réservations, relances.</p>
+<p>Téléphone • Cartes par état, scan en une touche.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Code exemplaire</td><td>Oui pour prêter</td><td>Code-barres unique du catalogue</td><td>Code inconnu refusé</td></tr><tr><td>Lecteur</td><td>Oui pour prêter</td><td>Élève ou personnel identifié</td><td>Lecteur inconnu refusé</td></tr><tr><td>Échéance</td><td>Calculée</td><td>Règle de prêt de l’école</td><td>Dépassée = retard nommé</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Prêter</td><td>Enregistre prêt et échéance</td><td>Exemplaire disponible seulement</td></tr><tr><td>Retourner</td><td>Repasse l’exemplaire disponible</td><td>Prêt ouvert correspondant exigé</td></tr><tr><td>Relancer</td><td>Message au lecteur en retard</td><td>Une relance par échéance échue selon la règle</td></tr><tr><td>Servir une réservation</td><td>Prêt au premier réservataire</td><td>Ordre FIFO revérifié</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Identifier le lecteur et scanner un exemplaire disponible ; enregistrer le prêt, l’échéance et, si nécessaire, une relance ; pointer le retour et avertir le prochain réservataire. Un exemplaire déjà prêté ne peut pas être attribué une deuxième fois.</p>
+<p>Habilitation • Gérer le CDI de l’école.</p>
+<p>Destinataires • Lecteurs concernés ; finance seulement sur les pertes transmises selon la règle.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>L’historique de lecture d’un élève n’est visible qu’au besoin du service (prêts en cours et retards).</p>
+<h2>Validation directe et par email</h2>
+<p>NON APPLICABLE — circulation directe horodatée.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : CDI unique. Grande école : satellites avec inventaires séparés par site.</p>
+<h2>Exemple de travail</h2>
+<p>EX-000412 prêté jusqu’au 26/01/2027 ; tentative de prêt au second lecteur refusée avec cet état ; retour le 25/01 et premier réservataire averti le jour même.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Retard visible jusqu’à retour ou perte consignée. Relances tracées. Historique des prêts. Mobile : scan et cartes.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Prêter un exemplaire déjà prêté : refus avec l’échéance en cours.</p><p>2. Retour : exemplaire disponible et réservataire averti.</p><p>3. Retard relancé une fois par échéance selon la règle.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;BIB-02 · Catalogue, prêts et inventaire</p></article>
+<article id="BIB-02"><small>SMS PRO　 / 　R24　 / 　Pages bibliothèque　 / 　V3</small><h1>Catalogue, prêts et inventaire</h1><p><code>/school/logistics/library</code></p>
+<p>Chaque exemplaire est-il au catalogue avec son code unique, et l’inventaire confirme-t-il les états ?</p>
+<h2>Définition et objectif</h2>
+<p>Catalogue et exemplaires (codes uniques), prêts/retours complets, réservations ordonnées, pertes et dommages consignés, inventaire périodique rapprochant rayonnage et système.</p>
+<h2>Parcours et présentation</h2>
+<p>Catalogue par titre avec exemplaires et états, registre des prêts, file des réservations, écarts d’inventaire.</p>
+<p>Recherche et ordre • Titre, code ; date pour les prêts.</p>
+<p>Informations à afficher • Titre, exemplaire, code, état, lecteur (besoin du service), échéance, réservation.</p>
+<p>Téléphone • Cartes par titre et exemplaire.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Titre / auteur</td><td>Oui</td><td>Notice du catalogue</td><td>Notice incomplète signalée</td></tr><tr><td>Code exemplaire</td><td>Oui</td><td>Unique dans l’école</td><td>Doublon de code refusé</td></tr><tr><td>État</td><td>Calculé</td><td>Disponible, prêté, réservé, perdu, endommagé</td><td>Transition illégale refusée</td></tr><tr><td>Réservation</td><td>Si demandée</td><td>Lecteur, date, rang</td><td>Rang recalculé affiché</td></tr><tr><td>Écart d’inventaire</td><td>Si constaté</td><td>Code, état système, constat</td><td>Écart sans constat refusé</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Ajouter un exemplaire</td><td>Code unique et état disponible</td><td>Doublon bloqué</td></tr><tr><td>Enregistrer un prêt</td><td>Lecteur et échéance horodatés</td><td>Disponible seulement</td></tr><tr><td>Enregistrer un retour</td><td>Clôt le prêt, avertit le réservataire</td><td>Prêt ouvert exigé</td></tr><tr><td>Consigner une perte</td><td>État perdu daté, frais éventuels transmis</td><td>Jamais de suppression du prêt</td></tr><tr><td>Lancer l’inventaire</td><td>Rapproche rayonnage et système</td><td>Écarts nommés avant validation</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Le code-barres fait foi pour l’exemplaire : deux exemplaires du même titre portent deux codes et deux états indépendants.</p>
+<p>Habilitation • Tenir catalogue, prêts et inventaire du CDI.</p>
+<p>Destinataires • Lecteurs pour prêts, retours et réservations disponibles ; finance sur les seuls frais de perte configurés.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>Aucune décision hors bibliothèque ; les sanctions de retard relèvent des règles de l’école hors produit fonctionnel ici.</p>
+<h2>Validation directe et par email</h2>
+<p>NON APPLICABLE — opérations directes horodatées.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : catalogue court, inventaire annuel. Grande école : inventaires tournants par site.</p>
+<h2>Exemple de travail</h2>
+<p>Inventaire de juin : 1 240 exemplaires attendus, 1 237 retrouvés, 2 perdus consignés, 1 endommagé retiré du prêt — écarts validés avec motifs avant clôture.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Code en double bloqué à la création. Historique complet des prêts et pertes. Mobile : scan par code.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Créer deux exemplaires avec le même code : refus du second.</p><p>2. Perte consignée : prêt clos sans suppression, frais transmis si configurés.</p><p>3. Inventaire : aucun écart validé sans constat ligne par ligne.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;BIB-01 · CDI du jour</p></article>
+<article id="BIB-ANNEXE"><small>SMS PRO　 / 　R24　 / 　Pages bibliothèque　 / 　V3</small><h1>Annexe — Écran bibliothèque et points de vue R24</h1><div class="tbl"><table><tr><th>Code</th><th>Écran</th><th>Point de vue Bibliothécaire</th></tr><tr><td>BP-SCH-001</td><td>Tableau de bord établissement</td><td>Page BIB-01 ; vues CDI seulement</td></tr><tr><td>BP-SCH-053</td><td>Bibliothèque et CDI</td><td>Page BIB-02</td></tr></table></div>
+<p>Les autres écrans BP-SCH relèvent des dossiers de leurs rôles.</p></article>
+<footer><button id="prev">‹ Précédente</button><a href="#guide0">Retour au rôle</a><button id="next">Suivante ›</button></footer></main><script>
+const pages=[["Repères","Bibliothécaire","guide0"],["Repères","Droits et décisions","guide1"],["Repères","Règles de lecture et de recette","guide2"],["Pages bibliothèque","01 · CDI du jour","BIB-01"],["Pages bibliothèque","02 · Catalogue, prêts et inventaire","BIB-02"],["Pages bibliothèque","03 · Annexe — Écran bibliothèque et points de vue R24","BIB-ANNEXE"]],q=x=>document.querySelector(x),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let active=0;const words=pages.map(([g,t,k])=>norm(g+' '+t+' '+q('#'+k).textContent));
+function menu(){let nav=q('nav'),last='';nav.replaceChildren();pages.forEach(([g,t,k],i)=>{if(!words[i].includes(norm(q('input').value.trim())))return;if(g!==last){let b=document.createElement('b');b.textContent=g;nav.append(b);last=g}let a=document.createElement('a');a.href='#'+k;a.textContent=t;if(i===active)a.className='active';a.onclick=()=>q('aside').classList.remove('open');nav.append(a)});if(!last)nav.textContent='Aucun résultat. Modifier la recherche.'}
+function show(){active=Math.max(0,pages.findIndex(x=>x[2]===location.hash.slice(1)));document.querySelectorAll('article').forEach((a,i)=>a.classList.toggle('on',i===active));q('#count').textContent=active<3?'R24 · Repères '+(active+1)+' / 3':'R24 · Écran '+(active-3+1)+' / 3';q('#prev').disabled=!active;q('#next').disabled=active===pages.length-1;menu();window.scrollTo(0,0);let a=q('nav a.active');if(a&&a.offsetParent){let p=q('aside'),y=a.getBoundingClientRect().top;if(y<120||y>innerHeight-60)p.scrollTop+=y-155}}
+q('input').oninput=menu;q('#prev').onclick=()=>location.hash=pages[active-1][2];q('#next').onclick=()=>location.hash=pages[active+1][2];q('#one').onclick=()=>{document.body.classList.remove('all');print()};q('#all').onclick=()=>{document.body.classList.add('all');print()};window.onafterprint=()=>document.body.classList.remove('all');q('#open').onclick=()=>q('aside').classList.toggle('open');window.onhashchange=show;show()
+</script></body></html>

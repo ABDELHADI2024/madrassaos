@@ -1,0 +1,147 @@
+﻿Lot principal proposé,Code,Titre,Chemin cible AUD09,Circuits cités,État produit
+DEV02,BP-SCH-024,Dépenses,/school/finance/expenses,CIRC-12,À vérifier dans le code
+DEV02,BP-SCH-028,Approbations,/school/governance/approvals,CIRC-12,À vérifier dans le code
+DEV02,BP-SCH-044,Congés et absences RH,/school/hr/leaves,CIRC-15,À vérifier dans le code
+DEV03,BP-SA1-001,Tableau de bord SaaS,/platform,,À vérifier dans le code
+DEV03,BP-SA1-002,Liste des prospects,/platform/prospects,,À vérifier dans le code
+DEV03,BP-SA1-003,Fiche prospect,/platform/prospects/[id],,À vérifier dans le code
+DEV03,BP-SA1-004,Liste des accords commerciaux,/platform/agreements,,À vérifier dans le code
+DEV03,BP-SA1-005,Fiche accord,/platform/agreements/[id],,À vérifier dans le code
+DEV03,BP-SA1-006,Liste des abonnements,/platform/subscriptions,,À vérifier dans le code
+DEV03,BP-SA1-007,Fiche abonnement,/platform/subscriptions/[id],,À vérifier dans le code
+DEV03,BP-SA1-008,Liste des factures SaaS,/platform/invoices,,À vérifier dans le code
+DEV03,BP-SA1-009,Fiche facture SaaS,/platform/invoices/[id],,À vérifier dans le code
+DEV03,BP-SA1-010,Liste des encaissements SaaS,/platform/payments,,À vérifier dans le code
+DEV03,BP-SA1-011,Catalogue des offres,/platform/plans,,À vérifier dans le code
+DEV03,BP-SA1-012,Fiche offre,/platform/plans/[id],,À vérifier dans le code
+DEV03,BP-SA1-013,Tickets support,/platform/support,,À vérifier dans le code
+DEV03,BP-SA1-014,Fiche ticket,/platform/support/[id],,À vérifier dans le code
+DEV03,BP-SA1-015,Paramètres plateforme,/platform/settings,,À vérifier dans le code
+DEV04,BP-SA2-001,Liste des établissements,/platform/schools,,À vérifier dans le code
+DEV04,BP-SA2-002,Fiche établissement,/platform/schools/[id],,À vérifier dans le code
+DEV04,BP-SA2-003,Onglet Vue d'ensemble,/platform/schools/[id]?tab=overview,,À vérifier dans le code
+DEV04,BP-SA2-004,Onglet Propriétaire et accès,/platform/schools/[id]?tab=owner,,À vérifier dans le code
+DEV04,BP-SA2-005,Onglet Préparation et ouverture,/platform/schools/[id]?tab=opening,CIRC-01,À vérifier dans le code
+DEV04,BP-SA2-006,Onglet Modules,/platform/schools/[id]?tab=modules,,À vérifier dans le code
+DEV04,BP-SA2-007,Onglet Abonnement et factures,/platform/schools/[id]?tab=billing,,À vérifier dans le code
+DEV04,BP-SA2-008,Onglet Support et historique,/platform/schools/[id]?tab=support,,À vérifier dans le code
+DEV04,BP-SA2-009,Créer une école,/platform/schools/create,,À vérifier dans le code
+DEV04,BP-SA2-010,Assistant création école,/platform/schools/create/wizard,,À vérifier dans le code
+DEV04,BP-SA2-011,Invitation propriétaire,/platform/schools/[id]/invite,CIRC-01,À vérifier dans le code
+DEV04,BP-SA2-012,Gestion modules,/platform/schools/[id]/modules,,À vérifier dans le code
+DEV04,BP-SCH-031,Fonctionnalités (Modules actifs),/school/governance/features,CIRC-01,À vérifier dans le code
+DEV05,BP-SCH-001,Tableau de bord établissement,/school/dashboard,CIRC-09,À vérifier dans le code
+DEV05,BP-SCH-027,Gouvernance,/school/governance,,À vérifier dans le code
+DEV05,BP-SCH-029,Audit établissement,/school/governance/audit,,À vérifier dans le code
+DEV05,BP-SCH-030,Délégations,/school/governance/delegations,CIRC-12,À vérifier dans le code
+DEV05,BP-SCH-032,Membres,/school/governance/memberships,CIRC-01,À vérifier dans le code
+DEV05,BP-SCH-033,Organisation,/school/governance/org,,À vérifier dans le code
+DEV05,BP-SCH-034,Permissions et attribution des responsabilités,/school/governance/permissions,,À vérifier dans le code
+DEV05,BP-SCH-035,Privacy et confidentialité,/school/governance/privacy,,À vérifier dans le code
+DEV05,BP-SCH-036,Rôles de l'établissement,/school/governance/roles,,À vérifier dans le code
+DEV05,BP-SCH-037,Sécurité,/school/governance/security,,À vérifier dans le code
+DEV05,BP-SCH-038,Workflows de validation,/school/governance/workflows,,À vérifier dans le code
+DEV05,BP-SCH-058,Tâches de l'établissement,/school/tasks,,À vérifier dans le code
+DEV05,BP-SCH-059,Espace de travail (Workspace),/school/workspace,,À vérifier dans le code
+DEV06,BP-SCH-010,Admissions,/school/admissions,CIRC-02,À vérifier dans le code
+DEV06,BP-SCH-011,Réinscriptions,/school/admissions/enrollments,CIRC-02,À vérifier dans le code
+DEV06,BP-SCH-057,Élèves,/school/students,CIRC-02,À vérifier dans le code
+DEV07,BP-PRT-001,Tableau de bord enseignant,/portal/teacher,CIRC-09,À vérifier dans le code
+DEV07,BP-PRT-002,Mes classes,/portal/teacher/agenda,CIRC-03,À vérifier dans le code
+DEV07,BP-PRT-003,Emploi du temps enseignant,/portal/teacher/timetable,CIRC-04,À vérifier dans le code
+DEV07,BP-PRT-004,Appel et présences,/portal/teacher/attendance,CIRC-09,À vérifier dans le code
+DEV07,BP-PRT-005,Devoirs et contenus,/portal/teacher/homework,CIRC-06,À vérifier dans le code
+DEV07,BP-PRT-006,Évaluations et notes,/portal/teacher/grades,CIRC-07,À vérifier dans le code
+DEV07,BP-PRT-007,Messagerie enseignant,/portal/teacher/messages,,À vérifier dans le code
+DEV07,BP-PRT-008,Cahier de texte,/portal/teacher/resources,CIRC-05,À vérifier dans le code
+DEV07,BP-PRT-009,Mes documents enseignant,/portal/teacher/documents,CIRC-13,À vérifier dans le code
+DEV07,BP-PRT-010,Mon profil enseignant,/portal/teacher/profile,,À vérifier dans le code
+DEV07,BP-SCH-002,Classes,/school/academics/classes,CIRC-03,À vérifier dans le code
+DEV07,BP-SCH-003,Matières,/school/academics/subjects,CIRC-03,À vérifier dans le code
+DEV07,BP-SCH-004,Programmes scolaires,/school/academics/programs,CIRC-03,À vérifier dans le code
+DEV07,BP-SCH-005,Évaluations,/school/academics/evaluations,CIRC-07,À vérifier dans le code
+DEV07,BP-SCH-006,Examens,/school/academics/exams,CIRC-04,À vérifier dans le code
+DEV07,BP-SCH-007,Emplois du temps,/school/academics/timetable,CIRC-04,À vérifier dans le code
+DEV07,BP-SCH-008,Années scolaires,/school/academics/years,CIRC-03,À vérifier dans le code
+DEV07,BP-SCH-009,Compétences,/school/academics/competencies,CIRC-07,À vérifier dans le code
+DEV07,BP-SCH-012,Présences et absences,/school/attendance,CIRC-09,À vérifier dans le code
+DEV07,BP-SCH-018,Discipline et vie scolaire,/school/discipline,CIRC-10,À vérifier dans le code
+DEV07,BP-SCH-039,Notes et bulletins,/school/grades,CIRC-08,À vérifier dans le code
+DEV07,BP-SCH-040,Devoirs,/school/homework,CIRC-06,À vérifier dans le code
+DEV07,BP-SCH-060,Rentrée et passage d'année,/school/year-transition,CIRC-03,À vérifier dans le code
+DEV08,BP-SCH-020,Tarifs et frais scolaires,/school/finance/fees,CIRC-11,À vérifier dans le code
+DEV08,BP-SCH-021,Factures scolaires,/school/finance/invoices,CIRC-11,À vérifier dans le code
+DEV08,BP-SCH-022,Paiements et encaissements,/school/finance/payments,CIRC-11,À vérifier dans le code
+DEV08,BP-SCH-023,Caisses,/school/finance/cash,CIRC-11,À vérifier dans le code
+DEV08,BP-SCH-025,Budgets,/school/finance/budgets,CIRC-12,À vérifier dans le code
+DEV08,BP-SCH-026,Comptabilité générale,/school/finance/accounting,CIRC-11,À vérifier dans le code
+DEV09,BP-SCH-014,Communication et annonces,/school/communication,CIRC-14,À vérifier dans le code
+DEV09,BP-SCH-015,Messagerie interne,/school/communication/messages,,À vérifier dans le code
+DEV09,BP-SCH-016,Centre de notifications,/school/communication/notifications,,À vérifier dans le code
+DEV09,BP-SCH-017,Tâches de communication,/school/communication/tasks,,À vérifier dans le code
+DEV09,BP-SCH-019,Documents et attestations,/school/documents,CIRC-13,À vérifier dans le code
+DEV09,BP-SCH-041,Tableau de bord RH,/school/hr,,À vérifier dans le code
+DEV09,BP-SCH-042,Carrière et évolutions,/school/hr/career,,À vérifier dans le code
+DEV09,BP-SCH-043,Dossiers du personnel,/school/hr/employees,,À vérifier dans le code
+DEV09,BP-SCH-045,Paie du personnel,/school/hr/payroll,,À vérifier dans le code
+DEV09,BP-SCH-046,Qualifications et diplômes,/school/hr/qualifications,,À vérifier dans le code
+DEV09,BP-SCH-047,Recrutement,/school/hr/recruitment,,À vérifier dans le code
+DEV09,BP-SCH-055,Import/Export Massar,/school/massar,CIRC-13,À vérifier dans le code
+DEV09,BP-SCH-056,Identité visuelle (Branding),/school/settings/branding,CIRC-13,À vérifier dans le code
+DEV10,BP-SCH-013,Catalogue des services et articles,/school/catalog,,À vérifier dans le code
+DEV10,BP-SCH-048,Logistique et équipements,/school/logistics,,À vérifier dans le code
+DEV10,BP-SCH-049,Activités parascolaires,/school/logistics/activities,CIRC-14,À vérifier dans le code
+DEV10,BP-SCH-050,Cantine scolaire,/school/logistics/canteen,CIRC-17,À vérifier dans le code
+DEV10,BP-SCH-051,Installations et salles,/school/logistics/facilities,CIRC-04,À vérifier dans le code
+DEV10,BP-SCH-052,Infirmerie et santé scolaire,/school/logistics/infirmary,CIRC-19,À vérifier dans le code
+DEV10,BP-SCH-053,Bibliothèque et CDI,/school/logistics/library,CIRC-18,À vérifier dans le code
+DEV10,BP-SCH-054,Transport scolaire,/school/logistics/transport,CIRC-16,À vérifier dans le code
+DEV11,BP-GRP-001,Tableau de bord groupe,/group,CIRC-20,À vérifier dans le code
+DEV11,BP-GRP-002,Admissions groupe,/group/admissions,,À vérifier dans le code
+DEV11,BP-GRP-003,Communication groupe,/group/communication,,À vérifier dans le code
+DEV11,BP-GRP-004,Finance groupe,/group/finance,,À vérifier dans le code
+DEV11,BP-GRP-005,RH groupe,/group/hr,,À vérifier dans le code
+DEV11,BP-GRP-006,Pédagogie groupe,/group/pedagogy,,À vérifier dans le code
+DEV11,BP-GRP-007,Politiques communes,/group/policies,,À vérifier dans le code
+DEV11,BP-GRP-008,Gestion mandats,/group/members,,À vérifier dans le code
+DEV11,BP-GRP-009,Rattachements écoles,/group/links,CIRC-20,À vérifier dans le code
+DEV11,BP-GRP-010,Journal d'audit groupe,/group/audit,,À vérifier dans le code
+DEV11,BP-GRP-011,Export CSV groupe,/group/export,CIRC-20,À vérifier dans le code
+DEV12,BP-PAR-001,Tableau de bord parent,/portal/parent,CIRC-09,À vérifier dans le code
+DEV12,BP-PAR-002,Mes enfants,/portal/parent/children,CIRC-02,À vérifier dans le code
+DEV12,BP-PAR-003,Cours et ressources,/portal/parent/resources,CIRC-05,À vérifier dans le code
+DEV12,BP-PAR-004,Devoirs de l'enfant,/portal/parent/homework,CIRC-06,À vérifier dans le code
+DEV12,BP-PAR-005,Notes et résultats,/portal/parent/grades,CIRC-07,À vérifier dans le code
+DEV12,BP-PAR-006,Bulletins scolaires,/portal/parent/bulletins,CIRC-08,À vérifier dans le code
+DEV12,BP-PAR-007,Absences et retards,/portal/parent/attendance,CIRC-09,À vérifier dans le code
+DEV12,BP-PAR-008,Discipline enfant,/portal/parent/discipline,CIRC-10,À vérifier dans le code
+DEV12,BP-PAR-009,Finance et factures famille,/portal/parent/finance,CIRC-11,À vérifier dans le code
+DEV12,BP-PAR-010,Autorisations parentales,/portal/parent/authorizations,CIRC-14,À vérifier dans le code
+DEV12,BP-PAR-011,Transport scolaire enfant,/portal/parent/transport,CIRC-16,À vérifier dans le code
+DEV12,BP-PAR-012,Cantine enfant,/portal/parent/cantine,CIRC-17,À vérifier dans le code
+DEV12,BP-PAR-013,Santé scolaire enfant,/portal/parent/health,CIRC-19,À vérifier dans le code
+DEV12,BP-PAR-014,Documents famille,/portal/parent/documents,CIRC-13,À vérifier dans le code
+DEV12,BP-PAR-015,Messagerie parent,/portal/parent/messages,,À vérifier dans le code
+DEV12,BP-PAR-016,Agenda et événements,/portal/parent/calendar,CIRC-04,À vérifier dans le code
+DEV12,BP-PAR-017,Notifications parent,/portal/parent/notifications,,À vérifier dans le code
+DEV12,BP-PAR-018,Mon profil parent,/portal/parent/profile,CIRC-02,À vérifier dans le code
+DEV12,BP-PAR-019,Emploi du temps enfant,/portal/parent/timetable,CIRC-04,À vérifier dans le code
+DEV12,BP-STU-001,Tableau de bord élève,/portal/student,CIRC-06,À vérifier dans le code
+DEV12,BP-STU-002,Mes matières,/portal/student/subjects,CIRC-03,À vérifier dans le code
+DEV12,BP-STU-003,Emploi du temps élève,/portal/student/timetable,CIRC-04,À vérifier dans le code
+DEV12,BP-STU-004,Cours et ressources élève,/portal/student/resources,CIRC-05,À vérifier dans le code
+DEV12,BP-STU-005,Cahier de texte élève,/portal/student/homework,CIRC-05,À vérifier dans le code
+DEV12,BP-STU-006,Devoirs élève,/portal/student/assignments,CIRC-06,À vérifier dans le code
+DEV12,BP-STU-007,Évaluations élève,/portal/student/evaluations,CIRC-07,À vérifier dans le code
+DEV12,BP-STU-008,Notes et résultats élève,/portal/student/grades,CIRC-07,À vérifier dans le code
+DEV12,BP-STU-009,Bulletins élève,/portal/student/bulletins,CIRC-08,À vérifier dans le code
+DEV12,BP-STU-010,Assiduité élève,/portal/student/attendance,CIRC-09,À vérifier dans le code
+DEV12,BP-STU-011,Discipline élève,/portal/student/discipline,CIRC-10,À vérifier dans le code
+DEV12,BP-STU-012,Bibliothèque élève,/portal/student/library,CIRC-18,À vérifier dans le code
+DEV12,BP-STU-013,Transport élève,/portal/student/transport,CIRC-16,À vérifier dans le code
+DEV12,BP-STU-014,Cantine élève,/portal/student/canteen,CIRC-17,À vérifier dans le code
+DEV12,BP-STU-015,Mes demandes élève,/portal/student/requests,CIRC-13,À vérifier dans le code
+DEV12,BP-STU-016,Messagerie élève,/portal/student/messages,,À vérifier dans le code
+DEV12,BP-STU-017,Agenda élève,/portal/student/calendar,CIRC-04,À vérifier dans le code
+DEV12,BP-STU-018,Notifications élève,/portal/student/notifications,,À vérifier dans le code
+DEV12,BP-STU-019,Mon profil élève,/portal/student/profile,,À vérifier dans le code

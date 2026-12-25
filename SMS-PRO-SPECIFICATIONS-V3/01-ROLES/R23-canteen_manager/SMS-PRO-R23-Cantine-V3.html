@@ -1,0 +1,105 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SMS PRO — R23 · Responsable cantine</title><style>
+*{box-sizing:border-box}body{background:#f4f7fb;color:#10243a;margin:0;font:16px/1.6 system-ui,sans-serif}aside{width:315px;position:fixed;inset:0 auto 0 0;overflow:auto;background:white;border-right:1px solid #dce4ed}header{position:sticky;top:0;background:#fff;padding:20px 16px 9px;border-bottom:1px solid #dce4ed}strong,small,nav b,a{color:#087f78}strong{font-size:20px}small,nav b{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}header span{float:right;padding:4px 8px;background:#edf0ff;color:#4338ca;border-radius:6px;font-size:12px}input,button{border:1px solid #dce4ed;border-radius:8px;font:inherit;font-size:14px;padding:10px;background:white;color:inherit}input{width:100%;margin-top:12px}button{cursor:pointer}nav{padding:0 12px 36px}nav b{display:block;margin:20px 8px 8px}nav a{display:block;font-size:14px;text-decoration:none;padding:8px;border-radius:6px;color:#35465d}nav a.active,nav a:hover,button:hover{color:#075b56;background:#e1f5ef}nav a.active{font-weight:bold}main{margin-left:315px;padding:24px 4vw}article,footer,section{max-width:1050px;margin:auto}article{border:1px solid #dce4ed;border-radius:16px;background:white;padding:clamp(19px,4vw,52px);overflow-wrap:anywhere;display:none}article.on{display:block}h1{margin:10px 0;font-size:clamp(29px,3vw,42px);letter-spacing:-1px;line-height:1.2}h2{font-size:21px;line-height:1.35;margin:32px 0 10px;border-top:1px solid #dce4ed;padding-top:20px}p{margin:9px 0}code{font-size:14px;background:#edf2f8;padding:5px 9px;border-radius:6px}.lead{background:#effaf7;border-left:3px solid #087f78;padding:15px;font-size:18px;font-weight:600}.tbl{overflow:auto;margin:16px 0}table{border-collapse:collapse;font-size:14px;line-height:1.45;text-align:left;width:100%}th{background:#164456;color:white}td,th{padding:11px;vertical-align:top;min-width:93px;border:1px solid #dce4ed}td:first-child{font-weight:600}tr:nth-child(odd){background:#f4f7fb}section,footer{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px 0;flex-wrap:wrap;font-size:14px}#open{display:none}
+@media(max-width:850px){aside{display:none;width:100%;height:85vh;z-index:1;box-shadow:0 20px 50px #1234}aside.open{display:block}main{margin:0;padding:8px}#open{display:block}td,th{min-width:103px}header{padding:10px}}
+@media print{aside,section,footer,button{display:none!important}main{padding:0;margin:0}article{border:0;padding:0;max-width:none}body.all article{display:block;break-before:page}article:first-child{break-before:auto!important}.tbl{overflow:visible}body{font-size:11pt;background:white}tr{break-inside:avoid}h1,h2{break-after:avoid}table{font-size:9pt}td,th{min-width:0}th{color:black;background:#eee}a{text-decoration:none;color:inherit}}
+</style></head><body><aside><header><span>Pour examen</span><strong>SMS PRO</strong><input type="search" aria-label="Rechercher dans les fiches" placeholder="Rechercher une page, un mot."></header><nav></nav></aside><main><section><button id="open">Sommaire</button><div id="count"></div><div><button id="one">Imprimer la fiche</button> <button id="all">Imprimer tout</button></div></section>
+<article id="guide0"><small>SMS PRO　 / 　R23　 / 　Repères　 / 　V3</small><h1>Responsable cantine</h1><p>R23 · canteen_manager · Espace établissement · Version 3 pour examen</p>
+<p>Le responsable cantine sert des repas réservés aux bonnes personnes avec les bonnes consignes : menus et régimes affichés, réservations et annulations datées, restrictions alimentaires connues du service, pointage de consommation sans doublon, décompte transmis à la finance pour facturation, relations avec les familles sur les menus et les absences.</p>
+<h2>Identité du rôle</h2>
+<div class="tbl"><table><tr><th>Élément</th><th>Définition pour R23</th></tr><tr><td>Numéro et identifiant</td><td>R23 · <code>canteen_manager</code></td></tr><tr><td>Espace</td><td>Établissement (<code>/school/logistics/canteen</code>)</td></tr><tr><td>Objectif principal</td><td>Chaque repas réservé est servi une fois, avec le régime déclaré — et facturé une seule fois</td></tr><tr><td>Supérieur éventuel</td><td>Directeur (R10)</td></tr><tr><td>Collaborateurs</td><td>Personnel de cuisine, secrétaire, finance (R12), infirmier pour les régimes à implicature santé déclarés par les familles</td></tr><tr><td>Relations externes</td><td>Familles pour réservations, menus et annulations</td></tr></table></div>
+<h2>Responsabilités</h2>
+<p class="bullet">•&ensp;<strong>Principales</strong> : établir et publier les menus avec régimes proposés ; gérer réservations, annulations et capacités par service ; porter à la connaissance du service les restrictions alimentaires déclarées (sans contenu médical au-delà du déclaré) ; pointer les consommations ; transmettre les décompte à la finance pour facturation cantine selon les tarifs configurés ; produire les rapports de service.</p><p class="bullet">•&ensp;<strong>Interdits</strong> : facturer un repas non consommé, pointer deux fois le même passage, accéder aux finances complètes hors décompte cantine, gérer notes et RH, divulguer une restriction de santé au-delà du besoin du service.</p>
+<h2>Cycle de vie du rôle</h2>
+<p>Nomination par le directeur ; activation ; suspension/révocation avec transmission des services en cours ; champs obligatoires (dates de menu, régimes, motifs d’annulation) exigés.</p>
+<h2>Première connexion</h2>
+<p>Arrivée sur la cantine : repas du jour, réservations du service, régimes spéciaux du jour, facturation en attente de décompte.</p>
+<h2>Navigation complète</h2>
+<p>Tableau de bord, Cantine scolaire (menus, réservations, consommation, facturation cantine).</p>
+<h2>Organisation selon la taille de l’école</h2>
+<p class="bullet">•&ensp;<strong>Petite école</strong> : cantine simple gérée par le secrétaire ou l’Owner.</p><p class="bullet">•&ensp;<strong>École moyenne</strong> : R23 dédié, cuisine interne ou prestataire suivi.</p><p class="bullet">•&ensp;<strong>Grande école</strong> : services échelonnés, régimes nombreux, décomptes par cycle.</p>
+<h2>Le cas filé DEMO1</h2>
+<p>Service du 12/01/2027 : 210 réservations confirmées, 3 régimes sans viande et 1 régime sans gluten déclarés affichés au service avec les prénoms des élèves concernés (besoin du service seulement). Le pointage d’un élève tenté une seconde fois est bloqué : un seul repas, un seul frais. Le décompte de 208 repas servis est transmis à la finance le soir même ; le parent retrouve le service consommé dans son portail.</p></article>
+<article id="guide1"><small>SMS PRO　 / 　R23　 / 　Repères　 / 　V3</small><h1>Droits et décisions</h1><h2>Matrice des permissions</h2>
+<div class="tbl"><table><tr><th>Objet</th><th>Consulter</th><th>Créer</th><th>Modifier</th><th>Valider</th><th>Supprimer</th><th>Exporter</th></tr><tr><td>Menus et régimes</td><td>AUTORISÉ</td><td>AUTORISÉ</td><td>CONDITIONNEL (avant publication du jour)</td><td>Publier un menu : AUTORISÉ</td><td>Archiver un menu passé : AUTORISÉ</td><td>AUTORISÉ</td></tr><tr><td>Réservations et annulations</td><td>AUTORISÉ</td><td>Enregistrer : AUTORISÉ</td><td>CONDITIONNEL (avant le service)</td><td>Confirmer : AUTORISÉ</td><td>Annuler avec motif : CONDITIONNEL</td><td>AUTORISÉ</td></tr><tr><td>Pointage de consommation</td><td>AUTORISÉ</td><td>Pointer : AUTORISÉ</td><td>CONDITIONNEL (corrections tracées le jour même)</td><td>Rapprocher le service : AUTORISÉ</td><td>INTERDIT (contrepointage motivé)</td><td>AUTORISÉ</td></tr><tr><td>Facturation cantine</td><td>CONDITIONNEL (décomptes)</td><td>Transmettre le décompte : AUTORISÉ</td><td>INTERDIT</td><td>INTERDIT (finance émet)</td><td>INTERDIT</td><td>CONDITIONNEL</td></tr><tr><td>Stocks de service</td><td>AUTORISÉ</td><td>Signaler : AUTORISÉ</td><td>CONDITIONNEL</td><td>INTERDIT</td><td>INTERDIT</td><td>CONDITIONNEL</td></tr><tr><td>Finances complètes, notes, RH</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td></tr></table></div>
+<h2>Deux interrupteurs par opération</h2>
+<p>Publications de menus et changements de service structurants : confirmation directe avec récapitulatif des familles touchées ; visa seulement si la politique de l’école l’impose. Le pointage quotidien est direct et horodaté.</p>
+<h2>Décision, exécution et notification</h2>
+<p>Menu publié → réservations confirmées → pointages → décompte transmis → factures par la finance → historique visible aux familles concernées. Un second pointage ne crée ni repas ni frais supplémentaires.</p></article>
+<article id="guide2"><small>SMS PRO　 / 　R23　 / 　Repères　 / 　V3</small><h1>Règles de lecture et de recette</h1><p>Contrat commun et cinq essais : dossier R02, article « Règles de lecture et de recette ».</p>
+<h2>Arbitrages propres à R23</h2>
+<p>Aucun protocole médical n’est défini ici : seules les restrictions déclarées par les familles (et les PAI transmis par l’infirmier dans le besoin du service) sont affichées au service.</p>
+<h2>Origine et suivi</h2>
+<p>Blueprint §05-R23, §09 ; V2 fiche « Responsable cantine » et parcours « Servir un repas réservé ». Suivi V3 : R23 produit pour examen après R22.</p>
+<h2>Grille des 30 critères de revue</h2>
+<div class="tbl"><table><tr><th>Critère</th><th>Où vérifier</th></tr><tr><td>01 Définition</td><td>Question en tête de page</td></tr><tr><td>02 Utilité</td><td>Décision attendue par page</td></tr><tr><td>03 Acteurs</td><td>Matrice ; Habilitation</td></tr><tr><td>04 Prérequis</td><td>Règle de décision</td></tr><tr><td>05 Exemple</td><td>Exemple de travail ; cas filé service</td></tr><tr><td>06 Petite école</td><td>Variantes des pages</td></tr><tr><td>07 Grande école</td><td>Variantes des pages</td></tr><tr><td>08 Groupe</td><td>Aucun accès groupe</td></tr><tr><td>09 Menu</td><td>Navigation complète</td></tr><tr><td>10 Pages</td><td>Les pages CAN ci-dessous + annexe</td></tr><tr><td>11 Présentation</td><td>Parcours des pages</td></tr><tr><td>12 Indicateurs</td><td>Page Service du jour</td></tr><tr><td>13 Colonnes</td><td>Tableaux de champs</td></tr><tr><td>14 Recherche</td><td>Recherche et ordre</td></tr><tr><td>15 Formulaires</td><td>Tableaux de champs</td></tr><tr><td>16 Obligations</td><td>Colonne Requis</td></tr><tr><td>17 Boutons</td><td>Tableaux Boutons et effets</td></tr><tr><td>18 Panneaux</td><td>Confirmations de service</td></tr><tr><td>19 Calculs</td><td>Décomptes de repas</td></tr><tr><td>20 Permissions</td><td>Matrice</td></tr><tr><td>21 Cumul</td><td>Rubrique Permissions</td></tr><tr><td>22 Validation</td><td>Rubrique Validation</td></tr><tr><td>23 Circuit</td><td>Circuits du dossier rôle</td></tr><tr><td>24 Relations</td><td>Destinataires</td></tr><tr><td>25 Notifications</td><td>Rubriques notifications</td></tr><tr><td>26 Erreurs</td><td>Colonne « Si le contrôle échoue »</td></tr><tr><td>27 Historique</td><td>Décomptes transmis</td></tr><tr><td>28 Exports</td><td>Décomptes et rapports</td></tr><tr><td>29 Mobile</td><td>Rubrique mobile</td></tr><tr><td>30 Recette</td><td>Contrôles de recette ; Tests-Acceptation</td></tr></table></div></article>
+<article id="CAN-01"><small>SMS PRO　 / 　R23　 / 　Pages cantine　 / 　V3</small><h1>Service du jour</h1><p><code>/school/logistics/canteen</code></p>
+<p>Combien de repas réservés et de régimes déclarés pour ce service — et le décompte est-il transmis ?</p>
+<h2>Définition et objectif</h2>
+<p>Pilotage du service : réservations attendues, régimes déclarés à préparer, pointages en cours, décompte du jour à transmettre à la finance.</p>
+<h2>Parcours et présentation</h2>
+<p>Cartes repas réservés/servis, file des régimes du jour, état du décompte.</p>
+<p>Recherche et ordre • Horaire de service croissant.</p>
+<p>Informations à afficher • Repas du jour, réservations, consommations, régimes, facturation en attente.</p>
+<p>Téléphone • Cartes par service, pointage en deux touches.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Date de service</td><td>Oui</td><td>Jour concerné</td><td>Passé : consultation seulement</td></tr><tr><td>Régime déclaré</td><td>Lecture</td><td>Déclaré par la famille ou PAI transmis</td><td>Jamais inventé par le service</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Ouvrir le service</td><td>Réservations et pointages du jour</td><td>Régimes du besoin du service</td></tr><tr><td>Transmettre le décompte</td><td>Envoie les repas servis à la finance</td><td>Après rapprochement du jour</td></tr><tr><td>Signaler un stock faible</td><td>Alerte datée</td><td>Service suivant nommé</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Le décompte transmis égale les pointages confirmés du jour ; aucun repas réservé non consommé n’est facturé par ce canal.</p>
+<p>Habilitation • Piloter le service cantine de l’école.</p>
+<p>Destinataires • Cuisine et finance sur le décompte ; familles sur leurs menus.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>Restrictions affichées au seul besoin du service.</p>
+<h2>Validation directe et par email</h2>
+<p>NON APPLICABLE — pilotage quotidien.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : service unique. Grande école : services échelonnés par cycle.</p>
+<h2>Exemple de travail</h2>
+<p>12/01/2027 : 210 réservations, 208 pointages, 1 annulation le matin, 1 absence non annoncée — décompte de 208 transmis le soir.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Stock faible signalé avant le service suivant. Historique des décomptes. Mobile : pointage tactile.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Décompte égal aux pointages confirmés, jamais aux réservations seules.</p><p>2. Régime déclaré visible au service, contenu médical absent.</p><p>3. Annulation du matin exclue du décompte avec motif.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;CAN-02 · Menus, réservations et pointage</p></article>
+<article id="CAN-02"><small>SMS PRO　 / 　R23　 / 　Pages cantine　 / 　V3</small><h1>Menus, réservations et pointage</h1><p><code>/school/logistics/canteen</code></p>
+<p>Le repas réservé correspond-il au menu et au régime déclarés, et le passage est-il pointé une seule fois ?</p>
+<h2>Définition et objectif</h2>
+<p>Exploitation complète : menus publiés avec régimes proposés, réservations et annulations datées, capacités par service, pointage des consommations, décompte transmis à la finance.</p>
+<h2>Parcours et présentation</h2>
+<p>Menus par semaine, réservations par date et régime, pointage par élève au service, décomptes par jour.</p>
+<p>Recherche et ordre • Date croissante, service.</p>
+<p>Informations à afficher • Menu, régimes, réservations, capacités, pointages, décompte.</p>
+<p>Téléphone • Pointage par liste d’élèves, menu en cartes.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Menu du jour</td><td>Oui</td><td>Plats et régimes proposés</td><td>Date incohérente refusée</td></tr><tr><td>Réservation</td><td>Oui par repas</td><td>Élève inscrit, date, régime déclaré</td><td>Élève non inscrit refusé</td></tr><tr><td>Annulation</td><td>Si applicable</td><td>Motif et date avant le service</td><td>Après service : consommation à justifier</td></tr><tr><td>Pointage</td><td>Au passage</td><td>Horodaté, un par élève et par service</td><td>Second pointage bloqué</td></tr><tr><td>Capacité</td><td>Configurée</td><td>Places par service</td><td>Dépassement en attente nommée</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Publier un menu</td><td>Visible des familles concernées</td><td>Régimes affichés sans contenu médical</td></tr><tr><td>Confirmer une réservation</td><td>Réserve la place du service</td><td>Capacité revérifiée</td></tr><tr><td>Annuler</td><td>Libère la place avec motif</td><td>Avant le service sinon justification</td></tr><tr><td>Pointer un passage</td><td>Enregistre la consommation horodatée</td><td>Doublon bloqué</td></tr><tr><td>Transmettre le décompte</td><td>Repas servis à la finance</td><td>Journée rapprochée exigée</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Vérifier la réservation, la date et les consignes alimentaires utiles ; pointer le passage et transmettre le nombre de repas servis. Le parent retrouve le service consommé et la finance reçoit le décompte. Un second pointage ne crée ni repas ni frais supplémentaires.</p>
+<p>Habilitation • Gérer menus, réservations et pointages ; facturer : la finance sur le décompte.</p>
+<p>Destinataires • Familles pour menus et réservations ; finance sur les décomptes.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>Les restrictions sont affichées au besoin du service seulement.</p>
+<h2>Validation directe et par email</h2>
+<p>Pointage direct tracé ; publication de menu après récapitulatif des régimes proposés.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : menu simple, réservations par la secrétaire. Grande école : services échelonnés et régimes multiples.</p>
+<h2>Exemple de travail</h2>
+<p>Élève avec régime sans gluten déclaré : réservation confirmée, pointage unique à 12 h 05, décompte du soir incluant ce repas une seule fois.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Double pointage bloqué avec le premier horodatage affiché. Annulation tardive motivée. Historique des décomptes. Mobile : pointage tactile rapide.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Pointer deux fois le même passage : un seul repas compté.</p><p>2. Réservation au-delà de la capacité : attente nommée, jamais de dépassement silencieux.</p><p>3. Décompte transmis égal aux pointages confirmés.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;CAN-01 · Service du jour</p></article>
+<article id="CAN-ANNEXE"><small>SMS PRO　 / 　R23　 / 　Pages cantine　 / 　V3</small><h1>Annexe — Écran cantine et points de vue R23</h1><div class="tbl"><table><tr><th>Code</th><th>Écran</th><th>Point de vue Cantine</th></tr><tr><td>BP-SCH-001</td><td>Tableau de bord établissement</td><td>Page CAN-01 ; vues cantine seulement</td></tr><tr><td>BP-SCH-050</td><td>Cantine scolaire</td><td>Page CAN-02</td></tr></table></div>
+<p>Les autres écrans BP-SCH relèvent des dossiers de leurs rôles.</p></article>
+<footer><button id="prev">‹ Précédente</button><a href="#guide0">Retour au rôle</a><button id="next">Suivante ›</button></footer></main><script>
+const pages=[["Repères","Responsable cantine","guide0"],["Repères","Droits et décisions","guide1"],["Repères","Règles de lecture et de recette","guide2"],["Pages cantine","01 · Service du jour","CAN-01"],["Pages cantine","02 · Menus, réservations et pointage","CAN-02"],["Pages cantine","03 · Annexe — Écran cantine et points de vue R23","CAN-ANNEXE"]],q=x=>document.querySelector(x),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let active=0;const words=pages.map(([g,t,k])=>norm(g+' '+t+' '+q('#'+k).textContent));
+function menu(){let nav=q('nav'),last='';nav.replaceChildren();pages.forEach(([g,t,k],i)=>{if(!words[i].includes(norm(q('input').value.trim())))return;if(g!==last){let b=document.createElement('b');b.textContent=g;nav.append(b);last=g}let a=document.createElement('a');a.href='#'+k;a.textContent=t;if(i===active)a.className='active';a.onclick=()=>q('aside').classList.remove('open');nav.append(a)});if(!last)nav.textContent='Aucun résultat. Modifier la recherche.'}
+function show(){active=Math.max(0,pages.findIndex(x=>x[2]===location.hash.slice(1)));document.querySelectorAll('article').forEach((a,i)=>a.classList.toggle('on',i===active));q('#count').textContent=active<3?'R23 · Repères '+(active+1)+' / 3':'R23 · Écran '+(active-3+1)+' / 3';q('#prev').disabled=!active;q('#next').disabled=active===pages.length-1;menu();window.scrollTo(0,0);let a=q('nav a.active');if(a&&a.offsetParent){let p=q('aside'),y=a.getBoundingClientRect().top;if(y<120||y>innerHeight-60)p.scrollTop+=y-155}}
+q('input').oninput=menu;q('#prev').onclick=()=>location.hash=pages[active-1][2];q('#next').onclick=()=>location.hash=pages[active+1][2];q('#one').onclick=()=>{document.body.classList.remove('all');print()};q('#all').onclick=()=>{document.body.classList.add('all');print()};window.onafterprint=()=>document.body.classList.remove('all');q('#open').onclick=()=>q('aside').classList.toggle('open');window.onhashchange=show;show()
+</script></body></html>
