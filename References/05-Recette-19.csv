@@ -1,0 +1,20 @@
+﻿ID,Rôle,Écran,Essai AUD09,État,Lot écran,Priorité
+A01,R01,BP-SA2-009,"Réserver DEMO1 sans contrat, puis tenter une ouverture. Aucun accès scolaire.",NON EXÉCUTÉ,DEV04,P1
+A02,R02,BP-GRP-008,Un membre ordinaire ne peut pas s’attribuer R02.,NON EXÉCUTÉ,DEV11,P1
+A03,R07,BP-GRP-010,"Transmettre un constat, puis tenter son écrasement et l’édition du journal. Les deux sont refusés.",NON EXÉCUTÉ,DEV11,P1
+A04,R21,BP-SCH-024,R21 dépose son besoin et voit son statut. Il ne lit aucune autre demande et ne valide ni ne paie.,NON EXÉCUTÉ,DEV02,P0
+A05,R21,BP-SCH-044,Le salarié soumet pour soi. Une substitution de salarié ou une auto-approbation échoue.,NON EXÉCUTÉ,DEV02,P0
+A06,R27,BP-STU-003,Un élève autorisé en lecture consulte son planning mais ne télécharge aucun fichier par accès direct.,NON EXÉCUTÉ,DEV12,P0
+A07,R26,BP-PAR-019,"Après retrait du lien familial, le téléchargement déjà préparé échoue.",NON EXÉCUTÉ,DEV12,P0
+A08,R27,BP-STU-014,Désactiver la réservation élève. Le menu reste lisible et aucune consommation n’est facturée.,NON EXÉCUTÉ,DEV12,P1
+A09,R12,BP-SCH-021,La lecture de la facture reste possible après retrait du seul droit d’export. Le CSV est inaccessible.,NON EXÉCUTÉ,DEV08,P0
+A10,R12,BP-SCH-022,Un opérateur limité à sa caisse ne télécharge pas les opérations des autres caisses.,NON EXÉCUTÉ,DEV08,P0
+A11,R13,BP-SCH-055,R13 avec la seule administration technique ne récupère aucune liste nominative.,NON EXÉCUTÉ,DEV09,P0
+A12,R26,BP-PAR-010,"Après accord direct, l’ancien lien email ne modifie rien. Une nouvelle demande conserve l’historique.",NON EXÉCUTÉ,DEV12,P1
+A13,R13,BP-SCH-034,"R13 prépare un profil, puis tente d’étendre son propre mandat. La modification est refusée.",NON EXÉCUTÉ,DEV05,P1
+A14,R09,BP-SCH-052,R09 habilité à la paie consulte son état financier mais ne voit pas les diagnostics.,NON EXÉCUTÉ,DEV10,P1
+A15,R01,BP-SA1-009,Un droit de préparer une facture ne permet pas de réécrire une facture émise.,NON EXÉCUTÉ,DEV03,P1
+A16,R20,BP-PRT-003,"Sans droit d’export, la grille reste visible. Avec ce droit, un PDF de la semaine est restitué sans modification du planning.",NON EXÉCUTÉ,DEV07,P0
+A17,R02,BP-GRP-007,R09 voit la réponse et ses dates. Un refus ne modifie pas la politique et une dérogation ne déborde pas sur une seconde école.,NON EXÉCUTÉ,DEV11,P1
+A18,R17,BP-SCH-014,Annuler le panneau ne crée rien. Une version modifiée ne part pas avec le visa précédent. Aucun envoi ne vaut consentement familial.,NON EXÉCUTÉ,DEV09,P1
+A19,R13,BP-SCH-032,Une suspension de R13 avant soumission bloque la préparation. L’école reste active et aucun compte privilégié n’est créé.,NON EXÉCUTÉ,DEV05,P1

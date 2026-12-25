@@ -1,0 +1,105 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SMS PRO — R19 · Surveillant</title><style>
+*{box-sizing:border-box}body{background:#f4f7fb;color:#10243a;margin:0;font:16px/1.6 system-ui,sans-serif}aside{width:315px;position:fixed;inset:0 auto 0 0;overflow:auto;background:white;border-right:1px solid #dce4ed}header{position:sticky;top:0;background:#fff;padding:20px 16px 9px;border-bottom:1px solid #dce4ed}strong,small,nav b,a{color:#087f78}strong{font-size:20px}small,nav b{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}header span{float:right;padding:4px 8px;background:#edf0ff;color:#4338ca;border-radius:6px;font-size:12px}input,button{border:1px solid #dce4ed;border-radius:8px;font:inherit;font-size:14px;padding:10px;background:white;color:inherit}input{width:100%;margin-top:12px}button{cursor:pointer}nav{padding:0 12px 36px}nav b{display:block;margin:20px 8px 8px}nav a{display:block;font-size:14px;text-decoration:none;padding:8px;border-radius:6px;color:#35465d}nav a.active,nav a:hover,button:hover{color:#075b56;background:#e1f5ef}nav a.active{font-weight:bold}main{margin-left:315px;padding:24px 4vw}article,footer,section{max-width:1050px;margin:auto}article{border:1px solid #dce4ed;border-radius:16px;background:white;padding:clamp(19px,4vw,52px);overflow-wrap:anywhere;display:none}article.on{display:block}h1{margin:10px 0;font-size:clamp(29px,3vw,42px);letter-spacing:-1px;line-height:1.2}h2{font-size:21px;line-height:1.35;margin:32px 0 10px;border-top:1px solid #dce4ed;padding-top:20px}p{margin:9px 0}code{font-size:14px;background:#edf2f8;padding:5px 9px;border-radius:6px}.lead{background:#effaf7;border-left:3px solid #087f78;padding:15px;font-size:18px;font-weight:600}.tbl{overflow:auto;margin:16px 0}table{border-collapse:collapse;font-size:14px;line-height:1.45;text-align:left;width:100%}th{background:#164456;color:white}td,th{padding:11px;vertical-align:top;min-width:93px;border:1px solid #dce4ed}td:first-child{font-weight:600}tr:nth-child(odd){background:#f4f7fb}section,footer{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px 0;flex-wrap:wrap;font-size:14px}#open{display:none}
+@media(max-width:850px){aside{display:none;width:100%;height:85vh;z-index:1;box-shadow:0 20px 50px #1234}aside.open{display:block}main{margin:0;padding:8px}#open{display:block}td,th{min-width:103px}header{padding:10px}}
+@media print{aside,section,footer,button{display:none!important}main{padding:0;margin:0}article{border:0;padding:0;max-width:none}body.all article{display:block;break-before:page}article:first-child{break-before:auto!important}.tbl{overflow:visible}body{font-size:11pt;background:white}tr{break-inside:avoid}h1,h2{break-after:avoid}table{font-size:9pt}td,th{min-width:0}th{color:black;background:#eee}a{text-decoration:none;color:inherit}}
+</style></head><body><aside><header><span>Pour examen</span><strong>SMS PRO</strong><input type="search" aria-label="Rechercher dans les fiches" placeholder="Rechercher une page, un mot."></header><nav></nav></aside><main><section><button id="open">Sommaire</button><div id="count"></div><div><button id="one">Imprimer la fiche</button> <button id="all">Imprimer tout</button></div></section>
+<article id="guide0"><small>SMS PRO　 / 　R19　 / 　Repères　 / 　V3</small><h1>Surveillant</h1><p>R19 · surveillant · Espace établissement · Version 3 pour examen</p>
+<p>Le surveillant est l’œil du terrain dans son secteur affecté et ses classes autorisées : il fait l’appel quand il est désigné, note retards et absences avec l’heure et le motif communiqué, signale les incidents, puis transmet tout au surveillant général. Il ne statue sur rien seul : valider une absence ou un incident exige l’approbation du surveillant général.</p>
+<h2>Identité du rôle</h2>
+<div class="tbl"><table><tr><th>Élément</th><th>Définition pour R19</th></tr><tr><td>Numéro et identifiant</td><td>R19 · <code>surveillant</code></td></tr><tr><td>Espace</td><td>Établissement (<code>/school/attendance</code>)</td></tr><tr><td>Objectif principal</td><td>Des signalements exacts, datés et transmis dans le secteur affecté</td></tr><tr><td>Supérieur éventuel</td><td>Surveillant général (R18) ou directeur</td></tr><tr><td>Collaborateurs</td><td>Enseignants des classes affectées, secrétaire, agents de sécurité</td></tr><tr><td>Relations externes</td><td>Élèves sur le terrain ; familles jamais destinataires directs des signalements</td></tr></table></div>
+<h2>Responsabilités</h2>
+<p class="bullet">•&ensp;<strong>Principales</strong> : prendre les présences des classes affectées aux créneaux désignés ; surveiller cours, entrées/sorties et récréations de son secteur ; signaler absences, retards et incidents au surveillant général avec heure et motif communiqué.</p><p class="bullet">•&ensp;<strong>Secondaires</strong> : listes d’absences du jour de ses classes pour préparer l’accueil.</p><p class="bullet">•&ensp;<strong>Cumulable</strong> avec surveillant général (R19 + R18) : les signalements comme R19 et les décisions comme R18 restent deux étapes tracées.</p><p class="bullet">•&ensp;<strong>Interdits</strong> : valider seul une absence ou un incident, accéder aux classes hors affectation, accéder aux finances, modifier les notes, décider une sanction.</p>
+<h2>Cycle de vie du rôle</h2>
+<p>Affectation par le surveillant général ou le directeur (secteur, classes, créneaux, dates) ; suspension/révocation par la même autorité — les signalements en attente sont transmis tels quels ; champs obligatoires (heure, motif communiqué, créneau) exigés à chaque signalement.</p>
+<h2>Première connexion</h2>
+<p>Arrivée sur ses présences : classes affectées du jour, absences à signaler, signalements en attente de traitement par le R18.</p>
+<h2>Navigation complète</h2>
+<p>Tableau de bord, Présences (appel et signalements). Aucun autre module métier.</p>
+<h2>Organisation selon la taille de l’école</h2>
+<p class="bullet">•&ensp;<strong>Petite école</strong> : un surveillant unique, souvent aussi surveillant général en cumul tracé.</p><p class="bullet">•&ensp;<strong>École moyenne</strong> : secteurs par niveau.</p><p class="bullet">•&ensp;<strong>Grande école</strong> : secteurs et créneaux multiples, coordination du R18.</p>
+<h2>Le cas filé DEMO1</h2>
+<p>À 8 h 02, un élève de 6e B arrive en retard dans le secteur de Nadia (surveillante). Elle choisit son secteur, la classe et le créneau, note 8 h 02 et le motif communiqué (« bus en retard »), puis transmet au surveillant général. Le suivi de présence affiche le retard en attente de traitement ; un second signalement du même créneau par l’enseignant est rapproché du premier au lieu de créer un doublon.</p></article>
+<article id="guide1"><small>SMS PRO　 / 　R19　 / 　Repères　 / 　V3</small><h1>Droits et décisions</h1><h2>Matrice des permissions</h2>
+<div class="tbl"><table><tr><th>Objet</th><th>Consulter</th><th>Créer</th><th>Modifier</th><th>Valider</th><th>Supprimer</th><th>Exporter</th></tr><tr><td>Présences des classes affectées</td><td>AUTORISÉ</td><td>Appel : AUTORISÉ</td><td>CONDITIONNEL (correction tracée avant transmission)</td><td>INTERDIT</td><td>INTERDIT</td><td>CONDITIONNEL (ses classes)</td></tr><tr><td>Absences et retards</td><td>AUTORISÉ (ses classes)</td><td>Signaler : AUTORISÉ</td><td>CONDITIONNEL (avant traitement R18)</td><td>INTERDIT (R18 statue)</td><td>INTERDIT</td><td>CONDITIONNEL</td></tr><tr><td>Incidents signalés</td><td>AUTORISÉ (les siens)</td><td>Signaler : AUTORISÉ</td><td>CONDITIONNEL (avant instruction)</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td></tr><tr><td>Autres classes et domaines</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td></tr></table></div>
+<h2>Deux interrupteurs par opération</h2>
+<p>NON APPLICABLE aux signalements de terrain : transmettre n’est pas un visa. Les décisions du surveillant général suivent leurs canaux propres.</p>
+<h2>Décision, exécution et notification</h2>
+<p>Signalement horodaté, sectorisé, transmis ; le traitement par R18 est visible en état (reçu, instruit, statué) sans que le surveillant modifie la décision.</p></article>
+<article id="guide2"><small>SMS PRO　 / 　R19　 / 　Repères　 / 　V3</small><h1>Règles de lecture et de recette</h1><p>Contrat commun et cinq essais : dossier R02, article « Règles de lecture et de recette ».</p>
+<h2>Arbitrages propres à R19</h2>
+<p>La liste des classes affectées est la frontière dure du rôle : hors affectation, consultation et signalement sont refusés, y compris par URL directe.</p>
+<h2>Origine et suivi</h2>
+<p>Blueprint §05-R19, §09 ; V2 fiche « Surveillant » et parcours « Signaler un retard ». Suivi V3 : R19 produit pour examen après R18.</p>
+<h2>Grille des 30 critères de revue</h2>
+<div class="tbl"><table><tr><th>Critère</th><th>Où vérifier</th></tr><tr><td>01 Définition</td><td>Question en tête de page</td></tr><tr><td>02 Utilité</td><td>Décision attendue par page</td></tr><tr><td>03 Acteurs</td><td>Matrice ; Habilitation</td></tr><tr><td>04 Prérequis</td><td>Règle de décision</td></tr><tr><td>05 Exemple</td><td>Exemple de travail ; cas filé retard</td></tr><tr><td>06 Petite école</td><td>Variantes des pages</td></tr><tr><td>07 Grande école</td><td>Variantes des pages</td></tr><tr><td>08 Groupe</td><td>Aucun accès groupe</td></tr><tr><td>09 Menu</td><td>Navigation complète</td></tr><tr><td>10 Pages</td><td>Les pages SURV ci-dessous + annexe</td></tr><tr><td>11 Présentation</td><td>Parcours des pages</td></tr><tr><td>12 Indicateurs</td><td>Page Secteur du jour</td></tr><tr><td>13 Colonnes</td><td>Tableaux de champs</td></tr><tr><td>14 Recherche</td><td>Recherche et ordre</td></tr><tr><td>15 Formulaires</td><td>Tableaux de champs</td></tr><tr><td>16 Obligations</td><td>Colonne Requis</td></tr><tr><td>17 Boutons</td><td>Tableaux Boutons et effets</td></tr><tr><td>18 Panneaux</td><td>Confirmations de transmission</td></tr><tr><td>19 Calculs</td><td>Rapprochement des doublons</td></tr><tr><td>20 Permissions</td><td>Matrice</td></tr><tr><td>21 Cumul</td><td>Rubrique Permissions</td></tr><tr><td>22 Validation</td><td>Rubrique Validation</td></tr><tr><td>23 Circuit</td><td>Circuits du dossier rôle</td></tr><tr><td>24 Relations</td><td>Destinataires</td></tr><tr><td>25 Notifications</td><td>Rubriques notifications</td></tr><tr><td>26 Erreurs</td><td>Colonne « Si le contrôle échoue »</td></tr><tr><td>27 Historique</td><td>Signalements horodatés</td></tr><tr><td>28 Exports</td><td>Présences de ses classes seulement</td></tr><tr><td>29 Mobile</td><td>Rubrique mobile</td></tr><tr><td>30 Recette</td><td>Contrôles de recette ; Tests-Acceptation</td></tr></table></div></article>
+<article id="SURV-01"><small>SMS PRO　 / 　R19　 / 　Pages surveillant　 / 　V3</small><h1>Secteur du jour</h1><p><code>/school/attendance</code></p>
+<p>Quelles classes et quels créneaux sont les miens aujourd’hui, et que reste-t-il à signaler ?</p>
+<h2>Définition et objectif</h2>
+<p>Point de départ du surveillant : ses classes affectées et créneaux du jour, absences détectées, signalements en attente de traitement par le surveillant général.</p>
+<h2>Parcours et présentation</h2>
+<p>Cartes par créneau et classe de son secteur, alertes d’appel manquant et d’absence sans signalement.</p>
+<p>Recherche et ordre • Horaire croissant.</p>
+<p>Informations à afficher • Classes affectées, absences du jour, signalements en attente.</p>
+<p>Téléphone • Cartes par créneau, signalement en deux touches.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Secteur / classe</td><td>Lecture</td><td>Affectation en vigueur</td><td>Hors affectation : absent des choix</td></tr><tr><td>Créneau</td><td>Oui pour signaler</td><td>Créneaux du jour de ses classes</td><td>Hors créneau refusé</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Appeler une présence</td><td>Ouvre l’appel de la classe</td><td>Classe affectée seulement</td></tr><tr><td>Signaler un retard/une absence</td><td>Formulaire de signalement</td><td>Heure et motif exigés</td></tr><tr><td>Signaler un incident</td><td>Formulaire transmis au R18</td><td>Faits datés</td></tr><tr><td>Voir le suivi</td><td>État de traitement par R18</td><td>Lecture seule</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Le surveillant signale ; il ne statue jamais. Tout signalement part au surveillant général avec son contexte complet.</p>
+<p>Habilitation • Lire et signaler dans ses classes affectées seulement.</p>
+<p>Destinataires • Surveillant général à chaque transmission ; enseignants concernés en copie d’information selon la règle.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>Frontière dure : classes affectées et créneaux désignés.</p>
+<h2>Validation directe et par email</h2>
+<p>NON APPLICABLE — transmission de terrain.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : toutes les classes du surveillant unique. Grande école : secteur et créneaux restreints.</p>
+<h2>Exemple de travail</h2>
+<p>À 8 h, secteur cour B : 6e B et 5e A à appeler, un retard signalé à 8 h 02 en attente de traitement, un incident de récréation transmis à 10 h 15.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Appel manquant visible jusqu’à saisie. Notifications au R18 à chaque transmission. Historique de ses signalements consultable. Mobile : signalement rapide par carte.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Appeler une classe hors affectation : refus.</p><p>2. Signalement transmis : état « en attente » visible sans modification possible du statut.</p><p>3. Créneau passé sans appel : alerte nommée.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;SURV-02 · Appel et signalements</p></article>
+<article id="SURV-02"><small>SMS PRO　 / 　R19　 / 　Pages surveillant　 / 　V3</small><h1>Appel et signalements</h1><p><code>/school/attendance</code></p>
+<p>Qui est présent, qui est en retard ou absent, et que transmettre au surveillant général maintenant ?</p>
+<h2>Définition et objectif</h2>
+<p>Saisie des présences pour les classes affectées et formulation des signalements (retard, absence, incident) avec heure, motif communiqué et secteur, transmis au surveillant général pour instruction.</p>
+<h2>Parcours et présentation</h2>
+<p>Liste d’appel par classe avec états par élève, formulaire de signalement rapide, file de ses transmissions et de leurs états.</p>
+<p>Recherche et ordre • Ordre de la classe, horaire.</p>
+<p>Informations à afficher • Classe, créneau, états, heure, motif communiqué, transmissions.</p>
+<p>Téléphone • Liste d’appel tactile par élève.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Classe et créneau</td><td>Oui</td><td>Affectation en vigueur</td><td>Hors affectation refusé</td></tr><tr><td>État par élève</td><td>Oui</td><td>Présent, retard, absent</td><td>État hors liste refusé</td></tr><tr><td>Heure d’arrivée</td><td>Si retard</td><td>HH:MM du créneau</td><td>Incohérente signalée</td></tr><tr><td>Motif communiqué</td><td>Si retard/absence/incident</td><td>Texte court de la justification orale ou des faits</td><td>Vide refusé pour un incident</td></tr><tr><td>Secteur</td><td>Calculé</td><td>Affectation du surveillant</td><td>Jamais saisi librement</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Valider l’appel</td><td>Transmet la présence de la classe</td><td>Classe affectée seulement</td></tr><tr><td>Signaler</td><td>Envoie retard, absence ou incident horodaté</td><td>R18 destinataire unique</td></tr><tr><td>Corriger avant traitement</td><td>Modifie son signalement non encore instruit</td><td>Après instruction : complément seulement</td></tr><tr><td>Voir l’absence du jour</td><td>Liste de ses classes</td><td>Lecture seule</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Choisir son secteur, la classe et le créneau ; noter l’heure et le motif communiqué puis transmettre au surveillant général. Un second signalement du même créneau est rapproché du premier, jamais dupliqué.</p>
+<p>Habilitation • Appeler et signaler dans ses classes ; valider seul une absence ou un incident : INTERDIT.</p>
+<p>Destinataires • Surveillant général sur chaque transmission ; enseignant de la classe informé selon la règle.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>Aucun pouvoir de validation ; le cumul R18 traite ses signalements en contexte général séparé.</p>
+<h2>Validation directe et par email</h2>
+<p>NON APPLICABLE — signalement tracé, décision au R18.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : appels de toutes les classes par le surveillant unique. Grande école : créneaux courts par secteur.</p>
+<h2>Exemple de travail</h2>
+<p>Retard de 8 h 02 en 6e B (motif « bus ») transmis à 8 h 03 ; le signalement de l’enseignant pour le même créneau est rapproché du premier avec les deux sources conservées.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Doublon rapproché nommé. Heure incohérente avec le créneau signalée avant envoi. Historique des transmissions. Mobile : appel tactile, signalement en moins d’une minute.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Valider une absence par R19 seul : impossible, bouton absent et refus par URL.</p><p>2. Double signalement même créneau : rapprochement avec les deux sources.</p><p>3. Corriger après instruction R18 : complément seulement, décision intacte.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;SURV-01 · Secteur du jour</p></article>
+<article id="SURV-ANNEXE"><small>SMS PRO　 / 　R19　 / 　Pages surveillant　 / 　V3</small><h1>Annexe — Écrans du surveillant et points de vue R19</h1><div class="tbl"><table><tr><th>Code</th><th>Écran</th><th>Point de vue Surveillant</th></tr><tr><td>BP-SCH-001</td><td>Tableau de bord établissement</td><td>Page SURV-01 ; ses classes seulement</td></tr><tr><td>BP-SCH-012</td><td>Présences et absences</td><td>Page SURV-02 ; appel et signalements</td></tr><tr><td>BP-SCH-018</td><td>Discipline et vie scolaire</td><td>Signalements transmis uniquement, aucune décision</td></tr></table></div>
+<p>Les autres écrans BP-SCH relèvent des dossiers de leurs rôles.</p></article>
+<footer><button id="prev">‹ Précédente</button><a href="#guide0">Retour au rôle</a><button id="next">Suivante ›</button></footer></main><script>
+const pages=[["Repères","Surveillant","guide0"],["Repères","Droits et décisions","guide1"],["Repères","Règles de lecture et de recette","guide2"],["Pages surveillant","01 · Secteur du jour","SURV-01"],["Pages surveillant","02 · Appel et signalements","SURV-02"],["Pages surveillant","03 · Annexe — Écrans du surveillant et points de vue R19","SURV-ANNEXE"]],q=x=>document.querySelector(x),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let active=0;const words=pages.map(([g,t,k])=>norm(g+' '+t+' '+q('#'+k).textContent));
+function menu(){let nav=q('nav'),last='';nav.replaceChildren();pages.forEach(([g,t,k],i)=>{if(!words[i].includes(norm(q('input').value.trim())))return;if(g!==last){let b=document.createElement('b');b.textContent=g;nav.append(b);last=g}let a=document.createElement('a');a.href='#'+k;a.textContent=t;if(i===active)a.className='active';a.onclick=()=>q('aside').classList.remove('open');nav.append(a)});if(!last)nav.textContent='Aucun résultat. Modifier la recherche.'}
+function show(){active=Math.max(0,pages.findIndex(x=>x[2]===location.hash.slice(1)));document.querySelectorAll('article').forEach((a,i)=>a.classList.toggle('on',i===active));q('#count').textContent=active<3?'R19 · Repères '+(active+1)+' / 3':'R19 · Écran '+(active-3+1)+' / 3';q('#prev').disabled=!active;q('#next').disabled=active===pages.length-1;menu();window.scrollTo(0,0);let a=q('nav a.active');if(a&&a.offsetParent){let p=q('aside'),y=a.getBoundingClientRect().top;if(y<120||y>innerHeight-60)p.scrollTop+=y-155}}
+q('input').oninput=menu;q('#prev').onclick=()=>location.hash=pages[active-1][2];q('#next').onclick=()=>location.hash=pages[active+1][2];q('#one').onclick=()=>{document.body.classList.remove('all');print()};q('#all').onclick=()=>{document.body.classList.add('all');print()};window.onafterprint=()=>document.body.classList.remove('all');q('#open').onclick=()=>q('aside').classList.toggle('open');window.onhashchange=show;show()
+</script></body></html>

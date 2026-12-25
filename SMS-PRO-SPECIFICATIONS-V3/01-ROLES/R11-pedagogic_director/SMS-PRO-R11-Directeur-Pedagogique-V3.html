@@ -1,0 +1,200 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SMS PRO — R11 · Directeur pédagogique</title><style>
+*{box-sizing:border-box}body{background:#f4f7fb;color:#10243a;margin:0;font:16px/1.6 system-ui,sans-serif}aside{width:315px;position:fixed;inset:0 auto 0 0;overflow:auto;background:white;border-right:1px solid #dce4ed}header{position:sticky;top:0;background:#fff;padding:20px 16px 9px;border-bottom:1px solid #dce4ed}strong,small,nav b,a{color:#087f78}strong{font-size:20px}small,nav b{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}header span{float:right;padding:4px 8px;background:#edf0ff;color:#4338ca;border-radius:6px;font-size:12px}input,button{border:1px solid #dce4ed;border-radius:8px;font:inherit;font-size:14px;padding:10px;background:white;color:inherit}input{width:100%;margin-top:12px}button{cursor:pointer}nav{padding:0 12px 36px}nav b{display:block;margin:20px 8px 8px}nav a{display:block;font-size:14px;text-decoration:none;padding:8px;border-radius:6px;color:#35465d}nav a.active,nav a:hover,button:hover{color:#075b56;background:#e1f5ef}nav a.active{font-weight:bold}main{margin-left:315px;padding:24px 4vw}article,footer,section{max-width:1050px;margin:auto}article{border:1px solid #dce4ed;border-radius:16px;background:white;padding:clamp(19px,4vw,52px);overflow-wrap:anywhere;display:none}article.on{display:block}h1{margin:10px 0;font-size:clamp(29px,3vw,42px);letter-spacing:-1px;line-height:1.2}h2{font-size:21px;line-height:1.35;margin:32px 0 10px;border-top:1px solid #dce4ed;padding-top:20px}p{margin:9px 0}code{font-size:14px;background:#edf2f8;padding:5px 9px;border-radius:6px}.lead{background:#effaf7;border-left:3px solid #087f78;padding:15px;font-size:18px;font-weight:600}.tbl{overflow:auto;margin:16px 0}table{border-collapse:collapse;font-size:14px;line-height:1.45;text-align:left;width:100%}th{background:#164456;color:white}td,th{padding:11px;vertical-align:top;min-width:93px;border:1px solid #dce4ed}td:first-child{font-weight:600}tr:nth-child(odd){background:#f4f7fb}section,footer{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px 0;flex-wrap:wrap;font-size:14px}#open{display:none}
+@media(max-width:850px){aside{display:none;width:100%;height:85vh;z-index:1;box-shadow:0 20px 50px #1234}aside.open{display:block}main{margin:0;padding:8px}#open{display:block}td,th{min-width:103px}header{padding:10px}}
+@media print{aside,section,footer,button{display:none!important}main{padding:0;margin:0}article{border:0;padding:0;max-width:none}body.all article{display:block;break-before:page}article:first-child{break-before:auto!important}.tbl{overflow:visible}body{font-size:11pt;background:white}tr{break-inside:avoid}h1,h2{break-after:avoid}table{font-size:9pt}td,th{min-width:0}th{color:black;background:#eee}a{text-decoration:none;color:inherit}}
+</style></head><body><aside><header><span>Pour examen</span><strong>SMS PRO</strong><input type="search" aria-label="Rechercher dans les fiches" placeholder="Rechercher une page, un mot."></header><nav></nav></aside><main><section><button id="open">Sommaire</button><div id="count"></div><div><button id="one">Imprimer la fiche</button> <button id="all">Imprimer tout</button></div></section>
+<article id="guide0"><small>SMS PRO　 / 　R11　 / 　Repères　 / 　V3</small><h1>Directeur pédagogique</h1><p>R11 · pedagogic_director · Espace établissement · Version 3 pour examen</p>
+<p>Le directeur pédagogique construit la structure d’apprentissage de l’école : années, cycles, niveaux, filières, classes, matières et coefficients, programmes, affectation des enseignants, emplois du temps sans conflit, évaluations, examens, notes et compétences, bulletins validés puis publiés aux portails concernés. Il ne touche ni aux finances complètes ni aux dossiers RH.</p>
+<h2>Identité du rôle</h2>
+<div class="tbl"><table><tr><th>Élément</th><th>Définition pour R11</th></tr><tr><td>Numéro et identifiant</td><td>R11 · <code>pedagogic_director</code></td></tr><tr><td>Espace</td><td>Établissement (<code>/school/academics</code>)</td></tr><tr><td>Objectif principal</td><td>Garantir une organisation pédagogique cohérente et des résultats publiés fiables, du programme à la délibération</td></tr><tr><td>Supérieur éventuel</td><td>Directeur d’établissement (R10) ; nomination par l’Owner</td></tr><tr><td>Collaborateurs</td><td>Enseignants (R20), surveillant général (R18), secrétaire (R14), admissions (R15)</td></tr><tr><td>Personnes supervisées</td><td>Enseignants dans leurs affectations et séries publiées</td></tr><tr><td>Relations externes</td><td>Familles via les bulletins publiés ; responsable pédagogique du groupe (R04) pour les plans</td></tr></table></div>
+<h2>Responsabilités</h2>
+<p class="bullet">•&ensp;<strong>Principales</strong> : maintenir années, cycles, niveaux, filières, classes et capacités ; définir matières, coefficients et programmes ; affecter les enseignants aux classes et matières ; valider les emplois du temps sans conflit (enseignant, classe, salle) ; superviser évaluations, examens et notes ; vérifier complétude et calculs, renvoyer les écarts aux enseignants, faire valider la version consolidée selon le circuit et publier ; préparer conseils de classe, passages et redoublements avec R10.</p><p class="bullet">•&ensp;<strong>Secondaires</strong> : suivi des devoirs et du cahier de texte en synthèse, compétences par cycle.</p><p class="bullet">•&ensp;<strong>Cumulable</strong> avec enseignant : ses propres classes restent en contexte enseignant ; il ne valide pas ses propres séries en double casquette sans la trace des deux contextes.</p><p class="bullet">•&ensp;<strong>Interdits</strong> : accéder aux données financières complètes, gérer les dossiers RH nominatifs, publier une série incomplète, modifier une note d’enseignant à sa place (renvoi avec motif), dépasser les seuils de publication fixés par l’école.</p>
+<h2>Cycle de vie du rôle</h2>
+<p>Nomination par l’Owner (ou le directeur selon la règle de l’école) avec cycles couverts ; activation du contexte ; modification des cycles par nouvelle version ; suspension/révocation par l’autorité de nomination avec transmission des séries en validation ; les champs obligatoires (coefficients, dates d’évaluation, motifs de retour) restent exigés.</p>
+<h2>Première connexion</h2>
+<p>Arrivée sur <code>/school/academics</code> : classes sans matière affectée, emplois du temps en conflit, évaluations en retard, séries incomplètes, matières sans enseignant. Les écrans vides nomment le service manquant au lieu d’afficher des zéros.</p>
+<h2>Navigation complète</h2>
+<p>Tableau de bord pédagogique, Classes, Matières, Programmes scolaires, Évaluations, Examens, Emplois du temps, Années scolaires, Compétences, Notes et bulletins, Devoirs (suivi), Élèves (registre pédagogique), Rentrée et passage d’année, Import/Export Massar (notes).</p>
+<h2>Organisation selon la taille de l’école</h2>
+<p class="bullet">•&ensp;<strong>Petite école</strong> : le R11 est souvent aussi enseignant principal ; il prépare et valide en deux contextes tracés.</p><p class="bullet">•&ensp;<strong>École moyenne</strong> : il coordonne les enseignants et les séries par cycle.</p><p class="bullet">•&ensp;<strong>Grande école</strong> : validation par cycle déléguée, arbitrage central sur les anomalies et les emplois du temps.</p>
+<h2>Le cas filé DEMO1</h2>
+<p>Pour le T1 2026-2027, R11 vérifie la série de 6e A : 2 évaluations manquantes en mathématiques et un coefficient erroné en histoire-géographie sont renvoyés à l’enseignante avec motifs ; la version corrigée est revalidée, puis le directeur publie les bulletins aux seuls élèves et parents concernés. Une correction ultérieure d’une note produit une v2 tracée, la v1 publiée restant consultable au journal.</p></article>
+<article id="guide1"><small>SMS PRO　 / 　R11　 / 　Repères　 / 　V3</small><h1>Droits et décisions</h1><h2>Matrice des permissions</h2>
+<div class="tbl"><table><tr><th>Objet</th><th>Consulter</th><th>Créer</th><th>Modifier</th><th>Valider</th><th>Supprimer</th><th>Exporter</th></tr><tr><td>Années, cycles, classes</td><td>AUTORISÉ</td><td>AUTORISÉ</td><td>CONDITIONNEL (avant ouverture de l’année)</td><td>Ouvrir selon la règle : CONDITIONNEL</td><td>Archiver une structure non ouverte : CONDITIONNEL</td><td>AUTORISÉ</td></tr><tr><td>Matières, coefficients, programmes</td><td>AUTORISÉ</td><td>AUTORISÉ</td><td>CONDITIONNEL (version datée)</td><td>Publier le référentiel : CONDITIONNEL</td><td>INTERDIT (versionning)</td><td>AUTORISÉ</td></tr><tr><td>Affectations enseignants</td><td>AUTORISÉ</td><td>AUTORISÉ</td><td>AUTORISÉ (daté)</td><td>VALIDER les emplois du temps : AUTORISÉ</td><td>Réaffecter : AUTORISÉ</td><td>AUTORISÉ</td></tr><tr><td>Emplois du temps</td><td>AUTORISÉ</td><td>AUTORISÉ</td><td>CONDITIONNEL (republication versionnée)</td><td>Publier sans conflit : AUTORISÉ</td><td>INTERDIT une version publiée</td><td>AUTORISÉ</td></tr><tr><td>Évaluations et examens</td><td>AUTORISÉ</td><td>AUTORISÉ</td><td>CONDITIONNEL (avant publication)</td><td>Valider les séries : AUTORISÉ</td><td>INTERDIT après publication</td><td>AUTORISÉ</td></tr><tr><td>Notes et bulletins</td><td>AUTORISÉ</td><td>INTERDIT (saisie aux enseignants)</td><td>Renvoyer en correction : AUTORISÉ</td><td>Valider la version consolidée : AUTORISÉ</td><td>INTERDIT</td><td>AUTORISÉ (publiés)</td></tr><tr><td>Compétences et devoirs (suivi)</td><td>AUTORISÉ</td><td>Référentiels : AUTORISÉ</td><td>CONDITIONNEL</td><td>Valider les référentiels : AUTORISÉ</td><td>INTERDIT</td><td>AUTORISÉ</td></tr><tr><td>Élèves (registre pédagogique)</td><td>AUTORISÉ</td><td>INTERDIT</td><td>CONDITIONNEL (affectations tracées)</td><td>Valider passages : CONDITIONNEL</td><td>INTERDIT</td><td>CONDITIONNEL</td></tr><tr><td>Finance et RH nominatifs</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td><td>INTERDIT</td></tr></table></div>
+<h2>Deux interrupteurs par opération</h2>
+<p>Publication des bulletins, ouverture d’année, validation d’un emploi du temps structurant : canaux configurés par l’école (directe ou email), une seule décision par version. Le renvoi en correction à un enseignant n’est pas un visa : c’est une transmission tracée dans l’écran.</p>
+<h2>Décision, exécution et notification</h2>
+<p>Série validée ≠ publiée : les états restent distincts. Une correction après publication crée une nouvelle version ; les portails basculent ensemble sur la version validée. Journal : auteur, contexte exercé, classe, période, motifs de retour, destinataires.</p>
+<h2>Calculs de référence</h2>
+<p>Moyenne d’une matière = somme des notes publiées pondérées par leurs coefficients d’évaluation, divisée par la somme des coefficients des évaluations présentes au barème, à la précision configurée (exemple fictif : 2 décimales). Moyenne générale = pondération par les coefficients de matières. Une évaluation manquante ne vaut jamais zéro : la série est incomplète et nommée.</p></article>
+<article id="guide2"><small>SMS PRO　 / 　R11　 / 　Repères　 / 　V3</small><h1>Règles de lecture et de recette</h1><p>Contrat commun et cinq essais : dossier R02, article « Règles de lecture et de recette ».</p>
+<h2>Arbitrages propres à R11</h2>
+<p class="bullet">•&ensp;Orientation (ARB-01 à 04) : R11 définit le cadre ; conduite des entretiens déléguée aux enseignants principaux et au surveillant général dans leurs périmètres.</p><p class="bullet">•&ensp;Massar : l’import/export suit DOC-MSS ; aucune écriture externe sans aperçu et rapprochement (voir page dédiée du dossier).</p>
+<h2>Origine et suivi</h2>
+<p>Blueprint §05-R11, §09 ; V2 fiche « Directeur pédagogique ». Suivi V3 : R11 produit pour examen après R10.</p>
+<h2>Grille des 30 critères de revue</h2>
+<div class="tbl"><table><tr><th>Critère</th><th>Où vérifier</th></tr><tr><td>01 Définition</td><td>Question en tête de page</td></tr><tr><td>02 Utilité</td><td>Décision attendue par page</td></tr><tr><td>03 Acteurs</td><td>Matrice ; Habilitation</td></tr><tr><td>04 Prérequis</td><td>Règle de décision</td></tr><tr><td>05 Exemple</td><td>Exemple de travail ; cas filé bulletin</td></tr><tr><td>06 Petite école</td><td>Variantes des pages</td></tr><tr><td>07 Grande école</td><td>Variantes des pages</td></tr><tr><td>08 Groupe</td><td>Indicateurs publiés vers R04</td></tr><tr><td>09 Menu</td><td>Navigation complète</td></tr><tr><td>10 Pages</td><td>Les pages PED ci-dessous + annexe</td></tr><tr><td>11 Présentation</td><td>Parcours des pages</td></tr><tr><td>12 Indicateurs</td><td>Page Organisation et bilans</td></tr><tr><td>13 Colonnes</td><td>Tableaux de champs</td></tr><tr><td>14 Recherche</td><td>Recherche et ordre</td></tr><tr><td>15 Formulaires</td><td>Tableaux de champs</td></tr><tr><td>16 Obligations</td><td>Colonne Requis</td></tr><tr><td>17 Boutons</td><td>Tableaux Boutons et effets</td></tr><tr><td>18 Panneaux</td><td>Confirmations de publication</td></tr><tr><td>19 Calculs</td><td>Moyennes pondérées ; conflits d’emploi du temps</td></tr><tr><td>20 Permissions</td><td>Matrice</td></tr><tr><td>21 Cumul</td><td>Rubrique Permissions</td></tr><tr><td>22 Validation</td><td>Deux interrupteurs ; rubrique Validation</td></tr><tr><td>23 Circuit</td><td>Circuits du dossier rôle</td></tr><tr><td>24 Relations</td><td>Destinataires</td></tr><tr><td>25 Notifications</td><td>Rubriques notifications</td></tr><tr><td>26 Erreurs</td><td>Colonne « Si le contrôle échoue »</td></tr><tr><td>27 Historique</td><td>Versions de bulletins</td></tr><tr><td>28 Exports</td><td>Exports publiés seulement</td></tr><tr><td>29 Mobile</td><td>Rubrique mobile</td></tr><tr><td>30 Recette</td><td>Contrôles de recette ; Tests-Acceptation</td></tr></table></div></article>
+<article id="PED-01"><small>SMS PRO　 / 　R11　 / 　Pages pédagogiques　 / 　V3</small><h1>Organisation pédagogique</h1><p><code>/school/academics</code> (années, classes, matières)</p>
+<p>La structure est-elle cohérente — cycles, classes, matières, coefficients — avant d’y affecter élèves et enseignants ?</p>
+<h2>Définition et objectif</h2>
+<p>Construction de la structure : année scolaire, cycles et niveaux, filières, classes avec capacités, matières et coefficients, programmes par niveau. Toute modification après ouverture passe par une version datée.</p>
+<h2>Parcours et présentation</h2>
+<p>Étapes année → cycles → classes → matières/coefficients → programmes, avec contrôles de cohérence en continu.</p>
+<p>Recherche et ordre • Étapes par dépendance / anomalies en tête.</p>
+<p>Informations à afficher • Année, cycles, classes, capacités, matières, coefficients, programmes.</p>
+<p>Téléphone • Étapes empilées.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Année</td><td>Oui</td><td>Dates de début/fin incluses, une seule ouverte à la fois par cycle</td><td>Chevauchement refusé</td></tr><tr><td>Cycle / niveau / filière</td><td>Oui</td><td>Référentiel de l’école</td><td>Doublon refusé</td></tr><tr><td>Classe</td><td>Oui</td><td>Nom, niveau, capacité &gt; 0</td><td>Capacité nulle refusée</td></tr><tr><td>Matière et coefficient</td><td>Oui</td><td>Coefficient &gt; 0</td><td>Coefficient nul ou négatif refusé</td></tr><tr><td>Programme</td><td>Selon niveau</td><td>Progression et objectifs</td><td>Programme manquant signalé, jamais inventé</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Préparer l’année suivante</td><td>Copie en brouillon versionné</td><td>L’année en cours inchangée</td></tr><tr><td>Vérifier la cohérence</td><td>Liste classes sans matière, matières sans enseignant prévu</td><td>Anomalies nommées</td></tr><tr><td>Publier la structure</td><td>Rend la version opposable</td><td>Conflits bloquants levés</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Un changement de coefficient en cours d’année ne recalcule pas rétroactivement les moyennes publiées : il s’applique à la période suivante par nouvelle version.</p>
+<p>Habilitation • Construire et modifier avant ouverture ; ouvrir selon la règle de l’école.</p>
+<p>Destinataires • Enseignants des classes concernées à la publication.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>En petite école, l’Owner-R11 prépare tout seul ; en grande école, R11 propose et le directeur arbitre les capacités.</p>
+<h2>Validation directe et par email</h2>
+<p>Ouverture d’année et publication de structure : confirmation directe avec récapitulatif ; visa email seulement si la politique l’impose.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : structure courte tenue par le R11-enseignant. Grande école : cycles multiples, vérifications par site.</p>
+<h2>Exemple de travail</h2>
+<p>Année 2027-2028 préparée en brouillon : la classe de 6e affiche une capacité de 30 ; une affectation de 32 élèves sera bloquée à la page Affectations.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Matière sans enseignant prévu nommée avant la rentrée. Historique des versions de structure. Mobile : étapes empilées.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Coefficient nul refusé sans perdre la saisie.</p><p>2. Copie d’année : source intacte.</p><p>3. Changement de coefficient après publication : période suivante seulement.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;PED-02 · Emplois du temps et affectations</p><p class="bullet">•&ensp;PED-03 · Évaluations, notes et bulletins</p></article>
+<article id="PED-02"><small>SMS PRO　 / 　R11　 / 　Pages pédagogiques　 / 　V3</small><h1>Emplois du temps et affectations</h1><p><code>/school/timetable</code></p>
+<p>Chaque enseignant, classe et salle est-il libre au même moment — et qui remplace une absence ?</p>
+<h2>Définition et objectif</h2>
+<p>Construction des emplois du temps sans conflit d’enseignant, de classe ou de salle ; affectation des enseignants aux classes et matières ; remplacements ponctuels tracés.</p>
+<h2>Parcours et présentation</h2>
+<p>Grille par classe et par enseignant avec conflits surlignés textuellement (pas seulement en couleur), génération assistée puis validation humaine.</p>
+<p>Recherche et ordre • Conflits en tête, classe.</p>
+<p>Informations à afficher • Créneau, classe, matière, enseignant, salle, conflit éventuel.</p>
+<p>Téléphone • Liste des créneaux et conflits en cartes (la grille complète reste desktop).</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Créneau</td><td>Oui</td><td>Jour et horaires du calendrier</td><td>Hors calendrier refusé</td></tr><tr><td>Enseignant</td><td>Oui</td><td>Affecté à la matière de la classe</td><td>Non affecté : conflit nommé</td></tr><tr><td>Salle</td><td>Selon la matière</td><td>Salle du site avec capacité</td><td>Capacité insuffisante signalée</td></tr><tr><td>Remplacement</td><td>Si absence</td><td>Remplaçant habilité à la matière</td><td>Remplaçant non habilité refusé</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Générer sans conflits</td><td>Propose une grille respectant les contraintes</td><td>Unions de créneaux existants signalées</td></tr><tr><td>Valider et publier</td><td>Rend la grille opposable aux portails concernés</td><td>Conflits bloquants levés exigés</td></tr><tr><td>Affecter un remplaçant</td><td>Remplace un créneau daté</td><td>Historique du titulaire conservé</td></tr><tr><td>Exporter</td><td>Grilles datées par classe/enseignant</td><td>Droit d’export des emplois publiés</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Aucun doublon d’enseignant, de classe ou de salle au même créneau dans une version publiée. Un remplacement ne réécrit jamais la grille d’origine.</p>
+<p>Habilitation • Construire et valider : R11 ; publier : selon la règle de l’école.</p>
+<p>Destinataires • Enseignants et classes concernés ; familles pour les changements publiés.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>Disponibilités déclarées par les enseignants ; le R11 arbitre les conflits, jamais en supprimant silencieusement un cours.</p>
+<h2>Validation directe et par email</h2>
+<p>Publication directe après récapitulatif des conflits levés ; versioning à chaque republication.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : grilles manuelles simples. Grande école : génération assistée par cycle, validations par niveau.</p>
+<h2>Exemple de travail</h2>
+<p>Conflit détecté : l’enseignant de mathématiques est affecté à 6e A et 5e B le mardi 10 h. La grille n’est pas publiable tant que le conflit n’est pas levé par réaffectation datée.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Conflits nommés texte + couleur. Notifications aux enseignants concernés à la publication et aux remplacements. Historique des versions. Mobile : conflits et créneaux en cartes.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Publier avec un conflit bloquant : refus avec les trois ressources en conflit nommées.</p><p>2. Remplacer un enseignant absent : grille d’origine intacte, remplacement daté visible.</p><p>3. Double publication de la même version : aucun doublon de créneau côté portails.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;PED-03 · Évaluations, notes et bulletins</p><p class="bullet">•&ensp;PED-04 · Examens et compétences</p></article>
+<article id="PED-03"><small>SMS PRO　 / 　R11　 / 　Pages pédagogiques　 / 　V3</small><h1>Évaluations, notes et bulletins</h1><p><code>/school/grades</code></p>
+<p>Quelles séries sont complètes et calculables, quelles corrections renvoyer, et quelle version publier ?</p>
+<h2>Définition et objectif</h2>
+<p>Chaîne complète des résultats : évaluations définies, notes saisies par les enseignants (R20), vérification de complétude et des coefficients, renvoi des écarts, validation de la version consolidée, publication des bulletins aux élèves et parents liés.</p>
+<h2>Parcours et présentation</h2>
+<p>Files par classe et période : incomplètes nommées, anomalies de calcul, séries validables ; publication par version avec récapitulatif des classes.</p>
+<p>Recherche et ordre • Anomalies en tête, période.</p>
+<p>Informations à afficher • Classe, matière, évaluations, complétude, coefficients appliqués, anomalies, état de publication.</p>
+<p>Téléphone • Cartes par classe avec complétude en premier.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Évaluation</td><td>Oui</td><td>Type, date, coefficient &gt; 0, barème</td><td>Coefficient invalide refusé</td></tr><tr><td>Note</td><td>Saisie enseignant</td><td>/20 ou barème du référentiel</td><td>Hors barème refusée chez l’enseignant</td></tr><tr><td>Retour de correction</td><td>Oui si renvoi</td><td>Motif par ligne ou par série</td><td>Renvoi sans motif impossible</td></tr><tr><td>Version publiée</td><td>Calculé</td><td>v1, v2… datées</td><td>Publication d’une version remplacée refusée</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Vérifier la série</td><td>Complétude, barèmes, coefficients</td><td>Manques nommés par matière</td></tr><tr><td>Renvoyer en correction</td><td>Retour daté à l’enseignant concerné</td><td>Aucune note modifiée par R11</td></tr><tr><td>Valider la version</td><td>Fige la série consolidée</td><td>Anomalies bloquantes levées exigées</td></tr><tr><td>Publier les bulletins</td><td>Rend la version visible aux destinataires habilités</td><td>Classes confirmées au récapitulatif</td></tr><tr><td>Publier un correctif</td><td>Nouvelle version suite à correction</td><td>v1 conservée au journal, portails basculés ensemble</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Moyenne matière pondérée par les coefficients des évaluations présentes au barème ; une évaluation manquante rend la série incomplète, jamais zéro. Une correction après publication produit une nouvelle version tracée ; le directeur (R10) valide la publication selon le circuit de l’école quand la règle l’exige.</p>
+<p>Habilitation • Définir et vérifier : R11 ; saisir : R20 ; valider/publier : validation croisée R11/R10 selon la configuration.</p>
+<p>Destinataires • Enseignants sur les retours ; élèves et parents liés à la publication ; R10 sur les anomalies.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>Le R11-enseignant ne valide pas ses propres séries sans la trace des deux contextes et, si la règle l’exige, celle du directeur.</p>
+<h2>Validation directe et par email</h2>
+<p>Validation de série directe dans l’écran ; publication soumise au canal configuré si un visa distinct est prévu.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : séries de quelques classes.validées par le R11 seul. Grande école : validations par cycle, anomalies arbitrées centralement.</p>
+<h2>Exemple de travail</h2>
+<p>6e A T1 : mathématiques incomplète (2 évaluations manquantes) renvoyée avec motifs ; histoire-géographie coefficient corrigé côté référentiel (version datée, période suivante) ; série revalidée puis publiée.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Manques et anomalies nommés ligne par ligne. Notifications aux enseignants et, à la publication, aux portails concernés seulement. Historique des versions. Mobile : cartes par classe.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Valider une série incomplète : refus avec les manques.</p><p>2. Note hors barème chez l’enseignant : refusée à la source.</p><p>3. Correction après publication : v2 publiée, v1 retrouvée au journal.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;PED-04 · Examens et compétences</p><p class="bullet">•&ensp;PED-05 · Rentrée, passage d’année et Massar</p></article>
+<article id="PED-04"><small>SMS PRO　 / 　R11　 / 　Pages pédagogiques　 / 　V3</small><h1>Examens et compétences</h1><p><code>/school/academics/exams</code> · <code>/school/academics/competencies</code></p>
+<p>Le calendrier d’examens est-il cohérent, et les compétences suivies sans notes quand le cycle l’exige ?</p>
+<h2>Définition et objectif</h2>
+<p>Examens (calendrier, convocations, placement en salle, résultats et procès-verbaux) et compétences (référentiels, grilles, progression individuelle, bilans sans notes pour les cycles concernés).</p>
+<h2>Parcours et présentation</h2>
+<p>Calendrier des épreuves par classe, convocations nominatives aux seuls concernés, résultats après validation ; référentiels de compétences par cycle.</p>
+<p>Recherche et ordre • Date d’épreuve croissante.</p>
+<p>Informations à afficher • Épreuve, date, salle, convoqués, résultats validés ; compétence, niveau, progression.</p>
+<p>Téléphone • Cartes par épreuve.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Épreuve</td><td>Oui</td><td>Classe(s), matière, date, durée</td><td>Chevauchement de salle refusé</td></tr><tr><td>Convocation</td><td>Calculée</td><td>Élèves des classes concernées</td><td>Classe hors épreuve exclue</td></tr><tr><td>Compétence</td><td>Oui (référentiel)</td><td>Code, cycle, descripteur</td><td>Doublon de code refusé</td></tr><tr><td>Résultat d’examen</td><td>Après validation</td><td>Version datée</td><td>Publication partielle refusée hors règle</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Planifier</td><td>Crée l’épreuve et réserve les salles</td><td>Conflits nommés</td></tr><tr><td>Convoquer</td><td>Émet les convocations des classes concernées</td><td>Aucun élève hors classe</td></tr><tr><td>Valider les résultats</td><td>Fige le procès-verbal de l’épreuve</td><td>Corrections par nouvelle version</td></tr><tr><td>Publier les bilans de compétences</td><td>Rend les bilans des cycles sans notes</td><td>Cycles chiffrés exclus par construction</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Un résultat d’examen publié ne se réécrit pas : correction = nouvelle version du procès-verbal, notifiée aux concernés.</p>
+<p>Habilitation • Planifier et valider : R11 ; surveiller : rôles de vie scolaire selon affectation.</p>
+<p>Destinataires • Élèves convoqués, enseignants, portails concernés à la publication des résultats.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>L’anonymat des copies, quand il est configuré, est levé seulement au moment de la saisie des notes par les personnes habilitées au décodage.</p>
+<h2>Validation directe et par email</h2>
+<p>Validation des résultats directe avec récapitulatif ; publication selon la configuration de l’école.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : poche d’examens simple. Grande école : placements par salle et vagues par cycle.</p>
+<h2>Exemple de travail</h2>
+<p>Examen de mathématiques de 6e le 15/01/2027 : 2 salles réservées sans chevauchement, 58 convoqués des deux classes, procès-verbal validé en v1.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Salle en double bloquante. Notifications aux convoqués et enseignants. Historique des versions. Mobile : cartes par épreuve.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Chevauchement de salle refusé.</p><p>2. Convocation d’un élève hors classe impossible.</p><p>3. Correction de résultat : v2 datée, v1 retrouvée.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;PED-03 · Évaluations, notes et bulletins</p></article>
+<article id="PED-05"><small>SMS PRO　 / 　R11　 / 　Pages pédagogiques　 / 　V3</small><h1>Rentrée, passage d’année et Massar</h1><p><code>/school/academics/years</code> · Import/Export Massar</p>
+<p>La rentrée et le passage d’année sont-ils préparés sans perdre les affectations, et les échanges Massar sont-ils rapprochés avant écriture ?</p>
+<h2>Définition et objectif</h2>
+<p>Ouverture de la nouvelle année (copie contrôlée de la structure), décisions de passage et redoublement préparées avec les conseils de classe, et échanges Massar : import des élèves, export des notes, contrôle et rapprochement avant toute écriture.</p>
+<h2>Parcours et présentation</h2>
+<p>Assistant de rentrée et de passage avec listes récapitulatives ; imports avec aperçu, rejets nommés et historique ; exports avec périmètre confirmé.</p>
+<p>Recherche et ordre • Étapes de rentrée / rejets en tête.</p>
+<p>Informations à afficher • Année cible, décisions de passage, lignes importées/rejetées, exports émis.</p>
+<p>Téléphone • Étapes empilées, rejets en cartes.</p>
+<h2>Champs et contrôles</h2>
+<div class="tbl"><table><tr><th>Champ</th><th>Requis</th><th>Format ou source</th><th>Si le contrôle échoue</th></tr><tr><td>Décision de passage</td><td>Oui par élève concerné</td><td>Passage, redoublement, orientation selon les conseils</td><td>Décision sans conseil tracé refusée hors règle</td></tr><tr><td>Fichier d’import</td><td>Oui</td><td>Format du modèle de l’école</td><td>Format invalide refusé avant aperçu</td></tr><tr><td>Ligne rejetée</td><td>À corriger</td><td>Motif ligne par ligne</td><td>Import partiel sans relecture refusé</td></tr><tr><td>Export de notes</td><td>Oui</td><td>Période publiée seulement</td><td>Brouillons exclus par construction</td></tr></table></div>
+<h2>Boutons et effets</h2>
+<div class="tbl"><table><tr><th>Commande</th><th>Effet</th><th>Conditions et refus</th></tr><tr><td>Préparer le passage</td><td>Propose les décisions des conseils</td><td>Validation du directeur selon la règle</td></tr><tr><td>Importer (aperçu)</td><td>Montre lignes valides et rejetées</td><td>Aucune écriture avant confirmation</td></tr><tr><td>Confirmer l’import</td><td>Écrit les seules lignes valides relues</td><td>Rapprochement des doublons proposé</td></tr><tr><td>Exporter vers Massar</td><td>Fichier des notes publiées du périmètre</td><td>Aperçu et totaux confirmés</td></tr></table></div>
+<h2>Règle de décision</h2>
+<p>Aucune ligne d’import ne s’écrit sans aperçu relu ; un doublon est rapproché, jamais fusionné en silence. Le passage d’année ne réécrit jamais l’année close.</p>
+<p>Habilitation • Préparer et importer : R11 ; valider le passage : direction selon la règle ; exporter : droit Massar de l’école.</p>
+<p>Destinataires • Conseils de classe et direction sur les listes ; familles concernées par les décisions effectives.</p>
+<h2>Permissions, cumul et délégations</h2>
+<p>Imports délégables en préparation ; la confirmation d’écriture reste au R11 ou à son délégué borné.</p>
+<h2>Validation directe et par email</h2>
+<p>Confirmation directe après aperçu ; les décisions individuelles de passage suivent les canaux de l’école.</p>
+<h2>Variantes selon la taille</h2>
+<p>Petite école : rentrée manuelle courte. Grande école : passages par cycle avec listes récapitulées.</p>
+<h2>Exemple de travail</h2>
+<p>Import Massar de 120 élèves : 116 lignes valides, 4 rejetées (dates invalides nommées) ; confirmation des 116 après relecture, rejets corrigés en second import rapproché.</p>
+<h2>Erreurs, notifications, historique et mobile</h2>
+<p>Rejets ligne par ligne conservés. Notifications aux conseils concernés. Historique des imports/exports. Mobile : étapes et rejets en cartes.</p>
+<h2>Contrôles de recette</h2>
+<p>1. Importer sans aperçu : impossible par construction.</p><p>2. Doublon d’élève : rapprochement proposé, aucune fusion silencieuse.</p><p>3. Export incluant un brouillon : refus, publications seules.</p><p>4. Rejouer les cinq essais communs.</p>
+<h2>Continuer vers</h2>
+<p class="bullet">•&ensp;PED-01 · Organisation pédagogique</p></article>
+<article id="PED-ANNEXE"><small>SMS PRO　 / 　R11　 / 　Pages pédagogiques　 / 　V3</small><h1>Annexe — Écrans pédagogiques et points de vue R11</h1><div class="tbl"><table><tr><th>Code</th><th>Écran</th><th>Point de vue Directeur pédagogique</th></tr><tr><td>BP-SCH-001</td><td>Tableau de bord établissement</td><td>Vues pédagogiques : séries en retard, matières sans enseignant</td></tr><tr><td>BP-SCH-002</td><td>Classes</td><td>Page PED-01 ; capacités et structure</td></tr><tr><td>BP-SCH-003</td><td>Matières</td><td>Coefficients et référentiels versionnés</td></tr><tr><td>BP-SCH-004</td><td>Programmes scolaires</td><td>Progressions par niveau</td></tr><tr><td>BP-SCH-005</td><td>Évaluations</td><td>Définition des épreuves et barèmes</td></tr><tr><td>BP-SCH-006</td><td>Examens</td><td>Page PED-04</td></tr><tr><td>BP-SCH-007</td><td>Emplois du temps</td><td>Page PED-02 ; validation sans conflit</td></tr><tr><td>BP-SCH-008</td><td>Années scolaires</td><td>Page PED-05</td></tr><tr><td>BP-SCH-009</td><td>Compétences</td><td>Page PED-04 ; cycles sans notes</td></tr><tr><td>BP-SCH-039</td><td>Notes et bulletins</td><td>Page PED-03</td></tr><tr><td>BP-SCH-040</td><td>Devoirs</td><td>Suivi des rendus en synthèse, saisie aux enseignants</td></tr><tr><td>BP-SCH-055</td><td>Import/Export Massar</td><td>Page PED-05</td></tr><tr><td>BP-SCH-057</td><td>Élèves</td><td>Registre pédagogique et affectations</td></tr><tr><td>BP-SCH-060</td><td>Rentrée et passage d’année</td><td>Page PED-05</td></tr></table></div>
+<p>Les autres écrans BP-SCH relèvent des dossiers de leurs rôles ; les points de vue Owner et Directeur y sont décrits (R09, R10).</p></article>
+<footer><button id="prev">‹ Précédente</button><a href="#guide0">Retour au rôle</a><button id="next">Suivante ›</button></footer></main><script>
+const pages=[["Repères","Directeur pédagogique","guide0"],["Repères","Droits et décisions","guide1"],["Repères","Règles de lecture et de recette","guide2"],["Pages pédagogiques","01 · Organisation pédagogique","PED-01"],["Pages pédagogiques","02 · Emplois du temps et affectations","PED-02"],["Pages pédagogiques","03 · Évaluations, notes et bulletins","PED-03"],["Pages pédagogiques","04 · Examens et compétences","PED-04"],["Pages pédagogiques","05 · Rentrée, passage d’année et Massar","PED-05"],["Pages pédagogiques","06 · Annexe — Écrans pédagogiques et points de vue R11","PED-ANNEXE"]],q=x=>document.querySelector(x),norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let active=0;const words=pages.map(([g,t,k])=>norm(g+' '+t+' '+q('#'+k).textContent));
+function menu(){let nav=q('nav'),last='';nav.replaceChildren();pages.forEach(([g,t,k],i)=>{if(!words[i].includes(norm(q('input').value.trim())))return;if(g!==last){let b=document.createElement('b');b.textContent=g;nav.append(b);last=g}let a=document.createElement('a');a.href='#'+k;a.textContent=t;if(i===active)a.className='active';a.onclick=()=>q('aside').classList.remove('open');nav.append(a)});if(!last)nav.textContent='Aucun résultat. Modifier la recherche.'}
+function show(){active=Math.max(0,pages.findIndex(x=>x[2]===location.hash.slice(1)));document.querySelectorAll('article').forEach((a,i)=>a.classList.toggle('on',i===active));q('#count').textContent=active<3?'R11 · Repères '+(active+1)+' / 3':'R11 · Écran '+(active-3+1)+' / 6';q('#prev').disabled=!active;q('#next').disabled=active===pages.length-1;menu();window.scrollTo(0,0);let a=q('nav a.active');if(a&&a.offsetParent){let p=q('aside'),y=a.getBoundingClientRect().top;if(y<120||y>innerHeight-60)p.scrollTop+=y-155}}
+q('input').oninput=menu;q('#prev').onclick=()=>location.hash=pages[active-1][2];q('#next').onclick=()=>location.hash=pages[active+1][2];q('#one').onclick=()=>{document.body.classList.remove('all');print()};q('#all').onclick=()=>{document.body.classList.add('all');print()};window.onafterprint=()=>document.body.classList.remove('all');q('#open').onclick=()=>q('aside').classList.toggle('open');window.onhashchange=show;show()
+</script></body></html>
