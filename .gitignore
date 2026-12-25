@@ -71,3 +71,5 @@ temp/
 *.tsbuildinfo
 .vercel
 .env*
+/apps/web/public/recette/
+!/apps/web/src/app/school/reports/

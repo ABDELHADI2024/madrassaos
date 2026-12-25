@@ -27,7 +27,7 @@ export default async function Home({
     <main className="mx-auto max-w-7xl space-y-16 py-4 px-4 sm:px-6">
       <header className="flex flex-wrap items-center justify-between gap-4 py-4">
         <Link href="/" className="flex items-center gap-3 text-xl font-bold tracking-tight"><span className="premium-mark"><GraduationCap size={24}/></span>Madrassa<span className="-ml-3 text-[#087F78]">OS</span></Link>
-        <nav aria-label="Navigation commerciale" className="flex flex-wrap items-center gap-5 text-sm font-semibold"><a href="#solutions">Solutions</a><a href="#plans">Offres</a><Link href="/auth/login" className="premium-cta">Connexion <ArrowUpRight size={16}/></Link></nav>
+        <nav aria-label="Navigation commerciale" className="flex flex-wrap items-center gap-5 text-sm font-semibold"><a href="#solutions">Solutions</a><a href="#plans">Offres</a><a href="/sms/login.html" className="premium-cta">Connexion <ArrowUpRight size={16}/></a></nav>
       </header>
       <section className="premium-hero">
         <div className="relative z-10 space-y-7">
@@ -194,7 +194,7 @@ export default async function Home({
           </div>
         </form>
       </section>
-      <footer className="flex flex-wrap justify-between gap-4 border-t border-slate-200 py-8 text-sm text-slate-500"><span>© MadrassaOS · Horizon</span><Link href="/auth/login">Espace établissement</Link></footer>
+      <footer className="flex flex-wrap justify-between gap-4 border-t border-slate-200 py-8 text-sm text-slate-500"><span>© MadrassaOS · Horizon</span><Link href="/auth/login">Connexion MadrassaOS</Link></footer>
     </main>
   );
 }

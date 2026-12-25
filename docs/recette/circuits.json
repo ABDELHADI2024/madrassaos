@@ -1,0 +1,182 @@
+[
+  {
+    "Code": "CIRC-01",
+    "Acteurs": "R01 → R09 → R13 si mandat de préparation locale",
+    "États": "École en préparation → prise en charge → ouverture interne → ouverture familiale distincte",
+    "Exception": "Un lien d’invitation consommé ne signe pas le contrat et ne crée aucun parent.",
+    "Preuve demandée": "Code école, identité du titulaire, contrôles d’ouverture et heures distinctes",
+    "Écrans": "BP-SCH-031, BP-SCH-032, BP-SA2-005, BP-SA2-011",
+    "declencheur": ""
+  },
+  {
+    "Code": "CIRC-02",
+    "Acteurs": "R14 → R15 → R10 habilité → R12 et R26",
+    "États": "Dossier reçu → complet → décision → inscription",
+    "Exception": "En cas de désistement, libérer la place une seule fois. Ne pas facturer une simple candidature.",
+    "Preuve demandée": "Référence élève et décision d’admission, avis séparé par famille",
+    "Écrans": "BP-PAR-002, BP-PAR-018, BP-SCH-010, BP-SCH-011, BP-SCH-057",
+    "declencheur": "admission"
+  },
+  {
+    "Code": "CIRC-03",
+    "Acteurs": "R11 → R10 → R20",
+    "États": "Structure préparée → cohérence vérifiée → affectations publiées",
+    "Exception": "Une classe sans matière bloque la publication concernée. Le professeur garde la dernière version valide.",
+    "Preuve demandée": "Version d’année, classe et affectation datée",
+    "Écrans": "BP-PRT-002, BP-SCH-002, BP-SCH-003, BP-SCH-004, BP-SCH-008, BP-SCH-060, BP-STU-002",
+    "declencheur": ""
+  },
+  {
+    "Code": "CIRC-04",
+    "Acteurs": "R11 → R20 → R26 et R27",
+    "États": "Créneau proposé → contrôle de conflit → emploi du temps publié",
+    "Exception": "Si la salle est prise entre deux clics, refuser le déplacement et ne pas alerter les familles.",
+    "Preuve demandée": "Ancienne et nouvelle salle, numéro de version et audience",
+    "Écrans": "BP-PAR-016, BP-PAR-019, BP-PRT-003, BP-SCH-006, BP-SCH-007, BP-SCH-051, BP-STU-003, BP-STU-017",
+    "declencheur": "planning"
+  },
+  {
+    "Code": "CIRC-05",
+    "Acteurs": "R20 → R27 et R26 selon visibilité",
+    "États": "Ressource privée → publication ciblée → retrait",
+    "Exception": "Un élève transféré ne récupère plus la ressource de son ancienne classe par un lien mémorisé.",
+    "Preuve demandée": "Référence de ressource, classe et date de retrait",
+    "Écrans": "BP-PAR-003, BP-PRT-008, BP-STU-004, BP-STU-005",
+    "declencheur": ""
+  },
+  {
+    "Code": "CIRC-06",
+    "Acteurs": "R20 → R27 → R20",
+    "États": "Devoir publié → dépôt accepté → correction rendue",
+    "Exception": "Un dépôt incomplet reste brouillon. Après coupure, rechercher l’accusé avant de recommencer.",
+    "Preuve demandée": "Identifiant de remise, version et horodatage",
+    "Écrans": "BP-PAR-004, BP-PRT-005, BP-SCH-040, BP-STU-001, BP-STU-006",
+    "declencheur": "devoir"
+  },
+  {
+    "Code": "CIRC-07",
+    "Acteurs": "R20 → R11 habilité → R26 et R27",
+    "États": "Saisie → contrôle du barème → publication",
+    "Exception": "Les absences restent distinctes des zéros. La rectification d’une note publiée appelle une version nouvelle.",
+    "Preuve demandée": "Note avant et après, auteur, motif et bulletins affectés",
+    "Écrans": "BP-PAR-005, BP-PRT-006, BP-SCH-005, BP-SCH-009, BP-STU-007, BP-STU-008",
+    "declencheur": "notes"
+  },
+  {
+    "Code": "CIRC-08",
+    "Acteurs": "R11 → R10 habilité → R26 et R27",
+    "États": "Calcul → visa du bulletin → mise à disposition",
+    "Exception": "Si une note est corrigée après visa, invalider la version préparée et refaire le contrôle avant diffusion.",
+    "Preuve demandée": "Version du bulletin, visa et date de diffusion",
+    "Écrans": "BP-PAR-006, BP-SCH-039, BP-STU-009",
+    "declencheur": "bulletins"
+  },
+  {
+    "Code": "CIRC-09",
+    "Acteurs": "R20 ou R19 → R26 → R18 habilité",
+    "États": "Appel → alerte → justificatif reçu → décision",
+    "Exception": "Une seconde saisie du même appel ne double ni durée ni notification. Un justificatif reçu reste à examiner.",
+    "Preuve demandée": "Séance, élève, statut et décideur",
+    "Écrans": "BP-PAR-001, BP-PAR-007, BP-PRT-001, BP-PRT-004, BP-SCH-001, BP-SCH-012, BP-STU-010",
+    "declencheur": "absences"
+  },
+  {
+    "Code": "CIRC-10",
+    "Acteurs": "R19 → R18 → R10 si requis → R26",
+    "États": "Fait signalé → instruction → mesure → contestation",
+    "Exception": "Ne jamais publier la déposition d’un autre mineur. Conserver la mesure contestée et son réexamen séparément.",
+    "Preuve demandée": "Identifiant d’incident et accusé de réception distinct de l’accord",
+    "Écrans": "BP-PAR-008, BP-SCH-018, BP-STU-011",
+    "declencheur": "discipline"
+  },
+  {
+    "Code": "CIRC-11",
+    "Acteurs": "R12 → R26 → R12",
+    "États": "Facture émise → règlement rapproché → reçu",
+    "Exception": "Un règlement répété de 400 sur 900 MAD laisse 500 de solde. Ne pas transformer l’envoi du reçu en deuxième paiement.",
+    "Preuve demandée": "Référence bancaire, facture, solde et reçu",
+    "Écrans": "BP-PAR-009, BP-SCH-020, BP-SCH-021, BP-SCH-022, BP-SCH-023, BP-SCH-026",
+    "declencheur": "facturation"
+  },
+  {
+    "Code": "CIRC-12",
+    "Acteurs": "R21 demandeur habilité → R12 → R10 délégué ou R09 indépendant → R12",
+    "États": "Demande → contrôle du disponible → visa → paiement rapproché",
+    "Exception": "Si Ahmed perd son mandat avant confirmation, transmettre au titulaire sans payer. Le même compte sous un second rôle ne valide pas sa demande.",
+    "Preuve demandée": "Enveloppe, devise, montant soumis, version du mandat et référence du paiement",
+    "Écrans": "BP-SCH-024, BP-SCH-025, BP-SCH-028, BP-SCH-030",
+    "declencheur": "depenses"
+  },
+  {
+    "Code": "CIRC-13",
+    "Acteurs": "R26 ou R27 → R14 → signataire habilité",
+    "États": "Demande → préparation → signature → remise",
+    "Exception": "Après correction du document, ne jamais copier l’ancienne signature. Bloquer un téléchargement si le lien familial disparaît.",
+    "Preuve demandée": "Version signée, destinataire et date de remise",
+    "Écrans": "BP-PAR-014, BP-PRT-009, BP-SCH-019, BP-SCH-055, BP-SCH-056, BP-STU-015",
+    "declencheur": "documents"
+  },
+  {
+    "Code": "CIRC-14",
+    "Acteurs": "R10 ou organisateur → R17 si diffusion déléguée → R26 → organisateur",
+    "États": "Demande datée → décision explicite → liste des participants",
+    "Exception": "Une réponse tardive ne remplace pas le refus. Un conflit de représentants requiert une règle locale à arbitrer.",
+    "Preuve demandée": "Enfant, texte accepté, version et canal retenu",
+    "Écrans": "BP-PAR-010, BP-SCH-049, BP-SCH-014",
+    "declencheur": "autorisations_parentales"
+  },
+  {
+    "Code": "CIRC-15",
+    "Acteurs": "R21 ou salarié → R16 → supérieur habilité",
+    "États": "Demande → contrôle des jours → décision → planning",
+    "Exception": "Refuser les doublons de dates. Après annulation autorisée, recréditer une seule fois les jours effectivement débités.",
+    "Preuve demandée": "Calendrier appliqué, jours débités, décideur et trace de reprise",
+    "Écrans": "BP-SCH-044",
+    "declencheur": "rh_conges"
+  },
+  {
+    "Code": "CIRC-16",
+    "Acteurs": "R26 → R22 → R26 et R27",
+    "États": "Demande de trajet → affectation → changement d’arrêt",
+    "Exception": "Un changement de véhicule plus petit impose une revue des places. Ne pas confirmer les sièges excédentaires.",
+    "Preuve demandée": "Trajet, jour, élève, arrêt et capacité confirmée",
+    "Écrans": "BP-PAR-011, BP-SCH-054, BP-STU-013",
+    "declencheur": "transport"
+  },
+  {
+    "Code": "CIRC-17",
+    "Acteurs": "R26 ou R27 habilité → R23 → R12 si facturable",
+    "États": "Réservation → service → rapprochement",
+    "Exception": "Deux passages du même badge au même service ne génèrent ni seconde consommation ni double facture.",
+    "Preuve demandée": "Jour, service, réservation et consommation unique",
+    "Écrans": "BP-PAR-012, BP-SCH-050, BP-STU-014",
+    "declencheur": "cantine"
+  },
+  {
+    "Code": "CIRC-18",
+    "Acteurs": "R27 → R24 → R27",
+    "États": "Réservation → prêt d’exemplaire → retour",
+    "Exception": "Un second retour ne réaugmente pas le stock. Ne pas confondre référence du titre et code exemplaire.",
+    "Preuve demandée": "Exemplaire, emprunteur, échéance et retour",
+    "Écrans": "BP-SCH-053, BP-STU-012",
+    "declencheur": "bibliotheque"
+  },
+  {
+    "Code": "CIRC-19",
+    "Acteurs": "R25 → R26 habilité et administration limitée",
+    "États": "Passage → prise en charge → suivi clos",
+    "Exception": "En cas de changement de représentant, vérifier le lien au moment de l’avis. La vue administrative reste sans motif clinique.",
+    "Preuve demandée": "Heure et destinataire dans le journal administratif, détails cliniques séparés",
+    "Écrans": "BP-PAR-013, BP-SCH-052",
+    "declencheur": "sante"
+  },
+  {
+    "Code": "CIRC-20",
+    "Acteurs": "R09 → R02 → R03 à R08 selon domaine",
+    "États": "Consentement local → mandat → consolidation → export contrôlé",
+    "Exception": "Un retrait entre aperçu et téléchargement bloque l’ancien fichier. Recalculer les totaux sans le site et exiger un nouvel aperçu.",
+    "Preuve demandée": "Versions du consentement et du mandat, domaines, sites, volume et résultat",
+    "Écrans": "BP-GRP-001, BP-GRP-009, BP-GRP-011",
+    "declencheur": ""
+  }
+]

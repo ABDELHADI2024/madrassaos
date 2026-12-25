@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark" data-sms-scope="school" data-sms-required-role="owner">
+<head><style>html:not([data-sms-authenticated]) body{visibility:hidden!important}</style>
+<script>if(location.protocol!=='file:' && /^\/(group|school|portal|platform)\//.test(location.pathname)){const base=document.createElement('base');base.href='/';document.head.append(base)}</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMS PRO — Établissement (Interface Simplifiée)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: { 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca' }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .glass { background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .dark .glass { background: rgba(15, 23, 42, 0.82); }
+    .nav-item.active { background: linear-gradient(90deg, rgba(99, 102, 241, 0.16), rgba(79, 70, 229, 0.04)); color: #4f46e5; border-right: 3px solid #6366f1; font-weight: 600; }
+    .dark .nav-item.active { color: #a5b4fc; background: linear-gradient(90deg, rgba(99, 102, 241, 0.22), rgba(79, 70, 229, 0.05)); }
+    .stat-card { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    .stat-card:hover { transform: translateY(-2px); }
+    .hero-gradient { background: linear-gradient(125deg, #4338ca 0%, #5b21b6 50%, #4f46e5 100%); }
+    .drawer-backdrop { transition: opacity 0.25s ease; }
+    .drawer-panel { transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="supabase-client.js"></script>
+  <script src="routes.js"></script>
+  <script src="auth-guard.js"></script>
+</head>
+<body class="bg-slate-50 dark:bg-[#0b1120] text-slate-800 dark:text-slate-100 flex h-screen overflow-hidden">
+
+  <!-- BARRE LATÉRALE -->
+  <aside class="w-72 shrink-0 bg-white dark:bg-[#0f172a] border-r border-slate-200 dark:border-slate-800 flex flex-col justify-between overflow-y-auto">
+    <div>
+      <div class="p-5 flex items-center gap-3 border-b border-slate-200/70 dark:border-slate-800">
+        <div class="w-10 h-10 rounded-xl bg-brand-600 text-white flex items-center justify-center shadow-md shrink-0">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="font-bold text-base leading-tight"><span class="text-brand-600 dark:text-brand-500">SMS</span> PRO</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate"><span data-school>Mon établissement</span></div>
+        </div>
+      </div>
+
+      <div class="px-3 pt-4 pb-2">
+        <div class="px-3 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-2">Navigation</div>
+        <nav class="space-y-0.5 text-[13px]">
+          <button onclick="switchView('dashboard')" id="nav-dashboard" class="nav-item active w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            <span>Tableau de bord</span>
+          </button>
+
+          <button onclick="switchView('team')" id="nav-team" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+            <i data-lucide="users" class="w-4 h-4"></i>
+            <span>Équipe & Postes</span>
+          </button>
+
+          <button onclick="switchView('delegations')" id="nav-delegations" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+            <i data-lucide="user-check" class="w-4 h-4"></i>
+            <span>Délégations</span>
+          </button>
+
+          <button onclick="switchView('validations')" id="nav-validations" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+            <div class="flex items-center gap-3">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              <span>Validations</span>
+            </div>
+            <span id="badge-validations" class="bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 text-xs font-semibold px-2 py-0.5 rounded-full">3</span>
+          </button>
+
+          <button onclick="switchView('tasks')" id="nav-tasks" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+            <i data-lucide="list-todo" class="w-4 h-4"></i>
+            <span>Tâches</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <div class="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+      <button onclick="switchView('settings')" id="nav-settings" class="nav-item w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-left text-[13px] text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition">
+        <i data-lucide="settings" class="w-4 h-4"></i>
+        <span>Paramètres de l'école</span>
+      </button>
+
+      <div class="flex items-center gap-3 px-3 py-2 bg-slate-50 dark:bg-[#0b1120] rounded-lg border border-slate-200 dark:border-slate-800">
+        <div class="w-8 h-8 rounded-full bg-brand-600 text-white font-semibold flex items-center justify-center text-xs shrink-0">OW</div>
+        <div class="overflow-hidden min-w-0">
+          <div class="text-sm font-semibold truncate"><span id="identity"></span></div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Propriétaire</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <div class="flex-1 flex flex-col overflow-hidden min-w-0">
+    <header class="glass h-16 border-b border-slate-200 dark:border-slate-800 px-8 flex items-center justify-between shrink-0 z-30">
+      <div class="flex items-center gap-3">
+        <h1 class="text-lg font-bold text-slate-900 dark:text-slate-100"><span data-school>Mon établissement</span></h1>
+        <span class="text-slate-300 dark:text-slate-600">|</span>
+        <span class="text-sm text-slate-500 dark:text-slate-400">Année scolaire 2026-2027</span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Actif
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+          <input type="text" placeholder="Rechercher..." class="pl-9 pr-4 py-1.5 bg-slate-100 dark:bg-[#111827] border border-transparent dark:border-slate-700 focus:bg-white dark:focus:bg-[#111827] focus:border-brand-500 rounded-lg text-sm outline-none w-56 text-slate-800 dark:text-slate-100 transition" />
+        </div>
+        <button onclick="toggleTheme()" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Thème clair / sombre">
+          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:inline"></i>
+        </button>
+        <button onclick="openDrawer('poste')" class="bg-brand-600 hover:bg-brand-500 text-white text-sm font-medium px-4 py-2 rounded-lg flex items-center gap-2 shadow-sm transition">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Ajouter</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto p-6 space-y-6">
+      <!-- ========================================================= -->
+      <!-- VUE 1 : TABLEAU DE BORD                                   -->
+      <!-- ========================================================= -->
+      <p class="text-xs p-2">Démonstration · Équipe et tâches illustratives</p><section id="view-dashboard" class="space-y-6">
+<details class="rounded-xl border border-slate-500 p-4"><summary class="cursor-pointer font-semibold" id="moduleCount">Modules de mon établissement</summary><ul id="moduleNames" class="grid gap-2 sm:grid-cols-2 mt-3 text-sm"></ul><button onclick="refreshModules()" class="text-indigo-400 mt-3">Actualiser</button></details>
+
+        <!-- Assistant de rentrée -->
+        <div class="hero-gradient rounded-2xl p-6 text-white relative overflow-hidden shadow-lg">
+          <div class="relative z-10 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-indigo-200 font-semibold mb-1">Assistant de rentrée · Étape 4 sur 5</p>
+              <h2 class="text-2xl font-bold mb-1">Grilles tarifaires</h2>
+              <p class="text-sm text-indigo-100/90">Finalisez la configuration de l'année 2026-2027 avant l'ouverture des inscriptions.</p>
+            </div>
+            <button onclick="switchView('settings')" class="bg-white text-brand-700 hover:bg-indigo-50 font-semibold px-4 py-2 rounded-lg text-sm shadow-sm transition flex items-center gap-2">
+              <span>Continuer l'étape 4</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="relative z-10 grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs mt-5">
+            <div class="flex items-center gap-2 font-medium bg-white/15 border border-white/25 p-2.5 rounded-lg backdrop-blur-sm">
+              <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+              <span>1. Année scolaire</span>
+            </div>
+            <div class="flex items-center gap-2 font-medium bg-white/15 border border-white/25 p-2.5 rounded-lg backdrop-blur-sm">
+              <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+              <span>2. Cycles & niveaux</span>
+            </div>
+            <div class="flex items-center gap-2 font-medium bg-white/15 border border-white/25 p-2.5 rounded-lg backdrop-blur-sm">
+              <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+              <span>3. Classes & salles</span>
+            </div>
+            <div class="flex items-center gap-2 font-semibold bg-white text-brand-700 p-2.5 rounded-lg shadow-sm">
+              <i data-lucide="loader-2" class="w-4 h-4 shrink-0"></i>
+              <span>4. Grilles tarifaires</span>
+            </div>
+            <div class="flex items-center gap-2 text-indigo-200 bg-white/10 border border-white/20 p-2.5 rounded-lg">
+              <i data-lucide="circle" class="w-4 h-4 shrink-0"></i>
+              <span>5. Ouverture</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Indicateurs Clés (KPIs) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div onclick="switchView('team')" class="cursor-pointer stat-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+            <div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Postes & services</p>
+              <div id="kpi-postes" class="text-2xl font-bold text-slate-900 dark:text-slate-100 mt-2">4</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">8 services actifs</div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-brand-600 dark:text-indigo-400 flex items-center justify-center"><i data-lucide="users" class="w-5 h-5"></i></div>
+          </div>
+
+          <div onclick="switchView('delegations')" class="cursor-pointer stat-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+            <div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Délégations actives</p>
+              <div id="kpi-delegations" class="text-2xl font-bold text-slate-900 dark:text-slate-100 mt-2">2</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">En cours de validité</div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center"><i data-lucide="user-check" class="w-5 h-5"></i></div>
+          </div>
+
+          <div onclick="switchView('validations')" class="cursor-pointer stat-card bg-white dark:bg-[#111827] border border-amber-200 dark:border-amber-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+            <div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Validations en attente</p>
+              <div id="kpi-validations" class="text-2xl font-bold text-slate-900 dark:text-slate-100 mt-2">3</div>
+              <div class="text-[11px] text-amber-600 dark:text-amber-400 mt-1">Seuil finance &gt; 10 000 MAD</div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 flex items-center justify-center"><i data-lucide="shield-alert" class="w-5 h-5"></i></div>
+          </div>
+
+          <div onclick="switchView('tasks')" class="cursor-pointer stat-card bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm flex items-start justify-between">
+            <div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Tâches en cours</p>
+              <div id="kpi-tasks" class="text-2xl font-bold text-slate-900 dark:text-slate-100 mt-2">3</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">1 échéance aujourd'hui</div>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-sky-100 dark:bg-sky-900/40 text-sky-600 dark:text-sky-400 flex items-center justify-center"><i data-lucide="list-todo" class="w-5 h-5"></i></div>
+          </div>
+        </div>
+
+        <!-- Grille 2 colonnes -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white dark:bg-[#111827] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <div>
+                <h3 class="font-semibold text-slate-900 dark:text-slate-100">Validations en attente</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Demandes dépassant les seuils ou soumises à votre accord</p>
+              </div>
+              <button onclick="switchView('validations')" class="text-xs font-medium text-brand-600 dark:text-indigo-400 hover:underline">Tout voir</button>
+            </div>
+            <div id="dashboard-validations-list" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
+          </div>
+
+          <div class="bg-white dark:bg-[#111827] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <div>
+                  <h3 class="font-semibold text-slate-900 dark:text-slate-100">Équipe clé</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Postes et délégations</p>
+                </div>
+                <button onclick="openDrawer('poste')" class="text-xs bg-indigo-50 dark:bg-indigo-900/40 text-brand-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/70 font-semibold px-2.5 py-1.5 rounded-lg transition">
+                  + Ajouter
+                </button>
+              </div>
+              <div id="dashboard-team-list" class="divide-y divide-slate-100 dark:divide-slate-800"></div>
+            </div>
+            <div class="p-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-[#0b1120] rounded-b-xl">
+              <button onclick="switchView('team')" class="w-full text-center text-xs font-medium text-brand-600 dark:text-indigo-400 hover:underline">
+                Voir tout l'organigramme →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VUE 2 : ÉQUIPE & ORGANIGRAMME                             -->
+      <!-- ========================================================= -->
+      <section id="view-team" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100">Équipe & Organigramme</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Gérez les services, les postes et les affectations de l'Établissement.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <select id="filter-service" onchange="renderTeamTable()" class="bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-700 dark:text-slate-200 outline-none focus:border-brand-500">
+              <option value="all">Tous les services</option>
+              <option value="Direction">Direction</option>
+              <option value="Pédagogie">Pédagogie</option>
+              <option value="Finance">Finance</option>
+              <option value="Vie scolaire">Vie scolaire</option>
+              <option value="Admissions & Scolarité">Admissions & Scolarité</option>
+            </select>
+            <button onclick="openDrawer('poste')" class="bg-brand-600 hover:bg-brand-500 text-white text-sm font-medium px-4 py-2 rounded-lg flex items-center gap-2 shadow-sm transition">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Ajouter un poste</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-[#111827] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-[#0b1120] border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                <th class="py-3.5 px-6">Service</th>
+                <th class="py-3.5 px-6">Poste / Fonction</th>
+                <th class="py-3.5 px-6">Titulaire</th>
+                <th class="py-3.5 px-6">Cumul / Statut</th>
+                <th class="py-3.5 px-6 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="team-table-body" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VUE 3 : DÉLÉGATIONS                                       -->
+      <!-- ========================================================= -->
+      <section id="view-delegations" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100">Nominations & Délégations</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Confiez temporairement des droits de validation à vos collaborateurs.</p>
+          </div>
+          <button onclick="openDrawer('delegation')" class="bg-brand-600 hover:bg-brand-500 text-white text-sm font-medium px-4 py-2 rounded-lg flex items-center gap-2 shadow-sm transition">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Nouvelle délégation</span>
+          </button>
+        </div>
+
+        <div class="bg-white dark:bg-[#111827] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-[#0b1120] border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                <th class="py-3.5 px-6">Collaborateur</th>
+                <th class="py-3.5 px-6">Périmètre délégué</th>
+                <th class="py-3.5 px-6">Échéance</th>
+                <th class="py-3.5 px-6">Statut</th>
+                <th class="py-3.5 px-6 text-right">Action</th>
+              </tr>
+            </thead>
+            <caption id="register" class="p-2 text-left"></caption><tbody id="delegations-table-body" class="divide-y divide-slate-100 dark:divide-slate-800 text-sm"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VUE 4 : VALIDATIONS EN ATTENTE                            -->
+      <!-- ========================================================= -->
+      <section id="view-validations" class="hidden space-y-6">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100">Demandes en attente de validation</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Approuvez ou refusez les opérations soumises aux règles de contrôle.</p>
+        </div>
+        <div id="owner-controls" class="rounded-xl border border-slate-300 dark:border-slate-700 p-5 space-y-3">
+          <h3 class="font-semibold">Modes de validation</h3>
+          <p class="text-sm">Gardez au moins un mode par opération. Une décision consigne votre accord ou votre refus. Une délégation approuvée rejoint le registre. Les autres opérations restent à exécuter séparément.</p>
+          <div id="owner-modes"></div>
+          <form id="owner-request" class="flex flex-wrap gap-2">
+            <select aria-label="Opération" id="owner-operation" class="bg-white text-slate-900 p-2 rounded-lg"></select>
+            <input required minlength="3" maxlength="160" placeholder="Objet de la demande" aria-label="Objet de la demande" id="owner-title" class="flex-1 min-w-0 rounded-lg p-2 text-slate-900 bg-white">
+            <button class="bg-indigo-600 text-white px-3 py-2 rounded-lg">Enregistrer la demande</button>
+          </form>
+          <p role="status" id="owner-notice" class="text-sm">Chargement…</p>
+        </div>
+        <div id="full-validations-list" class="bg-white dark:bg-[#111827] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm divide-y divide-slate-100 dark:divide-slate-800"></div>
+        <details open><summary class="font-semibold cursor-pointer">Journal des 50 dernières actions</summary><div id="owner-log" class="text-sm"></div></details>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VUE 5 : TÂCHES & ÉCHÉANCES                                -->
+      <!-- ========================================================= -->
+      <section id="view-tasks" class="hidden space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100">Tâches & Échéances</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Suivi des actions administratives de l'établissement.</p>
+          </div>
+          <button onclick="openDrawer('tache')" class="bg-brand-600 hover:bg-brand-500 text-white text-sm font-medium px-4 py-2 rounded-lg flex items-center gap-2 shadow-sm transition">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>Nouvelle tâche</span>
+          </button>
+        </div>
+        <div id="tasks-list" class="bg-white dark:bg-[#111827] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm divide-y divide-slate-100 dark:divide-slate-800"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VUE 6 : PARAMÈTRES DE L'ÉCOLE                             -->
+      <!-- ========================================================= -->
+      <section id="view-settings" class="hidden space-y-6 max-w-4xl">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-slate-100">Paramètres de l'école</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Configuration générale, règles financières et rattachement au groupe.</p>
+        </div>
+
+        <div class="bg-white dark:bg-[#111827] rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+          <div class="flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+            <i data-lucide="building-2" class="w-5 h-5 text-brand-600 dark:text-indigo-400"></i>
+            <h3 class="font-semibold text-slate-900 dark:text-slate-100">Identité & Locaux</h3>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+            <div>
+              <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Nom de l'établissement</label>
+              <input type="text" id="schoolLabel" readonly class="w-full bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-slate-100 focus:border-brand-500 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Année scolaire active</label>
+              <select class="w-full bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-slate-100 focus:border-brand-500 outline-none">
+                <option selected>2026-2027</option>
+                <option>2025-2026</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Capacité</label>
+              <input type="text" value="2 sites · 3 bâtiments" class="w-full bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-slate-100 focus:border-brand-500 outline-none" />
+            </div>
+            <div class="flex items-end">
+              <button onclick="showToast('Informations de l’école enregistrées')" class="bg-brand-600 hover:bg-brand-500 text-white font-medium px-4 py-2 rounded-lg text-sm transition">
+                Enregistrer les modifications
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-[#111827] rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-4">
+          <div class="flex items-center gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+            <i data-lucide="shield-check" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+            <h3 class="font-semibold text-slate-900 dark:text-slate-100">Règles de sécurité & Seuils</h3>
+          </div>
+          <div class="space-y-4 text-sm">
+            <div class="flex items-center justify-between py-2">
+              <div>
+                <div class="font-medium text-slate-900 dark:text-slate-100">Séparation des tâches</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400">Interdire qu'un même compte crée et valide une opération</div>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer">
+                <input type="checkbox" checked class="sr-only peer" onchange="showToast('Règle de séparation mise à jour')">
+                <div class="w-11 h-6 bg-slate-200 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:bg-emerald-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+              </label>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+              <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Seuil d'approbation finance obligatoire (MAD)</label>
+              <div class="flex items-center gap-3">
+                <input type="number" value="10000" class="w-48 bg-slate-50 dark:bg-[#0b1120] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2 text-slate-900 dark:text-slate-100 font-medium focus:border-brand-500 outline-none" />
+                <span class="text-xs text-slate-500 dark:text-slate-400">MAD (validation propriétaire requise au-delà)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-[#111827] rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="link" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+              <h3 class="font-semibold text-slate-900 dark:text-slate-100">Rattachement à : Groupe Test Alpha</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Consentement actif</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Les politiques communes du groupe sont appliquées en lecture seule. Votre établissement conserve son autonomie opérationnelle.</p>
+          <div class="pt-2">
+            <button onclick="showToast('Paramètres de consentement groupe ouverts')" class="text-xs font-medium text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 px-3 py-1.5 rounded-lg transition">
+              Gérer le consentement
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- TIROIR LATÉRAL COULISSANT (+ Ajouter / Déléguer / Tâche)  -->
+  <!-- ========================================================= -->
+  <div id="drawer-overlay" onclick="closeDrawer()" class="drawer-backdrop fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-40 hidden opacity-0"></div>
+
+  <aside id="drawer-panel" class="drawer-panel fixed top-0 right-0 h-full w-full max-w-md bg-white dark:bg-[#0f172a] shadow-2xl z-50 translate-x-full flex flex-col justify-between border-l border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100">
+    <div class="overflow-y-auto">
+      <div class="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 id="drawer-title" class="text-lg font-bold text-slate-900 dark:text-slate-100">Ajouter un élément</h3>
+          <p id="drawer-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Remplissez les informations ci-dessous.</p>
+        </div>
+        <button onclick="closeDrawer()" class="p-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Onglets rapides dans le tiroir -->
+      <div class="px-6 pt-4 border-b border-slate-100 dark:border-slate-800 flex gap-4 text-xs font-medium">
+        <button onclick="switchDrawerTab('poste')" id="tab-poste" class="pb-3 border-b-2 border-brand-600 text-brand-600 dark:text-indigo-400">Nouveau poste</button>
+        <button onclick="switchDrawerTab('delegation')" id="tab-delegation" class="pb-3 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">Délégation</button>
+        <button onclick="switchDrawerTab('tache')" id="tab-tache" class="pb-3 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">Tâche</button>
+      </div>
+
+      <!-- Formulaire 1 : Ajouter un poste -->
+      <form id="form-poste" onsubmit="handleAddPoste(event)" class="p-6 space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Service *</label>
+          <select id="input-service" onchange="updateRoleOptions()" required class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2.5 text-slate-900 dark:text-slate-100 focus:border-brand-500 outline-none">
+            <option value="Direction">Direction</option>
+            <option value="Pédagogie">Pédagogie</option>
+            <option value="Finance">Finance</option>
+            <option value="Admissions & Scolarité">Admissions & Scolarité</option>
+            <option value="Vie scolaire">Vie scolaire</option>
+            <option value="Ressources humaines">Ressources humaines</option>
+            <option value="Communication">Communication</option>
+            <option value="Logistique">Logistique</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Poste / Fonction *</label>
+          <select id="input-role" required class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2.5 text-slate-900 dark:text-slate-100 focus:border-brand-500 outline-none"></select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Titulaire (optionnel)</label>
+          <input id="input-holder" type="text" placeholder="Ex : Mme K. Alami (laisser vide si vacant)" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2.5 text-slate-900 dark:text-slate-100 focus:border-brand-500 outline-none" />
+        </div>
+
+        <div class="pt-4">
+          <button type="submit" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-medium py-2.5 rounded-lg shadow-sm transition">
+            Enregistrer le poste
+          </button>
+        </div>
+      </form>
+
+      <!-- Formulaire 2 : Nouvelle délégation -->
+      <p id="delStatus" role="status" class="px-4 text-sm"></p><form id="form-delegation" onsubmit="handleAddDelegation(event)" class="hidden p-6 space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Collaborateur *</label>
+          <select required id="input-del-person" class="w-full bg-slate-100 text-black p-2"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Périmètre délégué *</label>
+          <select id="input-del-scope" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2.5 text-slate-900 dark:text-slate-100 focus:border-brand-500 outline-none">
+            <option value="Validation notes & bulletins">Validation notes & bulletins</option>
+            <option value="Validations finance (< 10 000 MAD)">Validations finance (&lt; 10 000 MAD)</option>
+            <option value="Intérim Direction">Intérim Direction</option>
+            <option value="Admissions & réinscriptions">Admissions & réinscriptions</option>
+            <option value="Gestion présences & discipline">Gestion présences & discipline</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Date d'échéance *</label>
+          <input id="input-del-date" type="date" required value="2027-06-30" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2.5 text-slate-900 dark:text-slate-100 focus:border-brand-500 outline-none" />
+        </div>
+        <div class="pt-4">
+          <button type="submit" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-medium py-2.5 rounded-lg shadow-sm transition">
+            Soumettre la délégation
+          </button>
+        </div>
+      </form>
+
+      <!-- Formulaire 3 : Nouvelle tâche -->
+      <form id="form-tache" onsubmit="handleAddTask(event)" class="hidden p-6 space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Titre de la tâche *</label>
+          <input id="input-task-title" type="text" required placeholder="Ex : Valider les grilles tarifaires 2026-2027" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2.5 text-slate-900 dark:text-slate-100 focus:border-brand-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Responsable *</label>
+          <input id="input-task-owner" type="text" required placeholder="Ex : Mme K. Alami" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2.5 text-slate-900 dark:text-slate-100 focus:border-brand-500 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Échéance *</label>
+          <input id="input-task-due" type="text" required value="Aujourd'hui" class="w-full bg-white dark:bg-[#111827] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2.5 text-slate-900 dark:text-slate-100 focus:border-brand-500 outline-none" />
+        </div>
+        <div class="pt-4">
+          <button type="submit" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-medium py-2.5 rounded-lg shadow-sm transition">
+            Créer la tâche
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="p-4 bg-slate-50 dark:bg-[#0b1120] border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+      Astuce : Les choix de postes s'adaptent automatiquement au service sélectionné.
+    </div>
+  </aside>
+
+  <!-- NOTIFICATION TOAST -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 dark:bg-slate-700 text-white text-sm px-4 py-3 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-msg">Action effectuée</span>
+  </div>
+
+  <script>
+    const rolesByService = {
+      "Direction": ["Directeur général", "Administrateur école", "Secrétaire"],
+      "Pédagogie": ["Directeur pédagogique", "Enseignant", "Bibliothécaire"],
+      "Finance": ["Responsable finance", "Comptable"],
+      "Admissions & Scolarité": ["Responsable admissions", "Secrétaire"],
+      "Vie scolaire": ["Surveillant général", "Surveillant", "Infirmier / Infirmière"],
+      "Ressources humaines": ["Responsable RH", "Personnel administratif"],
+      "Communication": ["Responsable communication"],
+      "Logistique": ["Responsable transport", "Responsable cantine"]
+    };
+
+    let teamData = [
+      { id: 1, service: "Pédagogie", role: "Directrice pédagogique", holder: "Mme K. Alami", status: "Titulaire" },
+      { id: 2, service: "Finance", role: "Responsable finance", holder: "S. Bennani", status: "Titulaire" },
+      { id: 3, service: "Vie scolaire", role: "Surveillant général", holder: "Y. Mansouri", status: "Titulaire" },
+      { id: 4, service: "Direction", role: "Directeur général", holder: "M. Chraibi", status: "Cumul (Site 2)" }
+    ];
+
+    let delegationsData=[];
+    let validationsData = [];
+
+    let tasksData = [
+      { id: 1, title: "Finaliser les grilles tarifaires 2026-2027", owner: "S. Bennani", due: "Aujourd'hui", done: false },
+      { id: 2, title: "Affecter le poste de responsable admissions", owner: "M. El Amrani", due: "Demain", done: false },
+      { id: 3, title: "Vérifier le consentement Groupe Test Alpha", owner: "M. El Amrani", due: "Vendredi", done: false }
+    ];
+
+    function switchView(viewName) {
+      const views = ['dashboard', 'team', 'delegations', 'validations', 'tasks', 'settings'];
+      views.forEach(v => {
+        document.getElementById('view-' + v).classList.add('hidden');
+        const navBtn = document.getElementById('nav-' + v);
+        if (navBtn) navBtn.classList.remove('active');
+      });
+      document.getElementById('view-' + viewName).classList.remove('hidden');
+      const activeBtn = document.getElementById('nav-' + viewName);
+      if (activeBtn) activeBtn.classList.add('active');
+      lucide.createIcons();
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('smspro_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+      lucide.createIcons();
+    }
+
+    function openDrawer(tab = 'poste') {
+      const overlay = document.getElementById('drawer-overlay');
+      const panel = document.getElementById('drawer-panel');
+      overlay.classList.remove('hidden');
+      setTimeout(() => {
+        overlay.classList.remove('opacity-0');
+        panel.classList.remove('translate-x-full');
+      }, 10);
+      switchDrawerTab(tab);
+    }
+
+    function closeDrawer() {
+      const overlay = document.getElementById('drawer-overlay');
+      const panel = document.getElementById('drawer-panel');
+      overlay.classList.add('opacity-0');
+      panel.classList.add('translate-x-full');
+      setTimeout(() => overlay.classList.add('hidden'), 250);
+    }
+
+    function switchDrawerTab(tab) {
+      ['poste', 'delegation', 'tache'].forEach(t => {
+        document.getElementById('form-' + t).classList.add('hidden');
+        const btn = document.getElementById('tab-' + t);
+        btn.classList.remove('border-brand-600', 'text-brand-600', 'dark:text-indigo-400');
+        btn.classList.add('border-transparent', 'text-slate-500', 'dark:text-slate-400');
+      });
+      document.getElementById('form-' + tab).classList.remove('hidden');
+      const activeTab = document.getElementById('tab-' + tab);
+      activeTab.classList.remove('border-transparent', 'text-slate-500', 'dark:text-slate-400');
+      activeTab.classList.add('border-brand-600', 'text-brand-600', 'dark:text-indigo-400');
+
+      const titles = {
+        poste: ["Ajouter un poste", "Créez une fonction et affectez un titulaire."],
+        delegation: ["Nouvelle délégation", "Déléguez un périmètre pour une durée limitée."],
+        tache: ["Nouvelle tâche", "Planifiez une action administrative."]
+      };
+      document.getElementById('drawer-title').textContent = titles[tab][0];
+      document.getElementById('drawer-subtitle').textContent = titles[tab][1];
+    }
+
+    function updateRoleOptions() {
+      const service = document.getElementById('input-service').value;
+      const roleSelect = document.getElementById('input-role');
+      roleSelect.innerHTML = (rolesByService[service] || []).map(r => `<option value="${r}">${r}</option>`).join('');
+    }
+
+    function handleAddPoste(e) {
+      e.preventDefault();
+      const service = document.getElementById('input-service').value;
+      const role = document.getElementById('input-role').value;
+      const holder = document.getElementById('input-holder').value.trim();
+      teamData.unshift({
+        id: Date.now(),
+        service,
+        role,
+        holder: holder || "Poste vacant",
+        status: holder ? "Titulaire" : "À pourvoir"
+      });
+      document.getElementById('input-holder').value = '';
+      renderAll();
+      closeDrawer();
+      showToast(`Poste « ${role} » ajouté`);
+    }
+
+    function handleAddTask(e) {
+      e.preventDefault();
+      const title = document.getElementById('input-task-title').value.trim();
+      const owner = document.getElementById('input-task-owner').value.trim();
+      const due = document.getElementById('input-task-due').value.trim();
+      tasksData.unshift({ id: Date.now(), title, owner, due, done: false });
+      document.getElementById('input-task-title').value = '';
+      renderAll();
+      closeDrawer();
+      showToast('Nouvelle tâche créée');
+    }
+
+    function renderAll() {
+      document.getElementById('kpi-postes').textContent = teamData.length;
+      document.getElementById('kpi-delegations').textContent = delegationsData.length;
+      document.getElementById('kpi-validations').textContent = validationsData.length;
+      document.getElementById('kpi-tasks').textContent = tasksData.length;
+      document.getElementById('badge-validations').textContent = validationsData.length;
+
+      if(window.renderOwnerQueue) window.renderOwnerQueue();
+      document.getElementById('dashboard-team-list').innerHTML = teamData.slice(0, 4).map(t => `
+        <div class="p-4 flex items-center justify-between">
+          <div>
+            <div class="text-sm font-medium text-slate-900 dark:text-slate-100">${t.role}</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">${t.holder}</div>
+          </div>
+          <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${t.service}</span>
+        </div>
+      `).join('');
+
+      renderTeamTable();
+
+      document.getElementById('delegations-table-body').innerHTML = delegationsData.map(d => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-3.5 px-6 font-medium text-slate-900 dark:text-slate-100">${escapeCell(d.person)}</td>
+          <td class="py-3.5 px-6 text-slate-600 dark:text-slate-300">${escapeCell(d.scope)}</td>
+          <td class="py-3.5 px-6 text-slate-500 dark:text-slate-400">${d.date}</td>
+          <td class="py-3.5 px-6"><span class="px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">Active</span></td>
+          <td class="py-3.5 px-6 text-right">
+            <button onclick="revokeDelegation('${d.id}')" class="text-xs text-red-600 dark:text-red-400 hover:underline font-medium">Révoquer</button>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('tasks-list').innerHTML = tasksData.map(tk => `
+        <div class="p-4 px-6 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <input type="checkbox" class="w-4 h-4 rounded text-brand-600" onchange="showToast('Statut de la tâche mis à jour')" />
+            <div>
+              <div class="text-sm font-medium text-slate-900 dark:text-slate-100">${tk.title}</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Responsable : ${tk.owner}</div>
+            </div>
+          </div>
+          <span class="text-xs font-medium px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">${tk.due}</span>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function renderTeamTable() {
+      const filter = document.getElementById('filter-service').value;
+      const filtered = filter === 'all' ? teamData : teamData.filter(t => t.service === filter);
+      document.getElementById('team-table-body').innerHTML = filtered.map(t => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+          <td class="py-3.5 px-6 text-slate-600 dark:text-slate-300">${t.service}</td>
+          <td class="py-3.5 px-6 font-medium text-slate-900 dark:text-slate-100">${t.role}</td>
+          <td class="py-3.5 px-6 text-slate-700 dark:text-slate-200">${t.holder}</td>
+          <td class="py-3.5 px-6">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium ${t.holder === 'Poste vacant' ? 'bg-amber-50 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300' : 'bg-indigo-50 dark:bg-indigo-900/40 text-brand-600 dark:text-indigo-400'}">
+              ${t.status}
+            </span>
+          </td>
+          <td class="py-3.5 px-6 text-right">
+            <button onclick="openDrawer('poste')" class="text-xs text-brand-600 dark:text-indigo-400 hover:underline font-medium">Modifier</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2800);
+    }
+
+    try { if (localStorage.getItem('smspro_theme') === 'light') document.documentElement.classList.remove('dark'); } catch (e) {}
+    updateRoleOptions();
+    renderAll();
+    lucide.createIcons();
+  </script>
+<script src="catalogue.js"></script><script src="owner-access.js"></script></body>
+</html>
