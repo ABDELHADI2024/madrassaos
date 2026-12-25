@@ -124,11 +124,13 @@ jobs:
 
           assert count == 1, "Cannot configure PostgreSQL 17"
 
+          # Keep the factory outside the Linux ephemeral port range.
+          content = re.sub(r"(?m)^port = 54322$", "port = 25422", content)
           p.write_text(content)
           config = tomllib.loads(content)
 
           assert config["db"]["major_version"] == 17
-          assert config["db"]["port"] == 54322
+          assert config["db"]["port"] == 25422
 
           print("PostgreSQL 17 configuration verified")
           PY
@@ -144,7 +146,7 @@ jobs:
       - name: Verify PostgreSQL connectivity
         run: |
           set -euo pipefail
-          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -X -v ON_ERROR_STOP=1 \
+          psql "postgresql://postgres:postgres@127.0.0.1:25422/postgres" -X -v ON_ERROR_STOP=1 \
             -c 'SHOW server_version'
 
       - name: Execute strict SQL preflight
@@ -152,7 +154,7 @@ jobs:
           set -euo pipefail
           SQL_FILE="$GITHUB_WORKSPACE/supabase/tests/factory_preflight.sql"
           test -s "$SQL_FILE"
-          psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" -X -v ON_ERROR_STOP=1 \
+          psql "postgresql://postgres:postgres@127.0.0.1:25422/postgres" -X -v ON_ERROR_STOP=1 \
             -f "$SQL_FILE" \
             2>&1 | tee preflight-results.txt
           grep -Fxq FACTORY_PREFLIGHT_PASS preflight-results.txt
@@ -160,12 +162,12 @@ jobs:
       - name: Restore unmodified catalog snapshot (isolated diagnostic)
         run: |
           set -euo pipefail
-          DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+          DSN='postgresql://postgres:postgres@127.0.0.1:25422/postgres'
           psql "$DSN" -X -v ON_ERROR_STOP=1 --single-transaction -f "$GITHUB_WORKSPACE/supabase/live-baseline/restore-dev-v2.sql"
       - name: Replay verified post-checkpoint migrations
         run: |
           set -euo pipefail
-          DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+          DSN='postgresql://postgres:postgres@127.0.0.1:25422/postgres'
           PLAN="$GITHUB_WORKSPACE/supabase/baseline/verified-post-checkpoint.txt"
           if [ ! -s "$PLAN" ]; then
             echo '::error::No verified snapshot-to-migration reconciliation plan; historical replay is blocked.'
@@ -188,7 +190,7 @@ jobs:
       - name: Execute catalog, ACL and RBAC matrix tests
         run: |
           set -euo pipefail
-          DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+          DSN='postgresql://postgres:postgres@127.0.0.1:25422/postgres'
           for file in \
             supabase/tests/sec_eleve_04_grants.sql \
             supabase/tests/sec_eleve_catalog_guards.sql \
@@ -211,7 +213,7 @@ jobs:
       - name: Execute functional student security tests (LOT B bootstrap + T01-T12 + C01-C03)
         run: |
           set -euo pipefail
-          DSN='postgresql://postgres:postgres@127.0.0.1:54322/postgres'
+          DSN='postgresql://postgres:postgres@127.0.0.1:25422/postgres'
           WS="$GITHUB_WORKSPACE"
           COMMON=(-X -v ON_ERROR_STOP=1 -c "SET madrassaos.isolated_test = 'on'")
           echo '==> bootstrap.sql'

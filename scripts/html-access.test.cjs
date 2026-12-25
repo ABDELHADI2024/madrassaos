@@ -9,7 +9,9 @@ for(const [i,codes] of [platform,group,school].entries()){
     const rows=[[],[],[]];
     rows[i].push(row(code));
     assert.equal(destinations(rows)[0].code,code);
-    assert.match(readFileSync(__dirname+'/../sms-pro-html/'+code+'.html','utf8'),/defer src="access.js"/);
+    const html = readFileSync(__dirname+'/../sms-pro-html/'+code+'.html','utf8');
+    const markup = html.replace(/<style[^>]*>[\s\S]*?<\/style>/gi,'');
+    assert.match(markup,/supabase-js@2"><\/script>[\s\S]*src="supabase-client\.js"[\s\S]*defer src="access\.js"/);
     rows[i][0].status='suspended';
     assert.deepEqual(destinations(rows),[]);
   });
