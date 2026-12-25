@@ -43,7 +43,7 @@
     .stat-card { transition: transform 0.2s ease, box-shadow 0.2s ease; }
     .stat-card:hover { transform: translateY(-3px); }
   </style>
-</head>
+<style id="pending">body{visibility:hidden!important}</style><script defer src="access.js"></script></head>
 <body class="bg-[#f4f6fb] dark:bg-[#0b1020] text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
 
   <!-- TOAST -->
@@ -78,7 +78,7 @@
       <form id="login-form" class="space-y-4">
         <div>
           <label class="block text-xs font-medium text-slate-600 dark:text-slate-400 mb-1">Email</label>
-          <input id="login-email" type="email" value="aroulasi366@gmail.com" required
+          <input id="login-email" type="email" autocomplete="username" required
             class="w-full bg-slate-50 dark:bg-[#0b1020] border border-slate-300 dark:border-slate-700 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
         <div>
@@ -484,12 +484,7 @@
       localStorage.setItem('smspro_theme', isDark ? 'dark' : 'light');
     }
 
-    const SUPABASE_URL = window.ENV?.SUPABASE_URL || '';
-    const SUPABASE_ANON_KEY = window.ENV?.SUPABASE_ANON_KEY || '';
-    const sb = (window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY)
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-      : (window.SMS?.client || null);
-
+    const sb = window.SMS.client;
     const MODULES_CATALOG = [
       { code: 'ACA-STU', label: 'Élèves & Inscriptions', cat: 'Académique & Vie scolaire', desc: 'Dossiers élèves, réinscriptions et tuteurs' },
       { code: 'ACA-CLS', label: 'Classes & Niveaux', cat: 'Académique & Vie scolaire', desc: 'Cycles, filières, groupes et capacités' },
@@ -584,7 +579,7 @@
     });
 
     async function logout() {
-      if (sb) await sb.auth.signOut();
+      if (sb) await sb.auth.signOut(); location.replace('login.html');
       document.getElementById('app-view').classList.add('hidden');
       document.getElementById('login-view').classList.remove('hidden');
     }

@@ -1,0 +1,22 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const {readFileSync} = require('node:fs');
+const {destinations,platform,group,school} = require('../sms-pro-html/access.js');
+const active = {status:'active'};
+const row = role_code => ({role_code,...active,organizations:active,schools:active});
+for(const [i,codes] of [platform,group,school].entries()){
+  for(const code of codes) test('HTML '+code,()=>{
+    const rows=[[],[],[]];
+    rows[i].push(row(code));
+    assert.equal(destinations(rows)[0].code,code);
+    assert.match(readFileSync(__dirname+'/../sms-pro-html/'+code+'.html','utf8'),/defer src="access.js"/);
+    rows[i][0].status='suspended';
+    assert.deepEqual(destinations(rows),[]);
+  });
+}
+test('rejects invalid scopes, inactive organizations and suspended schools',()=>{
+  assert.deepEqual(destinations([[row('director')],[{...row('group_owner'),organizations:null}],[row('super_admin'),{...row('owner'),schools:{status:'suspended'}}]]),[]);
+});
+test('keeps both assignments and orders them deterministically',()=>{
+  assert.deepEqual(destinations([[],[],[row('parent'),row('teacher')]]).map(x=>x.code),['teacher','parent']);
+});
