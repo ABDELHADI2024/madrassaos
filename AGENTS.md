@@ -1,5 +1,7 @@
 # Directives Agents — SMS-PRO-V1 (MadrassaOS)
 
+**Point d’entrée obligatoire pour toute reprise : [SMS-PRO-MASTER/00-LIRE-EN-PREMIER.md](SMS-PRO-MASTER/00-LIRE-EN-PREMIER.md).** Lire les sources et PR référencées, vérifier les HEAD et distinguer les preuves historiques de la recette cible.
+
 1. **Ne jamais confondre proposition et fonction vérifiée** : toute affirmation de test ou de fonctionnalité doit s'appuyer sur une exécution réelle (`pnpm test`, `pnpm typecheck`, `pnpm build`).
 2. **Préserver les règles métier canoniques** :
    - Catalogue **9 pôles / 56 modules / 244 sous-modules** et **14 interrupteurs M01–M14** dans `@sms-pro/types`.
