@@ -30,7 +30,7 @@ export async function startCircuitInstance(
     const { data: inst, error } = await db
       .from('workflow_instances')
       .insert({
-        school_id: schoolId, definition_id: def.id, definition_version: def.version, started_by: startedBy, subject, context,
+        school_id: schoolId, definition_id: def.id, definition_version: def.version, started_by: startedBy ?? (await db.auth.getUser()).data.user?.id, subject, context,
         ...(options.completed ? { status: 'completed', completed_at: new Date().toISOString() } : {}),
       })
       .select('id')

@@ -81,3 +81,4 @@
 20261224120000_dev01_reconcile_schools_city.sql
 20261224121000_dev02_expense_mandate_and_personal.sql
 20261224130000_personal_requests.sql
+20261225100000_workflow_scope.sql

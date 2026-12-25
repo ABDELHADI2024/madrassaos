@@ -94,7 +94,7 @@ export async function createLeave(formData: FormData) {
   });
 
   if (!error) {
-    await startCircuitInstance(db, school_id, 'rh_conges', `Congé ${starts_on} → ${ends_on} : ${reason.slice(0, 60)}`, null, { employee_id, starts_on, ends_on });
+    await startCircuitInstance(db, school_id, 'rh_conges', `Congé ${starts_on} → ${ends_on}`, null, { employee_id, starts_on, ends_on });
   }
 
   revalidatePath('/school/hr');

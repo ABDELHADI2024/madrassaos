@@ -1,4 +1,4 @@
-import { requireSchoolContext } from '@/lib/school-context';
+import { requireSchoolPermission } from '@/lib/rbac';
 import { updateWorkflowStep, startWorkflowInstance, advanceWorkflowInstance } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -10,13 +10,13 @@ export default async function GovernanceWorkflowsPage({
   searchParams: Promise<{ school?: string; saved?: string; error?: string }>;
 }) {
   const q = await searchParams;
-  const ctx = await requireSchoolContext(q.school, undefined, 'read');
+  const ctx = await requireSchoolPermission(q.school, 'settings.write', 'read');
   if (!ctx.school) return <p className="p-6">Aucun établissement accessible.</p>;
   const school = ctx.school;
 
   const [{ data: definitions }, { data: steps }, { data: roles }, { data: instances }] = await Promise.all([
     ctx.db.from('workflow_definitions').select('id,code,label,version,trigger_type,is_active').eq('school_id', school.id).order('code'),
-    ctx.db.from('workflow_steps').select('id,definition_id,step_order,label,executor_role_id,validator_role_id,substitute_user_id,delay_hours,notify_channels').order('step_order'),
+    ctx.db.from('workflow_steps').select('id,definition_id,step_order,label,executor_role_id,validator_role_id,substitute_user_id,delay_hours,notify_channels,workflow_definitions!inner(school_id)').eq('workflow_definitions.school_id',school.id).order('step_order'),
     ctx.db.from('school_roles').select('id,code,label').eq('school_id', school.id).order('code'),
     ctx.db.from('workflow_instances').select('id,definition_id,status,current_step_order,subject,created_at').eq('school_id', school.id).order('created_at', { ascending: false }).limit(20),
   ]);
@@ -48,8 +48,8 @@ export default async function GovernanceWorkflowsPage({
           Choisissez l&apos;exécutant et le validateur de chaque étape : aucun rôle métier n&apos;est imposé par le code.
         </p>
       </header>
-      {q.saved && <p role="status" className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Responsabilités enregistrées.</p>}
-      {q.error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">Erreur : {q.error}</p>}
+      {q.saved && <p role="status" className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">{q.saved==='instance_started'?'Circuit démarré.':q.saved==='step_advanced'?'Transition enregistrée.':'Responsabilités enregistrées.'}</p>}
+      {q.error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">{q.error==='missing_step'?'Étapes incomplètes. Vérifiez la configuration.':q.error==='invalid_assignment'?'Affectation non valide pour cet établissement.':'Action refusée ou état modifié. Actualisez la page avant de réessayer.'}</p>}
 
       {(definitions ?? []).length === 0 && <p className="text-sm text-slate-500">Aucun circuit configuré pour cet établissement.</p>}
       <section className="rounded-xl border bg-white p-5">
@@ -65,6 +65,7 @@ export default async function GovernanceWorkflowsPage({
                   <form action={advanceWorkflowInstance}>
                     <input type="hidden" name="school_id" value={school.id} />
                     <input type="hidden" name="instance_id" value={i.id} />
+                    <input type="hidden" name="expected_step" value={i.current_step_order} />
                     <button type="submit" className="rounded bg-teal-700 px-3 py-1.5 text-xs text-white">Étape suivante / Terminer</button>
                   </form>
                 )}
@@ -78,18 +79,19 @@ export default async function GovernanceWorkflowsPage({
         <section key={d.id} className="rounded-xl border bg-white p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-semibold">{d.label} <span className="font-mono text-xs text-slate-500">{d.code} · v{d.version} · {d.trigger_type}</span></h2>
-            <form action={startWorkflowInstance} className="flex items-center gap-2">
+            {d.is_active ? <form action={startWorkflowInstance} className="flex items-center gap-2">
               <input type="hidden" name="school_id" value={school.id} />
               <input type="hidden" name="definition_id" value={d.id} />
               <input name="subject" placeholder="Objet de l'instance" className="rounded border px-2 py-1.5 text-sm" />
               <button type="submit" className="rounded bg-slate-800 px-3 py-1.5 text-xs text-white">Démarrer</button>
-            </form>
+            </form> : <span>Inactif</span>}
           </div>
           <div className="mt-3 space-y-3">
             {(stepsByDef.get(d.id) ?? []).map((s) => (
               <form key={s.id} action={updateWorkflowStep} className="flex flex-wrap items-end gap-3 rounded-lg border p-3 text-sm">
                 <input type="hidden" name="school_id" value={school.id} />
                 <input type="hidden" name="step_id" value={s.id} />
+                <input type="hidden" name="definition_id" value={d.id} />
                 <div>
                   <p className="font-medium">Étape {s.step_order} — {s.label}</p>
                   <p className="text-xs text-slate-500">
