@@ -69,6 +69,24 @@ async function run(code,table){
     return result.data?.map(r=>r.role_code);
   },table);
   assert.deepEqual(own,[code]);
+  if(code==='super_admin'){
+    assert.equal(await page.textContent('#kpi-trials'),'1');
+    assert.equal(await page.textContent('#kpi-tickets'),'1');
+    await page.click('#nav-schools');
+    await page.click('#schools-list summary');
+    page.on('dialog',dialog=>dialog.accept());
+    const toggle=page.locator('[data-module="ACA-STU"]');
+    for(const enabled of [true,false]){
+      const refresh=page.waitForResponse(r=>r.url().includes('/rest/v1/audit_logs?'));
+      await toggle.click();
+      await refresh;
+      assert.equal(await toggle.isChecked(),enabled);
+      const saved=check(await admin.from('schools').select('active_modules').eq('id',1).single());
+      assert.equal(saved.active_modules.includes('ACA-STU'),enabled);
+    }
+    assert.equal(check(await admin.from('audit_logs').select('id').eq('action','toggle_module')).length,2);
+    console.log('PASS INT2 toggle on/off and audit, INT1 dashboard counts');
+  }
   if(code==='teacher'){
     check(await admin.from(table).update({status:'suspended'}).eq('user_id',user.id));
     await page.evaluate(()=>window.dispatchEvent(new Event('focus')));

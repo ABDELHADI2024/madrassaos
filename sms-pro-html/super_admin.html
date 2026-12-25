@@ -203,7 +203,7 @@
             <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex items-start justify-between shadow-sm">
               <div>
                 <p class="text-xs text-slate-500 dark:text-slate-400">Établissements actifs</p>
-                <p id="kpi-schools-active" class="text-2xl font-bold mt-1">0</p>
+                <p id="kpi-schools-active" class="text-2xl font-bold mt-1">—</p>
                 <button onclick="switchTab('schools')" class="text-[11px] text-indigo-600 dark:text-indigo-400 mt-2 hover:underline">Ouvrir la liste INT2 →</button>
               </div>
               <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-lg">◫</div>
@@ -211,23 +211,23 @@
             <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex items-start justify-between shadow-sm">
               <div>
                 <p class="text-xs text-slate-500 dark:text-slate-400">Essais en cours</p>
-                <p id="kpi-trials" class="text-2xl font-bold mt-1">2</p>
+                <p id="kpi-trials" class="text-2xl font-bold mt-1">—</p>
                 <button onclick="switchTab('subscriptions')" class="text-[11px] text-indigo-600 dark:text-indigo-400 mt-2 hover:underline">Abonnements SaaS →</button>
               </div>
               <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-lg">◷</div>
             </div>
             <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex items-start justify-between shadow-sm">
               <div>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Encaissements SaaS</p>
-                <p class="text-2xl font-bold mt-1">126 500 MAD</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Abonnements actifs</p>
+                <p id="kpi-active" class="text-2xl font-bold mt-1">—</p>
                 <span class="text-[11px] text-slate-500 dark:text-slate-400 block mt-2">Montants de démonstration</span>
               </div>
               <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-300 flex items-center justify-center text-lg">▤</div>
             </div>
             <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 flex items-start justify-between shadow-sm">
               <div>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Tickets ouverts</p>
-                <p id="kpi-tickets" class="text-2xl font-bold mt-1">3</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Tickets ouverts ou en cours</p>
+                <p id="kpi-tickets" class="text-2xl font-bold mt-1">—</p>
                 <button onclick="switchTab('support')" class="text-[11px] text-indigo-600 dark:text-indigo-400 mt-2 hover:underline">Consulter le support →</button>
               </div>
               <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-300 flex items-center justify-center text-lg">◎</div>
@@ -273,7 +273,7 @@
         </section>
 
         <!-- 2. PROSPECTS -->
-        <section id="panel-prospects" class="hidden space-y-4">
+        <section id="panel-prospects" class="hidden space-y-4"><p class="rounded border p-3 text-sm">Exemples de démonstration · données simulées</p>
           <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
             <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
               <div>
@@ -325,7 +325,7 @@
         </section>
 
         <!-- 5. ACCORDS COMMERCIAUX -->
-        <section id="panel-agreements" class="hidden space-y-4">
+        <section id="panel-agreements" class="hidden space-y-4"><p class="rounded border p-3 text-sm">Exemples de démonstration · données simulées</p>
           <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
             <h3 class="font-semibold text-sm mb-1">Accords commerciaux</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Devis validés, remises groupe et conditions particulières.</p>
@@ -345,21 +345,18 @@
         <section id="panel-subscriptions" class="hidden space-y-4">
           <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
             <h3 class="font-semibold text-sm mb-1">Abonnements SaaS</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Suivi des essais en cours, renouvellements et périodes de grâce (14 jours).</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Les 100 derniers abonnements par date de début.</p>
             <table class="w-full text-sm text-left">
               <thead class="text-xs text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
-                <tr><th class="py-2">Organisation</th><th>Offre</th><th>Cycle</th><th>Échéance</th><th>Statut</th></tr>
+                <tr><th class="py-2">Établissement</th><th>Offre</th><th>Début</th><th>Échéance</th><th>Statut</th></tr>
               </thead>
-              <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                <tr><td class="py-2.5 font-medium">Groupe Test Alpha</td><td>Enterprise</td><td>Annuel</td><td>21/12/2027</td><td><span class="px-2 py-0.5 rounded-full text-xs bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">Actif</span></td></tr>
-                <tr><td class="py-2.5 font-medium">École Atlas</td><td>Pro</td><td>Mensuel</td><td>05/01/2027</td><td><span class="px-2 py-0.5 rounded-full text-xs bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300">Essai 14j</span></td></tr>
-              </tbody>
+              <tbody id="subscriptions-body" class="divide-y"></tbody>
             </table>
           </div>
         </section>
 
         <!-- 7. FACTURATION SAAS -->
-        <section id="panel-billing" class="hidden space-y-4">
+        <section id="panel-billing" class="hidden space-y-4"><p class="rounded border p-3 text-sm">Exemples de démonstration · données simulées</p>
           <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 shadow-sm">
             <h3 class="font-semibold text-sm mb-1">Facturation SaaS</h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Factures émises et encaissements plateforme (données de démonstration).</p>
@@ -594,7 +591,7 @@
       document.getElementById('login-view').classList.add('hidden');
       document.getElementById('app-view').classList.remove('hidden');
       renderModulesCatalog();
-      renderRecentActivity();
+
       await loadAll();
     }
 
@@ -620,8 +617,43 @@
       }).join('');
     }
 
+    function html(value) {
+      return String(value ?? '').replace(/[&<>"']/g, c => ({
+        '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+      })[c]);
+    }
+
+    async function loadCommercial() {
+      const [trials,active,tickets,subs] = await Promise.all([
+        sb.from('saas_subscriptions').select('id',{count:'exact',head:true}).eq('status','trial'),
+        sb.from('saas_subscriptions').select('id',{count:'exact',head:true}).eq('status','active'),
+        sb.from('support_tickets').select('id',{count:'exact',head:true}).in('status',['open','in_progress']),
+        sb.from('saas_subscriptions').select('school_id,plan_name,started_at,ends_at,status').order('started_at',{ascending:false}).limit(100)
+      ]);
+      for (const [id,result] of [['trials',trials],['active',active],['tickets',tickets]]) {
+        document.getElementById('kpi-'+id).textContent = result.error ? 'Indisponible' : result.count ?? '—';
+      }
+      const table = document.getElementById('subscriptions-body');
+      table.replaceChildren();
+      if (subs.error || !subs.data?.length) {
+        const cell = table.insertRow().insertCell();
+        cell.colSpan = 5;
+        cell.textContent = subs.error ? 'Abonnements indisponibles.' : 'Aucun abonnement.';
+        return;
+      }
+      const date = v => v ? new Date(v).toLocaleDateString('fr-FR') : '—';
+      for (const sub of subs.data) {
+        const row = table.insertRow();
+        for (const val of [schoolsCache.find(x=>x.id===sub.school_id)?.name ?? sub.school_id,
+          sub.plan_name,date(sub.started_at),date(sub.ends_at),sub.status]) {
+          row.insertCell().textContent = val ?? '—';
+        }
+      }
+    }
+
     async function loadAll() {
       await Promise.all([loadOrgs(), loadSchools(), loadSupport(), loadAudit()]);
+      await loadCommercial();
     }
 
     async function loadOrgs() {
@@ -633,23 +665,23 @@
       if (orgsTbody) {
         orgsTbody.innerHTML = orgsCache.map(o => `
           <tr>
-            <td class="py-2.5 font-medium">${o.name}</td>
-            <td class="text-slate-500 dark:text-slate-400">${o.code}</td>
-            <td><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 text-xs font-medium">${o.status}</span></td>
+            <td class="py-2.5 font-medium">${html(o.name)}</td>
+            <td class="text-slate-500 dark:text-slate-400">${html(o.code)}</td>
+            <td><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 text-xs font-medium">${html(o.status)}</span></td>
             <td class="text-slate-500 dark:text-slate-400 text-xs">${new Date(o.created_at).toLocaleString()}</td>
           </tr>`).join('') || '<tr><td colspan="4" class="py-4 text-slate-500">Aucun groupe</td></tr>';
       }
 
       document.getElementById('clients-tbody').innerHTML = orgsCache.map(o => `
         <tr>
-          <td class="py-2.5 font-medium">${o.name}</td>
+          <td class="py-2.5 font-medium">${html(o.name)}</td>
           <td>Groupe scolaire</td>
           <td>—</td>
           <td>Sur devis</td>
-          <td><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 text-xs">${o.status}</span></td>
+          <td><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300 text-xs">${html(o.status)}</span></td>
         </tr>`).join('') || '<tr><td colspan="5" class="py-4 text-slate-500">Aucun client</td></tr>';
 
-      const opts = orgsCache.map(o => `<option value="${o.id}">${o.name} (${o.code})</option>`).join('');
+      const opts = orgsCache.map(o => `<option value="${html(o.id)}">${html(o.name)} (${html(o.code)})</option>`).join('');
       document.getElementById('go-org-id').innerHTML = opts || '<option value="">Aucun groupe</option>';
       document.getElementById('sch-org-id').innerHTML = '<option value="">— École indépendante —</option>' + opts;
     }
@@ -685,9 +717,9 @@
       schoolsCache = data || [];
 
       document.getElementById('kpi-schools-active').textContent = schoolsCache.filter(s => s.status === 'active').length;
-      document.getElementById('sup-school-id').innerHTML = schoolsCache.map(s => `<option value="${s.id}">${s.name} (${s.code})</option>`).join('');
+      document.getElementById('sup-school-id').innerHTML = schoolsCache.map(s => `<option value="${html(s.id)}">${html(s.name)} (${html(s.code)})</option>`).join('');
 
-      document.getElementById('schools-list').innerHTML = schoolsCache.map(s => {
+      document.getElementById('schools-list').innerHTML = schoolsCache.map((s,index) => {
         const activeMods = Array.isArray(s.active_modules) ? s.active_modules : [];
         const badgeColor = s.status === 'active'
           ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300'
@@ -695,19 +727,19 @@
           ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300'
           : 'bg-red-100 text-red-700 dark:bg-red-900/60 dark:text-red-300';
 
-        const safeName = (s.name || '').replace(/'/g, "\\'");
+
 
         return `
         <div class="bg-white dark:bg-[#11182c] border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-4 shadow-sm">
           <div class="flex flex-wrap justify-between items-start gap-2">
             <div>
-              <h3 class="font-semibold text-base">${s.name}</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">${s.code}${s.city ? ' • ' + s.city : ''} • ${activeMods.length}/${MODULES_CATALOG.length} modules actifs</p>
+              <h3 class="font-semibold text-base">${html(s.name)}</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">${html(s.code)}${s.city ? ' • ' + html(s.city) : ''} • ${activeMods.length}/${MODULES_CATALOG.length} modules actifs</p>
             </div>
             <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${badgeColor}">${s.status}</span>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${badgeColor}">${html(s.status)}</span>
               ${['active', 'grace', 'suspended', 'archived'].map(st => `
-                <button onclick="setSchoolStatus('${s.id}', '${safeName}', '${st}')"
+                <button data-school-index="${index}" data-status="${st}"
                   class="px-2.5 py-1 rounded-md text-xs border transition ${
                     s.status === st
                       ? 'border-indigo-500 bg-indigo-50 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-200 font-semibold'
@@ -715,8 +747,46 @@
                   }">${st}</button>`).join('')}
             </div>
           </div>
+          <details class="mt-3"><summary class="cursor-pointer">Gérer les modules</summary>
+            <div class="grid gap-2 mt-3 sm:grid-cols-2">
+            ${MODULES_CATALOG.map(m=>`<label><input type="checkbox" data-school-index="${index}" data-module="${m.code}" ${activeMods.includes(m.code)?'checked':''}> ${html(m.label)}</label>`).join('')}
+            </div>
+          </details>
         </div>`;
       }).join('') || '<div class="text-sm text-slate-500">Aucune école trouvée.</div>';
+      const list = document.getElementById('schools-list');
+      for (const button of list.querySelectorAll('[data-status]')) {
+        const school = schoolsCache[Number(button.dataset.schoolIndex)];
+        button.onclick = () => setSchoolStatus(school.id,school.name,button.dataset.status);
+      }
+      for (const box of list.querySelectorAll('[data-module]')) {
+        const school = schoolsCache[Number(box.dataset.schoolIndex)];
+        box.onchange = async () => {
+          const code = box.dataset.module;
+          const enabled = box.checked;
+          if (!confirm((enabled?'Activer ':'Désactiver ')+code+' · '+school.name+' ?')) {
+            box.checked = !enabled; return;
+          }
+          const controls = [...list.querySelectorAll('button,input')];
+          controls.forEach(c=>c.disabled=true);
+          try {
+            const result = await sb.rpc('sa_toggle_school_module',{p_school_id:school.id,p_module_code:code,p_enabled:enabled});
+            if (result.error) { box.checked = !enabled; notify(result.error.message,true); return; }
+            const check = await sb.from('schools').select('active_modules').eq('id',school.id).single();
+            const modules = check.data?.active_modules;
+            if (check.error || !Array.isArray(modules) || modules.includes(code)!==enabled) throw Error();
+            school.active_modules = modules;
+            await loadSchools();
+            const next = list.querySelector('[data-school-index="'+schoolsCache.findIndex(s=>s.id===school.id)+'"][data-module]');
+            if (next) next.closest('details').open=true;
+            await loadAudit();
+            notify('État du module confirmé.');
+          } catch {
+            notify('État non confirmé. Actualisez la liste des écoles.',true);
+            await loadSchools();
+          } finally { controls.forEach(c=>c.disabled=false); }
+        };
+      }
     }
 
     async function createSchool() {
@@ -746,17 +816,17 @@
     async function loadSupport() {
       const tbody = document.getElementById('support-tbody');
       if (!tbody) return;
-      const { data, error } = await sb.from('support_sessions').select('*').order('created_at', { ascending: false }).limit(20);
+      const { data, error } = await sb.from('support_sessions').select('*').order('started_at', { ascending: false }).limit(20);
       if (error || !data) {
-        tbody.innerHTML = '<tr><td colspan="5" class="py-4 text-slate-500">Aucune session support.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" class="py-4 text-slate-500">Chargement du support impossible.</td></tr>';
         return;
       }
       tbody.innerHTML = data.map(s => `
         <tr>
-          <td class="py-2 font-medium">${s.ticket_ref || '—'}</td>
-          <td>${s.reason || '—'}</td>
-          <td>Oui</td>
-          <td>LOG-HLT, HR-PAYR</td>
+          <td class="py-2 font-medium">${html(s.ticket_ref || '—')}</td>
+          <td>${html(s.reason || '—')}</td>
+          <td>${s.read_only?'Oui':'Non'}</td>
+          <td>${html(Array.isArray(s.masked_modules)?s.masked_modules.join(', '):'—')}</td>
           <td class="text-xs text-slate-500">${s.expires_at ? new Date(s.expires_at).toLocaleString() : '—'}</td>
         </tr>`).join('') || '<tr><td colspan="5" class="py-4 text-slate-500">Aucune session support.</td></tr>';
     }
@@ -775,40 +845,30 @@
 
     async function loadAudit() {
       const tbody = document.getElementById('audit-tbody');
-      if (!tbody) return;
       const { data, error } = await sb.from('audit_logs').select('*').order('created_at', { ascending: false }).limit(50);
+      const activity = document.getElementById('recent-activity');
+      activity.textContent = error ? 'Journal indisponible.' : !data?.length ? 'Aucun événement.' : '';
+      for (const event of (data || []).slice(0,5)) {
+        const item = document.createElement('p');
+        item.textContent = new Date(event.created_at).toLocaleString('fr-FR')+' · '+event.action;
+        activity.append(item);
+      }
+      if (!tbody) return;
       if (error || !data) {
-        tbody.innerHTML = '<tr><td colspan="6" class="py-4 text-slate-500">Aucun événement d’audit.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="py-4 text-slate-500">Journal indisponible.</td></tr>';
         return;
       }
       tbody.innerHTML = data.map(l => `
         <tr>
           <td class="py-2 text-slate-500">${new Date(l.created_at).toLocaleString()}</td>
-          <td>${l.scope || '—'}</td>
-          <td class="font-medium">${l.action || '—'}</td>
-          <td>${l.entity || l.target || '—'}</td>
-          <td>${l.reason || '—'}</td>
-          <td class="text-slate-500">${l.details ? JSON.stringify(l.details) : '—'}</td>
+          <td>${html(l.scope || '—')}</td>
+          <td class="font-medium">${html(l.action || '—')}</td>
+          <td>${html(l.target_type || '—')}</td>
+          <td>${html(l.reason || '—')}</td>
+          <td class="text-slate-500">${html(l.metadata ? JSON.stringify(l.metadata) : '—')}</td>
         </tr>`).join('') || '<tr><td colspan="6" class="py-4 text-slate-500">Aucun événement d’audit.</td></tr>';
     }
 
-    function renderRecentActivity() {
-      const activities = [
-        { action: 'Nouveau prospect', time: '15m', actor: 'Super Admin' },
-        { action: 'Modification statut école', time: '2h', actor: 'Super Admin' },
-        { action: 'Session support clôturée', time: '4h', actor: 'Super Admin' }
-      ];
-      const container = document.getElementById('recent-activity');
-      if (!container) return;
-      container.innerHTML = activities.map(a => `
-        <div class="flex items-start gap-3">
-          <div class="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-300 flex items-center justify-center text-xs font-bold shrink-0">${a.time}</div>
-          <div class="flex-1 min-w-0">
-            <p class="text-xs text-slate-600 dark:text-slate-300 font-medium">${a.action}</p>
-            <p class="text-[10px] text-slate-400 dark:text-slate-500">${a.actor}</p>
-          </div>
-        </div>`).join('');
-    }
   </script>
 </body>
 </html>
