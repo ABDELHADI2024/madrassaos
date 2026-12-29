@@ -1,14 +1,8 @@
 import { bootProtectedPage } from '../boot.js';
 import { describeError } from '../errors.js';
 import { canCreateSchoolStudent, canListSchoolStudents } from '../permissions.js';
+import { pickSchoolId } from '../scope.js';
 import { createPanel, el, renderAppShell } from '../layout.js';
-
-function pickSchoolId(view) {
-  const fromMembership = view.snapshot.schoolMemberships.find((row) => !row.status || row.status === 'active');
-  if (fromMembership?.schoolId) return fromMembership.schoolId;
-  const owned = view.snapshot.schools?.[0];
-  return owned?.id ?? null;
-}
 
 function membershipPanel(view) {
   const memberships = view.snapshot.schoolMemberships || [];
@@ -36,12 +30,15 @@ bootProtectedPage({
       client,
       title: 'Espace établissement',
       body,
+      currentPage: 'school',
     });
 
     body.append(createPanel([
-      el('p', { text: 'Opérations scolaires. La liste et la création d’élèves lisent et écrivent la table students sous RLS, sans jeu inventé.' }),
+      el('p', { text: 'Opérations scolaires. Les listes et créations lisent et écrivent students et classes sous RLS, sans jeu inventé.' }),
       el('p', {}, [
         el('a', { href: './school-students.html', text: 'Ouvrir la liste des élèves' }),
+        el('span', { text: ' · ' }),
+        el('a', { href: './school-classes.html', text: 'Ouvrir la liste des classes' }),
       ]),
     ]));
     body.append(membershipPanel(view));

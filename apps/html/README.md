@@ -2,13 +2,13 @@
 
 Surface HTML séparée de `apps/web` (Next.js) et de `sms-pro-html/` (prototype existant). Ces deux dossiers sont conservés.
 
-État réel de ce lot : connexion locale, atterrissage par rôles seedés, cumul de deux rôles, refus sans appartenance, liste `students` isolée par école, création d’un élève depuis l’écran établissement. Ce n’est pas le produit entier.
+État réel de ce lot : connexion locale, atterrissage par rôles seedés, cumul de deux rôles, refus sans appartenance, liste `students` isolée par école, création d’un élève, espace enseignant (classes affectées et élèves), espace parent (enfants liés), espace élève (fiche personnelle), liste et création de classes pour la direction. Ce n’est pas le produit entier. Les 27 rôles, 244 sous-modules et 20 circuits ne sont pas livrés ici.
 
 ## Lancement local
 
 Prérequis : Node 22, pnpm, stack **Supabase locale** sur `http://127.0.0.1:54321`. Aucun projet distant.
 
-Le schéma Next.js local se charge hors `supabase start` naïf : Postgres 17, restore `supabase/live-baseline/restore-dev-v2.sql`, rejeu `verified-post-checkpoint.txt` (52) puis les 28 migrations jusqu’à `20261216135500`. Preuve attendue : `memberships`, `school_roles`, `schools.enabled_modules`.
+Le schéma Next.js local se charge hors `supabase start` naïf : Postgres 17, restore `supabase/live-baseline/restore-dev-v2.sql`, rejeu `verified-post-checkpoint.txt` (52) puis les migrations jusqu’à `20261229160000`. Preuve attendue : `memberships`, `school_roles`, `schools.enabled_modules`. La migration `20261229160000` qualifie `public.user_profiles` dans `is_school_member`, pour qu’un refus d’écriture `classes` remonte en RLS et non en `42P01`.
 
 ```bash
 # à la racine du dépôt
@@ -29,6 +29,8 @@ Le seed est local, fictif, hors production. E-mails : [DEMO-COMPTES.md](./DEMO-C
 
 Le seed crée deux écoles isolées (`DEMO-HTML-A`, `DEMO-HTML-B`), un groupe (`DEMO-HTML-GRP`), un compte plateforme, des comptes école, un cumul enseignant+parent, un parent, un élève, un enseignant, et un compte sans appartenance.
 
+Il pose aussi, pour chaque école, une année `2026-2027`, des classes, des inscriptions, les affectations `memberships.assigned_class_ids` / `classes.homeroom_teacher_id`, les liens parent (`students.parent_user_id` et `guardian_relationships` pour le cumul) et la fiche élève (`students.user_id`).
+
 Les écoles sont créées `draft` puis passées en `trial` après plan d’essai, abonnement, facture à 0 et ouverture approuvée, pour respecter les gardes d’activation et d’ouverture.
 
 ## Contrat de données
@@ -44,6 +46,10 @@ Schéma cible : migrations Next.js sous `supabase/migrations/`.
 | Modules école | `schools.enabled_modules` (M01–M14) |
 | Délégations | table `delegations` (contrat, pas encore d’écran) |
 | Élèves | table `students` (lecture + création sous RLS) |
+| Classes | table `classes` + `academic_years` (liste + création direction sous RLS) |
+| Affectations enseignant | `memberships.assigned_class_ids`, `classes.homeroom_teacher_id`, `enrollments` |
+| Liens parent | `students.parent_user_id`, `guardian_relationships`, `student_guardians` |
+| Fiche élève | `students.user_id` |
 | Catalogue | `packages/types/src/catalog.ts` (9 pôles, 56 modules, 244 sous-modules, M01–M14) |
 | 27 rôles | liste documentaire `docs/arch-027/02-MATRICE-27-ROLES.md` |
 
@@ -53,7 +59,9 @@ Tables à ne pas utiliser : `organizations`, `school_memberships`, `active_modul
 
 Sans session : retour `login.html`. Session sans appartenance : `denied.html`.
 
-La création d’élève passe par `students.insert` avec la session. Un refus RLS est affiché tel quel. Aucun filtre JavaScript ne remplace la RLS.
+Le cumul enseignant + parent atterrit sur `family.html` et ouvre `teacher.html` et `parent.html` avec le même compte.
+
+La création d’élève et de classe passe par l’insert authentifié. Un refus RLS est affiché tel quel. Aucun filtre JavaScript ne remplace la RLS.
 
 ## Écart avec le HTML existant
 
@@ -69,6 +77,6 @@ La création d’élève passe par `students.insert` avec la session. Un refus R
 pnpm --filter @sms-pro/html test
 ```
 
-Les tests unitaires couvrent le cumul de rôles, la garde d’URL locale, le droit de création students et le contrat de fichiers.
+Les tests unitaires couvrent le cumul de rôles, la garde d’URL locale, les droits students/classes et le contrat de fichiers.
 
 Les tests d’intégration interrogent `http://127.0.0.1:54321`. Si la stack manque, ils sont **skipped** (non exécutés), pas verts. Si la stack est joignable, config, seed et mots de passe locaux sont exigés. Un CRUD n’est déclaré réussi qu’après insert et relecture réels.

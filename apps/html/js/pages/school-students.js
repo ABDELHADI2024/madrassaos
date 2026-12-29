@@ -1,14 +1,8 @@
 import { bootProtectedPage } from '../boot.js';
 import { describeError } from '../errors.js';
 import { canListSchoolStudents } from '../permissions.js';
+import { pickSchoolId } from '../scope.js';
 import { createPanel, el, renderAppShell } from '../layout.js';
-
-function pickSchoolId(view) {
-  const fromMembership = view.snapshot.schoolMemberships.find((row) => !row.status || row.status === 'active');
-  if (fromMembership?.schoolId) return fromMembership.schoolId;
-  const owned = view.snapshot.schools?.[0];
-  return owned?.id ?? null;
-}
 
 bootProtectedPage({
   space: 'school',
@@ -21,6 +15,7 @@ bootProtectedPage({
       client,
       title: 'Élèves de l’établissement',
       body,
+      currentPage: 'students',
     });
 
     if (!canListSchoolStudents(view.snapshot)) {

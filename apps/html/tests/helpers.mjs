@@ -27,11 +27,15 @@ export const DEMO_EMAILS = Object.freeze({
   platform: 'demo.platform@sms-html.local',
   group: 'demo.group.owner@sms-html.local',
   directionA: 'demo.ecole-a.direction@sms-html.local',
+  secretaryA: 'demo.ecole-a.secretaire@sms-html.local',
   cumul: 'demo.ecole-a.cumul@sms-html.local',
   parent: 'demo.ecole-a.parent@sms-html.local',
   student: 'demo.ecole-a.eleve@sms-html.local',
   teacher: 'demo.ecole-a.enseignant@sms-html.local',
   directionB: 'demo.ecole-b.direction@sms-html.local',
+  parentB: 'demo.ecole-b.parent@sms-html.local',
+  studentB: 'demo.ecole-b.eleve@sms-html.local',
+  teacherB: 'demo.ecole-b.enseignant@sms-html.local',
   unaffiliated: 'demo.sans-appartenance@sms-html.local',
 });
 

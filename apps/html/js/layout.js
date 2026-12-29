@@ -21,7 +21,37 @@ export function renderStatus(target, kind, message) {
   target.append(el('p', { className: `status status-${kind}`, text: message }));
 }
 
-export function renderAppShell({ root, view, currentSpace, client, title, body }) {
+function familyLinks(view, currentPage) {
+  const roles = view.roles || [];
+  const links = [{ href: './family.html', id: 'family', text: 'Famille' }];
+  if (roles.includes('teacher')) links.push({ href: './teacher.html', id: 'teacher', text: 'Enseignant' });
+  if (roles.includes('parent')) links.push({ href: './parent.html', id: 'parent', text: 'Parent' });
+  if (roles.includes('student')) links.push({ href: './student.html', id: 'student', text: 'Élève' });
+  return el('nav', { className: 'sub-nav', 'aria-label': 'Espaces famille' }, links.map((link) =>
+    el('a', {
+      href: link.href,
+      className: link.id === currentPage ? 'active' : '',
+      text: link.text,
+    }),
+  ));
+}
+
+function schoolLinks(currentPage) {
+  const links = [
+    { href: './school.html', id: 'school', text: 'Établissement' },
+    { href: './school-students.html', id: 'students', text: 'Élèves' },
+    { href: './school-classes.html', id: 'classes', text: 'Classes' },
+  ];
+  return el('nav', { className: 'sub-nav', 'aria-label': 'Écrans établissement' }, links.map((link) =>
+    el('a', {
+      href: link.href,
+      className: link.id === currentPage ? 'active' : '',
+      text: link.text,
+    }),
+  ));
+}
+
+export function renderAppShell({ root, view, currentSpace, client, title, body, currentPage }) {
   const header = el('header', { className: 'app-header' }, [
     el('div', { className: 'brand' }, [
       el('strong', { text: 'SMS PRO' }),
@@ -57,9 +87,16 @@ export function renderAppShell({ root, view, currentSpace, client, title, body }
     el('span', { text: view.roles.length ? view.roles.join(', ') : 'aucun code lu' }),
   ]);
 
+  const subnav = currentSpace === 'family'
+    ? familyLinks(view, currentPage || 'family')
+    : currentSpace === 'school'
+      ? schoolLinks(currentPage || 'school')
+      : null;
+
   const main = el('main', { className: 'app-main' }, [
     el('h1', { text: title }),
     roles,
+    subnav,
     body,
   ]);
 

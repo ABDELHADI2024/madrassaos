@@ -76,6 +76,44 @@ export function canListSchoolStudents(snapshot) {
   return canAccessSpace(snapshot, 'school') || Boolean(snapshot.isPlatformAdmin);
 }
 
+export function hasActiveSchoolRole(snapshot, roleCode) {
+  return (snapshot?.schoolMemberships ?? []).some(
+    (membership) => (!membership.status || membership.status === 'active') && membership.roleCode === roleCode,
+  );
+}
+
+export function canOpenTeacherSpace(snapshot) {
+  return hasActiveSchoolRole(snapshot, 'teacher');
+}
+
+export function canOpenParentSpace(snapshot) {
+  return hasActiveSchoolRole(snapshot, 'parent');
+}
+
+export function canOpenStudentSpace(snapshot) {
+  return hasActiveSchoolRole(snapshot, 'student');
+}
+
+export function canListSchoolClasses(snapshot) {
+  return canAccessSpace(snapshot, 'school') || Boolean(snapshot.isPlatformAdmin);
+}
+
+const CLASS_WRITE_ROLES = Object.freeze([
+  'owner',
+  'director',
+  'pedagogic_director',
+  'school_admin',
+]);
+
+export function canCreateSchoolClass(snapshot) {
+  if (snapshot?.isPlatformAdmin) return true;
+  for (const membership of snapshot?.schoolMemberships ?? []) {
+    if (membership.status && membership.status !== 'active') continue;
+    if (CLASS_WRITE_ROLES.includes(membership.roleCode)) return true;
+  }
+  return Boolean(snapshot?.ownsSchool);
+}
+
 const STUDENT_WRITE_ROLES = Object.freeze([
   'owner',
   'director',

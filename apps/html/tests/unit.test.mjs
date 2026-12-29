@@ -7,11 +7,16 @@ import { validateLocalConfig, EXPECTED_LOCAL_URL } from '../js/config-guard.js';
 import {
   accumulateRoleCodes,
   canAccessSpace,
+  canCreateSchoolClass,
   canCreateSchoolStudent,
+  canOpenParentSpace,
+  canOpenStudentSpace,
+  canOpenTeacherSpace,
   defaultSpace,
   hasAnyAffiliation,
   resolveSpaces,
 } from '../js/permissions.js';
+import { uniqueIds } from '../js/scope.js';
 import { DOCUMENTARY_ROLE_CODES, SEEDED_SCHOOL_ROLE_CODES } from '../js/roles.js';
 import { FORBIDDEN_SCHEMA_TOKENS, HTML_ROOT, REPO_ROOT, walkFiles } from './helpers.mjs';
 
@@ -94,6 +99,33 @@ describe('cumul de rôles et espaces', () => {
     };
     assert.equal(canCreateSchoolStudent(director), true);
     assert.equal(canCreateSchoolStudent(teacher), false);
+    assert.equal(canCreateSchoolClass(director), true);
+    assert.equal(canCreateSchoolClass(teacher), false);
+  });
+
+  it('ouvre les espaces enseignant, parent et élève seulement avec le rôle correspondant', () => {
+    const cumul = {
+      isPlatformAdmin: false,
+      ownsSchool: false,
+      schoolMemberships: [
+        { schoolId: 's1', roleCode: 'teacher', status: 'active' },
+        { schoolId: 's1', roleCode: 'parent', status: 'active' },
+      ],
+      groupMemberships: [],
+    };
+    const student = {
+      isPlatformAdmin: false,
+      ownsSchool: false,
+      schoolMemberships: [{ schoolId: 's1', roleCode: 'student', status: 'active' }],
+      groupMemberships: [],
+    };
+    assert.equal(canOpenTeacherSpace(cumul), true);
+    assert.equal(canOpenParentSpace(cumul), true);
+    assert.equal(canOpenStudentSpace(cumul), false);
+    assert.equal(canOpenStudentSpace(student), true);
+    assert.equal(canOpenTeacherSpace(student), false);
+    assert.deepEqual(resolveSpaces(cumul), ['family']);
+    assert.deepEqual(uniqueIds(['a', null, 'a', 'b']), ['a', 'b']);
   });
 
   it('place le super admin sur la plateforme via is_platform_admin', () => {
@@ -167,6 +199,24 @@ describe('sources du socle', () => {
     assert.match(school, /\.insert\(/);
     assert.equal(/Amine|Fatima|demo\.owner/.test(students), false);
     assert.equal(/Amine|Fatima/.test(school), false);
+  });
+
+  it('lit classes, enrollments et fiches famille depuis la base, sans liste inventée', () => {
+    const teacher = readFileSync(join(HTML_ROOT, 'js/pages/teacher.js'), 'utf8');
+    const parent = readFileSync(join(HTML_ROOT, 'js/pages/parent.js'), 'utf8');
+    const student = readFileSync(join(HTML_ROOT, 'js/pages/student.js'), 'utf8');
+    const classes = readFileSync(join(HTML_ROOT, 'js/pages/school-classes.js'), 'utf8');
+    const scope = readFileSync(join(HTML_ROOT, 'js/scope.js'), 'utf8');
+    assert.match(scope, /from\('memberships'\)/);
+    assert.match(scope, /assigned_class_ids/);
+    assert.match(scope, /from\('enrollments'\)/);
+    assert.match(scope, /from\('guardian_relationships'\)/);
+    assert.match(teacher, /loadTeacherAssignments/);
+    assert.match(parent, /loadParentChildren/);
+    assert.match(student, /loadOwnStudentRecords/);
+    assert.match(classes, /from\('classes'\)/);
+    assert.match(classes, /\.insert\(/);
+    assert.equal(/Amina|Yanis|Lina|DEMO-A-6A/.test(teacher + parent + student + classes), false);
   });
 
   it('conserve apps/web et sms-pro-html', () => {

@@ -20,11 +20,15 @@ const ACCOUNTS = [
   { email: 'demo.platform@sms-html.local', env: 'DEMO_PLATFORM_PASSWORD' },
   { email: 'demo.group.owner@sms-html.local', env: 'DEMO_GROUP_OWNER_PASSWORD' },
   { email: 'demo.ecole-a.direction@sms-html.local', env: 'DEMO_ECOLE_A_DIRECTION_PASSWORD' },
+  { email: 'demo.ecole-a.secretaire@sms-html.local', env: 'DEMO_ECOLE_A_SECRETAIRE_PASSWORD' },
   { email: 'demo.ecole-a.cumul@sms-html.local', env: 'DEMO_ECOLE_A_CUMUL_PASSWORD' },
   { email: 'demo.ecole-a.parent@sms-html.local', env: 'DEMO_ECOLE_A_PARENT_PASSWORD' },
   { email: 'demo.ecole-a.eleve@sms-html.local', env: 'DEMO_ECOLE_A_ELEVE_PASSWORD' },
   { email: 'demo.ecole-a.enseignant@sms-html.local', env: 'DEMO_ECOLE_A_ENSEIGNANT_PASSWORD' },
   { email: 'demo.ecole-b.direction@sms-html.local', env: 'DEMO_ECOLE_B_DIRECTION_PASSWORD' },
+  { email: 'demo.ecole-b.parent@sms-html.local', env: 'DEMO_ECOLE_B_PARENT_PASSWORD' },
+  { email: 'demo.ecole-b.eleve@sms-html.local', env: 'DEMO_ECOLE_B_ELEVE_PASSWORD' },
+  { email: 'demo.ecole-b.enseignant@sms-html.local', env: 'DEMO_ECOLE_B_ENSEIGNANT_PASSWORD' },
   { email: 'demo.sans-appartenance@sms-html.local', env: 'DEMO_SANS_APPARTENANCE_PASSWORD' },
 ];
 
@@ -56,11 +60,16 @@ function generatePassword() {
 function ensurePasswordFile() {
   if (existsSync(PASSWORDS_PATH)) {
     const parsed = parseEnv(readFileSync(PASSWORDS_PATH, 'utf8'));
+    const lines = readFileSync(PASSWORDS_PATH, 'utf8').replace(/\s*$/, '').split(/\r?\n/);
+    let changed = false;
     for (const account of ACCOUNTS) {
       if (!parsed[account.env] || parsed[account.env].length < 10) {
-        fail(`Mot de passe local manquant pour ${account.env} dans demo-passwords.local.env`);
+        parsed[account.env] = generatePassword();
+        lines.push(`${account.env}=${parsed[account.env]}`);
+        changed = true;
       }
     }
+    if (changed) writeFileSync(PASSWORDS_PATH, `${lines.join('\n')}\n`, { mode: 0o600 });
     return parsed;
   }
   const parsed = {};

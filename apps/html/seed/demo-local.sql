@@ -27,11 +27,15 @@ WHERE lower(u.email) IN (
   'demo.platform@sms-html.local',
   'demo.group.owner@sms-html.local',
   'demo.ecole-a.direction@sms-html.local',
+  'demo.ecole-a.secretaire@sms-html.local',
   'demo.ecole-a.cumul@sms-html.local',
   'demo.ecole-a.parent@sms-html.local',
   'demo.ecole-a.eleve@sms-html.local',
   'demo.ecole-a.enseignant@sms-html.local',
   'demo.ecole-b.direction@sms-html.local',
+  'demo.ecole-b.parent@sms-html.local',
+  'demo.ecole-b.eleve@sms-html.local',
+  'demo.ecole-b.enseignant@sms-html.local',
   'demo.sans-appartenance@sms-html.local'
 );
 
@@ -45,11 +49,15 @@ BEGIN
     ('demo.platform@sms-html.local'),
     ('demo.group.owner@sms-html.local'),
     ('demo.ecole-a.direction@sms-html.local'),
+    ('demo.ecole-a.secretaire@sms-html.local'),
     ('demo.ecole-a.cumul@sms-html.local'),
     ('demo.ecole-a.parent@sms-html.local'),
     ('demo.ecole-a.eleve@sms-html.local'),
     ('demo.ecole-a.enseignant@sms-html.local'),
     ('demo.ecole-b.direction@sms-html.local'),
+    ('demo.ecole-b.parent@sms-html.local'),
+    ('demo.ecole-b.eleve@sms-html.local'),
+    ('demo.ecole-b.enseignant@sms-html.local'),
     ('demo.sans-appartenance@sms-html.local')
   ) AS wanted(expected)
   WHERE NOT EXISTS (SELECT 1 FROM demo_users d WHERE d.email = wanted.expected);
@@ -64,9 +72,12 @@ SELECT d.id,
        CASE d.email
          WHEN 'demo.platform@sms-html.local' THEN 'super_admin'::public.user_role
          WHEN 'demo.ecole-a.enseignant@sms-html.local' THEN 'teacher'::public.user_role
+         WHEN 'demo.ecole-b.enseignant@sms-html.local' THEN 'teacher'::public.user_role
          WHEN 'demo.ecole-a.cumul@sms-html.local' THEN 'teacher'::public.user_role
          WHEN 'demo.ecole-a.parent@sms-html.local' THEN 'parent'::public.user_role
+         WHEN 'demo.ecole-b.parent@sms-html.local' THEN 'parent'::public.user_role
          WHEN 'demo.ecole-a.eleve@sms-html.local' THEN 'student'::public.user_role
+         WHEN 'demo.ecole-b.eleve@sms-html.local' THEN 'student'::public.user_role
          ELSE 'school_admin'::public.user_role
        END,
        split_part(d.email, '@', 1),
@@ -193,9 +204,12 @@ SELECT d.id,
        CASE d.email
          WHEN 'demo.platform@sms-html.local' THEN 'super_admin'
          WHEN 'demo.ecole-a.enseignant@sms-html.local' THEN 'teacher'
+         WHEN 'demo.ecole-b.enseignant@sms-html.local' THEN 'teacher'
          WHEN 'demo.ecole-a.cumul@sms-html.local' THEN 'teacher'
          WHEN 'demo.ecole-a.parent@sms-html.local' THEN 'parent'
+         WHEN 'demo.ecole-b.parent@sms-html.local' THEN 'parent'
          WHEN 'demo.ecole-a.eleve@sms-html.local' THEN 'student'
+         WHEN 'demo.ecole-b.eleve@sms-html.local' THEN 'student'
          WHEN 'demo.ecole-a.direction@sms-html.local' THEN 'director'
          WHEN 'demo.ecole-b.direction@sms-html.local' THEN 'director'
          ELSE 'staff'
@@ -218,12 +232,16 @@ INSERT INTO public.memberships (school_id, user_id, role_id, status)
 SELECT s.id, d.id, r.id, 'active'::public.membership_status
 FROM (VALUES
   ('DEMO-HTML-A', 'demo.ecole-a.direction@sms-html.local', 'director'),
+  ('DEMO-HTML-A', 'demo.ecole-a.secretaire@sms-html.local', 'secretary'),
   ('DEMO-HTML-A', 'demo.ecole-a.cumul@sms-html.local', 'teacher'),
   ('DEMO-HTML-A', 'demo.ecole-a.cumul@sms-html.local', 'parent'),
   ('DEMO-HTML-A', 'demo.ecole-a.parent@sms-html.local', 'parent'),
   ('DEMO-HTML-A', 'demo.ecole-a.eleve@sms-html.local', 'student'),
   ('DEMO-HTML-A', 'demo.ecole-a.enseignant@sms-html.local', 'teacher'),
-  ('DEMO-HTML-B', 'demo.ecole-b.direction@sms-html.local', 'director')
+  ('DEMO-HTML-B', 'demo.ecole-b.direction@sms-html.local', 'director'),
+  ('DEMO-HTML-B', 'demo.ecole-b.parent@sms-html.local', 'parent'),
+  ('DEMO-HTML-B', 'demo.ecole-b.eleve@sms-html.local', 'student'),
+  ('DEMO-HTML-B', 'demo.ecole-b.enseignant@sms-html.local', 'teacher')
 ) AS v(school_code, email, role_code)
 JOIN public.schools s ON s.code = v.school_code
 JOIN demo_users d ON d.email = v.email
@@ -233,18 +251,119 @@ SET status = 'active'::public.membership_status;
 
 INSERT INTO public.students (school_id, matricule, student_number, first_name, last_name, status, is_active, parent_user_id, user_id)
 SELECT s.id, v.matricule, v.matricule, v.first_name, v.last_name, 'active', true,
-       CASE WHEN v.link_parent THEN (SELECT id FROM demo_users WHERE email = 'demo.ecole-a.parent@sms-html.local') ELSE NULL END,
-       CASE WHEN v.link_student THEN (SELECT id FROM demo_users WHERE email = 'demo.ecole-a.eleve@sms-html.local') ELSE NULL END
+       CASE
+         WHEN v.parent_email IS NULL THEN NULL
+         ELSE (SELECT id FROM demo_users WHERE email = v.parent_email)
+       END,
+       CASE
+         WHEN v.student_email IS NULL THEN NULL
+         ELSE (SELECT id FROM demo_users WHERE email = v.student_email)
+       END
 FROM public.schools s
 JOIN (VALUES
-  ('DEMO-HTML-A', 'DEMO-A-001', 'Amina', 'DemoA', true, true),
-  ('DEMO-HTML-A', 'DEMO-A-002', 'Yanis', 'DemoA', true, false),
-  ('DEMO-HTML-B', 'DEMO-B-001', 'Lina', 'DemoB', false, false)
-) AS v(school_code, matricule, first_name, last_name, link_parent, link_student)
+  ('DEMO-HTML-A', 'DEMO-A-001', 'Amina', 'DemoA', 'demo.ecole-a.parent@sms-html.local', 'demo.ecole-a.eleve@sms-html.local'),
+  ('DEMO-HTML-A', 'DEMO-A-002', 'Yanis', 'DemoA', 'demo.ecole-a.parent@sms-html.local', NULL),
+  ('DEMO-HTML-B', 'DEMO-B-001', 'Lina', 'DemoB', 'demo.ecole-b.parent@sms-html.local', 'demo.ecole-b.eleve@sms-html.local')
+) AS v(school_code, matricule, first_name, last_name, parent_email, student_email)
   ON s.code = v.school_code
 WHERE NOT EXISTS (
   SELECT 1 FROM public.students st WHERE st.school_id = s.id AND st.matricule = v.matricule
 );
+
+UPDATE public.students st
+SET parent_user_id = CASE
+      WHEN st.matricule IN ('DEMO-A-001', 'DEMO-A-002') THEN (SELECT id FROM demo_users WHERE email = 'demo.ecole-a.parent@sms-html.local')
+      WHEN st.matricule = 'DEMO-B-001' THEN (SELECT id FROM demo_users WHERE email = 'demo.ecole-b.parent@sms-html.local')
+      ELSE st.parent_user_id
+    END,
+    user_id = CASE
+      WHEN st.matricule = 'DEMO-A-001' THEN (SELECT id FROM demo_users WHERE email = 'demo.ecole-a.eleve@sms-html.local')
+      WHEN st.matricule = 'DEMO-B-001' THEN (SELECT id FROM demo_users WHERE email = 'demo.ecole-b.eleve@sms-html.local')
+      ELSE st.user_id
+    END
+WHERE st.matricule IN ('DEMO-A-001', 'DEMO-A-002', 'DEMO-B-001');
+
+INSERT INTO public.academic_years (school_id, name, label, code, starts_on, ends_on, status, is_current)
+SELECT s.id, '2026-2027', '2026-2027', '2026-2027', DATE '2026-09-01', DATE '2027-07-15', 'active', true
+FROM public.schools s
+WHERE s.code IN ('DEMO-HTML-A', 'DEMO-HTML-B')
+ON CONFLICT (school_id, name) DO UPDATE
+SET status = 'active',
+    is_current = true,
+    code = COALESCE(public.academic_years.code, EXCLUDED.code);
+
+INSERT INTO public.classes (school_id, name, level, level_name, academic_year, academic_year_id, capacity, homeroom_teacher_id)
+SELECT s.id, v.name, 'college', v.level_name, y.name, y.id, 30,
+       CASE
+         WHEN v.homeroom_email IS NULL THEN NULL
+         ELSE (SELECT id FROM demo_users WHERE email = v.homeroom_email)
+       END
+FROM public.schools s
+JOIN public.academic_years y ON y.school_id = s.id AND y.name = '2026-2027'
+JOIN (VALUES
+  ('DEMO-HTML-A', 'DEMO-A-6A', '6A', 'demo.ecole-a.enseignant@sms-html.local'),
+  ('DEMO-HTML-A', 'DEMO-A-6B', '6B', NULL),
+  ('DEMO-HTML-B', 'DEMO-B-6A', '6A', 'demo.ecole-b.enseignant@sms-html.local')
+) AS v(school_code, name, level_name, homeroom_email)
+  ON s.code = v.school_code
+WHERE NOT EXISTS (
+  SELECT 1 FROM public.classes c WHERE c.school_id = s.id AND c.name = v.name
+);
+
+UPDATE public.classes c
+SET academic_year_id = y.id,
+    academic_year = y.name,
+    homeroom_teacher_id = CASE
+      WHEN c.name = 'DEMO-A-6A' THEN (SELECT id FROM demo_users WHERE email = 'demo.ecole-a.enseignant@sms-html.local')
+      WHEN c.name = 'DEMO-B-6A' THEN (SELECT id FROM demo_users WHERE email = 'demo.ecole-b.enseignant@sms-html.local')
+      ELSE c.homeroom_teacher_id
+    END
+FROM public.academic_years y
+WHERE y.school_id = c.school_id
+  AND y.name = '2026-2027'
+  AND c.name IN ('DEMO-A-6A', 'DEMO-A-6B', 'DEMO-B-6A');
+
+UPDATE public.students st
+SET class_id = c.id
+FROM public.classes c
+JOIN public.schools s ON s.id = c.school_id
+WHERE st.school_id = s.id
+  AND (
+    (st.matricule = 'DEMO-A-001' AND c.name = 'DEMO-A-6A')
+    OR (st.matricule = 'DEMO-A-002' AND c.name = 'DEMO-A-6B')
+    OR (st.matricule = 'DEMO-B-001' AND c.name = 'DEMO-B-6A')
+  );
+
+INSERT INTO public.enrollments (school_id, student_id, academic_year_id, class_id, status)
+SELECT st.school_id, st.id, c.academic_year_id, c.id, 'enrolled'::public.enrollment_status
+FROM public.students st
+JOIN public.classes c ON c.id = st.class_id
+WHERE st.matricule IN ('DEMO-A-001', 'DEMO-A-002', 'DEMO-B-001')
+ON CONFLICT (student_id, academic_year_id) DO UPDATE
+SET class_id = EXCLUDED.class_id,
+    status = 'enrolled'::public.enrollment_status;
+
+UPDATE public.memberships m
+SET assigned_class_ids = ARRAY[c.id]
+FROM public.school_roles r, public.classes c, demo_users d
+WHERE m.role_id = r.id
+  AND d.id = m.user_id
+  AND c.school_id = r.school_id
+  AND r.code = 'teacher'
+  AND (
+    (d.email = 'demo.ecole-a.enseignant@sms-html.local' AND c.name = 'DEMO-A-6A')
+    OR (d.email = 'demo.ecole-a.cumul@sms-html.local' AND c.name = 'DEMO-A-6A')
+    OR (d.email = 'demo.ecole-b.enseignant@sms-html.local' AND c.name = 'DEMO-B-6A')
+  );
+
+INSERT INTO public.guardian_relationships (school_id, student_id, guardian_user_id, relationship, is_primary, is_active)
+SELECT st.school_id, st.id, d.id, 'legal_guardian', false, true
+FROM public.students st
+JOIN demo_users d ON d.email = 'demo.ecole-a.cumul@sms-html.local'
+WHERE st.matricule = 'DEMO-A-001'
+ON CONFLICT (school_id, student_id, guardian_user_id) DO UPDATE
+SET is_active = true,
+    relationship = 'legal_guardian';
 
 -- Contrôle : aucun mot de passe n'est lu.
 SELECT s.code, count(*) AS roles

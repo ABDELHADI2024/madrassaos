@@ -34,6 +34,9 @@ button, input { font: inherit; }
 .space-nav { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 .space-nav a { padding: 0.3rem 0.55rem; border-radius: 0.4rem; }
 .space-nav a.active { background: #0f766e; }
+.sub-nav { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 0.4rem 0 0.8rem; }
+.sub-nav a { padding: 0.25rem 0.5rem; border-radius: 0.35rem; text-decoration: none; border: 1px solid var(--line); }
+.sub-nav a.active { background: #ccfbf1; border-color: #0f766e; }
 .session-meta { display: flex; gap: 0.75rem; align-items: center; }
 
 .app-main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
@@ -56,7 +59,7 @@ button, input { font: inherit; }
 .login-card { width: min(28rem, 100%); }
 .login-card h1 { margin-top: 0; }
 label { display: block; margin: 0.75rem 0 0.3rem; }
-input[type="email"], input[type="password"], input[type="text"], input[type="date"] {
+input[type="email"], input[type="password"], input[type="text"], input[type="date"], select {
   width: 100%;
   padding: 0.55rem 0.65rem;
   border: 1px solid var(--line);
