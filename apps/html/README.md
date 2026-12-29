@@ -94,8 +94,11 @@ C05 : le code de calcul existe dans `packages/domain`. L’écran notes affiche 
 
 ```bash
 pnpm --filter @sms-pro/html test
+pnpm --filter @sms-pro/html test:local
 ```
 
 Les tests unitaires couvrent le cumul de rôles, la garde d’URL locale, les droits students/classes/évaluations/notes/délégations, C05 (`0` distinct d’absent) et le contrat de fichiers.
 
-Les tests d’intégration interrogent `http://127.0.0.1:54321`. Si la stack manque, la commande échoue. Aucun skip n’est accepté. Si la stack est joignable, config, seed et mots de passe locaux sont exigés. Un CRUD n’est déclaré réussi qu’après insert et relecture réels.
+`pnpm test` à la racine exécute `@sms-pro/html test`. La CI GitHub n’a pas de Supabase local : si `http://127.0.0.1:54321` est absent, l’intégration n’est pas exécutée et n’est pas déclarée verte. Les tests unitaires restent exigés.
+
+La recette locale utilise `test:local` (`SMS_HTML_REQUIRE_INTEGRATION=1`). Si la stack manque, la commande échoue. Aucun skip n’est accepté. Si la stack est joignable, config, seed et mots de passe locaux sont exigés. Un CRUD n’est déclaré réussi qu’après insert et relecture réels.

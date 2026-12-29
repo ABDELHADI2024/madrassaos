@@ -293,4 +293,13 @@ describe('sources du socle', () => {
     assert.equal(existsSync(join(REPO_ROOT, 'apps/web/package.json')), true);
     assert.equal(existsSync(join(REPO_ROOT, 'sms-pro-html/login.html')), true);
   });
+
+  it('ne déclare pas l’intégration verte quand la CI n’a pas de stack locale', () => {
+    const runner = readFileSync(join(HTML_ROOT, 'scripts/run-tests.mjs'), 'utf8');
+    const pkg = readFileSync(join(HTML_ROOT, 'package.json'), 'utf8');
+    assert.match(runner, /SMS_HTML_REQUIRE_INTEGRATION/);
+    assert.match(runner, /NON EXÉCUTÉE/);
+    assert.match(runner, /pas verte/);
+    assert.match(pkg, /"test:local"/);
+  });
 });
