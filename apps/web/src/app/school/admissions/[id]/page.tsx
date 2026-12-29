@@ -198,7 +198,14 @@ export default async function AdmissionDetailPage({
           <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">Étape</h2>
           <p className="mt-2 text-sm text-slate-800">{STATUS_LABELS[admission.stage] || admission.stage}</p>
           {admission.converted_student_id ? (
-            <p className="mt-1 text-xs text-slate-500">Élève converti : {admission.converted_student_id}</p>
+            <p className="mt-1 text-sm">
+              <Link
+                href={`/school/students/${admission.converted_student_id}?school=${encodeURIComponent(school.id)}`}
+                className="text-teal-800 hover:underline"
+              >
+                Ouvrir le dossier élève
+              </Link>
+            </p>
           ) : null}
         </div>
         <div>
