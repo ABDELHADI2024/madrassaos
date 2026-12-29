@@ -85,6 +85,7 @@ describe('teacher portal — LOT F additions', () => {
     const q: any = {};
     q.select = vi.fn().mockReturnValue(q);
     q.eq = vi.fn().mockReturnValue(q);
+    q.neq = vi.fn().mockReturnValue(q);
     q.in = vi.fn().mockReturnValue(q);
     q.limit = vi.fn().mockReturnValue(q);
     q.update = vi.fn().mockReturnValue(q);
@@ -138,7 +139,7 @@ describe('teacher portal — LOT F additions', () => {
     await expect(createHomework(form)).rejects.toThrow('pass%C3%A9');
   });
 
-  it('rejects sendMessage to a recipient who is not an active member', async () => {
+  it('rejects sendMessage to a recipient outside the teacher communication scope', async () => {
     const memberships = chain(null);
     const from = vi.fn((table: string) => (table === 'memberships' ? memberships : chain(null)));
     baseContext(from);
@@ -147,7 +148,7 @@ describe('teacher portal — LOT F additions', () => {
     form.set('recipient_user_id', '44444444-4444-4444-4444-444444444444');
     form.set('subject', 'Question pédagogique');
     form.set('body', 'Message vers un non-membre');
-    await expect(sendMessage(form)).rejects.toThrow('non+membre+actif');
+    await expect(sendMessage(form)).rejects.toThrow('Destinataire+non+autoris');
   });
 
   it('grades homework scoped by school_id on the submission row', async () => {

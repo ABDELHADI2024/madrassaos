@@ -10,6 +10,21 @@ import {
 export const TEACHER_CLASS_DENIED = 'Classe non affectée à cet enseignant';
 export const TEACHER_SUBJECT_DENIED = 'Matière non affectée à cet enseignant';
 export const TEACHER_CLASS_OR_SUBJECT_DENIED = 'Classe ou matière non affectée à cet enseignant';
+export const TEACHER_MESSAGE_DENIED = 'Destinataire non autorisé pour cet enseignant';
+
+export const TEACHER_STAFF_MESSAGE_ROLES = [
+  'director',
+  'pedagogic_director',
+  'school_admin',
+  'owner',
+  'secretary',
+] as const;
+
+export interface TeacherMessageRecipient {
+  userId: string;
+  label: string;
+  kind: 'staff' | 'guardian';
+}
 
 export interface TeacherClassSummary {
   id: string;
@@ -142,6 +157,100 @@ export async function loadTeacherClassRoster(
     .eq('class_id', classId)
     .in('status', ['enrolled', 'active']);
   return mapEnrollmentRoster(enrollments);
+}
+
+function unwrapRelation<T>(value: T | T[] | null | undefined): T | null {
+  if (!value) return null;
+  return Array.isArray(value) ? (value[0] ?? null) : value;
+}
+
+export async function loadTeacherMessageRecipients(
+  ctx: Awaited<ReturnType<typeof getTeacherPortalContext>>
+): Promise<TeacherMessageRecipient[]> {
+  if (!ctx.school || !ctx.authorized) return [];
+  const schoolId = ctx.school.id;
+  const recipients = new Map<string, TeacherMessageRecipient>();
+
+  const remember = (userId: string | null | undefined, label: string, kind: TeacherMessageRecipient['kind']) => {
+    if (!userId || userId === ctx.user.id || recipients.has(userId)) return;
+    recipients.set(userId, { userId, label, kind });
+  };
+
+  const { data: members } = await ctx.db
+    .from('memberships')
+    .select('user_id, profiles!inner(id, full_name, email), school_roles!memberships_role_id_fkey!inner(code, label)')
+    .eq('school_id', schoolId)
+    .eq('status', 'active')
+    .neq('user_id', ctx.user.id)
+    .limit(200);
+
+  for (const member of members ?? []) {
+    const profile = unwrapRelation(member.profiles as { full_name?: string | null; email?: string | null } | { full_name?: string | null; email?: string | null }[] | null);
+    const role = unwrapRelation(member.school_roles as { code?: string; label?: string } | { code?: string; label?: string }[] | null);
+    const allowedStaff =
+      ctx.isManagement ||
+      (role?.code ? (TEACHER_STAFF_MESSAGE_ROLES as readonly string[]).includes(role.code) : false);
+    if (!allowedStaff) continue;
+    remember(member.user_id, `${profile?.full_name || profile?.email || member.user_id} (${role?.label ?? 'Établissement'})`, 'staff');
+  }
+
+  const yearId = ctx.activeYear?.id;
+  if (!yearId || ctx.assignedClasses.length === 0) {
+    return [...recipients.values()].sort((a, b) => a.label.localeCompare(b.label, 'fr'));
+  }
+
+  const classIds = ctx.assignedClasses.map((cls) => cls.id);
+  const { data: enrollments } = await ctx.db
+    .from('enrollments')
+    .select('student_id, students!inner(id, first_name, last_name, parent_user_id)')
+    .eq('school_id', schoolId)
+    .eq('academic_year_id', yearId)
+    .in('class_id', classIds)
+    .in('status', ['enrolled', 'active']);
+
+  const studentIds: string[] = [];
+  const studentNames = new Map<string, string>();
+  for (const row of enrollments ?? []) {
+    const student = unwrapRelation(
+      row.students as
+        | { id?: string; first_name?: string; last_name?: string; parent_user_id?: string | null }
+        | { id?: string; first_name?: string; last_name?: string; parent_user_id?: string | null }[]
+        | null
+    );
+    if (!student?.id) continue;
+    studentIds.push(student.id);
+    const name = `${student.last_name ?? ''} ${student.first_name ?? ''}`.trim() || 'élève';
+    studentNames.set(student.id, name);
+    remember(student.parent_user_id, `Parent · ${name}`, 'guardian');
+  }
+
+  if (studentIds.length > 0) {
+    const [{ data: links }, { data: relationships }] = await Promise.all([
+      ctx.db
+        .from('student_guardians')
+        .select('student_id, guardians!inner(user_id, full_name)')
+        .eq('school_id', schoolId)
+        .in('student_id', studentIds),
+      ctx.db
+        .from('guardian_relationships')
+        .select('student_id, guardian_user_id')
+        .eq('school_id', schoolId)
+        .eq('is_active', true)
+        .in('student_id', studentIds),
+    ]);
+
+    for (const link of links ?? []) {
+      const guardian = unwrapRelation(link.guardians as { user_id?: string | null; full_name?: string | null } | { user_id?: string | null; full_name?: string | null }[] | null);
+      const studentName = studentNames.get(link.student_id as string) ?? 'élève';
+      remember(guardian?.user_id, `${guardian?.full_name || 'Responsable'} · ${studentName}`, 'guardian');
+    }
+    for (const rel of relationships ?? []) {
+      const studentName = studentNames.get(rel.student_id as string) ?? 'élève';
+      remember(rel.guardian_user_id as string, `Responsable · ${studentName}`, 'guardian');
+    }
+  }
+
+  return [...recipients.values()].sort((a, b) => a.label.localeCompare(b.label, 'fr'));
 }
 
 export async function enrolledStudentIdsForClass(

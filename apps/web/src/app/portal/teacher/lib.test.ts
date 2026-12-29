@@ -11,6 +11,7 @@ import { requireSchoolContext } from '@/lib/school-context';
 import {
   filterTeacherAssignedSubjects,
   getTeacherPortalContext,
+  loadTeacherMessageRecipients,
   resolveTeacherClassSelection,
   restrictTeacherScopeToClassIds,
 } from './lib';
@@ -127,5 +128,61 @@ describe('getTeacherPortalContext assignment loading', () => {
     expect(ctx.assignedClasses).toEqual([]);
     expect(ctx.assignedSubjects).toEqual([]);
     expect(ctx.scope.classIds).toEqual([]);
+  });
+});
+
+describe('teacher message recipients', () => {
+  it('keeps direction staff and guardians of assigned students, and drops other teachers', async () => {
+    const teacherId = 'teacher-user';
+    const directorId = 'director-user';
+    const otherTeacherId = 'other-teacher';
+    const guardianId = 'guardian-user';
+    const studentId = 'student-1';
+
+    const tables: Record<string, { data: unknown }> = {
+      memberships: {
+        data: [
+          {
+            user_id: directorId,
+            profiles: { full_name: 'Direction', email: 'dir@example.test' },
+            school_roles: { code: 'director', label: 'Direction' },
+          },
+          {
+            user_id: otherTeacherId,
+            profiles: { full_name: 'Autre enseignant', email: 't@example.test' },
+            school_roles: { code: 'teacher', label: 'Enseignant' },
+          },
+        ],
+      },
+      enrollments: {
+        data: [
+          {
+            student_id: studentId,
+            students: { id: studentId, first_name: 'Amina', last_name: 'Benali', parent_user_id: null },
+          },
+        ],
+      },
+      student_guardians: {
+        data: [{ student_id: studentId, guardians: { user_id: guardianId, full_name: 'Samira Benali' } }],
+      },
+      guardian_relationships: { data: [] },
+    };
+
+    const db = {
+      from: vi.fn((table: string) => thenableQuery(tables[table] ?? { data: [] })),
+    };
+
+    const recipients = await loadTeacherMessageRecipients({
+      school: { id: 'school' },
+      user: { id: teacherId },
+      authorized: true,
+      isManagement: false,
+      activeYear: { id: 'year' },
+      assignedClasses: [{ id: assignedClass, name: '6A', level_name: null }],
+      db,
+    } as unknown as Awaited<ReturnType<typeof getTeacherPortalContext>>);
+
+    expect(recipients.map((recipient) => recipient.userId).sort()).toEqual([directorId, guardianId].sort());
+    expect(recipients.some((recipient) => recipient.userId === otherTeacherId)).toBe(false);
   });
 });

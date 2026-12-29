@@ -11,8 +11,10 @@ import { z } from 'zod';
 import {
   enrolledStudentIdsForClass,
   getTeacherPortalContext,
+  loadTeacherMessageRecipients,
   teacherCanUseClass,
   teacherCanUseClassSubject,
+  TEACHER_MESSAGE_DENIED,
 } from './lib';
 import { startCircuitInstance } from '@/lib/workflows';
 
@@ -533,18 +535,11 @@ export async function sendMessage(formData: FormData) {
     });
   }
 
-  const { data: memberMatch } = await ctx.db
-    .from('memberships')
-    .select('id')
-    .eq('school_id', ctx.school.id)
-    .eq('user_id', recipient_user_id)
-    .eq('status', 'active')
-    .maybeSingle();
-
-  if (!memberMatch) {
+  const recipients = await loadTeacherMessageRecipients(ctx);
+  if (!recipients.some((recipient) => recipient.userId === recipient_user_id)) {
     redirectTeacher('/portal/teacher/messages', {
       school: school_id,
-      error: 'Destinataire non membre actif de cet établissement',
+      error: TEACHER_MESSAGE_DENIED,
     });
   }
 
