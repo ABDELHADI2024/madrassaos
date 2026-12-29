@@ -8,7 +8,7 @@ Surface HTML séparée de `apps/web` (Next.js) et de `sms-pro-html/` (prototype 
 
 Prérequis : Node 22, pnpm, stack **Supabase locale** sur `http://127.0.0.1:54321`. Aucun projet distant.
 
-Le schéma Next.js local se charge hors `supabase start` naïf : Postgres 17, restore `supabase/live-baseline/restore-dev-v2.sql`, puis rejeu fichier par fichier de chaque migration dont le nom est antérieur ou égal à `20261229180000_html_announcements_rls_no_recursion.sql`. Recette : `bash apps/html/scripts/load-local-schema.sh`. Les 52 fichiers de `verified-post-checkpoint.txt` seuls sautent des migrations canoniques antérieures au dernier fichier du checkpoint, dont `20261207000001_lot03_rbac_roles_delegations.sql` (`has_permission(uuid, text)`) et `20261202181413_harden_admission_attendance_rpcs.sql` (`sms_review_attendance_justification`). Un fichier hors checkpoint déjà présent dans le restore peut échouer (`already exists`) ; l’échec est enregistré. Preuve attendue : `memberships`, `school_roles`, `schools.enabled_modules`, `has_permission(uuid, text)`, `sms_review_attendance_justification(uuid, uuid, uuid, text)`. La migration `20261229160000` qualifie `public.user_profiles` dans `is_school_member`. La migration `20261229170000` fait de même pour `is_school_admin` et `is_staff_member`, pour qu’un refus d’écriture remonte en RLS et non en `42P01`. La migration `20261229180000` coupe la récursion `announcements` / `announcement_targets` (`42P17`) sans élargir les écritures.
+Le schéma Next.js local se charge hors `supabase start` naïf : Postgres 17, restore `supabase/live-baseline/restore-dev-v2.sql`, puis rejeu fichier par fichier de chaque migration dont le nom est antérieur ou égal à `20261229190000_html_delegation_delegate_accept.sql`. Recette : `bash apps/html/scripts/load-local-schema.sh`. Les 52 fichiers de `verified-post-checkpoint.txt` seuls sautent des migrations canoniques antérieures au dernier fichier du checkpoint, dont `20261207000001_lot03_rbac_roles_delegations.sql` (`has_permission(uuid, text)`) et `20261202181413_harden_admission_attendance_rpcs.sql` (`sms_review_attendance_justification`). Un fichier hors checkpoint déjà présent dans le restore peut échouer (`already exists`) ; l’échec est enregistré. Preuve attendue : `memberships`, `school_roles`, `schools.enabled_modules`, `has_permission(uuid, text)`, `sms_review_attendance_justification(uuid, uuid, uuid, text)`. La migration `20261229160000` qualifie `public.user_profiles` dans `is_school_member`. La migration `20261229170000` fait de même pour `is_school_admin` et `is_staff_member`, pour qu’un refus d’écriture remonte en RLS et non en `42P01`. La migration `20261229180000` coupe la récursion `announcements` / `announcement_targets` (`42P17`) sans élargir les écritures. La migration `20261229190000` autorise le délégataire nommé à accepter une délégation `pending` seulement s’il détient déjà chaque permission ; sinon le refus est explicite. Elle élargit le `WITH CHECK` de `v3_delegations_access` au seul délégataire nommé, sans ouvrir l’UPDATE à tout membre.
 
 ```bash
 # à la racine du dépôt
@@ -21,7 +21,7 @@ pnpm --filter @sms-pro/html dev
 
 Ouvrir `http://127.0.0.1:4173/login.html`.
 
-`config.local.js`, `demo-passwords.local.env` et `demo-test-notes.local.md` ne sont pas versionnés. Sans config, sans stack locale, ou avec des identifiants invalides, l’écran affiche l’erreur réelle. Aucun succès n’est simulé.
+`config.local.js`, `demo-passwords.local.env`, `family-passwords.local.env` et `demo-test-notes.local.md` ne sont pas versionnés. Sans config, sans stack locale, ou avec des identifiants invalides, l’écran affiche l’erreur réelle. Aucun succès n’est simulé.
 
 ## Seed démo local
 
@@ -48,7 +48,7 @@ Schéma cible : migrations Next.js sous `supabase/migrations/`.
 | Écoles du groupe | RPC `get_group_consolidated_kpis` (lecture `schools` par `group_id` si la RLS l’autorise) |
 | Console plateforme | `schools`, `school_groups`, `saas_plans`, `saas_subscriptions`, `saas_invoices` |
 | Modules école | `schools.enabled_modules` (M01–M14) |
-| Délégations | table `delegations` (liste + création direction sous RLS ; acceptation délégataire tentée, sans succès simulé) |
+| Délégations | table `delegations` (liste + création direction sous RLS ; acceptation délégataire via `html_accept_delegation` si la permission est déjà détenue) |
 | Absences | table `attendance_records` (+ `timetable_slots` si le créneau est exigé) |
 | Élèves | table `students` (lecture + création sous RLS) |
 | Classes | table `classes` + `academic_years` (liste + création direction sous RLS) |
@@ -63,7 +63,7 @@ Schéma cible : migrations Next.js sous `supabase/migrations/`.
 | Catalogue | `packages/types/src/catalog.ts` (9 pôles, 56 modules, 244 sous-modules, M01–M14) |
 | 27 rôles | liste documentaire `docs/arch-027/02-MATRICE-27-ROLES.md` |
 
-Le trigger actuel `tg_seed_default_school_roles` pose 8 codes. Le seed local ajoute les autres codes établissement acceptés par `school_roles` (contrainte unique `(school_id, code)`, pas de CHECK fermé sur le code) et les 7 codes groupe acceptés par `group_memberships.role_code`. Chaque code des 27 rôles a un compte local, un atterrissage et une lecture de membership. Cela ne livre pas les écrans métier des 244 sous-modules. La tentative MFA AAL2 locale a reçu `mfa_totp_enroll_not_enabled` (HTTP 422) ; l’AAL relu reste `aal1`.
+Le trigger actuel `tg_seed_default_school_roles` pose 8 codes. Le seed local ajoute les autres codes établissement acceptés par `school_roles` (contrainte unique `(school_id, code)`, pas de CHECK fermé sur le code) et les 7 codes groupe acceptés par `group_memberships.role_code`. Chaque code des 27 rôles a un compte local, un atterrissage et une lecture de membership. Cela ne livre pas les écrans métier des 244 sous-modules. L’enrôlement TOTP n’est activé que sur le conteneur Auth local. Un refus `mfa_totp_enroll_not_enabled` reste un refus réel. AAL2 n’est déclaré qu’après relecture de `getAuthenticatorAssuranceLevel`.
 
 Tables à ne pas utiliser : `organizations`, `school_memberships`, `active_modules`, `gov_delegations`, `is_super_admin`.
 
@@ -82,11 +82,11 @@ C05 : le code de calcul existe dans `packages/domain`. L’écran notes affiche 
 - Lecture `evaluations` ouverte aux membres de l’école (`v4_eval_read`). L’écriture est refusée au secrétariat et au parent.
 - Lecture `school_roles` ouverte aux membres de l’école : un compte seedé voit les 19 codes, tout en n’ayant que son membership.
 - Lecture `grade_entries` : `v3_grade_entries_read` n’inclut pas `secretary`. Le secrétariat ne voit aucune note, et l’insert est refusé.
-- Délégations : la policy live `delegations_guard_insert` (correctif CTO 04 présent dans le restore) exige que chaque permission déléguée soit un rôle détenu par le délégant. La direction peut déléguer `role:director`. `role:secretary` est refusé à la direction. La migration LOT-03 qui assouplit ce garde n’est pas dans `verified-post-checkpoint.txt`. `delegations_guard_update` n’autorise que l’admin plateforme, le délégant ou le propriétaire d’école. Le délégataire qui tente `pending` → `active` obtient 0 ligne mise à jour ; le statut relu reste `pending`. Le schéma n’a pas de statut `accepted`.
+- Délégations : la policy live `delegations_guard_insert` (correctif CTO 04 présent dans le restore) exige que chaque permission déléguée soit un rôle ou une permission détenue par le délégant. La direction peut déléguer `students.read` et `role:director`. `role:secretary` est refusé à la direction. La migration LOT-03 qui assouplit ce garde n’est pas dans `verified-post-checkpoint.txt`. Le schéma n’a pas de statut `accepted`. Le délégataire nommé passe `pending` → `active` seulement s’il détient déjà chaque permission ; `role:director` vers le secrétaire est refusé explicitement et le statut relu reste `pending`.
 - Absences : `finance` n’est pas un rôle d’écriture `attendance_records` ; l’insert est refusé `42501`. La lecture finance retourne 0 ligne. Le parent ne voit que les lignes autorisées par `is_parent_of_student`. Le trigger `sms_guard_attendance_scope` n’est pas présent après restore + rejeu local ; le seed pose quand même un créneau mardi.
 - Parent et élève ne lisent une note que si l’évaluation est `published` ou `locked` (`v4_grade_entries_read_scope` LOT-10). Les évaluations de ce lot restent `draft`.
 - Finance scolaire : `school_invoices_select_scoped` et `school_payments_select_scoped` autorisent `owner`, `director`, `finance`, `school_admin`, plus parent/élève sur leur propre fiche. Le secrétariat lit les tarifs (`school_fee_schedules_select_scoped`) et ne lit ni facture ni paiement. L’insert direct `school_invoices` / `school_payments` n’a pas de policy d’écriture. `school_fee_schedules_write_scoped` refuse le secrétariat.
-- MFA AAL2 non exercée.
+- MFA AAL2 : activation TOTP uniquement dans le runtime Auth local. La config distante n’est pas modifiée.
 
 ## Écart avec le HTML existant
 

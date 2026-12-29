@@ -37,6 +37,10 @@ export async function updateDelegationStatus(client, delegationId, status) {
     .maybeSingle();
 }
 
+export async function acceptDelegation(client, delegationId) {
+  return client.rpc('html_accept_delegation', { p_delegation_id: delegationId });
+}
+
 export function delegationPayload({ schoolId, delegatorUserId, delegateUserId, grantedPermissions, reason, days = 7 }) {
   const starts = new Date();
   const ends = new Date(starts.getTime() + days * 24 * 60 * 60 * 1000);

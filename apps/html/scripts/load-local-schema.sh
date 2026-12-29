@@ -2,7 +2,7 @@
 # Recette locale du socle HTML. Aucun supabase link. Aucune base distante.
 # 1. restore supabase/live-baseline/restore-dev-v2.sql
 # 2. rejeu de chaque fichier supabase/migrations/*.sql dont le nom est
-#    antérieur ou égal à 20261229180000_html_announcements_rls_no_recursion.sql,
+#    antérieur ou égal à 20261229190000_html_delegation_delegate_accept.sql,
 #    dans l'ordre des noms.
 # Les 52 fichiers de verified-post-checkpoint.txt et les fichiers postérieurs
 # au dernier fichier du checkpoint doivent s'appliquer sans erreur.
@@ -13,7 +13,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 DSN="${SMS_HTML_LOCAL_DSN:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}"
-TARGET="20261229180000_html_announcements_rls_no_recursion.sql"
+TARGET="20261229190000_html_delegation_delegate_accept.sql"
 LAST_CHECKPOINT="20261209191000_p0_webhook_secret_column_acl_final.sql"
 LOG_DIR="${SMS_HTML_LOAD_LOG_DIR:-/tmp/sms-html-logs}"
 PLAN="$ROOT/supabase/baseline/verified-post-checkpoint.txt"

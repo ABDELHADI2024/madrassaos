@@ -1,5 +1,5 @@
 import { bootProtectedPage } from '../boot.js';
-import { delegationPayload, insertDelegation, loadDelegations, rereadDelegation, updateDelegationStatus } from '../delegations.js';
+import { acceptDelegation, delegationPayload, insertDelegation, loadDelegations, rereadDelegation } from '../delegations.js';
 import { describeError } from '../errors.js';
 import { canListSchoolLife, canWriteSchoolDelegation } from '../permissions.js';
 import { pickSchoolId } from '../scope.js';
@@ -104,9 +104,10 @@ bootProtectedPage({
         ]));
         return;
       }
-      const updated = await updateDelegationStatus(client, acceptTarget.id, 'active');
+      const updated = await acceptDelegation(client, acceptTarget.id);
       const reread = await rereadDelegation(client, acceptTarget.id);
-      if (updated.error || !updated.data) {
+      const updatedRow = Array.isArray(updated.data) ? updated.data[0] : updated.data;
+      if (updated.error || !updatedRow?.id) {
         acceptBox.append(createPanel([
           el('p', {
             className: 'status status-error',
@@ -123,7 +124,7 @@ bootProtectedPage({
         ]));
         return;
       }
-      if (!updated.data || updated.data.status !== 'active') {
+      if (!updatedRow || updatedRow.status !== 'active') {
         acceptBox.append(createPanel([
           el('p', { className: 'status status-error', text: 'L’acceptation n’a pas retourné le statut active. Aucun succès n’est simulé.' }),
         ]));

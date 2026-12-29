@@ -112,6 +112,12 @@ bootProtectedPage({
         ]));
         return;
       }
+      if (assurance.data?.currentLevel === 'aal2') {
+        mfaBox.append(createPanel([
+          el('p', { className: 'status status-ok', id: 'school-mfa-banner', text: 'MFA relue : AAL aal2. AAL2 atteint. Aucun second enrôlement n’est tenté.' }),
+        ]));
+        return;
+      }
       const enrolled = await client.auth.mfa.enroll({ factorType: 'totp', friendlyName: `html-local-${Date.now()}` });
       if (enrolled.error) {
         mfaBox.append(createPanel([
