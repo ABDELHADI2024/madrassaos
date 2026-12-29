@@ -156,8 +156,8 @@ export function loginHref() {
   return './login.html';
 }
 
-export function deniedHref() {
-  return './denied.html';
+export function deniedHref(reason) {
+  return reason ? `./denied.html?reason=${encodeURIComponent(reason)}` : './denied.html';
 }
 
 export function hrefForSpace(space) {
@@ -173,7 +173,7 @@ export async function requireSession(client, { space } = {}) {
     return { redirect: deniedHref(), view };
   }
   if (space && !canAccessSpace(view.snapshot, space) && !(space === 'school' && view.snapshot.isPlatformAdmin)) {
-    return { redirect: deniedHref(), view };
+    return { redirect: deniedHref('space'), view };
   }
   return { redirect: null, view };
 }

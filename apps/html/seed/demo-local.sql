@@ -133,14 +133,15 @@ INSERT INTO public.schools (name, slug, code, commercial_name, status, is_active
 SELECT v.name, v.slug, v.code, v.name, 'draft'::public.school_status, false
 FROM (VALUES
   ('École démo HTML A', 'demo-html-a', 'DEMO-HTML-A'),
-  ('École démo HTML B', 'demo-html-b', 'DEMO-HTML-B')
+  ('École démo HTML B', 'demo-html-b', 'DEMO-HTML-B'),
+  ('École démo HTML C hors groupe', 'demo-html-c', 'DEMO-HTML-C')
 ) AS v(name, slug, code)
 WHERE NOT EXISTS (SELECT 1 FROM public.schools s WHERE s.code = v.code);
 
 INSERT INTO public.school_opening_requests (school_id, version, status, families_open)
 SELECT s.id, 1, 'approved', true
 FROM public.schools s
-WHERE s.code IN ('DEMO-HTML-A', 'DEMO-HTML-B')
+WHERE s.code IN ('DEMO-HTML-A', 'DEMO-HTML-B', 'DEMO-HTML-C')
 ON CONFLICT (school_id) DO UPDATE
 SET status = 'approved',
     families_open = true;
@@ -149,7 +150,7 @@ INSERT INTO public.saas_subscriptions (school_id, plan_id, status, starts_on, en
 SELECT s.id, p.id, 'trial'::public.subscription_status, CURRENT_DATE - 1, CURRENT_DATE + 365, false
 FROM public.schools s
 JOIN public.saas_plans p ON p.code = 'DEMO-HTML-TRIAL'
-WHERE s.code IN ('DEMO-HTML-A', 'DEMO-HTML-B')
+WHERE s.code IN ('DEMO-HTML-A', 'DEMO-HTML-B', 'DEMO-HTML-C')
   AND NOT EXISTS (
     SELECT 1 FROM public.saas_subscriptions sub
     WHERE sub.school_id = s.id AND sub.status <> 'cancelled'
@@ -159,7 +160,7 @@ INSERT INTO public.saas_invoices (school_id, subscription_id, invoice_number, pe
 SELECT s.id, sub.id, 'DEMO-HTML-' || s.code || '-TRIAL', sub.starts_on, sub.ends_on, 0, 0, 'issued'::public.invoice_status
 FROM public.schools s
 JOIN public.saas_subscriptions sub ON sub.school_id = s.id AND sub.status = 'trial'
-WHERE s.code IN ('DEMO-HTML-A', 'DEMO-HTML-B')
+WHERE s.code IN ('DEMO-HTML-A', 'DEMO-HTML-B', 'DEMO-HTML-C')
   AND NOT EXISTS (
     SELECT 1 FROM public.saas_invoices inv WHERE inv.invoice_number = 'DEMO-HTML-' || s.code || '-TRIAL'
   );
@@ -175,6 +176,23 @@ FROM public.school_groups g
 WHERE g.code = 'DEMO-HTML-GRP'
   AND s.code IN ('DEMO-HTML-A', 'DEMO-HTML-B');
 
+UPDATE public.schools s
+SET status = 'trial'::public.school_status,
+    group_id = NULL
+WHERE s.code = 'DEMO-HTML-C';
+
+INSERT INTO public.group_school_links (group_id, school_id, status, requested_by, consented_by, consented_at)
+SELECT g.id, s.id, 'active', d.id, d.id, now()
+FROM public.school_groups g
+JOIN public.schools s ON s.code IN ('DEMO-HTML-A', 'DEMO-HTML-B')
+JOIN demo_users d ON d.email = 'demo.group.owner@sms-html.local'
+WHERE g.code = 'DEMO-HTML-GRP'
+ON CONFLICT (group_id, school_id) DO UPDATE
+SET status = 'active',
+    revoked_at = NULL,
+    consented_by = EXCLUDED.consented_by,
+    consented_at = COALESCE(public.group_school_links.consented_at, EXCLUDED.consented_at);
+
 -- Rôles 11 documentés : le trigger actuel n'en pose que 8.
 INSERT INTO public.school_roles (school_id, code, origin, route, label, is_sensitive)
 SELECT s.id, v.code, 'system', v.route, v.label, false
@@ -184,7 +202,7 @@ CROSS JOIN (VALUES
   ('admissions', '/school/admissions', 'Admissions & Inscriptions'),
   ('staff', '/school/workspace', 'Personnel administratif')
 ) AS v(code, route, label)
-WHERE s.code IN ('DEMO-HTML-A', 'DEMO-HTML-B')
+WHERE s.code IN ('DEMO-HTML-A', 'DEMO-HTML-B', 'DEMO-HTML-C')
 ON CONFLICT (school_id, code) DO NOTHING;
 
 UPDATE public.profiles p
@@ -369,8 +387,13 @@ SET is_active = true,
 SELECT s.code, count(*) AS roles
 FROM public.schools s
 JOIN public.school_roles r ON r.school_id = s.id
-WHERE s.code IN ('DEMO-HTML-A', 'DEMO-HTML-B')
+WHERE s.code IN ('DEMO-HTML-A', 'DEMO-HTML-B', 'DEMO-HTML-C')
 GROUP BY s.code
+ORDER BY s.code;
+
+SELECT s.code, s.group_id IS NULL AS hors_groupe
+FROM public.schools s
+WHERE s.code IN ('DEMO-HTML-A', 'DEMO-HTML-B', 'DEMO-HTML-C')
 ORDER BY s.code;
 
 SELECT u.email, count(m.id) AS memberships

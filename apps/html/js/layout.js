@@ -41,6 +41,7 @@ function schoolLinks(currentPage) {
     { href: './school.html', id: 'school', text: 'Établissement' },
     { href: './school-students.html', id: 'students', text: 'Élèves' },
     { href: './school-classes.html', id: 'classes', text: 'Classes' },
+    { href: './school-life.html', id: 'life', text: 'Vie scolaire' },
   ];
   return el('nav', { className: 'sub-nav', 'aria-label': 'Écrans établissement' }, links.map((link) =>
     el('a', {

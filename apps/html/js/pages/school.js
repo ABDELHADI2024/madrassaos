@@ -39,6 +39,8 @@ bootProtectedPage({
         el('a', { href: './school-students.html', text: 'Ouvrir la liste des élèves' }),
         el('span', { text: ' · ' }),
         el('a', { href: './school-classes.html', text: 'Ouvrir la liste des classes' }),
+        el('span', { text: ' · ' }),
+        el('a', { href: './school-life.html', text: 'Ouvrir la vie scolaire' }),
       ]),
     ]));
     body.append(membershipPanel(view));

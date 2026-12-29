@@ -131,3 +131,24 @@ export function canCreateSchoolStudent(snapshot) {
   }
   return Boolean(snapshot?.ownsSchool);
 }
+
+export function canListSchoolLife(snapshot) {
+  return canAccessSpace(snapshot, 'school') || Boolean(snapshot.isPlatformAdmin);
+}
+
+const EVALUATION_WRITE_ROLES = Object.freeze([
+  'owner',
+  'director',
+  'pedagogic_director',
+  'school_admin',
+  'teacher',
+]);
+
+export function canWriteSchoolEvaluation(snapshot) {
+  if (snapshot?.isPlatformAdmin) return true;
+  for (const membership of snapshot?.schoolMemberships ?? []) {
+    if (membership.status && membership.status !== 'active') continue;
+    if (EVALUATION_WRITE_ROLES.includes(membership.roleCode)) return true;
+  }
+  return Boolean(snapshot?.ownsSchool);
+}

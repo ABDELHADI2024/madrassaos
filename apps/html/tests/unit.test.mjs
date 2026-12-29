@@ -9,6 +9,7 @@ import {
   canAccessSpace,
   canCreateSchoolClass,
   canCreateSchoolStudent,
+  canWriteSchoolEvaluation,
   canOpenParentSpace,
   canOpenStudentSpace,
   canOpenTeacherSpace,
@@ -101,6 +102,15 @@ describe('cumul de rôles et espaces', () => {
     assert.equal(canCreateSchoolStudent(teacher), false);
     assert.equal(canCreateSchoolClass(director), true);
     assert.equal(canCreateSchoolClass(teacher), false);
+    assert.equal(canWriteSchoolEvaluation(director), true);
+    assert.equal(canWriteSchoolEvaluation(teacher), true);
+    const secretary = {
+      isPlatformAdmin: false,
+      ownsSchool: false,
+      schoolMemberships: [{ schoolId: 's1', roleCode: 'secretary', status: 'active' }],
+      groupMemberships: [],
+    };
+    assert.equal(canWriteSchoolEvaluation(secretary), false);
   });
 
   it('ouvre les espaces enseignant, parent et élève seulement avec le rôle correspondant', () => {
@@ -217,6 +227,26 @@ describe('sources du socle', () => {
     assert.match(classes, /from\('classes'\)/);
     assert.match(classes, /\.insert\(/);
     assert.equal(/Amina|Yanis|Lina|DEMO-A-6A/.test(teacher + parent + student + classes), false);
+  });
+
+  it('lit plateforme, groupe et evaluations depuis la base, sans liste inventée', () => {
+    const platform = readFileSync(join(HTML_ROOT, 'js/pages/platform.js'), 'utf8');
+    const group = readFileSync(join(HTML_ROOT, 'js/pages/group.js'), 'utf8');
+    const life = readFileSync(join(HTML_ROOT, 'js/pages/school-life.js'), 'utf8');
+    const teacher = readFileSync(join(HTML_ROOT, 'js/pages/teacher.js'), 'utf8');
+    const evaluations = readFileSync(join(HTML_ROOT, 'js/evaluations.js'), 'utf8');
+    assert.match(platform, /from\('schools'\)/);
+    assert.match(platform, /from\('school_groups'\)/);
+    assert.match(platform, /from\('saas_plans'\)/);
+    assert.match(platform, /from\('saas_subscriptions'\)/);
+    assert.match(group, /from\('school_groups'\)/);
+    assert.match(group, /rpc\('get_group_consolidated_kpis'/);
+    assert.match(group, /from\('group_school_links'\)/);
+    assert.match(evaluations, /from\('evaluations'\)/);
+    assert.match(life, /insertEvaluation/);
+    assert.match(teacher, /insertEvaluation/);
+    assert.equal(/DEMO-HTML-A|DEMO-HTML-B|DEMO-HTML-C|DEMO-HTML-GRP/.test(platform + group + life + teacher), false);
+    assert.equal(existsSync(join(HTML_ROOT, 'school-life.html')), true);
   });
 
   it('conserve apps/web et sms-pro-html', () => {

@@ -2,7 +2,7 @@
 
 Surface HTML séparée de `apps/web` (Next.js) et de `sms-pro-html/` (prototype existant). Ces deux dossiers sont conservés.
 
-État réel de ce lot : connexion locale, atterrissage par rôles seedés, cumul de deux rôles, refus sans appartenance, liste `students` isolée par école, création d’un élève, espace enseignant (classes affectées et élèves), espace parent (enfants liés), espace élève (fiche personnelle), liste et création de classes pour la direction. Ce n’est pas le produit entier. Les 27 rôles, 244 sous-modules et 20 circuits ne sont pas livrés ici.
+État réel de ce lot : connexion locale, atterrissage par rôles seedés, cumul de deux rôles, refus sans appartenance, liste `students` isolée par école, création d’un élève, espace enseignant (classes affectées et élèves), espace parent (enfants liés), espace élève (fiche personnelle), liste et création de classes pour la direction, espace plateforme lisant `schools` / `school_groups` / `saas_*`, espace groupe lisant les écoles de `DEMO-HTML-GRP`, saisie d’évaluation dans `evaluations` pour la direction et l’enseignant. Ce n’est pas le produit entier. Les 27 rôles, 244 sous-modules et 20 circuits ne sont pas livrés ici.
 
 ## Lancement local
 
@@ -27,9 +27,9 @@ Ouvrir `http://127.0.0.1:4173/login.html`.
 
 Le seed est local, fictif, hors production. E-mails : [DEMO-COMPTES.md](./DEMO-COMPTES.md). Les mots de passe restent uniquement dans les fichiers locaux ignorés par Git.
 
-Le seed crée deux écoles isolées (`DEMO-HTML-A`, `DEMO-HTML-B`), un groupe (`DEMO-HTML-GRP`), un compte plateforme, des comptes école, un cumul enseignant+parent, un parent, un élève, un enseignant, et un compte sans appartenance.
+Le seed crée trois écoles (`DEMO-HTML-A`, `DEMO-HTML-B` dans le groupe `DEMO-HTML-GRP`, `DEMO-HTML-C` hors groupe), un compte plateforme, des comptes école, un cumul enseignant+parent, un parent, un élève, un enseignant, et un compte sans appartenance.
 
-Il pose aussi, pour chaque école, une année `2026-2027`, des classes, des inscriptions, les affectations `memberships.assigned_class_ids` / `classes.homeroom_teacher_id`, les liens parent (`students.parent_user_id` et `guardian_relationships` pour le cumul) et la fiche élève (`students.user_id`).
+Il pose aussi, pour les écoles A et B, une année `2026-2027`, des classes, des inscriptions, les affectations `memberships.assigned_class_ids` / `classes.homeroom_teacher_id`, les liens parent (`students.parent_user_id` et `guardian_relationships` pour le cumul) et la fiche élève (`students.user_id`). Les rattachements `group_school_links` actifs concernent seulement A et B.
 
 Les écoles sont créées `draft` puis passées en `trial` après plan d’essai, abonnement, facture à 0 et ouverture approuvée, pour respecter les gardes d’activation et d’ouverture.
 
@@ -42,11 +42,14 @@ Schéma cible : migrations Next.js sous `supabase/migrations/`.
 | Session | Supabase Auth local |
 | Super Admin | RPC `is_platform_admin` |
 | Rôles école cumulés | `memberships` + `school_roles` (`code`, `origin`, `route`) |
-| Rôles groupe | `group_memberships`, `school_groups` |
+| Rôles groupe | `group_memberships`, `school_groups`, `group_school_links` |
+| Écoles du groupe | RPC `get_group_consolidated_kpis` (lecture `schools` par `group_id` si la RLS l’autorise) |
+| Console plateforme | `schools`, `school_groups`, `saas_plans`, `saas_subscriptions`, `saas_invoices` |
 | Modules école | `schools.enabled_modules` (M01–M14) |
 | Délégations | table `delegations` (contrat, pas encore d’écran) |
 | Élèves | table `students` (lecture + création sous RLS) |
 | Classes | table `classes` + `academic_years` (liste + création direction sous RLS) |
+| Vie scolaire minimale | table `evaluations` (saisie direction et enseignant, refus RLS pour un rôle non autorisé) |
 | Affectations enseignant | `memberships.assigned_class_ids`, `classes.homeroom_teacher_id`, `enrollments` |
 | Liens parent | `students.parent_user_id`, `guardian_relationships`, `student_guardians` |
 | Fiche élève | `students.user_id` |
@@ -57,11 +60,13 @@ Le trigger actuel `tg_seed_default_school_roles` pose 8 codes. Le seed local ajo
 
 Tables à ne pas utiliser : `organizations`, `school_memberships`, `active_modules`, `gov_delegations`, `is_super_admin`.
 
-Sans session : retour `login.html`. Session sans appartenance : `denied.html`.
+Sans session : retour `login.html`. Session sans appartenance : `denied.html`. Un compte école qui ouvre `platform.html` est renvoyé vers `denied.html`.
 
 Le cumul enseignant + parent atterrit sur `family.html` et ouvre `teacher.html` et `parent.html` avec le même compte.
 
-La création d’élève et de classe passe par l’insert authentifié. Un refus RLS est affiché tel quel. Aucun filtre JavaScript ne remplace la RLS.
+La création d’élève, de classe et d’évaluation passe par l’insert authentifié. Un refus RLS est affiché tel quel. Aucun filtre JavaScript ne remplace la RLS.
+
+Limite connue : la lecture `classes` reste ouverte aux membres de l’école. L’écran enseignant ne liste que les classes affectées ; ce filtre d’affichage n’est pas une RLS.
 
 ## Écart avec le HTML existant
 
@@ -77,6 +82,6 @@ La création d’élève et de classe passe par l’insert authentifié. Un refu
 pnpm --filter @sms-pro/html test
 ```
 
-Les tests unitaires couvrent le cumul de rôles, la garde d’URL locale, les droits students/classes et le contrat de fichiers.
+Les tests unitaires couvrent le cumul de rôles, la garde d’URL locale, les droits students/classes/évaluations et le contrat de fichiers.
 
 Les tests d’intégration interrogent `http://127.0.0.1:54321`. Si la stack manque, ils sont **skipped** (non exécutés), pas verts. Si la stack est joignable, config, seed et mots de passe locaux sont exigés. Un CRUD n’est déclaré réussi qu’après insert et relecture réels.

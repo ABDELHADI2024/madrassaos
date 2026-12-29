@@ -113,6 +113,67 @@ describe('intégration Supabase local', () => {
     assert.equal(platform.user.email, DEMO_EMAILS.platform);
   });
 
+  it('plateforme lit écoles, groupe et plans SaaS ; un compte école est refusé', async (t) => {
+    const client = await requireLocalClient(t);
+    if (!client) return;
+
+    await signInDemo(client, DEMO_EMAILS.platform, 'DEMO_PLATFORM_PASSWORD');
+    const admin = await client.rpc('is_platform_admin');
+    assert.equal(admin.error, null, admin.error?.message);
+    assert.equal(admin.data, true);
+    const schools = await client.from('schools').select('id, code, group_id');
+    assert.equal(schools.error, null, schools.error?.message);
+    const codes = (schools.data ?? []).map((row) => row.code);
+    assert.equal(codes.includes('DEMO-HTML-A'), true);
+    assert.equal(codes.includes('DEMO-HTML-B'), true);
+    assert.equal(codes.includes('DEMO-HTML-C'), true);
+    const groups = await client.from('school_groups').select('id, code');
+    assert.equal(groups.error, null, groups.error?.message);
+    assert.equal((groups.data ?? []).some((row) => row.code === 'DEMO-HTML-GRP'), true);
+    const plans = await client.from('saas_plans').select('code');
+    assert.equal(plans.error, null, plans.error?.message);
+    assert.ok((plans.data ?? []).length >= 1);
+    const subscriptions = await client.from('saas_subscriptions').select('id, school_id, status');
+    assert.equal(subscriptions.error, null, subscriptions.error?.message);
+    assert.ok((subscriptions.data ?? []).length >= 1);
+    await client.auth.signOut();
+
+    await signInDemo(client, DEMO_EMAILS.directionA, 'DEMO_ECOLE_A_DIRECTION_PASSWORD');
+    const schoolAdmin = await client.rpc('is_platform_admin');
+    assert.equal(schoolAdmin.error, null, schoolAdmin.error?.message);
+    assert.equal(schoolAdmin.data, false);
+    const schoolView = await client.from('schools').select('code');
+    assert.equal(schoolView.error, null, schoolView.error?.message);
+    assert.equal((schoolView.data ?? []).some((row) => row.code === 'DEMO-HTML-C'), false);
+    const schoolGroups = await client.from('school_groups').select('code');
+    assert.equal(schoolGroups.error, null, schoolGroups.error?.message);
+    assert.equal((schoolGroups.data ?? []).some((row) => row.code === 'DEMO-HTML-GRP'), false);
+    await client.auth.signOut();
+  });
+
+  it('groupe lit les écoles de DEMO-HTML-GRP et ne voit pas l’école hors groupe', async (t) => {
+    const client = await requireLocalClient(t);
+    if (!client) return;
+
+    await signInDemo(client, DEMO_EMAILS.group, 'DEMO_GROUP_OWNER_PASSWORD');
+    const groups = await client.from('school_groups').select('id, code').eq('code', 'DEMO-HTML-GRP');
+    assert.equal(groups.error, null, groups.error?.message);
+    assert.equal(groups.data.length, 1);
+    const kpis = await client.rpc('get_group_consolidated_kpis', { p_group_id: groups.data[0].id });
+    assert.equal(kpis.error, null, kpis.error?.message);
+    const kpiCodes = (kpis.data ?? []).map((row) => row.school_code);
+    assert.equal(kpiCodes.includes('DEMO-HTML-A'), true);
+    assert.equal(kpiCodes.includes('DEMO-HTML-B'), true);
+    assert.equal(kpiCodes.includes('DEMO-HTML-C'), false, 'L’école hors groupe ne doit pas apparaître dans les KPI groupe');
+    const links = await client.from('group_school_links').select('school_id, status').eq('group_id', groups.data[0].id);
+    assert.equal(links.error, null, links.error?.message);
+    assert.ok((links.data ?? []).length >= 2);
+    const visibleSchools = await client.from('schools').select('code, group_id');
+    assert.equal(visibleSchools.error, null, visibleSchools.error?.message);
+    assert.equal((visibleSchools.data ?? []).some((row) => row.code === 'DEMO-HTML-C'), false);
+    await client.auth.signOut();
+  });
+
   it('cumul de deux rôles sur la même personne', async (t) => {
     const client = await requireLocalClient(t);
     if (!client) return;
@@ -364,6 +425,87 @@ describe('intégration Supabase local', () => {
     const asParent = await client.from('guardian_relationships').select('student_id').eq('guardian_user_id', session.user.id);
     assert.equal(asParent.error, null, asParent.error?.message);
     assert.ok(asParent.data.length >= 1);
+    await client.auth.signOut();
+  });
+
+  it('évaluations : saisie direction et enseignant, relecture, refus RLS secrétariat et parent', async (t) => {
+    const client = await requireLocalClient(t);
+    if (!client) return;
+    const titleDirection = `DEMO-EVAL-DIR-${Date.now()}`;
+    const titleTeacher = `DEMO-EVAL-TEA-${Date.now()}`;
+
+    await signInDemo(client, DEMO_EMAILS.directionA, 'DEMO_ECOLE_A_DIRECTION_PASSWORD');
+    const schoolA = await client.from('schools').select('id').eq('code', 'DEMO-HTML-A').maybeSingle();
+    assert.equal(schoolA.error, null, schoolA.error?.message);
+    const classA = await client.from('classes').select('id, academic_year_id, name').eq('school_id', schoolA.data.id).eq('name', 'DEMO-A-6A').maybeSingle();
+    assert.equal(classA.error, null, classA.error?.message);
+    assert.ok(classA.data?.id);
+    const insertedDir = await client
+      .from('evaluations')
+      .insert({
+        school_id: schoolA.data.id,
+        class_id: classA.data.id,
+        academic_year_id: classA.data.academic_year_id,
+        title: titleDirection,
+        type: 'devoir',
+        evaluation_date: '2026-12-29',
+        max_score: 20,
+        coefficient: 1,
+        is_formative: false,
+        status: 'draft',
+      })
+      .select('id, title, school_id')
+      .maybeSingle();
+    assert.equal(insertedDir.error, null, insertedDir.error?.message);
+    const rereadDir = await client.from('evaluations').select('id, title, class_id').eq('id', insertedDir.data.id).maybeSingle();
+    assert.equal(rereadDir.error, null, rereadDir.error?.message);
+    assert.equal(rereadDir.data.title, titleDirection);
+    await client.auth.signOut();
+
+    await signInDemo(client, DEMO_EMAILS.teacher, 'DEMO_ECOLE_A_ENSEIGNANT_PASSWORD');
+    const insertedTea = await client
+      .from('evaluations')
+      .insert({
+        school_id: schoolA.data.id,
+        class_id: classA.data.id,
+        academic_year_id: classA.data.academic_year_id,
+        title: titleTeacher,
+        type: 'devoir',
+        evaluation_date: '2026-12-29',
+        teacher_user_id: (await client.auth.getUser()).data.user.id,
+        max_score: 20,
+        coefficient: 1,
+        is_formative: false,
+        status: 'draft',
+      })
+      .select('id, title')
+      .maybeSingle();
+    assert.equal(insertedTea.error, null, insertedTea.error?.message);
+    const rereadTea = await client.from('evaluations').select('id, title').eq('id', insertedTea.data.id).maybeSingle();
+    assert.equal(rereadTea.error, null, rereadTea.error?.message);
+    assert.equal(rereadTea.data.title, titleTeacher);
+    await client.auth.signOut();
+
+    await signInDemo(client, DEMO_EMAILS.secretaryA, 'DEMO_ECOLE_A_SECRETAIRE_PASSWORD');
+    const deniedSecretary = await client.from('evaluations').insert({
+      school_id: schoolA.data.id,
+      class_id: classA.data.id,
+      title: `${titleDirection}-SEC`,
+      type: 'devoir',
+    });
+    assert.ok(deniedSecretary.error, 'La RLS doit refuser l’écriture evaluations par le secrétariat');
+    assert.match(String(deniedSecretary.error.code || deniedSecretary.error.message), /42501|row-level security|policy/i);
+    await client.auth.signOut();
+
+    await signInDemo(client, DEMO_EMAILS.parent, 'DEMO_ECOLE_A_PARENT_PASSWORD');
+    const deniedParent = await client.from('evaluations').insert({
+      school_id: schoolA.data.id,
+      class_id: classA.data.id,
+      title: `${titleDirection}-PAR`,
+      type: 'devoir',
+    });
+    assert.ok(deniedParent.error, 'La RLS doit refuser l’écriture evaluations par un parent');
+    assert.match(String(deniedParent.error.code || deniedParent.error.message), /42501|row-level security|policy/i);
     await client.auth.signOut();
   });
 });
