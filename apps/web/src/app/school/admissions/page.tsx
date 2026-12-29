@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { requireSchoolContext } from '@/lib/school-context';
 import { getEffectivePermissionsForUser, hasEffectivePermission } from '@/lib/rbac';
+import { sanitizeIlikeTerm } from '@/lib/search-filter';
 import { createAdmission, updateAdmissionStatus, enrollAdmittedStudent } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -44,7 +45,18 @@ export default async function AdmissionsPage({
   }
 
   const effective = await getEffectivePermissionsForUser(db, school.id, user.id, isPlatformAdmin, isOwner);
+  const canReadAdmissions = hasEffectivePermission(effective, 'admissions.read');
   const canManageAdmissions = hasEffectivePermission(effective, 'admissions.manage');
+
+  if (!canReadAdmissions) {
+    return (
+      <main className="mx-auto max-w-5xl p-6">
+        <p className="rounded-lg border border-amber-200 bg-amber-50 p-6 text-sm text-amber-900" role="alert">
+          Accès refusé : permission admissions.read requise pour consulter les candidatures.
+        </p>
+      </main>
+    );
+  }
 
   let admQuery = activeYear
     ? db
@@ -61,9 +73,11 @@ export default async function AdmissionsPage({
   if (admQuery && q.stage && Object.prototype.hasOwnProperty.call(STATUS_LABELS, q.stage)) {
     admQuery = admQuery.eq('stage', q.stage);
   }
-  if (admQuery && q.q && q.q.trim().length >= 2) {
-    const term = q.q.trim();
-    admQuery = admQuery.or(`candidate_last_name.ilike.%${term}%,candidate_first_name.ilike.%${term}%,guardian_name.ilike.%${term}%`);
+  const searchTerm = sanitizeIlikeTerm(q.q);
+  if (admQuery && searchTerm) {
+    admQuery = admQuery.or(
+      `candidate_last_name.ilike.%${searchTerm}%,candidate_first_name.ilike.%${searchTerm}%,guardian_name.ilike.%${searchTerm}%`
+    );
   }
 
   const [{ data: admissions, error: admError }, { data: classes }] = await Promise.all([

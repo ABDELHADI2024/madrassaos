@@ -50,6 +50,8 @@ Desktop.ini
 .env.*
 !.env.example
 !.env.*.example
+!**/.env.example
+!**/.env.*.example
 *.pfx
 *.p12
 *.sqlite
@@ -70,4 +72,12 @@ temp/
 **/.auth/
 *.tsbuildinfo
 .vercel
-.env*
+# Keep example env files trackable; ignore real local secrets.
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.local
+**/.env.*.local
+!**/.env.example
+!**/.env.*.example

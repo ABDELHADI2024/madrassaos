@@ -3,6 +3,7 @@ import { requireSchoolContext } from '@/lib/school-context';
 import { redirect } from 'next/navigation';
 
 export const SCHOOL_ROUTE_MODULE_MAP: ReadonlyArray<{ prefix: string; moduleCode: string }> = [
+  { prefix: '/school/students', moduleCode: 'M01' },
   { prefix: '/school/academics', moduleCode: 'M03' },
   { prefix: '/school/homework', moduleCode: 'M03' },
   { prefix: '/school/year-transition', moduleCode: 'M03' },
@@ -20,6 +21,9 @@ export const SCHOOL_ROUTE_MODULE_MAP: ReadonlyArray<{ prefix: string; moduleCode
   { prefix: '/school/massar', moduleCode: 'M11' },
   { prefix: '/school/hr', moduleCode: 'M12' },
   { prefix: '/school/documents', moduleCode: 'M13' },
+  { prefix: '/portal/parent', moduleCode: 'M14' },
+  { prefix: '/portal/student', moduleCode: 'M14' },
+  { prefix: '/portal/teacher', moduleCode: 'M03' },
 ];
 
 export function resolveModuleForPath(pathname: string): string | null {

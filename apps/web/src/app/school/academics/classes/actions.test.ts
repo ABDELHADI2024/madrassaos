@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/lib/rbac', () => ({ requireSchoolPermission: vi.fn() }));
 vi.mock('next/navigation', () => ({ redirect: (url: string) => { throw new Error(url); } }));
@@ -9,6 +9,7 @@ import { createClass, updateClassCapacity } from './actions';
 
 const SCHOOL = '11111111-1111-1111-1111-111111111111';
 const YEAR = '22222222-2222-2222-2222-222222222222';
+const CLASS = '550e8400-e29b-41d4-a716-446655440099';
 
 describe('classes CRUD boundaries (LOT G)', () => {
   it('rejects creation without permission before any database write', async () => {
@@ -41,9 +42,12 @@ describe('classes CRUD boundaries (LOT G)', () => {
   });
 
   it('scopes capacity update to the requested school and rejects invalid class id', async () => {
-    const chain: any = {};
-    chain.update = vi.fn().mockReturnValue(chain);
-    chain.eq = vi.fn().mockReturnValue(chain);
+    const chain: { update: ReturnType<typeof vi.fn>; eq: ReturnType<typeof vi.fn> } = {
+      update: vi.fn(),
+      eq: vi.fn(),
+    };
+    chain.update.mockReturnValue(chain);
+    chain.eq.mockReturnValue(chain);
     vi.mocked(requireSchoolPermission).mockResolvedValue({
       db: { from: () => chain },
       user: { id: 'u' },
@@ -54,5 +58,43 @@ describe('classes CRUD boundaries (LOT G)', () => {
     form.set('capacity', '35');
     await expect(updateClassCapacity(form)).rejects.toThrow('INVALID_CLASS_CAPACITY');
     expect(chain.update).not.toHaveBeenCalled();
+  });
+});
+
+describe('updateClassCapacity enrollment guard', () => {
+  const countQuery = { select: vi.fn(), eq: vi.fn(), in: vi.fn() };
+  const write = { update: vi.fn(), eq: vi.fn() };
+
+  beforeEach(() => {
+    vi.resetAllMocks();
+    countQuery.select.mockReturnValue(countQuery);
+    countQuery.eq.mockReturnValue(countQuery);
+    countQuery.in.mockResolvedValue({ count: 12, error: null });
+    write.update.mockReturnValue(write);
+    write.eq.mockReturnValue(write);
+    vi.mocked(requireSchoolPermission).mockResolvedValue({
+      db: {
+        from: vi.fn((table: string) => (table === 'enrollments' ? countQuery : write)),
+      },
+    } as unknown as Awaited<ReturnType<typeof requireSchoolPermission>>);
+  });
+
+  function form(capacity: string) {
+    const f = new FormData();
+    f.set('school_id', SCHOOL);
+    f.set('class_id', CLASS);
+    f.set('capacity', capacity);
+    return f;
+  }
+
+  it('refuses a capacity below the current enrollment', async () => {
+    await expect(updateClassCapacity(form('10'))).rejects.toThrow('CAPACITY_BELOW_ENROLLMENT');
+    expect(write.update).not.toHaveBeenCalled();
+  });
+
+  it('updates capacity when it stays above enrollment', async () => {
+    write.eq.mockReturnValueOnce(write).mockResolvedValueOnce({ error: null });
+    await expect(updateClassCapacity(form('30'))).rejects.toThrow('saved=1');
+    expect(write.update).toHaveBeenCalledWith({ capacity: 30, max_students: 30 });
   });
 });

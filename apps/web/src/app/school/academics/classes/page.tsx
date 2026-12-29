@@ -1,8 +1,6 @@
 import { requireSchoolContext } from '@/lib/school-context';
 import { createClass, updateClassCapacity } from './actions';
-import { getEffectivePermissionsForUser, hasEffectivePermission, requireSchoolPermission } from '@/lib/rbac';
-import { revalidatePath } from 'next/cache';
-import { redirect } from 'next/navigation';
+import { getEffectivePermissionsForUser, hasEffectivePermission } from '@/lib/rbac';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,7 +33,16 @@ export default async function ClassesPage({
   }
 
   const effective = await getEffectivePermissionsForUser(db, school.id, user.id, isPlatformAdmin, isOwner);
+  const canReadClasses = hasEffectivePermission(effective, 'academics.read');
   const canManageClasses = hasEffectivePermission(effective, 'academics.manage');
+
+  if (!canReadClasses) {
+    return (
+      <p role="alert" className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        Accès refusé : permission academics.read requise pour consulter les classes.
+      </p>
+    );
+  }
 
   const [{ data: classes }, { data: enrollments }] = await Promise.all([
     db

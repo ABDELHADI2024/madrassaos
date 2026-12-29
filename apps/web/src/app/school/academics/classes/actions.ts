@@ -57,6 +57,17 @@ export async function updateClassCapacity(formData: FormData) {
     redirect('/school/academics/classes?school=' + encodeURIComponent(school_id) + '&error=INVALID_CLASS_CAPACITY');
   }
 
+  const { count } = await db
+    .from('enrollments')
+    .select('id', { count: 'exact', head: true })
+    .eq('school_id', school_id)
+    .eq('class_id', class_id)
+    .in('status', ['enrolled', 'active']);
+
+  if ((count ?? 0) > capacity.data) {
+    redirect('/school/academics/classes?school=' + encodeURIComponent(school_id) + '&error=CAPACITY_BELOW_ENROLLMENT');
+  }
+
   const { error } = await db
     .from('classes')
     .update({ capacity: capacity.data, max_students: capacity.data })
