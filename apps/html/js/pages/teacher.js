@@ -15,7 +15,7 @@ import { describeGradeRow, gradePayload, insertGradeEntry, loadGradeEntries, rer
 import { canOpenTeacherSpace } from '../permissions.js';
 import { loadClassesByIds, loadStudentsForClasses, loadTeacherAssignments, pickSchoolId } from '../scope.js';
 import { createPanel, el, renderAppShell } from '../layout.js';
-import { loadSchoolRows, missingTableLabel, rereadSchoolRow, updateSchoolRow } from '../live-table.js';
+import { asLiveUuid, insertSchoolRow, loadSchoolRows, missingTableLabel, rereadSchoolRow, updateSchoolRow } from '../live-table.js';
 import { denyFamilyRole, studentsTable } from './family-guard.js';
 
 bootProtectedPage({
@@ -182,6 +182,110 @@ bootProtectedPage({
       await reloadHomework();
     });
     body.append(createPanel([homeworkForm]));
+
+    const publishBox = el('div', { className: 'stack' });
+    const publishResult = el('div', { className: 'stack', id: 'teacher-homework-publish-result' });
+    body.append(publishBox, publishResult);
+    async function reloadTeacherAssignments() {
+      publishBox.replaceChildren();
+      const listed = await loadSchoolRows(client, 'homework_assignments', 'id, title, class_id, is_published, teacher_user_id', schoolId, 'created_at');
+      if (listed.missing) {
+        publishBox.append(createPanel([
+          el('p', { className: 'status status-warn', text: missingTableLabel('homework_assignments') }),
+        ]));
+        return;
+      }
+      if (listed.error) {
+        publishBox.append(createPanel([
+          el('p', { className: 'status status-error', text: `Erreur réelle de lecture homework_assignments : ${describeError(listed.error)}` }),
+        ]));
+        return;
+      }
+      const rows = (listed.data ?? []).filter((row) => row.teacher_user_id === view.user.id);
+      publishBox.append(createPanel([
+        el('h2', { text: 'Devoirs publiés par cette session' }),
+        el('p', { text: `${rows.length} ligne(s) relue(s) depuis homework_assignments.` }),
+        rows.length
+          ? el('ul', { className: 'plain' }, rows.map((row) =>
+              el('li', { text: `${row.title} · publié ${row.is_published ? 'oui' : 'non'} · id ${row.id}` }),
+            ))
+          : el('p', { className: 'status status-info', text: 'La requête a réussi et n’a retourné aucun devoir de cette session.' }),
+      ]));
+    }
+    await reloadTeacherAssignments();
+    const assignedClassIds = (assignments.classIds || []).map(asLiveUuid).filter(Boolean);
+    const subjects = await client.from('subjects').select('id, name, code').eq('school_id', schoolId).order('name');
+    if (subjects.error) {
+      body.append(createPanel([
+        el('p', { className: 'status status-error', text: `Erreur réelle de lecture subjects : ${describeError(subjects.error)}` }),
+      ]));
+    } else if (!assignedClassIds.length || !(subjects.data ?? []).length) {
+      body.append(createPanel([
+        el('p', { className: 'status status-warn', text: 'Classe affectée ou matière absente. L’écriture homework_assignments enseignant n’est pas tentée.' }),
+      ]));
+    } else {
+      const publishForm = el('form', { className: 'form-grid', id: 'teacher-homework-publish-form' }, [
+        el('h2', { text: 'Publier un devoir' }),
+        el('select', { name: 'class_id', required: 'required' }, assignedClassIds.map((id) =>
+          el('option', { value: id, text: id }),
+        )),
+        el('select', { name: 'subject_id', required: 'required' }, (subjects.data ?? []).map((row) =>
+          el('option', { value: row.id, text: `${row.name} · ${row.code || ''}` }),
+        )),
+        el('input', { name: 'title', type: 'text', required: 'required', placeholder: 'Titre' }),
+        el('input', { name: 'instructions', type: 'text', required: 'required', placeholder: 'Consigne' }),
+        el('input', { name: 'due_at', type: 'datetime-local', required: 'required' }),
+        el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer le devoir enseignant' }),
+      ]);
+      publishForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        publishResult.replaceChildren();
+        const data = new FormData(publishForm);
+        const classId = asLiveUuid(data.get('class_id'));
+        const subjectId = asLiveUuid(data.get('subject_id'));
+        if (!classId || !subjectId) {
+          publishResult.append(createPanel([
+            el('p', { className: 'status status-error', text: 'Classe ou matière sans uuid. L’écriture homework_assignments n’est pas tentée.' }),
+          ]));
+          return;
+        }
+        const due = String(data.get('due_at') || '');
+        const inserted = await insertSchoolRow(client, 'homework_assignments', {
+          school_id: schoolId,
+          class_id: classId,
+          subject_id: subjectId,
+          teacher_user_id: view.user.id,
+          title: String(data.get('title') || '').trim(),
+          instructions: String(data.get('instructions') || '').trim(),
+          due_at: due ? new Date(due).toISOString() : null,
+          is_published: true,
+        }, 'id, title, is_published');
+        if (inserted.missing) {
+          publishResult.append(createPanel([
+            el('p', { className: 'status status-warn', text: missingTableLabel('homework_assignments') }),
+          ]));
+          return;
+        }
+        if (inserted.error || !inserted.data?.id) {
+          publishResult.append(createPanel([
+            el('p', { className: 'status status-error', id: 'teacher-homework-publish-error', text: `Erreur réelle d’écriture homework_assignments : ${describeError(inserted.error)}` }),
+          ]));
+          return;
+        }
+        const reread = await rereadSchoolRow(client, 'homework_assignments', 'id, title, is_published, teacher_user_id', inserted.data.id);
+        if (reread.error || !reread.data) {
+          publishResult.append(createPanel([
+            el('p', { className: 'status status-error', text: reread.error ? `Relecture homework_assignments refusée : ${describeError(reread.error)}` : 'La relecture n’a retourné aucune ligne. Aucun succès n’est simulé.' }),
+          ]));
+          return;
+        }
+        publishResult.append(createPanel([
+          el('p', { className: 'status status-ok', id: 'teacher-homework-publish-banner', text: `Devoir enseignant relu en base : ${reread.data.title} · id ${reread.data.id}` }),
+        ]));
+        await reloadTeacherAssignments();
+      });
+      body.append(createPanel([publishForm]));
+    }
 
     const evalBox = el('div', { className: 'stack' });
     const evalResult = el('div', { className: 'stack' });

@@ -95,3 +95,13 @@ export async function updateSchoolRow(client, table, id, patch, columns) {
 export function describeLiveError(error) {
   return describeError(error);
 }
+
+const LIVE_UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+
+/** Refuse null, "null" et toute valeur qui n’est pas un uuid. Aucune requête uuid n’est envoyée sinon. */
+export function asLiveUuid(value) {
+  if (value == null) return null;
+  const text = String(value).trim();
+  if (!text || text.toLowerCase() === 'null' || text.toLowerCase() === 'undefined') return null;
+  return LIVE_UUID.test(text) ? text : null;
+}

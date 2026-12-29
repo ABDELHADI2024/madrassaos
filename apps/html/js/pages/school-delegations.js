@@ -89,7 +89,15 @@ bootProtectedPage({
     body.append(acceptBox);
     const pendingMine = (listedRows || []).filter((row) => row.status === 'pending' && row.delegate_user_id === view.user.id);
     const pendingAny = (listedRows || []).filter((row) => row.status === 'pending');
-    const acceptTarget = pendingMine[0] || pendingAny[0] || null;
+    const acceptChoices = pendingMine.length ? pendingMine : pendingAny;
+    const acceptSelect = acceptChoices.length
+      ? el('select', { id: 'delegation-accept-id', name: 'delegation_id' }, acceptChoices.map((row) =>
+          el('option', {
+            value: row.id,
+            text: `${(row.granted_permissions || []).join(', ') || 'sans permission'} · ${row.reason || ''} · id ${row.id}`,
+          }),
+        ))
+      : null;
     const acceptBtn = el('button', {
       className: 'btn btn-primary',
       type: 'button',
@@ -98,6 +106,8 @@ bootProtectedPage({
     });
     acceptBtn.addEventListener('click', async () => {
       acceptBox.replaceChildren();
+      const selectedId = acceptSelect ? String(acceptSelect.value || '') : '';
+      const acceptTarget = acceptChoices.find((row) => row.id === selectedId) || acceptChoices[0] || null;
       if (!acceptTarget) {
         acceptBox.append(createPanel([
           el('p', { className: 'status status-warn', text: 'Aucune délégation pending visible. L’acceptation n’est pas tentée.' }),
@@ -147,8 +157,9 @@ bootProtectedPage({
     body.append(createPanel([
       el('p', {
         className: 'muted',
-        text: 'L’acceptation n’est tentée que par une mise à jour réelle de delegations.status. Le schéma live utilise active, pas un statut accepted. Un refus RLS est affiché tel quel.',
+        text: 'L’acceptation n’est tentée que par une mise à jour réelle de delegations.status. Le schéma live utilise active, pas un statut accepted. Un refus RLS est affiché tel quel. La permission déléguée n’est pas conférée si le délégataire ne la détient pas déjà.',
       }),
+      ...(acceptSelect ? [el('label', { for: 'delegation-accept-id', text: 'Délégation pending à accepter' }), acceptSelect] : []),
       acceptBtn,
     ]));
     const members = await client

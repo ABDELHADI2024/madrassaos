@@ -92,6 +92,16 @@ bootProtectedPage({
           : []),
         el('span', { text: ' · ' }),
         el('a', { href: './school-tasks.html', text: 'Ouvrir les tâches' }),
+        el('span', { text: ' · ' }),
+        el('a', { href: './school-timetable.html', text: 'Ouvrir les emplois du temps' }),
+        el('span', { text: ' · ' }),
+        el('a', { href: './school-competencies.html', text: 'Ouvrir les compétences' }),
+        el('span', { text: ' · ' }),
+        el('a', { href: './school-discipline.html', text: 'Ouvrir la discipline' }),
+        el('span', { text: ' · ' }),
+        el('a', { href: './school-messages.html', text: 'Ouvrir la messagerie' }),
+        el('span', { text: ' · ' }),
+        el('a', { href: './school-notifications.html', text: 'Ouvrir les notifications' }),
       ]),
     ]));
     body.append(membershipPanel(view));

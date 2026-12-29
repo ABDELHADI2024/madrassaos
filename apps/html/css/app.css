@@ -86,7 +86,8 @@ input[type="email"], input[type="password"], input[type="text"], input[type="dat
 .status-ok { background: #dcfce7; color: var(--ok); }
 
 table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; }
-th, td { text-align: left; padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--line); }
+th, td { text-align: left; padding: 0.45rem 0.4rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; word-break: break-word; }
+.panel, .app-main { overflow-x: auto; }
 .muted { color: var(--muted); }
 .stack { display: grid; gap: 0.6rem; }
 ul.plain { padding-left: 1.1rem; }

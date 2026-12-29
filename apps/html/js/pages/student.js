@@ -5,7 +5,7 @@ import { canOpenStudentSpace } from '../permissions.js';
 import { loadOwnStudentRecords, pickSchoolId } from '../scope.js';
 import { createPanel, el, renderAppShell } from '../layout.js';
 import { denyFamilyRole } from './family-guard.js';
-import { insertSchoolRow, loadSchoolRows, missingTableLabel, rereadSchoolRow } from '../live-table.js';
+import { asLiveUuid, insertSchoolRow, loadSchoolRows, missingTableLabel, rereadSchoolRow } from '../live-table.js';
 import { renderFamilyBulletins, renderFamilyFinance } from './school-space.js';
 
 bootProtectedPage({
@@ -206,21 +206,55 @@ bootProtectedPage({
       return submissionRows;
     }
     await reloadHomework();
-    const assignments = await client.from('homework_assignments').select('id, title, class_id, is_published').eq('school_id', schoolId).eq('class_id', own.class_id).eq('is_published', true);
+    let classId = asLiveUuid(own.class_id);
+    if (!classId) {
+      const enrollment = await client
+        .from('enrollments')
+        .select('id, class_id, status')
+        .eq('school_id', schoolId)
+        .eq('student_id', own.id)
+        .order('id', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (enrollment.error) {
+        body.append(createPanel([
+          el('p', { className: 'status status-error', text: `Erreur réelle de lecture enrollments : ${describeError(enrollment.error)}` }),
+        ]));
+      } else {
+        classId = asLiveUuid(enrollment.data?.class_id);
+      }
+    }
+    let assignments = { error: null, data: [] };
+    if (!classId) {
+      body.append(createPanel([
+        el('p', { className: 'status status-warn', text: 'Aucune classe uuid relue pour cette fiche. homework_assignments n’est pas interrogée avec un uuid null.' }),
+      ]));
+    } else {
+      assignments = await client.from('homework_assignments').select('id, title, class_id, is_published').eq('school_id', schoolId).eq('class_id', classId).eq('is_published', true);
+    }
     const assignmentRows = assignments.error ? [] : (assignments.data ?? []);
     if (assignments.error) {
       body.append(createPanel([
         el('p', { className: 'status status-error', text: `Erreur réelle de lecture homework_assignments : ${describeError(assignments.error)}` }),
       ]));
+    } else if (!classId) {
+      // déjà affiché : aucune classe uuid, requête non envoyée
     } else if (!assignmentRows.length) {
       body.append(createPanel([
-        el('p', { className: 'status status-warn', text: 'Aucun devoir publié lu pour la classe de cette fiche. Le rendu n’est pas tenté.' }),
+        el('p', { className: 'status status-info', text: `La requête homework_assignments a réussi pour la classe ${classId} et n’a retourné aucun devoir publié.` }),
       ]));
     } else {
+      body.append(createPanel([
+        el('h2', { text: 'Devoirs publiés' }),
+        el('p', { text: `${assignmentRows.length} devoir(s) lu(s) depuis homework_assignments.` }),
+        el('ul', { className: 'plain', id: 'student-homework-assignments' }, assignmentRows.map((row) =>
+          el('li', { text: `${row.title} · classe ${row.class_id} · id ${row.id}` }),
+        )),
+      ]));
       const homeworkForm = el('form', { className: 'form-grid', id: 'student-homework-form' }, [
         el('h2', { text: 'Rendre un devoir' }),
         el('select', { name: 'assignment_id', required: 'required' }, assignmentRows.map((row) =>
-          el('option', { value: row.id, text: row.title }),
+          el('option', { value: row.id, text: `${row.title} · id ${row.id}` }),
         )),
         el('input', { name: 'content', type: 'text', required: 'required', placeholder: 'Rendu texte' }),
         el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer le rendu' }),

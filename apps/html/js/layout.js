@@ -50,6 +50,11 @@ function schoolLinks(view, currentPage) {
     { href: './school-subjects.html', id: 'subjects', text: 'Matières' },
     { href: './school-exams.html', id: 'exams', text: 'Examens' },
     { href: './school-homework.html', id: 'homework', text: 'Devoirs' },
+    { href: './school-timetable.html', id: 'timetable', text: 'Emplois du temps' },
+    { href: './school-competencies.html', id: 'competencies', text: 'Compétences' },
+    { href: './school-discipline.html', id: 'discipline', text: 'Discipline' },
+    { href: './school-messages.html', id: 'messages', text: 'Messagerie' },
+    { href: './school-notifications.html', id: 'notifications', text: 'Notifications' },
     ...(canOpenSchoolRoleSpace(view.snapshot, 'finance')
       ? [{ href: './school-finance.html', id: 'finance', text: 'Finance scolaire' }]
       : []),
