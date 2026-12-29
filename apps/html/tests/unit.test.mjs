@@ -23,8 +23,9 @@ import {
 } from '../js/permissions.js';
 import { uniqueIds } from '../js/scope.js';
 import { DOCUMENTARY_ROLE_CODES, SEEDED_GROUP_ROLE_CODES, SEEDED_SCHOOL_ROLE_CODES } from '../js/roles.js';
-import { landingHrefForSchool, schoolTitleForSnapshot, surveillanceTitle } from '../js/role-spaces.js';
-import { isMissingTableError, missingTableLabel } from '../js/live-table.js';
+import { canOpenSchoolRoleSpace, landingHrefForSchool, schoolRoleSpaceRefusal, schoolTitleForSnapshot, surveillanceTitle } from '../js/role-spaces.js';
+import { isMissingRpcError, isMissingTableError, missingRpcLabel, missingTableLabel } from '../js/live-table.js';
+import { CIRCUIT_CODES, CIRCUITS, classifyCircuitStatus } from '../js/circuits.js';
 import { ATTENDANCE_TABLE } from '../js/attendance.js';
 import { computeSubjectAverage, formatGradeDisplay } from '../js/c05.js';
 import { GRADE_TABLE } from '../js/grades.js';
@@ -214,6 +215,74 @@ describe('cumul de rôles et espaces', () => {
     }), 'Espace surveillant général');
     assert.equal(isMissingTableError({ code: 'PGRST205', message: 'Could not find the table' }), true);
     assert.equal(missingTableLabel('logistics_infirmary'), 'logistics_infirmary : ABSENTE');
+    assert.equal(isMissingRpcError({ code: 'PGRST202', message: 'Could not find the function' }), true);
+    assert.equal(missingRpcLabel('saas_create_school'), 'saas_create_school : ABSENTE');
+  });
+
+  it('ouvre un espace de rôle seulement pour le rôle, la direction, le propriétaire, l’admin ou le super admin', () => {
+    const librarian = {
+      isPlatformAdmin: false,
+      ownsSchool: false,
+      schoolMemberships: [{ schoolId: 's1', roleCode: 'librarian', status: 'active' }],
+      groupMemberships: [],
+    };
+    const nurse = {
+      isPlatformAdmin: false,
+      ownsSchool: false,
+      schoolMemberships: [{ schoolId: 's1', roleCode: 'nurse', status: 'active' }],
+      groupMemberships: [],
+    };
+    const director = {
+      isPlatformAdmin: false,
+      ownsSchool: false,
+      schoolMemberships: [{ schoolId: 's1', roleCode: 'director', status: 'active' }],
+      groupMemberships: [],
+    };
+    const owner = {
+      isPlatformAdmin: false,
+      ownsSchool: true,
+      schoolMemberships: [{ schoolId: 's1', roleCode: 'owner', status: 'active' }],
+      groupMemberships: [],
+    };
+    const admin = {
+      isPlatformAdmin: false,
+      ownsSchool: false,
+      schoolMemberships: [{ schoolId: 's1', roleCode: 'school_admin', status: 'active' }],
+      groupMemberships: [],
+    };
+    const platform = {
+      isPlatformAdmin: true,
+      ownsSchool: false,
+      schoolMemberships: [],
+      groupMemberships: [],
+    };
+    assert.equal(canOpenSchoolRoleSpace(librarian, 'library'), true);
+    assert.equal(canOpenSchoolRoleSpace(nurse, 'library'), false);
+    assert.equal(canOpenSchoolRoleSpace(director, 'library'), true);
+    assert.equal(canOpenSchoolRoleSpace(owner, 'transport'), true);
+    assert.equal(canOpenSchoolRoleSpace(admin, 'canteen'), true);
+    assert.equal(canOpenSchoolRoleSpace(platform, 'hr'), true);
+    assert.equal(canOpenSchoolRoleSpace(nurse, 'finance'), false);
+    assert.match(schoolRoleSpaceRefusal('library'), /Aucune opération n’est tentée/);
+  });
+
+  it('catalogue les 20 circuits sans inventer de statut FONCTIONNEL à la sonde seule', () => {
+    assert.equal(CIRCUIT_CODES.length, 20);
+    assert.deepEqual(CIRCUITS.map((circuit) => circuit.code), [...CIRCUIT_CODES]);
+    const probes = {
+      tables: [{ name: 'admissions', missing: false }],
+      rpcs: [],
+    };
+    assert.equal(classifyCircuitStatus({ probes, write: { attempted: false } }).status, 'PARTIEL');
+    assert.equal(classifyCircuitStatus({ probes, write: { rereadId: 'row-1' } }).status, 'FONCTIONNEL');
+    assert.equal(classifyCircuitStatus({
+      probes: { tables: [{ name: 'library_books', missing: true }], rpcs: [] },
+      write: { attempted: false },
+    }).status, 'ABSENT');
+    assert.equal(classifyCircuitStatus({
+      probes,
+      write: { attempted: true, blocked: true, errorCode: '42501' },
+    }).status, 'BLOQUÉ');
   });
 
   it('place le super admin sur la plateforme via is_platform_admin', () => {
@@ -381,10 +450,36 @@ describe('sources du socle', () => {
     assert.match(readFileSync(join(HTML_ROOT, 'js/live-table.js'), 'utf8'), /ABSENTE/);
     assert.match(nursePage, /missingTableLabel/);
     assert.match(parent, /renderFamilyFinance/);
+    assert.match(parent, /parent_authorizations/);
     assert.match(student, /renderFamilyFinance/);
+    assert.match(student, /student_requests/);
     assert.equal(existsSync(join(HTML_ROOT, 'school-nurse.html')), true);
     assert.equal(existsSync(join(HTML_ROOT, 'school-surveillance.html')), true);
     assert.equal(existsSync(join(HTML_ROOT, 'school-hr.html')), true);
+    const circuits = readFileSync(join(HTML_ROOT, 'js/circuits.js'), 'utf8');
+    const circuitsPage = readFileSync(join(HTML_ROOT, 'js/pages/school-circuits.js'), 'utf8');
+    const spacePage = readFileSync(join(HTML_ROOT, 'js/pages/school-space.js'), 'utf8');
+    const financeRolePage = readFileSync(join(HTML_ROOT, 'js/pages/school-finance.js'), 'utf8');
+    const platformPage = readFileSync(join(HTML_ROOT, 'js/pages/platform.js'), 'utf8');
+    assert.equal(existsSync(join(HTML_ROOT, 'school-circuits.html')), true);
+    assert.match(circuits, /creation_ecole/);
+    assert.match(circuits, /groupe_consolidation/);
+    assert.match(circuitsPage, /probeCircuit/);
+    assert.match(circuitsPage, /sms_create_school_invoice/);
+    assert.match(circuitsPage, /sms_record_school_payment/);
+    assert.match(circuitsPage, /sms_generate_report_card_snapshot/);
+    assert.equal(/sms_publish_report_card_snapshot/.test(circuitsPage), false);
+    assert.match(circuitsPage, /ABSENTE/);
+    assert.match(circuitsPage, /Aucun bulletin certifié/);
+    assert.equal(/saas_invoices|saas_payments/.test(circuitsPage), false);
+    assert.match(spacePage, /canOpenSchoolRoleSpace/);
+    assert.match(spacePage, /onSuccess/);
+    assert.match(financeRolePage, /canOpenSchoolRoleSpace/);
+    assert.match(financeRolePage, /insertPaymentDirect/);
+    assert.match(platformPage, /saas_create_school/);
+    assert.match(platformPage, /p_country_code: 'MA'/);
+    assert.match(readFileSync(join(HTML_ROOT, 'js/live-table.js'), 'utf8'), /select\('id'\)\.limit\(1\)/);
+    assert.equal(/244 sous-modules livrés/.test(circuitsPage), false);
     assert.equal(/244 sous-modules livrés|catalogue 244/.test(nursePage), false);
     assert.equal(formatGradeDisplay({ special_status: 'numeric', score: 0 }), '0');
     assert.equal(formatGradeDisplay({ special_status: 'absent', score: null }), 'absent');

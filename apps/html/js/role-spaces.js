@@ -175,3 +175,24 @@ export function roleSpaceLinks(snapshot) {
   }
   return links;
 }
+
+const SPACE_OVERSIGHT_ROLES = Object.freeze(['director', 'owner', 'school_admin']);
+
+/**
+ * Une page d’espace de rôle s’ouvre seulement si la session a le rôle de cet
+ * espace, ou director / owner / school_admin / super admin.
+ */
+export function canOpenSchoolRoleSpace(snapshot, spaceKey) {
+  if (!snapshot) return false;
+  if (snapshot.isPlatformAdmin) return true;
+  const space = SCHOOL_SPACE_PAGES[spaceKey];
+  if (!space) return false;
+  const codes = activeSchoolRoleCodes(snapshot);
+  if (SPACE_OVERSIGHT_ROLES.some((role) => codes.includes(role))) return true;
+  return space.roles.some((role) => codes.includes(role));
+}
+
+export function schoolRoleSpaceRefusal(spaceKey) {
+  const title = SCHOOL_SPACE_PAGES[spaceKey]?.title || spaceKey;
+  return `Cette session n’a pas le rôle de l’espace « ${title} ». Aucune opération n’est tentée.`;
+}

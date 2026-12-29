@@ -1,6 +1,7 @@
 import { bootProtectedPage } from '../boot.js';
 import { describeError } from '../errors.js';
 import { createPanel, el, renderAppShell } from '../layout.js';
+import { missingRpcLabel, probeRpc } from '../live-table.js';
 
 function tableOrEmpty(el, columns, rows, emptyText) {
   if (!rows.length) {
@@ -32,20 +33,27 @@ bootProtectedPage({
 
     body.append(createPanel([
       el('p', { text: 'Console Super Admin. Les listes viennent uniquement des tables schools, school_groups et saas_* lues sous RLS.' }),
-      el('p', { className: 'muted', text: 'Aucune école, aucun groupe et aucun plan n’est inventé.' }),
+      el('p', { className: 'muted', text: 'Aucune école, aucun groupe et aucun plan n’est inventé. La création d’école passe uniquement par saas_create_school sur la stack locale.' }),
     ]));
 
-    const schools = await client
-      .from('schools')
-      .select('id, code, name, commercial_name, status, is_active, group_id, enabled_modules')
-      .order('code');
-    if (schools.error) {
-      body.append(createPanel([
-        el('p', { className: 'status status-error', text: `Erreur réelle de lecture schools : ${describeError(schools.error)}` }),
-      ]));
-    } else {
+    const schoolsBox = el('div', { className: 'stack' });
+    const createBox = el('div', { className: 'stack' });
+    body.append(schoolsBox, createBox);
+
+    async function reloadSchools() {
+      schoolsBox.replaceChildren();
+      const schools = await client
+        .from('schools')
+        .select('id, code, name, commercial_name, status, is_active, group_id, enabled_modules')
+        .order('code');
+      if (schools.error) {
+        schoolsBox.append(createPanel([
+          el('p', { className: 'status status-error', text: `Erreur réelle de lecture schools : ${describeError(schools.error)}` }),
+        ]));
+        return [];
+      }
       const rows = schools.data ?? [];
-      body.append(createPanel([
+      schoolsBox.append(createPanel([
         el('h2', { text: 'Écoles' }),
         el('p', { text: `${rows.length} école(s) lue(s) depuis schools.` }),
         tableOrEmpty(
@@ -60,6 +68,56 @@ bootProtectedPage({
           'La requête a réussi et n’a retourné aucune école visible pour cette session.',
         ),
       ]));
+      return rows;
+    }
+
+    await reloadSchools();
+
+    const createRpc = await probeRpc(client, 'saas_create_school', { p_name: 'x', p_code: 'x' });
+    if (!createRpc.present) {
+      createBox.append(createPanel([
+        el('p', { className: 'status status-warn', text: missingRpcLabel('saas_create_school') }),
+        el('p', { className: 'muted', text: 'La création d’école n’est pas tentée : la RPC live est absente.' }),
+      ]));
+    } else {
+      const resultBox = el('div', { className: 'stack' });
+      const form = el('form', { className: 'form-grid', id: 'platform-create-school-form' }, [
+        el('h2', { text: 'Créer une école locale' }),
+        el('p', { className: 'muted', text: 'RPC saas_create_school. Un refus est affiché tel quel. Aucune base distante n’est contactée.' }),
+        el('label', { for: 'platform_school_name', text: 'Nom' }),
+        el('input', { id: 'platform_school_name', name: 'name', type: 'text', required: 'required' }),
+        el('label', { for: 'platform_school_code', text: 'Code' }),
+        el('input', { id: 'platform_school_code', name: 'code', type: 'text', required: 'required' }),
+        el('button', { className: 'btn btn-primary', type: 'submit', text: 'Créer l’école' }),
+      ]);
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        resultBox.replaceChildren();
+        const data = new FormData(form);
+        const created = await client.rpc('saas_create_school', {
+          p_name: String(data.get('name') || '').trim(),
+          p_code: String(data.get('code') || '').trim(),
+          p_country_code: 'MA',
+        });
+        if (created.error) {
+          resultBox.append(createPanel([
+            el('p', { className: 'status status-error', text: `Erreur réelle RPC saas_create_school : ${describeError(created.error)}` }),
+          ]));
+          return;
+        }
+        const reread = await client.from('schools').select('id, code, name, status').eq('id', created.data).maybeSingle();
+        if (reread.error || !reread.data) {
+          resultBox.append(createPanel([
+            el('p', { className: 'status status-error', text: reread.error ? `Relecture schools refusée : ${describeError(reread.error)}` : 'La relecture n’a retourné aucune ligne. Aucun succès n’est simulé.' }),
+          ]));
+          return;
+        }
+        resultBox.append(createPanel([
+          el('p', { className: 'status status-ok', text: `École relue en base : ${reread.data.code} · ${reread.data.name} · ${reread.data.status} · id ${reread.data.id}` }),
+        ]));
+        await reloadSchools();
+      });
+      createBox.append(createPanel([form]), resultBox);
     }
 
     const groups = await client

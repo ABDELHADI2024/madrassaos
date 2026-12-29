@@ -8,7 +8,17 @@ import { describeError } from './errors.js';
 export function isMissingTableError(error) {
   if (!error) return false;
   const text = `${error.code || ''} ${error.message || ''} ${error.details || ''} ${error.hint || ''}`;
-  return /42P01|PGRST205|PGRST202|does not exist|Could not find the table|schema cache/i.test(text);
+  return /42P01|PGRST205|PGRST202|does not exist|Could not find the table|Could not find the function|schema cache/i.test(text);
+}
+
+export function isMissingRpcError(error) {
+  if (!error) return false;
+  const text = `${error.code || ''} ${error.message || ''} ${error.details || ''} ${error.hint || ''}`;
+  return /PGRST202|PGRST203|42883|Could not find the function|does not exist/i.test(text);
+}
+
+export function missingRpcLabel(rpc) {
+  return `${rpc} : ABSENTE`;
 }
 
 export function missingTableLabel(table) {
@@ -16,7 +26,8 @@ export function missingTableLabel(table) {
 }
 
 export async function probeTable(client, table, schoolId) {
-  let query = client.from(table).select('id', { count: 'exact', head: true });
+  // head:true masque PGRST205 (HTTP 204, error null). La sonde lit une ligne réelle.
+  let query = client.from(table).select('id').limit(1);
   if (schoolId) query = query.eq('school_id', schoolId);
   const result = await query;
   if (result.error && isMissingTableError(result.error)) {
@@ -45,6 +56,14 @@ export async function insertSchoolRow(client, table, payload, columns) {
     return { missing: true, error: inserted.error, data: null };
   }
   return { missing: false, error: inserted.error || null, data: inserted.data ?? null };
+}
+
+export async function probeRpc(client, rpc, args = {}) {
+  const result = await client.rpc(rpc, args);
+  if (result.error && isMissingRpcError(result.error)) {
+    return { present: false, error: result.error, data: null };
+  }
+  return { present: true, error: result.error || null, data: result.data ?? null };
 }
 
 export async function rereadSchoolRow(client, table, columns, id) {

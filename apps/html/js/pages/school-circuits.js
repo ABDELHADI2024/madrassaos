@@ -1,0 +1,1001 @@
+import { bootProtectedPage } from '../boot.js';
+import {
+  CIRCUITS,
+  classifyCircuitStatus,
+  probeCircuit,
+} from '../circuits.js';
+import { describeError } from '../errors.js';
+import { canListSchoolLife } from '../permissions.js';
+import { pickSchoolId } from '../scope.js';
+import { createPanel, el, renderAppShell } from '../layout.js';
+import {
+  insertSchoolRow,
+  loadSchoolRows,
+  missingRpcLabel,
+  missingTableLabel,
+  rereadSchoolRow,
+} from '../live-table.js';
+import {
+  createSchoolInvoice,
+  insertInvoiceDirect,
+  insertPaymentDirect,
+  invoiceRpcPayload,
+  paymentRpcPayload,
+  recordSchoolPayment,
+  rereadSchoolInvoice,
+  rereadSchoolPayment,
+} from '../school-finance.js';
+import { attendancePayload, insertAttendanceRecord, rereadAttendanceRecord } from '../attendance.js';
+import { evaluationPayload, insertEvaluation, rereadEvaluation } from '../evaluations.js';
+import { gradePayload, insertGradeEntry, rereadGradeEntry } from '../grades.js';
+
+function simpleTable(headers, rows, cells) {
+  return el('table', {}, [
+    el('thead', {}, [el('tr', {}, headers.map((text) => el('th', { text })))]),
+    el('tbody', {}, rows.map((row) =>
+      el('tr', {}, cells(row).map((text) => el('td', { text: text == null ? '' : String(text) }))),
+    )),
+  ]);
+}
+
+function todayIso() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function optionNodes(rows, label) {
+  return (rows || []).map((row) => el('option', { value: row.id, text: label(row) }));
+}
+
+async function loadContext(client, schoolId) {
+  const [years, students, classes, subjects, evaluations] = await Promise.all([
+    client.from('academic_years').select('id, name').eq('school_id', schoolId).order('name'),
+    client.from('students').select('id, first_name, last_name, matricule, class_id, user_id, parent_user_id').eq('school_id', schoolId).order('last_name'),
+    client.from('classes').select('id, name, academic_year_id').eq('school_id', schoolId).order('name'),
+    client.from('subjects').select('id, name, code').eq('school_id', schoolId).order('name'),
+    client.from('evaluations').select('id, title, class_id, status').eq('school_id', schoolId).order('evaluation_date'),
+  ]);
+  return { years, students, classes, subjects, evaluations };
+}
+
+function statusClass(status) {
+  if (status === 'FONCTIONNEL') return 'status status-ok';
+  if (status === 'BLOQUÉ') return 'status status-error';
+  if (status === 'ABSENT') return 'status status-warn';
+  return 'status status-info';
+}
+
+async function renderProbe(panel, probes) {
+  const items = [];
+  for (const row of probes.tables) {
+    items.push(el('li', { text: row.missing ? missingTableLabel(row.name) : `${row.name} : présente${row.error ? ` · lecture ${row.errorCode}` : ''}` }));
+  }
+  for (const row of probes.rpcs) {
+    items.push(el('li', { text: row.missing ? missingRpcLabel(row.name) : `${row.name} : présente${row.error ? ` · sonde ${row.errorCode}` : ''}` }));
+  }
+  panel.append(el('ul', { className: 'plain' }, items));
+}
+
+async function renderListedTable(body, client, schoolId, table, columns, headers, cells) {
+  const listed = await loadSchoolRows(client, table, columns, schoolId, 'id');
+  if (listed.missing) {
+    body.append(el('p', { className: 'status status-warn', text: missingTableLabel(table) }));
+    return [];
+  }
+  if (listed.error) {
+    body.append(el('p', { className: 'status status-error', text: `Erreur réelle de lecture ${table} : ${describeError(listed.error)}` }));
+    return [];
+  }
+  const rows = listed.data ?? [];
+  body.append(el('p', { text: `${rows.length} ligne(s) lue(s) depuis ${table}.` }));
+  if (rows.length) body.append(simpleTable(headers, rows, cells));
+  else body.append(el('p', { className: 'status status-info', text: 'La requête a réussi et n’a retourné aucune ligne visible.' }));
+  return rows;
+}
+
+function writeOutcome(error, rereadId) {
+  if (rereadId) return { attempted: true, rereadId, blocked: false };
+  const code = error?.code || error?.message || null;
+  return { attempted: true, rereadId: null, blocked: Boolean(error), error, errorCode: code };
+}
+
+async function insertAndReread(client, table, payload, columns) {
+  const inserted = await insertSchoolRow(client, table, payload, columns);
+  if (inserted.missing) return { missing: true, error: inserted.error, data: null };
+  if (inserted.error) return { missing: false, error: inserted.error, data: null };
+  if (!inserted.data?.id) return { missing: false, error: { message: 'insert sans ligne' }, data: null };
+  const reread = await rereadSchoolRow(client, table, columns, inserted.data.id);
+  if (reread.error || !reread.data) {
+    return { missing: false, error: reread.error || { message: 'relecture vide' }, data: null };
+  }
+  return { missing: false, error: null, data: reread.data };
+}
+
+function bindWrite(form, resultBox, runner) {
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    resultBox.replaceChildren();
+    await runner(new FormData(form), resultBox);
+  });
+}
+
+bootProtectedPage({
+  space: 'school',
+  async onReady({ client, view, root }) {
+    const body = el('div', { className: 'stack' });
+    renderAppShell({
+      root,
+      view,
+      currentSpace: 'school',
+      client,
+      title: 'Circuits métier',
+      body,
+      currentPage: 'circuits',
+    });
+
+    if (!canListSchoolLife(view.snapshot)) {
+      body.append(createPanel([
+        el('p', { className: 'status status-warn', text: 'Cette session n’a pas d’espace établissement. Aucun circuit n’est interrogé.' }),
+      ]));
+      return;
+    }
+
+    const schoolId = pickSchoolId(view);
+    if (!schoolId && !view.snapshot.isPlatformAdmin) {
+      body.append(createPanel([
+        el('p', { className: 'status status-warn', text: 'Aucun identifiant d’établissement n’a pu être lu. Les circuits école ne sont pas interrogés.' }),
+      ]));
+      return;
+    }
+
+    body.append(createPanel([
+      el('p', { text: 'Vingt circuits métier. Chaque table et chaque RPC est sondée en live. Table ou RPC absente : ABSENTE. Un circuit n’est FONCTIONNEL qu’après une écriture réelle relue en base. Aucun bulletin certifié n’est produit. Finance scolaire distincte de saas_*.' }),
+      el('p', { className: 'muted', text: 'Les 244 sous-modules ne sont pas livrés par cet écran.' }),
+    ]));
+
+    const groupId = (view.snapshot.groupMemberships || [])[0]?.group_id
+      || (view.snapshot.groups || [])[0]?.id
+      || null;
+    const context = schoolId ? await loadContext(client, schoolId) : null;
+    const yearRows = context?.years?.error ? [] : (context?.years?.data ?? []);
+    const studentRows = context?.students?.error ? [] : (context?.students?.data ?? []);
+    const classRows = context?.classes?.error ? [] : (context?.classes?.data ?? []);
+    const subjectRows = context?.subjects?.error ? [] : (context?.subjects?.data ?? []);
+    const evaluationRows = context?.evaluations?.error ? [] : (context?.evaluations?.data ?? []);
+
+    for (const circuit of CIRCUITS) {
+      const panel = createPanel([]);
+      panel.id = `circuit-${circuit.code}`;
+      panel.append(el('h2', { text: `${circuit.code} · ${circuit.label}` }));
+      const statusNode = el('p', { className: 'status status-info', id: `circuit-status-${circuit.code}`, text: 'Sonde en cours…' });
+      panel.append(statusNode);
+      body.append(panel);
+
+      const probes = await probeCircuit(client, circuit, { schoolId, groupId });
+      await renderProbe(panel, probes);
+
+      const listBox = el('div', { className: 'stack' });
+      const resultBox = el('div', { className: 'stack' });
+      panel.append(listBox, resultBox);
+
+      let write = { attempted: false };
+      const applyStatus = () => {
+        const classified = classifyCircuitStatus({ probes, write });
+        statusNode.className = statusClass(classified.status);
+        statusNode.textContent = `${classified.status} · ${classified.proof}`;
+        statusNode.dataset.status = classified.status;
+        statusNode.dataset.proof = classified.proof;
+      };
+
+      async function reloadCircuitLists() {
+        listBox.replaceChildren();
+        if (!schoolId) return;
+        if (circuit.code === 'admission') {
+          await renderListedTable(listBox, client, schoolId, 'admissions', 'id, candidate_last_name, candidate_first_name, desired_level, stage', ['Candidat', 'Niveau', 'Étape'], (row) => [`${row.candidate_last_name} ${row.candidate_first_name}`, row.desired_level, row.stage]);
+        } else if (circuit.code === 'pedagogie') {
+          await renderListedTable(listBox, client, schoolId, 'classes', 'id, name, academic_year_id', ['Classe', 'Année'], (row) => [row.name, row.academic_year_id]);
+          await renderListedTable(listBox, client, schoolId, 'evaluations', 'id, title, status', ['Titre', 'Statut'], (row) => [row.title, row.status]);
+        } else if (circuit.code === 'planning') {
+          await renderListedTable(listBox, client, schoolId, 'timetable_slots', 'id, class_id, day_of_week, start_time, end_time', ['Classe', 'Jour', 'Début', 'Fin'], (row) => [row.class_id, row.day_of_week, row.start_time, row.end_time]);
+        } else if (circuit.code === 'ressources') {
+          await renderListedTable(listBox, client, schoolId, 'school_documents', 'id, file_name, mime_type, storage_path', ['Fichier', 'Type', 'Chemin'], (row) => [row.file_name, row.mime_type, row.storage_path]);
+        } else if (circuit.code === 'devoir') {
+          await renderListedTable(listBox, client, schoolId, 'homework_assignments', 'id, title, class_id, due_at', ['Titre', 'Classe', 'Échéance'], (row) => [row.title, row.class_id, row.due_at]);
+        } else if (circuit.code === 'notes') {
+          await renderListedTable(listBox, client, schoolId, 'grade_entries', 'id, evaluation_id, student_id, special_status, score', ['Évaluation', 'Élève', 'Statut', 'Note'], (row) => [row.evaluation_id, row.student_id, row.special_status, row.score]);
+        } else if (circuit.code === 'bulletins') {
+          await renderListedTable(listBox, client, schoolId, 'report_card_snapshots', 'id, student_id, term, version, general_average, is_published_to_family', ['Élève', 'Période', 'Version', 'Moyenne', 'Publié famille'], (row) => [row.student_id, row.term, row.version, row.general_average, row.is_published_to_family]);
+        } else if (circuit.code === 'absences') {
+          await renderListedTable(listBox, client, schoolId, 'attendance_records', 'id, student_id, attendance_date, status', ['Élève', 'Date', 'Statut'], (row) => [row.student_id, row.attendance_date, row.status]);
+        } else if (circuit.code === 'discipline') {
+          await renderListedTable(listBox, client, schoolId, 'discipline_events', 'id, student_id, event_type, severity, description', ['Élève', 'Type', 'Gravité', 'Description'], (row) => [row.student_id, row.event_type, row.severity, row.description]);
+        } else if (circuit.code === 'facturation') {
+          await renderListedTable(listBox, client, schoolId, 'school_invoices', 'id, invoice_number, status, total_cents, paid_cents', ['Numéro', 'Statut', 'Total', 'Payé'], (row) => [row.invoice_number, row.status, row.total_cents, row.paid_cents]);
+          await renderListedTable(listBox, client, schoolId, 'school_payments', 'id, invoice_id, amount_cents, method, status', ['Facture', 'Montant', 'Méthode', 'Statut'], (row) => [row.invoice_id, row.amount_cents, row.method, row.status]);
+        } else if (circuit.code === 'depenses') {
+          await renderListedTable(listBox, client, schoolId, 'school_expenses', 'id, category, label, amount_cents, status', ['Catégorie', 'Libellé', 'Montant', 'Statut'], (row) => [row.category, row.label, row.amount_cents, row.status]);
+        } else if (circuit.code === 'documents') {
+          await renderListedTable(listBox, client, schoolId, 'student_requests', 'id, student_id, request_type, subject, status', ['Élève', 'Type', 'Sujet', 'Statut'], (row) => [row.student_id, row.request_type, row.subject, row.status]);
+        } else if (circuit.code === 'autorisations_parentales') {
+          await renderListedTable(listBox, client, schoolId, 'parent_authorizations', 'id, student_id, authorization_type, title, status', ['Élève', 'Type', 'Titre', 'Statut'], (row) => [row.student_id, row.authorization_type, row.title, row.status]);
+        } else if (circuit.code === 'rh_conges') {
+          await renderListedTable(listBox, client, schoolId, 'hr_leaves', 'id, employee_id, starts_on, ends_on, status', ['Employé', 'Début', 'Fin', 'Statut'], (row) => [row.employee_id, row.starts_on, row.ends_on, row.status]);
+          await renderListedTable(listBox, client, schoolId, 'hr_employees', 'id, employee_code, full_name', ['Code', 'Nom'], (row) => [row.employee_code, row.full_name]);
+        } else if (circuit.code === 'transport') {
+          await renderListedTable(listBox, client, schoolId, 'transport_routes', 'id, code, label, capacity', ['Code', 'Libellé', 'Capacité'], (row) => [row.code, row.label, row.capacity]);
+        } else if (circuit.code === 'cantine') {
+          await renderListedTable(listBox, client, schoolId, 'canteen_menus', 'id, menu_date, title', ['Date', 'Titre'], (row) => [row.menu_date, row.title]);
+        } else if (circuit.code === 'bibliotheque') {
+          await renderListedTable(listBox, client, schoolId, 'library_books', 'id, title, author, copies_available', ['Titre', 'Auteur', 'Dispo'], (row) => [row.title, row.author, row.copies_available]);
+          await renderListedTable(listBox, client, schoolId, 'library_loans', 'id, book_id, due_date, returned_at', ['Livre', 'Échéance', 'Retour'], (row) => [row.book_id, row.due_date, row.returned_at]);
+        } else if (circuit.code === 'sante') {
+          await renderListedTable(listBox, client, schoolId, 'logistics_infirmary', 'id, visit_date, reason, status', ['Date', 'Motif', 'Statut'], (row) => [row.visit_date, row.reason, row.status]);
+        }
+      }
+
+      await reloadCircuitLists();
+
+      const missingPrimary = probes.tables[0]?.missing;
+      if (circuit.code === 'creation_ecole') {
+        panel.append(el('p', { className: 'muted', text: 'Création école : opération locale saas_create_school réservée au super admin. Aucune base distante n’est contactée.' }));
+        if (!view.snapshot.isPlatformAdmin) {
+          write = { attempted: true, blocked: true, errorCode: 'FORBIDDEN_PLATFORM_ADMIN_REQUIRED' };
+          panel.append(el('p', { className: 'status status-warn', text: 'Cette session n’est pas super admin. La création d’école n’est pas tentée.' }));
+        } else if (probes.rpcs.find((row) => row.name === 'saas_create_school')?.missing) {
+          panel.append(el('p', { className: 'status status-warn', text: missingRpcLabel('saas_create_school') }));
+        } else {
+          const form = el('form', { className: 'form-grid', id: 'circuit-create-school-form' }, [
+            el('label', { for: 'circuit_school_name', text: 'Nom' }),
+            el('input', { id: 'circuit_school_name', name: 'name', type: 'text', required: 'required' }),
+            el('label', { for: 'circuit_school_code', text: 'Code' }),
+            el('input', { id: 'circuit_school_code', name: 'code', type: 'text', required: 'required' }),
+            el('button', { className: 'btn btn-primary', type: 'submit', text: 'Créer l’école locale' }),
+          ]);
+          bindWrite(form, resultBox, async (data) => {
+            const created = await client.rpc('saas_create_school', {
+              p_name: String(data.get('name') || '').trim(),
+              p_code: String(data.get('code') || '').trim(),
+              p_country_code: 'MA',
+            });
+            if (created.error) {
+              write = writeOutcome(created.error, null);
+              resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle RPC saas_create_school : ${describeError(created.error)}` }));
+              applyStatus();
+              return;
+            }
+            const reread = await client.from('schools').select('id, code, name, status').eq('id', created.data).maybeSingle();
+            if (reread.error || !reread.data) {
+              write = writeOutcome(reread.error || { message: 'relecture vide' }, null);
+              resultBox.append(el('p', { className: 'status status-error', text: reread.error ? `Relecture schools refusée : ${describeError(reread.error)}` : 'La relecture n’a retourné aucune ligne. Aucun succès n’est simulé.' }));
+              applyStatus();
+              return;
+            }
+            write = writeOutcome(null, reread.data.id);
+            resultBox.append(el('p', { className: 'status status-ok', text: `École relue en base : ${reread.data.code} · ${reread.data.name} · ${reread.data.status} · id ${reread.data.id}` }));
+            applyStatus();
+          });
+          panel.append(form);
+        }
+      } else if (circuit.code === 'groupe_consolidation') {
+        panel.append(el('p', { className: 'muted', text: 'Consolidation : lecture get_group_consolidated_kpis. Aucune écriture de consolidation n’est inventée. Un compte groupe lit aussi group.html.' }));
+        if (probes.rpcs[0]?.missing) {
+          panel.append(el('p', { className: 'status status-warn', text: missingRpcLabel('get_group_consolidated_kpis') }));
+        } else if (!groupId) {
+          panel.append(el('p', { className: 'status status-warn', text: 'Aucun groupe lu pour cette session. La RPC n’est pas appelée avec un identifiant inventé au-delà de la sonde.' }));
+        } else {
+          const kpis = await client.rpc('get_group_consolidated_kpis', { p_group_id: groupId });
+          if (kpis.error) {
+            write = writeOutcome(kpis.error, null);
+            panel.append(el('p', { className: 'status status-error', text: `Erreur réelle RPC get_group_consolidated_kpis : ${describeError(kpis.error)}` }));
+          } else {
+            const rows = kpis.data ?? [];
+            panel.append(el('p', { text: `${rows.length} école(s) lue(s) depuis get_group_consolidated_kpis.` }));
+            if (rows.length) {
+              panel.append(simpleTable(['Code', 'Nom', 'Statut', 'Élèves'], rows, (row) => [row.school_code, row.school_name, row.school_status, row.student_count]));
+            }
+          }
+        }
+      } else if (circuit.code === 'bulletins') {
+        panel.append(el('p', { className: 'muted', text: 'Bulletins : lecture report_card_snapshots si la table existe. Génération via sms_generate_report_card_snapshot seulement. Aucun bulletin certifié n’est produit. La publication famille n’est pas déclenchée ici.' }));
+        if (missingPrimary) {
+          panel.append(el('p', { className: 'status status-warn', text: missingTableLabel('report_card_snapshots') }));
+        } else if (schoolId && !probes.rpcs.find((row) => row.name === 'sms_generate_report_card_snapshot')?.missing) {
+          const form = el('form', { className: 'form-grid', id: 'circuit-bulletins-form' }, [
+            el('h3', { text: 'Générer un cliché non publié' }),
+            el('select', { name: 'class_id', required: 'required' }, optionNodes(classRows, (row) => row.name)),
+            el('select', { name: 'student_id', required: 'required' }, optionNodes(studentRows, (row) => `${row.first_name} ${row.last_name}`)),
+            el('input', { name: 'term', type: 'text', required: 'required', value: 'T1' }),
+            el('button', { className: 'btn btn-primary', type: 'submit', text: 'Générer le cliché' }),
+          ]);
+          bindWrite(form, resultBox, async (data) => {
+            const studentId = String(data.get('student_id') || '');
+            const student = studentRows.find((row) => row.id === studentId);
+            const classId = student?.class_id || String(data.get('class_id') || '');
+            const selected = classRows.find((row) => row.id === classId);
+            const generated = await client.rpc('sms_generate_report_card_snapshot', {
+              p_school_id: schoolId,
+              p_academic_year_id: selected?.academic_year_id || yearRows[0]?.id,
+              p_student_id: studentId,
+              p_class_id: classId,
+              p_term: String(data.get('term') || 'T1').trim(),
+              p_general_average: 0,
+              p_class_rank: 1,
+              p_total_students: Math.max(studentRows.length, 1),
+              p_payload: { certified: false, source: 'html-circuits' },
+              p_payload_hash: `html-circuits-${Date.now()}`,
+              p_actor: view.user.id,
+            });
+            if (generated.error) {
+              write = writeOutcome(generated.error, null);
+              resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle RPC sms_generate_report_card_snapshot : ${describeError(generated.error)}` }));
+              applyStatus();
+              return;
+            }
+            const listed = await client
+              .from('report_card_snapshots')
+              .select('id, student_id, term, version, general_average, is_published_to_family')
+              .eq('school_id', schoolId)
+              .eq('student_id', String(data.get('student_id') || ''))
+              .order('version', { ascending: false })
+              .limit(1)
+              .maybeSingle();
+            if (listed.error || !listed.data) {
+              write = writeOutcome(listed.error || { message: 'relecture vide' }, null);
+              resultBox.append(el('p', { className: 'status status-error', text: listed.error ? `Relecture report_card_snapshots refusée : ${describeError(listed.error)}` : 'La relecture n’a retourné aucune ligne. Aucun succès n’est simulé.' }));
+            } else if (listed.data.is_published_to_family) {
+              write = writeOutcome({ code: 'PUBLISHED_UNEXPECTED', message: 'cliché publié' }, null);
+              resultBox.append(el('p', { className: 'status status-error', text: 'Le cliché relu est publié à la famille. Aucun bulletin certifié n’est accepté dans ce lot.' }));
+            } else {
+              write = writeOutcome(null, listed.data.id);
+              resultBox.append(el('p', { className: 'status status-ok', text: `Cliché relu en base : période ${listed.data.term} · version ${listed.data.version} · moyenne ${listed.data.general_average} · publié famille non · id ${listed.data.id}` }));
+              await reloadCircuitLists();
+            }
+            applyStatus();
+          });
+          panel.append(form);
+        } else if (probes.rpcs.find((row) => row.name === 'sms_generate_report_card_snapshot')?.missing) {
+          panel.append(el('p', { className: 'status status-warn', text: missingRpcLabel('sms_generate_report_card_snapshot') }));
+        }
+      } else if (missingPrimary) {
+        panel.append(el('p', { className: 'status status-warn', text: missingTableLabel(circuit.tables[0]) }));
+        panel.append(el('p', { className: 'muted', text: 'L’écriture n’est pas tentée : la table live est absente.' }));
+      } else if (circuit.code === 'admission' && schoolId) {
+        const form = el('form', { className: 'form-grid', id: 'circuit-admission-form' }, [
+          el('h3', { text: 'Candidature' }),
+          el('input', { id: 'circuit_adm_last', name: 'candidate_last_name', type: 'text', required: 'required', placeholder: 'Nom' }),
+          el('input', { id: 'circuit_adm_first', name: 'candidate_first_name', type: 'text', required: 'required', placeholder: 'Prénom' }),
+          el('input', { id: 'circuit_adm_level', name: 'desired_level', type: 'text', required: 'required', placeholder: 'Niveau' }),
+          el('input', { id: 'circuit_adm_guardian', name: 'guardian_name', type: 'text', required: 'required', placeholder: 'Tuteur' }),
+          el('input', { id: 'circuit_adm_phone', name: 'guardian_phone', type: 'text', required: 'required', placeholder: 'Téléphone' }),
+          el('select', { id: 'circuit_adm_year', name: 'target_academic_year_id', required: 'required' }, optionNodes(yearRows, (row) => row.name)),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer la candidature' }),
+        ]);
+        bindWrite(form, resultBox, async (data) => {
+          const result = await insertAndReread(client, 'admissions', {
+            school_id: schoolId,
+            target_academic_year_id: String(data.get('target_academic_year_id') || ''),
+            candidate_first_name: String(data.get('candidate_first_name') || '').trim(),
+            candidate_last_name: String(data.get('candidate_last_name') || '').trim(),
+            desired_level: String(data.get('desired_level') || '').trim(),
+            guardian_name: String(data.get('guardian_name') || '').trim(),
+            guardian_phone: String(data.get('guardian_phone') || '').trim(),
+            stage: 'submitted',
+          }, 'id, candidate_last_name, candidate_first_name, stage');
+          if (result.error || !result.data) {
+            write = writeOutcome(result.error, null);
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture admissions : ${describeError(result.error)}` }));
+          } else {
+            write = writeOutcome(null, result.data.id);
+            resultBox.append(el('p', { className: 'status status-ok', text: `Ligne relue en base : ${result.data.candidate_last_name} ${result.data.candidate_first_name} · ${result.data.stage} · id ${result.data.id}` }));
+            await reloadCircuitLists();
+          }
+          applyStatus();
+        });
+        panel.append(form);
+      } else if (circuit.code === 'pedagogie' && schoolId) {
+        const form = el('form', { className: 'form-grid', id: 'circuit-pedagogie-form' }, [
+          el('h3', { text: 'Créer une classe' }),
+          el('select', { name: 'academic_year_id', required: 'required' }, optionNodes(yearRows, (row) => row.name)),
+          el('input', { name: 'name', type: 'text', required: 'required', placeholder: 'Nom de classe' }),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer la classe' }),
+        ]);
+        bindWrite(form, resultBox, async (data) => {
+          const result = await insertAndReread(client, 'classes', {
+            school_id: schoolId,
+            academic_year_id: String(data.get('academic_year_id') || ''),
+            name: String(data.get('name') || '').trim(),
+          }, 'id, name, academic_year_id');
+          if (result.error || !result.data) {
+            write = writeOutcome(result.error, null);
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture classes : ${describeError(result.error)}` }));
+          } else {
+            write = writeOutcome(null, result.data.id);
+            resultBox.append(el('p', { className: 'status status-ok', text: `Ligne relue en base : ${result.data.name} · id ${result.data.id}` }));
+            await reloadCircuitLists();
+          }
+          applyStatus();
+        });
+        panel.append(form);
+      } else if (circuit.code === 'planning' && schoolId) {
+        const form = el('form', { className: 'form-grid', id: 'circuit-planning-form' }, [
+          el('h3', { text: 'Créer un créneau' }),
+          el('select', { name: 'class_id', required: 'required' }, optionNodes(classRows, (row) => row.name)),
+          el('select', { name: 'subject_id', required: 'required' }, optionNodes(subjectRows, (row) => row.name || row.code)),
+          el('input', { name: 'day_of_week', type: 'number', min: '1', max: '7', required: 'required', value: '2' }),
+          el('input', { name: 'start_time', type: 'text', required: 'required', value: '10:00' }),
+          el('input', { name: 'end_time', type: 'text', required: 'required', value: '11:00' }),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer le créneau' }),
+        ]);
+        bindWrite(form, resultBox, async (data) => {
+          const classId = String(data.get('class_id') || '');
+          const selected = classRows.find((row) => row.id === classId);
+          const result = await insertAndReread(client, 'timetable_slots', {
+            school_id: schoolId,
+            class_id: classId,
+            subject_id: String(data.get('subject_id') || ''),
+            academic_year_id: selected?.academic_year_id || yearRows[0]?.id || null,
+            day_of_week: Number(data.get('day_of_week') || 2),
+            start_time: String(data.get('start_time') || ''),
+            end_time: String(data.get('end_time') || ''),
+          }, 'id, class_id, day_of_week, start_time');
+          if (result.error || !result.data) {
+            write = writeOutcome(result.error, null);
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture timetable_slots : ${describeError(result.error)}` }));
+          } else {
+            write = writeOutcome(null, result.data.id);
+            resultBox.append(el('p', { className: 'status status-ok', text: `Ligne relue en base : jour ${result.data.day_of_week} · ${result.data.start_time} · id ${result.data.id}` }));
+            await reloadCircuitLists();
+          }
+          applyStatus();
+        });
+        panel.append(form);
+      } else if (circuit.code === 'ressources' && schoolId) {
+        const form = el('form', { className: 'form-grid', id: 'circuit-ressources-form' }, [
+          el('h3', { text: 'Publier un document' }),
+          el('input', { name: 'file_name', type: 'text', required: 'required', placeholder: 'Nom de fichier' }),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer le document' }),
+        ]);
+        bindWrite(form, resultBox, async (data) => {
+          const fileName = String(data.get('file_name') || '').trim();
+          const result = await insertAndReread(client, 'school_documents', {
+            school_id: schoolId,
+            owner_entity_type: 'school',
+            owner_entity_id: schoolId,
+            storage_bucket: 'school-documents',
+            storage_path: `${schoolId}/${fileName}`,
+            file_name: fileName,
+            mime_type: 'text/plain',
+            size_bytes: 12,
+            uploaded_by: view.user.id,
+          }, 'id, file_name, storage_path');
+          if (result.error || !result.data) {
+            write = writeOutcome(result.error, null);
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture school_documents : ${describeError(result.error)}` }));
+          } else {
+            write = writeOutcome(null, result.data.id);
+            resultBox.append(el('p', { className: 'status status-ok', text: `Ligne relue en base : ${result.data.file_name} · id ${result.data.id}` }));
+            await reloadCircuitLists();
+          }
+          applyStatus();
+        });
+        panel.append(form);
+      } else if (circuit.code === 'devoir' && schoolId) {
+        const form = el('form', { className: 'form-grid', id: 'circuit-devoir-form' }, [
+          el('h3', { text: 'Publier un devoir' }),
+          el('select', { name: 'class_id', required: 'required' }, optionNodes(classRows, (row) => row.name)),
+          el('select', { name: 'subject_id', required: 'required' }, optionNodes(subjectRows, (row) => row.name || row.code)),
+          el('input', { name: 'title', type: 'text', required: 'required', placeholder: 'Titre' }),
+          el('input', { name: 'instructions', type: 'text', required: 'required', placeholder: 'Consigne' }),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer le devoir' }),
+        ]);
+        bindWrite(form, resultBox, async (data) => {
+          const classId = String(data.get('class_id') || '');
+          const selected = classRows.find((row) => row.id === classId);
+          const due = new Date();
+          due.setUTCDate(due.getUTCDate() + 7);
+          const result = await insertAndReread(client, 'homework_assignments', {
+            school_id: schoolId,
+            class_id: classId,
+            subject_id: String(data.get('subject_id') || ''),
+            teacher_user_id: view.user.id,
+            title: String(data.get('title') || '').trim(),
+            instructions: String(data.get('instructions') || '').trim(),
+            due_at: due.toISOString(),
+            academic_year_id: selected?.academic_year_id || yearRows[0]?.id || null,
+            is_published: true,
+          }, 'id, title, class_id');
+          if (result.error || !result.data) {
+            write = writeOutcome(result.error, null);
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture homework_assignments : ${describeError(result.error)}` }));
+          } else {
+            write = writeOutcome(null, result.data.id);
+            resultBox.append(el('p', { className: 'status status-ok', text: `Ligne relue en base : ${result.data.title} · id ${result.data.id}` }));
+            await reloadCircuitLists();
+          }
+          applyStatus();
+        });
+        panel.append(form);
+      } else if (circuit.code === 'notes' && schoolId) {
+        const form = el('form', { className: 'form-grid', id: 'circuit-notes-form' }, [
+          el('h3', { text: 'Saisir une note' }),
+          el('select', { name: 'class_id', required: 'required' }, optionNodes(classRows, (row) => row.name)),
+          el('input', { name: 'evaluation_title', type: 'text', required: 'required', placeholder: 'Titre d’évaluation' }),
+          el('select', { name: 'student_id', required: 'required' }, optionNodes(studentRows, (row) => `${row.first_name} ${row.last_name}`)),
+          el('select', { name: 'special_status' }, [
+            el('option', { value: 'numeric', text: 'numeric' }),
+            el('option', { value: 'absent', text: 'absent' }),
+            el('option', { value: 'exempt', text: 'dispensé' }),
+          ]),
+          el('input', { name: 'score', type: 'number', value: '0' }),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer la note' }),
+        ]);
+        bindWrite(form, resultBox, async (data) => {
+          const classId = String(data.get('class_id') || '');
+          const selected = classRows.find((row) => row.id === classId);
+          const createdEval = await insertEvaluation(client, evaluationPayload({
+            schoolId,
+            classId,
+            academicYearId: selected?.academic_year_id,
+            title: String(data.get('evaluation_title') || '').trim(),
+            teacherUserId: view.user.id,
+          }));
+          if (createdEval.error || !createdEval.data?.id) {
+            write = writeOutcome(createdEval.error || { message: 'évaluation sans ligne' }, null);
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture evaluations : ${describeError(createdEval.error)}` }));
+            applyStatus();
+            return;
+          }
+          const rereadEval = await rereadEvaluation(client, createdEval.data.id);
+          if (rereadEval.error || !rereadEval.data) {
+            write = writeOutcome(rereadEval.error || { message: 'relecture évaluation vide' }, null);
+            resultBox.append(el('p', { className: 'status status-error', text: 'La relecture evaluations n’a retourné aucune ligne. Aucun succès n’est simulé.' }));
+            applyStatus();
+            return;
+          }
+          const payload = gradePayload({
+            schoolId,
+            evaluationId: rereadEval.data.id,
+            studentId: String(data.get('student_id') || ''),
+            specialStatus: String(data.get('special_status') || 'numeric'),
+            score: String(data.get('score') || '0'),
+            enteredBy: view.user.id,
+          });
+          const inserted = await insertGradeEntry(client, payload);
+          if (inserted.error) {
+            write = writeOutcome(inserted.error, null);
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture grade_entries : ${describeError(inserted.error)}` }));
+            applyStatus();
+            return;
+          }
+          const reread = await rereadGradeEntry(client, inserted.data.id);
+          if (reread.error || !reread.data) {
+            write = writeOutcome(reread.error || { message: 'relecture vide' }, null);
+            resultBox.append(el('p', { className: 'status status-error', text: 'La relecture n’a retourné aucune ligne. Aucun succès n’est simulé.' }));
+          } else {
+            write = writeOutcome(null, reread.data.id);
+            resultBox.append(el('p', { className: 'status status-ok', text: `Ligne relue en base : ${reread.data.special_status} · ${reread.data.score} · id ${reread.data.id}` }));
+            await reloadCircuitLists();
+          }
+          applyStatus();
+        });
+        panel.append(form);
+      } else if (circuit.code === 'absences' && schoolId) {
+        const form = el('form', { className: 'form-grid', id: 'circuit-absences-form' }, [
+          el('h3', { text: 'Saisir une absence' }),
+          el('select', { name: 'class_id', required: 'required' }, optionNodes(classRows, (row) => row.name)),
+          el('select', { name: 'student_id', required: 'required' }, optionNodes(studentRows, (row) => `${row.first_name} ${row.last_name}`)),
+          el('input', { name: 'attendance_date', type: 'date', required: 'required', value: todayIso() }),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer l’absence' }),
+        ]);
+        bindWrite(form, resultBox, async (data) => {
+          const classId = String(data.get('class_id') || '');
+          const selected = classRows.find((row) => row.id === classId);
+          const payload = attendancePayload({
+            schoolId,
+            academicYearId: selected?.academic_year_id,
+            classId,
+            studentId: String(data.get('student_id') || ''),
+            timetableSlotId: null,
+            attendanceDate: String(data.get('attendance_date') || ''),
+            status: 'absent',
+            recordedBy: view.user.id,
+            note: `circuit-absences-${Date.now()}`,
+          });
+          const inserted = await insertAttendanceRecord(client, payload);
+          if (inserted.error) {
+            write = writeOutcome(inserted.error, null);
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture attendance_records : ${describeError(inserted.error)}` }));
+            applyStatus();
+            return;
+          }
+          const reread = await rereadAttendanceRecord(client, inserted.data.id);
+          if (reread.error || !reread.data) {
+            write = writeOutcome(reread.error || { message: 'relecture vide' }, null);
+            resultBox.append(el('p', { className: 'status status-error', text: 'La relecture n’a retourné aucune ligne. Aucun succès n’est simulé.' }));
+          } else {
+            write = writeOutcome(null, reread.data.id);
+            resultBox.append(el('p', { className: 'status status-ok', text: `Ligne relue en base : ${reread.data.status} · id ${reread.data.id}` }));
+            await reloadCircuitLists();
+          }
+          applyStatus();
+        });
+        panel.append(form);
+      } else if (circuit.code === 'discipline' && schoolId) {
+        const form = el('form', { className: 'form-grid', id: 'circuit-discipline-form' }, [
+          el('h3', { text: 'Signaler un événement' }),
+          el('select', { name: 'student_id', required: 'required' }, optionNodes(studentRows, (row) => `${row.first_name} ${row.last_name}`)),
+          el('input', { name: 'event_type', type: 'text', required: 'required', value: 'incident' }),
+          el('input', { name: 'description', type: 'text', required: 'required' }),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer le signalement' }),
+        ]);
+        bindWrite(form, resultBox, async (data) => {
+          const result = await insertAndReread(client, 'discipline_events', {
+            school_id: schoolId,
+            student_id: String(data.get('student_id') || ''),
+            event_type: String(data.get('event_type') || '').trim(),
+            severity: 'low',
+            description: String(data.get('description') || '').trim(),
+            recorded_by: view.user.id,
+          }, 'id, event_type, description');
+          if (result.error || !result.data) {
+            write = writeOutcome(result.error, null);
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture discipline_events : ${describeError(result.error)}` }));
+          } else {
+            write = writeOutcome(null, result.data.id);
+            resultBox.append(el('p', { className: 'status status-ok', text: `Ligne relue en base : ${result.data.event_type} · id ${result.data.id}` }));
+            await reloadCircuitLists();
+          }
+          applyStatus();
+        });
+        panel.append(form);
+      } else if (circuit.code === 'facturation' && schoolId) {
+        const form = el('form', { className: 'form-grid', id: 'circuit-facturation-form' }, [
+          el('h3', { text: 'Créer une facture scolaire' }),
+          el('p', { className: 'muted', text: 'Insert direct school_invoices tenté d’abord. Un refus RLS est affiché, puis sms_create_school_invoice.' }),
+          el('select', { name: 'academic_year_id', required: 'required' }, optionNodes(yearRows, (row) => row.name)),
+          el('select', { name: 'student_id', required: 'required' }, optionNodes(studentRows, (row) => `${row.first_name} ${row.last_name}`)),
+          el('input', { name: 'amount_cents', type: 'number', required: 'required', value: '10000' }),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Créer la facture' }),
+        ]);
+        bindWrite(form, resultBox, async (data) => {
+          const yearId = String(data.get('academic_year_id') || '');
+          const studentId = String(data.get('student_id') || '');
+          const amount = Number(data.get('amount_cents') || 0);
+          const due = new Date();
+          due.setUTCDate(due.getUTCDate() + 30);
+          const direct = await insertInvoiceDirect(client, {
+            school_id: schoolId,
+            academic_year_id: yearId,
+            student_id: studentId,
+            invoice_number: `PROBE-CIR-${Date.now()}`,
+            due_date: due.toISOString().slice(0, 10),
+            total_cents: amount,
+            paid_cents: 0,
+            status: 'issued',
+          });
+          if (direct.error) {
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture directe school_invoices : ${describeError(direct.error)}` }));
+          } else {
+            resultBox.append(el('p', { className: 'status status-error', text: 'L’insert direct school_invoices a réussi alors qu’un refus était attendu. Aucun succès n’est simulé.' }));
+          }
+          const created = await createSchoolInvoice(client, invoiceRpcPayload({
+            schoolId,
+            studentId,
+            academicYearId: yearId,
+            amountCents: amount,
+            dueDate: due.toISOString().slice(0, 10),
+            label: `circuit-facturation-${Date.now()}`,
+            idempotencyKey: `circuit-inv-${Date.now()}`,
+          }));
+          if (created.error) {
+            write = writeOutcome(created.error, null);
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle RPC sms_create_school_invoice : ${describeError(created.error)}` }));
+            applyStatus();
+            return;
+          }
+          const invoiceId = created.data?.id || created.data;
+          const reread = await rereadSchoolInvoice(client, invoiceId);
+          if (reread.error || !reread.data) {
+            write = writeOutcome(reread.error || { message: 'relecture vide' }, null);
+            resultBox.append(el('p', { className: 'status status-error', text: 'La relecture facture n’a retourné aucune ligne. Aucun succès n’est simulé.' }));
+          } else {
+            write = writeOutcome(null, reread.data.id);
+            resultBox.append(el('p', { className: 'status status-ok', text: `Facture relue en base : ${reread.data.invoice_number} · ${reread.data.status} · id ${reread.data.id}` }));
+            const directPayment = await insertPaymentDirect(client, {
+              school_id: schoolId,
+              invoice_id: reread.data.id,
+              amount_cents: Math.min(amount, 1000) || 1000,
+              method: 'transfer',
+              status: 'recorded',
+            });
+            if (directPayment.error) {
+              resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture directe school_payments : ${describeError(directPayment.error)}` }));
+            } else {
+              resultBox.append(el('p', { className: 'status status-error', text: 'L’insert direct school_payments a réussi alors qu’un refus était attendu. Aucun succès n’est simulé.' }));
+            }
+            const paid = await recordSchoolPayment(client, paymentRpcPayload({
+              schoolId,
+              yearId,
+              invoiceId: reread.data.id,
+              amountCents: Math.min(amount, 1000) || 1000,
+              method: 'transfer',
+              reference: `circuit-pay-${Date.now()}`,
+              key: `circuit-pay-${Date.now()}`,
+            }));
+            if (paid.error) {
+              resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle RPC sms_record_school_payment : ${describeError(paid.error)}` }));
+            } else {
+              const paymentId = paid.data?.id || paid.data;
+              const paymentRead = await rereadSchoolPayment(client, paymentId);
+              if (paymentRead.error || !paymentRead.data) {
+                resultBox.append(el('p', { className: 'status status-error', text: 'La relecture paiement n’a retourné aucune ligne. Aucun succès n’est simulé.' }));
+              } else {
+                resultBox.append(el('p', { className: 'status status-ok', text: `Paiement relu en base : ${paymentRead.data.amount_cents} · ${paymentRead.data.status} · id ${paymentRead.data.id}` }));
+              }
+            }
+            await reloadCircuitLists();
+          }
+          applyStatus();
+        });
+        panel.append(form);
+      } else if (circuit.code === 'depenses' && schoolId) {
+        const form = el('form', { className: 'form-grid', id: 'circuit-depenses-form' }, [
+          el('h3', { text: 'Demander une dépense' }),
+          el('input', { name: 'category', type: 'text', required: 'required', value: 'fournitures' }),
+          el('input', { name: 'label', type: 'text', required: 'required' }),
+          el('input', { name: 'amount_cents', type: 'number', required: 'required', value: '2500' }),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer la dépense' }),
+        ]);
+        bindWrite(form, resultBox, async (data) => {
+          const result = await insertAndReread(client, 'school_expenses', {
+            school_id: schoolId,
+            category: String(data.get('category') || '').trim(),
+            label: String(data.get('label') || '').trim(),
+            amount_cents: Number(data.get('amount_cents') || 0),
+            status: 'pending',
+            requested_by: view.user.id,
+          }, 'id, label, status, amount_cents');
+          if (result.error || !result.data) {
+            write = writeOutcome(result.error, null);
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture school_expenses : ${describeError(result.error)}` }));
+          } else {
+            write = writeOutcome(null, result.data.id);
+            resultBox.append(el('p', { className: 'status status-ok', text: `Ligne relue en base : ${result.data.label} · ${result.data.status} · id ${result.data.id}` }));
+            await reloadCircuitLists();
+          }
+          applyStatus();
+        });
+        panel.append(form);
+      } else if (circuit.code === 'documents' && schoolId) {
+        const form = el('form', { className: 'form-grid', id: 'circuit-documents-form' }, [
+          el('h3', { text: 'Demander un document' }),
+          el('select', { name: 'student_id', required: 'required' }, optionNodes(studentRows, (row) => `${row.first_name} ${row.last_name}`)),
+          el('input', { name: 'subject', type: 'text', required: 'required' }),
+          el('input', { name: 'details', type: 'text', required: 'required' }),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer la demande' }),
+        ]);
+        bindWrite(form, resultBox, async (data) => {
+          const result = await insertAndReread(client, 'student_requests', {
+            school_id: schoolId,
+            academic_year_id: yearRows[0]?.id || null,
+            student_id: String(data.get('student_id') || ''),
+            request_type: 'certificate',
+            subject: String(data.get('subject') || '').trim(),
+            details: String(data.get('details') || '').trim(),
+          }, 'id, subject, status');
+          if (result.error || !result.data) {
+            write = writeOutcome(result.error, null);
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture student_requests : ${describeError(result.error)}` }));
+          } else {
+            write = writeOutcome(null, result.data.id);
+            resultBox.append(el('p', { className: 'status status-ok', text: `Ligne relue en base : ${result.data.subject} · ${result.data.status} · id ${result.data.id}` }));
+            await reloadCircuitLists();
+          }
+          applyStatus();
+        });
+        panel.append(form);
+      } else if (circuit.code === 'autorisations_parentales' && schoolId) {
+        const form = el('form', { className: 'form-grid', id: 'circuit-auth-form' }, [
+          el('h3', { text: 'Demander une autorisation' }),
+          el('select', { name: 'student_id', required: 'required' }, optionNodes(studentRows, (row) => `${row.first_name} ${row.last_name}`)),
+          el('select', { name: 'authorization_type' }, [
+            el('option', { value: 'exit', text: 'exit' }),
+            el('option', { value: 'pickup', text: 'pickup' }),
+            el('option', { value: 'trip', text: 'trip' }),
+            el('option', { value: 'medical', text: 'medical' }),
+            el('option', { value: 'other', text: 'other' }),
+          ]),
+          el('input', { name: 'title', type: 'text', required: 'required' }),
+          el('input', { name: 'details', type: 'text', required: 'required' }),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer l’autorisation' }),
+        ]);
+        bindWrite(form, resultBox, async (data) => {
+          const result = await insertAndReread(client, 'parent_authorizations', {
+            school_id: schoolId,
+            academic_year_id: yearRows[0]?.id || null,
+            student_id: String(data.get('student_id') || ''),
+            guardian_user_id: view.user.id,
+            authorization_type: String(data.get('authorization_type') || 'other'),
+            title: String(data.get('title') || '').trim(),
+            details: String(data.get('details') || '').trim(),
+            status: 'pending',
+          }, 'id, title, status');
+          if (result.error || !result.data) {
+            write = writeOutcome(result.error, null);
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture parent_authorizations : ${describeError(result.error)}` }));
+          } else {
+            write = writeOutcome(null, result.data.id);
+            resultBox.append(el('p', { className: 'status status-ok', text: `Ligne relue en base : ${result.data.title} · ${result.data.status} · id ${result.data.id}` }));
+            await reloadCircuitLists();
+          }
+          applyStatus();
+        });
+        panel.append(form);
+      } else if (circuit.code === 'rh_conges' && schoolId) {
+        const employeeForm = el('form', { className: 'form-grid', id: 'circuit-employee-form' }, [
+          el('h3', { text: 'Enregistrer un employé' }),
+          el('input', { name: 'employee_code', type: 'text', required: 'required', placeholder: 'Code' }),
+          el('input', { name: 'full_name', type: 'text', required: 'required', placeholder: 'Nom' }),
+          el('input', { name: 'job_title', type: 'text', required: 'required', placeholder: 'Poste' }),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer l’employé' }),
+        ]);
+        bindWrite(employeeForm, resultBox, async (data) => {
+          const result = await insertAndReread(client, 'hr_employees', {
+            school_id: schoolId,
+            employee_code: String(data.get('employee_code') || '').trim(),
+            full_name: String(data.get('full_name') || '').trim(),
+            job_title: String(data.get('job_title') || '').trim(),
+            contract_type: 'CDI',
+          }, 'id, employee_code, full_name');
+          if (result.error || !result.data) {
+            write = writeOutcome(result.error, null);
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture hr_employees : ${describeError(result.error)}` }));
+          } else {
+            write = writeOutcome(null, result.data.id);
+            resultBox.append(el('p', { className: 'status status-ok', text: `Employé relu en base : ${result.data.employee_code} · ${result.data.full_name} · id ${result.data.id}` }));
+            await reloadCircuitLists();
+          }
+          applyStatus();
+        });
+        panel.append(employeeForm);
+        const employees = await loadSchoolRows(client, 'hr_employees', 'id, full_name, employee_code', schoolId, 'employee_code');
+        const employeeRows = employees.missing || employees.error ? [] : (employees.data ?? []);
+        if (!employeeRows.length) {
+          panel.append(el('p', { className: 'status status-warn', text: 'Aucun employé lu. L’écriture hr_leaves n’est pas tentée tant qu’aucun employé n’est visible.' }));
+        } else {
+          const form = el('form', { className: 'form-grid', id: 'circuit-leave-form' }, [
+            el('h3', { text: 'Demander un congé' }),
+            el('select', { name: 'employee_id', required: 'required' }, optionNodes(employeeRows, (row) => `${row.employee_code} · ${row.full_name}`)),
+            el('input', { name: 'starts_on', type: 'date', required: 'required', value: todayIso() }),
+            el('input', { name: 'ends_on', type: 'date', required: 'required', value: todayIso() }),
+            el('input', { name: 'reason', type: 'text', required: 'required' }),
+            el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer le congé' }),
+          ]);
+          bindWrite(form, resultBox, async (data) => {
+            const result = await insertAndReread(client, 'hr_leaves', {
+              school_id: schoolId,
+              employee_id: String(data.get('employee_id') || ''),
+              starts_on: String(data.get('starts_on') || ''),
+              ends_on: String(data.get('ends_on') || ''),
+              reason: String(data.get('reason') || '').trim(),
+              status: 'pending',
+            }, 'id, reason, status');
+            if (result.error || !result.data) {
+              write = writeOutcome(result.error, null);
+              resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture hr_leaves : ${describeError(result.error)}` }));
+            } else {
+              write = writeOutcome(null, result.data.id);
+              resultBox.append(el('p', { className: 'status status-ok', text: `Ligne relue en base : ${result.data.reason} · ${result.data.status} · id ${result.data.id}` }));
+              await reloadCircuitLists();
+            }
+            applyStatus();
+          });
+          panel.append(form);
+        }
+      } else if (circuit.code === 'transport' && schoolId) {
+        const form = el('form', { className: 'form-grid', id: 'circuit-transport-form' }, [
+          el('h3', { text: 'Créer une ligne' }),
+          el('input', { name: 'code', type: 'text', required: 'required' }),
+          el('input', { name: 'label', type: 'text', required: 'required' }),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer la ligne' }),
+        ]);
+        bindWrite(form, resultBox, async (data) => {
+          const result = await insertAndReread(client, 'transport_routes', {
+            school_id: schoolId,
+            code: String(data.get('code') || '').trim(),
+            label: String(data.get('label') || '').trim(),
+            capacity: 30,
+          }, 'id, code, label');
+          if (result.error || !result.data) {
+            write = writeOutcome(result.error, null);
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture transport_routes : ${describeError(result.error)}` }));
+          } else {
+            write = writeOutcome(null, result.data.id);
+            resultBox.append(el('p', { className: 'status status-ok', text: `Ligne relue en base : ${result.data.code} · ${result.data.label} · id ${result.data.id}` }));
+            await reloadCircuitLists();
+          }
+          applyStatus();
+        });
+        panel.append(form);
+      } else if (circuit.code === 'cantine' && schoolId) {
+        const form = el('form', { className: 'form-grid', id: 'circuit-cantine-form' }, [
+          el('h3', { text: 'Enregistrer un menu' }),
+          el('input', { name: 'menu_date', type: 'date', required: 'required', value: todayIso() }),
+          el('input', { name: 'title', type: 'text', required: 'required' }),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer le menu' }),
+        ]);
+        bindWrite(form, resultBox, async (data) => {
+          const result = await insertAndReread(client, 'canteen_menus', {
+            school_id: schoolId,
+            menu_date: String(data.get('menu_date') || ''),
+            title: String(data.get('title') || '').trim(),
+            items: [],
+          }, 'id, menu_date, title');
+          if (result.error || !result.data) {
+            write = writeOutcome(result.error, null);
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture canteen_menus : ${describeError(result.error)}` }));
+          } else {
+            write = writeOutcome(null, result.data.id);
+            resultBox.append(el('p', { className: 'status status-ok', text: `Ligne relue en base : ${result.data.menu_date} · ${result.data.title} · id ${result.data.id}` }));
+            await reloadCircuitLists();
+          }
+          applyStatus();
+        });
+        panel.append(form);
+      } else if (circuit.code === 'bibliotheque' && schoolId) {
+        const form = el('form', { className: 'form-grid', id: 'circuit-library-form' }, [
+          el('h3', { text: 'Ajouter un livre' }),
+          el('input', { name: 'title', type: 'text', required: 'required' }),
+          el('input', { name: 'author', type: 'text', required: 'required' }),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer le livre' }),
+        ]);
+        bindWrite(form, resultBox, async (data) => {
+          const result = await insertAndReread(client, 'library_books', {
+            school_id: schoolId,
+            title: String(data.get('title') || '').trim(),
+            author: String(data.get('author') || '').trim(),
+            copies_total: 1,
+            copies_available: 1,
+          }, 'id, title, author');
+          if (result.error || !result.data) {
+            write = writeOutcome(result.error, null);
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture library_books : ${describeError(result.error)}` }));
+          } else {
+            write = writeOutcome(null, result.data.id);
+            resultBox.append(el('p', { className: 'status status-ok', text: `Ligne relue en base : ${result.data.title} · id ${result.data.id}` }));
+            await reloadCircuitLists();
+          }
+          applyStatus();
+        });
+        panel.append(form);
+      } else if (circuit.code === 'sante' && schoolId) {
+        const form = el('form', { className: 'form-grid', id: 'circuit-sante-form' }, [
+          el('h3', { text: 'Enregistrer une visite' }),
+          el('input', { name: 'visit_date', type: 'date', required: 'required', value: todayIso() }),
+          el('input', { name: 'reason', type: 'text', required: 'required' }),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer la visite' }),
+        ]);
+        bindWrite(form, resultBox, async (data) => {
+          const result = await insertAndReread(client, 'logistics_infirmary', {
+            school_id: schoolId,
+            visit_date: String(data.get('visit_date') || ''),
+            reason: String(data.get('reason') || '').trim(),
+            nurse_id: view.user.id,
+            status: 'pending',
+          }, 'id, visit_date, reason, status');
+          if (result.error || !result.data) {
+            write = writeOutcome(result.error, null);
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture logistics_infirmary : ${describeError(result.error)}` }));
+          } else {
+            write = writeOutcome(null, result.data.id);
+            resultBox.append(el('p', { className: 'status status-ok', text: `Ligne relue en base : ${result.data.reason} · ${result.data.status} · id ${result.data.id}` }));
+            await reloadCircuitLists();
+          }
+          applyStatus();
+        });
+        panel.append(form);
+      }
+
+      applyStatus();
+    }
+  },
+});

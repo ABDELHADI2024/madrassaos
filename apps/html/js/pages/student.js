@@ -5,6 +5,7 @@ import { canOpenStudentSpace } from '../permissions.js';
 import { loadOwnStudentRecords, pickSchoolId } from '../scope.js';
 import { createPanel, el, renderAppShell } from '../layout.js';
 import { denyFamilyRole } from './family-guard.js';
+import { insertSchoolRow, loadSchoolRows, missingTableLabel, rereadSchoolRow } from '../live-table.js';
 import { renderFamilyFinance } from './school-space.js';
 
 bootProtectedPage({
@@ -96,5 +97,80 @@ bootProtectedPage({
     ]));
 
     await renderFamilyFinance(body, client, schoolId, rows.map((row) => row.id));
+
+    const requestBox = el('div', { className: 'stack' });
+    const requestResult = el('div', { className: 'stack' });
+    body.append(requestBox, requestResult);
+    const own = rows[0];
+    async function reloadRequests() {
+      requestBox.replaceChildren();
+      const listed = await loadSchoolRows(client, 'student_requests', 'id, student_id, request_type, subject, status', schoolId, 'id');
+      if (listed.missing) {
+        requestBox.append(createPanel([
+          el('p', { className: 'status status-warn', text: missingTableLabel('student_requests') }),
+        ]));
+        return;
+      }
+      if (listed.error) {
+        requestBox.append(createPanel([
+          el('p', { className: 'status status-error', text: `Erreur réelle de lecture student_requests : ${describeError(listed.error)}` }),
+        ]));
+        return;
+      }
+      const requestRows = listed.data ?? [];
+      requestBox.append(createPanel([
+        el('h2', { text: 'Demandes de documents' }),
+        el('p', { text: `${requestRows.length} ligne(s) lue(s) depuis student_requests.` }),
+        requestRows.length
+          ? el('ul', { className: 'plain' }, requestRows.map((row) =>
+              el('li', { text: `${row.subject} · ${row.request_type} · ${row.status} · id ${row.id}` }),
+            ))
+          : el('p', { className: 'status status-info', text: 'La requête a réussi et n’a retourné aucune demande visible.' }),
+      ]));
+    }
+    await reloadRequests();
+    const requestForm = el('form', { className: 'form-grid', id: 'student-request-form' }, [
+      el('h2', { text: 'Demander un document' }),
+      el('input', { name: 'subject', type: 'text', required: 'required', placeholder: 'Sujet' }),
+      el('input', { name: 'details', type: 'text', required: 'required', placeholder: 'Détails' }),
+      el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer la demande' }),
+    ]);
+    requestForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      requestResult.replaceChildren();
+      const data = new FormData(requestForm);
+      const inserted = await insertSchoolRow(client, 'student_requests', {
+        school_id: schoolId,
+        student_id: own.id,
+        request_type: 'certificate',
+        subject: String(data.get('subject') || '').trim(),
+        details: String(data.get('details') || '').trim(),
+        status: 'pending',
+      }, 'id, subject, status');
+      if (inserted.missing) {
+        requestResult.append(createPanel([
+          el('p', { className: 'status status-warn', text: missingTableLabel('student_requests') }),
+        ]));
+        return;
+      }
+      if (inserted.error || !inserted.data?.id) {
+        requestResult.append(createPanel([
+          el('p', { className: 'status status-error', text: `Erreur réelle d’écriture student_requests : ${describeError(inserted.error)}` }),
+        ]));
+        return;
+      }
+      const reread = await rereadSchoolRow(client, 'student_requests', 'id, subject, status', inserted.data.id);
+      if (reread.error || !reread.data) {
+        requestResult.append(createPanel([
+          el('p', { className: 'status status-error', text: 'La relecture n’a retourné aucune ligne. Aucun succès n’est simulé.' }),
+        ]));
+        return;
+      }
+      requestResult.append(createPanel([
+        el('p', { className: 'status status-ok', text: `Ligne relue en base : ${reread.data.subject} · ${reread.data.status} · id ${reread.data.id}` }),
+      ]));
+      await reloadRequests();
+    });
+    body.append(createPanel([requestForm]));
   },
 });

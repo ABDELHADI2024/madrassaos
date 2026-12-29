@@ -63,6 +63,14 @@ export async function insertInvoiceDirect(client, payload) {
     .maybeSingle();
 }
 
+export async function insertPaymentDirect(client, payload) {
+  return client
+    .from(PAYMENT_TABLE)
+    .insert(payload)
+    .select('id, invoice_id, amount_cents, method, status')
+    .maybeSingle();
+}
+
 export async function createSchoolInvoice(client, payload) {
   return client.rpc(CREATE_INVOICE_RPC, payload);
 }

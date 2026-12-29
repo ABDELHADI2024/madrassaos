@@ -11,6 +11,8 @@ import { describeError } from '../errors.js';
 import { canListSchoolLife } from '../permissions.js';
 import {
   SCHOOL_SPACE_PAGES,
+  canOpenSchoolRoleSpace,
+  schoolRoleSpaceRefusal,
   surveillanceTitle,
 } from '../role-spaces.js';
 import { pickSchoolId } from '../scope.js';
@@ -146,6 +148,7 @@ async function renderWriteForm(body, client, schoolId, spec, context) {
     resultBox.append(createPanel([
       el('p', { className: 'status status-ok', text: `Ligne relue en base : ${spec.describe(reread.data)}` }),
     ]));
+    if (typeof spec.onSuccess === 'function') await spec.onSuccess(reread.data);
   });
 
   body.append(createPanel([form]), resultBox);
@@ -337,9 +340,15 @@ function enrollmentSpecs() {
 }
 
 async function renderEnrollmentOps(body, client, schoolId) {
-  for (const spec of enrollmentSpecs()) {
-    await renderTableOperation(body, client, schoolId, spec);
+  const listBox = el('div', { className: 'stack' });
+  body.append(listBox);
+  async function reloadLists() {
+    listBox.replaceChildren();
+    for (const spec of enrollmentSpecs()) {
+      await renderTableOperation(listBox, client, schoolId, spec);
+    }
   }
+  await reloadLists();
 
   const context = await loadContext(client, schoolId);
   const yearRows = context.years.error ? [] : (context.years.data ?? []);
@@ -393,6 +402,7 @@ async function renderEnrollmentOps(body, client, schoolId) {
       }
       return { data: payload };
     },
+    onSuccess: reloadLists,
   }, { schoolId });
 
   const studentRows = context.students.error ? [] : (context.students.data ?? []);
@@ -432,17 +442,24 @@ async function renderEnrollmentOps(body, client, schoolId) {
       }
       return { data: payload };
     },
+    onSuccess: reloadLists,
   }, { schoolId });
 }
 
 async function renderJustifications(body, client, view, schoolId) {
-  const listed = await renderTableOperation(body, client, schoolId, {
-    table: 'attendance_justifications',
-    columns: 'id, school_id, attendance_record_id, submitted_by, reason, status, created_at',
-    orderColumn: 'created_at',
-    headers: ['Motif', 'Statut', 'Absence', 'Soumis par'],
-    cells: (row) => [row.reason, row.status, row.attendance_record_id, row.submitted_by],
-  });
+  const listBox = el('div', { className: 'stack' });
+  body.append(listBox);
+  async function reloadJustifications() {
+    listBox.replaceChildren();
+    return renderTableOperation(listBox, client, schoolId, {
+      table: 'attendance_justifications',
+      columns: 'id, school_id, attendance_record_id, submitted_by, reason, status, created_at',
+      orderColumn: 'created_at',
+      headers: ['Motif', 'Statut', 'Absence', 'Soumis par'],
+      cells: (row) => [row.reason, row.status, row.attendance_record_id, row.submitted_by],
+    });
+  }
+  const listed = await reloadJustifications();
   if (listed.missing) return;
 
   const attendance = await loadAttendanceRecords(client, schoolId);
@@ -480,17 +497,24 @@ async function renderJustifications(body, client, view, schoolId) {
       }
       return { data: payload };
     },
+    onSuccess: reloadJustifications,
   }, { schoolId });
 }
 
 async function renderNurseOps(body, client, view, schoolId) {
-  await renderTableOperation(body, client, schoolId, {
-    table: 'logistics_infirmary',
-    columns: 'id, school_id, student_id, visit_date, reason, treatment, status, nurse_id',
-    orderColumn: 'visit_date',
-    headers: ['Date', 'Motif', 'Statut', 'Élève'],
-    cells: (row) => [row.visit_date, row.reason, row.status, row.student_id],
-  });
+  const listBox = el('div', { className: 'stack' });
+  body.append(listBox);
+  async function reloadNurse() {
+    listBox.replaceChildren();
+    await renderTableOperation(listBox, client, schoolId, {
+      table: 'logistics_infirmary',
+      columns: 'id, school_id, student_id, visit_date, reason, treatment, status, nurse_id',
+      orderColumn: 'visit_date',
+      headers: ['Date', 'Motif', 'Statut', 'Élève'],
+      cells: (row) => [row.visit_date, row.reason, row.status, row.student_id],
+    });
+  }
+  await reloadNurse();
   const context = await loadContext(client, schoolId);
   const studentRows = context.students.error ? [] : (context.students.data ?? []);
   await renderWriteForm(body, client, schoolId, {
@@ -528,24 +552,31 @@ async function renderNurseOps(body, client, view, schoolId) {
       if (!payload.visit_date || !payload.reason) return { error: 'Date et motif sont requis.' };
       return { data: payload };
     },
+    onSuccess: reloadNurse,
   }, { schoolId });
 }
 
 async function renderLibraryOps(body, client, schoolId) {
-  await renderTableOperation(body, client, schoolId, {
-    table: 'library_books',
-    columns: 'id, school_id, isbn, title, author, copies_total, copies_available',
-    orderColumn: 'title',
-    headers: ['Titre', 'Auteur', 'ISBN', 'Dispo'],
-    cells: (row) => [row.title, row.author, row.isbn, row.copies_available],
-  });
-  await renderTableOperation(body, client, schoolId, {
-    table: 'library_loans',
-    columns: 'id, school_id, book_id, borrower_profile_id, due_date, returned_at',
-    orderColumn: 'due_date',
-    headers: ['Livre', 'Emprunteur', 'Échéance', 'Retour'],
-    cells: (row) => [row.book_id, row.borrower_profile_id, row.due_date, row.returned_at],
-  });
+  const listBox = el('div', { className: 'stack' });
+  body.append(listBox);
+  async function reloadLibrary() {
+    listBox.replaceChildren();
+    await renderTableOperation(listBox, client, schoolId, {
+      table: 'library_books',
+      columns: 'id, school_id, isbn, title, author, copies_total, copies_available',
+      orderColumn: 'title',
+      headers: ['Titre', 'Auteur', 'ISBN', 'Dispo'],
+      cells: (row) => [row.title, row.author, row.isbn, row.copies_available],
+    });
+    await renderTableOperation(listBox, client, schoolId, {
+      table: 'library_loans',
+      columns: 'id, school_id, book_id, borrower_profile_id, due_date, returned_at',
+      orderColumn: 'due_date',
+      headers: ['Livre', 'Emprunteur', 'Échéance', 'Retour'],
+      cells: (row) => [row.book_id, row.borrower_profile_id, row.due_date, row.returned_at],
+    });
+  }
+  await reloadLibrary();
   await renderWriteForm(body, client, schoolId, {
     table: 'library_books',
     columns: 'id, title, author, copies_total, copies_available',
@@ -575,24 +606,31 @@ async function renderLibraryOps(body, client, schoolId) {
       if (!payload.title || !payload.author) return { error: 'Titre et auteur sont requis.' };
       return { data: payload };
     },
+    onSuccess: reloadLibrary,
   }, { schoolId });
 }
 
 async function renderCanteenOps(body, client, schoolId) {
-  await renderTableOperation(body, client, schoolId, {
-    table: 'canteen_menus',
-    columns: 'id, school_id, menu_date, title, items',
-    orderColumn: 'menu_date',
-    headers: ['Date', 'Titre'],
-    cells: (row) => [row.menu_date, row.title],
-  });
-  await renderTableOperation(body, client, schoolId, {
-    table: 'canteen_reservations',
-    columns: 'id, school_id, student_id, service_date, status',
-    orderColumn: 'service_date',
-    headers: ['Date', 'Élève', 'Statut'],
-    cells: (row) => [row.service_date, row.student_id, row.status],
-  });
+  const listBox = el('div', { className: 'stack' });
+  body.append(listBox);
+  async function reloadCanteen() {
+    listBox.replaceChildren();
+    await renderTableOperation(listBox, client, schoolId, {
+      table: 'canteen_menus',
+      columns: 'id, school_id, menu_date, title, items',
+      orderColumn: 'menu_date',
+      headers: ['Date', 'Titre'],
+      cells: (row) => [row.menu_date, row.title],
+    });
+    await renderTableOperation(listBox, client, schoolId, {
+      table: 'canteen_reservations',
+      columns: 'id, school_id, student_id, service_date, status',
+      orderColumn: 'service_date',
+      headers: ['Date', 'Élève', 'Statut'],
+      cells: (row) => [row.service_date, row.student_id, row.status],
+    });
+  }
+  await reloadCanteen();
   await renderWriteForm(body, client, schoolId, {
     table: 'canteen_menus',
     columns: 'id, menu_date, title',
@@ -618,24 +656,31 @@ async function renderCanteenOps(body, client, schoolId) {
       if (!payload.menu_date || !payload.title) return { error: 'Date et titre sont requis.' };
       return { data: payload };
     },
+    onSuccess: reloadCanteen,
   }, { schoolId });
 }
 
 async function renderTransportOps(body, client, schoolId) {
-  await renderTableOperation(body, client, schoolId, {
-    table: 'transport_routes',
-    columns: 'id, school_id, code, label, driver_name, vehicle_plate, capacity',
-    orderColumn: 'code',
-    headers: ['Code', 'Libellé', 'Chauffeur', 'Capacité'],
-    cells: (row) => [row.code, row.label, row.driver_name, row.capacity],
-  });
-  await renderTableOperation(body, client, schoolId, {
-    table: 'transport_enrollments',
-    columns: 'id, school_id, route_id, student_id, stop_name, active',
-    orderColumn: 'id',
-    headers: ['Ligne', 'Élève', 'Arrêt', 'Actif'],
-    cells: (row) => [row.route_id, row.student_id, row.stop_name, row.active],
-  });
+  const listBox = el('div', { className: 'stack' });
+  body.append(listBox);
+  async function reloadTransport() {
+    listBox.replaceChildren();
+    await renderTableOperation(listBox, client, schoolId, {
+      table: 'transport_routes',
+      columns: 'id, school_id, code, label, driver_name, vehicle_plate, capacity',
+      orderColumn: 'code',
+      headers: ['Code', 'Libellé', 'Chauffeur', 'Capacité'],
+      cells: (row) => [row.code, row.label, row.driver_name, row.capacity],
+    });
+    await renderTableOperation(listBox, client, schoolId, {
+      table: 'transport_enrollments',
+      columns: 'id, school_id, route_id, student_id, stop_name, active',
+      orderColumn: 'id',
+      headers: ['Ligne', 'Élève', 'Arrêt', 'Actif'],
+      cells: (row) => [row.route_id, row.student_id, row.stop_name, row.active],
+    });
+  }
+  await reloadTransport();
   await renderWriteForm(body, client, schoolId, {
     table: 'transport_routes',
     columns: 'id, code, label, capacity',
@@ -661,31 +706,38 @@ async function renderTransportOps(body, client, schoolId) {
       if (!payload.code || !payload.label) return { error: 'Code et libellé sont requis.' };
       return { data: payload };
     },
+    onSuccess: reloadTransport,
   }, { schoolId });
 }
 
 async function renderHrOps(body, client, schoolId) {
-  await renderTableOperation(body, client, schoolId, {
-    table: 'hr_employees',
-    columns: 'id, school_id, employee_code, full_name, job_title, contract_type, hired_on',
-    orderColumn: 'hired_on',
-    headers: ['Code', 'Nom', 'Poste', 'Contrat'],
-    cells: (row) => [row.employee_code, row.full_name, row.job_title, row.contract_type],
-  });
-  await renderTableOperation(body, client, schoolId, {
-    table: 'hr_leaves',
-    columns: 'id, school_id, employee_id, starts_on, ends_on, reason, status',
-    orderColumn: 'starts_on',
-    headers: ['Employé', 'Début', 'Fin', 'Statut'],
-    cells: (row) => [row.employee_id, row.starts_on, row.ends_on, row.status],
-  });
-  await renderTableOperation(body, client, schoolId, {
-    table: 'hr_contracts',
-    columns: 'id, school_id, employee_id, contract_type, starts_on, status',
-    orderColumn: 'starts_on',
-    headers: ['Employé', 'Type', 'Début', 'Statut'],
-    cells: (row) => [row.employee_id, row.contract_type, row.starts_on, row.status],
-  });
+  const listBox = el('div', { className: 'stack' });
+  body.append(listBox);
+  async function reloadHr() {
+    listBox.replaceChildren();
+    await renderTableOperation(listBox, client, schoolId, {
+      table: 'hr_employees',
+      columns: 'id, school_id, employee_code, full_name, job_title, contract_type, hired_on',
+      orderColumn: 'hired_on',
+      headers: ['Code', 'Nom', 'Poste', 'Contrat'],
+      cells: (row) => [row.employee_code, row.full_name, row.job_title, row.contract_type],
+    });
+    await renderTableOperation(listBox, client, schoolId, {
+      table: 'hr_leaves',
+      columns: 'id, school_id, employee_id, starts_on, ends_on, reason, status',
+      orderColumn: 'starts_on',
+      headers: ['Employé', 'Début', 'Fin', 'Statut'],
+      cells: (row) => [row.employee_id, row.starts_on, row.ends_on, row.status],
+    });
+    await renderTableOperation(listBox, client, schoolId, {
+      table: 'hr_contracts',
+      columns: 'id, school_id, employee_id, contract_type, starts_on, status',
+      orderColumn: 'starts_on',
+      headers: ['Employé', 'Type', 'Début', 'Statut'],
+      cells: (row) => [row.employee_id, row.contract_type, row.starts_on, row.status],
+    });
+  }
+  await reloadHr();
   await renderWriteForm(body, client, schoolId, {
     table: 'hr_employees',
     columns: 'id, employee_code, full_name, job_title',
@@ -716,24 +768,31 @@ async function renderHrOps(body, client, schoolId) {
       }
       return { data: payload };
     },
+    onSuccess: reloadHr,
   }, { schoolId });
 }
 
 async function renderCommunicationOps(body, client, view, schoolId) {
-  await renderTableOperation(body, client, schoolId, {
-    table: 'announcements',
-    columns: 'id, school_id, title, content, target, created_by, created_at',
-    orderColumn: 'created_at',
-    headers: ['Titre', 'Cible', 'Auteur'],
-    cells: (row) => [row.title, row.target, row.created_by],
-  });
-  await renderTableOperation(body, client, schoolId, {
-    table: 'messages',
-    columns: 'id, school_id, sender_user_id, recipient_user_id, subject, is_announcement, created_at',
-    orderColumn: 'created_at',
-    headers: ['Sujet', 'Expéditeur', 'Destinataire', 'Annonce'],
-    cells: (row) => [row.subject, row.sender_user_id, row.recipient_user_id, row.is_announcement],
-  });
+  const listBox = el('div', { className: 'stack' });
+  body.append(listBox);
+  async function reloadCommunication() {
+    listBox.replaceChildren();
+    await renderTableOperation(listBox, client, schoolId, {
+      table: 'announcements',
+      columns: 'id, school_id, title, content, target, created_by, created_at',
+      orderColumn: 'created_at',
+      headers: ['Titre', 'Cible', 'Auteur'],
+      cells: (row) => [row.title, row.target, row.created_by],
+    });
+    await renderTableOperation(listBox, client, schoolId, {
+      table: 'messages',
+      columns: 'id, school_id, sender_user_id, recipient_user_id, subject, is_announcement, created_at',
+      orderColumn: 'created_at',
+      headers: ['Sujet', 'Expéditeur', 'Destinataire', 'Annonce'],
+      cells: (row) => [row.subject, row.sender_user_id, row.recipient_user_id, row.is_announcement],
+    });
+  }
+  await reloadCommunication();
   await renderWriteForm(body, client, schoolId, {
     table: 'announcements',
     columns: 'id, title, target',
@@ -760,6 +819,7 @@ async function renderCommunicationOps(body, client, view, schoolId) {
       if (!payload.title) return { error: 'Le titre est requis.' };
       return { data: payload };
     },
+    onSuccess: reloadCommunication,
   }, { schoolId });
 }
 
@@ -811,6 +871,13 @@ export function bootSchoolSpace(spaceKey) {
       if (!canListSchoolLife(view.snapshot)) {
         body.append(createPanel([
           el('p', { className: 'status status-warn', text: 'Cette session n’a pas d’espace établissement. Aucune opération n’est tentée.' }),
+        ]));
+        return;
+      }
+
+      if (!canOpenSchoolRoleSpace(view.snapshot, spaceKey)) {
+        body.append(createPanel([
+          el('p', { className: 'status status-warn', id: 'role-space-denied', text: schoolRoleSpaceRefusal(spaceKey) }),
         ]));
         return;
       }

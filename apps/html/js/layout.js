@@ -1,5 +1,5 @@
 import { SPACE_HREFS, SPACE_LABELS } from './roles.js';
-import { roleSpaceLinks } from './role-spaces.js';
+import { canOpenSchoolRoleSpace, roleSpaceLinks } from './role-spaces.js';
 import { signOut } from './session.js';
 
 function el(tag, attrs = {}, children = []) {
@@ -46,7 +46,10 @@ function schoolLinks(view, currentPage) {
     { href: './school-grades.html', id: 'grades', text: 'Notes' },
     { href: './school-attendance.html', id: 'attendance', text: 'Absences' },
     { href: './school-delegations.html', id: 'delegations', text: 'Délégations' },
-    { href: './school-finance.html', id: 'finance', text: 'Finance scolaire' },
+    ...(canOpenSchoolRoleSpace(view.snapshot, 'finance')
+      ? [{ href: './school-finance.html', id: 'finance', text: 'Finance scolaire' }]
+      : []),
+    { href: './school-circuits.html', id: 'circuits', text: 'Circuits' },
     ...roleSpaceLinks(view.snapshot),
   ];
   const seen = new Set();

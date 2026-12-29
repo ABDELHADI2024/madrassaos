@@ -50,6 +50,8 @@ bootProtectedPage({
         el('a', { href: './school-delegations.html', text: 'Ouvrir les délégations' }),
         el('span', { text: ' · ' }),
         el('a', { href: './school-finance.html', text: 'Ouvrir la finance scolaire' }),
+        el('span', { text: ' · ' }),
+        el('a', { href: './school-circuits.html', text: 'Ouvrir les circuits métier' }),
       ]),
     ]));
     body.append(membershipPanel(view));

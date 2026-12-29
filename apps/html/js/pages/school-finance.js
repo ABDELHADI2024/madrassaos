@@ -1,6 +1,7 @@
 import { bootProtectedPage } from '../boot.js';
 import { describeError } from '../errors.js';
 import { canListSchoolLife, canWriteSchoolFinance } from '../permissions.js';
+import { canOpenSchoolRoleSpace, schoolRoleSpaceRefusal } from '../role-spaces.js';
 import { pickSchoolId } from '../scope.js';
 import { createPanel, el, renderAppShell } from '../layout.js';
 import {
@@ -11,6 +12,7 @@ import {
   feeSchedulePayload,
   insertFeeSchedule,
   insertInvoiceDirect,
+  insertPaymentDirect,
   invoiceRpcPayload,
   loadFeeSchedules,
   loadSchoolInvoices,
@@ -52,6 +54,13 @@ bootProtectedPage({
     if (!canListSchoolLife(view.snapshot)) {
       body.append(createPanel([
         el('p', { className: 'status status-warn', text: 'Cette session n’a pas d’espace établissement. Aucune ligne finance n’est inventée.' }),
+      ]));
+      return;
+    }
+
+    if (!canOpenSchoolRoleSpace(view.snapshot, 'finance')) {
+      body.append(createPanel([
+        el('p', { className: 'status status-warn', id: 'role-space-denied', text: schoolRoleSpaceRefusal('finance') }),
       ]));
       return;
     }
@@ -492,6 +501,22 @@ bootProtectedPage({
           el('p', { className: 'status status-warn', text: 'Facture et montant sont requis.' }),
         ]));
         return;
+      }
+      const directPayment = await insertPaymentDirect(client, {
+        school_id: schoolId,
+        invoice_id: invoiceId,
+        amount_cents: amountCents,
+        method: 'transfer',
+        status: 'recorded',
+      });
+      if (directPayment.error) {
+        resultBox.append(createPanel([
+          el('p', { className: 'status status-error', text: `Erreur réelle d’écriture directe school_payments : ${describeError(directPayment.error)}` }),
+        ]));
+      } else {
+        resultBox.append(createPanel([
+          el('p', { className: 'status status-error', text: 'L’insert direct school_payments a réussi alors qu’un refus était attendu. Aucun succès n’est simulé.' }),
+        ]));
       }
       const recorded = await recordSchoolPayment(client, paymentRpcPayload({
         schoolId,
