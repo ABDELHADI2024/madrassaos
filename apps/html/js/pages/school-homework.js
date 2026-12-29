@@ -73,7 +73,7 @@ bootProtectedPage({
     await reloadHomework();
 
     const [classes, subjects] = await Promise.all([
-      client.from('classes').select('id, name').eq('school_id', schoolId).order('name'),
+      client.from('classes').select('id, name, academic_year_id').eq('school_id', schoolId).order('name'),
       client.from('subjects').select('id, name, code').eq('school_id', schoolId).order('name'),
     ]);
     if (classes.error || subjects.error) {
@@ -107,10 +107,12 @@ bootProtectedPage({
       resultBox.replaceChildren();
       const data = new FormData(form);
       const due = String(data.get('due_at') || '');
+      const selectedClass = (classes.data ?? []).find((row) => row.id === String(data.get('class_id') || ''));
       const inserted = await insertSchoolRow(client, 'homework_assignments', {
         school_id: schoolId,
         class_id: String(data.get('class_id') || ''),
         subject_id: String(data.get('subject_id') || ''),
+        academic_year_id: selectedClass?.academic_year_id || null,
         teacher_user_id: view.user.id,
         title: String(data.get('title') || '').trim(),
         instructions: String(data.get('instructions') || '').trim(),

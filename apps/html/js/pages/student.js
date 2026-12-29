@@ -290,7 +290,7 @@ bootProtectedPage({
           return;
         }
         homeworkResult.append(createPanel([
-          el('p', { className: 'status status-ok', id: 'student-homework-banner', text: `Rendu relu en base : ${reread.data.content} · ${reread.data.status} · id ${reread.data.id}` }),
+          el('p', { className: 'status status-ok', id: 'student-homework-banner', text: `Rendu relu en base : ${reread.data.content} · ${reread.data.status} · devoir ${String(data.get('assignment_id') || '')} · id ${reread.data.id}` }),
         ]));
         await reloadHomework();
       });

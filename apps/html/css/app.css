@@ -38,6 +38,7 @@ button, input { font: inherit; }
 .space-nav a { padding: 0.3rem 0.55rem; border-radius: 0.4rem; }
 .space-nav a.active { background: #0f766e; }
 .sub-nav { display: flex; gap: 0.6rem; flex-wrap: wrap; margin: 0.4rem 0 0.8rem; }
+.space-line { margin: 0.2rem 0 0.4rem; font-weight: 600; }
 .sub-nav a { padding: 0.25rem 0.5rem; border-radius: 0.35rem; text-decoration: none; border: 1px solid var(--line); }
 .sub-nav a.active { background: #ccfbf1; border-color: #0f766e; }
 .session-meta { display: flex; gap: 0.75rem; align-items: center; }

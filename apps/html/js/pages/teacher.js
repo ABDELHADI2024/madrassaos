@@ -46,6 +46,11 @@ bootProtectedPage({
       body,
       currentPage: 'teacher',
     });
+    body.append(el('p', {
+      className: 'muted',
+      id: 'teacher-space-label',
+      text: 'Libellé d’espace de cette page : Enseignant.',
+    }));
 
     const schoolId = pickSchoolId(view);
     if (!schoolId) {
@@ -243,9 +248,17 @@ bootProtectedPage({
         const data = new FormData(publishForm);
         const classId = asLiveUuid(data.get('class_id'));
         const subjectId = asLiveUuid(data.get('subject_id'));
+        const selectedClass = classRows.find((row) => row.id === classId);
+        const academicYearId = asLiveUuid(selectedClass?.academic_year_id);
         if (!classId || !subjectId) {
           publishResult.append(createPanel([
             el('p', { className: 'status status-error', text: 'Classe ou matière sans uuid. L’écriture homework_assignments n’est pas tentée.' }),
+          ]));
+          return;
+        }
+        if (!academicYearId) {
+          publishResult.append(createPanel([
+            el('p', { className: 'status status-error', text: 'Année scolaire sans uuid. L’écriture homework_assignments n’est pas tentée, car le rendu élève exige academic_year_id.' }),
           ]));
           return;
         }
@@ -254,6 +267,7 @@ bootProtectedPage({
           school_id: schoolId,
           class_id: classId,
           subject_id: subjectId,
+          academic_year_id: academicYearId,
           teacher_user_id: view.user.id,
           title: String(data.get('title') || '').trim(),
           instructions: String(data.get('instructions') || '').trim(),

@@ -22,13 +22,19 @@ export function renderStatus(target, kind, message) {
   target.append(el('p', { className: `status status-${kind}`, text: message }));
 }
 
+export function spaceLabelForPage(space, currentPage) {
+  if (currentPage === 'teacher' && (space === 'family' || space === 'teacher')) return 'Enseignant';
+  return SPACE_LABELS[space] || space;
+}
+
 function familyLinks(view, currentPage) {
   const roles = view.roles || [];
   const links = [{ href: './family.html', id: 'family', text: 'Famille' }];
   if (roles.includes('teacher')) links.push({ href: './teacher.html', id: 'teacher', text: 'Enseignant' });
   if (roles.includes('parent')) links.push({ href: './parent.html', id: 'parent', text: 'Parent' });
   if (roles.includes('student')) links.push({ href: './student.html', id: 'student', text: 'Élève' });
-  return el('nav', { className: 'sub-nav', 'aria-label': 'Espaces famille' }, links.map((link) =>
+  const navLabel = currentPage === 'teacher' ? 'Espace enseignant' : 'Espaces famille';
+  return el('nav', { className: 'sub-nav', 'aria-label': navLabel }, links.map((link) =>
     el('a', {
       href: link.href,
       className: link.id === currentPage ? 'active' : '',
@@ -55,6 +61,18 @@ function schoolLinks(view, currentPage) {
     { href: './school-discipline.html', id: 'discipline', text: 'Discipline' },
     { href: './school-messages.html', id: 'messages', text: 'Messagerie' },
     { href: './school-notifications.html', id: 'notifications', text: 'Notifications' },
+    { href: './school-lms.html', id: 'lms', text: 'LMS' },
+    { href: './school-orientation.html', id: 'orientation', text: 'Orientation' },
+    { href: './school-calendar.html', id: 'calendar', text: 'Agenda' },
+    { href: './school-surveys.html', id: 'surveys', text: 'Enquêtes' },
+    { href: './school-activities.html', id: 'activities', text: 'Activités' },
+    { href: './school-assets.html', id: 'assets', text: 'Inventaire' },
+    { href: './school-facilities.html', id: 'facilities', text: 'Locaux' },
+    { href: './school-hr-work.html', id: 'hr-work', text: 'Temps RH' },
+    { href: './school-fees.html', id: 'fees', text: 'Tarifs' },
+    { href: './school-dunning.html', id: 'dunning', text: 'Impayés' },
+    { href: './school-documents.html', id: 'documents', text: 'Documents' },
+    { href: './school-massar.html', id: 'massar', text: 'Massar' },
     ...(canOpenSchoolRoleSpace(view.snapshot, 'finance')
       ? [{ href: './school-finance.html', id: 'finance', text: 'Finance scolaire' }]
       : []),
@@ -88,7 +106,7 @@ export function renderAppShell({ root, view, currentSpace, client, title, body, 
       el('a', {
         href: SPACE_HREFS[space],
         className: space === currentSpace ? 'active' : '',
-        text: SPACE_LABELS[space],
+        text: spaceLabelForPage(space, currentPage),
       }),
     )),
     el('div', { className: 'session-meta' }, [
@@ -120,8 +138,10 @@ export function renderAppShell({ root, view, currentSpace, client, title, body, 
       ? schoolLinks(view, currentPage || 'school')
       : null;
 
+  const displayedSpace = spaceLabelForPage(currentSpace, currentPage);
   const main = el('main', { className: 'app-main' }, [
     el('h1', { text: title }),
+    el('p', { className: 'space-line', id: 'space-label', text: `Espace : ${displayedSpace}` }),
     roles,
     subnav,
     body,
