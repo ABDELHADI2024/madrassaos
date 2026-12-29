@@ -15,6 +15,7 @@ import { describeGradeRow, gradePayload, insertGradeEntry, loadGradeEntries, rer
 import { canOpenTeacherSpace } from '../permissions.js';
 import { loadClassesByIds, loadStudentsForClasses, loadTeacherAssignments, pickSchoolId } from '../scope.js';
 import { createPanel, el, renderAppShell } from '../layout.js';
+import { loadSchoolRows, missingTableLabel, rereadSchoolRow, updateSchoolRow } from '../live-table.js';
 import { denyFamilyRole, studentsTable } from './family-guard.js';
 
 bootProtectedPage({
@@ -109,6 +110,78 @@ bootProtectedPage({
         : el('p', { className: 'status status-info', text: 'La requête a réussi et n’a retourné aucun élève visible pour ces classes.' }),
       el('p', { className: 'muted', text: `${students.length} élève(s) lu(s) depuis students / enrollments.` }),
     ]));
+
+    const homeworkBox = el('div', { className: 'stack' });
+    const homeworkResult = el('div', { className: 'stack', id: 'teacher-homework-result' });
+    body.append(homeworkBox, homeworkResult);
+    async function reloadHomework() {
+      homeworkBox.replaceChildren();
+      const listed = await loadSchoolRows(client, 'homework_submissions', 'id, assignment_id, student_id, content, status, teacher_feedback', schoolId, 'submitted_at');
+      if (listed.missing) {
+        homeworkBox.append(createPanel([
+          el('p', { className: 'status status-warn', text: missingTableLabel('homework_submissions') }),
+        ]));
+        return;
+      }
+      if (listed.error) {
+        homeworkBox.append(createPanel([
+          el('p', { className: 'status status-error', text: `Erreur réelle de lecture homework_submissions : ${describeError(listed.error)}` }),
+        ]));
+        return;
+      }
+      const rows = listed.data ?? [];
+      homeworkBox.append(createPanel([
+        el('h2', { text: 'Rendus de devoir visibles' }),
+        el('p', { text: `${rows.length} ligne(s) lue(s) depuis homework_submissions.` }),
+        rows.length
+          ? el('ul', { className: 'plain' }, rows.map((row) =>
+              el('li', { text: `${row.content || ''} · ${row.status} · id ${row.id}` }),
+            ))
+          : el('p', { className: 'status status-info', text: 'La requête a réussi et n’a retourné aucun rendu visible.' }),
+      ]));
+    }
+    await reloadHomework();
+    const homeworkForm = el('form', { className: 'form-grid', id: 'teacher-homework-correct-form' }, [
+      el('h2', { text: 'Corriger un rendu submitted' }),
+      el('input', { name: 'teacher_feedback', type: 'text', required: 'required', placeholder: 'Appréciation' }),
+      el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer la correction' }),
+    ]);
+    homeworkForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      homeworkResult.replaceChildren();
+      const listed = await client.from('homework_submissions').select('id, content, status').eq('school_id', schoolId).eq('status', 'submitted').order('submitted_at', { ascending: false }).limit(1).maybeSingle();
+      if (listed.error || !listed.data?.id) {
+        homeworkResult.append(createPanel([
+          el('p', { className: listed.error ? 'status status-error' : 'status status-warn', text: listed.error ? `Lecture homework_submissions refusée : ${describeError(listed.error)}` : 'Aucun rendu submitted lu. La correction n’invente aucune ligne.' }),
+        ]));
+        return;
+      }
+      const data = new FormData(homeworkForm);
+      const updated = await updateSchoolRow(client, 'homework_submissions', listed.data.id, {
+        status: 'reviewed',
+        teacher_feedback: String(data.get('teacher_feedback') || '').trim(),
+        graded_by: view.user.id,
+        graded_at: new Date().toISOString(),
+      }, 'id, content, status, teacher_feedback');
+      if (updated.error || !updated.data) {
+        homeworkResult.append(createPanel([
+          el('p', { className: 'status status-error', text: `Erreur réelle de correction homework_submissions : ${describeError(updated.error)}` }),
+        ]));
+        return;
+      }
+      const reread = await rereadSchoolRow(client, 'homework_submissions', 'id, content, status, teacher_feedback', updated.data.id);
+      if (reread.error || !reread.data) {
+        homeworkResult.append(createPanel([
+          el('p', { className: 'status status-error', text: 'La relecture homework_submissions n’a retourné aucune ligne. Aucun succès n’est simulé.' }),
+        ]));
+        return;
+      }
+      homeworkResult.append(createPanel([
+        el('p', { className: 'status status-ok', id: 'teacher-homework-banner', text: `Rendu relu en base : ${reread.data.content} · ${reread.data.status} · ${reread.data.teacher_feedback || ''} · id ${reread.data.id}` }),
+      ]));
+      await reloadHomework();
+    });
+    body.append(createPanel([homeworkForm]));
 
     const evalBox = el('div', { className: 'stack' });
     const evalResult = el('div', { className: 'stack' });

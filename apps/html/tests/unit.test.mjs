@@ -543,7 +543,15 @@ describe('sources du socle', () => {
     assert.match(circuitsPage, /sms_record_school_payment/);
     assert.match(circuitsPage, /sms_generate_report_card_snapshot/);
     assert.match(circuitsPage, /sms_publish_report_card_snapshot/);
+    assert.match(circuitsPage, /sms_convert_admission/);
+    assert.match(circuitsPage, /sms_approve_school_expense/);
+    assert.match(circuitsPage, /notifications_log/);
+    assert.match(circuitsPage, /homework_submissions/);
     assert.match(circuitsPage, /classifyCircuitStep/);
+    assert.match(readFileSync(join(HTML_ROOT, 'scripts/load-local-schema.sh'), 'utf8'), /20261229170000_html_qualify_user_profiles_helpers/);
+    assert.equal(existsSync(join(REPO_ROOT, 'supabase/migrations/20261229170000_html_qualify_user_profiles_helpers.sql')), true);
+    assert.match(readFileSync(join(HTML_ROOT, 'js/pages/teacher.js'), 'utf8'), /teacher-homework-correct-form/);
+    assert.match(financeRolePage, /sms_approve_school_expense/);
     assert.match(circuitsPage, /ABSENTE/);
     assert.match(circuitsPage, /Aucun bulletin certifié/);
     assert.equal(/saas_invoices|saas_payments/.test(circuitsPage), false);

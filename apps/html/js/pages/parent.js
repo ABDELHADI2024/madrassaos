@@ -171,7 +171,7 @@ bootProtectedPage({
         return;
       }
       authResult.append(createPanel([
-        el('p', { className: 'status status-ok', text: `Ligne relue en base : ${reread.data.title} · ${reread.data.status} · id ${reread.data.id}` }),
+        el('p', { className: 'status status-ok', id: 'parent-authorization-banner', text: `Ligne relue en base : ${reread.data.title} · ${reread.data.status} · id ${reread.data.id}` }),
       ]));
       await reloadAuthorizations();
     });

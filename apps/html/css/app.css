@@ -27,6 +27,9 @@ button, input { font: inherit; }
   padding: 0.9rem 1.25rem;
   background: #134e4a;
   color: var(--brand-ink);
+  position: sticky;
+  top: 0;
+  z-index: 2;
 }
 .app-header a { color: var(--brand-ink); text-decoration: none; }
 .brand { display: flex; flex-direction: column; gap: 0.15rem; }

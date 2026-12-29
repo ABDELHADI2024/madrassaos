@@ -53,7 +53,7 @@ export const CIRCUITS = Object.freeze([
     code: 'admission',
     label: 'Admission',
     tables: Object.freeze(['admissions', 'enrollments', 'student_enrollments', 'academic_years']),
-    rpcs: Object.freeze([]),
+    rpcs: Object.freeze(['sms_convert_admission']),
     scope: 'school',
   }),
   Object.freeze({
@@ -123,7 +123,7 @@ export const CIRCUITS = Object.freeze([
     code: 'depenses',
     label: 'Dépenses',
     tables: Object.freeze(['school_expenses']),
-    rpcs: Object.freeze([]),
+    rpcs: Object.freeze(['sms_create_school_expense', 'sms_approve_school_expense']),
     scope: 'school',
   }),
   Object.freeze({
@@ -315,6 +315,30 @@ function rpcProbeArgs(rpc, { schoolId, groupId }) {
       p_school_id: schoolId || '00000000-0000-0000-0000-000000000000',
       p_snapshot_id: '00000000-0000-0000-0000-000000000000',
       p_actor: '00000000-0000-0000-0000-000000000000',
+    };
+  }
+  if (rpc === 'sms_convert_admission') {
+    return {
+      p_school: schoolId || '00000000-0000-0000-0000-000000000000',
+      p_year: '00000000-0000-0000-0000-000000000000',
+      p_admission: '00000000-0000-0000-0000-000000000000',
+      p_class: '00000000-0000-0000-0000-000000000000',
+      p_student: null,
+    };
+  }
+  if (rpc === 'sms_create_school_expense') {
+    return {
+      p_school_id: schoolId || '00000000-0000-0000-0000-000000000000',
+      p_academic_year_id: '00000000-0000-0000-0000-000000000000',
+      p_category: 'probe',
+      p_label: 'probe',
+      p_amount_cents: 1,
+    };
+  }
+  if (rpc === 'sms_approve_school_expense') {
+    return {
+      p_school_id: schoolId || '00000000-0000-0000-0000-000000000000',
+      p_expense_id: '00000000-0000-0000-0000-000000000000',
     };
   }
   return {};

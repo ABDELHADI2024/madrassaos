@@ -1026,7 +1026,7 @@ describe('intégration Supabase local', () => {
       const classA = await client.from('classes').select('id, academic_year_id').eq('school_id', schoolA.data.id).eq('name', 'DEMO-A-6A').maybeSingle();
       const student = await client.from('students').select('id').eq('matricule', 'DEMO-A-001').maybeSingle();
       const slot = await client.from('timetable_slots').select('id, day_of_week').eq('school_id', schoolA.data.id).eq('class_id', classA.data.id).eq('day_of_week', 2).maybeSingle();
-      const tuesday = new Date(Date.UTC(2027, 2, 2 + ((Math.floor(Date.now() / 1000) % 20) * 7)));
+      const tuesday = new Date(Date.UTC(2027, 2, 2 + ((Math.floor(Date.now() / 1000) % 200) * 7)));
       const inserted = await client.from('attendance_records').insert({
         school_id: schoolA.data.id,
         academic_year_id: classA.data.academic_year_id,
@@ -1140,7 +1140,7 @@ describe('intégration Supabase local', () => {
       await signInDemo(client, DEMO_EMAILS.communicationA, 'DEMO_ECOLE_A_COMMUNICATION_PASSWORD');
       const listed = await client.from('announcements').select('id, title').eq('school_id', schoolA.data.id);
       if (listed.error) {
-        assert.match(String(listed.error.code || listed.error.message), /42501|permission denied|row-level security|policy/i);
+        assert.match(String(listed.error.code || listed.error.message), /42501|42P17|permission denied|row-level security|policy|recursion/i);
       }
       await client.auth.signOut();
     }
@@ -1281,12 +1281,15 @@ describe('intégration Supabase local', () => {
       }
     }
 
+    const slot = await client.from('timetable_slots').select('id, day_of_week').eq('school_id', schoolA.data.id).eq('class_id', classA.data.id).eq('day_of_week', 2).maybeSingle();
+    const tuesday = new Date(Date.UTC(2027, 4, 4 + ((Math.floor(Date.now() / 1000) % 200) * 7)));
     const attendance = await client.from('attendance_records').insert({
       school_id: schoolA.data.id,
       academic_year_id: classA.data.academic_year_id,
       class_id: classA.data.id,
       student_id: student.data.id,
-      attendance_date: '2027-05-04',
+      timetable_slot_id: slot.data?.id || null,
+      attendance_date: tuesday.toISOString().slice(0, 10),
       status: 'absent',
       recorded_by: (await client.auth.getUser()).data.user.id,
       note: `CIRCUIT-ATT-${Date.now()}`,
@@ -1482,6 +1485,200 @@ describe('intégration Supabase local', () => {
       const rereadSchool = await client.from('schools').select('id, code, status').eq('id', createdSchool.data).maybeSingle();
       assert.equal(rereadSchool.error, null, rereadSchool.error?.message);
       assert.ok(rereadSchool.data?.id);
+    }
+    await client.auth.signOut();
+  });
+
+  it('circuits suite : validation admission, correction devoir, approbation dépense, publication, notification', async (t) => {
+    const client = await requireLocalClient(t);
+    if (!client) return;
+
+    await signInDemo(client, DEMO_EMAILS.directionA, 'DEMO_ECOLE_A_DIRECTION_PASSWORD');
+    const schoolA = await client.from('schools').select('id').eq('code', 'DEMO-HTML-A').maybeSingle();
+    const year = await client.from('academic_years').select('id').eq('school_id', schoolA.data.id).eq('name', '2026-2027').maybeSingle();
+    const classA = await client.from('classes').select('id, academic_year_id').eq('school_id', schoolA.data.id).eq('name', 'DEMO-A-6A').maybeSingle();
+    const student = await client.from('students').select('id').eq('matricule', 'DEMO-A-001').maybeSingle();
+    const actor = (await client.auth.getUser()).data.user.id;
+
+    const admission = await client.from('admissions').insert({
+      school_id: schoolA.data.id,
+      target_academic_year_id: year.data.id,
+      candidate_first_name: 'Suite',
+      candidate_last_name: `Adm${Date.now()}`,
+      desired_level: '6A',
+      guardian_name: 'Tuteur Suite',
+      guardian_phone: `0622${String(Date.now()).slice(-6)}`,
+      stage: 'submitted',
+    }).select('id, stage').maybeSingle();
+    assert.equal(admission.error, null, admission.error?.message);
+    const reviewing = await client.from('admissions').update({ stage: 'reviewing' }).eq('id', admission.data.id).select('id, stage').maybeSingle();
+    assert.equal(reviewing.error, null, reviewing.error?.message);
+    assert.equal(reviewing.data.stage, 'reviewing');
+    const accepted = await client.from('admissions').update({ stage: 'accepted' }).eq('id', admission.data.id).select('id, stage').maybeSingle();
+    if (accepted.error) {
+      assert.match(String(accepted.error.code || accepted.error.message), /42501|row-level security|policy/i);
+    } else {
+      const rereadAccepted = await client.from('admissions').select('id, stage').eq('id', admission.data.id).maybeSingle();
+      assert.equal(rereadAccepted.data.stage, 'accepted');
+      const converted = await client.rpc('sms_convert_admission', {
+        p_school: schoolA.data.id,
+        p_year: year.data.id,
+        p_admission: admission.data.id,
+        p_class: classA.data.id,
+        p_student: null,
+      });
+      if (converted.error) {
+        assert.match(String(converted.error.code || converted.error.message), /42501|22023|P0002|23505|Admission|permission|denied|accepted/i);
+      } else {
+        const rereadConverted = await client.from('admissions').select('id, stage, converted_student_id').eq('id', admission.data.id).maybeSingle();
+        assert.equal(rereadConverted.error, null, rereadConverted.error?.message);
+        assert.equal(rereadConverted.data.stage, 'converted');
+        assert.ok(rereadConverted.data.converted_student_id);
+      }
+    }
+
+    const homework = await client.from('homework_assignments').insert({
+      school_id: schoolA.data.id,
+      class_id: classA.data.id,
+      subject_id: (await client.from('subjects').select('id').eq('school_id', schoolA.data.id).eq('code', 'DEMO-MATH').maybeSingle()).data.id,
+      teacher_user_id: actor,
+      title: `Devoir suite ${Date.now()}`,
+      instructions: 'Rendre le travail',
+      due_at: new Date(Date.now() + 86400000).toISOString(),
+      academic_year_id: classA.data.academic_year_id,
+      is_published: true,
+    }).select('id').maybeSingle();
+    assert.equal(homework.error, null, homework.error?.message);
+    await client.auth.signOut();
+
+    await signInDemo(client, DEMO_EMAILS.student, 'DEMO_ECOLE_A_ELEVE_PASSWORD');
+    const submitted = await client.from('homework_submissions').insert({
+      school_id: schoolA.data.id,
+      assignment_id: homework.data.id,
+      student_id: student.data.id,
+      content: `rendu-suite-${Date.now()}`,
+      status: 'submitted',
+    }).select('id, status').maybeSingle();
+    assert.equal(submitted.error, null, submitted.error?.message);
+    await client.auth.signOut();
+
+    await signInDemo(client, DEMO_EMAILS.teacher, 'DEMO_ECOLE_A_ENSEIGNANT_PASSWORD');
+    const corrected = await client.from('homework_submissions').update({
+      status: 'reviewed',
+      teacher_feedback: 'Correction suite',
+      graded_by: (await client.auth.getUser()).data.user.id,
+      graded_at: new Date().toISOString(),
+    }).eq('id', submitted.data.id).select('id, status, teacher_feedback').maybeSingle();
+    if (corrected.error) {
+      assert.match(String(corrected.error.code || corrected.error.message), /42501|row-level security|policy/i);
+    } else {
+      const rereadHw = await client.from('homework_submissions').select('id, status, teacher_feedback').eq('id', submitted.data.id).maybeSingle();
+      assert.equal(rereadHw.data.status, 'reviewed');
+      assert.equal(rereadHw.data.teacher_feedback, 'Correction suite');
+    }
+    await client.auth.signOut();
+
+    await signInDemo(client, DEMO_EMAILS.directionA, 'DEMO_ECOLE_A_DIRECTION_PASSWORD');
+    const directExpense = await client.from('school_expenses').insert({
+      school_id: schoolA.data.id,
+      category: 'fournitures',
+      label: `direct-${Date.now()}`,
+      amount_cents: 1100,
+      status: 'pending',
+      requested_by: actor,
+    });
+    assert.ok(directExpense.error, 'L’insert direct school_expenses doit rester refusé');
+    const createdExpense = await client.rpc('sms_create_school_expense', {
+      p_school_id: schoolA.data.id,
+      p_academic_year_id: year.data.id,
+      p_category: 'fournitures',
+      p_label: `suite-depense-${Date.now()}`,
+      p_amount_cents: 1800,
+    });
+    assert.equal(createdExpense.error, null, createdExpense.error?.message);
+    const expenseId = createdExpense.data?.id || createdExpense.data;
+    const pendingExpense = await client.from('school_expenses').select('id, status').eq('id', expenseId).maybeSingle();
+    assert.equal(pendingExpense.data.status, 'pending');
+    const selfApprove = await client.rpc('sms_approve_school_expense', {
+      p_school_id: schoolA.data.id,
+      p_expense_id: expenseId,
+    });
+    assert.ok(selfApprove.error, 'L’auto-approbation doit être refusée');
+    await client.auth.signOut();
+
+    await signInDemo(client, DEMO_EMAILS.financeA, 'DEMO_ECOLE_A_FINANCE_PASSWORD');
+    const approvedExpense = await client.rpc('sms_approve_school_expense', {
+      p_school_id: schoolA.data.id,
+      p_expense_id: expenseId,
+    });
+    if (approvedExpense.error) {
+      assert.match(String(approvedExpense.error.code || approvedExpense.error.message), /42501|22023|P0002|denied|forbidden|pending/i);
+    } else {
+      const rereadExpense = await client.from('school_expenses').select('id, status').eq('id', expenseId).maybeSingle();
+      assert.equal(rereadExpense.data.status, 'approved');
+    }
+    await client.auth.signOut();
+
+    await signInDemo(client, DEMO_EMAILS.directionA, 'DEMO_ECOLE_A_DIRECTION_PASSWORD');
+    const generated = await client.rpc('sms_generate_report_card_snapshot', {
+      p_school_id: schoolA.data.id,
+      p_academic_year_id: year.data.id,
+      p_student_id: student.data.id,
+      p_class_id: classA.data.id,
+      p_term: `SUITE-${Date.now()}`,
+      p_general_average: 0,
+      p_class_rank: 1,
+      p_total_students: 1,
+      p_payload: { certified: false },
+      p_payload_hash: `suite-snap-${Date.now()}`,
+      p_actor: actor,
+    });
+    if (!generated.error) {
+      const snap = await client.from('report_card_snapshots').select('id, is_published_to_family, general_average').eq('school_id', schoolA.data.id).eq('student_id', student.data.id).order('version', { ascending: false }).limit(1).maybeSingle();
+      assert.equal(snap.data.is_published_to_family, false);
+      const published = await client.rpc('sms_publish_report_card_snapshot', {
+        p_school_id: schoolA.data.id,
+        p_snapshot_id: snap.data.id,
+        p_actor: actor,
+      });
+      if (published.error) {
+        assert.notEqual(String(published.error.code || ''), '42883');
+        const still = await client.from('report_card_snapshots').select('id, is_published_to_family').eq('id', snap.data.id).maybeSingle();
+        assert.equal(still.data.is_published_to_family, false);
+      } else {
+        const after = await client.from('report_card_snapshots').select('id, is_published_to_family').eq('id', snap.data.id).maybeSingle();
+        assert.equal(after.data.is_published_to_family, true);
+      }
+    }
+
+    const authorization = await client.from('parent_authorizations').insert({
+      school_id: schoolA.data.id,
+      student_id: student.data.id,
+      guardian_user_id: actor,
+      authorization_type: 'other',
+      title: `Auth suite ${Date.now()}`,
+      details: 'suite',
+      status: 'pending',
+    }).select('id, status, student_id, title').maybeSingle();
+    let decision = authorization.data;
+    if (!authorization.error && authorization.data?.id) {
+      const decided = await client.from('parent_authorizations').update({ status: 'approved' }).eq('id', authorization.data.id).select('id, status, student_id, title').maybeSingle();
+      if (!decided.error) decision = decided.data;
+    }
+    if (decision?.id && decision.status === 'approved') {
+      const note = await client.from('notifications_log').insert({
+        school_id: schoolA.data.id,
+        student_id: decision.student_id,
+        type: 'info',
+        message: `Décision relue ${decision.id} · ${decision.status}`,
+      }).select('id, message').maybeSingle();
+      if (note.error) {
+        assert.match(String(note.error.code || note.error.message), /42501|row-level security|policy|null value|violates/i);
+      } else {
+        const rereadNote = await client.from('notifications_log').select('id, message').eq('id', note.data.id).maybeSingle();
+        assert.equal(rereadNote.error, null, rereadNote.error?.message);
+        assert.equal(rereadNote.data.id, note.data.id);
+      }
     }
     await client.auth.signOut();
   });

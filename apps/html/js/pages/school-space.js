@@ -906,6 +906,13 @@ async function renderCommunicationOps(body, client, view, schoolId) {
       headers: ['Sujet', 'Expéditeur', 'Destinataire', 'Annonce'],
       cells: (row) => [row.subject, row.sender_user_id, row.recipient_user_id, row.is_announcement],
     });
+    await renderTableOperation(listBox, client, schoolId, {
+      table: 'notifications_log',
+      columns: 'id, school_id, student_id, type, message, created_at',
+      orderColumn: 'created_at',
+      headers: ['Type', 'Message', 'Élève', 'Id'],
+      cells: (row) => [row.type, row.message, row.student_id, row.id],
+    });
   }
   await reloadCommunication();
   await renderWriteForm(body, client, schoolId, {

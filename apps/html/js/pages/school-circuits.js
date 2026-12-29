@@ -29,7 +29,7 @@ import {
   rereadSchoolInvoice,
   rereadSchoolPayment,
 } from '../school-finance.js';
-import { attendancePayload, insertAttendanceRecord, rereadAttendanceRecord } from '../attendance.js';
+import { attendancePayload, insertAttendanceRecord, loadTimetableSlots, rereadAttendanceRecord } from '../attendance.js';
 import { formatGradeDisplay } from '../c05.js';
 import { evaluationPayload, insertEvaluation, rereadEvaluation } from '../evaluations.js';
 import { gradePayload, insertGradeEntry, rereadGradeEntry } from '../grades.js';
@@ -322,6 +322,7 @@ bootProtectedPage({
         if (missingPrimary) {
           panel.append(el('p', { className: 'status status-warn', text: missingTableLabel('report_card_snapshots') }));
         } else if (schoolId && !probes.rpcs.find((row) => row.name === 'sms_generate_report_card_snapshot')?.missing) {
+          let lastSnapshotId = null;
           const form = el('form', { className: 'form-grid', id: 'circuit-bulletins-form' }, [
             el('h3', { text: 'Générer un cliché non publié' }),
             el('select', { name: 'class_id', required: 'required' }, optionNodes(classRows, (row) => row.name)),
@@ -358,7 +359,7 @@ bootProtectedPage({
               .select('id, student_id, term, version, general_average, is_published_to_family')
               .eq('school_id', schoolId)
               .eq('student_id', String(data.get('student_id') || ''))
-              .order('version', { ascending: false })
+              .order('created_at', { ascending: false })
               .limit(1)
               .maybeSingle();
             if (listed.error || !listed.data) {
@@ -368,8 +369,9 @@ bootProtectedPage({
               write = writeOutcome({ code: 'PUBLISHED_UNEXPECTED', message: 'cliché publié' }, null);
               resultBox.append(el('p', { className: 'status status-error', text: 'Le cliché relu est publié à la famille. Aucun bulletin certifié n’est accepté dans ce lot.' }));
             } else {
+              lastSnapshotId = listed.data.id;
               write = writeOutcome(null, listed.data.id);
-              resultBox.append(el('p', { className: 'status status-ok', text: `Cliché relu en base : période ${listed.data.term} · version ${listed.data.version} · moyenne ${listed.data.general_average} · publié famille non · id ${listed.data.id}` }));
+              resultBox.append(el('p', { className: 'status status-ok', id: 'circuit-bulletin-snapshot', text: `Cliché relu en base : période ${listed.data.term} · version ${listed.data.version} · moyenne ${listed.data.general_average} · publié famille non · id ${listed.data.id}` }));
               applyStatus();
               await reloadCircuitLists();
             }
@@ -382,13 +384,14 @@ bootProtectedPage({
             el('button', { className: 'btn btn-primary', type: 'submit', text: 'Tenter sms_publish_report_card_snapshot' }),
           ]);
           bindWrite(publishForm, resultBox, async () => {
-            const latest = await client
-              .from('report_card_snapshots')
-              .select('id, is_published_to_family')
-              .eq('school_id', schoolId)
-              .order('version', { ascending: false })
-              .limit(1)
-              .maybeSingle();
+            const snapshotId = lastSnapshotId;
+            if (!snapshotId) {
+              step = { attempted: true, blocked: true, errorCode: 'aucun cliché relu dans cette session' };
+              resultBox.append(el('p', { className: 'status status-warn', text: 'Aucun cliché relu dans cette session. La publication n’invente aucun identifiant.' }));
+              applyStatus();
+              return;
+            }
+            const latest = await rereadSchoolRow(client, 'report_card_snapshots', 'id, is_published_to_family', snapshotId);
             if (latest.error || !latest.data?.id) {
               step = { attempted: true, blocked: true, errorCode: latest.error?.code || 'relecture vide' };
               resultBox.append(el('p', { className: 'status status-error', text: latest.error ? `Relecture report_card_snapshots refusée : ${describeError(latest.error)}` : 'Aucun cliché lu. La publication n’est pas tentée avec un identifiant inventé.' }));
@@ -402,15 +405,20 @@ bootProtectedPage({
             });
             if (published.error) {
               step = { attempted: true, blocked: true, errorCode: published.error.code || published.error.message };
+              const still = await rereadSchoolRow(client, 'report_card_snapshots', 'id, is_published_to_family', latest.data.id);
               resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle RPC sms_publish_report_card_snapshot : ${describeError(published.error)}` }));
+              if (still.data?.id) {
+                resultBox.append(el('p', { className: 'status status-warn', text: `Cliché relu après refus : publié famille ${still.data.is_published_to_family ? 'oui' : 'non'} · id ${still.data.id}. Aucun bulletin certifié.` }));
+              }
             } else {
-              const reread = await rereadSchoolRow(client, 'report_card_snapshots', 'id, is_published_to_family', latest.data.id);
-              if (reread.data?.is_published_to_family) {
-                step = { attempted: true, blocked: true, errorCode: 'PUBLISHED_UNEXPECTED' };
-                resultBox.append(el('p', { className: 'status status-error', text: `La publication famille a réussi pour ${latest.data.id}. Aucun bulletin certifié n’est accepté dans ce lot.` }));
+              const reread = await rereadSchoolRow(client, 'report_card_snapshots', 'id, is_published_to_family, general_average', latest.data.id);
+              if (reread.error || !reread.data) {
+                step = { attempted: true, blocked: true, errorCode: reread.error?.code || 'relecture vide' };
+                resultBox.append(el('p', { className: 'status status-error', text: 'La relecture report_card_snapshots n’a retourné aucune ligne. Aucun succès n’est simulé.' }));
               } else {
-                step = { attempted: true, rereadId: reread.data?.id || latest.data.id };
-                resultBox.append(el('p', { className: 'status status-ok', text: `Cliché relu après tentative : publié famille non · id ${latest.data.id}` }));
+                step = { attempted: true, rereadId: reread.data.id };
+                resultBox.append(el('p', { className: 'status status-ok', id: 'circuit-bulletin-published', text: `Cliché relu en base : publié famille ${reread.data.is_published_to_family ? 'oui' : 'non'} · moyenne ${reread.data.general_average} · id ${reread.data.id}. Aucun bulletin certifié.` }));
+                await reloadCircuitLists();
               }
             }
             applyStatus();
@@ -449,7 +457,7 @@ bootProtectedPage({
             resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture admissions : ${describeError(result.error)}` }));
           } else {
             write = writeOutcome(null, result.data.id);
-            resultBox.append(el('p', { className: 'status status-ok', text: `Ligne relue en base : ${result.data.candidate_last_name} ${result.data.candidate_first_name} · ${result.data.stage} · id ${result.data.id}` }));
+            resultBox.append(el('p', { className: 'status status-ok', id: 'circuit-admission-created', text: `Ligne relue en base : ${result.data.candidate_last_name} ${result.data.candidate_first_name} · ${result.data.stage} · id ${result.data.id}` }));
             applyStatus();
             await reloadCircuitLists();
           }
@@ -480,7 +488,7 @@ bootProtectedPage({
             } else {
               step = { attempted: true, rereadId: reread.data.id };
               write = writeOutcome(null, reread.data.id);
-              resultBox.append(el('p', { className: 'status status-ok', text: `Candidature relue en base : ${reread.data.candidate_last_name} ${reread.data.candidate_first_name} · ${reread.data.stage} · id ${reread.data.id}` }));
+              resultBox.append(el('p', { className: 'status status-ok', id: 'circuit-admission-reviewing', text: `Candidature relue en base : ${reread.data.candidate_last_name} ${reread.data.candidate_first_name} · ${reread.data.stage} · id ${reread.data.id}` }));
               applyStatus();
               await reloadCircuitLists();
             }
@@ -488,6 +496,89 @@ bootProtectedPage({
           applyStatus();
         });
         panel.append(advanceForm);
+        const acceptForm = el('form', { className: 'form-grid', id: 'circuit-admission-accept-form' }, [
+          el('h3', { text: 'Valider une candidature reviewing' }),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Passer à accepted' }),
+        ]);
+        bindWrite(acceptForm, resultBox, async () => {
+          const listed = await client.from('admissions').select('id, candidate_last_name, candidate_first_name, stage, target_academic_year_id').eq('school_id', schoolId).eq('stage', 'reviewing').order('created_at', { ascending: false }).limit(1).maybeSingle();
+          if (listed.error || !listed.data?.id) {
+            step = { attempted: true, blocked: Boolean(listed.error), errorCode: listed.error?.code || 'aucune candidature reviewing' };
+            resultBox.append(el('p', { className: listed.error ? 'status status-error' : 'status status-warn', text: listed.error ? `Lecture admissions refusée : ${describeError(listed.error)}` : 'Aucune candidature reviewing lue. L’étape suivante n’invente aucune ligne.' }));
+            applyStatus();
+            return;
+          }
+          const updated = await updateSchoolRow(client, 'admissions', listed.data.id, { stage: 'accepted' }, 'id, candidate_last_name, candidate_first_name, stage');
+          if (updated.error || !updated.data) {
+            step = { attempted: true, blocked: true, errorCode: updated.error?.code || updated.error?.message };
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle de validation admissions : ${describeError(updated.error)}` }));
+          } else {
+            const reread = await rereadSchoolRow(client, 'admissions', 'id, candidate_last_name, candidate_first_name, stage', updated.data.id);
+            if (reread.error || !reread.data) {
+              step = { attempted: true, blocked: true, errorCode: reread.error?.code || 'relecture vide' };
+              resultBox.append(el('p', { className: 'status status-error', text: 'La relecture admissions n’a retourné aucune ligne. Aucun succès n’est simulé.' }));
+            } else {
+              step = { attempted: true, rereadId: reread.data.id };
+              write = writeOutcome(null, reread.data.id);
+              resultBox.append(el('p', { className: 'status status-ok', id: 'circuit-admission-accepted', text: `Candidature relue en base : ${reread.data.candidate_last_name} ${reread.data.candidate_first_name} · ${reread.data.stage} · id ${reread.data.id}` }));
+              applyStatus();
+              await reloadCircuitLists();
+            }
+          }
+          applyStatus();
+        });
+        panel.append(acceptForm);
+        const convertForm = el('form', { className: 'form-grid', id: 'circuit-admission-convert-form' }, [
+          el('h3', { text: 'Convertir une candidature accepted' }),
+          el('select', { id: 'circuit_adm_class', name: 'class_id', required: 'required' }, optionNodes(classRows, (row) => row.name)),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Tenter sms_convert_admission' }),
+        ]);
+        bindWrite(convertForm, resultBox, async (data) => {
+          const listed = await client.from('admissions').select('id, candidate_last_name, candidate_first_name, stage, target_academic_year_id').eq('school_id', schoolId).eq('stage', 'accepted').order('created_at', { ascending: false }).limit(1).maybeSingle();
+          if (listed.error || !listed.data?.id) {
+            step = { attempted: true, blocked: Boolean(listed.error), errorCode: listed.error?.code || 'aucune candidature accepted' };
+            resultBox.append(el('p', { className: listed.error ? 'status status-error' : 'status status-warn', text: listed.error ? `Lecture admissions refusée : ${describeError(listed.error)}` : 'Aucune candidature accepted lue. La conversion n’invente aucun identifiant.' }));
+            applyStatus();
+            return;
+          }
+          const classId = String(data.get('class_id') || '');
+          const selected = classRows.find((row) => row.id === classId);
+          const converted = await client.rpc('sms_convert_admission', {
+            p_school: schoolId,
+            p_year: listed.data.target_academic_year_id,
+            p_admission: listed.data.id,
+            p_class: classId,
+            p_student: null,
+          });
+          if (converted.error) {
+            step = { attempted: true, blocked: true, errorCode: converted.error.code || converted.error.message };
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle RPC sms_convert_admission : ${describeError(converted.error)}` }));
+            applyStatus();
+            return;
+          }
+          const studentId = converted.data?.id || converted.data;
+          const reread = await rereadSchoolRow(client, 'admissions', 'id, candidate_last_name, candidate_first_name, stage, converted_student_id', listed.data.id);
+          if (reread.error || !reread.data) {
+            step = { attempted: true, blocked: true, errorCode: reread.error?.code || 'relecture vide' };
+            resultBox.append(el('p', { className: 'status status-error', text: 'La relecture admissions n’a retourné aucune ligne. Aucun succès n’est simulé.' }));
+          } else {
+            const enrollment = await client.from('enrollments').select('id, student_id, class_id, status').eq('school_id', schoolId).eq('student_id', reread.data.converted_student_id || studentId).eq('class_id', selected?.id || classId).maybeSingle();
+            step = { attempted: true, rereadId: reread.data.id };
+            write = writeOutcome(null, reread.data.id);
+            resultBox.append(el('p', { className: 'status status-ok', id: 'circuit-admission-converted', text: `Admission relue en base : ${reread.data.candidate_last_name} ${reread.data.candidate_first_name} · ${reread.data.stage} · id ${reread.data.id} · élève ${reread.data.converted_student_id || studentId}` }));
+            if (enrollment.error) {
+              resultBox.append(el('p', { className: 'status status-error', text: `Relecture enrollments refusée : ${describeError(enrollment.error)}` }));
+            } else if (!enrollment.data?.id) {
+              resultBox.append(el('p', { className: 'status status-warn', text: 'Aucune inscription enrollments relue après conversion. Aucun identifiant n’est inventé.' }));
+            } else {
+              resultBox.append(el('p', { className: 'status status-ok', id: 'circuit-admission-enrollment', text: `Inscription relue en base : ${enrollment.data.status} · id ${enrollment.data.id}` }));
+            }
+            applyStatus();
+            await reloadCircuitLists();
+          }
+          applyStatus();
+        });
+        panel.append(convertForm);
       } else if (circuit.code === 'pedagogie' && schoolId) {
         const form = el('form', { className: 'form-grid', id: 'circuit-pedagogie-form' }, [
           el('h3', { text: 'Créer une classe' }),
@@ -608,7 +699,7 @@ bootProtectedPage({
             resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle d’écriture homework_assignments : ${describeError(result.error)}` }));
           } else {
             write = writeOutcome(null, result.data.id);
-            resultBox.append(el('p', { className: 'status status-ok', text: `Ligne relue en base : ${result.data.title} · id ${result.data.id}` }));
+            resultBox.append(el('p', { className: 'status status-ok', id: 'circuit-devoir-created', text: `Ligne relue en base : ${result.data.title} · id ${result.data.id}` }));
             applyStatus();
             await reloadCircuitLists();
           }
@@ -616,6 +707,44 @@ bootProtectedPage({
         });
         panel.append(form);
         panel.append(el('p', { className: 'muted', text: 'Le rendu élève s’écrit dans homework_submissions depuis student.html. Le hub relit les rendus visibles.' }));
+        const gradeHomework = el('form', { className: 'form-grid', id: 'circuit-devoir-correct-form' }, [
+          el('h3', { text: 'Corriger un rendu submitted' }),
+          el('input', { name: 'teacher_feedback', type: 'text', required: 'required', placeholder: 'Appréciation' }),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer la correction' }),
+        ]);
+        bindWrite(gradeHomework, resultBox, async (data) => {
+          const listed = await client.from('homework_submissions').select('id, content, status, student_id').eq('school_id', schoolId).eq('status', 'submitted').order('submitted_at', { ascending: false }).limit(1).maybeSingle();
+          if (listed.error || !listed.data?.id) {
+            step = { attempted: true, blocked: Boolean(listed.error), errorCode: listed.error?.code || 'aucun rendu submitted' };
+            resultBox.append(el('p', { className: listed.error ? 'status status-error' : 'status status-warn', text: listed.error ? `Lecture homework_submissions refusée : ${describeError(listed.error)}` : 'Aucun rendu submitted lu. La correction n’invente aucune ligne.' }));
+            applyStatus();
+            return;
+          }
+          const updated = await updateSchoolRow(client, 'homework_submissions', listed.data.id, {
+            status: 'reviewed',
+            teacher_feedback: String(data.get('teacher_feedback') || '').trim(),
+            graded_by: view.user.id,
+            graded_at: new Date().toISOString(),
+          }, 'id, content, status, teacher_feedback');
+          if (updated.error || !updated.data) {
+            step = { attempted: true, blocked: true, errorCode: updated.error?.code || updated.error?.message };
+            resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle de correction homework_submissions : ${describeError(updated.error)}` }));
+          } else {
+            const reread = await rereadSchoolRow(client, 'homework_submissions', 'id, content, status, teacher_feedback', updated.data.id);
+            if (reread.error || !reread.data) {
+              step = { attempted: true, blocked: true, errorCode: reread.error?.code || 'relecture vide' };
+              resultBox.append(el('p', { className: 'status status-error', text: 'La relecture homework_submissions n’a retourné aucune ligne. Aucun succès n’est simulé.' }));
+            } else {
+              step = { attempted: true, rereadId: reread.data.id };
+              write = writeOutcome(null, reread.data.id);
+              resultBox.append(el('p', { className: 'status status-ok', id: 'circuit-devoir-corrected', text: `Rendu relu en base : ${reread.data.content} · ${reread.data.status} · ${reread.data.teacher_feedback || ''} · id ${reread.data.id}` }));
+              applyStatus();
+              await reloadCircuitLists();
+            }
+          }
+          applyStatus();
+        });
+        panel.append(gradeHomework);
       } else if (circuit.code === 'notes' && schoolId) {
         const form = el('form', { className: 'form-grid', id: 'circuit-notes-form' }, [
           el('h3', { text: 'Saisir une note' }),
@@ -699,12 +828,15 @@ bootProtectedPage({
             applyStatus();
             return;
           }
+          const slots = await loadTimetableSlots(client, schoolId, [classId]);
+          const isoDow = new Date(`${attendanceDate.value}T00:00:00Z`).getUTCDay() || 7;
+          const matchingSlot = (slots.data || []).find((row) => Number(row.day_of_week) === isoDow && row.class_id === classId);
           const payload = attendancePayload({
             schoolId,
             academicYearId: selected?.academic_year_id,
             classId,
             studentId: String(data.get('student_id') || ''),
-            timetableSlotId: null,
+            timetableSlotId: matchingSlot?.id || null,
             attendanceDate: attendanceDate.value,
             status: 'absent',
             recordedBy: view.user.id,
@@ -894,6 +1026,7 @@ bootProtectedPage({
         });
         panel.append(form);
       } else if (circuit.code === 'depenses' && schoolId) {
+        let lastExpenseId = null;
         const form = el('form', { className: 'form-grid', id: 'circuit-depenses-form' }, [
           el('h3', { text: 'Demander une dépense' }),
           el('input', { name: 'category', type: 'text', required: 'required', value: 'fournitures' }),
@@ -931,9 +1064,10 @@ bootProtectedPage({
                 step = { attempted: true, blocked: true, errorCode: reread.error?.code || 'relecture vide' };
                 resultBox.append(el('p', { className: 'status status-error', text: 'La relecture school_expenses n’a retourné aucune ligne. Aucun succès n’est simulé.' }));
               } else {
+                lastExpenseId = reread.data.id;
                 write = writeOutcome(null, reread.data.id);
                 step = { attempted: true, rereadId: reread.data.id };
-                resultBox.append(el('p', { className: 'status status-ok', text: `Dépense relue en base : ${reread.data.label} · ${reread.data.status} · id ${reread.data.id}` }));
+                resultBox.append(el('p', { className: 'status status-ok', id: 'circuit-depenses-pending', text: `Dépense relue en base : ${reread.data.label} · ${reread.data.status} · id ${reread.data.id}` }));
                 applyStatus();
                 await reloadCircuitLists();
               }
@@ -948,6 +1082,44 @@ bootProtectedPage({
           applyStatus();
         });
         panel.append(form);
+        const approveExpense = el('form', { className: 'form-grid', id: 'circuit-depenses-approve-form' }, [
+          el('h3', { text: 'Approuver une dépense pending' }),
+          el('p', { className: 'muted', text: 'Chemin canonique sms_approve_school_expense. L’insert direct déjà refusé n’est pas contourné. L’auto-approbation doit être refusée.' }),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Tenter sms_approve_school_expense' }),
+        ]);
+        bindWrite(approveExpense, resultBox, async () => {
+          const listed = lastExpenseId
+            ? await client.from('school_expenses').select('id, label, status, requested_by').eq('id', lastExpenseId).maybeSingle()
+            : await client.from('school_expenses').select('id, label, status, requested_by').eq('school_id', schoolId).eq('status', 'pending').order('created_at', { ascending: false }).limit(1).maybeSingle();
+          if (listed.error || !listed.data?.id) {
+            step = { attempted: true, blocked: Boolean(listed.error), errorCode: listed.error?.code || 'aucune dépense pending' };
+            resultBox.append(el('p', { className: listed.error ? 'status status-error' : 'status status-warn', text: listed.error ? `Lecture school_expenses refusée : ${describeError(listed.error)}` : 'Aucune dépense pending lue. L’approbation n’invente aucun identifiant.' }));
+            applyStatus();
+            return;
+          }
+          const approved = await client.rpc('sms_approve_school_expense', {
+            p_school_id: schoolId,
+            p_expense_id: listed.data.id,
+          });
+          if (approved.error) {
+            step = { attempted: true, blocked: true, errorCode: approved.error.code || approved.error.message };
+            resultBox.append(el('p', { className: 'status status-error', id: 'circuit-depenses-approve-error', text: `Erreur réelle RPC sms_approve_school_expense : ${describeError(approved.error)} · dépense ${listed.data.id}` }));
+          } else {
+            const reread = await rereadSchoolRow(client, 'school_expenses', 'id, label, status, amount_cents', listed.data.id);
+            if (reread.error || !reread.data) {
+              step = { attempted: true, blocked: true, errorCode: reread.error?.code || 'relecture vide' };
+              resultBox.append(el('p', { className: 'status status-error', text: 'La relecture school_expenses n’a retourné aucune ligne. Aucun succès n’est simulé.' }));
+            } else {
+              step = { attempted: true, rereadId: reread.data.id };
+              write = writeOutcome(null, reread.data.id);
+              resultBox.append(el('p', { className: 'status status-ok', id: 'circuit-depenses-approved', text: `Dépense relue en base : ${reread.data.label} · ${reread.data.status} · id ${reread.data.id}` }));
+              applyStatus();
+              await reloadCircuitLists();
+            }
+          }
+          applyStatus();
+        });
+        panel.append(approveExpense);
       } else if (circuit.code === 'documents' && schoolId) {
         const form = el('form', { className: 'form-grid', id: 'circuit-documents-form' }, [
           el('h3', { text: 'Demander un document' }),
@@ -1087,7 +1259,7 @@ bootProtectedPage({
             } else {
               step = { attempted: true, rereadId: reread.data.id };
               write = writeOutcome(null, reread.data.id);
-              resultBox.append(el('p', { className: 'status status-ok', text: `Autorisation relue en base : ${reread.data.title} · ${reread.data.status} · id ${reread.data.id}` }));
+              resultBox.append(el('p', { className: 'status status-ok', id: 'circuit-auth-reviewed', text: `Autorisation relue en base : ${reread.data.title} · ${reread.data.status} · id ${reread.data.id}` }));
               applyStatus();
               await reloadCircuitLists();
             }
@@ -1406,6 +1578,79 @@ bootProtectedPage({
       }
 
       applyStatus();
+    }
+
+    if (schoolId) {
+      const notifyPanel = createPanel([]);
+      notifyPanel.id = 'circuit-notifications';
+      notifyPanel.append(el('h2', { text: 'Notifications liées à une décision relue' }));
+      const notifyList = el('div', { className: 'stack' });
+      const notifyResult = el('div', { className: 'stack' });
+      notifyPanel.append(notifyList, notifyResult);
+      body.append(notifyPanel);
+      const listedNotes = await loadSchoolRows(client, 'notifications_log', 'id, type, message, student_id, created_at', schoolId, 'created_at');
+      if (listedNotes.missing) {
+        notifyList.append(el('p', { className: 'status status-warn', text: missingTableLabel('notifications_log') }));
+      } else if (listedNotes.error) {
+        notifyList.append(el('p', { className: 'status status-error', text: `Erreur réelle de lecture notifications_log : ${describeError(listedNotes.error)}` }));
+      } else {
+        notifyList.append(el('p', { text: `${(listedNotes.data || []).length} ligne(s) lue(s) depuis notifications_log.` }));
+        if ((listedNotes.data || []).length) {
+          notifyList.append(simpleTable(
+            ['Type', 'Message', 'Élève', 'Id'],
+            listedNotes.data,
+            (row) => [row.type, row.message, row.student_id, row.id],
+          ));
+        }
+      }
+      const notifyForm = el('form', { className: 'form-grid', id: 'circuit-notification-form' }, [
+        el('h3', { text: 'Écrire une notification liée à une décision' }),
+        el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer la notification' }),
+      ]);
+      bindWrite(notifyForm, notifyResult, async () => {
+        const decision = await client.from('parent_authorizations').select('id, title, status, student_id').eq('school_id', schoolId).in('status', ['approved', 'rejected']).order('id', { ascending: false }).limit(1).maybeSingle();
+        const fallback = decision.data?.id
+          ? decision
+          : await client.from('student_requests').select('id, subject, status, student_id').eq('school_id', schoolId).in('status', ['approved', 'rejected']).order('id', { ascending: false }).limit(1).maybeSingle();
+        if ((decision.error && !fallback.data) || !fallback.data?.id) {
+          notifyResult.append(el('p', { className: 'status status-warn', text: decision.error ? `Lecture de décision refusée : ${describeError(decision.error)}` : 'Aucune décision approved/rejected relue. La notification n’invente aucun identifiant.' }));
+          return;
+        }
+        const source = fallback.data;
+        const inserted = await insertSchoolRow(client, 'notifications_log', {
+          school_id: schoolId,
+          student_id: source.student_id || null,
+          type: 'info',
+          message: `Décision relue ${source.id} · ${source.status} · ${source.title || source.subject || ''}`,
+        }, 'id, type, message, student_id');
+        if (inserted.missing) {
+          notifyResult.append(el('p', { className: 'status status-warn', text: missingTableLabel('notifications_log') }));
+          return;
+        }
+        if (inserted.error || !inserted.data?.id) {
+          notifyResult.append(el('p', { className: 'status status-error', id: 'circuit-notification-error', text: `Erreur réelle d’écriture notifications_log : ${describeError(inserted.error)}` }));
+          return;
+        }
+        const reread = await rereadSchoolRow(client, 'notifications_log', 'id, type, message, student_id', inserted.data.id);
+        if (reread.error || !reread.data) {
+          notifyResult.append(el('p', { className: 'status status-error', text: 'La relecture notifications_log n’a retourné aucune ligne. Aucun succès n’est simulé.' }));
+          return;
+        }
+        notifyResult.append(el('p', { className: 'status status-ok', id: 'circuit-notification-banner', text: `Notification relue en base : ${reread.data.message} · id ${reread.data.id}` }));
+        const relisted = await loadSchoolRows(client, 'notifications_log', 'id, type, message, student_id, created_at', schoolId, 'created_at');
+        if (!relisted.missing && !relisted.error) {
+          notifyList.replaceChildren();
+          notifyList.append(el('p', { text: `${(relisted.data || []).length} ligne(s) lue(s) depuis notifications_log.` }));
+          if ((relisted.data || []).length) {
+            notifyList.append(simpleTable(
+              ['Type', 'Message', 'Élève', 'Id'],
+              relisted.data,
+              (row) => [row.type, row.message, row.student_id, row.id],
+            ));
+          }
+        }
+      });
+      notifyPanel.append(notifyForm);
     }
   },
 });

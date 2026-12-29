@@ -4,6 +4,7 @@ import { canListSchoolLife, canWriteSchoolFinance } from '../permissions.js';
 import { canOpenSchoolRoleSpace, schoolRoleSpaceRefusal } from '../role-spaces.js';
 import { pickSchoolId } from '../scope.js';
 import { createPanel, el, renderAppShell } from '../layout.js';
+import { loadSchoolRows, missingTableLabel, rereadSchoolRow } from '../live-table.js';
 import {
   createSchoolInvoice,
   describeFeeSchedule,
@@ -556,5 +557,72 @@ bootProtectedPage({
     });
 
     body.append(createPanel([paymentForm]));
+
+    const expenseBox = el('div', { className: 'stack' });
+    const expenseResult = el('div', { className: 'stack', id: 'finance-expense-result' });
+    body.append(expenseBox, expenseResult);
+    async function reloadExpenses() {
+      expenseBox.replaceChildren();
+      const listed = await loadSchoolRows(client, 'school_expenses', 'id, category, label, amount_cents, status, requested_by', schoolId, 'id');
+      if (listed.missing) {
+        expenseBox.append(createPanel([
+          el('p', { className: 'status status-warn', text: missingTableLabel('school_expenses') }),
+        ]));
+        return;
+      }
+      if (listed.error) {
+        expenseBox.append(createPanel([
+          el('p', { className: 'status status-error', text: `Erreur réelle de lecture school_expenses : ${describeError(listed.error)}` }),
+        ]));
+        return;
+      }
+      const rows = listed.data ?? [];
+      expenseBox.append(createPanel([
+        el('h2', { text: 'Dépenses scolaires' }),
+        el('p', { text: `${rows.length} ligne(s) lue(s) depuis school_expenses.` }),
+        rows.length
+          ? simpleTable(['Libellé', 'Montant', 'Statut', 'Id'], rows, (row) => [row.label, row.amount_cents, row.status, row.id])
+          : el('p', { className: 'status status-info', text: 'La requête a réussi et n’a retourné aucune dépense visible.' }),
+      ]));
+    }
+    await reloadExpenses();
+    const approveForm = el('form', { className: 'form-grid', id: 'finance-expense-approve-form' }, [
+      el('h2', { text: 'Approuver une dépense pending' }),
+      el('p', { className: 'muted', text: 'Approbation uniquement par sms_approve_school_expense. L’insert direct n’est pas utilisé. L’auto-approbation est refusée par la RPC.' }),
+      el('button', { className: 'btn btn-primary', type: 'submit', text: 'Tenter sms_approve_school_expense' }),
+    ]);
+    approveForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      expenseResult.replaceChildren();
+      const listed = await client.from('school_expenses').select('id, label, status, requested_by').eq('school_id', schoolId).eq('status', 'pending').order('created_at', { ascending: false }).limit(1).maybeSingle();
+      if (listed.error || !listed.data?.id) {
+        expenseResult.append(createPanel([
+          el('p', { className: listed.error ? 'status status-error' : 'status status-warn', text: listed.error ? `Lecture school_expenses refusée : ${describeError(listed.error)}` : 'Aucune dépense pending lue. L’approbation n’invente aucun identifiant.' }),
+        ]));
+        return;
+      }
+      const approved = await client.rpc('sms_approve_school_expense', {
+        p_school_id: schoolId,
+        p_expense_id: listed.data.id,
+      });
+      if (approved.error) {
+        expenseResult.append(createPanel([
+          el('p', { className: 'status status-error', id: 'finance-expense-approve-error', text: `Erreur réelle RPC sms_approve_school_expense : ${describeError(approved.error)} · dépense ${listed.data.id}` }),
+        ]));
+        return;
+      }
+      const reread = await rereadSchoolRow(client, 'school_expenses', 'id, label, status, amount_cents', listed.data.id);
+      if (reread.error || !reread.data) {
+        expenseResult.append(createPanel([
+          el('p', { className: 'status status-error', text: 'La relecture school_expenses n’a retourné aucune ligne. Aucun succès n’est simulé.' }),
+        ]));
+        return;
+      }
+      expenseResult.append(createPanel([
+        el('p', { className: 'status status-ok', id: 'finance-expense-banner', text: `Dépense relue en base : ${reread.data.label} · ${reread.data.status} · id ${reread.data.id}` }),
+      ]));
+      await reloadExpenses();
+    });
+    body.append(createPanel([approveForm]));
   },
 });
