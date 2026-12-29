@@ -4,8 +4,8 @@
  * et les 81 nouvelles cibles de la vision (docs/sms-fonctionnel-003/audit/MATRICE-NOUVELLES-CIBLES.csv).
  * Identifiants stables : un libellé peut changer, jamais l'id.
  * L'activation d'une fonctionnalité découle des interrupteurs M01-M14 de l'abonnement
- * (schools.enabled_modules) : M01/M02 toujours actifs (règle domaine existante),
- * les autres exigent la présence de chaque module requis. Aucune donnée n'est supprimée
+ * (schools.enabled_modules) : chaque module requis, y compris M01 et M02, doit être
+ * présent dans la liste de l'établissement. Aucune donnée n'est supprimée
  * par une désactivation : seules les interfaces et actions sont masquées côté serveur.
  */
 import type { PlatformModuleCode } from './catalog';
@@ -370,7 +370,7 @@ export function featureDependenciesOf(featureId: string): readonly string[] {
 }
 
 export function isFeatureEnabled(feature: FeatureDefinition, enabledModules: readonly string[]): boolean {
-  return feature.platformModules.every((m) => m === 'M01' || m === 'M02' || enabledModules.includes(m));
+  return feature.platformModules.every((m) => enabledModules.includes(m));
 }
 
 export function enabledFeatures(enabledModules: readonly string[]): FeatureDefinition[] {

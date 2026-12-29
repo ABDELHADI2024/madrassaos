@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { requireSchoolContext } from '@/lib/school-context';
+import { requireSchoolModule } from '@/lib/module-guard';
 import { getEffectivePermissionsForUser, hasEffectivePermission } from '@/lib/rbac';
 import { sanitizeIlikeTerm } from '@/lib/search-filter';
 import { createStudent, linkGuardianToStudent, unlinkGuardianFromStudent } from './actions';
@@ -28,6 +29,8 @@ export default async function StudentsPage({
       </main>
     );
   }
+
+  await requireSchoolModule('M01', school.id);
 
   const effective = await getEffectivePermissionsForUser(db, school.id, user.id, isPlatformAdmin, isOwner);
   const canReadStudents = hasEffectivePermission(effective, 'students.read');

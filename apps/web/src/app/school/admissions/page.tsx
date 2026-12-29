@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { requireSchoolContext } from '@/lib/school-context';
+import { requireSchoolModule } from '@/lib/module-guard';
 import { getEffectivePermissionsForUser, hasEffectivePermission } from '@/lib/rbac';
 import { sanitizeIlikeTerm } from '@/lib/search-filter';
 import { createAdmission, updateAdmissionStatus, enrollAdmittedStudent } from './actions';
@@ -43,6 +44,8 @@ export default async function AdmissionsPage({
       </main>
     );
   }
+
+  await requireSchoolModule('M02', school.id);
 
   const effective = await getEffectivePermissionsForUser(db, school.id, user.id, isPlatformAdmin, isOwner);
   const canReadAdmissions = hasEffectivePermission(effective, 'admissions.read');

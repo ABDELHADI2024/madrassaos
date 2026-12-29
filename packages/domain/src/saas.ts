@@ -310,9 +310,9 @@ export function validateProspectConversion(convertedSchoolId: string | null | un
 
 export function isModuleSubscribed(enabledModules: readonly string[] | null | undefined, moduleCode: string): boolean {
   const normalized = moduleCode.trim().toUpperCase();
-  if (normalized === 'M01' || normalized === 'M02') return true;
+  if (!normalized) return false;
   if (!enabledModules || enabledModules.length === 0) return false;
-  return enabledModules.includes(normalized);
+  return enabledModules.some((code) => code.trim().toUpperCase() === normalized);
 }
 
 export function isSameTenantSchool(userSchoolIds: readonly string[], targetSchoolId: string, isPlatformAdmin = false): boolean {

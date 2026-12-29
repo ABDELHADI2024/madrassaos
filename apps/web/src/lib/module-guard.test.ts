@@ -23,3 +23,12 @@ describe('resolveModuleForPath', () => {
     expect(resolveModuleForPath('/platform')).toBeNull();
   });
 });
+
+describe('M01 M02 subscription', () => {
+  it('requires the school enabled_modules list', async () => {
+    const { isModuleSubscribed } = await import('@sms-pro/domain');
+    expect(isModuleSubscribed(['M01', 'M02'], 'M01')).toBe(true);
+    expect(isModuleSubscribed(['M02'], 'M01')).toBe(false);
+    expect(isModuleSubscribed(['M01'], 'M02')).toBe(false);
+  });
+});

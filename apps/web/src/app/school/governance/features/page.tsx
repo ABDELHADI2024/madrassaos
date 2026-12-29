@@ -65,7 +65,7 @@ export default async function GovernanceFeaturesPage({
         <h1 className="mt-1 text-3xl font-bold">Catalogue &amp; fonctionnalités</h1>
         <p className="mt-1 text-sm text-slate-500">
           {school.commercial_name ?? school.name} — {enabledCount}/{FEATURE_CATALOG.length} fonctionnalités actives
-          selon les modules souscrits ({enabledModules.join(', ') || 'M01, M02 par défaut'}). La désactivation d&apos;un module
+          selon les modules souscrits ({enabledModules.join(', ') || 'aucun module activé'}). La désactivation d&apos;un module
           masque ses interfaces et bloque ses actions, sans supprimer les données.
         </p>
       </header>

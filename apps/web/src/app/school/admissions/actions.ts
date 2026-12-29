@@ -1,5 +1,6 @@
 'use server';
 import { requireSchoolPermission } from '@/lib/rbac';
+import { requireSchoolModule } from '@/lib/module-guard';
 import { startCircuitInstance } from '@/lib/workflows';
 import { canTransitionAdmissionStage, hasClassCapacity } from '@sms-pro/domain';
 import { redirect } from 'next/navigation';
@@ -65,6 +66,7 @@ async function assertClassCapacityAvailable(
 export async function createAdmission(formData: FormData) {
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
+  await requireSchoolModule('M02', school_id);
   const { db } = await requireSchoolPermission(school_id, 'admissions.manage', 'mutation');
 
   let documents_checklist;
@@ -122,6 +124,7 @@ export async function updateAdmissionStatus(formData: FormData) {
   const academic_year_id = field(formData, 'academic_year_id');
   const id = field(formData, 'id');
   const rawStatus = field(formData, 'status');
+  await requireSchoolModule('M02', school_id);
   const { db } = await requireSchoolPermission(school_id, 'admissions.manage', 'mutation');
 
   if (![school_id, academic_year_id, id].every((v) => z.string().uuid().safeParse(v).success)) {
@@ -178,6 +181,7 @@ export async function enrollAdmittedStudent(formData: FormData) {
   const admission_id = field(formData, 'admission_id');
   const student_id = field(formData, 'student_id');
   const class_id = field(formData, 'class_id');
+  await requireSchoolModule('M02', school_id);
   const { db } = await requireSchoolPermission(school_id, 'admissions.manage', 'mutation');
 
   if (
@@ -226,6 +230,7 @@ export async function enrollAdmittedStudent(formData: FormData) {
 export async function createEnrollment(formData: FormData) {
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
+  await requireSchoolModule('M02', school_id);
   const { db } = await requireSchoolPermission(school_id, 'admissions.manage', 'mutation');
 
   const parsed = enrollmentSchema.safeParse({
@@ -277,6 +282,7 @@ export async function updateEnrollment(formData: FormData) {
   const school_id = field(formData, 'school_id');
   const academic_year_id = field(formData, 'academic_year_id');
   const id = field(formData, 'id');
+  await requireSchoolModule('M02', school_id);
   const { db } = await requireSchoolPermission(school_id, 'admissions.manage', 'mutation');
 
   const parsed = z
@@ -313,6 +319,7 @@ export async function bulkEnrollStudents(formData: FormData) {
   const academic_year_id = field(formData, 'academic_year_id');
   const class_id = field(formData, 'class_id');
   const studentIdsJson = field(formData, 'student_ids_json');
+  await requireSchoolModule('M02', school_id);
   const { db } = await requireSchoolPermission(school_id, 'admissions.manage', 'mutation');
 
   let studentIds: string[];
