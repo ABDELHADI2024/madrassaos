@@ -1,0 +1,296 @@
+{
+  "rewrites": [
+    {
+      "source": "/login",
+      "destination": "/login.html"
+    },
+    {
+      "source": "/platform",
+      "destination": "/super_admin.html"
+    },
+    {
+      "source": "/platform/schools",
+      "destination": "/super_admin.html"
+    },
+    {
+      "source": "/platform/settings",
+      "destination": "/super_admin.html"
+    },
+    {
+      "source": "/platform/audit",
+      "destination": "/super_admin.html"
+    },
+    {
+      "source": "/platform/support",
+      "destination": "/super_admin.html"
+    },
+    {
+      "source": "/platform/groups",
+      "destination": "/super_admin.html"
+    },
+    {
+      "source": "/platform/billing",
+      "destination": "/super_admin.html"
+    },
+    {
+      "source": "/platform/subscriptions",
+      "destination": "/super_admin.html"
+    },
+    {
+      "source": "/platform/agreements",
+      "destination": "/super_admin.html"
+    },
+    {
+      "source": "/platform/modules",
+      "destination": "/super_admin.html"
+    },
+    {
+      "source": "/platform/clients",
+      "destination": "/super_admin.html"
+    },
+    {
+      "source": "/platform/prospects",
+      "destination": "/super_admin.html"
+    },
+    {
+      "source": "/group",
+      "destination": "/group_owner.html"
+    },
+    {
+      "source": "/group/owner",
+      "destination": "/group_owner.html"
+    },
+    {
+      "source": "/group/director",
+      "destination": "/group_director.html"
+    },
+    {
+      "source": "/group/pedagogy",
+      "destination": "/group_pedagogy.html"
+    },
+    {
+      "source": "/group/finance",
+      "destination": "/group_finance.html"
+    },
+    {
+      "source": "/group/administration",
+      "destination": "/group_administration.html"
+    },
+    {
+      "source": "/group/auditor",
+      "destination": "/group_auditor.html"
+    },
+    {
+      "source": "/group/secretary",
+      "destination": "/group_secretary.html"
+    },
+    {
+      "source": "/school",
+      "destination": "/owner.html"
+    },
+    {
+      "source": "/school/owner",
+      "destination": "/owner.html"
+    },
+    {
+      "source": "/school/director",
+      "destination": "/director.html"
+    },
+    {
+      "source": "/school/pedagogic-director",
+      "destination": "/pedagogic_director.html"
+    },
+    {
+      "source": "/school/finance",
+      "destination": "/finance.html"
+    },
+    {
+      "source": "/school/admin",
+      "destination": "/school_admin.html"
+    },
+    {
+      "source": "/school/secretary",
+      "destination": "/secretary.html"
+    },
+    {
+      "source": "/school/admissions",
+      "destination": "/admissions.html"
+    },
+    {
+      "source": "/school/hr",
+      "destination": "/hr.html"
+    },
+    {
+      "source": "/school/communication",
+      "destination": "/communication.html"
+    },
+    {
+      "source": "/school/surveillant-general",
+      "destination": "/surveillant_general.html"
+    },
+    {
+      "source": "/school/surveillant",
+      "destination": "/surveillant.html"
+    },
+    {
+      "source": "/school/staff",
+      "destination": "/staff.html"
+    },
+    {
+      "source": "/school/transport",
+      "destination": "/transport_manager.html"
+    },
+    {
+      "source": "/school/canteen",
+      "destination": "/canteen_manager.html"
+    },
+    {
+      "source": "/school/library",
+      "destination": "/librarian.html"
+    },
+    {
+      "source": "/school/nurse",
+      "destination": "/nurse.html"
+    },
+    {
+      "source": "/portal/teacher",
+      "destination": "/teacher.html"
+    },
+    {
+      "source": "/portal/parent",
+      "destination": "/parent.html"
+    },
+    {
+      "source": "/portal/student",
+      "destination": "/student.html"
+    },
+    {
+      "source": "/portal/supabase-client.js",
+      "destination": "/supabase-client.js"
+    },
+    {
+      "source": "/portal/config.js",
+      "destination": "/config.js"
+    },
+    {
+      "source": "/portal/catalogue.js",
+      "destination": "/catalogue.js"
+    },
+    {
+      "source": "/portal/auth-guard.js",
+      "destination": "/auth-guard.js"
+    },
+    {
+      "source": "/portal/owner-access.js",
+      "destination": "/owner-access.js"
+    },
+    {
+      "source": "/portal/routes.js",
+      "destination": "/routes.js"
+    },
+    {
+      "source": "/portal/index.html",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/portal/login.html",
+      "destination": "/login.html"
+    },
+    {
+      "source": "/group/supabase-client.js",
+      "destination": "/supabase-client.js"
+    },
+    {
+      "source": "/group/config.js",
+      "destination": "/config.js"
+    },
+    {
+      "source": "/group/catalogue.js",
+      "destination": "/catalogue.js"
+    },
+    {
+      "source": "/group/auth-guard.js",
+      "destination": "/auth-guard.js"
+    },
+    {
+      "source": "/group/owner-access.js",
+      "destination": "/owner-access.js"
+    },
+    {
+      "source": "/group/routes.js",
+      "destination": "/routes.js"
+    },
+    {
+      "source": "/group/index.html",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/group/login.html",
+      "destination": "/login.html"
+    },
+    {
+      "source": "/platform/supabase-client.js",
+      "destination": "/supabase-client.js"
+    },
+    {
+      "source": "/platform/config.js",
+      "destination": "/config.js"
+    },
+    {
+      "source": "/platform/catalogue.js",
+      "destination": "/catalogue.js"
+    },
+    {
+      "source": "/platform/auth-guard.js",
+      "destination": "/auth-guard.js"
+    },
+    {
+      "source": "/platform/owner-access.js",
+      "destination": "/owner-access.js"
+    },
+    {
+      "source": "/platform/routes.js",
+      "destination": "/routes.js"
+    },
+    {
+      "source": "/platform/index.html",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/platform/login.html",
+      "destination": "/login.html"
+    },
+    {
+      "source": "/school/supabase-client.js",
+      "destination": "/supabase-client.js"
+    },
+    {
+      "source": "/school/config.js",
+      "destination": "/config.js"
+    },
+    {
+      "source": "/school/catalogue.js",
+      "destination": "/catalogue.js"
+    },
+    {
+      "source": "/school/auth-guard.js",
+      "destination": "/auth-guard.js"
+    },
+    {
+      "source": "/school/owner-access.js",
+      "destination": "/owner-access.js"
+    },
+    {
+      "source": "/school/routes.js",
+      "destination": "/routes.js"
+    },
+    {
+      "source": "/school/index.html",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/school/login.html",
+      "destination": "/login.html"
+    }
+  ]
+}
