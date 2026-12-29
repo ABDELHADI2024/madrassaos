@@ -174,7 +174,16 @@ export default async function ClassDetailPage({
               {enrolledRows.map((row) => (
                 <tr key={row.enrollmentId}>
                   <td className="px-4 py-3 font-medium text-[#10243A]">
-                    {row.lastName} {row.firstName}
+                    {row.studentId ? (
+                      <Link
+                        href={`/school/students/${row.studentId}?school=${encodeURIComponent(school.id)}`}
+                        className="text-[#087F78] underline-offset-2 hover:underline"
+                      >
+                        {row.lastName} {row.firstName}
+                      </Link>
+                    ) : (
+                      `${row.lastName} ${row.firstName}`
+                    )}
                   </td>
                   <td className="px-4 py-3 text-slate-600">{row.identifier ?? '—'}</td>
                   {canManageClasses && (
