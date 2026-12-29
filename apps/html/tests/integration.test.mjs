@@ -973,4 +973,225 @@ describe('intégration Supabase local', () => {
     assert.equal((directionInvoices.data ?? []).length, 1, 'La direction A doit relire la facture créée');
     await client.auth.signOut();
   });
+
+  it('espaces métier : tables live, lectures spécialistes, refus RLS et finance parent/élève', async (t) => {
+    const client = await requireLocalClient(t);
+    if (!client) return;
+
+    function missing(error) {
+      const text = `${error?.code || ''} ${error?.message || ''}`;
+      return /42P01|PGRST205|does not exist|Could not find the table/i.test(text);
+    }
+
+    await signInDemo(client, DEMO_EMAILS.directionA, 'DEMO_ECOLE_A_DIRECTION_PASSWORD');
+    const schoolA = await client.from('schools').select('id').eq('code', 'DEMO-HTML-A').maybeSingle();
+    assert.equal(schoolA.error, null, schoolA.error?.message);
+    const tables = [
+      'attendance_records',
+      'attendance_justifications',
+      'admissions',
+      'enrollments',
+      'student_enrollments',
+      'logistics_infirmary',
+      'library_books',
+      'library_loans',
+      'canteen_menus',
+      'canteen_reservations',
+      'transport_routes',
+      'transport_enrollments',
+      'hr_employees',
+      'hr_leaves',
+      'hr_contracts',
+      'announcements',
+      'messages',
+      'school_invoices',
+      'school_payments',
+    ];
+    const presence = {};
+    for (const table of tables) {
+      const probe = await client.from(table).select('id').eq('school_id', schoolA.data.id).limit(1);
+      presence[table] = !(probe.error && missing(probe.error));
+    }
+    await client.auth.signOut();
+
+    if (presence.attendance_records) {
+      await signInDemo(client, DEMO_EMAILS.surveillantA, 'DEMO_ECOLE_A_SURVEILLANT_PASSWORD');
+      const listed = await client.from('attendance_records').select('id, school_id, status').eq('school_id', schoolA.data.id);
+      assert.equal(listed.error, null, listed.error?.message);
+      const classA = await client.from('classes').select('id, academic_year_id').eq('school_id', schoolA.data.id).eq('name', 'DEMO-A-6A').maybeSingle();
+      const student = await client.from('students').select('id').eq('matricule', 'DEMO-A-001').maybeSingle();
+      const slot = await client.from('timetable_slots').select('id, day_of_week').eq('school_id', schoolA.data.id).eq('class_id', classA.data.id).eq('day_of_week', 2).maybeSingle();
+      const tuesday = new Date(Date.UTC(2027, 2, 2 + ((Math.floor(Date.now() / 1000) % 20) * 7)));
+      const inserted = await client.from('attendance_records').insert({
+        school_id: schoolA.data.id,
+        academic_year_id: classA.data.academic_year_id,
+        class_id: classA.data.id,
+        student_id: student.data.id,
+        timetable_slot_id: slot.data?.id || null,
+        attendance_date: tuesday.toISOString().slice(0, 10),
+        status: 'absent',
+        late_minutes: 0,
+        recorded_by: (await client.auth.getUser()).data.user.id,
+        note: `DEMO-ATT-SURV-${Date.now()}`,
+      }).select('id, status').maybeSingle();
+      if (inserted.error) {
+        assert.match(String(inserted.error.code || inserted.error.message), /42501|row-level security|policy|null value|violates/i);
+      } else {
+        const reread = await client.from('attendance_records').select('id, status').eq('id', inserted.data.id).maybeSingle();
+        assert.equal(reread.error, null, reread.error?.message);
+        assert.equal(reread.data.status, 'absent');
+      }
+      await client.auth.signOut();
+    }
+
+    if (presence.admissions) {
+      await signInDemo(client, DEMO_EMAILS.admissionsA, 'DEMO_ECOLE_A_ADMISSIONS_PASSWORD');
+      const listed = await client.from('admissions').select('id, school_id, stage').eq('school_id', schoolA.data.id);
+      assert.equal(listed.error, null, listed.error?.message);
+      const year = await client.from('academic_years').select('id').eq('school_id', schoolA.data.id).eq('name', '2026-2027').maybeSingle();
+      const inserted = await client.from('admissions').insert({
+        school_id: schoolA.data.id,
+        target_academic_year_id: year.data.id,
+        candidate_first_name: 'Candidat',
+        candidate_last_name: `Locale${Date.now()}`,
+        desired_level: '6A',
+        guardian_name: 'Tuteur Local',
+        guardian_phone: `0600${String(Date.now()).slice(-6)}`,
+        stage: 'submitted',
+      }).select('id, stage, candidate_last_name').maybeSingle();
+      if (inserted.error) {
+        assert.match(String(inserted.error.code || inserted.error.message), /42501|row-level security|policy|duplicate|unique/i);
+      } else {
+        const reread = await client.from('admissions').select('id, stage').eq('id', inserted.data.id).maybeSingle();
+        assert.equal(reread.error, null, reread.error?.message);
+        assert.equal(reread.data.stage, 'submitted');
+      }
+      await client.auth.signOut();
+
+      await signInDemo(client, DEMO_EMAILS.secretaryA, 'DEMO_ECOLE_A_SECRETAIRE_PASSWORD');
+      const secretaryAdmissions = await client.from('admissions').select('id').eq('school_id', schoolA.data.id);
+      assert.equal(secretaryAdmissions.error, null, secretaryAdmissions.error?.message);
+      const secretaryEnrollments = await client.from('enrollments').select('id, school_id').eq('school_id', schoolA.data.id);
+      assert.equal(secretaryEnrollments.error, null, secretaryEnrollments.error?.message);
+      await client.auth.signOut();
+    }
+
+    if (presence.logistics_infirmary) {
+      await signInDemo(client, DEMO_EMAILS.nurseA, 'DEMO_ECOLE_A_INFIRMERIE_PASSWORD');
+      const listed = await client.from('logistics_infirmary').select('id, school_id, reason, status').eq('school_id', schoolA.data.id);
+      assert.equal(listed.error, null, listed.error?.message);
+      const inserted = await client.from('logistics_infirmary').insert({
+        school_id: schoolA.data.id,
+        visit_date: '2026-12-29',
+        reason: `DEMO-INF-${Date.now()}`,
+        status: 'pending',
+        nurse_id: (await client.auth.getUser()).data.user.id,
+      }).select('id, reason, status').maybeSingle();
+      if (inserted.error) {
+        assert.match(String(inserted.error.code || inserted.error.message), /42501|row-level security|policy|null value|violates/i);
+      } else {
+        const reread = await client.from('logistics_infirmary').select('id, reason').eq('id', inserted.data.id).maybeSingle();
+        assert.equal(reread.error, null, reread.error?.message);
+      }
+      const deniedAttendance = await client.from('attendance_records').insert({
+        school_id: schoolA.data.id,
+        academic_year_id: (await client.from('academic_years').select('id').eq('school_id', schoolA.data.id).eq('name', '2026-2027').maybeSingle()).data.id,
+        class_id: (await client.from('classes').select('id').eq('name', 'DEMO-A-6A').maybeSingle()).data.id,
+        student_id: (await client.from('students').select('id').eq('matricule', 'DEMO-A-001').maybeSingle()).data.id,
+        attendance_date: '2027-04-06',
+        status: 'absent',
+        recorded_by: (await client.auth.getUser()).data.user.id,
+        note: 'DEMO-ATT-NURSE',
+      });
+      assert.ok(deniedAttendance.error, 'La RLS doit refuser l’écriture attendance_records par l’infirmerie');
+      await client.auth.signOut();
+    }
+
+    if (presence.library_books) {
+      await signInDemo(client, DEMO_EMAILS.librarianA, 'DEMO_ECOLE_A_BIBLIOTHEQUE_PASSWORD');
+      const listed = await client.from('library_books').select('id, title').eq('school_id', schoolA.data.id);
+      assert.equal(listed.error, null, listed.error?.message);
+      await client.auth.signOut();
+    }
+    if (presence.canteen_menus) {
+      await signInDemo(client, DEMO_EMAILS.canteenA, 'DEMO_ECOLE_A_CANTINE_PASSWORD');
+      const listed = await client.from('canteen_menus').select('id, title').eq('school_id', schoolA.data.id);
+      assert.equal(listed.error, null, listed.error?.message);
+      await client.auth.signOut();
+    }
+    if (presence.transport_routes) {
+      await signInDemo(client, DEMO_EMAILS.transportA, 'DEMO_ECOLE_A_TRANSPORT_PASSWORD');
+      const listed = await client.from('transport_routes').select('id, code').eq('school_id', schoolA.data.id);
+      assert.equal(listed.error, null, listed.error?.message);
+      await client.auth.signOut();
+    }
+    if (presence.hr_employees) {
+      await signInDemo(client, DEMO_EMAILS.hrA, 'DEMO_ECOLE_A_RH_PASSWORD');
+      const listed = await client.from('hr_employees').select('id, employee_code').eq('school_id', schoolA.data.id);
+      assert.equal(listed.error, null, listed.error?.message);
+      await client.auth.signOut();
+    }
+    if (presence.announcements) {
+      await signInDemo(client, DEMO_EMAILS.communicationA, 'DEMO_ECOLE_A_COMMUNICATION_PASSWORD');
+      const listed = await client.from('announcements').select('id, title').eq('school_id', schoolA.data.id);
+      if (listed.error) {
+        assert.match(String(listed.error.code || listed.error.message), /42501|permission denied|row-level security|policy/i);
+      }
+      await client.auth.signOut();
+    }
+
+    await signInDemo(client, DEMO_EMAILS.parent, 'DEMO_ECOLE_A_PARENT_PASSWORD');
+    const parentInvoices = await client.from('school_invoices').select('id, student_id, school_id');
+    assert.equal(parentInvoices.error, null, parentInvoices.error?.message);
+    const children = await client.from('students').select('id, matricule');
+    assert.equal(children.error, null, children.error?.message);
+    const childIds = new Set((children.data ?? []).map((row) => row.id));
+    for (const row of parentInvoices.data ?? []) {
+      assert.equal(childIds.has(row.student_id), true, 'Le parent ne doit voir que les factures de ses enfants visibles');
+    }
+    const parentPayments = await client.from('school_payments').select('id, invoice_id');
+    assert.equal(parentPayments.error, null, parentPayments.error?.message);
+    const parentWrite = await client.from('school_invoices').insert({
+      school_id: schoolA.data.id,
+      student_id: [...childIds][0],
+      invoice_number: `DEMO-INV-PAR-${Date.now()}`,
+      due_date: '2027-01-31',
+      total_cents: 1000,
+      paid_cents: 0,
+      status: 'issued',
+    });
+    assert.ok(parentWrite.error, 'Le parent ne doit pas écrire school_invoices');
+    await client.auth.signOut();
+
+    await signInDemo(client, DEMO_EMAILS.student, 'DEMO_ECOLE_A_ELEVE_PASSWORD');
+    const own = await client.from('students').select('id, matricule').eq('matricule', 'DEMO-A-001').maybeSingle();
+    assert.equal(own.error, null, own.error?.message);
+    const studentInvoices = await client.from('school_invoices').select('id, student_id');
+    assert.equal(studentInvoices.error, null, studentInvoices.error?.message);
+    for (const row of studentInvoices.data ?? []) {
+      assert.equal(row.student_id, own.data.id, 'L’élève ne doit voir que les factures de sa fiche');
+    }
+    const studentWrite = await client.from('school_payments').insert({
+      school_id: schoolA.data.id,
+      invoice_id: (studentInvoices.data ?? [])[0]?.id || own.data.id,
+      amount_cents: 100,
+      method: 'transfer',
+      status: 'recorded',
+    });
+    assert.ok(studentWrite.error, 'L’élève ne doit pas écrire school_payments');
+    await client.auth.signOut();
+
+    await signInDemo(client, DEMO_EMAILS.directionB, 'DEMO_ECOLE_B_DIRECTION_PASSWORD');
+    if (presence.admissions) {
+      const leak = await client.from('admissions').select('id').eq('school_id', schoolA.data.id);
+      assert.equal(leak.error, null, leak.error?.message);
+      assert.equal((leak.data ?? []).length, 0, 'La direction B ne doit voir aucune admission de l’école A');
+    }
+    if (presence.hr_employees) {
+      const leakHr = await client.from('hr_employees').select('id').eq('school_id', schoolA.data.id);
+      assert.equal(leakHr.error, null, leakHr.error?.message);
+      assert.equal((leakHr.data ?? []).length, 0, 'La direction B ne doit voir aucun employé de l’école A');
+    }
+    await client.auth.signOut();
+  });
 });

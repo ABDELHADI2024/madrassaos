@@ -44,7 +44,7 @@ bootProtectedPage({
       view,
       currentSpace: 'school',
       client,
-      title: 'Finance scolaire',
+      title: (view.roles || []).includes('finance') ? 'Espace finance' : 'Finance scolaire',
       body,
       currentPage: 'finance',
     });

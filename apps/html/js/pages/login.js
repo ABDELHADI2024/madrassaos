@@ -1,7 +1,7 @@
 import { bootLoginPage } from '../boot.js';
 import { describeError } from '../errors.js';
 import { renderStatus } from '../layout.js';
-import { hrefForSpace, loadSessionView, signInWithPassword } from '../session.js';
+import { hrefForLanding, loadSessionView, signInWithPassword } from '../session.js';
 
 const form = document.getElementById('login-form');
 const status = document.getElementById('status');
@@ -30,7 +30,7 @@ bootLoginPage({
           window.location.replace('./denied.html');
           return;
         }
-        window.location.replace(hrefForSpace(view.defaultSpace));
+        window.location.replace(hrefForLanding(view));
       } catch (error) {
         renderStatus(status, 'error', describeError(error));
       }

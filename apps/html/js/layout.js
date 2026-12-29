@@ -1,4 +1,5 @@
 import { SPACE_HREFS, SPACE_LABELS } from './roles.js';
+import { roleSpaceLinks } from './role-spaces.js';
 import { signOut } from './session.js';
 
 function el(tag, attrs = {}, children = []) {
@@ -36,7 +37,7 @@ function familyLinks(view, currentPage) {
   ));
 }
 
-function schoolLinks(currentPage) {
+function schoolLinks(view, currentPage) {
   const links = [
     { href: './school.html', id: 'school', text: 'Établissement' },
     { href: './school-students.html', id: 'students', text: 'Élèves' },
@@ -46,8 +47,15 @@ function schoolLinks(currentPage) {
     { href: './school-attendance.html', id: 'attendance', text: 'Absences' },
     { href: './school-delegations.html', id: 'delegations', text: 'Délégations' },
     { href: './school-finance.html', id: 'finance', text: 'Finance scolaire' },
+    ...roleSpaceLinks(view.snapshot),
   ];
-  return el('nav', { className: 'sub-nav', 'aria-label': 'Écrans établissement' }, links.map((link) =>
+  const seen = new Set();
+  const unique = links.filter((link) => {
+    if (seen.has(link.href)) return false;
+    seen.add(link.href);
+    return true;
+  });
+  return el('nav', { className: 'sub-nav', 'aria-label': 'Écrans établissement' }, unique.map((link) =>
     el('a', {
       href: link.href,
       className: link.id === currentPage ? 'active' : '',
@@ -95,7 +103,7 @@ export function renderAppShell({ root, view, currentSpace, client, title, body, 
   const subnav = currentSpace === 'family'
     ? familyLinks(view, currentPage || 'family')
     : currentSpace === 'school'
-      ? schoolLinks(currentPage || 'school')
+      ? schoolLinks(view, currentPage || 'school')
       : null;
 
   const main = el('main', { className: 'app-main' }, [

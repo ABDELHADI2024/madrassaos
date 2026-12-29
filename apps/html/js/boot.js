@@ -2,7 +2,7 @@ import { readBrowserConfig } from './config-guard.js';
 import { createDataClient, probeLocalAuth } from './data-client.js';
 import { describeError } from './errors.js';
 import { renderStatus } from './layout.js';
-import { hrefForSpace, loadSessionView, requireSession } from './session.js';
+import { hrefForLanding, loadSessionView, requireSession } from './session.js';
 
 export async function bootProtectedPage({ space, onReady }) {
   const root = document.getElementById('app');
@@ -63,7 +63,7 @@ export async function bootLoginPage({ onReady }) {
   try {
     const view = await loadSessionView(client);
     if (view.user && view.affiliated && view.defaultSpace) {
-      window.location.replace(hrefForSpace(view.defaultSpace));
+      window.location.replace(hrefForLanding(view));
       return;
     }
     if (view.user && !view.affiliated) {

@@ -2,6 +2,7 @@ import { bootProtectedPage } from '../boot.js';
 import { describeError } from '../errors.js';
 import { canCreateSchoolStudent, canListSchoolStudents } from '../permissions.js';
 import { pickSchoolId } from '../scope.js';
+import { schoolTitleForSnapshot } from '../role-spaces.js';
 import { createPanel, el, renderAppShell } from '../layout.js';
 
 function membershipPanel(view) {
@@ -28,7 +29,7 @@ bootProtectedPage({
       view,
       currentSpace: 'school',
       client,
-      title: 'Espace établissement',
+      title: schoolTitleForSnapshot(view.snapshot),
       body,
       currentPage: 'school',
     });

@@ -23,6 +23,8 @@ import {
 } from '../js/permissions.js';
 import { uniqueIds } from '../js/scope.js';
 import { DOCUMENTARY_ROLE_CODES, SEEDED_GROUP_ROLE_CODES, SEEDED_SCHOOL_ROLE_CODES } from '../js/roles.js';
+import { landingHrefForSchool, schoolTitleForSnapshot, surveillanceTitle } from '../js/role-spaces.js';
+import { isMissingTableError, missingTableLabel } from '../js/live-table.js';
 import { ATTENDANCE_TABLE } from '../js/attendance.js';
 import { computeSubjectAverage, formatGradeDisplay } from '../js/c05.js';
 import { GRADE_TABLE } from '../js/grades.js';
@@ -178,6 +180,42 @@ describe('cumul de rôles et espaces', () => {
     assert.deepEqual(uniqueIds(['a', null, 'a', 'b']), ['a', 'b']);
   });
 
+  it('atterrit chaque rôle école restant sur un espace distinct, hors page générique', () => {
+    const cases = [
+      ['surveillant', './school-surveillance.html'],
+      ['surveillant_general', './school-surveillance.html'],
+      ['admissions', './school-admissions.html'],
+      ['secretary', './school-secretariat.html'],
+      ['nurse', './school-nurse.html'],
+      ['librarian', './school-library.html'],
+      ['canteen_manager', './school-canteen.html'],
+      ['transport_manager', './school-transport.html'],
+      ['hr', './school-hr.html'],
+      ['communication', './school-communication.html'],
+      ['staff', './school-staff.html'],
+      ['pedagogic_director', './school-pedagogy.html'],
+      ['finance', './school-finance.html'],
+    ];
+    for (const [roleCode, href] of cases) {
+      const snapshot = {
+        isPlatformAdmin: false,
+        ownsSchool: false,
+        schoolMemberships: [{ schoolId: 's1', roleCode, status: 'active' }],
+        groupMemberships: [],
+      };
+      assert.equal(landingHrefForSchool(snapshot), href, roleCode);
+    }
+    assert.equal(schoolTitleForSnapshot({
+      ownsSchool: true,
+      schoolMemberships: [{ schoolId: 's1', roleCode: 'director', status: 'active' }],
+    }), 'Espace direction');
+    assert.equal(surveillanceTitle({
+      schoolMemberships: [{ schoolId: 's1', roleCode: 'surveillant_general', status: 'active' }],
+    }), 'Espace surveillant général');
+    assert.equal(isMissingTableError({ code: 'PGRST205', message: 'Could not find the table' }), true);
+    assert.equal(missingTableLabel('logistics_infirmary'), 'logistics_infirmary : ABSENTE');
+  });
+
   it('place le super admin sur la plateforme via is_platform_admin', () => {
     const snapshot = {
       isPlatformAdmin: true,
@@ -329,6 +367,25 @@ describe('sources du socle', () => {
     assert.match(financePage, /recordSchoolPayment/);
     assert.equal(existsSync(join(HTML_ROOT, 'school-finance.html')), true);
     assert.equal(/saas_invoices|saas_plans|saas_subscriptions|saas_payments/.test(finance + financePage), false);
+    const nursePage = readFileSync(join(HTML_ROOT, 'js/pages/school-space.js'), 'utf8');
+    const parent = readFileSync(join(HTML_ROOT, 'js/pages/parent.js'), 'utf8');
+    const student = readFileSync(join(HTML_ROOT, 'js/pages/student.js'), 'utf8');
+    assert.match(nursePage, /logistics_infirmary/);
+    assert.match(nursePage, /hr_employees/);
+    assert.match(nursePage, /library_books/);
+    assert.match(nursePage, /canteen_menus/);
+    assert.match(nursePage, /transport_routes/);
+    assert.match(nursePage, /admissions/);
+    assert.match(nursePage, /enrollments/);
+    assert.match(nursePage, /attendance_records/);
+    assert.match(readFileSync(join(HTML_ROOT, 'js/live-table.js'), 'utf8'), /ABSENTE/);
+    assert.match(nursePage, /missingTableLabel/);
+    assert.match(parent, /renderFamilyFinance/);
+    assert.match(student, /renderFamilyFinance/);
+    assert.equal(existsSync(join(HTML_ROOT, 'school-nurse.html')), true);
+    assert.equal(existsSync(join(HTML_ROOT, 'school-surveillance.html')), true);
+    assert.equal(existsSync(join(HTML_ROOT, 'school-hr.html')), true);
+    assert.equal(/244 sous-modules livrés|catalogue 244/.test(nursePage), false);
     assert.equal(formatGradeDisplay({ special_status: 'numeric', score: 0 }), '0');
     assert.equal(formatGradeDisplay({ special_status: 'absent', score: null }), 'absent');
     assert.equal(formatGradeDisplay({ special_status: 'exempt', score: null }), 'dispensé');

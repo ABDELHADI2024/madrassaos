@@ -12,25 +12,25 @@ Création : stack Supabase locale, puis `pnpm --filter @sms-pro/html seed:demo`.
 
 | Code | E-mail | Atterrissage attendu |
 |---|---|---|
-| `owner` | `demo.ecole-a.owner@sms-html.local` | `school.html` ; membership `owner` lu |
-| `director` | `demo.ecole-a.direction@sms-html.local` | `school.html` ; notes `school-grades.html` ; absences `school-attendance.html` ; délégations `school-delegations.html` ; finance `school-finance.html` |
-| `pedagogic_director` | `demo.ecole-a.pedago@sms-html.local` | `school.html` ; membership `pedagogic_director` lu |
-| `school_admin` | `demo.ecole-a.admin@sms-html.local` | `school.html` ; membership `school_admin` lu |
-| `secretary` | `demo.ecole-a.secretaire@sms-html.local` | `school.html` ; écriture notes refusée par RLS ; acceptation de délégation tentée ; factures scolaires lues à 0 ligne |
-| `finance` | `demo.ecole-a.finance@sms-html.local` | `school.html` ; finance `school-finance.html` ; écriture `attendance_records` refusée par RLS |
-| `admissions` | `demo.ecole-a.admissions@sms-html.local` | `school.html` ; membership `admissions` lu |
-| `hr` | `demo.ecole-a.rh@sms-html.local` | `school.html` ; membership `hr` lu |
-| `communication` | `demo.ecole-a.communication@sms-html.local` | `school.html` ; membership `communication` lu |
-| `surveillant_general` | `demo.ecole-a.surveillant.general@sms-html.local` | `school.html` ; membership `surveillant_general` lu |
-| `surveillant` | `demo.ecole-a.surveillant@sms-html.local` | `school.html` ; membership `surveillant` lu |
-| `staff` | `demo.ecole-a.staff@sms-html.local` | `school.html` ; membership `staff` lu |
-| `transport_manager` | `demo.ecole-a.transport@sms-html.local` | `school.html` ; membership `transport_manager` lu |
-| `canteen_manager` | `demo.ecole-a.cantine@sms-html.local` | `school.html` ; membership `canteen_manager` lu |
-| `librarian` | `demo.ecole-a.bibliotheque@sms-html.local` | `school.html` ; membership `librarian` lu |
-| `nurse` | `demo.ecole-a.infirmerie@sms-html.local` | `school.html` ; membership `nurse` lu |
+| `owner` | `demo.ecole-a.owner@sms-html.local` | `school.html` titre propriétaire ; membership `owner` lu |
+| `director` | `demo.ecole-a.direction@sms-html.local` | `school.html` titre direction ; notes `school-grades.html` ; absences `school-attendance.html` ; délégations `school-delegations.html` ; finance `school-finance.html` |
+| `pedagogic_director` | `demo.ecole-a.pedago@sms-html.local` | `school-pedagogy.html` ; classes, évaluations et notes lues sous RLS |
+| `school_admin` | `demo.ecole-a.admin@sms-html.local` | `school.html` titre administration ; membership `school_admin` lu |
+| `secretary` | `demo.ecole-a.secretaire@sms-html.local` | `school-secretariat.html` ; `admissions` / `enrollments` tentés ; écriture notes refusée par RLS |
+| `finance` | `demo.ecole-a.finance@sms-html.local` | `school-finance.html` ; écriture `attendance_records` refusée par RLS |
+| `admissions` | `demo.ecole-a.admissions@sms-html.local` | `school-admissions.html` ; `admissions` / `enrollments` tentés sous RLS |
+| `hr` | `demo.ecole-a.rh@sms-html.local` | `school-hr.html` ; `hr_employees` / `hr_leaves` / `hr_contracts` si présentes |
+| `communication` | `demo.ecole-a.communication@sms-html.local` | `school-communication.html` ; `announcements` / `messages` si présentes |
+| `surveillant_general` | `demo.ecole-a.surveillant.general@sms-html.local` | `school-surveillance.html` ; absences et justificatifs si la RLS le permet |
+| `surveillant` | `demo.ecole-a.surveillant@sms-html.local` | `school-surveillance.html` ; absences si la RLS le permet |
+| `staff` | `demo.ecole-a.staff@sms-html.local` | `school-staff.html` ; absences tentées sous RLS |
+| `transport_manager` | `demo.ecole-a.transport@sms-html.local` | `school-transport.html` ; `transport_routes` / `transport_enrollments` si présentes |
+| `canteen_manager` | `demo.ecole-a.cantine@sms-html.local` | `school-canteen.html` ; `canteen_menus` / `canteen_reservations` si présentes |
+| `librarian` | `demo.ecole-a.bibliotheque@sms-html.local` | `school-library.html` ; `library_books` / `library_loans` si présentes |
+| `nurse` | `demo.ecole-a.infirmerie@sms-html.local` | `school-nurse.html` ; `logistics_infirmary` si présente |
 | `teacher` | `demo.ecole-a.enseignant@sms-html.local` | `family.html` puis `teacher.html` ; saisie d’évaluation, de note et d’absence |
-| `parent` | `demo.ecole-a.parent@sms-html.local` | `family.html` puis `parent.html` ; absences limitées par la RLS |
-| `student` | `demo.ecole-a.eleve@sms-html.local` | `family.html` puis `student.html` |
+| `parent` | `demo.ecole-a.parent@sms-html.local` | `family.html` puis `parent.html` ; absences, factures et paiements limités par la RLS ; aucune écriture finance |
+| `student` | `demo.ecole-a.eleve@sms-html.local` | `family.html` puis `student.html` ; factures et paiements de sa fiche si la RLS le permet |
 
 ## Codes groupe seedés (7)
 

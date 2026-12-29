@@ -5,6 +5,7 @@ import { canOpenStudentSpace } from '../permissions.js';
 import { loadOwnStudentRecords, pickSchoolId } from '../scope.js';
 import { createPanel, el, renderAppShell } from '../layout.js';
 import { denyFamilyRole } from './family-guard.js';
+import { renderFamilyFinance } from './school-space.js';
 
 bootProtectedPage({
   space: 'family',
@@ -71,7 +72,10 @@ bootProtectedPage({
     }
 
     const schoolId = pickSchoolId(view) || rows[0]?.school_id;
-    if (!schoolId) return;
+    if (!schoolId) {
+      await renderFamilyFinance(body, client, null, rows.map((row) => row.id));
+      return;
+    }
     const attendance = await loadAttendanceRecords(client, schoolId, rows.map((row) => row.id));
     if (attendance.error) {
       body.append(createPanel([
@@ -90,5 +94,7 @@ bootProtectedPage({
           ))
         : el('p', { className: 'status status-info', text: 'La requête a réussi et n’a retourné aucune absence visible pour cette session.' }),
     ]));
+
+    await renderFamilyFinance(body, client, schoolId, rows.map((row) => row.id));
   },
 });

@@ -13,6 +13,7 @@ import {
   resolveSpaces,
 } from './permissions.js';
 import { SPACE_HREFS } from './roles.js';
+import { landingHrefForSchool } from './role-spaces.js';
 
 function assertNoError(result, operation) {
   const wrapped = queryError(result.error, operation);
@@ -171,6 +172,13 @@ export function deniedHref(reason) {
 
 export function hrefForSpace(space) {
   return SPACE_HREFS[space] ?? './denied.html';
+}
+
+export function hrefForLanding(view) {
+  if (view?.defaultSpace === 'school') {
+    return landingHrefForSchool(view.snapshot);
+  }
+  return hrefForSpace(view?.defaultSpace);
 }
 
 export async function requireSession(client, { space } = {}) {

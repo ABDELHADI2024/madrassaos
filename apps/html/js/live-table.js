@@ -1,0 +1,60 @@
+/**
+ * Lectures et écritures sur tables live.
+ * Table absente → ABSENTE. Aucune liste inventée. Refus RLS affiché tel quel.
+ */
+
+import { describeError } from './errors.js';
+
+export function isMissingTableError(error) {
+  if (!error) return false;
+  const text = `${error.code || ''} ${error.message || ''} ${error.details || ''} ${error.hint || ''}`;
+  return /42P01|PGRST205|PGRST202|does not exist|Could not find the table|schema cache/i.test(text);
+}
+
+export function missingTableLabel(table) {
+  return `${table} : ABSENTE`;
+}
+
+export async function probeTable(client, table, schoolId) {
+  let query = client.from(table).select('id', { count: 'exact', head: true });
+  if (schoolId) query = query.eq('school_id', schoolId);
+  const result = await query;
+  if (result.error && isMissingTableError(result.error)) {
+    return { present: false, error: result.error };
+  }
+  return { present: true, error: result.error || null };
+}
+
+export async function loadSchoolRows(client, table, columns, schoolId, orderColumn = 'id') {
+  const probe = await probeTable(client, table, schoolId);
+  if (!probe.present) {
+    return { missing: true, error: probe.error, data: null };
+  }
+  let query = client.from(table).select(columns).eq('school_id', schoolId);
+  if (orderColumn) query = query.order(orderColumn, { ascending: false });
+  const listed = await query;
+  if (listed.error && isMissingTableError(listed.error)) {
+    return { missing: true, error: listed.error, data: null };
+  }
+  return { missing: false, error: listed.error || null, data: listed.data ?? [] };
+}
+
+export async function insertSchoolRow(client, table, payload, columns) {
+  const inserted = await client.from(table).insert(payload).select(columns).maybeSingle();
+  if (inserted.error && isMissingTableError(inserted.error)) {
+    return { missing: true, error: inserted.error, data: null };
+  }
+  return { missing: false, error: inserted.error || null, data: inserted.data ?? null };
+}
+
+export async function rereadSchoolRow(client, table, columns, id) {
+  const reread = await client.from(table).select(columns).eq('id', id).maybeSingle();
+  if (reread.error && isMissingTableError(reread.error)) {
+    return { missing: true, error: reread.error, data: null };
+  }
+  return { missing: false, error: reread.error || null, data: reread.data ?? null };
+}
+
+export function describeLiveError(error) {
+  return describeError(error);
+}
