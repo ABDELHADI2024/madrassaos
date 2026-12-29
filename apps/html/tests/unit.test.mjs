@@ -1,0 +1,154 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, it } from 'node:test';
+import { pathToFileURL } from 'node:url';
+import { validateLocalConfig, EXPECTED_LOCAL_URL } from '../js/config-guard.js';
+import {
+  accumulateRoleCodes,
+  canAccessSpace,
+  defaultSpace,
+  hasAnyAffiliation,
+  resolveSpaces,
+} from '../js/permissions.js';
+import { DOCUMENTARY_ROLE_CODES, SEEDED_SCHOOL_ROLE_CODES } from '../js/roles.js';
+import { FORBIDDEN_SCHEMA_TOKENS, HTML_ROOT, REPO_ROOT, walkFiles } from './helpers.mjs';
+
+describe('contrat catalogue et rôles', () => {
+  it('importe le catalogue canonique 9/56/244/14 depuis catalog.ts', async () => {
+    const catalogUrl = pathToFileURL(join(REPO_ROOT, 'packages/types/src/catalog.ts')).href;
+    const catalog = await import(catalogUrl);
+    assert.equal(catalog.POLES.length, 9);
+    assert.equal(catalog.MODULES.length, 56);
+    assert.equal(catalog.SUBMODULE_CATALOG.length, 244);
+    assert.equal(catalog.PLATFORM_SWITCHES.length, 14);
+  });
+
+  it('documente 27 rôles sans prétendre que le seed en pose 27', () => {
+    assert.equal(DOCUMENTARY_ROLE_CODES.length, 27);
+    assert.equal(SEEDED_SCHOOL_ROLE_CODES.length, 11);
+    for (const code of SEEDED_SCHOOL_ROLE_CODES) {
+      assert.equal(DOCUMENTARY_ROLE_CODES.includes(code), true);
+    }
+  });
+});
+
+describe('cumul de rôles et espaces', () => {
+  it('cumule memberships école et rôles groupe', () => {
+    const snapshot = {
+      isPlatformAdmin: false,
+      ownsSchool: false,
+      ownsGroup: false,
+      schoolMemberships: [
+        { schoolId: 's1', roleCode: 'teacher', status: 'active' },
+        { schoolId: 's1', roleCode: 'parent', status: 'active' },
+      ],
+      groupMemberships: [{ groupId: 'g1', roleCode: 'group_auditor', status: 'active' }],
+    };
+    assert.deepEqual(accumulateRoleCodes(snapshot), ['group_auditor', 'parent', 'teacher']);
+    assert.deepEqual(resolveSpaces(snapshot), ['group', 'family']);
+    assert.equal(defaultSpace(snapshot), 'group');
+  });
+
+  it('refuse une session sans appartenance', () => {
+    const snapshot = {
+      isPlatformAdmin: false,
+      ownsSchool: false,
+      ownsGroup: false,
+      schoolMemberships: [],
+      groupMemberships: [],
+    };
+    assert.equal(hasAnyAffiliation(snapshot), false);
+    assert.equal(defaultSpace(snapshot), null);
+  });
+
+  it('ouvre l’espace établissement pour un directeur et ignore un membership suspendu', () => {
+    const snapshot = {
+      isPlatformAdmin: false,
+      ownsSchool: false,
+      ownsGroup: false,
+      schoolMemberships: [
+        { schoolId: 's1', roleCode: 'director', status: 'active' },
+        { schoolId: 's1', roleCode: 'finance', status: 'suspended' },
+      ],
+      groupMemberships: [],
+    };
+    assert.deepEqual(accumulateRoleCodes(snapshot), ['director']);
+    assert.equal(canAccessSpace(snapshot, 'school'), true);
+    assert.equal(canAccessSpace(snapshot, 'family'), false);
+  });
+
+  it('place le super admin sur la plateforme via is_platform_admin', () => {
+    const snapshot = {
+      isPlatformAdmin: true,
+      ownsSchool: false,
+      ownsGroup: false,
+      schoolMemberships: [],
+      groupMemberships: [],
+    };
+    assert.deepEqual(resolveSpaces(snapshot), ['platform']);
+    assert.equal(defaultSpace(snapshot), 'platform');
+  });
+});
+
+describe('configuration locale', () => {
+  it('accepte uniquement l’URL locale attendue', () => {
+    const ok = validateLocalConfig({
+      url: EXPECTED_LOCAL_URL,
+      anonKey: 'local-anon-key-not-a-real-secret-value',
+    });
+    assert.equal(ok.ok, true);
+  });
+
+  it('refuse un hôte distant et une clé d’exemple', () => {
+    const remote = validateLocalConfig({
+      url: 'https://example.supabase.co',
+      anonKey: 'local-anon-key-not-a-real-secret-value',
+    });
+    assert.equal(remote.ok, false);
+    const placeholder = validateLocalConfig({
+      url: EXPECTED_LOCAL_URL,
+      anonKey: 'REPLACE_WITH_LOCAL_ANON_KEY',
+    });
+    assert.equal(placeholder.ok, false);
+  });
+
+  it('l’exemple versionné ne contient aucun secret et pointe le local', () => {
+    const example = readFileSync(join(HTML_ROOT, 'config.example.js'), 'utf8');
+    assert.match(example, /http:\/\/127\.0\.0\.1:54321/);
+    assert.match(example, /REPLACE_WITH_LOCAL_ANON_KEY/);
+    assert.equal(example.includes('supabase.co'), false);
+    assert.equal(/eyJ[A-Za-z0-9_-]{20,}/.test(example), false);
+  });
+});
+
+describe('sources du socle', () => {
+  it('n’utilise pas le schéma HTML distant interdit', () => {
+    const files = walkFiles(HTML_ROOT).filter((path) => /\.(js|html|mjs|css)$/.test(path));
+    for (const file of files) {
+      const source = readFileSync(file, 'utf8');
+      for (const token of FORBIDDEN_SCHEMA_TOKENS) {
+        assert.equal(
+          source.includes(token),
+          false,
+          `${file} contient le jeton interdit ${token}`,
+        );
+      }
+    }
+  });
+
+  it('lit memberships, school_roles et students, sans liste d’élèves hardcodée', () => {
+    const session = readFileSync(join(HTML_ROOT, 'js/session.js'), 'utf8');
+    const students = readFileSync(join(HTML_ROOT, 'js/pages/school-students.js'), 'utf8');
+    assert.match(session, /from\('memberships'\)/);
+    assert.match(session, /from\('school_roles'\)/);
+    assert.match(session, /rpc\('is_platform_admin'\)/);
+    assert.match(students, /from\('students'\)/);
+    assert.equal(/Amine|Fatima|demo\.owner/.test(students), false);
+  });
+
+  it('conserve apps/web et sms-pro-html', () => {
+    assert.equal(existsSync(join(REPO_ROOT, 'apps/web/package.json')), true);
+    assert.equal(existsSync(join(REPO_ROOT, 'sms-pro-html/login.html')), true);
+  });
+});
