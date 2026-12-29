@@ -245,7 +245,14 @@ export default async function AdmissionsPage({
               {(admissions || []).map((a) => (
                 <tr key={a.id} className="hover:bg-slate-50">
                   <td className="px-4 py-3 font-medium text-slate-900">
-                    {a.candidate_last_name} {a.candidate_first_name}
+                    <Link
+                      href={`/school/admissions/${a.id}?school=${encodeURIComponent(school.id)}${
+                        activeYear ? `&year=${encodeURIComponent(activeYear.id)}` : ''
+                      }`}
+                      className="text-teal-800 hover:underline"
+                    >
+                      {a.candidate_last_name} {a.candidate_first_name}
+                    </Link>
                   </td>
                   <td className="px-4 py-3">
                     <div>{a.guardian_name}</div>

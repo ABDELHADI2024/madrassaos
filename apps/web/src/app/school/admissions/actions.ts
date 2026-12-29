@@ -6,6 +6,7 @@ import { canTransitionAdmissionStage, hasClassCapacity } from '@sms-pro/domain';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { collectAdmissionChecklistFromForm, parseAdmissionChecklist } from './checklist';
 
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 
@@ -173,6 +174,60 @@ export async function updateAdmissionStatus(formData: FormData) {
       encodeURIComponent(academic_year_id) +
       (error || !updated ? '&error=1' : '&saved=1')
   );
+}
+
+export async function updateAdmissionChecklist(formData: FormData) {
+  const school_id = field(formData, 'school_id');
+  const academic_year_id = field(formData, 'academic_year_id');
+  const id = field(formData, 'id');
+  await requireSchoolModule('M02', school_id);
+  const { db } = await requireSchoolPermission(school_id, 'admissions.manage', 'mutation');
+
+  const detailPath =
+    '/school/admissions/' +
+    encodeURIComponent(id) +
+    '?school=' +
+    encodeURIComponent(school_id) +
+    '&year=' +
+    encodeURIComponent(academic_year_id);
+
+  if (![school_id, academic_year_id, id].every((v) => z.string().uuid().safeParse(v).success)) {
+    redirect('/school/admissions?school=' + encodeURIComponent(school_id) + '&error=INVALID_IDENTIFIERS');
+  }
+
+  const nextChecklist = collectAdmissionChecklistFromForm(formData);
+  if (!nextChecklist) {
+    redirect(detailPath + '&error=' + encodeURIComponent('INVALID_CHECKLIST'));
+  }
+
+  const { data: existing } = await db
+    .from('admissions')
+    .select('id, documents_checklist')
+    .eq('id', id)
+    .eq('school_id', school_id)
+    .eq('target_academic_year_id', academic_year_id)
+    .maybeSingle();
+
+  if (!existing) {
+    redirect(detailPath + '&error=' + encodeURIComponent('ADMISSION_NOT_FOUND'));
+  }
+
+  if (parseAdmissionChecklist(existing.documents_checklist) === null) {
+    redirect(detailPath + '&error=' + encodeURIComponent('CHECKLIST_READ_ONLY'));
+  }
+
+  const { data: updated, error } = await db
+    .from('admissions')
+    .update({ documents_checklist: nextChecklist, updated_at: new Date().toISOString() })
+    .eq('id', id)
+    .eq('school_id', school_id)
+    .eq('target_academic_year_id', academic_year_id)
+    .select('id')
+    .maybeSingle();
+
+  revalidatePath('/school/admissions');
+  revalidatePath('/school/admissions/' + id);
+  redirect(detailPath + (error || !updated ? '&error=1' : '&saved=1'));
 }
 
 export async function enrollAdmittedStudent(formData: FormData) {
