@@ -514,6 +514,21 @@ WHERE s.code = 'DEMO-HTML-A'
     WHERE e.school_id = c.school_id AND e.title = v.title
   );
 
+-- Tarif scolaire minimal si school_fee_schedules est vide pour l'école.
+-- Aucune facture ni aucun paiement n'est pré-écrit : la recette les crée sous RLS.
+INSERT INTO public.school_fee_schedules (school_id, academic_year_id, level_name, fee_type, label, amount_cents, installments_count)
+SELECT s.id, y.id, v.level_name, 'tuition', v.label, 150000, 1
+FROM public.schools s
+JOIN public.academic_years y ON y.school_id = s.id AND y.name = '2026-2027'
+JOIN (VALUES
+  ('DEMO-HTML-A', '6A', 'DEMO-FEE-SEED-A'),
+  ('DEMO-HTML-B', '6A', 'DEMO-FEE-SEED-B')
+) AS v(school_code, level_name, label) ON v.school_code = s.code
+WHERE NOT EXISTS (
+  SELECT 1 FROM public.school_fee_schedules f
+  WHERE f.school_id = s.id AND f.label = v.label
+);
+
 -- Contrôle : aucun mot de passe n'est lu.
 SELECT s.code, count(*) AS roles
 FROM public.schools s

@@ -839,4 +839,138 @@ describe('intégration Supabase local', () => {
     }
     await client.auth.signOut();
   });
+
+  it('finance scolaire : lecture et écriture finance A, refus rôle sans droit, isolation école B', async (t) => {
+    const client = await requireLocalClient(t);
+    if (!client) return;
+
+    await signInDemo(client, DEMO_EMAILS.financeA, 'DEMO_ECOLE_A_FINANCE_PASSWORD');
+    const schoolA = await client.from('schools').select('id').eq('code', 'DEMO-HTML-A').maybeSingle();
+    assert.equal(schoolA.error, null, schoolA.error?.message);
+    const yearA = await client.from('academic_years').select('id').eq('school_id', schoolA.data.id).eq('name', '2026-2027').maybeSingle();
+    assert.equal(yearA.error, null, yearA.error?.message);
+    const studentA = await client.from('students').select('id, matricule').eq('matricule', 'DEMO-A-001').maybeSingle();
+    assert.equal(studentA.error, null, studentA.error?.message);
+
+    const fees = await client.from('school_fee_schedules').select('id, school_id, label, amount_cents').eq('school_id', schoolA.data.id);
+    assert.equal(fees.error, null, fees.error?.message);
+    assert.equal((fees.data ?? []).every((row) => row.school_id === schoolA.data.id), true);
+
+    const feeInsert = await client.from('school_fee_schedules').insert({
+      school_id: schoolA.data.id,
+      academic_year_id: yearA.data.id,
+      level_name: '6A',
+      fee_type: 'tuition',
+      label: `DEMO-FEE-FIN-${Date.now()}`,
+      amount_cents: 120000,
+      installments_count: 1,
+    }).select('id, label, amount_cents, school_id').maybeSingle();
+    assert.equal(feeInsert.error, null, feeInsert.error?.message);
+    const feeReread = await client.from('school_fee_schedules').select('id, label, amount_cents').eq('id', feeInsert.data.id).maybeSingle();
+    assert.equal(feeReread.error, null, feeReread.error?.message);
+    assert.equal(feeReread.data.amount_cents, 120000);
+
+    const saasLeak = await client.from('saas_invoices').select('id').limit(5);
+    assert.ok(saasLeak.error || (saasLeak.data ?? []).length === 0, 'La finance école ne doit pas lire les factures SaaS');
+
+    const directInvoice = await client.from('school_invoices').insert({
+      school_id: schoolA.data.id,
+      academic_year_id: yearA.data.id,
+      student_id: studentA.data.id,
+      invoice_number: `DEMO-INV-DIR-${Date.now()}`,
+      due_date: '2027-01-31',
+      total_cents: 25000,
+      paid_cents: 0,
+      status: 'issued',
+    }).select('id').maybeSingle();
+
+    let invoiceId = directInvoice.data?.id ?? null;
+    if (directInvoice.error || !invoiceId) {
+      const created = await client.rpc('sms_create_school_invoice', {
+        p_school_id: schoolA.data.id,
+        p_student_id: studentA.data.id,
+        p_academic_year_id: yearA.data.id,
+        p_amount_cents: 25000,
+        p_due_date: '2027-01-31',
+        p_label: `DEMO-INV-FIN-${Date.now()}`,
+        p_idempotency_key: `demo-inv-fin-${Date.now()}`,
+      });
+      assert.equal(created.error, null, created.error?.message);
+      invoiceId = created.data;
+    }
+    assert.ok(invoiceId, 'Une facture scolaire doit être écrite puis identifiable');
+    const invoiceReread = await client.from('school_invoices').select('id, school_id, student_id, total_cents, paid_cents, status, invoice_number').eq('id', invoiceId).maybeSingle();
+    assert.equal(invoiceReread.error, null, invoiceReread.error?.message);
+    assert.equal(invoiceReread.data.student_id, studentA.data.id);
+    assert.equal(invoiceReread.data.total_cents, 25000);
+
+    const paid = await client.rpc('sms_record_school_payment', {
+      p_school_id: schoolA.data.id,
+      p_year_id: yearA.data.id,
+      p_invoice_id: invoiceId,
+      p_amount: 5000,
+      p_method: 'transfer',
+      p_reference: `DEMO-PAY-FIN-${Date.now()}`,
+      p_key: `demo-pay-fin-${Date.now()}`,
+      p_cash_register_id: null,
+    });
+    assert.equal(paid.error, null, paid.error?.message);
+    const paymentReread = await client.from('school_payments').select('id, invoice_id, amount_cents, method, status').eq('id', paid.data).maybeSingle();
+    assert.equal(paymentReread.error, null, paymentReread.error?.message);
+    assert.equal(paymentReread.data.amount_cents, 5000);
+    const invoiceAfterPay = await client.from('school_invoices').select('id, paid_cents, status').eq('id', invoiceId).maybeSingle();
+    assert.equal(invoiceAfterPay.error, null, invoiceAfterPay.error?.message);
+    assert.equal(invoiceAfterPay.data.paid_cents, 5000);
+    await client.auth.signOut();
+
+    await signInDemo(client, DEMO_EMAILS.secretaryA, 'DEMO_ECOLE_A_SECRETAIRE_PASSWORD');
+    const secretaryInvoices = await client.from('school_invoices').select('id, school_id').eq('school_id', schoolA.data.id);
+    assert.equal(secretaryInvoices.error, null, secretaryInvoices.error?.message);
+    assert.equal((secretaryInvoices.data ?? []).length, 0, 'Le secrétariat ne doit voir aucune facture scolaire');
+    const secretaryPayments = await client.from('school_payments').select('id').eq('school_id', schoolA.data.id);
+    assert.equal(secretaryPayments.error, null, secretaryPayments.error?.message);
+    assert.equal((secretaryPayments.data ?? []).length, 0, 'Le secrétariat ne doit voir aucun paiement scolaire');
+    const secretaryFeeWrite = await client.from('school_fee_schedules').insert({
+      school_id: schoolA.data.id,
+      academic_year_id: yearA.data.id,
+      level_name: '6A',
+      fee_type: 'other',
+      label: `DEMO-FEE-SEC-${Date.now()}`,
+      amount_cents: 1000,
+      installments_count: 1,
+    });
+    assert.ok(secretaryFeeWrite.error, 'La RLS doit refuser l’écriture school_fee_schedules par le secrétariat');
+    const secretaryInvoiceRpc = await client.rpc('sms_create_school_invoice', {
+      p_school_id: schoolA.data.id,
+      p_student_id: studentA.data.id,
+      p_academic_year_id: yearA.data.id,
+      p_amount_cents: 1000,
+      p_due_date: '2027-01-31',
+      p_label: 'DEMO-INV-SEC',
+      p_idempotency_key: `demo-inv-sec-${Date.now()}`,
+    });
+    assert.ok(secretaryInvoiceRpc.error, 'Le RPC facture doit refuser le secrétariat');
+    await client.auth.signOut();
+
+    await signInDemo(client, DEMO_EMAILS.directionB, 'DEMO_ECOLE_B_DIRECTION_PASSWORD');
+    const leakFees = await client.from('school_fee_schedules').select('id, school_id').eq('school_id', schoolA.data.id);
+    assert.equal(leakFees.error, null, leakFees.error?.message);
+    assert.equal((leakFees.data ?? []).length, 0, 'La direction B ne doit voir aucun tarif de l’école A');
+    const leakInvoices = await client.from('school_invoices').select('id, school_id').eq('school_id', schoolA.data.id);
+    assert.equal(leakInvoices.error, null, leakInvoices.error?.message);
+    assert.equal((leakInvoices.data ?? []).length, 0, 'La direction B ne doit voir aucune facture de l’école A');
+    const leakPayments = await client.from('school_payments').select('id, school_id').eq('school_id', schoolA.data.id);
+    assert.equal(leakPayments.error, null, leakPayments.error?.message);
+    assert.equal((leakPayments.data ?? []).length, 0, 'La direction B ne doit voir aucun paiement de l’école A');
+    await client.auth.signOut();
+
+    await signInDemo(client, DEMO_EMAILS.directionA, 'DEMO_ECOLE_A_DIRECTION_PASSWORD');
+    const directionFees = await client.from('school_fee_schedules').select('id, school_id').eq('school_id', schoolA.data.id);
+    assert.equal(directionFees.error, null, directionFees.error?.message);
+    assert.ok((directionFees.data ?? []).length >= 1, 'La direction A doit lire les tarifs si la RLS l’autorise');
+    const directionInvoices = await client.from('school_invoices').select('id, school_id').eq('id', invoiceId);
+    assert.equal(directionInvoices.error, null, directionInvoices.error?.message);
+    assert.equal((directionInvoices.data ?? []).length, 1, 'La direction A doit relire la facture créée');
+    await client.auth.signOut();
+  });
 });

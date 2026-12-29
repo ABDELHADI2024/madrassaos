@@ -45,6 +45,7 @@ function schoolLinks(currentPage) {
     { href: './school-grades.html', id: 'grades', text: 'Notes' },
     { href: './school-attendance.html', id: 'attendance', text: 'Absences' },
     { href: './school-delegations.html', id: 'delegations', text: 'Délégations' },
+    { href: './school-finance.html', id: 'finance', text: 'Finance scolaire' },
   ];
   return el('nav', { className: 'sub-nav', 'aria-label': 'Écrans établissement' }, links.map((link) =>
     el('a', {

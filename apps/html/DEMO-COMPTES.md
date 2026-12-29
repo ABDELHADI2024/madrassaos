@@ -13,11 +13,11 @@ Création : stack Supabase locale, puis `pnpm --filter @sms-pro/html seed:demo`.
 | Code | E-mail | Atterrissage attendu |
 |---|---|---|
 | `owner` | `demo.ecole-a.owner@sms-html.local` | `school.html` ; membership `owner` lu |
-| `director` | `demo.ecole-a.direction@sms-html.local` | `school.html` ; notes `school-grades.html` ; absences `school-attendance.html` ; délégations `school-delegations.html` |
+| `director` | `demo.ecole-a.direction@sms-html.local` | `school.html` ; notes `school-grades.html` ; absences `school-attendance.html` ; délégations `school-delegations.html` ; finance `school-finance.html` |
 | `pedagogic_director` | `demo.ecole-a.pedago@sms-html.local` | `school.html` ; membership `pedagogic_director` lu |
 | `school_admin` | `demo.ecole-a.admin@sms-html.local` | `school.html` ; membership `school_admin` lu |
-| `secretary` | `demo.ecole-a.secretaire@sms-html.local` | `school.html` ; écriture notes refusée par RLS ; acceptation de délégation tentée |
-| `finance` | `demo.ecole-a.finance@sms-html.local` | `school.html` ; écriture `attendance_records` refusée par RLS |
+| `secretary` | `demo.ecole-a.secretaire@sms-html.local` | `school.html` ; écriture notes refusée par RLS ; acceptation de délégation tentée ; factures scolaires lues à 0 ligne |
+| `finance` | `demo.ecole-a.finance@sms-html.local` | `school.html` ; finance `school-finance.html` ; écriture `attendance_records` refusée par RLS |
 | `admissions` | `demo.ecole-a.admissions@sms-html.local` | `school.html` ; membership `admissions` lu |
 | `hr` | `demo.ecole-a.rh@sms-html.local` | `school.html` ; membership `hr` lu |
 | `communication` | `demo.ecole-a.communication@sms-html.local` | `school.html` ; membership `communication` lu |
@@ -61,6 +61,6 @@ Les 27 codes documentaires ont chacun un compte local. Cela ne livre pas les 244
 Écoles de démo : `DEMO-HTML-A` et `DEMO-HTML-B` dans le groupe `DEMO-HTML-GRP` ; `DEMO-HTML-C` hors groupe.
 
 Jeu local seedé (hors Git pour les secrets) :
-- École A : classes `DEMO-A-6A` (enseignant A et cumul) et `DEMO-A-6B` (non affectée à ces enseignants) ; élèves `DEMO-A-001` Amina (6A, fiche `demo.ecole-a.eleve`, parent A, lien cumul) et `DEMO-A-002` Yanis (6B, parent A) ; évaluations `DEMO-EVAL-SEED-A`, `DEMO-EVAL-SEED-A-ABS`, `DEMO-EVAL-SEED-A-6B` ; matière `DEMO-MATH` ; créneau mardi 08:00–09:00 pour `DEMO-A-6A`.
-- École B : classe `DEMO-B-6A` ; élève `DEMO-B-001` Lina (fiche `demo.ecole-b.eleve`, parent B).
+- École A : classes `DEMO-A-6A` (enseignant A et cumul) et `DEMO-A-6B` (non affectée à ces enseignants) ; élèves `DEMO-A-001` Amina (6A, fiche `demo.ecole-a.eleve`, parent A, lien cumul) et `DEMO-A-002` Yanis (6B, parent A) ; évaluations `DEMO-EVAL-SEED-A`, `DEMO-EVAL-SEED-A-ABS`, `DEMO-EVAL-SEED-A-6B` ; matière `DEMO-MATH` ; créneau mardi 08:00–09:00 pour `DEMO-A-6A` ; tarif `DEMO-FEE-SEED-A`.
+- École B : classe `DEMO-B-6A` ; élève `DEMO-B-001` Lina (fiche `demo.ecole-b.eleve`, parent B) ; tarif `DEMO-FEE-SEED-B`.
 - École C : hors groupe, sans classe seedée ; sert à prouver qu’un compte groupe ne la voit pas.

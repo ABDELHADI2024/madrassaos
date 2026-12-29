@@ -210,3 +210,19 @@ export function canWriteSchoolAttendance(snapshot) {
   }
   return Boolean(snapshot?.ownsSchool);
 }
+
+const FINANCE_WRITE_ROLES = Object.freeze([
+  'owner',
+  'director',
+  'finance',
+  'school_admin',
+]);
+
+export function canWriteSchoolFinance(snapshot) {
+  if (snapshot?.ownsSchool) return true;
+  for (const membership of snapshot?.schoolMemberships ?? []) {
+    if (membership.status && membership.status !== 'active') continue;
+    if (FINANCE_WRITE_ROLES.includes(membership.roleCode)) return true;
+  }
+  return false;
+}

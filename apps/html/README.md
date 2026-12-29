@@ -2,7 +2,7 @@
 
 Surface HTML séparée de `apps/web` (Next.js) et de `sms-pro-html/` (prototype existant). Ces deux dossiers sont conservés.
 
-État réel de ce lot : connexion locale, atterrissage par rôles seedés, cumul de deux rôles, refus sans appartenance, liste `students` isolée par école, création d’un élève, espace enseignant (classes affectées et élèves), espace parent (enfants liés), espace élève (fiche personnelle), liste et création de classes pour la direction, espace plateforme lisant `schools` / `school_groups` / `saas_*`, espace groupe lisant les écoles de `DEMO-HTML-GRP`, saisie d’évaluation dans `evaluations`, saisie de notes dans `grade_entries`, lecture et création de délégations dans `delegations`, saisie d’absence dans `attendance_records`. Ce n’est pas le produit entier. Les 244 sous-modules et 20 circuits ne sont pas livrés ici.
+État réel de ce lot : connexion locale, atterrissage par rôles seedés, cumul de deux rôles, refus sans appartenance, liste `students` isolée par école, création d’un élève, espace enseignant (classes affectées et élèves), espace parent (enfants liés), espace élève (fiche personnelle), liste et création de classes pour la direction, espace plateforme lisant `schools` / `school_groups` / `saas_*`, espace groupe lisant les écoles de `DEMO-HTML-GRP`, saisie d’évaluation dans `evaluations`, saisie de notes dans `grade_entries`, lecture et création de délégations dans `delegations`, saisie d’absence dans `attendance_records`, finance scolaire lisant `school_fee_schedules` / `school_invoices` / `school_payments`. Ce n’est pas le produit entier.
 
 ## Lancement local
 
@@ -29,7 +29,7 @@ Le seed est local, fictif, hors production. E-mails : [DEMO-COMPTES.md](./DEMO-C
 
 Le seed crée trois écoles (`DEMO-HTML-A`, `DEMO-HTML-B` dans le groupe `DEMO-HTML-GRP`, `DEMO-HTML-C` hors groupe), un compte plateforme, les 19 codes établissement, les 7 codes groupe, un cumul enseignant+parent, et un compte sans appartenance.
 
-Il pose aussi, pour les écoles A et B, une année `2026-2027`, des classes, des inscriptions, les affectations `memberships.assigned_class_ids` / `classes.homeroom_teacher_id`, les liens parent (`students.parent_user_id` et `guardian_relationships` pour le cumul) et la fiche élève (`students.user_id`). Les rattachements `group_school_links` actifs concernent seulement A et B. Des évaluations `DEMO-EVAL-SEED-*` existent pour la saisie de notes. Aucune note n’est pré-écrite. Une matière `DEMO-MATH` et un créneau mardi `DEMO-A-6A` existent pour la saisie d’absence. Aucune absence n’est pré-écrite.
+Il pose aussi, pour les écoles A et B, une année `2026-2027`, des classes, des inscriptions, les affectations `memberships.assigned_class_ids` / `classes.homeroom_teacher_id`, les liens parent (`students.parent_user_id` et `guardian_relationships` pour le cumul) et la fiche élève (`students.user_id`). Les rattachements `group_school_links` actifs concernent seulement A et B. Des évaluations `DEMO-EVAL-SEED-*` existent pour la saisie de notes. Aucune note n’est pré-écrite. Une matière `DEMO-MATH` et un créneau mardi `DEMO-A-6A` existent pour la saisie d’absence. Aucune absence n’est pré-écrite. Des tarifs `DEMO-FEE-SEED-A` et `DEMO-FEE-SEED-B` existent dans `school_fee_schedules`. Aucune facture scolaire ni aucun paiement scolaire n’est pré-écrit.
 
 Les écoles sont créées `draft` puis passées en `trial` après plan d’essai, abonnement, facture à 0 et ouverture approuvée, pour respecter les gardes d’activation et d’ouverture.
 
@@ -54,6 +54,7 @@ Schéma cible : migrations Next.js sous `supabase/migrations/`.
 | Classes | table `classes` + `academic_years` (liste + création direction sous RLS) |
 | Vie scolaire minimale | table `evaluations` (saisie direction et enseignant, refus RLS pour un rôle non autorisé) |
 | Notes | table `grade_entries` (équivalent réel de `grades` : `special_status`, 0 distinct d’absent/dispensé). `grades` n’a pas de GRANT INSERT authentifié. |
+| Finance scolaire | `school_fee_schedules` (lecture + insert sous RLS), `school_invoices` et `school_payments` (lecture RLS). L’insert direct facture/paiement n’a pas de policy live : l’écriture passe par `sms_create_school_invoice` et `sms_record_school_payment`, puis relecture. Distinct de `saas_*`. |
 | Affectations enseignant | `memberships.assigned_class_ids`, `classes.homeroom_teacher_id`, `enrollments` |
 | Liens parent | `students.parent_user_id`, `guardian_relationships`, `student_guardians` |
 | Fiche élève | `students.user_id` |
@@ -68,7 +69,7 @@ Sans session : retour `login.html`. Session sans appartenance : `denied.html`. U
 
 Le cumul enseignant + parent atterrit sur `family.html` et ouvre `teacher.html` et `parent.html` avec le même compte.
 
-La création d’élève, de classe, d’évaluation, de note, d’absence et de délégation passe par l’insert authentifié. Un refus RLS est affiché tel quel. Aucun filtre JavaScript ne remplace la RLS.
+La création d’élève, de classe, d’évaluation, de note, d’absence, de délégation et de tarif scolaire passe par l’insert authentifié. La facture et le paiement scolaires passent par les RPC live lorsque l’insert direct est refusé. Un refus RLS ou RPC est affiché tel quel. Aucun filtre JavaScript ne remplace la RLS.
 
 C05 : le code de calcul existe dans `packages/domain`. L’écran notes affiche `0` comme note numérique et `absent` / `dispensé` comme statuts distincts. Aucun bulletin certifié n’est produit.
 
@@ -82,6 +83,7 @@ C05 : le code de calcul existe dans `packages/domain`. L’écran notes affiche 
 - Délégations : la policy live `delegations_guard_insert` (correctif CTO 04 présent dans le restore) exige que chaque permission déléguée soit un rôle détenu par le délégant. La direction peut déléguer `role:director`. `role:secretary` est refusé à la direction. La migration LOT-03 qui assouplit ce garde n’est pas dans `verified-post-checkpoint.txt`. `delegations_guard_update` n’autorise que l’admin plateforme, le délégant ou le propriétaire d’école. Le délégataire qui tente `pending` → `active` obtient 0 ligne mise à jour ; le statut relu reste `pending`. Le schéma n’a pas de statut `accepted`.
 - Absences : `finance` n’est pas un rôle d’écriture `attendance_records` ; l’insert est refusé `42501`. La lecture finance retourne 0 ligne. Le parent ne voit que les lignes autorisées par `is_parent_of_student`. Le trigger `sms_guard_attendance_scope` n’est pas présent après restore + rejeu local ; le seed pose quand même un créneau mardi.
 - Parent et élève ne lisent une note que si l’évaluation est `published` ou `locked` (`v4_grade_entries_read_scope` LOT-10). Les évaluations de ce lot restent `draft`.
+- Finance scolaire : `school_invoices_select_scoped` et `school_payments_select_scoped` autorisent `owner`, `director`, `finance`, `school_admin`, plus parent/élève sur leur propre fiche. Le secrétariat lit les tarifs (`school_fee_schedules_select_scoped`) et ne lit ni facture ni paiement. L’insert direct `school_invoices` / `school_payments` n’a pas de policy d’écriture. `school_fee_schedules_write_scoped` refuse le secrétariat.
 - MFA AAL2 non exercée.
 
 ## Écart avec le HTML existant
@@ -99,7 +101,7 @@ pnpm --filter @sms-pro/html test
 pnpm --filter @sms-pro/html test:local
 ```
 
-Les tests unitaires couvrent le cumul de rôles, la garde d’URL locale, les droits students/classes/évaluations/notes/délégations, C05 (`0` distinct d’absent) et le contrat de fichiers.
+Les tests unitaires couvrent le cumul de rôles, la garde d’URL locale, les droits students/classes/évaluations/notes/délégations/finance scolaire, C05 (`0` distinct d’absent) et le contrat de fichiers.
 
 `pnpm test` à la racine exécute `@sms-pro/html test`. La CI GitHub n’a pas de Supabase local : si `http://127.0.0.1:54321` est absent, l’intégration n’est pas exécutée et n’est pas déclarée verte. Les tests unitaires restent exigés.
 

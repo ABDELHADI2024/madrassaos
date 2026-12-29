@@ -47,6 +47,8 @@ bootProtectedPage({
         el('a', { href: './school-attendance.html', text: 'Ouvrir les absences' }),
         el('span', { text: ' · ' }),
         el('a', { href: './school-delegations.html', text: 'Ouvrir les délégations' }),
+        el('span', { text: ' · ' }),
+        el('a', { href: './school-finance.html', text: 'Ouvrir la finance scolaire' }),
       ]),
     ]));
     body.append(membershipPanel(view));

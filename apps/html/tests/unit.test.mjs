@@ -13,6 +13,7 @@ import {
   canWriteSchoolGrade,
   canWriteSchoolDelegation,
   canWriteSchoolAttendance,
+  canWriteSchoolFinance,
   canOpenParentSpace,
   canOpenStudentSpace,
   canOpenTeacherSpace,
@@ -26,6 +27,7 @@ import { ATTENDANCE_TABLE } from '../js/attendance.js';
 import { computeSubjectAverage, formatGradeDisplay } from '../js/c05.js';
 import { GRADE_TABLE } from '../js/grades.js';
 import { DELEGATION_TABLE } from '../js/delegations.js';
+import { FEE_SCHEDULE_TABLE, INVOICE_TABLE, PAYMENT_TABLE } from '../js/school-finance.js';
 import { FORBIDDEN_SCHEMA_TOKENS, HTML_ROOT, REPO_ROOT, walkFiles } from './helpers.mjs';
 
 describe('contrat catalogue et rôles', () => {
@@ -145,6 +147,10 @@ describe('cumul de rôles et espaces', () => {
       groupMemberships: [],
     };
     assert.equal(canWriteSchoolAttendance(finance), false);
+    assert.equal(canWriteSchoolFinance(finance), true);
+    assert.equal(canWriteSchoolFinance(director), true);
+    assert.equal(canWriteSchoolFinance(secretary), false);
+    assert.equal(canWriteSchoolFinance(teacher), false);
   });
 
   it('ouvre les espaces enseignant, parent et élève seulement avec le rôle correspondant', () => {
@@ -308,6 +314,21 @@ describe('sources du socle', () => {
     assert.match(delegationsPage, /updateDelegationStatus/);
     assert.equal(existsSync(join(HTML_ROOT, 'school-attendance.html')), true);
     assert.equal(/bulletin certifié produit|report_card_snapshots/.test(gradesPage + teacher), false);
+    const finance = readFileSync(join(HTML_ROOT, 'js/school-finance.js'), 'utf8');
+    const financePage = readFileSync(join(HTML_ROOT, 'js/pages/school-finance.js'), 'utf8');
+    assert.equal(FEE_SCHEDULE_TABLE, 'school_fee_schedules');
+    assert.equal(INVOICE_TABLE, 'school_invoices');
+    assert.equal(PAYMENT_TABLE, 'school_payments');
+    assert.match(finance, /from\(FEE_SCHEDULE_TABLE\)/);
+    assert.match(finance, /from\(INVOICE_TABLE\)/);
+    assert.match(finance, /from\(PAYMENT_TABLE\)/);
+    assert.match(finance, /sms_create_school_invoice/);
+    assert.match(finance, /sms_record_school_payment/);
+    assert.match(financePage, /insertFeeSchedule/);
+    assert.match(financePage, /createSchoolInvoice/);
+    assert.match(financePage, /recordSchoolPayment/);
+    assert.equal(existsSync(join(HTML_ROOT, 'school-finance.html')), true);
+    assert.equal(/saas_invoices|saas_plans|saas_subscriptions|saas_payments/.test(finance + financePage), false);
     assert.equal(formatGradeDisplay({ special_status: 'numeric', score: 0 }), '0');
     assert.equal(formatGradeDisplay({ special_status: 'absent', score: null }), 'absent');
     assert.equal(formatGradeDisplay({ special_status: 'exempt', score: null }), 'dispensé');
