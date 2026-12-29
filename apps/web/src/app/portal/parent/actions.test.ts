@@ -6,7 +6,7 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { sendParentMessage, submitAbsenceJustification, submitAuthorizationRequest } from './actions';
 
 describe('parent authorization boundaries', () => {
-  function setup(student: boolean) {
+  function setup(student: boolean, options?: { m14?: boolean; parentUserId?: string | null }) {
     const insert = vi.fn().mockResolvedValue({ error: null });
     const chain = (data: unknown) => {
       const q = {
@@ -15,6 +15,8 @@ describe('parent authorization boundaries', () => {
         in: vi.fn(),
         limit: vi.fn(),
         maybeSingle: vi.fn().mockResolvedValue({ data, error: null }),
+        then: (resolve: (value: { data: unknown; error: null }) => unknown) =>
+          Promise.resolve(resolve({ data: data ? (Array.isArray(data) ? data : [data]) : [], error: null })),
       };
       q.select.mockReturnValue(q);
       q.eq.mockReturnValue(q);
@@ -24,18 +26,36 @@ describe('parent authorization boundaries', () => {
     };
     const guardians = { select: vi.fn(), eq: vi.fn() };
     guardians.select.mockReturnValue(guardians);
-    guardians.eq.mockReturnValueOnce(guardians).mockResolvedValueOnce({ data: [{ id: 'guardian' }] });
+    guardians.eq.mockReturnValueOnce(guardians).mockResolvedValueOnce({ data: student ? [{ id: 'guardian' }] : [] });
     const from = vi.fn((table: string) => {
       if (table === 'guardians') return guardians;
-      if (table === 'students') return chain(student ? { id: 'child' } : null);
-      if (table === 'student_guardians') return chain(student ? { id: 'link' } : null);
+      if (table === 'students') {
+        return chain(
+          student
+            ? { id: 'child', school_id: '11111111-1111-1111-1111-111111111111', parent_user_id: options?.parentUserId ?? null, status: 'active' }
+            : null
+        );
+      }
+      if (table === 'student_guardians') return chain(student && !options?.parentUserId ? { id: 'link', school_id: '11111111-1111-1111-1111-111111111111' } : null);
+      if (table === 'guardian_relationships') return chain(null);
       if (table === 'attendance_records') return chain(null);
-      if (table === 'schools') return chain({ owner_user_id: 'owner' });
+      if (table === 'schools') {
+        return chain({
+          id: '11111111-1111-1111-1111-111111111111',
+          owner_user_id: 'owner',
+          enabled_modules: options?.m14 === false ? ['M01'] : ['M14'],
+        });
+      }
       return { insert };
     });
     vi.mocked(createSupabaseServerClient).mockResolvedValue({
       auth: { getUser: vi.fn().mockResolvedValue({ data: { user: { id: 'parent' } } }) },
       from,
+      rpc: vi.fn(async (fn: string) => {
+        if (fn === 'is_platform_admin') return { data: false, error: null };
+        if (fn === 'school_families_available') return { data: options?.m14 !== false, error: null };
+        return { data: null, error: null };
+      }),
       storage: { from: vi.fn() },
     } as unknown as Awaited<ReturnType<typeof createSupabaseServerClient>>);
     const form = new FormData();
@@ -85,6 +105,18 @@ describe('parent authorization boundaries', () => {
     form.set('attendance_record_id', '33333333-3333-3333-3333-333333333333');
     form.set('reason', 'Maladie documentée');
     await expect(submitAbsenceJustification(form)).rejects.toThrow('absence');
+    expect(insert).not.toHaveBeenCalled();
+  });
+
+  it('rejects authorization when M14 is not subscribed', async () => {
+    const { form, insert } = setup(true, { m14: false });
+    await expect(submitAuthorizationRequest(form)).rejects.toThrow('Acc%C3%A8s+refus');
+    expect(insert).not.toHaveBeenCalled();
+  });
+
+  it('accepts parent_user_id linkage without a guardian row', async () => {
+    const { form, insert } = setup(true, { parentUserId: 'parent' });
+    await expect(submitAuthorizationRequest(form)).rejects.toThrow('La+date+de+fin');
     expect(insert).not.toHaveBeenCalled();
   });
 });

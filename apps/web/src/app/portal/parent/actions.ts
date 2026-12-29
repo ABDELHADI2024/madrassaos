@@ -6,6 +6,7 @@ import { validateJustificationAttachment } from '@sms-pro/domain';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
+import { isParentLinkedToStudent, isParentPortalOpenForSchool } from './lib';
 
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 
@@ -23,32 +24,10 @@ async function verifyParentOfStudent(
   schoolId: string,
   studentId: string
 ): Promise<boolean> {
-  const { data: guardians } = await db
-    .from('guardians')
-    .select('id')
-    .eq('user_id', userId)
-    .eq('school_id', schoolId);
-
-  const guardianIds = (guardians ?? []).map((g) => g.id);
-  if (guardianIds.length === 0) return false;
-
-  const { data: student, error: studentError } = await db
-    .from('students')
-    .select('id')
-    .eq('id', studentId)
-    .eq('school_id', schoolId)
-    .maybeSingle();
-  if (studentError || !student) return false;
-
-  const { data: link } = await db
-    .from('student_guardians')
-    .select('id')
-    .eq('student_id', studentId)
-    .in('guardian_id', guardianIds)
-    .limit(1)
-    .maybeSingle();
-
-  return Boolean(link);
+  const linked = await isParentLinkedToStudent(db, userId, schoolId, studentId);
+  if (!linked) return false;
+  const { data: isAdminRpc } = await db.rpc('is_platform_admin');
+  return isParentPortalOpenForSchool(db, schoolId, isAdminRpc === true);
 }
 
 export async function submitAbsenceJustification(formData: FormData) {

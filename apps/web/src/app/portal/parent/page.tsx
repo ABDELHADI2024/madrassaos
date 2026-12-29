@@ -1,9 +1,9 @@
-import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { canStudentViewGrade, computeParentFinanceSummary } from '@sms-pro/domain';
 import { formatMoneyCents } from '@sms-pro/ui';
 import Link from 'next/link';
 import { sendParentMessage, submitAbsenceJustification, submitAuthorizationRequest } from './actions';
+import { ParentChildSwitcher, ParentPortalEmptyState, ParentUnauthorizedBanner } from './child-switcher';
 import { getParentPortalContext } from './lib';
 
 export const dynamic = 'force-dynamic';
@@ -20,20 +20,17 @@ export default async function ParentPortalPage({
 
   if (!ctx.selectedChild) {
     return (
-      <main className="mx-auto max-w-4xl p-6">
-        <div className="rounded-xl border border-[#DCE4ED] bg-white p-8">
-          <h1 className="text-xl font-bold text-[#10243A]">Portail Parents &amp; Familles (M14)</h1>
-          <p className="mt-2 text-sm text-slate-500">
-            Aucun enfant n&apos;est actuellement rattaché à votre compte parent. Contactez l&apos;administration de votre établissement.
-          </p>
-        </div>
-      </main>
+      <ParentPortalEmptyState
+        title="Portail Parents & Familles (M14)"
+        moduleBlocked={ctx.moduleBlocked}
+        unauthorizedRequest={ctx.unauthorizedRequest}
+      />
     );
   }
 
   const child = ctx.selectedChild;
 
-  const { data: enrollment } = await ctx.db
+  const { data: enrollment, error: enrollmentError } = await ctx.db
     .from('enrollments')
     .select('class_id, academic_year_id, classes(name)')
     .eq('school_id', child.school_id)
@@ -43,24 +40,34 @@ export default async function ParentPortalPage({
     .limit(1)
     .maybeSingle();
 
-  const activeClassId = enrollment?.class_id ?? child.class_id;
-  const classRaw = enrollment?.classes as unknown as { name: string } | { name: string }[] | null;
-  const activeClassName = Array.isArray(classRaw) ? classRaw[0]?.name : classRaw?.name;
+  const activeClassId = enrollmentError ? child.class_id : (enrollment?.class_id ?? child.class_id);
+  const classRaw = enrollmentError ? null : (enrollment?.classes as unknown as { name: string } | { name: string }[] | null);
+  let activeClassName = Array.isArray(classRaw) ? classRaw[0]?.name : classRaw?.name;
+  if (!activeClassName && activeClassId) {
+    const { data: classRow, error: classError } = await ctx.db
+      .from('classes')
+      .select('name')
+      .eq('id', activeClassId)
+      .eq('school_id', child.school_id)
+      .maybeSingle();
+    if (!classError) activeClassName = classRow?.name;
+  }
 
   const [
-    { data: grades },
-    { data: homeworks },
-    { data: timetable },
-    { data: attendance },
-    { data: justifications },
-    { data: invoices },
-    { data: payments },
-    { data: authorizations },
-    { data: messages },
+    { data: grades, error: gradesError },
+    { data: homeworks, error: homeworksError },
+    { data: timetable, error: timetableError },
+    { data: attendance, error: attendanceError },
+    { data: justifications, error: justificationsError },
+    { data: invoices, error: invoicesError },
+    { data: payments, error: paymentsError },
+    { data: authorizations, error: authorizationsError },
+    { data: messages, error: messagesError },
   ] = await Promise.all([
     ctx.db
       .from('grade_entries')
       .select('id, score, special_status, comment, evaluations!inner(title, max_score, term, status, subjects!evaluations_subject_id_fkey(name))')
+      .eq('school_id', child.school_id)
       .eq('student_id', child.id)
       .in('evaluations.status', ['published', 'locked'])
       .limit(25),
@@ -73,7 +80,7 @@ export default async function ParentPortalPage({
           .eq('is_published', true)
           .order('due_at', { ascending: false })
           .limit(10)
-      : Promise.resolve({ data: [] }),
+      : Promise.resolve({ data: [], error: null }),
     activeClassId
       ? ctx.db
           .from('timetable_slots')
@@ -83,7 +90,7 @@ export default async function ParentPortalPage({
           .order('day_of_week', { ascending: true })
           .order('start_time', { ascending: true })
           .limit(30)
-      : Promise.resolve({ data: [] }),
+      : Promise.resolve({ data: [], error: null }),
     ctx.db
       .from('attendance_records')
       .select('id, attendance_date, status, late_minutes, note')
@@ -131,17 +138,29 @@ export default async function ParentPortalPage({
       .limit(15),
   ]);
 
-  const publishedGrades = (grades ?? []).filter((g) => {
+  const publishedGrades = (gradesError ? [] : (grades ?? [])).filter((g) => {
     const ev = Array.isArray(g.evaluations) ? g.evaluations[0] : g.evaluations;
     return canStudentViewGrade(ev?.status);
   });
+  const publishedHomeworks = homeworksError ? [] : (homeworks ?? []);
+  const publishedTimetable = timetableError ? [] : (timetable ?? []);
+  const attendanceRows = attendanceError ? [] : (attendance ?? []);
+  const justificationRows = justificationsError ? [] : (justifications ?? []);
+  const invoiceRows = invoicesError ? [] : (invoices ?? []);
+  const unpaidInvoices = invoiceRows.filter((inv) => {
+    if (inv.status === 'cancelled' || inv.status === 'paid') return false;
+    const net = Math.max(0, (inv.total_cents ?? 0) - (inv.credit_cents ?? 0));
+    return net > (inv.paid_cents ?? 0);
+  });
 
-  const financeSummary = computeParentFinanceSummary(invoices ?? []);
-  const childPayments = payments ?? [];
-  const justifiableAttendance = (attendance ?? []).filter((a) => a.status === 'absent' || a.status === 'late');
+  const financeSummary = computeParentFinanceSummary(invoiceRows);
+  const childPayments = paymentsError ? [] : (payments ?? []);
+  const justifiableAttendance = attendanceRows.filter((a) => a.status === 'absent' || a.status === 'late');
+  const authorizationRows = authorizationsError ? [] : (authorizations ?? []);
+  const messageRows = messagesError ? [] : (messages ?? []);
 
   const signedUrls = new Map<string, string>();
-  for (const j of justifications ?? []) {
+  for (const j of justificationRows) {
     if (j.attachment_path) {
       const { data: signed } = await ctx.db.storage.from('school-documents').createSignedUrl(j.attachment_path, 300);
       if (signed?.signedUrl) signedUrls.set(j.id, signed.signedUrl);
@@ -160,11 +179,7 @@ export default async function ParentPortalPage({
         </p>
       </header>
 
-      {ctx.unauthorizedRequest && (
-        <p role="alert" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-          Accès refusé à l&apos;élève demandé. Affichage de votre enfant autorisé.
-        </p>
-      )}
+      <ParentUnauthorizedBanner unauthorizedRequest={ctx.unauthorizedRequest} />
       {q.saved && <p role="status" className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">Opération enregistrée.</p>}
       {q.error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-800">Erreur : {q.error}</p>}
 
@@ -175,25 +190,11 @@ export default async function ParentPortalPage({
         <Link href={`/portal/parent/cantine?student=${child.id}`} className="rounded-lg border bg-white px-3 py-2 hover:bg-slate-50">Cantine</Link>
       </nav>
 
-      <nav aria-label="Sélection enfant" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {ctx.children.map((c) => (
-          <Link
-            key={c.id}
-            href={`/portal/parent?student=${c.id}`}
-            className={`rounded-xl border p-4 transition ${
-              c.id === child.id ? 'border-[#087F78] bg-teal-50/50 shadow-sm' : 'bg-white hover:bg-slate-50'
-            }`}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold text-slate-900">
-                {c.last_name} {c.first_name}
-              </span>
-              {c.id === child.id && <Badge variant="success">Actif</Badge>}
-            </div>
-            <p className="mt-1 text-xs text-slate-500">{c.school_name}</p>
-          </Link>
-        ))}
-      </nav>
+      <ParentChildSwitcher
+        items={ctx.children}
+        selectedId={child.id}
+        hrefFor={(studentId) => `/portal/parent?student=${studentId}`}
+      />
 
       {/* KPI Finance Parent (MAD) */}
       <section className="grid gap-4 sm:grid-cols-3">
@@ -243,9 +244,9 @@ export default async function ParentPortalPage({
         </section>
 
         <section className="space-y-2 rounded-xl border bg-white p-5">
-          <h2 className="font-semibold text-slate-900">Devoirs publiés ({(homeworks ?? []).length})</h2>
-          {(homeworks ?? []).length === 0 && <p className="text-sm text-slate-400">Aucun devoir en cours.</p>}
-          {(homeworks ?? []).map((h) => {
+          <h2 className="font-semibold text-slate-900">Devoirs publiés ({publishedHomeworks.length})</h2>
+          {publishedHomeworks.length === 0 && <p className="text-sm text-slate-400">Aucun devoir en cours.</p>}
+          {publishedHomeworks.map((h) => {
             const subjRaw = h.subjects as unknown as { name: string } | { name: string }[] | null;
             const subjName = Array.isArray(subjRaw) ? subjRaw[0]?.name : subjRaw?.name;
             return (
@@ -264,9 +265,9 @@ export default async function ParentPortalPage({
       {/* Emploi du temps & Assiduité + Justificatif */}
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="space-y-2 rounded-xl border bg-white p-5">
-          <h2 className="font-semibold text-slate-900">Emploi du temps ({(timetable ?? []).length})</h2>
-          {(timetable ?? []).length === 0 && <p className="text-sm text-slate-400">Aucun créneau publié.</p>}
-          {(timetable ?? []).map((s) => {
+          <h2 className="font-semibold text-slate-900">Emploi du temps ({publishedTimetable.length})</h2>
+          {publishedTimetable.length === 0 && <p className="text-sm text-slate-400">Aucun créneau publié.</p>}
+          {publishedTimetable.map((s) => {
             const subj = Array.isArray(s.subjects) ? s.subjects[0] : s.subjects;
             const room = Array.isArray(s.rooms) ? s.rooms[0] : s.rooms;
             return (
@@ -285,8 +286,8 @@ export default async function ParentPortalPage({
 
         <section className="space-y-3 rounded-xl border bg-white p-5">
           <h2 className="font-semibold text-slate-900">Assiduité &amp; Justificatifs</h2>
-          {(attendance ?? []).length === 0 && <p className="text-sm text-slate-400">Aucun relevé.</p>}
-          {(attendance ?? []).slice(0, 8).map((a) => (
+          {attendanceRows.length === 0 && <p className="text-sm text-slate-400">Aucun relevé.</p>}
+          {attendanceRows.slice(0, 8).map((a) => (
             <div key={a.id} className="flex justify-between border-b border-slate-100 py-1 text-sm">
               <span>{a.attendance_date}</span>
               <span className="font-medium">
@@ -316,9 +317,9 @@ export default async function ParentPortalPage({
             </form>
           )}
 
-          {(justifications ?? []).length > 0 && (
+          {justificationRows.length > 0 && (
             <div className="space-y-1 border-t pt-2 text-xs">
-              {(justifications ?? []).map((j) => (
+              {justificationRows.map((j) => (
                 <div key={j.id} className="flex items-center justify-between gap-2">
                   <span>{j.reason} ({j.status})</span>
                   {signedUrls.get(j.id) && (
@@ -336,9 +337,12 @@ export default async function ParentPortalPage({
       {/* Finance détaillée (Factures & Reçus) */}
       <section className="grid gap-6 lg:grid-cols-2">
         <div className="space-y-2 rounded-xl border bg-white p-5">
-          <h2 className="font-semibold text-slate-900">Factures ({(invoices ?? []).length})</h2>
-          {(invoices ?? []).length === 0 && <p className="text-sm text-slate-400">Aucune facture.</p>}
-          {(invoices ?? []).map((inv) => {
+          <h2 className="font-semibold text-slate-900">Factures ({invoiceRows.length})</h2>
+          {invoiceRows.length === 0 && <p className="text-sm text-slate-400">Aucune facture.</p>}
+          {unpaidInvoices.length > 0 && (
+            <p className="text-xs text-amber-800">{unpaidInvoices.length} facture(s) impayée(s).</p>
+          )}
+          {invoiceRows.map((inv) => {
             const net = Math.max(0, (inv.total_cents ?? 0) - (inv.credit_cents ?? 0));
             return (
               <div key={inv.id} className="flex justify-between border-b border-slate-100 py-2 text-sm">
@@ -373,7 +377,7 @@ export default async function ParentPortalPage({
       {/* Autorisations & Messagerie parent-école */}
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="space-y-3 rounded-xl border bg-white p-5">
-          <h2 className="font-semibold text-slate-900">Autorisations parentales ({(authorizations ?? []).length})</h2>
+          <h2 className="font-semibold text-slate-900">Autorisations parentales ({authorizationRows.length})</h2>
           <form action={submitAuthorizationRequest} className="grid gap-2 text-xs">
             <input type="hidden" name="school_id" value={child.school_id} />
             <input type="hidden" name="student_id" value={child.id} />
@@ -388,7 +392,7 @@ export default async function ParentPortalPage({
             <textarea name="details" required minLength={3} rows={2} placeholder="Détails…" className="rounded border px-2 py-1.5" />
             <button className="rounded bg-slate-800 px-3 py-1.5 font-semibold text-white">Soumettre l&apos;autorisation</button>
           </form>
-          {(authorizations ?? []).map((a) => (
+          {authorizationRows.map((a) => (
             <div key={a.id} className="flex justify-between border-t pt-2 text-xs">
               <span>{a.title}</span>
               <span className="rounded bg-slate-100 px-2 py-0.5">{a.status}</span>
@@ -406,7 +410,8 @@ export default async function ParentPortalPage({
             <button className="rounded bg-[#087F78] px-3 py-1.5 font-semibold text-white">Envoyer</button>
           </form>
           <div className="divide-y pt-2">
-            {(messages ?? []).map((m) => (
+            {messageRows.length === 0 && <p className="text-xs text-slate-400">Aucun message.</p>}
+            {messageRows.map((m) => (
               <div key={m.id} className="py-2 text-xs">
                 <p className="font-semibold text-slate-800">{m.subject}</p>
                 <p className="text-slate-600">{m.body}</p>
