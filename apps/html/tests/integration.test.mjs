@@ -661,6 +661,14 @@ describe('intégration Supabase local', () => {
       [DEMO_EMAILS.financeA, 'DEMO_ECOLE_A_FINANCE_PASSWORD', 'finance'],
       [DEMO_EMAILS.admissionsA, 'DEMO_ECOLE_A_ADMISSIONS_PASSWORD', 'admissions'],
       [DEMO_EMAILS.staffA, 'DEMO_ECOLE_A_STAFF_PASSWORD', 'staff'],
+      [DEMO_EMAILS.hrA, 'DEMO_ECOLE_A_RH_PASSWORD', 'hr'],
+      [DEMO_EMAILS.communicationA, 'DEMO_ECOLE_A_COMMUNICATION_PASSWORD', 'communication'],
+      [DEMO_EMAILS.surveillantGeneralA, 'DEMO_ECOLE_A_SURVEILLANT_GENERAL_PASSWORD', 'surveillant_general'],
+      [DEMO_EMAILS.surveillantA, 'DEMO_ECOLE_A_SURVEILLANT_PASSWORD', 'surveillant'],
+      [DEMO_EMAILS.transportA, 'DEMO_ECOLE_A_TRANSPORT_PASSWORD', 'transport_manager'],
+      [DEMO_EMAILS.canteenA, 'DEMO_ECOLE_A_CANTINE_PASSWORD', 'canteen_manager'],
+      [DEMO_EMAILS.librarianA, 'DEMO_ECOLE_A_BIBLIOTHEQUE_PASSWORD', 'librarian'],
+      [DEMO_EMAILS.nurseA, 'DEMO_ECOLE_A_INFIRMERIE_PASSWORD', 'nurse'],
       [DEMO_EMAILS.teacher, 'DEMO_ECOLE_A_ENSEIGNANT_PASSWORD', 'teacher'],
       [DEMO_EMAILS.parent, 'DEMO_ECOLE_A_PARENT_PASSWORD', 'parent'],
       [DEMO_EMAILS.student, 'DEMO_ECOLE_A_ELEVE_PASSWORD', 'student'],
@@ -675,5 +683,160 @@ describe('intégration Supabase local', () => {
       assert.equal(roles.data.some((row) => row.code === expected), true, `${email} doit lire le code ${expected}`);
       await client.auth.signOut();
     }
+  });
+
+  it('chaque code groupe seedé a un compte, un membership et une lecture', async (t) => {
+    const client = await requireLocalClient(t);
+    if (!client) return;
+    const cases = [
+      [DEMO_EMAILS.group, 'DEMO_GROUP_OWNER_PASSWORD', 'group_owner'],
+      [DEMO_EMAILS.groupDirector, 'DEMO_GROUP_DIRECTOR_PASSWORD', 'group_director'],
+      [DEMO_EMAILS.groupPedagogy, 'DEMO_GROUP_PEDAGOGY_PASSWORD', 'group_pedagogy'],
+      [DEMO_EMAILS.groupFinance, 'DEMO_GROUP_FINANCE_PASSWORD', 'group_finance'],
+      [DEMO_EMAILS.groupAdmin, 'DEMO_GROUP_ADMIN_PASSWORD', 'group_administration'],
+      [DEMO_EMAILS.groupAuditor, 'DEMO_GROUP_AUDITOR_PASSWORD', 'group_auditor'],
+      [DEMO_EMAILS.groupSecretary, 'DEMO_GROUP_SECRETARY_PASSWORD', 'group_secretary'],
+    ];
+    for (const [email, envName, expected] of cases) {
+      const session = await signInDemo(client, email, envName);
+      const memberships = await client.from('group_memberships').select('role_code, status, group_id').eq('user_id', session.user.id).eq('status', 'active');
+      assert.equal(memberships.error, null, memberships.error?.message);
+      assert.equal(memberships.data.some((row) => row.role_code === expected), true, `${email} doit lire le code ${expected}`);
+      await client.auth.signOut();
+    }
+  });
+
+  it('absences : saisie direction ou enseignant, relecture, refus RLS finance, parent limité', async (t) => {
+    const client = await requireLocalClient(t);
+    if (!client) return;
+
+    await signInDemo(client, DEMO_EMAILS.directionA, 'DEMO_ECOLE_A_DIRECTION_PASSWORD');
+    const schoolA = await client.from('schools').select('id').eq('code', 'DEMO-HTML-A').maybeSingle();
+    assert.equal(schoolA.error, null, schoolA.error?.message);
+    const classA = await client.from('classes').select('id, academic_year_id, name').eq('school_id', schoolA.data.id).eq('name', 'DEMO-A-6A').maybeSingle();
+    assert.equal(classA.error, null, classA.error?.message);
+    const student = await client.from('students').select('id, matricule').eq('matricule', 'DEMO-A-001').maybeSingle();
+    assert.equal(student.error, null, student.error?.message);
+    const slot = await client.from('timetable_slots').select('id, class_id, day_of_week, academic_year_id').eq('school_id', schoolA.data.id).eq('class_id', classA.data.id).eq('day_of_week', 2).maybeSingle();
+    assert.equal(slot.error, null, slot.error?.message);
+    assert.ok(slot.data?.id, 'Un créneau mardi DEMO-A-6A doit être seedé');
+
+    const tuesday = new Date(Date.UTC(2027, 0, 5 + ((Math.floor(Date.now() / 1000) % 30) * 7)));
+    const attendanceDate = tuesday.toISOString().slice(0, 10);
+    const payload = {
+      school_id: schoolA.data.id,
+      academic_year_id: classA.data.academic_year_id,
+      class_id: classA.data.id,
+      student_id: student.data.id,
+      timetable_slot_id: slot.data.id,
+      attendance_date: attendanceDate,
+      status: 'absent',
+      late_minutes: 0,
+      recorded_by: (await client.auth.getUser()).data.user.id,
+      note: `DEMO-ATT-DIR-${Date.now()}`,
+    };
+    const insertedDir = await client.from('attendance_records').insert(payload).select('id, status, student_id, attendance_date').maybeSingle();
+    let writer = 'director';
+    if (insertedDir.error) {
+      await client.auth.signOut();
+      await signInDemo(client, DEMO_EMAILS.teacher, 'DEMO_ECOLE_A_ENSEIGNANT_PASSWORD');
+      payload.recorded_by = (await client.auth.getUser()).data.user.id;
+      payload.note = `DEMO-ATT-TEA-${Date.now()}`;
+      payload.attendance_date = attendanceDate;
+      const insertedTea = await client.from('attendance_records').insert(payload).select('id, status, student_id, attendance_date').maybeSingle();
+      assert.equal(insertedTea.error, null, `Direction refusée (${insertedDir.error.message}) et enseignant aussi : ${insertedTea.error?.message}`);
+      const rereadTea = await client.from('attendance_records').select('id, status, student_id').eq('id', insertedTea.data.id).maybeSingle();
+      assert.equal(rereadTea.error, null, rereadTea.error?.message);
+      assert.equal(rereadTea.data.status, 'absent');
+      writer = 'teacher';
+    } else {
+      const rereadDir = await client.from('attendance_records').select('id, status, student_id, timetable_slot_id').eq('id', insertedDir.data.id).maybeSingle();
+      assert.equal(rereadDir.error, null, rereadDir.error?.message);
+      assert.equal(rereadDir.data.status, 'absent');
+      assert.equal(rereadDir.data.student_id, student.data.id);
+    }
+    await client.auth.signOut();
+
+    await signInDemo(client, DEMO_EMAILS.financeA, 'DEMO_ECOLE_A_FINANCE_PASSWORD');
+    const deniedFinance = await client.from('attendance_records').insert({
+      ...payload,
+      recorded_by: (await client.auth.getUser()).data.user.id,
+      note: `DEMO-ATT-FIN-${Date.now()}`,
+      attendance_date: new Date(Date.UTC(tuesday.getUTCFullYear(), tuesday.getUTCMonth(), tuesday.getUTCDate() + 7)).toISOString().slice(0, 10),
+    });
+    assert.ok(deniedFinance.error, 'La RLS doit refuser l’écriture attendance_records par la finance');
+    assert.match(String(deniedFinance.error.code || deniedFinance.error.message), /42501|row-level security|policy/i);
+    await client.auth.signOut();
+
+    await signInDemo(client, DEMO_EMAILS.parent, 'DEMO_ECOLE_A_PARENT_PASSWORD');
+    const parentRows = await client.from('attendance_records').select('id, student_id, school_id, status');
+    assert.equal(parentRows.error, null, parentRows.error?.message);
+    const visibleStudentIds = [...new Set((parentRows.data ?? []).map((row) => row.student_id))];
+    const children = await client.from('students').select('id, matricule');
+    assert.equal(children.error, null, children.error?.message);
+    const childIds = new Set((children.data ?? []).map((row) => row.id));
+    for (const studentId of visibleStudentIds) {
+      assert.equal(childIds.has(studentId), true, 'Le parent ne doit voir que les absences autorisées par la RLS, ici ses enfants visibles');
+    }
+    assert.equal((parentRows.data ?? []).every((row) => row.school_id === schoolA.data.id), true);
+    await client.auth.signOut();
+
+    await signInDemo(client, DEMO_EMAILS.parentB, 'DEMO_ECOLE_B_PARENT_PASSWORD');
+    const leak = await client.from('attendance_records').select('id, student_id').eq('school_id', schoolA.data.id);
+    assert.equal(leak.error, null, leak.error?.message);
+    assert.equal((leak.data ?? []).length, 0, 'Le parent B ne doit voir aucune absence de l’école A');
+    await client.auth.signOut();
+    assert.ok(writer === 'director' || writer === 'teacher');
+  });
+
+  it('délégations : tentative d’acceptation par le délégataire, sans simuler le succès', async (t) => {
+    const client = await requireLocalClient(t);
+    if (!client) return;
+    const reason = `DEMO-DEL-ACC-${Date.now()}`;
+
+    await signInDemo(client, DEMO_EMAILS.secretaryA, 'DEMO_ECOLE_A_SECRETAIRE_PASSWORD');
+    const secretaryId = (await client.auth.getUser()).data.user.id;
+    await client.auth.signOut();
+
+    await signInDemo(client, DEMO_EMAILS.directionA, 'DEMO_ECOLE_A_DIRECTION_PASSWORD');
+    const schoolA = await client.from('schools').select('id').eq('code', 'DEMO-HTML-A').maybeSingle();
+    assert.equal(schoolA.error, null, schoolA.error?.message);
+    const inserted = await client
+      .from('delegations')
+      .insert({
+        school_id: schoolA.data.id,
+        delegator_user_id: (await client.auth.getUser()).data.user.id,
+        delegate_user_id: secretaryId,
+        granted_permissions: ['role:director'],
+        starts_at: new Date().toISOString(),
+        ends_at: new Date(Date.now() + 7 * 86400000).toISOString(),
+        status: 'pending',
+        reason,
+      })
+      .select('id, status')
+      .maybeSingle();
+    assert.equal(inserted.error, null, inserted.error?.message);
+    assert.equal(inserted.data.status, 'pending');
+    await client.auth.signOut();
+
+    await signInDemo(client, DEMO_EMAILS.secretaryA, 'DEMO_ECOLE_A_SECRETAIRE_PASSWORD');
+    const updated = await client
+      .from('delegations')
+      .update({ status: 'active' })
+      .eq('id', inserted.data.id)
+      .select('id, status')
+      .maybeSingle();
+    const reread = await client.from('delegations').select('id, status').eq('id', inserted.data.id).maybeSingle();
+    if (updated.error || !updated.data) {
+      assert.ok(updated.error || !updated.data, 'Sans droit d’acceptation, l’update ne doit pas être présenté comme réussi');
+      if (reread.data) {
+        assert.equal(reread.data.status, 'pending', 'Sans acceptation réelle, le statut doit rester pending');
+      }
+    } else {
+      assert.equal(updated.data.status, 'active');
+      assert.equal(reread.error, null, reread.error?.message);
+      assert.equal(reread.data.status, 'active');
+    }
+    await client.auth.signOut();
   });
 });

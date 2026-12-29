@@ -44,6 +44,8 @@ bootProtectedPage({
         el('span', { text: ' · ' }),
         el('a', { href: './school-grades.html', text: 'Ouvrir les notes' }),
         el('span', { text: ' · ' }),
+        el('a', { href: './school-attendance.html', text: 'Ouvrir les absences' }),
+        el('span', { text: ' · ' }),
         el('a', { href: './school-delegations.html', text: 'Ouvrir les délégations' }),
       ]),
     ]));

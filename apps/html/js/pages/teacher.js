@@ -2,6 +2,14 @@ import { bootProtectedPage } from '../boot.js';
 import { describeError } from '../errors.js';
 import { evaluationPayload, insertEvaluation, loadEvaluations, rereadEvaluation } from '../evaluations.js';
 import { formatGradeDisplay } from '../c05.js';
+import {
+  attendancePayload,
+  describeAttendanceRow,
+  insertAttendanceRecord,
+  loadAttendanceRecords,
+  loadTimetableSlots,
+  rereadAttendanceRecord,
+} from '../attendance.js';
 import { describeGradeRow, gradePayload, insertGradeEntry, loadGradeEntries, rereadGradeEntry } from '../grades.js';
 import { canOpenTeacherSpace } from '../permissions.js';
 import { loadClassesByIds, loadStudentsForClasses, loadTeacherAssignments, pickSchoolId } from '../scope.js';
@@ -226,6 +234,108 @@ bootProtectedPage({
 
     const teacherEvals = await loadEvaluations(client, schoolId, assignments.classIds);
     const teacherEvalRows = teacherEvals.data ?? [];
+    const attendanceBox = el('div', { className: 'stack' });
+    const attendanceResult = el('div', { className: 'stack' });
+    body.append(attendanceBox, attendanceResult);
+
+    async function reloadAttendance() {
+      attendanceBox.replaceChildren();
+      const listed = await loadAttendanceRecords(client, schoolId, students.map((row) => row.id));
+      if (listed.error) {
+        attendanceBox.append(createPanel([
+          el('p', { className: 'status status-error', text: `Erreur réelle de lecture attendance_records : ${describeError(listed.error)}` }),
+        ]));
+        return;
+      }
+      const rows = listed.data ?? [];
+      attendanceBox.append(createPanel([
+        el('h2', { text: 'Absences des élèves des classes affectées' }),
+        el('p', { text: `${rows.length} ligne(s) lue(s) depuis attendance_records.` }),
+        rows.length
+          ? el('ul', { className: 'plain' }, rows.map((row) =>
+              el('li', { text: describeAttendanceRow(row) }),
+            ))
+          : el('p', { className: 'status status-info', text: 'Aucune absence visible pour les élèves lus.' }),
+      ]));
+    }
+
+    await reloadAttendance();
+
+    const teacherSlots = await loadTimetableSlots(client, schoolId, assignments.classIds);
+    const slotRows = teacherSlots.data ?? [];
+    if (teacherSlots.error) {
+      body.append(createPanel([
+        el('p', { className: 'status status-error', text: `Erreur réelle de lecture timetable_slots : ${describeError(teacherSlots.error)}` }),
+      ]));
+    } else if (students.length && classRows.length) {
+      const defaultSlot = slotRows[0] || null;
+      const attendanceForm = el('form', { className: 'form-grid', id: 'teacher-attendance-form' }, [
+        el('h2', { text: 'Saisir une absence' }),
+        el('p', { className: 'muted', text: 'Écriture attendance_records. Un refus RLS ou un créneau manquant est affiché tel quel.' }),
+        el('label', { for: 'att_class_id', text: 'Classe affectée' }),
+        el('select', { id: 'att_class_id', name: 'att_class_id', required: 'required' }, classRows.map((row) =>
+          el('option', { value: row.id, text: row.name }),
+        )),
+        el('label', { for: 'att_student_id', text: 'Élève' }),
+        el('select', { id: 'att_student_id', name: 'att_student_id', required: 'required' }, students.map((row) =>
+          el('option', { value: row.id, text: `${row.first_name} ${row.last_name} · ${row.matricule}` }),
+        )),
+        el('label', { for: 'att_slot_id', text: 'Créneau' }),
+        el('select', { id: 'att_slot_id', name: 'att_slot_id' }, [
+          el('option', { value: '', text: slotRows.length ? 'Aucun créneau sélectionné' : 'Aucun créneau lu' }),
+          ...slotRows.map((row) =>
+            el('option', { value: row.id, text: `jour ${row.day_of_week} · ${row.start_time}` }),
+          ),
+        ]),
+        el('label', { for: 'att_date', text: 'Date' }),
+        el('input', { id: 'att_date', name: 'att_date', type: 'date', required: 'required', value: '2026-12-29' }),
+        el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer l’absence' }),
+      ]);
+      if (defaultSlot) attendanceForm.querySelector('#att_slot_id').value = defaultSlot.id;
+      attendanceForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        attendanceResult.replaceChildren();
+        const data = new FormData(attendanceForm);
+        const classId = String(data.get('att_class_id') || '');
+        const selected = classRows.find((row) => row.id === classId);
+        const payload = attendancePayload({
+          schoolId,
+          academicYearId: selected?.academic_year_id,
+          classId,
+          studentId: String(data.get('att_student_id') || ''),
+          timetableSlotId: String(data.get('att_slot_id') || '') || null,
+          attendanceDate: String(data.get('att_date') || ''),
+          status: 'absent',
+          recordedBy: view.user.id,
+        });
+        const inserted = await insertAttendanceRecord(client, payload);
+        if (inserted.error) {
+          attendanceResult.append(createPanel([
+            el('p', { className: 'status status-error', text: `Erreur réelle d’écriture attendance_records : ${describeError(inserted.error)}` }),
+          ]));
+          return;
+        }
+        if (!inserted.data?.id) {
+          attendanceResult.append(createPanel([
+            el('p', { className: 'status status-error', text: 'L’insert n’a retourné aucune ligne. Aucun succès n’est simulé.' }),
+          ]));
+          return;
+        }
+        const reread = await rereadAttendanceRecord(client, inserted.data.id);
+        if (reread.error || !reread.data) {
+          attendanceResult.append(createPanel([
+            el('p', { className: 'status status-error', text: reread.error ? `Relecture attendance_records refusée : ${describeError(reread.error)}` : 'La relecture n’a retourné aucune ligne. Aucun succès n’est simulé.' }),
+          ]));
+          return;
+        }
+        attendanceResult.append(createPanel([
+          el('p', { className: 'status status-ok', text: `Ligne relue en base : ${describeAttendanceRow(reread.data)}` }),
+        ]));
+        await reloadAttendance();
+      });
+      body.append(createPanel([attendanceForm]));
+    }
+
     if (!teacherEvalRows.length || !students.length) {
       body.append(createPanel([
         el('p', { className: 'status status-warn', text: 'Aucune évaluation ou aucun élève lu. La saisie de note enseignant n’est pas tentée.' }),

@@ -28,6 +28,15 @@ export async function rereadDelegation(client, delegationId) {
     .maybeSingle();
 }
 
+export async function updateDelegationStatus(client, delegationId, status) {
+  return client
+    .from(DELEGATION_TABLE)
+    .update({ status })
+    .eq('id', delegationId)
+    .select('id, school_id, delegator_user_id, delegate_user_id, granted_permissions, status, reason')
+    .maybeSingle();
+}
+
 export function delegationPayload({ schoolId, delegatorUserId, delegateUserId, grantedPermissions, reason, days = 7 }) {
   const starts = new Date();
   const ends = new Date(starts.getTime() + days * 24 * 60 * 60 * 1000);

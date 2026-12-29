@@ -19,6 +19,10 @@ export function uniqueSorted(values) {
   return [...new Set(values.filter(Boolean))].sort();
 }
 
+function membershipRoleCode(membership) {
+  return membership?.roleCode || membership?.role_code || null;
+}
+
 export function accumulateRoleCodes(snapshot) {
   const codes = [];
   if (snapshot.isPlatformAdmin) codes.push('super_admin');
@@ -26,12 +30,12 @@ export function accumulateRoleCodes(snapshot) {
   if (snapshot.ownsSchool) codes.push('owner');
   for (const membership of snapshot.schoolMemberships ?? []) {
     if (!membership.status || membership.status === 'active') {
-      codes.push(membership.roleCode);
+      codes.push(membershipRoleCode(membership));
     }
   }
   for (const membership of snapshot.groupMemberships ?? []) {
     if (!membership.status || membership.status === 'active') {
-      codes.push(membership.roleCode);
+      codes.push(membershipRoleCode(membership));
     }
   }
   return uniqueSorted(codes);
@@ -45,9 +49,10 @@ export function resolveSpaces(snapshot) {
 
   for (const membership of snapshot.schoolMemberships ?? []) {
     if (membership.status && membership.status !== 'active') continue;
-    const space = spaceForRole(membership.roleCode);
+    const roleCode = membershipRoleCode(membership);
+    const space = spaceForRole(roleCode);
     if (space) spaces.add(space);
-    if (membership.roleCode && membership.roleCode !== 'parent' && membership.roleCode !== 'student' && membership.roleCode !== 'teacher') {
+    if (roleCode && roleCode !== 'parent' && roleCode !== 'student' && roleCode !== 'teacher') {
       spaces.add('school');
     }
   }
@@ -183,4 +188,25 @@ export function canWriteSchoolDelegation(snapshot) {
     if (DELEGATION_WRITE_ROLES.includes(membership.roleCode)) return true;
   }
   return false;
+}
+
+const ATTENDANCE_WRITE_ROLES = Object.freeze([
+  'owner',
+  'director',
+  'pedagogic_director',
+  'school_admin',
+  'teacher',
+  'staff',
+  'secretary',
+  'surveillant',
+  'surveillant_general',
+]);
+
+export function canWriteSchoolAttendance(snapshot) {
+  if (snapshot?.isPlatformAdmin) return true;
+  for (const membership of snapshot?.schoolMemberships ?? []) {
+    if (membership.status && membership.status !== 'active') continue;
+    if (ATTENDANCE_WRITE_ROLES.includes(membership.roleCode)) return true;
+  }
+  return Boolean(snapshot?.ownsSchool);
 }

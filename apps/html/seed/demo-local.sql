@@ -38,6 +38,20 @@ WHERE lower(u.email) IN (
   'demo.ecole-a.finance@sms-html.local',
   'demo.ecole-a.admissions@sms-html.local',
   'demo.ecole-a.staff@sms-html.local',
+  'demo.ecole-a.rh@sms-html.local',
+  'demo.ecole-a.communication@sms-html.local',
+  'demo.ecole-a.surveillant.general@sms-html.local',
+  'demo.ecole-a.surveillant@sms-html.local',
+  'demo.ecole-a.transport@sms-html.local',
+  'demo.ecole-a.cantine@sms-html.local',
+  'demo.ecole-a.bibliotheque@sms-html.local',
+  'demo.ecole-a.infirmerie@sms-html.local',
+  'demo.group.director@sms-html.local',
+  'demo.group.pedagogy@sms-html.local',
+  'demo.group.finance@sms-html.local',
+  'demo.group.admin@sms-html.local',
+  'demo.group.auditor@sms-html.local',
+  'demo.group.secretary@sms-html.local',
   'demo.ecole-b.direction@sms-html.local',
   'demo.ecole-b.parent@sms-html.local',
   'demo.ecole-b.eleve@sms-html.local',
@@ -66,6 +80,20 @@ BEGIN
     ('demo.ecole-a.finance@sms-html.local'),
     ('demo.ecole-a.admissions@sms-html.local'),
     ('demo.ecole-a.staff@sms-html.local'),
+    ('demo.ecole-a.rh@sms-html.local'),
+    ('demo.ecole-a.communication@sms-html.local'),
+    ('demo.ecole-a.surveillant.general@sms-html.local'),
+    ('demo.ecole-a.surveillant@sms-html.local'),
+    ('demo.ecole-a.transport@sms-html.local'),
+    ('demo.ecole-a.cantine@sms-html.local'),
+    ('demo.ecole-a.bibliotheque@sms-html.local'),
+    ('demo.ecole-a.infirmerie@sms-html.local'),
+    ('demo.group.director@sms-html.local'),
+    ('demo.group.pedagogy@sms-html.local'),
+    ('demo.group.finance@sms-html.local'),
+    ('demo.group.admin@sms-html.local'),
+    ('demo.group.auditor@sms-html.local'),
+    ('demo.group.secretary@sms-html.local'),
     ('demo.ecole-b.direction@sms-html.local'),
     ('demo.ecole-b.parent@sms-html.local'),
     ('demo.ecole-b.eleve@sms-html.local'),
@@ -119,6 +147,23 @@ INSERT INTO public.group_memberships (group_id, user_id, role_code, status)
 SELECT g.id, d.id, 'group_owner', 'active'
 FROM public.school_groups g
 JOIN demo_users d ON d.email = 'demo.group.owner@sms-html.local'
+WHERE g.code = 'DEMO-HTML-GRP'
+ON CONFLICT (group_id, user_id) DO UPDATE
+SET role_code = EXCLUDED.role_code,
+    status = 'active';
+
+INSERT INTO public.group_memberships (group_id, user_id, role_code, status)
+SELECT g.id, d.id, v.role_code, 'active'
+FROM public.school_groups g
+JOIN (VALUES
+  ('demo.group.director@sms-html.local', 'group_director'),
+  ('demo.group.pedagogy@sms-html.local', 'group_pedagogy'),
+  ('demo.group.finance@sms-html.local', 'group_finance'),
+  ('demo.group.admin@sms-html.local', 'group_administration'),
+  ('demo.group.auditor@sms-html.local', 'group_auditor'),
+  ('demo.group.secretary@sms-html.local', 'group_secretary')
+) AS v(email, role_code) ON true
+JOIN demo_users d ON d.email = v.email
 WHERE g.code = 'DEMO-HTML-GRP'
 ON CONFLICT (group_id, user_id) DO UPDATE
 SET role_code = EXCLUDED.role_code,
@@ -205,14 +250,23 @@ SET status = 'active',
     consented_by = EXCLUDED.consented_by,
     consented_at = COALESCE(public.group_school_links.consented_at, EXCLUDED.consented_at);
 
--- Rôles 11 documentés : le trigger actuel n'en pose que 8.
+-- Rôles établissement complémentaires : le trigger actuel n'en pose que 8.
+-- school_roles.code n'a pas de CHECK fermé ; seuls les codes documentaires sont ajoutés.
 INSERT INTO public.school_roles (school_id, code, origin, route, label, is_sensitive)
 SELECT s.id, v.code, 'system', v.route, v.label, false
 FROM public.schools s
 CROSS JOIN (VALUES
   ('secretary', '/school/admissions', 'Secrétariat'),
   ('admissions', '/school/admissions', 'Admissions & Inscriptions'),
-  ('staff', '/school/workspace', 'Personnel administratif')
+  ('staff', '/school/workspace', 'Personnel administratif'),
+  ('hr', '/school/hr', 'Ressources humaines'),
+  ('communication', '/school/communication', 'Communication'),
+  ('surveillant_general', '/school/attendance', 'Surveillant général'),
+  ('surveillant', '/school/attendance', 'Surveillant'),
+  ('transport_manager', '/school/logistics/transport', 'Transport'),
+  ('canteen_manager', '/school/logistics/canteen', 'Cantine'),
+  ('librarian', '/school/logistics/library', 'Bibliothèque'),
+  ('nurse', '/school/logistics/infirmary', 'Infirmerie')
 ) AS v(code, route, label)
 WHERE s.code IN ('DEMO-HTML-A', 'DEMO-HTML-B', 'DEMO-HTML-C')
 ON CONFLICT (school_id, code) DO NOTHING;
@@ -257,7 +311,7 @@ SELECT d.id,
        END
 FROM demo_users d
 WHERE d.email <> 'demo.sans-appartenance@sms-html.local'
-  AND d.email <> 'demo.group.owner@sms-html.local'
+  AND d.email NOT LIKE 'demo.group.%'
 ON CONFLICT (user_id) DO UPDATE
 SET role = EXCLUDED.role,
     school_id = EXCLUDED.school_id,
@@ -280,6 +334,14 @@ FROM (VALUES
   ('DEMO-HTML-A', 'demo.ecole-a.finance@sms-html.local', 'finance'),
   ('DEMO-HTML-A', 'demo.ecole-a.admissions@sms-html.local', 'admissions'),
   ('DEMO-HTML-A', 'demo.ecole-a.staff@sms-html.local', 'staff'),
+  ('DEMO-HTML-A', 'demo.ecole-a.rh@sms-html.local', 'hr'),
+  ('DEMO-HTML-A', 'demo.ecole-a.communication@sms-html.local', 'communication'),
+  ('DEMO-HTML-A', 'demo.ecole-a.surveillant.general@sms-html.local', 'surveillant_general'),
+  ('DEMO-HTML-A', 'demo.ecole-a.surveillant@sms-html.local', 'surveillant'),
+  ('DEMO-HTML-A', 'demo.ecole-a.transport@sms-html.local', 'transport_manager'),
+  ('DEMO-HTML-A', 'demo.ecole-a.cantine@sms-html.local', 'canteen_manager'),
+  ('DEMO-HTML-A', 'demo.ecole-a.bibliotheque@sms-html.local', 'librarian'),
+  ('DEMO-HTML-A', 'demo.ecole-a.infirmerie@sms-html.local', 'nurse'),
   ('DEMO-HTML-B', 'demo.ecole-b.direction@sms-html.local', 'director'),
   ('DEMO-HTML-B', 'demo.ecole-b.parent@sms-html.local', 'parent'),
   ('DEMO-HTML-B', 'demo.ecole-b.eleve@sms-html.local', 'student'),
@@ -406,6 +468,35 @@ WHERE st.matricule = 'DEMO-A-001'
 ON CONFLICT (school_id, student_id, guardian_user_id) DO UPDATE
 SET is_active = true,
     relationship = 'legal_guardian';
+
+-- Matière et créneau DEMO-A-6A, mardi (ISODOW 2), pour un insert attendance_records
+-- si le garde local exige timetable_slot_id. Aucune absence n'est pré-écrite.
+INSERT INTO public.subjects (school_id, name, code, is_active)
+SELECT s.id, 'Mathématiques démo HTML', 'DEMO-MATH', true
+FROM public.schools s
+WHERE s.code = 'DEMO-HTML-A'
+  AND NOT EXISTS (
+    SELECT 1 FROM public.subjects sub
+    WHERE sub.school_id = s.id AND sub.code = 'DEMO-MATH'
+  );
+
+INSERT INTO public.timetable_slots (
+  school_id, class_id, subject_id, teacher_user_id, academic_year_id, day_of_week, start_time, end_time
+)
+SELECT c.school_id, c.id, sub.id, d.id, c.academic_year_id, 2, TIME '08:00', TIME '09:00'
+FROM public.classes c
+JOIN public.schools s ON s.id = c.school_id
+JOIN public.subjects sub ON sub.school_id = s.id AND sub.code = 'DEMO-MATH'
+JOIN demo_users d ON d.email = 'demo.ecole-a.enseignant@sms-html.local'
+WHERE s.code = 'DEMO-HTML-A'
+  AND c.name = 'DEMO-A-6A'
+  AND NOT EXISTS (
+    SELECT 1 FROM public.timetable_slots ts
+    WHERE ts.school_id = c.school_id
+      AND ts.class_id = c.id
+      AND ts.day_of_week = 2
+      AND ts.start_time = TIME '08:00'
+  );
 
 -- Évaluation seedée pour la saisie de notes. Aucune note n'est pré-écrite.
 INSERT INTO public.evaluations (school_id, class_id, academic_year_id, title, type, evaluation_date, max_score, coefficient, is_formative, weight, status)

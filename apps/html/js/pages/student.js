@@ -1,7 +1,8 @@
 import { bootProtectedPage } from '../boot.js';
 import { describeError } from '../errors.js';
+import { describeAttendanceRow, loadAttendanceRecords } from '../attendance.js';
 import { canOpenStudentSpace } from '../permissions.js';
-import { loadOwnStudentRecords } from '../scope.js';
+import { loadOwnStudentRecords, pickSchoolId } from '../scope.js';
 import { createPanel, el, renderAppShell } from '../layout.js';
 import { denyFamilyRole } from './family-guard.js';
 
@@ -68,5 +69,26 @@ bootProtectedPage({
         ]),
       ]));
     }
+
+    const schoolId = pickSchoolId(view) || rows[0]?.school_id;
+    if (!schoolId) return;
+    const attendance = await loadAttendanceRecords(client, schoolId, rows.map((row) => row.id));
+    if (attendance.error) {
+      body.append(createPanel([
+        el('p', { className: 'status status-error', text: `Erreur réelle de lecture attendance_records : ${describeError(attendance.error)}` }),
+      ]));
+      return;
+    }
+    const attendanceRows = attendance.data ?? [];
+    body.append(createPanel([
+      el('h2', { text: 'Absences visibles' }),
+      el('p', { className: 'muted', text: 'Lecture attendance_records filtrée par la RLS. Aucune ligne n’est inventée.' }),
+      el('p', { text: `${attendanceRows.length} ligne(s) lue(s) depuis attendance_records.` }),
+      attendanceRows.length
+        ? el('ul', { className: 'plain' }, attendanceRows.map((row) =>
+            el('li', { text: describeAttendanceRow(row) }),
+          ))
+        : el('p', { className: 'status status-info', text: 'La requête a réussi et n’a retourné aucune absence visible pour cette session.' }),
+    ]));
   },
 });

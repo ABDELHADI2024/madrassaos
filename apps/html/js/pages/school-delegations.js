@@ -1,5 +1,5 @@
 import { bootProtectedPage } from '../boot.js';
-import { delegationPayload, insertDelegation, loadDelegations, rereadDelegation } from '../delegations.js';
+import { delegationPayload, insertDelegation, loadDelegations, rereadDelegation, updateDelegationStatus } from '../delegations.js';
 import { describeError } from '../errors.js';
 import { canListSchoolLife, canWriteSchoolDelegation } from '../permissions.js';
 import { pickSchoolId } from '../scope.js';
@@ -83,8 +83,73 @@ bootProtectedPage({
       return rows;
     }
 
-    await reloadList();
+    const listedRows = await reloadList();
 
+    const acceptBox = el('div', { className: 'stack' });
+    body.append(acceptBox);
+    const pendingMine = (listedRows || []).filter((row) => row.status === 'pending' && row.delegate_user_id === view.user.id);
+    const pendingAny = (listedRows || []).filter((row) => row.status === 'pending');
+    const acceptTarget = pendingMine[0] || pendingAny[0] || null;
+    const acceptBtn = el('button', {
+      className: 'btn btn-primary',
+      type: 'button',
+      id: 'delegation-accept-probe',
+      text: 'Tenter l’acceptation d’une délégation pending',
+    });
+    acceptBtn.addEventListener('click', async () => {
+      acceptBox.replaceChildren();
+      if (!acceptTarget) {
+        acceptBox.append(createPanel([
+          el('p', { className: 'status status-warn', text: 'Aucune délégation pending visible. L’acceptation n’est pas tentée.' }),
+        ]));
+        return;
+      }
+      const updated = await updateDelegationStatus(client, acceptTarget.id, 'active');
+      const reread = await rereadDelegation(client, acceptTarget.id);
+      if (updated.error || !updated.data) {
+        acceptBox.append(createPanel([
+          el('p', {
+            className: 'status status-error',
+            text: updated.error
+              ? `Erreur réelle d’acceptation delegations : ${describeError(updated.error)}`
+              : 'La mise à jour n’a retourné aucune ligne. Aucun succès n’est simulé.',
+          }),
+          el('p', {
+            className: 'muted',
+            text: reread.data
+              ? `Statut relu en base : ${reread.data.status}`
+              : `Relecture : ${reread.error ? describeError(reread.error) : 'aucune ligne visible'}`,
+          }),
+        ]));
+        return;
+      }
+      if (!updated.data || updated.data.status !== 'active') {
+        acceptBox.append(createPanel([
+          el('p', { className: 'status status-error', text: 'L’acceptation n’a pas retourné le statut active. Aucun succès n’est simulé.' }),
+        ]));
+        return;
+      }
+      if (reread.error || !reread.data || reread.data.status !== 'active') {
+        acceptBox.append(createPanel([
+          el('p', { className: 'status status-error', text: 'La relecture n’a pas confirmé le passage à active. Aucun succès n’est simulé.' }),
+        ]));
+        return;
+      }
+      acceptBox.append(createPanel([
+        el('p', {
+          className: 'status status-ok',
+          text: `Ligne relue en base : ${reread.data.status} · id ${reread.data.id}`,
+        }),
+      ]));
+      await reloadList();
+    });
+    body.append(createPanel([
+      el('p', {
+        className: 'muted',
+        text: 'L’acceptation n’est tentée que par une mise à jour réelle de delegations.status. Le schéma live utilise active, pas un statut accepted. Un refus RLS est affiché tel quel.',
+      }),
+      acceptBtn,
+    ]));
     const members = await client
       .from('memberships')
       .select('user_id, role_id, status')

@@ -8,28 +8,47 @@ Les mots de passe ne sont **pas** dans Git. Ils existent seulement :
 
 Création : stack Supabase locale, puis `pnpm --filter @sms-pro/html seed:demo`.
 
-## Codes `school_roles` seedés (11 documentés)
+## Codes `school_roles` seedés (19 codes établissement)
 
 | Code | E-mail | Atterrissage attendu |
 |---|---|---|
 | `owner` | `demo.ecole-a.owner@sms-html.local` | `school.html` ; membership `owner` lu |
-| `director` | `demo.ecole-a.direction@sms-html.local` | `school.html` ; notes `school-grades.html` ; délégations `school-delegations.html` |
+| `director` | `demo.ecole-a.direction@sms-html.local` | `school.html` ; notes `school-grades.html` ; absences `school-attendance.html` ; délégations `school-delegations.html` |
 | `pedagogic_director` | `demo.ecole-a.pedago@sms-html.local` | `school.html` ; membership `pedagogic_director` lu |
 | `school_admin` | `demo.ecole-a.admin@sms-html.local` | `school.html` ; membership `school_admin` lu |
-| `secretary` | `demo.ecole-a.secretaire@sms-html.local` | `school.html` ; écriture notes refusée par RLS |
-| `finance` | `demo.ecole-a.finance@sms-html.local` | `school.html` ; membership `finance` lu |
+| `secretary` | `demo.ecole-a.secretaire@sms-html.local` | `school.html` ; écriture notes refusée par RLS ; acceptation de délégation tentée |
+| `finance` | `demo.ecole-a.finance@sms-html.local` | `school.html` ; écriture `attendance_records` refusée par RLS |
 | `admissions` | `demo.ecole-a.admissions@sms-html.local` | `school.html` ; membership `admissions` lu |
+| `hr` | `demo.ecole-a.rh@sms-html.local` | `school.html` ; membership `hr` lu |
+| `communication` | `demo.ecole-a.communication@sms-html.local` | `school.html` ; membership `communication` lu |
+| `surveillant_general` | `demo.ecole-a.surveillant.general@sms-html.local` | `school.html` ; membership `surveillant_general` lu |
+| `surveillant` | `demo.ecole-a.surveillant@sms-html.local` | `school.html` ; membership `surveillant` lu |
 | `staff` | `demo.ecole-a.staff@sms-html.local` | `school.html` ; membership `staff` lu |
-| `teacher` | `demo.ecole-a.enseignant@sms-html.local` | `family.html` puis `teacher.html` ; saisie d’évaluation et de note |
-| `parent` | `demo.ecole-a.parent@sms-html.local` | `family.html` puis `parent.html` |
+| `transport_manager` | `demo.ecole-a.transport@sms-html.local` | `school.html` ; membership `transport_manager` lu |
+| `canteen_manager` | `demo.ecole-a.cantine@sms-html.local` | `school.html` ; membership `canteen_manager` lu |
+| `librarian` | `demo.ecole-a.bibliotheque@sms-html.local` | `school.html` ; membership `librarian` lu |
+| `nurse` | `demo.ecole-a.infirmerie@sms-html.local` | `school.html` ; membership `nurse` lu |
+| `teacher` | `demo.ecole-a.enseignant@sms-html.local` | `family.html` puis `teacher.html` ; saisie d’évaluation, de note et d’absence |
+| `parent` | `demo.ecole-a.parent@sms-html.local` | `family.html` puis `parent.html` ; absences limitées par la RLS |
 | `student` | `demo.ecole-a.eleve@sms-html.local` | `family.html` puis `student.html` |
+
+## Codes groupe seedés (7)
+
+| Code | E-mail | Atterrissage attendu |
+|---|---|---|
+| `group_owner` | `demo.group.owner@sms-html.local` | `group.html` ; écoles de `DEMO-HTML-GRP` seulement |
+| `group_director` | `demo.group.director@sms-html.local` | `group.html` ; membership `group_director` lu |
+| `group_pedagogy` | `demo.group.pedagogy@sms-html.local` | `group.html` ; membership `group_pedagogy` lu |
+| `group_finance` | `demo.group.finance@sms-html.local` | `group.html` ; membership `group_finance` lu |
+| `group_administration` | `demo.group.admin@sms-html.local` | `group.html` ; membership `group_administration` lu |
+| `group_auditor` | `demo.group.auditor@sms-html.local` | `group.html` ; membership `group_auditor` lu |
+| `group_secretary` | `demo.group.secretary@sms-html.local` | `group.html` ; membership `group_secretary` lu |
 
 ## Autres comptes déjà livrés
 
 | Usage | E-mail | Atterrissage attendu |
 |---|---|---|
 | Plateforme | `demo.platform@sms-html.local` | `platform.html` ; écoles et groupe lus en base |
-| Groupe | `demo.group.owner@sms-html.local` | `group.html` ; écoles de `DEMO-HTML-GRP` seulement |
 | Cumul enseignant + parent, école A | `demo.ecole-a.cumul@sms-html.local` | `family.html`, rôles `parent` et `teacher` |
 | Direction école B | `demo.ecole-b.direction@sms-html.local` | `school.html` |
 | Parent école B | `demo.ecole-b.parent@sms-html.local` | `family.html` puis `parent.html` |
@@ -37,16 +56,11 @@ Création : stack Supabase locale, puis `pnpm --filter @sms-pro/html seed:demo`.
 | Enseignant école B | `demo.ecole-b.enseignant@sms-html.local` | `family.html` puis `teacher.html` |
 | Compte sans appartenance | `demo.sans-appartenance@sms-html.local` | `denied.html` |
 
-## Codes encore sans compte local
-
-Les 27 rôles ne sont pas livrés. Codes documentaires encore absents du seed HTML local :
-
-- établissement : `hr`, `communication`, `surveillant_general`, `surveillant`, `transport_manager`, `canteen_manager`, `librarian`, `nurse` (ces codes ne sont pas posés par le trigger actuel ni par le seed des 11)
-- groupe : `group_director`, `group_pedagogy`, `group_finance`, `group_administration`, `group_auditor`, `group_secretary`
+Les 27 codes documentaires ont chacun un compte local. Cela ne livre pas les 244 sous-modules. MFA AAL2 n’est pas exercée.
 
 Écoles de démo : `DEMO-HTML-A` et `DEMO-HTML-B` dans le groupe `DEMO-HTML-GRP` ; `DEMO-HTML-C` hors groupe.
 
 Jeu local seedé (hors Git pour les secrets) :
-- École A : classes `DEMO-A-6A` (enseignant A et cumul) et `DEMO-A-6B` (non affectée à ces enseignants) ; élèves `DEMO-A-001` Amina (6A, fiche `demo.ecole-a.eleve`, parent A, lien cumul) et `DEMO-A-002` Yanis (6B, parent A) ; évaluations `DEMO-EVAL-SEED-A`, `DEMO-EVAL-SEED-A-ABS`, `DEMO-EVAL-SEED-A-6B`.
+- École A : classes `DEMO-A-6A` (enseignant A et cumul) et `DEMO-A-6B` (non affectée à ces enseignants) ; élèves `DEMO-A-001` Amina (6A, fiche `demo.ecole-a.eleve`, parent A, lien cumul) et `DEMO-A-002` Yanis (6B, parent A) ; évaluations `DEMO-EVAL-SEED-A`, `DEMO-EVAL-SEED-A-ABS`, `DEMO-EVAL-SEED-A-6B` ; matière `DEMO-MATH` ; créneau mardi 08:00–09:00 pour `DEMO-A-6A`.
 - École B : classe `DEMO-B-6A` ; élève `DEMO-B-001` Lina (fiche `demo.ecole-b.eleve`, parent B).
 - École C : hors groupe, sans classe seedée ; sert à prouver qu’un compte groupe ne la voit pas.

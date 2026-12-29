@@ -115,7 +115,16 @@ export async function loadAccessSnapshot(client, userId) {
     ownsSchool: (ownedSchoolsResult.data ?? []).length > 0,
     ownsGroup: (ownedGroupsResult.data ?? []).length > 0,
     schoolMemberships,
-    groupMemberships: groupMembershipsUnavailable ? [] : (groupMembershipsResult.data ?? []),
+    groupMemberships: groupMembershipsUnavailable
+      ? []
+      : (groupMembershipsResult.data ?? []).map((row) => ({
+          id: row.id,
+          groupId: row.group_id,
+          group_id: row.group_id,
+          roleCode: row.role_code,
+          role_code: row.role_code,
+          status: row.status,
+        })),
     schools: [...schools, ...(ownedSchoolsResult.data ?? [])].filter(
       (school, index, list) => list.findIndex((item) => item.id === school.id) === index,
     ),

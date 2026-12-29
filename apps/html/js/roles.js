@@ -1,8 +1,8 @@
 /**
  * Rôles documentaires et mapping vers les 4 espaces.
  * Source documentaire des 27 codes : docs/arch-027/02-MATRICE-27-ROLES.md
- * Le seed SQL école actuel ne pose que 11 codes (voir SEEDED_SCHOOL_ROLE_CODES).
- * Ce module n'affirme pas que les 27 rôles sont déjà seedés en base.
+ * Les codes seedés localement sont listés dans SEEDED_SCHOOL_ROLE_CODES et
+ * SEEDED_GROUP_ROLE_CODES. Ce module n'affirme pas que les 27 rôles sont livrés.
  */
 
 export const DOCUMENTARY_ROLE_CODES = Object.freeze([
@@ -35,7 +35,10 @@ export const DOCUMENTARY_ROLE_CODES = Object.freeze([
   'student',
 ]);
 
-/** 11 codes posés par seed_default_role_permissions (LOT-03). */
+/**
+ * Codes école que le seed local peut poser dans school_roles sans inventer de schéma.
+ * Le trigger actuel n'en pose que 8 ou 11 selon la migration live.
+ */
 export const SEEDED_SCHOOL_ROLE_CODES = Object.freeze([
   'owner',
   'director',
@@ -44,10 +47,28 @@ export const SEEDED_SCHOOL_ROLE_CODES = Object.freeze([
   'secretary',
   'finance',
   'admissions',
+  'hr',
+  'communication',
+  'surveillant_general',
+  'surveillant',
   'staff',
+  'transport_manager',
+  'canteen_manager',
+  'librarian',
+  'nurse',
   'teacher',
   'parent',
   'student',
+]);
+
+export const SEEDED_GROUP_ROLE_CODES = Object.freeze([
+  'group_owner',
+  'group_director',
+  'group_pedagogy',
+  'group_finance',
+  'group_administration',
+  'group_auditor',
+  'group_secretary',
 ]);
 
 export const GROUP_ROLE_CODES = Object.freeze([

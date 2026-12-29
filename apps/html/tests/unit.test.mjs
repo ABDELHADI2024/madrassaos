@@ -12,6 +12,7 @@ import {
   canWriteSchoolEvaluation,
   canWriteSchoolGrade,
   canWriteSchoolDelegation,
+  canWriteSchoolAttendance,
   canOpenParentSpace,
   canOpenStudentSpace,
   canOpenTeacherSpace,
@@ -20,7 +21,8 @@ import {
   resolveSpaces,
 } from '../js/permissions.js';
 import { uniqueIds } from '../js/scope.js';
-import { DOCUMENTARY_ROLE_CODES, SEEDED_SCHOOL_ROLE_CODES } from '../js/roles.js';
+import { DOCUMENTARY_ROLE_CODES, SEEDED_GROUP_ROLE_CODES, SEEDED_SCHOOL_ROLE_CODES } from '../js/roles.js';
+import { ATTENDANCE_TABLE } from '../js/attendance.js';
 import { computeSubjectAverage, formatGradeDisplay } from '../js/c05.js';
 import { GRADE_TABLE } from '../js/grades.js';
 import { DELEGATION_TABLE } from '../js/delegations.js';
@@ -38,8 +40,12 @@ describe('contrat catalogue et rôles', () => {
 
   it('documente 27 rôles sans prétendre que le seed en pose 27', () => {
     assert.equal(DOCUMENTARY_ROLE_CODES.length, 27);
-    assert.equal(SEEDED_SCHOOL_ROLE_CODES.length, 11);
+    assert.equal(SEEDED_SCHOOL_ROLE_CODES.length, 19);
+    assert.equal(SEEDED_GROUP_ROLE_CODES.length, 7);
     for (const code of SEEDED_SCHOOL_ROLE_CODES) {
+      assert.equal(DOCUMENTARY_ROLE_CODES.includes(code), true);
+    }
+    for (const code of SEEDED_GROUP_ROLE_CODES) {
       assert.equal(DOCUMENTARY_ROLE_CODES.includes(code), true);
     }
   });
@@ -60,6 +66,15 @@ describe('cumul de rôles et espaces', () => {
     assert.deepEqual(accumulateRoleCodes(snapshot), ['group_auditor', 'parent', 'teacher']);
     assert.deepEqual(resolveSpaces(snapshot), ['group', 'family']);
     assert.equal(defaultSpace(snapshot), 'group');
+    const liveShape = {
+      isPlatformAdmin: false,
+      ownsSchool: false,
+      ownsGroup: false,
+      schoolMemberships: [],
+      groupMemberships: [{ group_id: 'g1', role_code: 'group_director', status: 'active' }],
+    };
+    assert.deepEqual(accumulateRoleCodes(liveShape), ['group_director']);
+    assert.deepEqual(resolveSpaces(liveShape), ['group']);
   });
 
   it('refuse une session sans appartenance', () => {
@@ -121,6 +136,15 @@ describe('cumul de rôles et espaces', () => {
     assert.equal(canWriteSchoolGrade(secretary), false);
     assert.equal(canWriteSchoolDelegation(director), true);
     assert.equal(canWriteSchoolDelegation(secretary), false);
+    assert.equal(canWriteSchoolAttendance(director), true);
+    assert.equal(canWriteSchoolAttendance(teacher), true);
+    const finance = {
+      isPlatformAdmin: false,
+      ownsSchool: false,
+      schoolMemberships: [{ schoolId: 's1', roleCode: 'finance', status: 'active' }],
+      groupMemberships: [],
+    };
+    assert.equal(canWriteSchoolAttendance(finance), false);
   });
 
   it('ouvre les espaces enseignant, parent et élève seulement avec le rôle correspondant', () => {
@@ -209,6 +233,7 @@ describe('sources du socle', () => {
 
   it('lit memberships, school_roles et students, sans liste d’élèves hardcodée', () => {
     const session = readFileSync(join(HTML_ROOT, 'js/session.js'), 'utf8');
+    assert.match(session, /roleCode: row\.role_code/);
     const students = readFileSync(join(HTML_ROOT, 'js/pages/school-students.js'), 'utf8');
     assert.match(session, /from\('memberships'\)/);
     assert.match(session, /from\('school_roles'\)/);
@@ -274,6 +299,14 @@ describe('sources du socle', () => {
     assert.match(delegationsPage, /insertDelegation/);
     assert.equal(existsSync(join(HTML_ROOT, 'school-grades.html')), true);
     assert.equal(existsSync(join(HTML_ROOT, 'school-delegations.html')), true);
+    const attendance = readFileSync(join(HTML_ROOT, 'js/attendance.js'), 'utf8');
+    const attendancePage = readFileSync(join(HTML_ROOT, 'js/pages/school-attendance.js'), 'utf8');
+    assert.equal(ATTENDANCE_TABLE, 'attendance_records');
+    assert.match(attendance, /from\(ATTENDANCE_TABLE\)/);
+    assert.match(attendance, /from\('timetable_slots'\)/);
+    assert.match(attendancePage, /insertAttendanceRecord/);
+    assert.match(delegationsPage, /updateDelegationStatus/);
+    assert.equal(existsSync(join(HTML_ROOT, 'school-attendance.html')), true);
     assert.equal(/bulletin certifié produit|report_card_snapshots/.test(gradesPage + teacher), false);
     assert.equal(formatGradeDisplay({ special_status: 'numeric', score: 0 }), '0');
     assert.equal(formatGradeDisplay({ special_status: 'absent', score: null }), 'absent');
