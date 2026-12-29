@@ -2,7 +2,7 @@ import { bootProtectedPage } from '../boot.js';
 import { describeError } from '../errors.js';
 import { canCreateSchoolStudent, canListSchoolStudents } from '../permissions.js';
 import { pickSchoolId } from '../scope.js';
-import { schoolTitleForSnapshot } from '../role-spaces.js';
+import { canOpenSchoolCircuitsHub, schoolTitleForSnapshot } from '../role-spaces.js';
 import { createPanel, el, renderAppShell } from '../layout.js';
 
 function membershipPanel(view) {
@@ -50,8 +50,9 @@ bootProtectedPage({
         el('a', { href: './school-delegations.html', text: 'Ouvrir les délégations' }),
         el('span', { text: ' · ' }),
         el('a', { href: './school-finance.html', text: 'Ouvrir la finance scolaire' }),
-        el('span', { text: ' · ' }),
-        el('a', { href: './school-circuits.html', text: 'Ouvrir les circuits métier' }),
+        ...(canOpenSchoolCircuitsHub(view.snapshot)
+          ? [el('span', { text: ' · ' }), el('a', { href: './school-circuits.html', text: 'Ouvrir les circuits métier' })]
+          : []),
       ]),
     ]));
     body.append(membershipPanel(view));
@@ -123,7 +124,7 @@ bootProtectedPage({
       el('label', { for: 'matricule', text: 'Matricule' }),
       el('input', { id: 'matricule', name: 'matricule', type: 'text', required: 'required' }),
       el('label', { for: 'birth_date', text: 'Date de naissance' }),
-      el('input', { id: 'birth_date', name: 'birth_date', type: 'date' }),
+      el('input', { id: 'birth_date', name: 'birth_date', type: 'date', min: '1990-01-01', max: '2100-12-31' }),
       el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer l’élève' }),
     ]);
 

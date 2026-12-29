@@ -39,6 +39,8 @@ export const CIRCUIT_CODES = Object.freeze([
 
 export const CIRCUIT_STATUSES = Object.freeze(['FONCTIONNEL', 'PARTIEL', 'BLOQUÉ', 'ABSENT']);
 
+export const CIRCUIT_STEP_STATUSES = Object.freeze(['exercée et relue', 'refus réel', 'non tentée']);
+
 export const CIRCUITS = Object.freeze([
   Object.freeze({
     code: 'creation_ecole',
@@ -184,6 +186,16 @@ export const CIRCUITS = Object.freeze([
 
 export function circuitByCode(code) {
   return CIRCUITS.find((circuit) => circuit.code === code) || null;
+}
+
+export function classifyCircuitStep({ attempted, rereadId, blocked, errorCode } = {}) {
+  if (rereadId) {
+    return { status: 'exercée et relue', proof: rereadId };
+  }
+  if (attempted && blocked) {
+    return { status: 'refus réel', proof: errorCode || 'refus' };
+  }
+  return { status: 'non tentée', proof: 'étape non tentée' };
 }
 
 export function classifyCircuitStatus({ probes, write }) {

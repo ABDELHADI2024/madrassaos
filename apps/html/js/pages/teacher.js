@@ -1,4 +1,5 @@
 import { bootProtectedPage } from '../boot.js';
+import { dateInputAttrs, requireSchoolIsoDate, todayIso } from '../dates.js';
 import { describeError } from '../errors.js';
 import { evaluationPayload, insertEvaluation, loadEvaluations, rereadEvaluation } from '../evaluations.js';
 import { formatGradeDisplay } from '../c05.js';
@@ -288,7 +289,7 @@ bootProtectedPage({
           ),
         ]),
         el('label', { for: 'att_date', text: 'Date' }),
-        el('input', { id: 'att_date', name: 'att_date', type: 'date', required: 'required', value: '2026-12-29' }),
+        el('input', dateInputAttrs({ id: 'att_date', name: 'att_date', value: todayIso() })),
         el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer l’absence' }),
       ]);
       if (defaultSlot) attendanceForm.querySelector('#att_slot_id').value = defaultSlot.id;
@@ -308,6 +309,14 @@ bootProtectedPage({
           status: 'absent',
           recordedBy: view.user.id,
         });
+        const checkedDate = requireSchoolIsoDate(payload.attendance_date, 'Date d’absence');
+        if (!checkedDate.ok) {
+          attendanceResult.append(createPanel([
+            el('p', { className: 'status status-error', text: checkedDate.error }),
+          ]));
+          return;
+        }
+        payload.attendance_date = checkedDate.value;
         const inserted = await insertAttendanceRecord(client, payload);
         if (inserted.error) {
           attendanceResult.append(createPanel([

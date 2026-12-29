@@ -74,6 +74,24 @@ export async function rereadSchoolRow(client, table, columns, id) {
   return { missing: false, error: reread.error || null, data: reread.data ?? null };
 }
 
+export async function updateSchoolRow(client, table, id, patch, columns) {
+  const updated = await client.from(table).update(patch).eq('id', id).select(columns).maybeSingle();
+  if (updated.error && isMissingTableError(updated.error)) {
+    return { missing: true, error: updated.error, data: null };
+  }
+  if (updated.error) {
+    return { missing: false, error: updated.error, data: null };
+  }
+  if (!updated.data) {
+    return {
+      missing: false,
+      error: { code: '42501', message: `Mise à jour ${table} refusée ou aucune ligne visible après écriture.` },
+      data: null,
+    };
+  }
+  return { missing: false, error: null, data: updated.data };
+}
+
 export function describeLiveError(error) {
   return describeError(error);
 }

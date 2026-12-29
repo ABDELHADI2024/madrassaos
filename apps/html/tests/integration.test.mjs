@@ -4,7 +4,7 @@ import { createClient } from '@supabase/supabase-js';
 import { validateLocalConfig } from '../js/config-guard.js';
 import { CIRCUIT_CODES, CIRCUITS, probeCircuit } from '../js/circuits.js';
 import { probeTable } from '../js/live-table.js';
-import { canOpenSchoolRoleSpace } from '../js/role-spaces.js';
+import { canOpenSchoolCircuitsHub, canOpenSchoolRoleSpace } from '../js/role-spaces.js';
 import { loadAccessSnapshot } from '../js/session.js';
 import {
   DEMO_EMAILS,
@@ -1401,6 +1401,7 @@ describe('intégration Supabase local', () => {
     await signInDemo(client, DEMO_EMAILS.librarianA, 'DEMO_ECOLE_A_BIBLIOTHEQUE_PASSWORD');
     const librarianSnap = await loadAccessSnapshot(client, (await client.auth.getUser()).data.user.id);
     assert.equal(canOpenSchoolRoleSpace(librarianSnap, 'library'), true);
+    assert.equal(canOpenSchoolCircuitsHub(librarianSnap), false);
     const beforeBooks = await client.from('library_books').select('id').eq('school_id', schoolA.data.id);
     const book = await client.from('library_books').insert({
       school_id: schoolA.data.id,
@@ -1422,6 +1423,7 @@ describe('intégration Supabase local', () => {
 
     await signInDemo(client, DEMO_EMAILS.nurseA, 'DEMO_ECOLE_A_INFIRMERIE_PASSWORD');
     const nurseSnap = await loadAccessSnapshot(client, (await client.auth.getUser()).data.user.id);
+    assert.equal(canOpenSchoolCircuitsHub(nurseSnap), false);
     assert.equal(canOpenSchoolRoleSpace(nurseSnap, 'library'), false);
     assert.equal(canOpenSchoolRoleSpace(nurseSnap, 'nurse'), true);
     assert.equal(canOpenSchoolRoleSpace(nurseSnap, 'finance'), false);
@@ -1460,8 +1462,14 @@ describe('intégration Supabase local', () => {
     }
     await client.auth.signOut();
 
+    await signInDemo(client, DEMO_EMAILS.directionA, 'DEMO_ECOLE_A_DIRECTION_PASSWORD');
+    const directorSnap = await loadAccessSnapshot(client, (await client.auth.getUser()).data.user.id);
+    assert.equal(canOpenSchoolCircuitsHub(directorSnap), true);
+    await client.auth.signOut();
+
     await signInDemo(client, DEMO_EMAILS.platform, 'DEMO_PLATFORM_PASSWORD');
     const platformSnap = await loadAccessSnapshot(client, (await client.auth.getUser()).data.user.id);
+    assert.equal(canOpenSchoolCircuitsHub(platformSnap), true);
     assert.equal(canOpenSchoolRoleSpace(platformSnap, 'library'), true);
     const createdSchool = await client.rpc('saas_create_school', {
       p_name: `Ecole circuit ${Date.now()}`,

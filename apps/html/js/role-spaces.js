@@ -196,3 +196,18 @@ export function schoolRoleSpaceRefusal(spaceKey) {
   const title = SCHOOL_SPACE_PAGES[spaceKey]?.title || spaceKey;
   return `Cette session n’a pas le rôle de l’espace « ${title} ». Aucune opération n’est tentée.`;
 }
+
+/**
+ * Le hub des 20 circuits est un écran de pilotage.
+ * Ouverture : director, owner, school_admin, ou super admin.
+ */
+export function canOpenSchoolCircuitsHub(snapshot) {
+  if (!snapshot) return false;
+  if (snapshot.isPlatformAdmin) return true;
+  const codes = activeSchoolRoleCodes(snapshot);
+  return SPACE_OVERSIGHT_ROLES.some((role) => codes.includes(role));
+}
+
+export function schoolCircuitsHubRefusal() {
+  return 'Cette session n’a pas un rôle de pilotage (direction, propriétaire, administration) ni le super admin. Aucune opération n’est tentée.';
+}

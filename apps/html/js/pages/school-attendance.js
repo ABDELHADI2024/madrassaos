@@ -7,6 +7,7 @@ import {
   loadTimetableSlots,
   rereadAttendanceRecord,
 } from '../attendance.js';
+import { dateInputAttrs, requireSchoolIsoDate } from '../dates.js';
 import { describeError } from '../errors.js';
 import { canListSchoolLife, canWriteSchoolAttendance } from '../permissions.js';
 import { pickSchoolId } from '../scope.js';
@@ -267,13 +268,11 @@ bootProtectedPage({
         ),
       ]),
       el('label', { for: 'attendance_date', text: 'Date' }),
-      el('input', {
+      el('input', dateInputAttrs({
         id: 'attendance_date',
         name: 'attendance_date',
-        type: 'date',
-        required: 'required',
         value: matchingDateForSlot(defaultSlot),
-      }),
+      })),
       el('label', { for: 'note', text: 'Note' }),
       el('input', { id: 'note', name: 'note', type: 'text' }),
       el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer l’absence' }),
@@ -308,6 +307,14 @@ bootProtectedPage({
         ]));
         return;
       }
+      const checkedDate = requireSchoolIsoDate(payload.attendance_date, 'Date d’absence');
+      if (!checkedDate.ok) {
+        resultBox.append(createPanel([
+          el('p', { className: 'status status-error', text: checkedDate.error }),
+        ]));
+        return;
+      }
+      payload.attendance_date = checkedDate.value;
       await attemptWrite(payload);
     });
 

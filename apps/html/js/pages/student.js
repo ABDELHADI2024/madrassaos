@@ -172,5 +172,93 @@ bootProtectedPage({
       await reloadRequests();
     });
     body.append(createPanel([requestForm]));
+
+    const homeworkBox = el('div', { className: 'stack' });
+    const homeworkResult = el('div', { className: 'stack', id: 'student-homework-result' });
+    body.append(homeworkBox, homeworkResult);
+    async function reloadHomework() {
+      homeworkBox.replaceChildren();
+      const listed = await loadSchoolRows(client, 'homework_submissions', 'id, assignment_id, student_id, content, status', schoolId, 'id');
+      if (listed.missing) {
+        homeworkBox.append(createPanel([
+          el('p', { className: 'status status-warn', text: missingTableLabel('homework_submissions') }),
+        ]));
+        return [];
+      }
+      if (listed.error) {
+        homeworkBox.append(createPanel([
+          el('p', { className: 'status status-error', text: `Erreur réelle de lecture homework_submissions : ${describeError(listed.error)}` }),
+        ]));
+        return [];
+      }
+      const submissionRows = (listed.data ?? []).filter((row) => row.student_id === own.id);
+      homeworkBox.append(createPanel([
+        el('h2', { text: 'Rendus de devoirs' }),
+        el('p', { text: `${submissionRows.length} ligne(s) visible(s) depuis homework_submissions.` }),
+        submissionRows.length
+          ? el('ul', { className: 'plain' }, submissionRows.map((row) =>
+              el('li', { text: `${row.content || ''} · ${row.status} · id ${row.id}` }),
+            ))
+          : el('p', { className: 'status status-info', text: 'La requête a réussi et n’a retourné aucun rendu visible.' }),
+      ]));
+      return submissionRows;
+    }
+    await reloadHomework();
+    const assignments = await client.from('homework_assignments').select('id, title, class_id, is_published').eq('school_id', schoolId).eq('class_id', own.class_id).eq('is_published', true);
+    const assignmentRows = assignments.error ? [] : (assignments.data ?? []);
+    if (assignments.error) {
+      body.append(createPanel([
+        el('p', { className: 'status status-error', text: `Erreur réelle de lecture homework_assignments : ${describeError(assignments.error)}` }),
+      ]));
+    } else if (!assignmentRows.length) {
+      body.append(createPanel([
+        el('p', { className: 'status status-warn', text: 'Aucun devoir publié lu pour la classe de cette fiche. Le rendu n’est pas tenté.' }),
+      ]));
+    } else {
+      const homeworkForm = el('form', { className: 'form-grid', id: 'student-homework-form' }, [
+        el('h2', { text: 'Rendre un devoir' }),
+        el('select', { name: 'assignment_id', required: 'required' }, assignmentRows.map((row) =>
+          el('option', { value: row.id, text: row.title }),
+        )),
+        el('input', { name: 'content', type: 'text', required: 'required', placeholder: 'Rendu texte' }),
+        el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer le rendu' }),
+      ]);
+      homeworkForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        homeworkResult.replaceChildren();
+        const data = new FormData(homeworkForm);
+        const inserted = await insertSchoolRow(client, 'homework_submissions', {
+          school_id: schoolId,
+          assignment_id: String(data.get('assignment_id') || ''),
+          student_id: own.id,
+          content: String(data.get('content') || '').trim(),
+          status: 'submitted',
+        }, 'id, content, status');
+        if (inserted.missing) {
+          homeworkResult.append(createPanel([
+            el('p', { className: 'status status-warn', text: missingTableLabel('homework_submissions') }),
+          ]));
+          return;
+        }
+        if (inserted.error || !inserted.data?.id) {
+          homeworkResult.append(createPanel([
+            el('p', { className: 'status status-error', text: `Erreur réelle d’écriture homework_submissions : ${describeError(inserted.error)}` }),
+          ]));
+          return;
+        }
+        const reread = await rereadSchoolRow(client, 'homework_submissions', 'id, content, status', inserted.data.id);
+        if (reread.error || !reread.data) {
+          homeworkResult.append(createPanel([
+            el('p', { className: 'status status-error', text: 'La relecture n’a retourné aucune ligne. Aucun succès n’est simulé.' }),
+          ]));
+          return;
+        }
+        homeworkResult.append(createPanel([
+          el('p', { className: 'status status-ok', id: 'student-homework-banner', text: `Rendu relu en base : ${reread.data.content} · ${reread.data.status} · id ${reread.data.id}` }),
+        ]));
+        await reloadHomework();
+      });
+      body.append(createPanel([homeworkForm]));
+    }
   },
 });

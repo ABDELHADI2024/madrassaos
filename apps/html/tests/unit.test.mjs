@@ -23,7 +23,9 @@ import {
 } from '../js/permissions.js';
 import { uniqueIds } from '../js/scope.js';
 import { DOCUMENTARY_ROLE_CODES, SEEDED_GROUP_ROLE_CODES, SEEDED_SCHOOL_ROLE_CODES } from '../js/roles.js';
-import { canOpenSchoolRoleSpace, landingHrefForSchool, schoolRoleSpaceRefusal, schoolTitleForSnapshot, surveillanceTitle } from '../js/role-spaces.js';
+import { canOpenSchoolCircuitsHub, canOpenSchoolRoleSpace, landingHrefForSchool, schoolCircuitsHubRefusal, schoolRoleSpaceRefusal, schoolTitleForSnapshot, surveillanceTitle } from '../js/role-spaces.js';
+import { CIRCUIT_STEP_STATUSES, classifyCircuitStep } from '../js/circuits.js';
+import { isSchoolIsoDate, requireSchoolIsoDate } from '../js/dates.js';
 import { isMissingRpcError, isMissingTableError, missingRpcLabel, missingTableLabel } from '../js/live-table.js';
 import { CIRCUIT_CODES, CIRCUITS, classifyCircuitStatus } from '../js/circuits.js';
 import { ATTENDANCE_TABLE } from '../js/attendance.js';
@@ -266,6 +268,55 @@ describe('cumul de rôles et espaces', () => {
     assert.match(schoolRoleSpaceRefusal('library'), /Aucune opération n’est tentée/);
   });
 
+  it('limite le hub circuits aux rôles de pilotage et au super admin', () => {
+    const director = {
+      isPlatformAdmin: false,
+      ownsSchool: false,
+      schoolMemberships: [{ schoolId: 's1', roleCode: 'director', status: 'active' }],
+      groupMemberships: [],
+    };
+    const owner = {
+      isPlatformAdmin: false,
+      ownsSchool: true,
+      schoolMemberships: [{ schoolId: 's1', roleCode: 'owner', status: 'active' }],
+      groupMemberships: [],
+    };
+    const admin = {
+      isPlatformAdmin: false,
+      ownsSchool: false,
+      schoolMemberships: [{ schoolId: 's1', roleCode: 'school_admin', status: 'active' }],
+      groupMemberships: [],
+    };
+    const nurse = {
+      isPlatformAdmin: false,
+      ownsSchool: false,
+      schoolMemberships: [{ schoolId: 's1', roleCode: 'nurse', status: 'active' }],
+      groupMemberships: [],
+    };
+    const teacher = {
+      isPlatformAdmin: false,
+      ownsSchool: false,
+      schoolMemberships: [{ schoolId: 's1', roleCode: 'teacher', status: 'active' }],
+      groupMemberships: [],
+    };
+    const platform = {
+      isPlatformAdmin: true,
+      ownsSchool: false,
+      schoolMemberships: [],
+      groupMemberships: [],
+    };
+    assert.equal(canOpenSchoolCircuitsHub(director), true);
+    assert.equal(canOpenSchoolCircuitsHub(owner), true);
+    assert.equal(canOpenSchoolCircuitsHub(admin), true);
+    assert.equal(canOpenSchoolCircuitsHub(platform), true);
+    assert.equal(canOpenSchoolCircuitsHub(nurse), false);
+    assert.equal(canOpenSchoolCircuitsHub(teacher), false);
+    assert.match(schoolCircuitsHubRefusal(), /Aucune opération n’est tentée/);
+    const circuitsPage = readFileSync(join(HTML_ROOT, 'js/pages/school-circuits.js'), 'utf8');
+    assert.match(circuitsPage, /canOpenSchoolCircuitsHub/);
+    assert.match(circuitsPage, /circuits-hub-denied/);
+  });
+
   it('catalogue les 20 circuits sans inventer de statut FONCTIONNEL à la sonde seule', () => {
     assert.equal(CIRCUIT_CODES.length, 20);
     assert.deepEqual(CIRCUITS.map((circuit) => circuit.code), [...CIRCUIT_CODES]);
@@ -283,6 +334,29 @@ describe('cumul de rôles et espaces', () => {
       probes,
       write: { attempted: true, blocked: true, errorCode: '42501' },
     }).status, 'BLOQUÉ');
+  });
+
+  it('classe une étape suivante exercée, refusée ou non tentée', () => {
+    assert.deepEqual([...CIRCUIT_STEP_STATUSES], ['exercée et relue', 'refus réel', 'non tentée']);
+    assert.equal(classifyCircuitStep({ attempted: false }).status, 'non tentée');
+    assert.equal(classifyCircuitStep({ attempted: true, rereadId: 'step-1' }).status, 'exercée et relue');
+    assert.equal(classifyCircuitStep({ attempted: true, rereadId: 'step-1' }).proof, 'step-1');
+    assert.equal(classifyCircuitStep({ attempted: true, blocked: true, errorCode: '42501' }).status, 'refus réel');
+    assert.equal(classifyCircuitStep({ attempted: true, blocked: true, errorCode: '42501' }).proof, '42501');
+  });
+
+  it('refuse une date scolaire hors AAAA-MM-JJ ou hors 1990-2100', () => {
+    assert.equal(isSchoolIsoDate('2026-12-29'), true);
+    assert.equal(isSchoolIsoDate('61215-02-02'), false);
+    assert.equal(isSchoolIsoDate('61229-02-02'), false);
+    assert.equal(requireSchoolIsoDate('61215-02-02').ok, false);
+    assert.equal(requireSchoolIsoDate('2026-11-18').value, '2026-11-18');
+    const circuitsPage = readFileSync(join(HTML_ROOT, 'js/pages/school-circuits.js'), 'utf8');
+    const spacePage = readFileSync(join(HTML_ROOT, 'js/pages/school-space.js'), 'utf8');
+    assert.match(circuitsPage, /requireSchoolIsoDate/);
+    assert.match(spacePage, /dateInputAttrs/);
+    assert.match(spacePage, /transport-route-banner/);
+    assert.match(readFileSync(join(HTML_ROOT, 'js/pages/student.js'), 'utf8'), /homework_submissions/);
   });
 
   it('place le super admin sur la plateforme via is_platform_admin', () => {
@@ -468,7 +542,8 @@ describe('sources du socle', () => {
     assert.match(circuitsPage, /sms_create_school_invoice/);
     assert.match(circuitsPage, /sms_record_school_payment/);
     assert.match(circuitsPage, /sms_generate_report_card_snapshot/);
-    assert.equal(/sms_publish_report_card_snapshot/.test(circuitsPage), false);
+    assert.match(circuitsPage, /sms_publish_report_card_snapshot/);
+    assert.match(circuitsPage, /classifyCircuitStep/);
     assert.match(circuitsPage, /ABSENTE/);
     assert.match(circuitsPage, /Aucun bulletin certifié/);
     assert.equal(/saas_invoices|saas_payments/.test(circuitsPage), false);

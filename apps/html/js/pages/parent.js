@@ -176,5 +176,86 @@ bootProtectedPage({
       await reloadAuthorizations();
     });
     body.append(createPanel([authForm]));
+
+    const justifBox = el('div', { className: 'stack' });
+    const justifResult = el('div', { className: 'stack', id: 'parent-justification-result' });
+    body.append(justifBox, justifResult);
+    async function reloadJustifications() {
+      justifBox.replaceChildren();
+      const listed = await loadSchoolRows(client, 'attendance_justifications', 'id, attendance_record_id, reason, status', schoolId, 'id');
+      if (listed.missing) {
+        justifBox.append(createPanel([
+          el('p', { className: 'status status-warn', text: missingTableLabel('attendance_justifications') }),
+        ]));
+        return;
+      }
+      if (listed.error) {
+        justifBox.append(createPanel([
+          el('p', { className: 'status status-error', text: `Erreur réelle de lecture attendance_justifications : ${describeError(listed.error)}` }),
+        ]));
+        return;
+      }
+      const justifRows = listed.data ?? [];
+      justifBox.append(createPanel([
+        el('h2', { text: 'Justificatifs visibles' }),
+        el('p', { text: `${justifRows.length} ligne(s) lue(s) depuis attendance_justifications.` }),
+        justifRows.length
+          ? el('ul', { className: 'plain' }, justifRows.map((row) =>
+              el('li', { text: `${row.reason} · ${row.status} · id ${row.id}` }),
+            ))
+          : el('p', { className: 'status status-info', text: 'La requête a réussi et n’a retourné aucun justificatif visible.' }),
+      ]));
+    }
+    await reloadJustifications();
+    if (!attendanceRows.length) {
+      body.append(createPanel([
+        el('p', { className: 'status status-warn', text: 'Aucune absence lue. L’écriture attendance_justifications n’est pas tentée.' }),
+      ]));
+    } else {
+      const justifForm = el('form', { className: 'form-grid', id: 'parent-justification-form' }, [
+        el('h2', { text: 'Déposer un justificatif' }),
+        el('select', { name: 'attendance_record_id', required: 'required' }, attendanceRows.map((row) =>
+          el('option', { value: row.id, text: `${row.attendance_date} · ${row.status} · ${row.id}` }),
+        )),
+        el('input', { name: 'reason', type: 'text', required: 'required', placeholder: 'Motif' }),
+        el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer le justificatif' }),
+      ]);
+      justifForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        justifResult.replaceChildren();
+        const data = new FormData(justifForm);
+        const inserted = await insertSchoolRow(client, 'attendance_justifications', {
+          school_id: schoolId,
+          attendance_record_id: String(data.get('attendance_record_id') || ''),
+          submitted_by: view.user.id,
+          reason: String(data.get('reason') || '').trim(),
+          status: 'pending',
+        }, 'id, reason, status');
+        if (inserted.missing) {
+          justifResult.append(createPanel([
+            el('p', { className: 'status status-warn', text: missingTableLabel('attendance_justifications') }),
+          ]));
+          return;
+        }
+        if (inserted.error || !inserted.data?.id) {
+          justifResult.append(createPanel([
+            el('p', { className: 'status status-error', text: `Erreur réelle d’écriture attendance_justifications : ${describeError(inserted.error)}` }),
+          ]));
+          return;
+        }
+        const reread = await rereadSchoolRow(client, 'attendance_justifications', 'id, reason, status', inserted.data.id);
+        if (reread.error || !reread.data) {
+          justifResult.append(createPanel([
+            el('p', { className: 'status status-error', text: 'La relecture n’a retourné aucune ligne. Aucun succès n’est simulé.' }),
+          ]));
+          return;
+        }
+        justifResult.append(createPanel([
+          el('p', { className: 'status status-ok', id: 'parent-justification-banner', text: `Justificatif relu en base : ${reread.data.reason} · ${reread.data.status} · id ${reread.data.id}` }),
+        ]));
+        await reloadJustifications();
+      });
+      body.append(createPanel([justifForm]));
+    }
   },
 });

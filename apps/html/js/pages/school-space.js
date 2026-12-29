@@ -7,6 +7,7 @@ import {
   loadTimetableSlots,
   rereadAttendanceRecord,
 } from '../attendance.js';
+import { dateInputAttrs, requireSchoolIsoDate, todayIso } from '../dates.js';
 import { describeError } from '../errors.js';
 import { canListSchoolLife } from '../permissions.js';
 import {
@@ -33,10 +34,6 @@ function simpleTable(headers, rows, cells) {
       el('tr', {}, cells(row).map((text) => el('td', { text: text == null ? '' : String(text) }))),
     )),
   ]);
-}
-
-function todayIso() {
-  return new Date().toISOString().slice(0, 10);
 }
 
 function matchingDateForSlot(slot) {
@@ -87,7 +84,7 @@ async function renderWriteForm(body, client, schoolId, spec, context) {
     return;
   }
 
-  const resultBox = el('div', { className: 'stack' });
+  const resultBox = el('div', { className: 'stack', id: spec.resultId || `${spec.formId}-result` });
   const fields = spec.fields(context);
   if (fields.blocked) {
     body.append(createPanel([
@@ -146,12 +143,13 @@ async function renderWriteForm(body, client, schoolId, spec, context) {
       return;
     }
     resultBox.append(createPanel([
-      el('p', { className: 'status status-ok', text: `Ligne relue en base : ${spec.describe(reread.data)}` }),
+      el('p', { className: 'status status-ok', id: spec.bannerId || `${spec.formId}-banner`, text: `Ligne relue en base : ${spec.describe(reread.data)}` }),
     ]));
     if (typeof spec.onSuccess === 'function') await spec.onSuccess(reread.data);
   });
 
-  body.append(createPanel([form]), resultBox);
+  body.prepend(resultBox);
+  body.append(createPanel([form]));
 }
 
 async function loadContext(client, schoolId) {
@@ -257,7 +255,7 @@ async function renderAttendanceOps(body, client, view, schoolId) {
       ...slotRows.map((row) => el('option', { value: row.id, text: `jour ${row.day_of_week} · ${row.start_time}` })),
     ]),
     el('label', { for: 'attendance_date', text: 'Date' }),
-    el('input', { id: 'attendance_date', name: 'attendance_date', type: 'date', required: 'required', value: matchingDateForSlot(defaultSlot) }),
+    el('input', dateInputAttrs({ id: 'attendance_date', name: 'attendance_date', value: matchingDateForSlot(defaultSlot) })),
     el('label', { for: 'note', text: 'Note' }),
     el('input', { id: 'note', name: 'note', type: 'text' }),
     el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer l’absence' }),
@@ -283,6 +281,14 @@ async function renderAttendanceOps(body, client, view, schoolId) {
       recordedBy: view.user.id,
       note: String(data.get('note') || ''),
     });
+    const checkedDate = requireSchoolIsoDate(payload.attendance_date, 'Date d’absence');
+    if (!checkedDate.ok) {
+      resultBox.append(createPanel([
+        el('p', { className: 'status status-error', text: checkedDate.error }),
+      ]));
+      return;
+    }
+    payload.attendance_date = checkedDate.value;
     const inserted = await insertAttendanceRecord(client, payload);
     if (inserted.error) {
       resultBox.append(createPanel([
@@ -306,7 +312,7 @@ async function renderAttendanceOps(body, client, view, schoolId) {
       return;
     }
     resultBox.append(createPanel([
-      el('p', { className: 'status status-ok', text: `Ligne relue en base : ${describeAttendanceRow(reread.data)}` }),
+      el('p', { className: 'status status-ok', id: 'space-attendance-banner', text: `Ligne relue en base : ${describeAttendanceRow(reread.data)}` }),
     ]));
     await reloadList();
   });
@@ -527,7 +533,7 @@ async function renderNurseOps(body, client, view, schoolId) {
     fields: () => ({
       nodes: [
         el('label', { for: 'visit_date', text: 'Date' }),
-        el('input', { id: 'visit_date', name: 'visit_date', type: 'date', required: 'required', value: todayIso() }),
+        el('input', dateInputAttrs({ id: 'visit_date', name: 'visit_date', value: todayIso() })),
         el('label', { for: 'reason', text: 'Motif' }),
         el('input', { id: 'reason', name: 'reason', type: 'text', required: 'required' }),
         el('label', { for: 'treatment', text: 'Soin' }),
@@ -549,6 +555,9 @@ async function renderNurseOps(body, client, view, schoolId) {
         nurse_id: view.user.id,
         status: 'pending',
       };
+      const checked = requireSchoolIsoDate(payload.visit_date, 'Date de visite');
+      if (!checked.ok) return { error: checked.error };
+      payload.visit_date = checked.value;
       if (!payload.visit_date || !payload.reason) return { error: 'Date et motif sont requis.' };
       return { data: payload };
     },
@@ -556,7 +565,7 @@ async function renderNurseOps(body, client, view, schoolId) {
   }, { schoolId });
 }
 
-async function renderLibraryOps(body, client, schoolId) {
+async function renderLibraryOps(body, client, schoolId, userId) {
   const listBox = el('div', { className: 'stack' });
   body.append(listBox);
   async function reloadLibrary() {
@@ -608,6 +617,79 @@ async function renderLibraryOps(body, client, schoolId) {
     },
     onSuccess: reloadLibrary,
   }, { schoolId });
+  const context = await loadContext(client, schoolId);
+  const listedBooks = await loadSchoolRows(client, 'library_books', 'id, title', schoolId, 'title');
+  const bookRows = listedBooks.missing || listedBooks.error ? [] : (listedBooks.data ?? []);
+  await renderWriteForm(body, client, schoolId, {
+    table: 'library_loans',
+    columns: 'id, book_id, borrower_profile_id, due_date, returned_at',
+    formId: 'library-loan-form',
+    resultId: 'library-loan-result',
+    bannerId: 'library-loan-banner',
+    writeTitle: 'Enregistrer un emprunt',
+    submitLabel: 'Enregistrer l’emprunt',
+    describe: (row) => `livre ${row.book_id} · ${row.due_date} · id ${row.id}`,
+    fields: () => {
+      if (!bookRows.length) return { blocked: 'Aucun livre lu. L’emprunt n’est pas tenté.' };
+      return {
+        nodes: [
+          el('label', { for: 'book_id', text: 'Livre' }),
+          el('select', { id: 'book_id', name: 'book_id', required: 'required' }, optionNodes(bookRows, (row) => row.title)),
+          el('label', { for: 'due_date', text: 'Échéance' }),
+          el('input', dateInputAttrs({ id: 'due_date', name: 'due_date', value: todayIso() })),
+        ],
+      };
+    },
+    payload: (data, ctx) => {
+      const due = requireSchoolIsoDate(data.get('due_date'), 'Échéance d’emprunt');
+      if (!due.ok) return { error: due.error };
+      return {
+        data: {
+          school_id: schoolId,
+          book_id: String(data.get('book_id') || ''),
+          borrower_profile_id: ctx.userId,
+          due_date: due.value,
+        },
+      };
+    },
+    onSuccess: reloadLibrary,
+  }, { schoolId, userId });
+  const returnBox = el('div', { className: 'stack', id: 'library-return-result' });
+  const returnForm = el('form', { className: 'form-grid', id: 'library-return-form' }, [
+    el('h2', { text: 'Restituer un emprunt' }),
+    el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer la restitution' }),
+  ]);
+  returnForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    returnBox.replaceChildren();
+    const listed = await client.from('library_loans').select('id, book_id, returned_at').eq('school_id', schoolId).is('returned_at', null).order('id', { ascending: false }).limit(1).maybeSingle();
+    if (listed.error || !listed.data?.id) {
+      returnBox.append(createPanel([
+        el('p', { className: listed.error ? 'status status-error' : 'status status-warn', text: listed.error ? `Lecture library_loans refusée : ${describeError(listed.error)}` : 'Aucun emprunt ouvert lu. La restitution n’invente aucune ligne.' }),
+      ]));
+      return;
+    }
+    const updated = await client.from('library_loans').update({ returned_at: new Date().toISOString() }).eq('id', listed.data.id).select('id, returned_at').maybeSingle();
+    if (updated.error || !updated.data) {
+      returnBox.append(createPanel([
+        el('p', { className: 'status status-error', text: `Erreur réelle de restitution library_loans : ${describeError(updated.error || { message: 'aucune ligne mise à jour' })}` }),
+      ]));
+      return;
+    }
+    const reread = await rereadSchoolRow(client, 'library_loans', 'id, returned_at', updated.data.id);
+    if (reread.error || !reread.data) {
+      returnBox.append(createPanel([
+        el('p', { className: 'status status-error', text: 'La relecture n’a retourné aucune ligne. Aucun succès n’est simulé.' }),
+      ]));
+      return;
+    }
+    returnBox.append(createPanel([
+      el('p', { className: 'status status-ok', id: 'library-return-banner', text: `Restitution relue en base : ${reread.data.returned_at} · id ${reread.data.id}` }),
+    ]));
+    await reloadLibrary();
+  });
+  body.prepend(returnBox);
+  body.append(createPanel([returnForm]));
 }
 
 async function renderCanteenOps(body, client, schoolId) {
@@ -641,7 +723,7 @@ async function renderCanteenOps(body, client, schoolId) {
     fields: () => ({
       nodes: [
         el('label', { for: 'menu_date', text: 'Date' }),
-        el('input', { id: 'menu_date', name: 'menu_date', type: 'date', required: 'required', value: todayIso() }),
+        el('input', dateInputAttrs({ id: 'menu_date', name: 'menu_date', value: todayIso() })),
         el('label', { for: 'title', text: 'Titre' }),
         el('input', { id: 'title', name: 'title', type: 'text', required: 'required' }),
       ],
@@ -653,6 +735,9 @@ async function renderCanteenOps(body, client, schoolId) {
         title: String(data.get('title') || '').trim(),
         items: [],
       };
+      const checked = requireSchoolIsoDate(payload.menu_date, 'Date de menu');
+      if (!checked.ok) return { error: checked.error };
+      payload.menu_date = checked.value;
       if (!payload.menu_date || !payload.title) return { error: 'Date et titre sont requis.' };
       return { data: payload };
     },
@@ -661,8 +746,32 @@ async function renderCanteenOps(body, client, schoolId) {
 }
 
 async function renderTransportOps(body, client, schoolId) {
+  const bannerKey = `sms-html-transport-route-banner:${schoolId}`;
+  const persistedBanner = el('div', { className: 'stack', id: 'transport-route-persisted' });
   const listBox = el('div', { className: 'stack' });
-  body.append(listBox);
+  body.append(persistedBanner, listBox);
+  async function showTransportBanner(row) {
+    persistedBanner.replaceChildren(createPanel([
+      el('p', {
+        className: 'status status-ok',
+        id: 'transport-route-banner',
+        text: `Ligne relue en base : ${row.code} · ${row.label} · id ${row.id}`,
+      }),
+    ]));
+    sessionStorage.setItem(bannerKey, JSON.stringify({ id: row.id }));
+  }
+  async function restoreTransportBanner() {
+    let stored = null;
+    try {
+      stored = JSON.parse(sessionStorage.getItem(bannerKey) || 'null');
+    } catch {
+      stored = null;
+    }
+    if (!stored?.id) return;
+    const reread = await rereadSchoolRow(client, 'transport_routes', 'id, code, label', stored.id);
+    if (reread.error || !reread.data) return;
+    await showTransportBanner(reread.data);
+  }
   async function reloadTransport() {
     listBox.replaceChildren();
     await renderTableOperation(listBox, client, schoolId, {
@@ -679,12 +788,15 @@ async function renderTransportOps(body, client, schoolId) {
       headers: ['Ligne', 'Élève', 'Arrêt', 'Actif'],
       cells: (row) => [row.route_id, row.student_id, row.stop_name, row.active],
     });
+    await restoreTransportBanner();
   }
   await reloadTransport();
   await renderWriteForm(body, client, schoolId, {
     table: 'transport_routes',
     columns: 'id, code, label, capacity',
     formId: 'transport-route-form',
+    resultId: 'transport-route-result',
+    bannerId: 'transport-route-banner',
     writeTitle: 'Enregistrer une ligne',
     submitLabel: 'Enregistrer la ligne',
     describe: (row) => `${row.code} · ${row.label} · id ${row.id}`,
@@ -706,7 +818,10 @@ async function renderTransportOps(body, client, schoolId) {
       if (!payload.code || !payload.label) return { error: 'Code et libellé sont requis.' };
       return { data: payload };
     },
-    onSuccess: reloadTransport,
+    onSuccess: async (row) => {
+      await showTransportBanner(row);
+      await reloadTransport();
+    },
   }, { schoolId });
 }
 
@@ -918,7 +1033,7 @@ export function bootSchoolSpace(spaceKey) {
         return;
       }
       if (spaceKey === 'library') {
-        await renderLibraryOps(body, client, schoolId);
+        await renderLibraryOps(body, client, schoolId, view.user.id);
         return;
       }
       if (spaceKey === 'canteen') {
@@ -1018,7 +1133,7 @@ export async function renderFamilyFinance(body, client, schoolId, studentIds) {
       : el('p', { className: 'status status-info', text: 'La requête a réussi et n’a retourné aucun paiement visible pour cette session.' }),
   ]));
 
-  const denyBox = el('div', { className: 'stack' });
+  const denyBox = el('div', { className: 'stack', id: 'family-finance-write-result' });
   const probe = el('button', {
     className: 'btn btn-primary',
     type: 'button',

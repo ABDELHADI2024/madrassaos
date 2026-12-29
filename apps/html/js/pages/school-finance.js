@@ -374,7 +374,7 @@ bootProtectedPage({
       el('label', { for: 'invoice_amount', text: 'Montant (centimes)' }),
       el('input', { id: 'invoice_amount', name: 'invoice_amount', type: 'number', min: '1', required: 'required', value: '25000' }),
       el('label', { for: 'invoice_due', text: 'Échéance' }),
-      el('input', { id: 'invoice_due', name: 'invoice_due', type: 'date', required: 'required', value: dueDateDefault() }),
+      el('input', { id: 'invoice_due', name: 'invoice_due', type: 'date', min: '1990-01-01', max: '2100-12-31', required: 'required', value: dueDateDefault() }),
       el('label', { for: 'invoice_label', text: 'Libellé' }),
       el('input', { id: 'invoice_label', name: 'invoice_label', type: 'text' }),
       el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer la facture' }),
