@@ -280,7 +280,12 @@ export default async function StudentsPage({
                 return (
                   <tr key={s.id} className="hover:bg-slate-50">
                     <td className="px-4 py-3 font-medium text-slate-900">
-                      {s.last_name} {s.first_name}
+                      <Link
+                        href={`/school/students/${s.id}?school=${encodeURIComponent(school.id)}`}
+                        className="text-teal-800 hover:underline"
+                      >
+                        {s.last_name} {s.first_name}
+                      </Link>
                     </td>
                     <td className="px-4 py-3 font-mono text-xs text-slate-600">{s.student_number || '—'}</td>
                     <td className="px-4 py-3 text-slate-600">

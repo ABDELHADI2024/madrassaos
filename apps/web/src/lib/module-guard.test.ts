@@ -4,6 +4,7 @@ import { resolveModuleForPath } from './module-guard';
 describe('resolveModuleForPath', () => {
   it('maps core school routes to commercial switches', () => {
     expect(resolveModuleForPath('/school/students')).toBe('M01');
+    expect(resolveModuleForPath('/school/students/550e8400-e29b-41d4-a716-446655440010')).toBe('M01');
     expect(resolveModuleForPath('/school/admissions')).toBe('M02');
     expect(resolveModuleForPath('/school/admissions/enrollments')).toBe('M02');
     expect(resolveModuleForPath('/school/academics/classes')).toBe('M03');
