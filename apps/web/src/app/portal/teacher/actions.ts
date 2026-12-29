@@ -8,7 +8,12 @@ import {
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
-import { getTeacherPortalContext } from './lib';
+import {
+  enrolledStudentIdsForClass,
+  getTeacherPortalContext,
+  teacherCanUseClass,
+  teacherCanUseClassSubject,
+} from './lib';
 import { startCircuitInstance } from '@/lib/workflows';
 
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
@@ -76,7 +81,15 @@ export async function createHomework(formData: FormData) {
     });
   }
 
-  if (!isTeacherAuthorizedForClassSubject(ctx.scope, parsed.data.class_id, parsed.data.subject_id, ctx.isManagement)) {
+  if (
+    !teacherCanUseClassSubject(
+      ctx.scope,
+      parsed.data.class_id,
+      parsed.data.subject_id,
+      ctx.isManagement,
+      ctx.assignedClasses
+    )
+  ) {
     redirectTeacher('/portal/teacher/homework', {
       school: school_id,
       year: academic_year_id,
@@ -129,7 +142,13 @@ export async function gradeHomework(formData: FormData) {
 
   if (
     !assignment ||
-    !isTeacherAuthorizedForClassSubject(ctx.scope, assignment.class_id, assignment.subject_id, ctx.isManagement)
+    !teacherCanUseClassSubject(
+      ctx.scope,
+      assignment.class_id,
+      assignment.subject_id,
+      ctx.isManagement,
+      ctx.assignedClasses
+    )
   ) {
     redirectTeacher('/portal/teacher/homework', { school: school_id, error: 'Devoir hors affectation' });
   }
@@ -179,7 +198,10 @@ export async function recordAttendance(formData: FormData) {
     redirectTeacher('/portal/teacher/attendance', { school: school_id, error: 'Accès refusé' });
   }
 
-  if (!isTeacherAuthorizedForClassSubject(ctx.scope, class_id, null, ctx.isManagement)) {
+  if (
+    !teacherCanUseClass(ctx.assignedClasses, class_id) ||
+    !isTeacherAuthorizedForClassSubject(ctx.scope, class_id, null, ctx.isManagement)
+  ) {
     redirectTeacher('/portal/teacher/attendance', {
       school: school_id,
       class: class_id,
@@ -227,6 +249,24 @@ export async function recordAttendance(formData: FormData) {
 
   const normalized = normalizePortalAttendanceEntries(rawEntries);
   const yearId = ctx.activeYear?.id ?? academic_year_id;
+  if (!yearId) {
+    redirectTeacher('/portal/teacher/attendance', {
+      school: school_id,
+      class: class_id,
+      date: attendance_date,
+      error: 'Année scolaire requise pour enregistrer l’appel',
+    });
+  }
+
+  const enrolledIds = await enrolledStudentIdsForClass(ctx.db, ctx.school.id, yearId, class_id);
+  if (normalized.some((entry) => !enrolledIds.has(entry.student_id))) {
+    redirectTeacher('/portal/teacher/attendance', {
+      school: school_id,
+      class: class_id,
+      date: attendance_date,
+      error: 'Élève hors de la classe affectée',
+    });
+  }
 
   const records = normalized.map((e) => ({
     school_id: ctx.school!.id,
@@ -272,7 +312,7 @@ export async function createEvaluation(formData: FormData) {
     redirectTeacher('/portal/teacher/grades', { school: school_id, error: 'Accès refusé' });
   }
 
-  if (!isTeacherAuthorizedForClassSubject(ctx.scope, class_id, subject_id, ctx.isManagement)) {
+  if (!teacherCanUseClassSubject(ctx.scope, class_id, subject_id, ctx.isManagement, ctx.assignedClasses)) {
     redirectTeacher('/portal/teacher/grades', {
       school: school_id,
       error: 'Classe ou matière non affectée',
@@ -322,12 +362,15 @@ export async function enterGrades(formData: FormData) {
 
   const { data: ev } = await ctx.db
     .from('evaluations')
-    .select('id, class_id, subject_id, max_score, status')
+    .select('id, class_id, subject_id, max_score, status, academic_year_id')
     .eq('id', evaluation_id)
     .eq('school_id', ctx.school.id)
     .maybeSingle();
 
-  if (!ev || !isTeacherAuthorizedForClassSubject(ctx.scope, ev.class_id, ev.subject_id, ctx.isManagement)) {
+  if (
+    !ev ||
+    !teacherCanUseClassSubject(ctx.scope, ev.class_id, ev.subject_id, ctx.isManagement, ctx.assignedClasses)
+  ) {
     redirectTeacher('/portal/teacher/grades', { school: school_id, error: 'Évaluation hors affectation' });
   }
 
@@ -363,6 +406,23 @@ export async function enterGrades(formData: FormData) {
         if (parsed.success) rows.push(parsed.data);
       }
     }
+  }
+
+  const yearId = ev.academic_year_id ?? ctx.activeYear?.id;
+  if (!yearId) {
+    redirectTeacher('/portal/teacher/grades', {
+      school: school_id,
+      evaluation: evaluation_id,
+      error: 'Année scolaire requise pour saisir les notes',
+    });
+  }
+  const enrolledIds = await enrolledStudentIdsForClass(ctx.db, ctx.school.id, yearId, ev.class_id);
+  if (rows.some((row) => !enrolledIds.has(row.student_id))) {
+    redirectTeacher('/portal/teacher/grades', {
+      school: school_id,
+      evaluation: evaluation_id,
+      error: 'Élève hors de la classe affectée',
+    });
   }
 
   const check = validatePortalGradeEntries(rows, Number(ev.max_score ?? 20));
@@ -413,7 +473,10 @@ export async function publishEvaluation(formData: FormData) {
     .eq('school_id', ctx.school.id)
     .maybeSingle();
 
-  if (!ev || !isTeacherAuthorizedForClassSubject(ctx.scope, ev.class_id, ev.subject_id, ctx.isManagement)) {
+  if (
+    !ev ||
+    !teacherCanUseClassSubject(ctx.scope, ev.class_id, ev.subject_id, ctx.isManagement, ctx.assignedClasses)
+  ) {
     redirectTeacher('/portal/teacher/grades', { school: school_id, error: 'Évaluation hors affectation' });
   }
 
@@ -483,6 +546,30 @@ export async function sendMessage(formData: FormData) {
       school: school_id,
       error: 'Destinataire non membre actif de cet établissement',
     });
+  }
+
+  if (student_id) {
+    const yearId = ctx.activeYear?.id;
+    if (!yearId || ctx.assignedClasses.length === 0) {
+      redirectTeacher('/portal/teacher/messages', {
+        school: school_id,
+        error: 'Élève hors des classes affectées',
+      });
+    }
+    const { data: enrollment } = await ctx.db
+      .from('enrollments')
+      .select('class_id')
+      .eq('school_id', ctx.school.id)
+      .eq('academic_year_id', yearId)
+      .eq('student_id', student_id)
+      .in('status', ['enrolled', 'active'])
+      .maybeSingle();
+    if (!enrollment || !teacherCanUseClass(ctx.assignedClasses, enrollment.class_id)) {
+      redirectTeacher('/portal/teacher/messages', {
+        school: school_id,
+        error: 'Élève hors des classes affectées',
+      });
+    }
   }
 
   const { error } = await ctx.db.from('messages').insert({

@@ -1,6 +1,12 @@
 import Link from 'next/link';
 import { recordAttendance } from '../actions';
-import { getTeacherPortalContext } from '../lib';
+import { TeacherAccessDenied } from '../access';
+import {
+  getTeacherPortalContext,
+  loadTeacherClassRoster,
+  resolveTeacherClassSelection,
+  TEACHER_CLASS_DENIED,
+} from '../lib';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,23 +19,18 @@ export default async function TeacherAttendancePage({
   const ctx = await getTeacherPortalContext(q.school, q.year);
 
   if (!ctx.school) return <main className="p-6">Aucun établissement accessible.</main>;
-  if (!ctx.authorized) return <main className="p-6 text-sm text-amber-800">Accès enseignant requis.</main>;
+  if (!ctx.authorized) return <TeacherAccessDenied message="rôle Enseignant ou Direction requis." />;
 
   const schoolId = ctx.school.id;
   const yearId = ctx.activeYear?.id;
-  const selectedClass = ctx.assignedClasses.find((c) => c.id === q.class) ?? ctx.assignedClasses[0] ?? null;
+  const { selected: selectedClass, denied } = resolveTeacherClassSelection(ctx.assignedClasses, q.class);
+  if (denied) return <TeacherAccessDenied message={TEACHER_CLASS_DENIED} />;
   const selectedDate = q.date && /^\d{4}-\d{2}-\d{2}$/.test(q.date) ? q.date : new Date().toISOString().slice(0, 10);
 
-  const [{ data: enrollments }, { data: existingAttendance }] =
+  const [roster, existingAttendanceResult] =
     selectedClass && yearId
       ? await Promise.all([
-          ctx.db
-            .from('enrollments')
-            .select('student_id, students!inner(id, first_name, last_name, student_number)')
-            .eq('school_id', schoolId)
-            .eq('academic_year_id', yearId)
-            .eq('class_id', selectedClass.id)
-            .in('status', ['enrolled', 'active']),
+          loadTeacherClassRoster(ctx.db, schoolId, yearId, selectedClass.id),
           ctx.db
             .from('attendance_records')
             .select('student_id, status, late_minutes, note')
@@ -37,15 +38,9 @@ export default async function TeacherAttendancePage({
             .eq('class_id', selectedClass.id)
             .eq('attendance_date', selectedDate),
         ])
-      : [{ data: [] }, { data: [] }];
+      : [[], { data: [] }];
 
-  const roster = (enrollments ?? [])
-    .map((e) => {
-      const st = Array.isArray(e.students) ? e.students[0] : e.students;
-      return st ? { id: st.id, first_name: st.first_name, last_name: st.last_name, student_number: st.student_number } : null;
-    })
-    .filter((s): s is { id: string; first_name: string; last_name: string; student_number: string | null } => s !== null)
-    .sort((a, b) => a.last_name.localeCompare(b.last_name, 'fr'));
+  const existingAttendance = existingAttendanceResult.data;
 
   const attendanceMap = new Map((existingAttendance ?? []).map((a) => [a.student_id, a]));
   const qs = `school=${schoolId}${yearId ? `&year=${yearId}` : ''}`;

@@ -1,23 +1,45 @@
+import { isTeacherAuthorizedForClassSubject } from '@sms-pro/domain';
 import Link from 'next/link';
 import { createEvaluation, enterGrades, publishEvaluation } from '../actions';
-import { getTeacherPortalContext } from '../lib';
+import { TeacherAccessDenied } from '../access';
+import {
+  getTeacherPortalContext,
+  loadTeacherClassRoster,
+  TEACHER_CLASS_DENIED,
+  TEACHER_CLASS_OR_SUBJECT_DENIED,
+  TEACHER_SUBJECT_DENIED,
+  teacherCanUseClass,
+} from '../lib';
 
 export const dynamic = 'force-dynamic';
 
 export default async function TeacherGradesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ school?: string; year?: string; class?: string; evaluation?: string; saved?: string; error?: string }>;
+  searchParams: Promise<{ school?: string; year?: string; class?: string; subject?: string; evaluation?: string; saved?: string; error?: string }>;
 }) {
   const q = await searchParams;
   const ctx = await getTeacherPortalContext(q.school, q.year);
 
   if (!ctx.school) return <main className="p-6">Aucun établissement accessible.</main>;
-  if (!ctx.authorized) return <main className="p-6 text-sm text-amber-800">Accès enseignant requis.</main>;
+  if (!ctx.authorized) return <TeacherAccessDenied message="rôle Enseignant ou Direction requis." />;
 
   const schoolId = ctx.school.id;
   const yearId = ctx.activeYear?.id;
   const qs = `school=${schoolId}${yearId ? `&year=${yearId}` : ''}`;
+  if (q.class && !teacherCanUseClass(ctx.assignedClasses, q.class)) {
+    return <TeacherAccessDenied message={TEACHER_CLASS_DENIED} />;
+  }
+  if (q.subject && !ctx.assignedSubjects.some((subject) => subject.id === q.subject)) {
+    return <TeacherAccessDenied message={TEACHER_SUBJECT_DENIED} />;
+  }
+  if (
+    q.class &&
+    q.subject &&
+    !isTeacherAuthorizedForClassSubject(ctx.scope, q.class, q.subject, ctx.isManagement)
+  ) {
+    return <TeacherAccessDenied message={TEACHER_CLASS_OR_SUBJECT_DENIED} />;
+  }
   const classMap = new Map(ctx.assignedClasses.map((c) => [c.id, c.name]));
   const subjectMap = new Map(ctx.assignedSubjects.map((s) => [s.id, s.name]));
 
@@ -31,36 +53,32 @@ export default async function TeacherGradesPage({
         .limit(40)
     : { data: [] };
 
-  const visibleEvaluations = (evaluations ?? []).filter((ev) =>
-    ctx.isManagement || ctx.scope.classIds.includes(ev.class_id)
-  );
+  const visibleEvaluations = (evaluations ?? []).filter((ev) => {
+    if (q.class && ev.class_id !== q.class) return false;
+    if (q.subject && ev.subject_id !== q.subject) return false;
+    return (
+      teacherCanUseClass(ctx.assignedClasses, ev.class_id) &&
+      isTeacherAuthorizedForClassSubject(ctx.scope, ev.class_id, ev.subject_id, ctx.isManagement)
+    );
+  });
+  if (q.evaluation && !visibleEvaluations.some((evaluation) => evaluation.id === q.evaluation)) {
+    return <TeacherAccessDenied message={TEACHER_CLASS_OR_SUBJECT_DENIED} />;
+  }
   const selectedEval = visibleEvaluations.find((e) => e.id === q.evaluation) ?? visibleEvaluations[0] ?? null;
 
-  const [{ data: enrollments }, { data: existingEntries }] =
+  const [roster, existingEntriesResult] =
     selectedEval && yearId
       ? await Promise.all([
-          ctx.db
-            .from('enrollments')
-            .select('student_id, students!inner(id, first_name, last_name)')
-            .eq('school_id', schoolId)
-            .eq('academic_year_id', yearId)
-            .eq('class_id', selectedEval.class_id)
-            .in('status', ['enrolled', 'active']),
+          loadTeacherClassRoster(ctx.db, schoolId, yearId, selectedEval.class_id),
           ctx.db
             .from('grade_entries')
             .select('student_id, score, special_status, comment')
             .eq('school_id', schoolId)
             .eq('evaluation_id', selectedEval.id),
         ])
-      : [{ data: [] }, { data: [] }];
+      : [[], { data: [] }];
 
-  const roster = (enrollments ?? [])
-    .map((e) => {
-      const st = Array.isArray(e.students) ? e.students[0] : e.students;
-      return st ? { id: st.id, first_name: st.first_name, last_name: st.last_name } : null;
-    })
-    .filter((s): s is { id: string; first_name: string; last_name: string } => s !== null)
-    .sort((a, b) => a.last_name.localeCompare(b.last_name, 'fr'));
+  const existingEntries = existingEntriesResult.data;
 
   const entryMap = new Map((existingEntries ?? []).map((g) => [g.student_id, g]));
 
@@ -89,7 +107,7 @@ export default async function TeacherGradesPage({
               <option value="">Classe…</option>
               {ctx.assignedClasses.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </select>
-            <select name="subject_id" required className="rounded border border-slate-300 px-3 py-2 text-sm">
+            <select name="subject_id" defaultValue={q.subject ?? ''} required className="rounded border border-slate-300 px-3 py-2 text-sm">
               <option value="">Matière…</option>
               {ctx.assignedSubjects.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
             </select>

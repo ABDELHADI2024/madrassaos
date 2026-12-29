@@ -48,6 +48,9 @@ export default async function TeacherPortalPage({
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <Link href={`/portal/teacher/roster?${qs}`} className="rounded-lg border bg-white px-3 py-2 text-sm hover:bg-slate-50">
+            Listes des élèves
+          </Link>
           <Link href={`/portal/teacher/attendance?${qs}`} className="rounded-lg border bg-white px-3 py-2 text-sm hover:bg-slate-50">
             Appel & Présences
           </Link>
@@ -118,6 +121,9 @@ export default async function TeacherPortalPage({
                     : 'Toutes matières (titulaire / direction)'}
                 </div>
                 <div className="flex flex-wrap gap-3 pt-1">
+                  <Link href={`/portal/teacher/roster?${qs}&class=${cls.id}`} className="font-medium text-teal-700 underline">
+                    Liste des élèves →
+                  </Link>
                   <Link href={`/portal/teacher/attendance?${qs}&class=${cls.id}`} className="font-medium text-teal-700 underline">
                     Faire l’appel →
                   </Link>
@@ -133,7 +139,9 @@ export default async function TeacherPortalPage({
           );
         })}
         {ctx.assignedClasses.length === 0 && (
-          <p className="text-sm text-slate-500">Aucune classe affectée dans cet établissement.</p>
+          <p className="text-sm text-slate-500">
+            Aucune classe ni matière affectée à votre compte dans cet établissement. Les listes restent vides tant qu’une affectation réelle n’est pas enregistrée.
+          </p>
         )}
       </section>
 

@@ -1,23 +1,43 @@
+import { isTeacherAuthorizedForClassSubject } from '@sms-pro/domain';
 import Link from 'next/link';
 import { createHomework, gradeHomework } from '../actions';
-import { getTeacherPortalContext } from '../lib';
+import { TeacherAccessDenied } from '../access';
+import {
+  getTeacherPortalContext,
+  TEACHER_CLASS_DENIED,
+  TEACHER_SUBJECT_DENIED,
+  teacherCanUseClass,
+} from '../lib';
 
 export const dynamic = 'force-dynamic';
 
 export default async function TeacherHomeworkPage({
   searchParams,
 }: {
-  searchParams: Promise<{ school?: string; year?: string; class?: string; saved?: string; error?: string }>;
+  searchParams: Promise<{ school?: string; year?: string; class?: string; subject?: string; saved?: string; error?: string }>;
 }) {
   const q = await searchParams;
   const ctx = await getTeacherPortalContext(q.school, q.year);
 
   if (!ctx.school) return <main className="p-6">Aucun établissement accessible.</main>;
-  if (!ctx.authorized) return <main className="p-6 text-sm text-amber-800">Accès enseignant requis.</main>;
+  if (!ctx.authorized) return <TeacherAccessDenied message="rôle Enseignant ou Direction requis." />;
 
   const schoolId = ctx.school.id;
   const yearId = ctx.activeYear?.id;
   const qs = `school=${schoolId}${yearId ? `&year=${yearId}` : ''}`;
+  if (q.class && !teacherCanUseClass(ctx.assignedClasses, q.class)) {
+    return <TeacherAccessDenied message={TEACHER_CLASS_DENIED} />;
+  }
+  if (q.subject && !ctx.assignedSubjects.some((subject) => subject.id === q.subject)) {
+    return <TeacherAccessDenied message={TEACHER_SUBJECT_DENIED} />;
+  }
+  if (
+    q.class &&
+    q.subject &&
+    !isTeacherAuthorizedForClassSubject(ctx.scope, q.class, q.subject, ctx.isManagement)
+  ) {
+    return <TeacherAccessDenied message={TEACHER_SUBJECT_DENIED} />;
+  }
   const classMap = new Map(ctx.assignedClasses.map((c) => [c.id, c.name]));
   const subjectMap = new Map(ctx.assignedSubjects.map((s) => [s.id, s.name]));
 
@@ -29,7 +49,15 @@ export default async function TeacherHomeworkPage({
     .order('due_at', { ascending: false })
     .limit(30);
 
-  const assignmentIds = (assignments ?? []).map((a) => a.id);
+  const visibleAssignments = (assignments ?? []).filter((assignment) => {
+    if (q.class && assignment.class_id !== q.class) return false;
+    if (q.subject && assignment.subject_id !== q.subject) return false;
+    return (
+      ctx.isManagement ||
+      isTeacherAuthorizedForClassSubject(ctx.scope, assignment.class_id, assignment.subject_id, false)
+    );
+  });
+  const assignmentIds = visibleAssignments.map((a) => a.id);
   const { data: submissions } =
     assignmentIds.length > 0
       ? await ctx.db
@@ -67,7 +95,7 @@ export default async function TeacherHomeworkPage({
                 <option key={c.id} value={c.id}>{c.name}</option>
               ))}
             </select>
-            <select name="subject_id" required className="rounded-md border border-slate-300 px-3 py-2 text-sm">
+            <select name="subject_id" defaultValue={q.subject ?? ''} required className="rounded-md border border-slate-300 px-3 py-2 text-sm">
               <option value="">Matière…</option>
               {ctx.assignedSubjects.map((s) => (
                 <option key={s.id} value={s.id}>{s.name}</option>
@@ -86,9 +114,9 @@ export default async function TeacherHomeworkPage({
       )}
 
       <section className="space-y-4">
-        <h2 className="text-lg font-semibold text-slate-900">Devoirs assignés ({(assignments ?? []).length})</h2>
-        {(assignments ?? []).length === 0 && <p className="text-sm text-slate-500">Aucun devoir assigné.</p>}
-        {(assignments ?? []).map((a) => {
+        <h2 className="text-lg font-semibold text-slate-900">Devoirs assignés ({visibleAssignments.length})</h2>
+        {visibleAssignments.length === 0 && <p className="text-sm text-slate-500">Aucun devoir assigné.</p>}
+        {visibleAssignments.map((a) => {
           const subs = (submissions ?? []).filter((s) => s.assignment_id === a.id);
           return (
             <div key={a.id} className="space-y-3 rounded-xl border bg-white p-5 shadow-sm">
