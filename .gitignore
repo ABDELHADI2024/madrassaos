@@ -71,3 +71,4 @@ temp/
 *.tsbuildinfo
 .vercel
 .env*
+apps/html/config.local.js
