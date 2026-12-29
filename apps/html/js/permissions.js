@@ -152,3 +152,35 @@ export function canWriteSchoolEvaluation(snapshot) {
   }
   return Boolean(snapshot?.ownsSchool);
 }
+
+const GRADE_WRITE_ROLES = Object.freeze([
+  'owner',
+  'director',
+  'pedagogic_director',
+  'school_admin',
+  'teacher',
+]);
+
+export function canWriteSchoolGrade(snapshot) {
+  if (snapshot?.isPlatformAdmin) return true;
+  for (const membership of snapshot?.schoolMemberships ?? []) {
+    if (membership.status && membership.status !== 'active') continue;
+    if (GRADE_WRITE_ROLES.includes(membership.roleCode)) return true;
+  }
+  return Boolean(snapshot?.ownsSchool);
+}
+
+const DELEGATION_WRITE_ROLES = Object.freeze([
+  'owner',
+  'director',
+]);
+
+export function canWriteSchoolDelegation(snapshot) {
+  if (snapshot?.isPlatformAdmin) return true;
+  if (snapshot?.ownsSchool) return true;
+  for (const membership of snapshot?.schoolMemberships ?? []) {
+    if (membership.status && membership.status !== 'active') continue;
+    if (DELEGATION_WRITE_ROLES.includes(membership.roleCode)) return true;
+  }
+  return false;
+}

@@ -10,6 +10,8 @@ import {
   canCreateSchoolClass,
   canCreateSchoolStudent,
   canWriteSchoolEvaluation,
+  canWriteSchoolGrade,
+  canWriteSchoolDelegation,
   canOpenParentSpace,
   canOpenStudentSpace,
   canOpenTeacherSpace,
@@ -19,6 +21,9 @@ import {
 } from '../js/permissions.js';
 import { uniqueIds } from '../js/scope.js';
 import { DOCUMENTARY_ROLE_CODES, SEEDED_SCHOOL_ROLE_CODES } from '../js/roles.js';
+import { computeSubjectAverage, formatGradeDisplay } from '../js/c05.js';
+import { GRADE_TABLE } from '../js/grades.js';
+import { DELEGATION_TABLE } from '../js/delegations.js';
 import { FORBIDDEN_SCHEMA_TOKENS, HTML_ROOT, REPO_ROOT, walkFiles } from './helpers.mjs';
 
 describe('contrat catalogue et rôles', () => {
@@ -111,6 +116,11 @@ describe('cumul de rôles et espaces', () => {
       groupMemberships: [],
     };
     assert.equal(canWriteSchoolEvaluation(secretary), false);
+    assert.equal(canWriteSchoolGrade(director), true);
+    assert.equal(canWriteSchoolGrade(teacher), true);
+    assert.equal(canWriteSchoolGrade(secretary), false);
+    assert.equal(canWriteSchoolDelegation(director), true);
+    assert.equal(canWriteSchoolDelegation(secretary), false);
   });
 
   it('ouvre les espaces enseignant, parent et élève seulement avec le rôle correspondant', () => {
@@ -247,6 +257,36 @@ describe('sources du socle', () => {
     assert.match(teacher, /insertEvaluation/);
     assert.equal(/DEMO-HTML-A|DEMO-HTML-B|DEMO-HTML-C|DEMO-HTML-GRP/.test(platform + group + life + teacher), false);
     assert.equal(existsSync(join(HTML_ROOT, 'school-life.html')), true);
+  });
+
+  it('lit grade_entries et delegations, distingue 0 d’absent, sans bulletin certifié', () => {
+    const gradesPage = readFileSync(join(HTML_ROOT, 'js/pages/school-grades.js'), 'utf8');
+    const teacher = readFileSync(join(HTML_ROOT, 'js/pages/teacher.js'), 'utf8');
+    const delegationsPage = readFileSync(join(HTML_ROOT, 'js/pages/school-delegations.js'), 'utf8');
+    const grades = readFileSync(join(HTML_ROOT, 'js/grades.js'), 'utf8');
+    const delegations = readFileSync(join(HTML_ROOT, 'js/delegations.js'), 'utf8');
+    assert.equal(GRADE_TABLE, 'grade_entries');
+    assert.equal(DELEGATION_TABLE, 'delegations');
+    assert.match(grades, /from\(GRADE_TABLE\)/);
+    assert.match(delegations, /from\(DELEGATION_TABLE\)/);
+    assert.match(gradesPage, /insertGradeEntry/);
+    assert.match(teacher, /insertGradeEntry/);
+    assert.match(delegationsPage, /insertDelegation/);
+    assert.equal(existsSync(join(HTML_ROOT, 'school-grades.html')), true);
+    assert.equal(existsSync(join(HTML_ROOT, 'school-delegations.html')), true);
+    assert.equal(/bulletin certifié produit|report_card_snapshots/.test(gradesPage + teacher), false);
+    assert.equal(formatGradeDisplay({ special_status: 'numeric', score: 0 }), '0');
+    assert.equal(formatGradeDisplay({ special_status: 'absent', score: null }), 'absent');
+    assert.equal(formatGradeDisplay({ special_status: 'exempt', score: null }), 'dispensé');
+    const evaluations = [
+      { id: 'e1', max_score: 20, weight: 1, is_formative: false },
+      { id: 'e2', max_score: 20, weight: 1, is_formative: false },
+    ];
+    const avg = computeSubjectAverage([
+      { student_id: 's1', evaluation_id: 'e1', special_status: 'numeric', score: 0 },
+      { student_id: 's1', evaluation_id: 'e2', special_status: 'absent', score: null },
+    ], evaluations, 's1');
+    assert.equal(avg, 0);
   });
 
   it('conserve apps/web et sms-pro-html', () => {

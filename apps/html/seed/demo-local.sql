@@ -32,6 +32,12 @@ WHERE lower(u.email) IN (
   'demo.ecole-a.parent@sms-html.local',
   'demo.ecole-a.eleve@sms-html.local',
   'demo.ecole-a.enseignant@sms-html.local',
+  'demo.ecole-a.owner@sms-html.local',
+  'demo.ecole-a.pedago@sms-html.local',
+  'demo.ecole-a.admin@sms-html.local',
+  'demo.ecole-a.finance@sms-html.local',
+  'demo.ecole-a.admissions@sms-html.local',
+  'demo.ecole-a.staff@sms-html.local',
   'demo.ecole-b.direction@sms-html.local',
   'demo.ecole-b.parent@sms-html.local',
   'demo.ecole-b.eleve@sms-html.local',
@@ -54,6 +60,12 @@ BEGIN
     ('demo.ecole-a.parent@sms-html.local'),
     ('demo.ecole-a.eleve@sms-html.local'),
     ('demo.ecole-a.enseignant@sms-html.local'),
+    ('demo.ecole-a.owner@sms-html.local'),
+    ('demo.ecole-a.pedago@sms-html.local'),
+    ('demo.ecole-a.admin@sms-html.local'),
+    ('demo.ecole-a.finance@sms-html.local'),
+    ('demo.ecole-a.admissions@sms-html.local'),
+    ('demo.ecole-a.staff@sms-html.local'),
     ('demo.ecole-b.direction@sms-html.local'),
     ('demo.ecole-b.parent@sms-html.local'),
     ('demo.ecole-b.eleve@sms-html.local'),
@@ -230,6 +242,12 @@ SELECT d.id,
          WHEN 'demo.ecole-b.eleve@sms-html.local' THEN 'student'
          WHEN 'demo.ecole-a.direction@sms-html.local' THEN 'director'
          WHEN 'demo.ecole-b.direction@sms-html.local' THEN 'director'
+         WHEN 'demo.ecole-a.owner@sms-html.local' THEN 'director'
+         WHEN 'demo.ecole-a.pedago@sms-html.local' THEN 'director'
+         WHEN 'demo.ecole-a.admin@sms-html.local' THEN 'school_admin'
+         WHEN 'demo.ecole-a.finance@sms-html.local' THEN 'staff'
+         WHEN 'demo.ecole-a.admissions@sms-html.local' THEN 'secretariat'
+         WHEN 'demo.ecole-a.staff@sms-html.local' THEN 'staff'
          ELSE 'staff'
        END,
        CASE
@@ -256,6 +274,12 @@ FROM (VALUES
   ('DEMO-HTML-A', 'demo.ecole-a.parent@sms-html.local', 'parent'),
   ('DEMO-HTML-A', 'demo.ecole-a.eleve@sms-html.local', 'student'),
   ('DEMO-HTML-A', 'demo.ecole-a.enseignant@sms-html.local', 'teacher'),
+  ('DEMO-HTML-A', 'demo.ecole-a.owner@sms-html.local', 'owner'),
+  ('DEMO-HTML-A', 'demo.ecole-a.pedago@sms-html.local', 'pedagogic_director'),
+  ('DEMO-HTML-A', 'demo.ecole-a.admin@sms-html.local', 'school_admin'),
+  ('DEMO-HTML-A', 'demo.ecole-a.finance@sms-html.local', 'finance'),
+  ('DEMO-HTML-A', 'demo.ecole-a.admissions@sms-html.local', 'admissions'),
+  ('DEMO-HTML-A', 'demo.ecole-a.staff@sms-html.local', 'staff'),
   ('DEMO-HTML-B', 'demo.ecole-b.direction@sms-html.local', 'director'),
   ('DEMO-HTML-B', 'demo.ecole-b.parent@sms-html.local', 'parent'),
   ('DEMO-HTML-B', 'demo.ecole-b.eleve@sms-html.local', 'student'),
@@ -382,6 +406,22 @@ WHERE st.matricule = 'DEMO-A-001'
 ON CONFLICT (school_id, student_id, guardian_user_id) DO UPDATE
 SET is_active = true,
     relationship = 'legal_guardian';
+
+-- Évaluation seedée pour la saisie de notes. Aucune note n'est pré-écrite.
+INSERT INTO public.evaluations (school_id, class_id, academic_year_id, title, type, evaluation_date, max_score, coefficient, is_formative, weight, status)
+SELECT c.school_id, c.id, c.academic_year_id, v.title, 'devoir', DATE '2026-12-29', 20, 1, false, 1, 'draft'
+FROM public.classes c
+JOIN public.schools s ON s.id = c.school_id
+JOIN (VALUES
+  ('DEMO-A-6A', 'DEMO-EVAL-SEED-A'),
+  ('DEMO-A-6A', 'DEMO-EVAL-SEED-A-ABS'),
+  ('DEMO-A-6B', 'DEMO-EVAL-SEED-A-6B')
+) AS v(class_name, title) ON v.class_name = c.name
+WHERE s.code = 'DEMO-HTML-A'
+  AND NOT EXISTS (
+    SELECT 1 FROM public.evaluations e
+    WHERE e.school_id = c.school_id AND e.title = v.title
+  );
 
 -- Contrôle : aucun mot de passe n'est lu.
 SELECT s.code, count(*) AS roles

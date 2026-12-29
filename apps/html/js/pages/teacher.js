@@ -1,6 +1,8 @@
 import { bootProtectedPage } from '../boot.js';
 import { describeError } from '../errors.js';
 import { evaluationPayload, insertEvaluation, loadEvaluations, rereadEvaluation } from '../evaluations.js';
+import { formatGradeDisplay } from '../c05.js';
+import { describeGradeRow, gradePayload, insertGradeEntry, loadGradeEntries, rereadGradeEntry } from '../grades.js';
 import { canOpenTeacherSpace } from '../permissions.js';
 import { loadClassesByIds, loadStudentsForClasses, loadTeacherAssignments, pickSchoolId } from '../scope.js';
 import { createPanel, el, renderAppShell } from '../layout.js';
@@ -193,5 +195,119 @@ bootProtectedPage({
     });
 
     body.append(createPanel([form]));
+
+    const gradeBox = el('div', { className: 'stack' });
+    const gradeResult = el('div', { className: 'stack' });
+    body.append(gradeBox, gradeResult);
+
+    async function reloadGrades() {
+      gradeBox.replaceChildren();
+      const evaluationIds = ((await loadEvaluations(client, schoolId, assignments.classIds)).data ?? []).map((row) => row.id);
+      const listed = await loadGradeEntries(client, schoolId, evaluationIds);
+      if (listed.error) {
+        gradeBox.append(createPanel([
+          el('p', { className: 'status status-error', text: `Erreur réelle de lecture grade_entries : ${describeError(listed.error)}` }),
+        ]));
+        return;
+      }
+      const rows = listed.data ?? [];
+      gradeBox.append(createPanel([
+        el('h2', { text: 'Notes des classes affectées' }),
+        el('p', { text: `${rows.length} note(s) lue(s) depuis grade_entries. 0 reste distinct d’absent ou dispensé.` }),
+        rows.length
+          ? el('ul', { className: 'plain' }, rows.map((row) =>
+              el('li', { text: `${formatGradeDisplay(row)} · ${row.special_status} · id ${row.id}` }),
+            ))
+          : el('p', { className: 'status status-info', text: 'Aucune note visible pour les évaluations des classes affectées.' }),
+      ]));
+    }
+
+    await reloadGrades();
+
+    const teacherEvals = await loadEvaluations(client, schoolId, assignments.classIds);
+    const teacherEvalRows = teacherEvals.data ?? [];
+    if (!teacherEvalRows.length || !students.length) {
+      body.append(createPanel([
+        el('p', { className: 'status status-warn', text: 'Aucune évaluation ou aucun élève lu. La saisie de note enseignant n’est pas tentée.' }),
+      ]));
+      return;
+    }
+
+    const gradeForm = el('form', { className: 'form-grid', id: 'teacher-grade-form' }, [
+      el('h2', { text: 'Saisir une note' }),
+      el('p', { className: 'muted', text: 'Écriture grade_entries sur une évaluation existante. Un refus RLS est affiché tel quel. Aucun bulletin certifié.' }),
+      el('label', { for: 'evaluation_id', text: 'Évaluation existante' }),
+      el('select', { id: 'evaluation_id', name: 'evaluation_id', required: 'required' }, teacherEvalRows.map((row) =>
+        el('option', { value: row.id, text: row.title }),
+      )),
+      el('label', { for: 'student_id', text: 'Élève de la classe affectée' }),
+      el('select', { id: 'student_id', name: 'student_id', required: 'required' }, students.map((row) =>
+        el('option', { value: row.id, text: `${row.first_name} ${row.last_name} · ${row.matricule}` }),
+      )),
+      el('label', { for: 'special_status', text: 'Statut' }),
+      el('select', { id: 'special_status', name: 'special_status', required: 'required' }, [
+        el('option', { value: 'numeric', text: 'Note numérique (0 autorisé)' }),
+        el('option', { value: 'absent', text: 'Absent' }),
+        el('option', { value: 'exempt', text: 'Dispensé' }),
+      ]),
+      el('label', { for: 'score', text: 'Note /20 (vide si absent ou dispensé)' }),
+      el('input', { id: 'score', name: 'score', type: 'number', min: '0', max: '20', step: '0.25' }),
+      el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer la note' }),
+    ]);
+
+    gradeForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      gradeResult.replaceChildren();
+      const data = new FormData(gradeForm);
+      const payload = gradePayload({
+        schoolId,
+        evaluationId: String(data.get('evaluation_id') || ''),
+        studentId: String(data.get('student_id') || ''),
+        specialStatus: String(data.get('special_status') || 'numeric'),
+        score: data.get('score'),
+        enteredBy: view.user.id,
+      });
+      if (payload.special_status === 'numeric' && (payload.score === null || !Number.isFinite(payload.score))) {
+        gradeResult.append(createPanel([
+          el('p', { className: 'status status-warn', text: 'Une note numérique, y compris 0, est requise.' }),
+        ]));
+        return;
+      }
+      const inserted = await insertGradeEntry(client, payload);
+      if (inserted.error) {
+        gradeResult.append(createPanel([
+          el('p', { className: 'status status-error', text: `Erreur réelle d’écriture grade_entries : ${describeError(inserted.error)}` }),
+        ]));
+        return;
+      }
+      if (!inserted.data?.id) {
+        gradeResult.append(createPanel([
+          el('p', { className: 'status status-error', text: 'L’insert n’a retourné aucune ligne. Aucun succès n’est simulé.' }),
+        ]));
+        return;
+      }
+      const reread = await rereadGradeEntry(client, inserted.data.id);
+      if (reread.error) {
+        gradeResult.append(createPanel([
+          el('p', { className: 'status status-error', text: `Relecture grade_entries refusée : ${describeError(reread.error)}` }),
+        ]));
+        return;
+      }
+      if (!reread.data) {
+        gradeResult.append(createPanel([
+          el('p', { className: 'status status-error', text: 'La relecture n’a retourné aucune ligne. Aucun succès n’est simulé.' }),
+        ]));
+        return;
+      }
+      gradeResult.append(createPanel([
+        el('p', {
+          className: 'status status-ok',
+          text: `Ligne relue en base : ${describeGradeRow(reread.data)}`,
+        }),
+      ]));
+      await reloadGrades();
+    });
+
+    body.append(createPanel([gradeForm]));
   },
 });

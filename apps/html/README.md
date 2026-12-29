@@ -2,7 +2,7 @@
 
 Surface HTML séparée de `apps/web` (Next.js) et de `sms-pro-html/` (prototype existant). Ces deux dossiers sont conservés.
 
-État réel de ce lot : connexion locale, atterrissage par rôles seedés, cumul de deux rôles, refus sans appartenance, liste `students` isolée par école, création d’un élève, espace enseignant (classes affectées et élèves), espace parent (enfants liés), espace élève (fiche personnelle), liste et création de classes pour la direction, espace plateforme lisant `schools` / `school_groups` / `saas_*`, espace groupe lisant les écoles de `DEMO-HTML-GRP`, saisie d’évaluation dans `evaluations` pour la direction et l’enseignant. Ce n’est pas le produit entier. Les 27 rôles, 244 sous-modules et 20 circuits ne sont pas livrés ici.
+État réel de ce lot : connexion locale, atterrissage par rôles seedés, cumul de deux rôles, refus sans appartenance, liste `students` isolée par école, création d’un élève, espace enseignant (classes affectées et élèves), espace parent (enfants liés), espace élève (fiche personnelle), liste et création de classes pour la direction, espace plateforme lisant `schools` / `school_groups` / `saas_*`, espace groupe lisant les écoles de `DEMO-HTML-GRP`, saisie d’évaluation dans `evaluations`, saisie de notes dans `grade_entries`, lecture et création de délégations dans `delegations`. Ce n’est pas le produit entier. Les 27 rôles, 244 sous-modules et 20 circuits ne sont pas livrés ici.
 
 ## Lancement local
 
@@ -27,11 +27,13 @@ Ouvrir `http://127.0.0.1:4173/login.html`.
 
 Le seed est local, fictif, hors production. E-mails : [DEMO-COMPTES.md](./DEMO-COMPTES.md). Les mots de passe restent uniquement dans les fichiers locaux ignorés par Git.
 
-Le seed crée trois écoles (`DEMO-HTML-A`, `DEMO-HTML-B` dans le groupe `DEMO-HTML-GRP`, `DEMO-HTML-C` hors groupe), un compte plateforme, des comptes école, un cumul enseignant+parent, un parent, un élève, un enseignant, et un compte sans appartenance.
+Le seed crée trois écoles (`DEMO-HTML-A`, `DEMO-HTML-B` dans le groupe `DEMO-HTML-GRP`, `DEMO-HTML-C` hors groupe), un compte plateforme, des comptes école pour les 11 codes `school_roles` documentés, un cumul enseignant+parent, et un compte sans appartenance.
 
-Il pose aussi, pour les écoles A et B, une année `2026-2027`, des classes, des inscriptions, les affectations `memberships.assigned_class_ids` / `classes.homeroom_teacher_id`, les liens parent (`students.parent_user_id` et `guardian_relationships` pour le cumul) et la fiche élève (`students.user_id`). Les rattachements `group_school_links` actifs concernent seulement A et B.
+Il pose aussi, pour les écoles A et B, une année `2026-2027`, des classes, des inscriptions, les affectations `memberships.assigned_class_ids` / `classes.homeroom_teacher_id`, les liens parent (`students.parent_user_id` et `guardian_relationships` pour le cumul) et la fiche élève (`students.user_id`). Les rattachements `group_school_links` actifs concernent seulement A et B. Des évaluations `DEMO-EVAL-SEED-*` existent pour la saisie de notes. Aucune note n’est pré-écrite.
 
 Les écoles sont créées `draft` puis passées en `trial` après plan d’essai, abonnement, facture à 0 et ouverture approuvée, pour respecter les gardes d’activation et d’ouverture.
+
+Le seed est idempotent : une seconde exécution ne duplique pas les écoles, rôles, memberships ni évaluations seedées.
 
 ## Contrat de données
 
@@ -46,17 +48,18 @@ Schéma cible : migrations Next.js sous `supabase/migrations/`.
 | Écoles du groupe | RPC `get_group_consolidated_kpis` (lecture `schools` par `group_id` si la RLS l’autorise) |
 | Console plateforme | `schools`, `school_groups`, `saas_plans`, `saas_subscriptions`, `saas_invoices` |
 | Modules école | `schools.enabled_modules` (M01–M14) |
-| Délégations | table `delegations` (contrat, pas encore d’écran) |
+| Délégations | table `delegations` (liste + création direction sous RLS) |
 | Élèves | table `students` (lecture + création sous RLS) |
 | Classes | table `classes` + `academic_years` (liste + création direction sous RLS) |
 | Vie scolaire minimale | table `evaluations` (saisie direction et enseignant, refus RLS pour un rôle non autorisé) |
+| Notes | table `grade_entries` (équivalent réel de `grades` : `special_status`, 0 distinct d’absent/dispensé). `grades` n’a pas de GRANT INSERT authentifié. |
 | Affectations enseignant | `memberships.assigned_class_ids`, `classes.homeroom_teacher_id`, `enrollments` |
 | Liens parent | `students.parent_user_id`, `guardian_relationships`, `student_guardians` |
 | Fiche élève | `students.user_id` |
 | Catalogue | `packages/types/src/catalog.ts` (9 pôles, 56 modules, 244 sous-modules, M01–M14) |
 | 27 rôles | liste documentaire `docs/arch-027/02-MATRICE-27-ROLES.md` |
 
-Le trigger actuel `tg_seed_default_school_roles` pose 8 codes. Le seed local ajoute `secretary`, `admissions` et `staff` pour atteindre les 11 codes documentés. Les 27 rôles ne sont pas seedés.
+Le trigger actuel `tg_seed_default_school_roles` pose 8 codes. Le seed local ajoute `secretary`, `admissions` et `staff` pour atteindre les 11 codes documentés. Chaque code documenté a un compte local, un atterrissage et une lecture de membership. Les 16 autres codes des 27 rôles n’ont pas de compte école seedé ici (`hr`, `communication`, `surveillant_general`, `surveillant`, `transport_manager`, `canteen_manager`, `librarian`, `nurse`, plus les 6 rôles groupe hors `group_owner` déjà seedé). Les 27 rôles ne sont pas livrés.
 
 Tables à ne pas utiliser : `organizations`, `school_memberships`, `active_modules`, `gov_delegations`, `is_super_admin`.
 
@@ -64,9 +67,20 @@ Sans session : retour `login.html`. Session sans appartenance : `denied.html`. U
 
 Le cumul enseignant + parent atterrit sur `family.html` et ouvre `teacher.html` et `parent.html` avec le même compte.
 
-La création d’élève, de classe et d’évaluation passe par l’insert authentifié. Un refus RLS est affiché tel quel. Aucun filtre JavaScript ne remplace la RLS.
+La création d’élève, de classe, d’évaluation, de note et de délégation passe par l’insert authentifié. Un refus RLS est affiché tel quel. Aucun filtre JavaScript ne remplace la RLS.
 
-Limite connue : la lecture `classes` reste ouverte aux membres de l’école. L’écran enseignant ne liste que les classes affectées ; ce filtre d’affichage n’est pas une RLS.
+C05 : le code de calcul existe dans `packages/domain`. L’écran notes affiche `0` comme note numérique et `absent` / `dispensé` comme statuts distincts. Aucun bulletin certifié n’est produit.
+
+## Limites RLS connues
+
+- Lecture `classes` encore ouverte aux membres de l’école. L’écran enseignant filtre les classes affectées. Ce filtre JavaScript n’est pas une RLS.
+- Lecture `schools` non ouverte au mandat groupe (`v3_schools_owner_or_member_select`). L’espace groupe liste les écoles via `get_group_consolidated_kpis` et `group_school_links`.
+- Lecture `evaluations` ouverte aux membres de l’école (`v4_eval_read`). L’écriture est refusée au secrétariat et au parent.
+- Lecture `school_roles` ouverte aux membres de l’école : un compte seedé voit les 11 codes, tout en n’ayant que son membership.
+- Lecture `grade_entries` : `v3_grade_entries_read` n’inclut pas `secretary`. Le secrétariat ne voit aucune note, et l’insert est refusé.
+- Délégations : la policy live `delegations_guard_insert` (correctif CTO 04 présent dans le restore) exige que chaque permission déléguée soit un rôle détenu par le délégant. La direction peut déléguer `role:director`. `role:secretary` est refusé à la direction. La migration LOT-03 qui assouplit ce garde n’est pas dans `verified-post-checkpoint.txt`.
+- Parent et élève ne lisent une note que si l’évaluation est `published` ou `locked` (`v4_grade_entries_read_scope` LOT-10). Les évaluations de ce lot restent `draft`.
+- MFA AAL2 non exercée.
 
 ## Écart avec le HTML existant
 
@@ -82,6 +96,6 @@ Limite connue : la lecture `classes` reste ouverte aux membres de l’école. L�
 pnpm --filter @sms-pro/html test
 ```
 
-Les tests unitaires couvrent le cumul de rôles, la garde d’URL locale, les droits students/classes/évaluations et le contrat de fichiers.
+Les tests unitaires couvrent le cumul de rôles, la garde d’URL locale, les droits students/classes/évaluations/notes/délégations, C05 (`0` distinct d’absent) et le contrat de fichiers.
 
-Les tests d’intégration interrogent `http://127.0.0.1:54321`. Si la stack manque, ils sont **skipped** (non exécutés), pas verts. Si la stack est joignable, config, seed et mots de passe locaux sont exigés. Un CRUD n’est déclaré réussi qu’après insert et relecture réels.
+Les tests d’intégration interrogent `http://127.0.0.1:54321`. Si la stack manque, la commande échoue. Aucun skip n’est accepté. Si la stack est joignable, config, seed et mots de passe locaux sont exigés. Un CRUD n’est déclaré réussi qu’après insert et relecture réels.
