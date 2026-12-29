@@ -23,6 +23,33 @@ export function walkFiles(dir, acc = []) {
   return acc;
 }
 
+export const DEMO_EMAILS = Object.freeze({
+  platform: 'demo.platform@sms-html.local',
+  group: 'demo.group.owner@sms-html.local',
+  directionA: 'demo.ecole-a.direction@sms-html.local',
+  cumul: 'demo.ecole-a.cumul@sms-html.local',
+  parent: 'demo.ecole-a.parent@sms-html.local',
+  student: 'demo.ecole-a.eleve@sms-html.local',
+  teacher: 'demo.ecole-a.enseignant@sms-html.local',
+  directionB: 'demo.ecole-b.direction@sms-html.local',
+  unaffiliated: 'demo.sans-appartenance@sms-html.local',
+});
+
+export function readDemoPassword(envName) {
+  if (process.env[envName]) return process.env[envName];
+  const path = join(HTML_ROOT, 'demo-passwords.local.env');
+  if (!existsSync(path)) return null;
+  const source = readFileSync(path, 'utf8');
+  for (const line of source.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const idx = trimmed.indexOf('=');
+    if (idx < 1) continue;
+    if (trimmed.slice(0, idx) === envName) return trimmed.slice(idx + 1);
+  }
+  return null;
+}
+
 export function readLocalConfigIfPresent() {
   const path = join(HTML_ROOT, 'config.local.js');
   if (!existsSync(path)) return null;

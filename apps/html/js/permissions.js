@@ -75,3 +75,21 @@ export function canAccessSpace(snapshot, space) {
 export function canListSchoolStudents(snapshot) {
   return canAccessSpace(snapshot, 'school') || Boolean(snapshot.isPlatformAdmin);
 }
+
+const STUDENT_WRITE_ROLES = Object.freeze([
+  'owner',
+  'director',
+  'pedagogic_director',
+  'school_admin',
+  'secretary',
+  'admissions',
+]);
+
+export function canCreateSchoolStudent(snapshot) {
+  if (snapshot?.isPlatformAdmin) return true;
+  for (const membership of snapshot?.schoolMemberships ?? []) {
+    if (membership.status && membership.status !== 'active') continue;
+    if (STUDENT_WRITE_ROLES.includes(membership.roleCode)) return true;
+  }
+  return Boolean(snapshot?.ownsSchool);
+}

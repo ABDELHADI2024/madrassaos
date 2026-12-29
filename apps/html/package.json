@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/serve.mjs",
+    "seed:demo": "node scripts/seed-demo-local.mjs",
     "test": "node scripts/run-tests.mjs",
     "typecheck": "node --experimental-strip-types scripts/check-syntax.mjs",
     "build": "node --experimental-strip-types scripts/check-syntax.mjs"

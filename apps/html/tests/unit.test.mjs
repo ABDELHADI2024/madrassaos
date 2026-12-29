@@ -7,6 +7,7 @@ import { validateLocalConfig, EXPECTED_LOCAL_URL } from '../js/config-guard.js';
 import {
   accumulateRoleCodes,
   canAccessSpace,
+  canCreateSchoolStudent,
   defaultSpace,
   hasAnyAffiliation,
   resolveSpaces,
@@ -78,6 +79,23 @@ describe('cumul de rôles et espaces', () => {
     assert.equal(canAccessSpace(snapshot, 'family'), false);
   });
 
+  it('autorise la création students pour un directeur et la refuse pour un enseignant seul', () => {
+    const director = {
+      isPlatformAdmin: false,
+      ownsSchool: false,
+      schoolMemberships: [{ schoolId: 's1', roleCode: 'director', status: 'active' }],
+      groupMemberships: [],
+    };
+    const teacher = {
+      isPlatformAdmin: false,
+      ownsSchool: false,
+      schoolMemberships: [{ schoolId: 's1', roleCode: 'teacher', status: 'active' }],
+      groupMemberships: [],
+    };
+    assert.equal(canCreateSchoolStudent(director), true);
+    assert.equal(canCreateSchoolStudent(teacher), false);
+  });
+
   it('place le super admin sur la plateforme via is_platform_admin', () => {
     const snapshot = {
       isPlatformAdmin: true,
@@ -144,7 +162,11 @@ describe('sources du socle', () => {
     assert.match(session, /from\('school_roles'\)/);
     assert.match(session, /rpc\('is_platform_admin'\)/);
     assert.match(students, /from\('students'\)/);
+    const school = readFileSync(join(HTML_ROOT, 'js/pages/school.js'), 'utf8');
+    assert.match(school, /from\('students'\)/);
+    assert.match(school, /\.insert\(/);
     assert.equal(/Amine|Fatima|demo\.owner/.test(students), false);
+    assert.equal(/Amine|Fatima/.test(school), false);
   });
 
   it('conserve apps/web et sms-pro-html', () => {

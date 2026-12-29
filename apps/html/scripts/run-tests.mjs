@@ -30,3 +30,6 @@ if (!probe) {
 }
 
 if (unit !== 0 || integration !== 0) process.exit(1);
+if (probe && integration === 0) {
+  console.log('INTEGRATION: exécutée contre la stack locale.');
+}

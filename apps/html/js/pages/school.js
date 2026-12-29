@@ -1,13 +1,164 @@
-import { el } from '../layout.js';
-import { mountSpacePage } from './space.js';
+import { bootProtectedPage } from '../boot.js';
+import { describeError } from '../errors.js';
+import { canCreateSchoolStudent, canListSchoolStudents } from '../permissions.js';
+import { createPanel, el, renderAppShell } from '../layout.js';
 
-mountSpacePage({
+function pickSchoolId(view) {
+  const fromMembership = view.snapshot.schoolMemberships.find((row) => !row.status || row.status === 'active');
+  if (fromMembership?.schoolId) return fromMembership.schoolId;
+  const owned = view.snapshot.schools?.[0];
+  return owned?.id ?? null;
+}
+
+function membershipPanel(view) {
+  const memberships = view.snapshot.schoolMemberships || [];
+  const body = [];
+  if (memberships.length === 0) {
+    body.push(el('p', { className: 'muted', text: 'Aucun membership école lu pour cette session.' }));
+  } else {
+    body.push(el('ul', { className: 'plain' }, memberships.map((row) =>
+      el('li', {
+        text: `${row.roleCode || 'rôle illisible'} · école ${row.schoolId} · statut ${row.status || 'inconnu'}`,
+      }),
+    )));
+  }
+  return createPanel([el('h2', { text: 'Appartenances lues' }), ...body]);
+}
+
+bootProtectedPage({
   space: 'school',
-  title: 'Espace établissement',
-  intro: 'Opérations scolaires. Le premier écran métier liste les élèves depuis la table students, sous réserve de session et de RLS.',
-  extra() {
-    return el('p', {}, [
-      el('a', { href: './school-students.html', text: 'Ouvrir la liste des élèves' }),
+  async onReady({ client, view, root }) {
+    const body = el('div', { className: 'stack' });
+    renderAppShell({
+      root,
+      view,
+      currentSpace: 'school',
+      client,
+      title: 'Espace établissement',
+      body,
+    });
+
+    body.append(createPanel([
+      el('p', { text: 'Opérations scolaires. La liste et la création d’élèves lisent et écrivent la table students sous RLS, sans jeu inventé.' }),
+      el('p', {}, [
+        el('a', { href: './school-students.html', text: 'Ouvrir la liste des élèves' }),
+      ]),
+    ]));
+    body.append(membershipPanel(view));
+
+    if (!canListSchoolStudents(view.snapshot)) {
+      body.append(createPanel([
+        el('p', { className: 'status status-warn', text: 'Cette session n’a pas d’espace établissement. Aucune écriture n’est tentée.' }),
+      ]));
+      return;
+    }
+
+    const schoolId = pickSchoolId(view);
+    if (!schoolId) {
+      body.append(createPanel([
+        el('p', {
+          className: 'status status-warn',
+          text: 'Aucun identifiant d’établissement n’a pu être lu pour cette session. students n’est pas interrogée.',
+        }),
+      ]));
+      return;
+    }
+
+    const resultBox = el('div', { className: 'stack' });
+    body.append(resultBox);
+
+    async function reloadCreated(studentId) {
+      const reread = await client
+        .from('students')
+        .select('id, school_id, first_name, last_name, matricule, student_number, status')
+        .eq('id', studentId)
+        .maybeSingle();
+      if (reread.error) {
+        resultBox.append(createPanel([
+          el('p', { className: 'status status-error', text: `Relecture students refusée : ${describeError(reread.error)}` }),
+        ]));
+        return;
+      }
+      if (!reread.data) {
+        resultBox.append(createPanel([
+          el('p', { className: 'status status-error', text: 'La relecture n’a retourné aucune ligne. Aucun succès n’est simulé.' }),
+        ]));
+        return;
+      }
+      resultBox.append(createPanel([
+        el('p', {
+          className: 'status status-ok',
+          text: `Ligne relue en base : ${reread.data.last_name} ${reread.data.first_name} · ${reread.data.matricule} · école ${reread.data.school_id} · id ${reread.data.id}`,
+        }),
+      ]));
+    }
+
+    if (!canCreateSchoolStudent(view.snapshot)) {
+      body.append(createPanel([
+        el('p', {
+          className: 'status status-info',
+          text: 'Cette session peut ouvrir l’établissement, sans rôle d’écriture students. Le formulaire de création n’est pas affiché.',
+        }),
+      ]));
+      return;
+    }
+
+    const form = el('form', { className: 'form-grid', id: 'student-create-form' }, [
+      el('h2', { text: 'Créer un élève' }),
+      el('p', { className: 'muted', text: `Écriture students pour l’établissement ${schoolId}. En cas de refus RLS, l’erreur réelle est affichée.` }),
+      el('label', { for: 'last_name', text: 'Nom' }),
+      el('input', { id: 'last_name', name: 'last_name', type: 'text', required: 'required' }),
+      el('label', { for: 'first_name', text: 'Prénom' }),
+      el('input', { id: 'first_name', name: 'first_name', type: 'text', required: 'required' }),
+      el('label', { for: 'matricule', text: 'Matricule' }),
+      el('input', { id: 'matricule', name: 'matricule', type: 'text', required: 'required' }),
+      el('label', { for: 'birth_date', text: 'Date de naissance' }),
+      el('input', { id: 'birth_date', name: 'birth_date', type: 'date' }),
+      el('button', { className: 'btn btn-primary', type: 'submit', text: 'Enregistrer l’élève' }),
     ]);
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      resultBox.replaceChildren();
+      const data = new FormData(form);
+      const payload = {
+        school_id: schoolId,
+        last_name: String(data.get('last_name') || '').trim(),
+        first_name: String(data.get('first_name') || '').trim(),
+        matricule: String(data.get('matricule') || '').trim(),
+        student_number: String(data.get('matricule') || '').trim(),
+        birth_date: String(data.get('birth_date') || '').trim() || null,
+        status: 'active',
+        is_active: true,
+      };
+      if (!payload.last_name || !payload.first_name || !payload.matricule) {
+        resultBox.append(createPanel([
+          el('p', { className: 'status status-warn', text: 'Nom, prénom et matricule sont requis.' }),
+        ]));
+        return;
+      }
+
+      const inserted = await client
+        .from('students')
+        .insert(payload)
+        .select('id, school_id, first_name, last_name, matricule')
+        .maybeSingle();
+
+      if (inserted.error) {
+        resultBox.append(createPanel([
+          el('p', { className: 'status status-error', text: `Erreur réelle d’écriture students : ${describeError(inserted.error)}` }),
+        ]));
+        return;
+      }
+      if (!inserted.data?.id) {
+        resultBox.append(createPanel([
+          el('p', { className: 'status status-error', text: 'L’insert n’a retourné aucune ligne. Aucun succès n’est simulé.' }),
+        ]));
+        return;
+      }
+      await reloadCreated(inserted.data.id);
+    });
+
+    body.append(createPanel([form]));
   },
 });
