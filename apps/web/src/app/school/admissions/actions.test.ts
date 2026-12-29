@@ -4,7 +4,9 @@ vi.mock('next/navigation', () => ({
 }));
 vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }));
 vi.mock('@/lib/rbac', () => ({ requireSchoolPermission: vi.fn() }));
+vi.mock('@/lib/module-guard', () => ({ requireSchoolModule: vi.fn() }));
 import { requireSchoolPermission } from '@/lib/rbac';
+import { requireSchoolModule } from '@/lib/module-guard';
 import { updateAdmissionStatus } from './actions';
 
 const school = '550e8400-e29b-41d4-a716-446655440000';
@@ -22,6 +24,7 @@ describe('admission stage concurrency', () => {
     write.update.mockReturnValue(write);
     write.eq.mockReturnValue(write);
     write.select.mockReturnValue(write);
+    vi.mocked(requireSchoolModule).mockResolvedValue({} as Awaited<ReturnType<typeof requireSchoolModule>>);
     vi.mocked(requireSchoolPermission).mockResolvedValue({
       db: { from: vi.fn().mockReturnValueOnce(read).mockReturnValueOnce(write) },
     } as unknown as Awaited<ReturnType<typeof requireSchoolPermission>>);
@@ -34,6 +37,7 @@ describe('admission stage concurrency', () => {
   it('requires the stage read before updating and reports a stale write', async () => {
     write.maybeSingle.mockResolvedValue({ data: null, error: null });
     await expect(updateAdmissionStatus(form())).rejects.toThrow('&error=1');
+    expect(requireSchoolModule).toHaveBeenCalledWith('M02', school);
     expect(write.eq).toHaveBeenCalledWith('stage', 'submitted');
     expect(write.eq).toHaveBeenCalledWith('school_id', school);
     expect(write.eq).toHaveBeenCalledWith('target_academic_year_id', year);

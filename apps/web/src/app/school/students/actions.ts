@@ -1,6 +1,7 @@
 'use server';
 
 import { requireSchoolPermission } from '@/lib/rbac';
+import { requireSchoolModule } from '@/lib/module-guard';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
@@ -33,6 +34,7 @@ const guardianSchema = z.object({
 
 export async function createStudent(formData: FormData) {
   const schoolId = field(formData, 'school_id');
+  await requireSchoolModule('M01', schoolId);
   const { db } = await requireSchoolPermission(schoolId, 'students.write', 'mutation');
 
   const parsed = studentSchema.safeParse({
@@ -70,6 +72,7 @@ export async function createStudent(formData: FormData) {
 
 export async function linkGuardianToStudent(formData: FormData) {
   const schoolId = field(formData, 'school_id');
+  await requireSchoolModule('M01', schoolId);
   const { db } = await requireSchoolPermission(schoolId, 'students.write', 'mutation');
 
   const parsed = guardianSchema.safeParse({
@@ -146,6 +149,7 @@ export async function linkGuardianToStudent(formData: FormData) {
 export async function unlinkGuardianFromStudent(formData: FormData) {
   const schoolId = field(formData, 'school_id');
   const linkId = field(formData, 'link_id');
+  await requireSchoolModule('M01', schoolId);
   const { db } = await requireSchoolPermission(schoolId, 'students.write', 'mutation');
 
   if (!z.string().uuid().safeParse(linkId).success) {

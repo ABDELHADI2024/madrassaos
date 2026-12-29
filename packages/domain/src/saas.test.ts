@@ -260,6 +260,11 @@ describe('Chantier 01 — Correctif CTO 01 (T01–T20)', () => {
     expect(isModuleSubscribed(['M01', 'M02', 'M03'], 'M01')).toBe(true);
     expect(isModuleSubscribed(['M01', 'M02', 'M03'], 'M03')).toBe(true);
     expect(isModuleSubscribed(['M01', 'M02', 'M03'], 'M07')).toBe(false);
+    expect(isModuleSubscribed(['M03'], 'M01')).toBe(false);
+    expect(isModuleSubscribed(['M03'], 'M02')).toBe(false);
+    expect(isModuleSubscribed([], 'M01')).toBe(false);
+    expect(isModuleSubscribed(null, 'M02')).toBe(false);
+    expect(isModuleSubscribed(['m01', 'm02'], 'M01')).toBe(true);
   });
 
   it('T20 — Isolation inter-établissements', () => {

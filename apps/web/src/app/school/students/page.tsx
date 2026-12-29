@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { requireSchoolContext } from '@/lib/school-context';
+import { requireSchoolModule } from '@/lib/module-guard';
 import { getEffectivePermissionsForUser, hasEffectivePermission } from '@/lib/rbac';
+import { sanitizeIlikeTerm } from '@/lib/search-filter';
 import { createStudent, linkGuardianToStudent, unlinkGuardianFromStudent } from './actions';
 import { StudentsExportButton } from './students-export-button';
 
@@ -28,12 +30,26 @@ export default async function StudentsPage({
     );
   }
 
+  await requireSchoolModule('M01', school.id);
+
   const effective = await getEffectivePermissionsForUser(db, school.id, user.id, isPlatformAdmin, isOwner);
+  const canReadStudents = hasEffectivePermission(effective, 'students.read');
   const canWriteStudents = hasEffectivePermission(effective, 'students.write');
+
+  if (!canReadStudents) {
+    return (
+      <main className="mx-auto max-w-5xl p-6">
+        <p className="rounded-lg border border-amber-200 bg-amber-50 p-6 text-sm text-amber-900" role="alert">
+          Accès refusé : permission students.read requise pour consulter les dossiers élèves.
+        </p>
+      </main>
+    );
+  }
 
   const page = Math.max(1, Number(sp.page) || 1);
   const from = (page - 1) * PAGE_SIZE;
   const to = from + PAGE_SIZE - 1;
+  const searchTerm = sanitizeIlikeTerm(sp.q);
 
   let query = db
     .from('students')
@@ -42,9 +58,8 @@ export default async function StudentsPage({
     .order('last_name')
     .range(from, to);
 
-  if (sp.q && sp.q.trim().length >= 2) {
-    const term = sp.q.trim();
-    query = query.or(`last_name.ilike.%${term}%,first_name.ilike.%${term}%,student_number.ilike.%${term}%`);
+  if (searchTerm) {
+    query = query.or(`last_name.ilike.%${searchTerm}%,first_name.ilike.%${searchTerm}%,student_number.ilike.%${searchTerm}%`);
   }
 
   const { data: students, count, error } = await query;

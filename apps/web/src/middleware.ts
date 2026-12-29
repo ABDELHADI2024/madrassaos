@@ -64,7 +64,7 @@ export async function middleware(request: NextRequest) {
       const targetSchool = selectedSchoolId
         ? schools.find((s: { id: string }) => s.id === selectedSchoolId)
         : schools[0];
-      if (targetSchool && !isModuleSubscribed(targetSchool.enabled_modules as string[] | null, requiredModule)) {
+      if (!targetSchool || !isModuleSubscribed(targetSchool.enabled_modules as string[] | null, requiredModule)) {
         return NextResponse.redirect(new URL('/school/dashboard?error=module_not_subscribed', request.url));
       }
     }

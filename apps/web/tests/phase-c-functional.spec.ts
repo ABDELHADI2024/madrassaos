@@ -799,128 +799,49 @@ test.describe('Phase C — Logistique : Infirmerie (LOG-HLT)', () => {
 test.describe('Phase C — Gouvernance : Sécurité (SEC-AUD, SEC-PRV)', () => {
   test.use({ storageState: STORAGE_STATE });
 
-  test('Page /school/governance/security accessible avec 4 onglets', async ({ page }) => {
+  test('Page /school/governance/security sans données fictives', async ({ page }) => {
     if (!isStorageStateAvailable()) {
       test.skip(true, 'Session authentifiée non disponible');
       return;
     }
 
-    const vp = page.viewportSize()!;
     await verifyViewport(page, (page.viewportSize()?.width ?? 0), (page.viewportSize()?.height ?? 0));
 
     await page.goto('/school/governance/security');
     await page.waitForLoadState('networkidle');
 
     await expect(page).toHaveURL(/\/school\/governance\/security/);
-
-    // Vérifier les 4 onglets
-    await expect(page.locator('button:has-text("Alertes sécurité")')).toBeVisible();
-    await expect(page.locator('button:has-text("Politiques rétention")')).toBeVisible();
-    await expect(page.locator('button:has-text("Droits personnes")')).toBeVisible();
-    await expect(page.locator('button:has-text("Accès données sensibles")')).toBeVisible();
-
-    // Vérifier alertes
-    await expect(page.locator('text=Tentatives de connexion échouées')).toBeVisible();
+    await expect(page.locator('text=Sécurité de l’établissement')).toBeVisible();
+    await expect(page.locator('text=Alertes de sécurité — en construction')).toBeVisible();
+    await expect(page.locator('text=Tentatives de connexion échouées')).toHaveCount(0);
 
     await checkNoHorizontalOverflow(page);
     await captureScreenshot(page, 'phase-c-gov', `security-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
-  });
-
-  test('Navigation onglets Sécurité', async ({ page }) => {
-    if (!isStorageStateAvailable()) {
-      test.skip(true, 'Session authentifiée non disponible');
-      return;
-    }
-
-    await page.goto('/school/governance/security');
-    await page.waitForLoadState('networkidle');
-
-    // Onglet Politiques rétention
-    await page.click('button:has-text("Politiques rétention")');
-    await page.waitForTimeout(500);
-    await expect(page.locator('text=Dossiers élèves')).toBeVisible();
-    await expect(page.locator('text=Factures et paiements')).toBeVisible();
-
-    // Onglet Droits personnes
-    await page.click('button:has-text("Droits personnes")');
-    await page.waitForTimeout(500);
-    await expect(page.locator('text=Droit d\'accès')).toBeVisible();
-    await expect(page.locator('text=Droit à l\'effacement')).toBeVisible();
-
-    // Onglet Accès sensibles
-    await page.click('button:has-text("Accès données sensibles")');
-    await page.waitForTimeout(500);
-    await expect(page.locator('text=Journal des accès')).toBeVisible();
-    await expect(page.locator('text=Directeur Études')).toBeVisible();
-
-    await captureScreenshot(page, 'phase-c-gov', `security-tabs-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 });
 
 test.describe('Phase C — Gouvernance : Confidentialité (SEC-PRV)', () => {
   test.use({ storageState: STORAGE_STATE });
 
-  test('Page /school/governance/privacy accessible avec 5 onglets', async ({ page }) => {
+  test('Page /school/governance/privacy sans données fictives', async ({ page }) => {
     if (!isStorageStateAvailable()) {
       test.skip(true, 'Session authentifiée non disponible');
       return;
     }
 
-    const vp = page.viewportSize()!;
     await verifyViewport(page, (page.viewportSize()?.width ?? 0), (page.viewportSize()?.height ?? 0));
 
     await page.goto('/school/governance/privacy');
     await page.waitForLoadState('networkidle');
 
     await expect(page).toHaveURL(/\/school\/governance\/privacy/);
-
-    // Vérifier les 5 onglets
-    await expect(page.locator('button:has-text("Classification")')).toBeVisible();
-    await expect(page.locator('button:has-text("Consentements")')).toBeVisible();
-    await expect(page.locator('button:has-text("Calendrier rétention")')).toBeVisible();
-    await expect(page.locator('button:has-text("Journal suppressions")')).toBeVisible();
-    await expect(page.locator('button:has-text("Droits personnes")')).toBeVisible();
-
-    // Vérifier classification
-    await expect(page.locator('text=Données publiques')).toBeVisible();
-    await expect(page.locator('text=Données restreintes')).toBeVisible();
+    await expect(page.locator('h1:has-text("Confidentialité")')).toBeVisible();
+    await expect(page.locator('text=Modules confidentialité — en construction')).toBeVisible();
+    await expect(page.locator('text=Alami Youssef')).toHaveCount(0);
+    await expect(page.locator('text=PAI asthme')).toHaveCount(0);
 
     await checkNoHorizontalOverflow(page);
     await captureScreenshot(page, 'phase-c-gov', `privacy-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
-  });
-
-  test('Navigation onglets Confidentialité', async ({ page }) => {
-    if (!isStorageStateAvailable()) {
-      test.skip(true, 'Session authentifiée non disponible');
-      return;
-    }
-
-    await page.goto('/school/governance/privacy');
-    await page.waitForLoadState('networkidle');
-
-    // Onglet Consentements
-    await page.click('button:has-text("Consentements")');
-    await page.waitForTimeout(500);
-    await expect(page.locator('text=Alami Youssef')).toBeVisible();
-    await expect(page.locator('text=PAI asthme')).toBeVisible();
-
-    // Onglet Calendrier rétention
-    await page.click('button:has-text("Calendrier rétention")');
-    await page.waitForTimeout(500);
-    await expect(page.locator('text=Dossiers élèves sortis 2021')).toBeVisible();
-
-    // Onglet Journal suppressions
-    await page.click('button:has-text("Journal suppressions")');
-    await page.waitForTimeout(500);
-    await expect(page.locator('text=Dossiers élèves sortis 2020')).toBeVisible();
-
-    // Onglet Droits personnes
-    await page.click('button:has-text("Droits personnes")');
-    await page.waitForTimeout(500);
-    await expect(page.locator('text=Droit d\'accès')).toBeVisible();
-    await expect(page.locator('text=Droit à l\'effacement')).toBeVisible();
-
-    await captureScreenshot(page, 'phase-c-gov', `privacy-tabs-${(page.viewportSize()?.width ?? 0)}x${(page.viewportSize()?.height ?? 0)}`);
   });
 });
 

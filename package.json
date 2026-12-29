@@ -11,6 +11,8 @@
   "scripts": {
     "dev:web": "pnpm --filter @sms-pro/web dev",
     "dev:mobile": "pnpm --filter @sms-pro/mobile start",
+    "setup:local": "node scripts/setup-local.mjs",
+    "check:setup": "node scripts/check-local-setup.mjs",
     "build": "pnpm -r build",
     "build:web": "pnpm --filter @sms-pro/web build",
     "typecheck": "pnpm -r typecheck",
