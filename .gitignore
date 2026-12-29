@@ -71,3 +71,6 @@ temp/
 *.tsbuildinfo
 .vercel
 .env*
+apps/html/config.local.js
+apps/html/demo-passwords.local.env
+apps/html/demo-test-notes.local.md

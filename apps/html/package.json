@@ -1,0 +1,19 @@
+{
+  "name": "@sms-pro/html",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Socle HTML centralisé SMS PRO — pages statiques branchées sur Supabase local",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "seed:demo": "node scripts/seed-demo-local.mjs",
+    "load:schema": "bash scripts/load-local-schema.sh",
+    "test": "node scripts/run-tests.mjs",
+    "test:local": "SMS_HTML_REQUIRE_INTEGRATION=1 node scripts/run-tests.mjs",
+    "typecheck": "node --experimental-strip-types scripts/check-syntax.mjs",
+    "build": "node --experimental-strip-types scripts/check-syntax.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.1"
+  }
+}

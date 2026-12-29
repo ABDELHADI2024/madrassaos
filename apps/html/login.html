@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMS PRO — Connexion locale</title>
+  <link rel="stylesheet" href="./css/app.css" />
+  <script src="./vendor/supabase.js"></script>
+  <script src="./config.local.js" onerror="window.SMS_PRO_CONFIG_MISSING=true"></script>
+</head>
+<body>
+  <div class="login-wrap">
+    <section class="panel login-card">
+      <h1>Connexion SMS PRO</h1>
+      <p class="muted">Authentification réelle via Supabase Auth local. Aucun compte de démonstration n’est embarqué.</p>
+      <div id="status"></div>
+      <form id="login-form" hidden>
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" autocomplete="username" required />
+        <label for="password">Mot de passe</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+        <button class="btn btn-primary" type="submit">Se connecter</button>
+      </form>
+    </section>
+  </div>
+  <script type="module" src="./js/pages/login.js"></script>
+</body>
+</html>
