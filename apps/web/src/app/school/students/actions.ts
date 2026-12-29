@@ -70,6 +70,98 @@ export async function createStudent(formData: FormData) {
   );
 }
 
+const updateStudentSchema = studentSchema.extend({
+  id: z.string().uuid(),
+  address: z.string().max(300).optional().nullable(),
+  medical_notes: z.string().max(2000).optional().nullable(),
+  remarks: z.string().max(2000).optional().nullable(),
+  parent_name: z.string().max(150).optional().nullable(),
+  parent_phone: z.string().max(50).optional().nullable(),
+  parent_email: z.union([z.string().email(), z.literal('')]).optional().nullable(),
+  status: z.enum(['active', 'suspended', 'inactive']).optional().nullable(),
+});
+
+function studentDetailPath(schoolId: string, studentId: string, query: string) {
+  return `/school/students/${encodeURIComponent(studentId)}?school=${encodeURIComponent(schoolId)}${query}`;
+}
+
+export async function updateStudent(formData: FormData) {
+  const schoolId = field(formData, 'school_id');
+  const studentId = field(formData, 'id');
+  await requireSchoolModule('M01', schoolId);
+  const { db } = await requireSchoolPermission(schoolId, 'students.write', 'mutation');
+
+  const parsed = updateStudentSchema.safeParse({
+    id: studentId,
+    school_id: schoolId,
+    first_name: field(formData, 'first_name'),
+    last_name: field(formData, 'last_name'),
+    student_number: field(formData, 'student_number') || null,
+    birth_date: field(formData, 'birth_date') || null,
+    gender: field(formData, 'gender') || null,
+    address: field(formData, 'address') || null,
+    medical_notes: field(formData, 'medical_notes') || null,
+    remarks: field(formData, 'remarks') || null,
+    parent_name: field(formData, 'parent_name') || null,
+    parent_phone: field(formData, 'parent_phone') || null,
+    parent_email: field(formData, 'parent_email') || null,
+    status: field(formData, 'status') || null,
+  });
+
+  if (!parsed.success) {
+    redirect(
+      studentDetailPath(
+        schoolId,
+        studentId || 'invalid',
+        `&error=${encodeURIComponent(parsed.error.errors.map((e) => e.message).join(', '))}`
+      )
+    );
+  }
+
+  const { data: existing } = await db
+    .from('students')
+    .select('id, matricule, student_number')
+    .eq('id', parsed.data.id)
+    .eq('school_id', schoolId)
+    .maybeSingle();
+
+  if (!existing) {
+    redirect(studentDetailPath(schoolId, parsed.data.id, '&error=STUDENT_NOT_FOUND'));
+  }
+
+  const nextNumber = parsed.data.student_number || existing.student_number || existing.matricule;
+  const payload = {
+    first_name: parsed.data.first_name,
+    last_name: parsed.data.last_name,
+    student_number: nextNumber,
+    matricule: nextNumber,
+    birth_date: parsed.data.birth_date || null,
+    gender: parsed.data.gender || null,
+    address: parsed.data.address || null,
+    medical_notes: parsed.data.medical_notes || null,
+    remarks: parsed.data.remarks || null,
+    parent_name: parsed.data.parent_name || null,
+    parent_phone: parsed.data.parent_phone || null,
+    parent_email: parsed.data.parent_email || null,
+    status: parsed.data.status || 'active',
+    updated_at: new Date().toISOString(),
+  };
+
+  const { data: updated, error } = await db
+    .from('students')
+    .update(payload)
+    .eq('id', parsed.data.id)
+    .eq('school_id', schoolId)
+    .select('id')
+    .maybeSingle();
+
+  revalidatePath('/school/students');
+  revalidatePath(`/school/students/${parsed.data.id}`);
+  redirect(
+    studentDetailPath(schoolId, parsed.data.id, error || !updated ? '&error=update_failed' : '&saved=1')
+  );
+}
+
 export async function linkGuardianToStudent(formData: FormData) {
   const schoolId = field(formData, 'school_id');
   await requireSchoolModule('M01', schoolId);
