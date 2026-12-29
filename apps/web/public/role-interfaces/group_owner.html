@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espace Groupe · Propriétaire du groupe | SMS PRO</title>
+  <style>
+    :root{--page:#f4f7fc;--navy:#07091b;--primary:#4f46e5;--turquoise:#20d6c2;--card:#fff;--muted:#64748b;--line:#e2e8f0;--ok:#059669;--warn:#d97706;--shadow:0 8px 24px rgba(7,9,27,.06)}
+    *{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--navy);font:14px Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.layout{min-height:100vh;display:grid;grid-template-columns:260px 1fr}.sidebar{background:var(--card);border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:20px}.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 18px;border-bottom:1px solid var(--line)}.brandmark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--primary),#312e81);color:white;display:grid;place-items:center;font-weight:800}.brand strong{font-size:16px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.nav-label{padding:0 10px;color:#94a3b8;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#475569;text-align:left;padding:11px 12px;border-radius:10px}.nav button:hover,.nav button.active{background:#eef2ff;color:#3730a3}.nav button.active{font-weight:700}.user{margin-top:auto;border-top:1px solid var(--line);padding:16px 8px 0;display:flex;gap:10px;align-items:center}.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#e0e7ff;color:#3730a3;font-weight:800}.user small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.main{min-width:0;padding:28px clamp(18px,3vw,42px)}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}.crumb{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--primary)}h1{font-size:clamp(23px,3vw,30px);margin:7px 0}p{margin:0;color:var(--muted);line-height:1.55}.role{display:inline-flex;align-items:center;gap:7px;background:white;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700}.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}.callout{padding:13px 15px;border:1px solid #c7d2fe;background:#eef2ff;border-radius:12px;color:#3730a3;font-size:12px;margin:18px 0 20px}.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0}.kpi-label{color:var(--muted);font-size:12px}.kpi-value{font-size:25px;font-weight:800;margin-top:9px}.kpi-note{font-size:11px;color:#94a3b8;margin-top:7px}.cols{grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);align-items:start}.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}.card h2{font-size:15px;margin:0}.card-head p{font-size:11px;margin-top:5px}.btn{border:0;background:var(--primary);color:white;border-radius:9px;padding:9px 12px;font-size:12px;font-weight:700}.btn:hover{filter:brightness(.94)}.btn.secondary{background:#eef2ff;color:#3730a3}.btn.line{background:white;color:#334155;border:1px solid var(--line)}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:650px}th{text-align:left;color:#94a3b8;text-transform:uppercase;font-size:10px;letter-spacing:.08em;border-bottom:1px solid var(--line);padding:11px 8px}td{padding:13px 8px;border-bottom:1px solid #f1f5f9;font-size:12px}td strong{font-size:12px}.sub{display:block;color:#94a3b8;font-size:10px;margin-top:4px}.badge{display:inline-flex;border-radius:999px;background:#ecfdf5;color:#047857;padding:4px 8px;font-size:10px;font-weight:700}.domain-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.domain{display:block;width:100%;text-align:left;background:white;border:1px solid var(--line);border-radius:12px;padding:14px;transition:.15s}.domain:hover{border-color:#a5b4fc;background:#fafaff;transform:translateY(-1px)}.domain b{display:block;margin-bottom:5px}.domain span{display:block;color:var(--muted);font-size:11px}.stack{display:grid;gap:10px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:10px;background:#f8fafc;padding:11px;font-size:12px}.row small{display:block;color:var(--muted);margin-top:4px}.danger{color:#b91c1c;background:transparent;border:0;font-size:11px;font-weight:700}.form{display:flex;gap:8px;margin-top:14px}.form input,.form select{min-width:0;width:100%;border:1px solid var(--line);border-radius:9px;padding:9px;background:white;font-size:12px}.events{display:grid;gap:12px;font-size:12px}.events small{display:block;color:#94a3b8;margin-top:3px}.panel{display:none;margin-top:16px}.panel.open{display:block}.panel h2{margin:7px 0}.panel-route{color:var(--primary);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em}.panel-box{margin-top:16px;background:#f8fafc;padding:14px;border-radius:10px;color:#475569;line-height:1.6;font-size:12px}.footer{padding:22px;text-align:center;color:#94a3b8;font-size:10px}
+    @media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}}
+    @media(max-width:680px){.layout{grid-template-columns:1fr}.sidebar{padding:12px;gap:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding-bottom:10px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-label{margin-top:4px}.user{display:none}.main{padding:20px 14px}.top{align-items:flex-start}.role{font-size:10px}.kpis{gap:9px}.card{padding:14px}.kpi-value{font-size:20px}.domain-grid{grid-template-columns:1fr}.form{flex-wrap:wrap}}
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><div class="brandmark">S</div><div><strong>SMS PRO</strong><small>Espace Groupe · GRP-EXC</small></div></div>
+    <div class="nav-label">Navigation groupe</div>
+    <nav class="nav" aria-label="Navigation de l’espace groupe">
+      <button class="active" onclick="showHome()">Vue d’ensemble</button>
+      <button onclick="openDomain('admissions')">Admissions</button>
+      <button onclick="openDomain('communication')">Communication</button>
+      <button onclick="openDomain('finance')">Finance scolaire</button>
+      <button onclick="openDomain('hr')">Ressources humaines</button>
+      <button onclick="openDomain('pedagogy')">Pédagogie</button>
+      <button onclick="openDomain('policies')">Politiques communes</button>
+      <button onclick="document.getElementById('members').scrollIntoView({behavior:'smooth'})">Mandats et membres</button>
+      <button onclick="document.getElementById('audit').scrollIntoView({behavior:'smooth'})">Audit du groupe</button>
+    </nav>
+    <div class="user"><div class="avatar">PG</div><div><strong>Propriétaire du groupe</strong><small>Rôle : group_owner</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="top"><div><div class="crumb">Espace Groupe · /group</div><h1>Gouvernance de Groupe Scolaire</h1><p>Vue consolidée des établissements rattachés au groupe autorisé.</p></div><span class="role"><i class="dot"></i> group_owner</span></header>
+    <div class="callout"><b>Périmètre d’accès.</b> Le rôle agit dans son groupe. Il n’ouvre pas INT1 Super Admin et ne donne aucun accès aux autres groupes. Les montants affichés sont des indicateurs scolaires, distincts de la facturation SaaS.</div>
+    <section id="home">
+      <div class="grid kpis">
+        <article class="card"><div class="kpi-label">Établissements rattachés</div><div class="kpi-value">2</div><div class="kpi-note">Groupe Excellence · démonstration</div></article>
+        <article class="card"><div class="kpi-label">Effectif total élèves</div><div class="kpi-value">2 220</div><div class="kpi-note">Consolidé dans le groupe</div></article>
+        <article class="card"><div class="kpi-label">Assiduité consolidée</div><div class="kpi-value">94,6 %</div><div class="kpi-note">Établissements autorisés</div></article>
+        <article class="card"><div class="kpi-label">Recouvrement scolaire</div><div class="kpi-value">1,93 M MAD</div><div class="kpi-note">Exemple · hors facture SaaS</div></article>
+      </div>
+      <div class="grid cols">
+        <article class="card">
+          <div class="card-head"><div><h2>Établissements du groupe</h2><p>Données consolidées; pas de détail personnel des écoles.</p></div><button class="btn line" onclick="downloadIndicators()">Exporter CSV</button></div>
+          <div class="table-wrap"><table><thead><tr><th>Établissement</th><th>État</th><th>Élèves</th><th>Assiduité</th><th>Facturé scolaire</th><th>Encaissé scolaire</th></tr></thead><tbody>
+            <tr><td><strong>Lycée Excellence Casablanca</strong><span class="sub">Casablanca · EXC-01</span></td><td><span class="badge">Actif</span></td><td>1 240</td><td>94,2 %</td><td>1 240 000 MAD</td><td>1 080 000 MAD</td></tr>
+            <tr><td><strong>Collège des Sciences</strong><span class="sub">Rabat · EXC-02</span></td><td><span class="badge">Actif</span></td><td>980</td><td>95,1 %</td><td>920 000 MAD</td><td>850 000 MAD</td></tr>
+          </tbody></table></div>
+        </article>
+        <article class="card">
+          <div class="card-head"><div><h2>Rattachements consentis</h2><p>Consentement du propriétaire requis.</p></div></div>
+          <div class="row"><div><b>École Atlas</b><small>Consentement propriétaire en attente</small></div><span style="color:var(--warn);font-size:10px;font-weight:700">En attente</span></div>
+          <button class="btn secondary" style="margin-top:12px" onclick="toast('Démonstration : le propriétaire de l’école doit consentir.')">Voir le circuit</button>
+        </article>
+      </div>
+      <div class="grid cols" style="margin-top:16px">
+        <article class="card" id="members">
+          <div class="card-head"><div><h2>Mandats du groupe</h2><p>Responsabilités fonctionnelles attribuées aux autres rôles Groupe.</p></div></div>
+          <div class="stack" id="mandates"></div>
+          <div class="form"><select id="mandate-role" aria-label="Rôle à attribuer"><option value="group_director">Directeur du groupe</option><option value="group_pedagogy">Responsable pédagogique</option><option value="group_finance">Responsable financier</option><option value="group_administration">Responsable administratif</option><option value="group_auditor">Auditeur</option><option value="group_secretary">Secrétaire</option></select><input id="mandate-user" placeholder="Compte utilisateur" aria-label="Compte utilisateur"><button class="btn" onclick="addMandate()">Attribuer</button></div>
+          <p style="font-size:10px;margin-top:9px">Pas d’auto-attribution ni d’attribution du rôle group_owner depuis cet écran.</p>
+        </article>
+        <article class="card">
+          <div class="card-head"><div><h2>Rubriques autorisées</h2><p>Accès selon le périmètre du groupe.</p></div></div>
+          <div class="grid domain-grid">
+            <button class="domain" onclick="openDomain('admissions')"><b>Admissions</b><span>Ouvrir /group/admissions →</span></button>
+            <button class="domain" onclick="openDomain('communication')"><b>Communication</b><span>Ouvrir /group/communication →</span></button>
+            <button class="domain" onclick="openDomain('finance')"><b>Finance scolaire</b><span>Ouvrir /group/finance →</span></button>
+            <button class="domain" onclick="openDomain('hr')"><b>Ressources humaines</b><span>Ouvrir /group/hr →</span></button>
+            <button class="domain" onclick="openDomain('pedagogy')"><b>Pédagogie</b><span>Ouvrir /group/pedagogy →</span></button>
+            <button class="domain" onclick="openDomain('policies')"><b>Politiques communes</b><span>Ouvrir /group/policies →</span></button>
+          </div>
+        </article>
+      </div>
+      <article class="card" id="audit" style="margin-top:16px"><div class="card-head"><div><h2>Audit du groupe</h2><p>Événements illustratifs; le journal réel est contrôlé côté serveur.</p></div><button class="btn line" onclick="downloadAudit()">Exporter CSV</button></div><div class="events"><div><b>Mandat groupe attribué</b><small>Gouvernance · aujourd’hui · exemple</small></div><div><b>Demande de rattachement</b><small>École Atlas · en attente · exemple</small></div><div><b>Indicateurs consolidés consultés</b><small>Groupe Excellence · hier · exemple</small></div></div></article>
+    </section>
+    <section class="card panel" id="domain-panel"><button class="btn line" onclick="showHome()">← Retour à la vue d’ensemble</button><div class="panel-route" id="domain-route"></div><h2 id="domain-title"></h2><p id="domain-description"></p><div class="panel-box">Maquette de démonstration : cette rubrique n’est pas connectée à Supabase. Les permissions réelles doivent rester vérifiées côté serveur selon le rôle et le groupe actif.</div></section>
+    <div class="footer">SMS PRO · group_owner · Interface de démonstration basée sur SMS-ARCH-027 · Données fictives</div>
+  </main>
+</div>
+<div id="toast" role="status" style="position:fixed;right:18px;bottom:18px;display:none;background:var(--navy);color:#fff;padding:12px 15px;border-radius:10px;box-shadow:var(--shadow);font-size:12px"></div>
+<script>
+  const domains={admissions:['Admissions','/group/admissions','Consulter les indicateurs et dossiers d’admission du groupe.'],communication:['Communication','/group/communication','Préparer et publier les communications autorisées du groupe.'],finance:['Finance scolaire','/group/finance','Consulter les indicateurs financiers scolaires consolidés. La facturation SaaS reste dans INT1.'],hr:['Ressources humaines','/group/hr','Consulter les indicateurs RH autorisés des établissements rattachés.'],pedagogy:['Pédagogie','/group/pedagogy','Consulter les indicateurs pédagogiques et partager les politiques permises.'],policies:['Politiques communes','/group/policies','Gérer les politiques communes dans le périmètre du groupe.']};
+  let mandates=[{role:'Responsable financier',name:'Youssef Amrani'},{role:'Responsable pédagogique',name:'Samira Idrissi'}];
+  function renderMandates(){document.getElementById('mandates').innerHTML=mandates.map(m=>'<div class="row"><div><b>'+escapeHtml(m.name)+'</b><small>'+escapeHtml(m.role)+'</small></div><button class="danger" onclick="removeMandate(\''+escapeHtml(m.role)+'\')">Retirer</button></div>').join('')||'<p>Aucun mandat attribué dans la démonstration.</p>'}
+  function addMandate(){const role=document.getElementById('mandate-role').selectedOptions[0].text,user=document.getElementById('mandate-user').value.trim();if(!user){toast('Saisissez le compte utilisateur.');return}if(mandates.some(m=>m.role===role)){toast('Ce mandat est déjà présent dans la démonstration.');return}mandates.push({role,name:user});document.getElementById('mandate-user').value='';renderMandates();toast('Mandat ajouté à la démonstration.')}
+  function removeMandate(role){mandates=mandates.filter(m=>m.role!==role);renderMandates()}
+  function openDomain(key,changeHash=true){const item=domains[key];if(!item)return;document.getElementById('home').style.display='none';const panel=document.getElementById('domain-panel');panel.classList.add('open');document.getElementById('domain-route').textContent=item[1];document.getElementById('domain-title').textContent=item[0];document.getElementById('domain-description').textContent=item[2];if(changeHash)history.replaceState(null,'','#'+item[1])}
+  function showHome(){document.getElementById('domain-panel').classList.remove('open');document.getElementById('home').style.display='block';history.replaceState(null,'','#/group')}
+  function downloadIndicators(){download('group-indicators-demo.csv','school,students,attendance,school_collected\\nLycée Excellence Casablanca,1240,94.2%,1080000\\nCollège des Sciences,980,95.1%,850000')}
+  function downloadAudit(){download('group-audit-demo.csv','event,scope,status\\nGroup mandate assigned,Governance,Example\\nSchool attachment request,École Atlas,Pending')}
+  function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();URL.revokeObjectURL(a.href)}
+  function escapeHtml(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  let toastTimer;function toast(message){const el=document.getElementById('toast');el.textContent=message;el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',2400)}
+  renderMandates();if(location.hash.startsWith('#/group/'))openDomain(location.hash.split('/')[2],false);else history.replaceState(null,'','#/group');
+</script>
+</body>
+</html>
