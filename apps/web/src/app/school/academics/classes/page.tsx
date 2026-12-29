@@ -1,4 +1,6 @@
+import Link from 'next/link';
 import { requireSchoolContext } from '@/lib/school-context';
+import { requireSchoolModule } from '@/lib/module-guard';
 import { createClass, updateClassCapacity } from './actions';
 import { getEffectivePermissionsForUser, hasEffectivePermission } from '@/lib/rbac';
 
@@ -16,6 +18,8 @@ export default async function ClassesPage({
     'read'
   );
   if (!school) return <p className="p-6">Aucun établissement accessible.</p>;
+
+  await requireSchoolModule('M03', school.id);
 
   if (!activeYear) {
     return (
@@ -127,7 +131,14 @@ export default async function ClassesPage({
               const enrolled = countByClass.get(c.id) ?? 0;
               return (
                 <tr key={c.id}>
-                  <td className="px-4 py-3 font-semibold text-[#10243A]">{c.name}</td>
+                  <td className="px-4 py-3">
+                    <Link
+                      href={'/school/academics/classes/' + c.id + '?school=' + encodeURIComponent(school.id)}
+                      className="font-semibold text-[#087F78] underline-offset-2 hover:underline"
+                    >
+                      {c.name}
+                    </Link>
+                  </td>
                   <td className="px-4 py-3">{c.level_name ?? c.level}</td>
                   <td className="px-4 py-3">
                     <span className={enrolled >= cap ? 'font-semibold text-amber-700' : ''}>
