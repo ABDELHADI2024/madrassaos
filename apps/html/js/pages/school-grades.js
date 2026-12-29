@@ -259,5 +259,60 @@ bootProtectedPage({
     });
 
     body.append(createPanel([form]));
+
+    const publishForm = el('form', { className: 'form-grid', id: 'grade-publish-form' }, [
+      el('h2', { text: 'Publier une évaluation' }),
+      el('p', { className: 'muted', text: 'Mise à jour réelle de evaluations.status vers published. La famille ne lit grade_entries que si l’évaluation est published ou locked. Un refus RLS est affiché tel quel.' }),
+      el('label', { for: 'publish_evaluation_id', text: 'Évaluation à publier' }),
+      el('select', { id: 'publish_evaluation_id', name: 'evaluation_id', required: 'required' }, evaluationRows.map((row) =>
+        el('option', { value: row.id, text: `${row.title} · ${row.status || 'statut non lu'}` }),
+      )),
+      el('button', { className: 'btn btn-primary', type: 'submit', text: 'Publier l’évaluation' }),
+    ]);
+    publishForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      resultBox.replaceChildren();
+      const evaluationId = String(new FormData(publishForm).get('evaluation_id') || '');
+      if (!evaluationId) {
+        resultBox.append(createPanel([
+          el('p', { className: 'status status-warn', text: 'Une évaluation lue est requise. Aucun identifiant n’est inventé.' }),
+        ]));
+        return;
+      }
+      const updated = await client
+        .from('evaluations')
+        .update({ status: 'published' })
+        .eq('id', evaluationId)
+        .eq('school_id', schoolId)
+        .select('id, title, status')
+        .maybeSingle();
+      if (updated.error) {
+        resultBox.append(createPanel([
+          el('p', { className: 'status status-error', id: 'grade-publish-error', text: `Erreur réelle de publication evaluations : ${describeError(updated.error)}` }),
+        ]));
+        return;
+      }
+      const reread = await client
+        .from('evaluations')
+        .select('id, title, status')
+        .eq('id', evaluationId)
+        .maybeSingle();
+      if (reread.error || !reread.data || reread.data.status !== 'published') {
+        resultBox.append(createPanel([
+          el('p', {
+            className: 'status status-error',
+            id: 'grade-publish-error',
+            text: reread.error
+              ? `Relecture evaluations refusée : ${describeError(reread.error)}`
+              : `La relecture n’a pas confirmé published. Statut relu : ${reread.data?.status || 'aucune ligne'}. Aucun succès n’est simulé.`,
+          }),
+        ]));
+        return;
+      }
+      resultBox.append(createPanel([
+        el('p', { className: 'status status-ok', id: 'grade-publish-banner', text: `Évaluation relue en base : ${reread.data.title} · ${reread.data.status} · id ${reread.data.id}` }),
+      ]));
+    });
+    body.append(createPanel([publishForm]));
   },
 });

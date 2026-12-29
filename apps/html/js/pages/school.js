@@ -5,6 +5,43 @@ import { pickSchoolId } from '../scope.js';
 import { canOpenSchoolCircuitsHub, schoolTitleForSnapshot } from '../role-spaces.js';
 import { createPanel, el, renderAppShell } from '../layout.js';
 
+function decodeBase32(secret) {
+  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+  const cleaned = String(secret || '').toUpperCase().replace(/=+$/g, '');
+  let bits = '';
+  for (const char of cleaned) {
+    const value = alphabet.indexOf(char);
+    if (value < 0) continue;
+    bits += value.toString(2).padStart(5, '0');
+  }
+  const bytes = [];
+  for (let i = 0; i + 8 <= bits.length; i += 8) {
+    bytes.push(Number.parseInt(bits.slice(i, i + 8), 2));
+  }
+  return new Uint8Array(bytes);
+}
+
+async function totpFromSecret(secret) {
+  const key = await crypto.subtle.importKey(
+    'raw',
+    decodeBase32(secret),
+    { name: 'HMAC', hash: 'SHA-1' },
+    false,
+    ['sign'],
+  );
+  const epoch = Math.floor(Date.now() / 1000 / 30);
+  const buffer = new ArrayBuffer(8);
+  const view = new DataView(buffer);
+  view.setUint32(4, epoch);
+  const hmac = new Uint8Array(await crypto.subtle.sign('HMAC', key, buffer));
+  const offset = hmac[hmac.length - 1] & 0x0f;
+  const binary = ((hmac[offset] & 0x7f) << 24)
+    | ((hmac[offset + 1] & 0xff) << 16)
+    | ((hmac[offset + 2] & 0xff) << 8)
+    | (hmac[offset + 3] & 0xff);
+  return String(binary % 1_000_000).padStart(6, '0');
+}
+
 function membershipPanel(view) {
   const memberships = view.snapshot.schoolMemberships || [];
   const body = [];
@@ -53,9 +90,73 @@ bootProtectedPage({
         ...(canOpenSchoolCircuitsHub(view.snapshot)
           ? [el('span', { text: ' · ' }), el('a', { href: './school-circuits.html', text: 'Ouvrir les circuits métier' })]
           : []),
+        el('span', { text: ' · ' }),
+        el('a', { href: './school-tasks.html', text: 'Ouvrir les tâches' }),
       ]),
     ]));
     body.append(membershipPanel(view));
+
+    const mfaBox = el('div', { className: 'stack', id: 'school-mfa-result' });
+    const mfaBtn = el('button', {
+      className: 'btn btn-primary',
+      type: 'button',
+      id: 'school-mfa-probe',
+      text: 'Tenter la MFA AAL2',
+    });
+    mfaBtn.addEventListener('click', async () => {
+      mfaBox.replaceChildren();
+      const assurance = await client.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (assurance.error) {
+        mfaBox.append(createPanel([
+          el('p', { className: 'status status-error', id: 'school-mfa-error', text: `Erreur réelle MFA : ${describeError(assurance.error)}` }),
+        ]));
+        return;
+      }
+      const enrolled = await client.auth.mfa.enroll({ factorType: 'totp', friendlyName: `html-local-${Date.now()}` });
+      if (enrolled.error) {
+        mfaBox.append(createPanel([
+          el('p', { className: 'status status-error', id: 'school-mfa-error', text: `Erreur réelle d’enrôlement MFA : ${describeError(enrolled.error)} · AAL actuel ${assurance.data?.currentLevel || 'inconnu'}` }),
+        ]));
+        return;
+      }
+      const secret = enrolled.data?.totp?.secret;
+      const factorId = enrolled.data?.id;
+      if (!secret || !factorId) {
+        mfaBox.append(createPanel([
+          el('p', { className: 'status status-warn', id: 'school-mfa-error', text: 'Enrôlement MFA sans secret relu. AAL2 n’est pas déclaré. Aucun succès n’est simulé.' }),
+        ]));
+        return;
+      }
+      const challenge = await client.auth.mfa.challenge({ factorId });
+      if (challenge.error) {
+        mfaBox.append(createPanel([
+          el('p', { className: 'status status-error', id: 'school-mfa-error', text: `Erreur réelle de challenge MFA : ${describeError(challenge.error)}` }),
+        ]));
+        return;
+      }
+      const code = await totpFromSecret(secret);
+      const verified = await client.auth.mfa.verify({ factorId, challengeId: challenge.data.id, code });
+      if (verified.error) {
+        mfaBox.append(createPanel([
+          el('p', { className: 'status status-error', id: 'school-mfa-error', text: `Erreur réelle de vérification MFA : ${describeError(verified.error)}` }),
+        ]));
+        return;
+      }
+      const after = await client.auth.mfa.getAuthenticatorAssuranceLevel();
+      mfaBox.append(createPanel([
+        el('p', {
+          className: after.data?.currentLevel === 'aal2' ? 'status status-ok' : 'status status-warn',
+          id: 'school-mfa-banner',
+          text: `MFA relue : AAL ${after.data?.currentLevel || 'inconnu'} · facteur ${factorId}. ${after.data?.currentLevel === 'aal2' ? 'AAL2 atteint.' : 'AAL2 non atteint. Aucun succès n’est simulé.'}`,
+        }),
+      ]));
+    });
+    body.append(createPanel([
+      el('h2', { text: 'MFA AAL2' }),
+      el('p', { className: 'muted', text: 'Tentative réelle d’enrôlement TOTP local. Un refus Auth est affiché tel quel. La RLS n’est pas affaiblie.' }),
+      mfaBtn,
+    ]));
+    body.append(mfaBox);
 
     if (!canListSchoolStudents(view.snapshot)) {
       body.append(createPanel([

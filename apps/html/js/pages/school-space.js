@@ -26,6 +26,7 @@ import {
   rereadSchoolRow,
 } from '../live-table.js';
 import { loadSchoolInvoices, loadSchoolPayments } from '../school-finance.js';
+import { formatGradeDisplay } from '../c05.js';
 
 function simpleTable(headers, rows, cells) {
   return el('table', {}, [
@@ -1099,9 +1100,9 @@ export async function renderFamilyFinance(body, client, schoolId, studentIds) {
       el('p', { text: `${rows.length} facture(s) lue(s) depuis school_invoices.` }),
       rows.length
         ? simpleTable(
-          ['Numéro', 'Statut', 'Total', 'Payé', 'Élève'],
+          ['Numéro', 'Statut', 'Total', 'Payé', 'Élève', 'Id'],
           rows,
-          (row) => [row.invoice_number, row.status, row.total_cents, row.paid_cents, row.student_id],
+          (row) => [row.invoice_number, row.status, row.total_cents, row.paid_cents, row.student_id, row.id],
         )
         : el('p', { className: 'status status-info', text: 'La requête a réussi et n’a retourné aucune facture visible pour cette session.' }),
     ]));
@@ -1180,4 +1181,153 @@ export async function renderFamilyFinance(body, client, schoolId, studentIds) {
     probe,
   ]));
   body.append(denyBox);
+
+  const rereadBox = el('div', { className: 'stack' });
+  const rereadForm = el('form', { className: 'form-grid', id: 'family-invoice-reread-form' }, [
+    el('h3', { text: 'Relire une facture par identifiant' }),
+    el('p', { className: 'muted', text: 'Lecture school_invoices par id. La RLS décide. Aucune ligne n’est inventée.' }),
+    el('label', { for: 'family_invoice_id', text: 'Identifiant de facture' }),
+    el('input', { id: 'family_invoice_id', name: 'invoice_id', type: 'text', required: 'required' }),
+    el('button', { className: 'btn btn-primary', type: 'submit', text: 'Relire la facture' }),
+  ]);
+  rereadForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    rereadBox.replaceChildren();
+    const invoiceId = String(new FormData(rereadForm).get('invoice_id') || '').trim();
+    if (!invoiceId) {
+      rereadBox.append(createPanel([
+        el('p', { className: 'status status-warn', text: 'Un identifiant de facture relu est requis. Aucun identifiant n’est inventé.' }),
+      ]));
+      return;
+    }
+    const reread = await client
+      .from('school_invoices')
+      .select('id, invoice_number, status, total_cents, paid_cents, student_id')
+      .eq('id', invoiceId)
+      .maybeSingle();
+    if (reread.error) {
+      rereadBox.append(createPanel([
+        el('p', { className: 'status status-error', id: 'family-invoice-reread-error', text: `Erreur réelle de lecture school_invoices : ${describeError(reread.error)}` }),
+      ]));
+      return;
+    }
+    if (!reread.data?.id) {
+      rereadBox.append(createPanel([
+        el('p', { className: 'status status-warn', id: 'family-invoice-reread-empty', text: `Aucune facture visible pour l’identifiant ${invoiceId}. La RLS a filtré la ligne ou elle n’existe pas pour cette session.` }),
+      ]));
+      return;
+    }
+    rereadBox.append(createPanel([
+      el('p', { className: 'status status-ok', id: 'family-invoice-reread-banner', text: `Facture relue en base : ${reread.data.invoice_number} · ${reread.data.status} · élève ${reread.data.student_id} · id ${reread.data.id}` }),
+    ]));
+  });
+  body.append(createPanel([rereadForm]));
+  body.append(rereadBox);
+}
+
+export async function renderFamilyBulletins(body, client, schoolId, studentIds) {
+  if (!schoolId) {
+    body.append(createPanel([
+      el('p', { className: 'status status-warn', text: 'Aucun établissement lu. report_card_snapshots n’est pas interrogée.' }),
+    ]));
+    return;
+  }
+
+  const snapshots = await client
+    .from('report_card_snapshots')
+    .select('id, student_id, term, version, general_average, is_published_to_family, payload')
+    .eq('school_id', schoolId)
+    .order('created_at', { ascending: false });
+  if (snapshots.error && isMissingTableError(snapshots.error)) {
+    body.append(createPanel([
+      el('p', { className: 'status status-warn', text: missingTableLabel('report_card_snapshots') }),
+    ]));
+  } else if (snapshots.error) {
+    body.append(createPanel([
+      el('p', { className: 'status status-error', id: 'family-bulletin-error', text: `Erreur réelle de lecture report_card_snapshots : ${describeError(snapshots.error)}` }),
+    ]));
+  } else {
+    const rows = (snapshots.data ?? []).filter((row) => !studentIds?.length || studentIds.includes(row.student_id));
+    const published = rows.filter((row) => row.is_published_to_family === true);
+    body.append(createPanel([
+      el('h2', { text: 'Clichés de bulletin visibles' }),
+      el('p', { className: 'muted', text: 'Lecture report_card_snapshots. La RLS filtre les lignes. Aucun bulletin certifié. 0 numérique reste distinct d’absent et de dispensé.' }),
+      el('p', { text: `${rows.length} cliché(s) lu(s) depuis report_card_snapshots, dont ${published.length} publié(s) famille.` }),
+      published.length
+        ? simpleTable(
+          ['Période', 'Version', 'Moyenne', 'Publié famille', 'Élève', 'Id'],
+          published,
+          (row) => [row.term, row.version, row.general_average, row.is_published_to_family ? 'oui' : 'non', row.student_id, row.id],
+        )
+        : el('p', { className: 'status status-info', id: 'family-bulletin-empty', text: rows.length ? 'Des clichés ont été lus, aucun n’est publié à la famille pour cette session.' : 'La requête a réussi et n’a retourné aucun cliché visible pour cette session.' }),
+      published[0]
+        ? el('p', { className: 'status status-ok', id: 'family-bulletin-banner', text: `Cliché relu en base : période ${published[0].term} · version ${published[0].version} · moyenne ${published[0].general_average} · publié famille oui · id ${published[0].id}. Aucun bulletin certifié.` })
+        : null,
+    ]));
+
+    const pdfBox = el('div', { className: 'stack', id: 'family-bulletin-pdf-result' });
+    const pdfBtn = el('button', {
+      className: 'btn btn-primary',
+      type: 'button',
+      id: 'family-bulletin-pdf-probe',
+      text: 'Tenter le PDF du cliché relu',
+    });
+    pdfBtn.addEventListener('click', async () => {
+      pdfBox.replaceChildren();
+      const snap = published[0];
+      if (!snap?.id) {
+        pdfBox.append(createPanel([
+          el('p', { className: 'status status-warn', id: 'family-bulletin-pdf-unattempted', text: 'PDF non tenté : aucun cliché publié famille relu.' }),
+        ]));
+        return;
+      }
+      const payload = snap.payload && typeof snap.payload === 'object' ? snap.payload : {};
+      const path = payload.pdf_path || payload.storage_path || payload.pdfPath || null;
+      if (!path) {
+        pdfBox.append(createPanel([
+          el('p', { className: 'status status-warn', id: 'family-bulletin-pdf-unattempted', text: `PDF non tenté : le cliché relu ${snap.id} ne contient aucun chemin PDF. Aucun PDF n’est inventé.` }),
+        ]));
+        return;
+      }
+      const downloaded = await client.storage.from('school-documents').download(path);
+      if (downloaded.error) {
+        pdfBox.append(createPanel([
+          el('p', { className: 'status status-error', text: `Erreur réelle de lecture PDF : ${describeError(downloaded.error)}` }),
+        ]));
+        return;
+      }
+      pdfBox.append(createPanel([
+        el('p', { className: 'status status-ok', text: `PDF relu depuis le stockage pour le cliché ${snap.id}.` }),
+      ]));
+    });
+    body.append(createPanel([
+      el('p', { className: 'muted', text: 'Le PDF n’est tenté que si le cliché relu contient un chemin réel. Aucun fichier n’est généré côté navigateur.' }),
+      pdfBtn,
+    ]));
+    body.append(pdfBox);
+  }
+
+  const grades = await client
+    .from('grade_entries')
+    .select('id, student_id, evaluation_id, special_status, score')
+    .eq('school_id', schoolId);
+  if (grades.error) {
+    body.append(createPanel([
+      el('p', { className: 'status status-error', id: 'family-c05-error', text: `Erreur réelle de lecture grade_entries : ${describeError(grades.error)}` }),
+    ]));
+    return;
+  }
+  const gradeRows = (grades.data ?? []).filter((row) => !studentIds?.length || studentIds.includes(row.student_id));
+  body.append(createPanel([
+    el('h2', { text: 'Notes visibles C05' }),
+    el('p', { className: 'muted', text: '0 numérique, absent et dispensé restent distincts. Aucune note n’est inventée.' }),
+    el('p', { text: `${gradeRows.length} note(s) lue(s) depuis grade_entries.` }),
+    gradeRows.length
+      ? simpleTable(
+        ['Statut', 'Affichage', 'Élève', 'Id'],
+        gradeRows,
+        (row) => [row.special_status, formatGradeDisplay(row), row.student_id, row.id],
+      )
+      : el('p', { className: 'status status-info', text: 'La requête a réussi et n’a retourné aucune note visible pour cette session.' }),
+  ]));
 }

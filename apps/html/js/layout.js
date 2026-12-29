@@ -46,6 +46,7 @@ function schoolLinks(view, currentPage) {
     { href: './school-grades.html', id: 'grades', text: 'Notes' },
     { href: './school-attendance.html', id: 'attendance', text: 'Absences' },
     { href: './school-delegations.html', id: 'delegations', text: 'Délégations' },
+    { href: './school-tasks.html', id: 'tasks', text: 'Tâches' },
     ...(canOpenSchoolRoleSpace(view.snapshot, 'finance')
       ? [{ href: './school-finance.html', id: 'finance', text: 'Finance scolaire' }]
       : []),

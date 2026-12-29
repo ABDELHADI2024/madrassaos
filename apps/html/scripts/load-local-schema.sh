@@ -2,7 +2,7 @@
 # Recette locale du socle HTML. Aucun supabase link. Aucune base distante.
 # 1. restore supabase/live-baseline/restore-dev-v2.sql
 # 2. rejeu de chaque fichier supabase/migrations/*.sql dont le nom est
-#    antérieur ou égal à 20261229170000_html_qualify_user_profiles_helpers.sql,
+#    antérieur ou égal à 20261229180000_html_announcements_rls_no_recursion.sql,
 #    dans l'ordre des noms.
 # Les 52 fichiers de verified-post-checkpoint.txt et les fichiers postérieurs
 # au dernier fichier du checkpoint doivent s'appliquer sans erreur.
@@ -13,7 +13,7 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../../.." && pwd)"
 DSN="${SMS_HTML_LOCAL_DSN:-postgresql://postgres:postgres@127.0.0.1:54322/postgres}"
-TARGET="20261229170000_html_qualify_user_profiles_helpers.sql"
+TARGET="20261229180000_html_announcements_rls_no_recursion.sql"
 LAST_CHECKPOINT="20261209191000_p0_webhook_secret_column_acl_final.sql"
 LOG_DIR="${SMS_HTML_LOAD_LOG_DIR:-/tmp/sms-html-logs}"
 PLAN="$ROOT/supabase/baseline/verified-post-checkpoint.txt"
@@ -31,6 +31,17 @@ FAILED="$LOG_DIR/migrations-failed.txt"
 : > "$REPLAY_LOG"
 : > "$APPLIED"
 : > "$FAILED"
+
+echo "=== PRIVILEGES PAR DEFAUT public ==="
+# Un DROP SCHEMA public local efface les default privileges Supabase.
+# Sans eux, les tables créées par les migrations n'ont pas de GRANT authenticated.
+psql "$DSN" -X -v ON_ERROR_STOP=1 <<'SQL'
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT ALL ON TABLES TO anon, authenticated, service_role;
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT ALL ON FUNCTIONS TO anon, authenticated, service_role;
+ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public GRANT ALL ON SEQUENCES TO anon, authenticated, service_role;
+SQL
+echo "DEFAULT_PRIVILEGES_OK"
 
 echo "=== RESTORE restore-dev-v2.sql ==="
 psql "$DSN" -X -v ON_ERROR_STOP=1 --single-transaction \

@@ -6,7 +6,7 @@ import { loadParentChildren, pickSchoolId } from '../scope.js';
 import { createPanel, el, renderAppShell } from '../layout.js';
 import { denyFamilyRole, studentsTable } from './family-guard.js';
 import { insertSchoolRow, loadSchoolRows, missingTableLabel, rereadSchoolRow } from '../live-table.js';
-import { renderFamilyFinance } from './school-space.js';
+import { renderFamilyBulletins, renderFamilyFinance } from './school-space.js';
 
 bootProtectedPage({
   space: 'family',
@@ -91,6 +91,7 @@ bootProtectedPage({
     ]));
 
     await renderFamilyFinance(body, client, schoolId, rows.map((row) => row.id));
+    await renderFamilyBulletins(body, client, schoolId, rows.map((row) => row.id));
 
     const authBox = el('div', { className: 'stack' });
     const authResult = el('div', { className: 'stack' });

@@ -120,9 +120,9 @@ bootProtectedPage({
         invoices,
         'La requête a réussi et n’a retourné aucune ligne visible.',
         (rows) => simpleTable(
-          ['Numéro', 'Statut', 'Total', 'Payé', 'Élève', 'Échéance'],
+          ['Numéro', 'Statut', 'Total', 'Payé', 'Élève', 'Échéance', 'Id'],
           rows,
-          (row) => [row.invoice_number, row.status, row.total_cents, row.paid_cents, row.student_id, row.due_date],
+          (row) => [row.invoice_number, row.status, row.total_cents, row.paid_cents, row.student_id, row.due_date, row.id],
         ),
       );
       const paymentRows = renderList(
@@ -130,9 +130,9 @@ bootProtectedPage({
         payments,
         'La requête a réussi et n’a retourné aucune ligne visible.',
         (rows) => simpleTable(
-          ['Montant', 'Méthode', 'Statut', 'Facture', 'Référence'],
+          ['Montant', 'Méthode', 'Statut', 'Facture', 'Référence', 'Id'],
           rows,
-          (row) => [row.amount_cents, row.method, row.status, row.invoice_id, row.reference],
+          (row) => [row.amount_cents, row.method, row.status, row.invoice_id, row.reference, row.id],
         ),
       );
       return { feeRows, invoiceRows, paymentRows };

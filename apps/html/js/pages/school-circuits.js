@@ -224,7 +224,7 @@ bootProtectedPage({
         } else if (circuit.code === 'notes') {
           await renderListedTable(listBox, client, schoolId, 'grade_entries', 'id, evaluation_id, student_id, special_status, score', ['Évaluation', 'Élève', 'Statut', 'Note'], (row) => [row.evaluation_id, row.student_id, row.special_status, formatGradeDisplay(row)]);
         } else if (circuit.code === 'bulletins') {
-          await renderListedTable(listBox, client, schoolId, 'report_card_snapshots', 'id, student_id, term, version, general_average, is_published_to_family', ['Élève', 'Période', 'Version', 'Moyenne', 'Publié famille'], (row) => [row.student_id, row.term, row.version, row.general_average, row.is_published_to_family]);
+          await renderListedTable(listBox, client, schoolId, 'report_card_snapshots', 'id, student_id, term, version, general_average, is_published_to_family', ['Élève', 'Période', 'Version', 'Moyenne', 'Publié famille', 'Id'], (row) => [row.student_id, row.term, row.version, row.general_average, row.is_published_to_family, row.id]);
           await renderListedTable(listBox, client, schoolId, 'grade_entries', 'id, evaluation_id, student_id, special_status, score', ['Évaluation', 'Élève', 'Statut', 'Affichage'], (row) => [row.evaluation_id, row.student_id, row.special_status, formatGradeDisplay(row)]);
         } else if (circuit.code === 'absences') {
           await renderListedTable(listBox, client, schoolId, 'attendance_records', 'id, student_id, attendance_date, status', ['Élève', 'Date', 'Statut'], (row) => [row.student_id, row.attendance_date, row.status]);
@@ -233,7 +233,7 @@ bootProtectedPage({
           await renderListedTable(listBox, client, schoolId, 'discipline_events', 'id, student_id, event_type, severity, description', ['Élève', 'Type', 'Gravité', 'Description'], (row) => [row.student_id, row.event_type, row.severity, row.description]);
         } else if (circuit.code === 'facturation') {
           await renderListedTable(listBox, client, schoolId, 'school_invoices', 'id, invoice_number, status, total_cents, paid_cents', ['Numéro', 'Statut', 'Total', 'Payé'], (row) => [row.invoice_number, row.status, row.total_cents, row.paid_cents]);
-          await renderListedTable(listBox, client, schoolId, 'school_payments', 'id, invoice_id, amount_cents, method, status', ['Facture', 'Montant', 'Méthode', 'Statut'], (row) => [row.invoice_id, row.amount_cents, row.method, row.status]);
+          await renderListedTable(listBox, client, schoolId, 'school_payments', 'id, invoice_id, amount_cents, method, status', ['Facture', 'Montant', 'Méthode', 'Statut', 'Id'], (row) => [row.invoice_id, row.amount_cents, row.method, row.status, row.id]);
         } else if (circuit.code === 'depenses') {
           await renderListedTable(listBox, client, schoolId, 'school_expenses', 'id, category, label, amount_cents, status', ['Catégorie', 'Libellé', 'Montant', 'Statut'], (row) => [row.category, row.label, row.amount_cents, row.status]);
         } else if (circuit.code === 'documents') {
@@ -322,7 +322,13 @@ bootProtectedPage({
         if (missingPrimary) {
           panel.append(el('p', { className: 'status status-warn', text: missingTableLabel('report_card_snapshots') }));
         } else if (schoolId && !probes.rpcs.find((row) => row.name === 'sms_generate_report_card_snapshot')?.missing) {
-          let lastSnapshotId = null;
+          const snapshotKey = `sms-html-last-snapshot:${schoolId}`;
+          let lastSnapshotId = sessionStorage.getItem(snapshotKey);
+          const rememberSnapshot = (id) => {
+            lastSnapshotId = id || null;
+            if (lastSnapshotId) sessionStorage.setItem(snapshotKey, lastSnapshotId);
+            else sessionStorage.removeItem(snapshotKey);
+          };
           const form = el('form', { className: 'form-grid', id: 'circuit-bulletins-form' }, [
             el('h3', { text: 'Générer un cliché non publié' }),
             el('select', { name: 'class_id', required: 'required' }, optionNodes(classRows, (row) => row.name)),
@@ -369,7 +375,7 @@ bootProtectedPage({
               write = writeOutcome({ code: 'PUBLISHED_UNEXPECTED', message: 'cliché publié' }, null);
               resultBox.append(el('p', { className: 'status status-error', text: 'Le cliché relu est publié à la famille. Aucun bulletin certifié n’est accepté dans ce lot.' }));
             } else {
-              lastSnapshotId = listed.data.id;
+              rememberSnapshot(listed.data.id);
               write = writeOutcome(null, listed.data.id);
               resultBox.append(el('p', { className: 'status status-ok', id: 'circuit-bulletin-snapshot', text: `Cliché relu en base : période ${listed.data.term} · version ${listed.data.version} · moyenne ${listed.data.general_average} · publié famille non · id ${listed.data.id}` }));
               applyStatus();
@@ -384,7 +390,7 @@ bootProtectedPage({
             el('button', { className: 'btn btn-primary', type: 'submit', text: 'Tenter sms_publish_report_card_snapshot' }),
           ]);
           bindWrite(publishForm, resultBox, async () => {
-            const snapshotId = lastSnapshotId;
+            const snapshotId = lastSnapshotId || sessionStorage.getItem(snapshotKey);
             if (!snapshotId) {
               step = { attempted: true, blocked: true, errorCode: 'aucun cliché relu dans cette session' };
               resultBox.append(el('p', { className: 'status status-warn', text: 'Aucun cliché relu dans cette session. La publication n’invente aucun identifiant.' }));
@@ -424,6 +430,41 @@ bootProtectedPage({
             applyStatus();
           });
           panel.append(publishForm);
+          const pdfForm = el('form', { className: 'form-grid', id: 'circuit-bulletins-pdf-form' }, [
+            el('h3', { text: 'Tenter le PDF du cliché relu' }),
+            el('p', { className: 'muted', text: 'Aucun PDF n’est inventé. Si le cliché relu n’a pas de chemin réel, l’étape reste non tentée.' }),
+            el('button', { className: 'btn btn-primary', type: 'submit', text: 'Tenter le PDF' }),
+          ]);
+          bindWrite(pdfForm, resultBox, async () => {
+            const snapshotId = lastSnapshotId || sessionStorage.getItem(snapshotKey);
+            const latest = snapshotId
+              ? await client.from('report_card_snapshots').select('id, payload, is_published_to_family, general_average').eq('id', snapshotId).maybeSingle()
+              : await client.from('report_card_snapshots').select('id, payload, is_published_to_family, general_average').eq('school_id', schoolId).eq('is_published_to_family', true).order('created_at', { ascending: false }).limit(1).maybeSingle();
+            if (latest.error || !latest.data?.id) {
+              step = { attempted: false };
+              resultBox.append(el('p', { className: latest.error ? 'status status-error' : 'status status-warn', id: 'circuit-bulletin-pdf-unattempted', text: latest.error ? `Relecture report_card_snapshots refusée : ${describeError(latest.error)}` : 'PDF non tenté : aucun cliché relu. Aucun identifiant n’est inventé.' }));
+              applyStatus();
+              return;
+            }
+            const payload = latest.data.payload && typeof latest.data.payload === 'object' ? latest.data.payload : {};
+            const path = payload.pdf_path || payload.storage_path || payload.pdfPath || null;
+            if (!path) {
+              step = { attempted: false };
+              resultBox.append(el('p', { className: 'status status-warn', id: 'circuit-bulletin-pdf-unattempted', text: `PDF non tenté : le cliché relu ${latest.data.id} ne contient aucun chemin PDF. Aucun PDF n’est inventé.` }));
+              applyStatus();
+              return;
+            }
+            const downloaded = await client.storage.from('school-documents').download(path);
+            if (downloaded.error) {
+              step = { attempted: true, blocked: true, errorCode: downloaded.error.code || downloaded.error.message };
+              resultBox.append(el('p', { className: 'status status-error', text: `Erreur réelle de lecture PDF : ${describeError(downloaded.error)}` }));
+            } else {
+              step = { attempted: true, rereadId: latest.data.id };
+              resultBox.append(el('p', { className: 'status status-ok', text: `PDF relu pour le cliché ${latest.data.id}. Aucun bulletin certifié.` }));
+            }
+            applyStatus();
+          });
+          panel.append(pdfForm);
         } else if (probes.rpcs.find((row) => row.name === 'sms_generate_report_card_snapshot')?.missing) {
           panel.append(el('p', { className: 'status status-warn', text: missingRpcLabel('sms_generate_report_card_snapshot') }));
         }
@@ -579,6 +620,74 @@ bootProtectedPage({
           applyStatus();
         });
         panel.append(convertForm);
+        const invoiceForm = el('form', { className: 'form-grid', id: 'circuit-admission-invoice-form' }, [
+          el('h3', { text: 'Facturer après conversion et inscription' }),
+          el('p', { className: 'muted', text: 'Insert direct school_invoices tenté d’abord. Un refus est affiché. L’écriture canonique passe par sms_create_school_invoice. L’insert direct déjà sans policy n’est pas contourné.' }),
+          el('input', { name: 'amount_cents', type: 'number', required: 'required', value: '12000' }),
+          el('button', { className: 'btn btn-primary', type: 'submit', text: 'Tenter sms_create_school_invoice' }),
+        ]);
+        bindWrite(invoiceForm, resultBox, async (data) => {
+          const listed = await client.from('admissions').select('id, candidate_last_name, candidate_first_name, stage, converted_student_id, target_academic_year_id').eq('school_id', schoolId).eq('stage', 'converted').order('created_at', { ascending: false }).limit(1).maybeSingle();
+          if (listed.error || !listed.data?.id || !listed.data.converted_student_id) {
+            step = { attempted: true, blocked: Boolean(listed.error), errorCode: listed.error?.code || 'aucune admission converted' };
+            resultBox.append(el('p', { className: listed.error ? 'status status-error' : 'status status-warn', text: listed.error ? `Lecture admissions refusée : ${describeError(listed.error)}` : 'Aucune admission converted avec élève relu. La facturation n’invente aucun identifiant.' }));
+            applyStatus();
+            return;
+          }
+          const enrollment = await client.from('enrollments').select('id, student_id, status').eq('school_id', schoolId).eq('student_id', listed.data.converted_student_id).order('id', { ascending: false }).limit(1).maybeSingle();
+          if (enrollment.error || !enrollment.data?.id) {
+            step = { attempted: true, blocked: Boolean(enrollment.error), errorCode: enrollment.error?.code || 'aucune inscription relue' };
+            resultBox.append(el('p', { className: enrollment.error ? 'status status-error' : 'status status-warn', text: enrollment.error ? `Lecture enrollments refusée : ${describeError(enrollment.error)}` : 'Aucune inscription relue après conversion. La facturation n’est pas tentée.' }));
+            applyStatus();
+            return;
+          }
+          const amount = Number(data.get('amount_cents') || 0);
+          const due = new Date();
+          due.setUTCDate(due.getUTCDate() + 30);
+          const direct = await insertInvoiceDirect(client, {
+            school_id: schoolId,
+            academic_year_id: listed.data.target_academic_year_id,
+            student_id: listed.data.converted_student_id,
+            invoice_number: `PROBE-ADM-${Date.now()}`,
+            due_date: due.toISOString().slice(0, 10),
+            total_cents: amount,
+            paid_cents: 0,
+            status: 'issued',
+          });
+          if (direct.error) {
+            resultBox.append(el('p', { className: 'status status-error', id: 'circuit-admission-invoice-direct', text: `Erreur réelle d’écriture directe school_invoices : ${describeError(direct.error)}` }));
+          } else {
+            resultBox.append(el('p', { className: 'status status-error', text: 'L’insert direct school_invoices a réussi alors qu’un refus était attendu. Aucun succès n’est simulé.' }));
+          }
+          const created = await createSchoolInvoice(client, invoiceRpcPayload({
+            schoolId,
+            studentId: listed.data.converted_student_id,
+            academicYearId: listed.data.target_academic_year_id,
+            amountCents: amount,
+            dueDate: due.toISOString().slice(0, 10),
+            label: `admission-${listed.data.id}`,
+            idempotencyKey: `admission-inv-${listed.data.id}-${Date.now()}`,
+          }));
+          if (created.error) {
+            step = { attempted: true, blocked: true, errorCode: created.error.code || created.error.message };
+            resultBox.append(el('p', { className: 'status status-error', id: 'circuit-admission-invoice-error', text: `Erreur réelle RPC sms_create_school_invoice : ${describeError(created.error)}` }));
+            applyStatus();
+            return;
+          }
+          const invoiceId = created.data?.id || created.data;
+          const reread = await rereadSchoolInvoice(client, invoiceId);
+          if (reread.error || !reread.data) {
+            step = { attempted: true, blocked: true, errorCode: reread.error?.code || 'relecture vide' };
+            resultBox.append(el('p', { className: 'status status-error', text: reread.error ? `Relecture school_invoices refusée : ${describeError(reread.error)}` : 'La relecture facture n’a retourné aucune ligne. Aucun succès n’est simulé.' }));
+          } else {
+            step = { attempted: true, rereadId: reread.data.id };
+            write = writeOutcome(null, reread.data.id);
+            resultBox.append(el('p', { className: 'status status-ok', id: 'circuit-admission-invoice', text: `Facture relue en base : ${reread.data.invoice_number} · ${reread.data.status} · élève ${reread.data.student_id} · admission ${listed.data.id} · inscription ${enrollment.data.id} · id ${reread.data.id}` }));
+            await reloadCircuitLists();
+          }
+          applyStatus();
+        });
+        panel.append(invoiceForm);
       } else if (circuit.code === 'pedagogie' && schoolId) {
         const form = el('form', { className: 'form-grid', id: 'circuit-pedagogie-form' }, [
           el('h3', { text: 'Créer une classe' }),
