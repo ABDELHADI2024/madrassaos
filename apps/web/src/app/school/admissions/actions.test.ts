@@ -7,7 +7,7 @@ vi.mock('@/lib/rbac', () => ({ requireSchoolPermission: vi.fn() }));
 vi.mock('@/lib/module-guard', () => ({ requireSchoolModule: vi.fn() }));
 import { requireSchoolPermission } from '@/lib/rbac';
 import { requireSchoolModule } from '@/lib/module-guard';
-import { updateAdmissionChecklist, updateAdmissionStatus } from './actions';
+import { updateAdmissionChecklist, updateAdmissionStatus, updateEnrollment } from './actions';
 
 const school = '550e8400-e29b-41d4-a716-446655440000';
 const year = '550e8400-e29b-41d4-a716-446655440001';
@@ -46,6 +46,92 @@ describe('admission stage concurrency', () => {
     write.maybeSingle.mockResolvedValue({ data: { id }, error: null });
     await expect(updateAdmissionStatus(form())).rejects.toThrow('&saved=1');
     expect(write.update).toHaveBeenCalledWith(expect.objectContaining({ stage: 'reviewing' }));
+  });
+
+  it('returns to the admission record when the decision comes from the detail page', async () => {
+    write.maybeSingle.mockResolvedValue({ data: { id }, error: null });
+    const f = form();
+    f.set('return_to', 'detail');
+    await expect(updateAdmissionStatus(f)).rejects.toThrow(
+      `/school/admissions/${id}?school=${school}&year=${year}&saved=1`
+    );
+  });
+});
+
+describe('enrollment class changes', () => {
+  const enrollmentId = '550e8400-e29b-41d4-a716-446655440040';
+  const currentClass = '550e8400-e29b-41d4-a716-446655440041';
+  const targetClass = '550e8400-e29b-41d4-a716-446655440042';
+  const read = { select: vi.fn(), eq: vi.fn(), maybeSingle: vi.fn() };
+  const classRead = { select: vi.fn(), eq: vi.fn(), maybeSingle: vi.fn() };
+  const countRead = { select: vi.fn(), eq: vi.fn(), in: vi.fn() };
+  const write = { update: vi.fn(), eq: vi.fn(), select: vi.fn(), maybeSingle: vi.fn() };
+
+  beforeEach(() => {
+    vi.resetAllMocks();
+    read.select.mockReturnValue(read);
+    read.eq.mockReturnValue(read);
+    read.maybeSingle.mockResolvedValue({
+      data: { id: enrollmentId, student_id: '550e8400-e29b-41d4-a716-446655440099', class_id: currentClass, status: 'enrolled' },
+    });
+    classRead.select.mockReturnValue(classRead);
+    classRead.eq.mockReturnValue(classRead);
+    classRead.maybeSingle.mockResolvedValue({ data: { id: targetClass, capacity: 1, max_students: 1 }, error: null });
+    countRead.select.mockReturnValue(countRead);
+    countRead.eq.mockReturnValue(countRead);
+    countRead.in.mockResolvedValue({ count: 1, error: null });
+    write.update.mockReturnValue(write);
+    write.eq.mockReturnValue(write);
+    write.select.mockReturnValue(write);
+    write.maybeSingle.mockResolvedValue({ data: { id: enrollmentId }, error: null });
+    vi.mocked(requireSchoolModule).mockResolvedValue({} as Awaited<ReturnType<typeof requireSchoolModule>>);
+    vi.mocked(requireSchoolPermission).mockResolvedValue({
+      db: {
+        from: vi.fn((table: string) => {
+          if (table === 'classes') return classRead;
+          if (table === 'students') {
+            const studentWrite = { update: vi.fn(), eq: vi.fn() };
+            studentWrite.update.mockReturnValue(studentWrite);
+            studentWrite.eq.mockReturnValue(studentWrite);
+            return studentWrite;
+          }
+          if (table === 'enrollments') {
+            return {
+              select: (columns?: string, opts?: { count?: string; head?: boolean }) =>
+                opts?.head ? countRead : columns === 'id, student_id, class_id, status' ? read : write.select(),
+              update: write.update,
+            };
+          }
+          return write;
+        }),
+      },
+    } as unknown as Awaited<ReturnType<typeof requireSchoolPermission>>);
+  });
+
+  function form() {
+    const f = new FormData();
+    for (const [k, v] of Object.entries({
+      school_id: school,
+      academic_year_id: year,
+      id: enrollmentId,
+      class_id: targetClass,
+      status: 'enrolled',
+    })) {
+      f.set(k, v);
+    }
+    return f;
+  }
+
+  it('refuses a class change when the target class is full', async () => {
+    await expect(updateEnrollment(form())).rejects.toThrow('CLASS_CAPACITY_FULL');
+    expect(write.update).not.toHaveBeenCalled();
+    expect(requireSchoolModule).toHaveBeenCalledWith('M02', school);
+  });
+
+  it('updates the enrollment when the target class still has a seat', async () => {
+    countRead.in.mockResolvedValue({ count: 0, error: null });
+    await expect(updateEnrollment(form())).rejects.toThrow('saved=1');
+    expect(write.update).toHaveBeenCalledWith({ class_id: targetClass, status: 'enrolled' });
   });
 });
 

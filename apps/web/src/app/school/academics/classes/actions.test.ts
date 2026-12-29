@@ -292,6 +292,7 @@ describe('changeStudentClass', () => {
     });
     const targetCount = countQuery(12);
     const write = lookupQuery({ data: { id: ENROLLMENT }, error: null });
+    const studentWrite = lookupQuery({ data: { id: 's' }, error: null });
     let classReads = 0;
     let enrollmentReads = 0;
     const from = vi.fn((table: string) => {
@@ -299,6 +300,7 @@ describe('changeStudentClass', () => {
         classReads += 1;
         return classReads === 1 ? sourceClass : targetClass;
       }
+      if (table === 'students') return studentWrite;
       enrollmentReads += 1;
       if (enrollmentReads === 1) return enrollment;
       if (enrollmentReads === 2) return targetCount;
@@ -315,5 +317,8 @@ describe('changeStudentClass', () => {
     expect(write.eq).toHaveBeenCalledWith('school_id', SCHOOL);
     expect(write.eq).toHaveBeenCalledWith('academic_year_id', YEAR);
     expect(write.eq).toHaveBeenCalledWith('class_id', CLASS);
+    expect(studentWrite.update).toHaveBeenCalledWith({ class_id: TARGET });
+    expect(studentWrite.eq).toHaveBeenCalledWith('id', 's');
+    expect(studentWrite.eq).toHaveBeenCalledWith('school_id', SCHOOL);
   });
 });

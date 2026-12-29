@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { requireSchoolContext } from '@/lib/school-context';
 import { requireSchoolModule } from '@/lib/module-guard';
 import { getEffectivePermissionsForUser, hasEffectivePermission } from '@/lib/rbac';
-import { updateStudent } from '../actions';
+import { linkGuardianToStudent, unlinkGuardianFromStudent, updateStudent } from '../actions';
 import { z } from 'zod';
 
 export const dynamic = 'force-dynamic';
@@ -337,10 +337,58 @@ export default async function StudentDetailPage({
                     {link.relationship ? ` · ${link.relationship}` : ''}
                     {link.is_primary ? ' · Principal' : ''}
                   </span>
+                  {canWriteStudents && (
+                    <form action={unlinkGuardianFromStudent}>
+                      <input type="hidden" name="school_id" value={school.id} />
+                      <input type="hidden" name="student_id" value={student.id} />
+                      <input type="hidden" name="link_id" value={link.id} />
+                      <input type="hidden" name="return_to" value="detail" />
+                      <button type="submit" className="text-xs text-red-600 hover:underline">
+                        Retirer
+                      </button>
+                    </form>
+                  )}
                 </li>
               );
             })}
           </ul>
+        )}
+        {canWriteStudents && (
+          <form action={linkGuardianToStudent} className="mt-4 grid gap-3 md:grid-cols-2">
+            <input type="hidden" name="school_id" value={school.id} />
+            <input type="hidden" name="student_id" value={student.id} />
+            <input type="hidden" name="return_to" value="detail" />
+            <div>
+              <label className="mb-1 block text-xs font-medium text-slate-500">Nom complet</label>
+              <input required name="full_name" className={fieldClass} />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-medium text-slate-500">Téléphone</label>
+              <input required name="phone" className={fieldClass} />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-medium text-slate-500">E-mail</label>
+              <input type="email" name="email" className={fieldClass} />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-medium text-slate-500">Lien</label>
+              <select name="relationship" className={fieldClass}>
+                <option value="parent">Parent</option>
+                <option value="mother">Mère</option>
+                <option value="father">Père</option>
+                <option value="guardian">Tuteur légal</option>
+                <option value="other">Autre</option>
+              </select>
+            </div>
+            <div className="flex items-end gap-3 md:col-span-2">
+              <label className="flex items-center gap-1.5 text-xs">
+                <input type="checkbox" name="is_primary" /> Principal
+              </label>
+              <button type="submit" className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white">
+                Associer un responsable
+              </button>
+            </div>
+          </form>
         )}
         <dl className="mt-4 grid gap-3 sm:grid-cols-3">
           <div>

@@ -10,6 +10,36 @@ import { collectAdmissionChecklistFromForm, parseAdmissionChecklist } from './ch
 
 const field = (f: FormData, k: string) => String(f.get(k) ?? '').trim();
 
+function admissionListPath(schoolId: string, yearId: string | null, extra: string) {
+  return (
+    '/school/admissions?school=' +
+    encodeURIComponent(schoolId) +
+    (yearId ? '&year=' + encodeURIComponent(yearId) : '') +
+    extra
+  );
+}
+
+function admissionActionPath(
+  formData: FormData,
+  schoolId: string,
+  yearId: string,
+  admissionId: string,
+  extra: string
+) {
+  if (field(formData, 'return_to') === 'detail' && z.string().uuid().safeParse(admissionId).success) {
+    return (
+      '/school/admissions/' +
+      encodeURIComponent(admissionId) +
+      '?school=' +
+      encodeURIComponent(schoolId) +
+      '&year=' +
+      encodeURIComponent(yearId) +
+      extra
+    );
+  }
+  return admissionListPath(schoolId, yearId, extra);
+}
+
 const admissionSchema = z.object({
   candidate_first_name: z.string().min(1).max(100),
   candidate_last_name: z.string().min(1).max(100),
@@ -133,7 +163,7 @@ export async function updateAdmissionStatus(formData: FormData) {
   }
 
   if (!['declared', 'reviewing', 'waitlist', 'admitted', 'rejected'].includes(rawStatus)) {
-    redirect('/school/admissions?school=' + encodeURIComponent(school_id) + '&error=invalid_status');
+    redirect(admissionActionPath(formData, school_id, academic_year_id, id, '&error=invalid_status'));
   }
 
   const nextStage = rawStatus === 'declared' ? 'submitted' : rawStatus === 'admitted' ? 'accepted' : rawStatus;
@@ -147,13 +177,7 @@ export async function updateAdmissionStatus(formData: FormData) {
     .maybeSingle();
 
   if (!existing || !canTransitionAdmissionStage(existing.stage, nextStage)) {
-    redirect(
-      '/school/admissions?school=' +
-        encodeURIComponent(school_id) +
-        '&year=' +
-        encodeURIComponent(academic_year_id) +
-        '&error=INVALID_STAGE_TRANSITION'
-    );
+    redirect(admissionActionPath(formData, school_id, academic_year_id, id, '&error=INVALID_STAGE_TRANSITION'));
   }
 
   const { data: updated, error } = await db
@@ -167,12 +191,9 @@ export async function updateAdmissionStatus(formData: FormData) {
     .maybeSingle();
 
   revalidatePath('/school/admissions');
+  revalidatePath(`/school/admissions/${id}`);
   redirect(
-    '/school/admissions?school=' +
-      encodeURIComponent(school_id) +
-      '&year=' +
-      encodeURIComponent(academic_year_id) +
-      (error || !updated ? '&error=1' : '&saved=1')
+    admissionActionPath(formData, school_id, academic_year_id, id, error || !updated ? '&error=1' : '&saved=1')
   );
 }
 
@@ -248,13 +269,7 @@ export async function enrollAdmittedStudent(formData: FormData) {
 
   const hasCapacity = await assertClassCapacityAvailable(db, school_id, academic_year_id, class_id, 1);
   if (!hasCapacity) {
-    redirect(
-      '/school/admissions?school=' +
-        encodeURIComponent(school_id) +
-        '&year=' +
-        encodeURIComponent(academic_year_id) +
-        '&error=CLASS_CAPACITY_FULL'
-    );
+    redirect(admissionActionPath(formData, school_id, academic_year_id, admission_id, '&error=CLASS_CAPACITY_FULL'));
   }
 
   const { error } = await db.rpc('sms_convert_admission', {
@@ -272,13 +287,16 @@ export async function enrollAdmittedStudent(formData: FormData) {
   }
 
   revalidatePath('/school/admissions');
+  revalidatePath(`/school/admissions/${admission_id}`);
   revalidatePath('/school/students');
   redirect(
-    '/school/admissions?school=' +
-      encodeURIComponent(school_id) +
-      '&year=' +
-      encodeURIComponent(academic_year_id) +
-      (error ? '&error=' + encodeURIComponent(error.message) : '&saved=1')
+    admissionActionPath(
+      formData,
+      school_id,
+      academic_year_id,
+      admission_id,
+      error ? '&error=' + encodeURIComponent(error.message) : '&saved=1'
+    )
   );
 }
 
@@ -323,7 +341,16 @@ export async function createEnrollment(formData: FormData) {
     enrolled_at: new Date().toISOString(),
   });
 
+  if (!error) {
+    await db
+      .from('students')
+      .update({ class_id: parsed.data.class_id })
+      .eq('id', parsed.data.student_id)
+      .eq('school_id', school_id);
+  }
+
   revalidatePath('/school/admissions/enrollments');
+  revalidatePath('/school/students');
   redirect(
     '/school/admissions/enrollments?school=' +
       encodeURIComponent(school_id) +
@@ -350,6 +377,63 @@ export async function updateEnrollment(formData: FormData) {
     redirect('/school/admissions/enrollments?school=' + encodeURIComponent(school_id) + '&error=invalid_identifiers');
   }
 
+  const { data: existing } = await db
+    .from('enrollments')
+    .select('id, student_id, class_id, status')
+    .eq('id', id)
+    .eq('school_id', school_id)
+    .eq('academic_year_id', academic_year_id)
+    .maybeSingle();
+
+  if (!existing) {
+    redirect(
+      '/school/admissions/enrollments?school=' +
+        encodeURIComponent(school_id) +
+        '&year=' +
+        encodeURIComponent(academic_year_id) +
+        '&error=ENROLLMENT_NOT_FOUND'
+    );
+  }
+
+  const occupiesSeat = ['enrolled', 'active'].includes(parsed.data.status);
+  const alreadySeated =
+    existing.class_id === parsed.data.class_id && ['enrolled', 'active'].includes(existing.status);
+  if (occupiesSeat && !alreadySeated) {
+    const hasCapacity = await assertClassCapacityAvailable(
+      db,
+      school_id,
+      academic_year_id,
+      parsed.data.class_id,
+      1
+    );
+    if (!hasCapacity) {
+      redirect(
+        '/school/admissions/enrollments?school=' +
+          encodeURIComponent(school_id) +
+          '&year=' +
+          encodeURIComponent(academic_year_id) +
+          '&error=CLASS_CAPACITY_FULL'
+      );
+    }
+  } else if (existing.class_id !== parsed.data.class_id) {
+    const { data: targetClass } = await db
+      .from('classes')
+      .select('id')
+      .eq('id', parsed.data.class_id)
+      .eq('school_id', school_id)
+      .eq('academic_year_id', academic_year_id)
+      .maybeSingle();
+    if (!targetClass) {
+      redirect(
+        '/school/admissions/enrollments?school=' +
+          encodeURIComponent(school_id) +
+          '&year=' +
+          encodeURIComponent(academic_year_id) +
+          '&error=TARGET_CLASS_INVALID'
+      );
+    }
+  }
+
   const { data: updated, error } = await db
     .from('enrollments')
     .update(parsed.data)
@@ -359,7 +443,16 @@ export async function updateEnrollment(formData: FormData) {
     .select('id')
     .maybeSingle();
 
+  if (!error && updated && existing.student_id && existing.class_id !== parsed.data.class_id) {
+    await db
+      .from('students')
+      .update({ class_id: parsed.data.class_id })
+      .eq('id', existing.student_id)
+      .eq('school_id', school_id);
+  }
+
   revalidatePath('/school/admissions/enrollments');
+  revalidatePath('/school/students');
   redirect(
     '/school/admissions/enrollments?school=' +
       encodeURIComponent(school_id) +

@@ -162,8 +162,16 @@ export async function updateStudent(formData: FormData) {
   );
 }
 
+function guardianReturnPath(schoolId: string, studentId: string | null, returnToDetail: boolean, query: string) {
+  if (returnToDetail && studentId && z.string().uuid().safeParse(studentId).success) {
+    return studentDetailPath(schoolId, studentId, query);
+  }
+  return `/school/students?school=${encodeURIComponent(schoolId)}${query}`;
+}
+
 export async function linkGuardianToStudent(formData: FormData) {
   const schoolId = field(formData, 'school_id');
+  const returnToDetail = field(formData, 'return_to') === 'detail';
   await requireSchoolModule('M01', schoolId);
   const { db } = await requireSchoolPermission(schoolId, 'students.write', 'mutation');
 
@@ -179,9 +187,12 @@ export async function linkGuardianToStudent(formData: FormData) {
 
   if (!parsed.success) {
     redirect(
-      `/school/students?school=${encodeURIComponent(schoolId)}&error=${encodeURIComponent(
-        parsed.error.errors.map((e) => e.message).join(', ')
-      )}`
+      guardianReturnPath(
+        schoolId,
+        field(formData, 'student_id'),
+        returnToDetail,
+        `&error=${encodeURIComponent(parsed.error.errors.map((e) => e.message).join(', '))}`
+      )
     );
   }
 
@@ -193,7 +204,7 @@ export async function linkGuardianToStudent(formData: FormData) {
     .maybeSingle();
 
   if (!student) {
-    redirect(`/school/students?school=${encodeURIComponent(schoolId)}&error=STUDENT_NOT_FOUND`);
+    redirect(guardianReturnPath(schoolId, parsed.data.student_id, returnToDetail, '&error=STUDENT_NOT_FOUND'));
   }
 
   const { data: existingGuardian } = await db
@@ -216,7 +227,7 @@ export async function linkGuardianToStudent(formData: FormData) {
       .select('id')
       .single();
     if (gErr || !created) {
-      redirect(`/school/students?school=${encodeURIComponent(schoolId)}&error=GUARDIAN_CREATE_FAILED`);
+      redirect(guardianReturnPath(schoolId, parsed.data.student_id, returnToDetail, '&error=GUARDIAN_CREATE_FAILED'));
     }
     guardianId = created.id;
   }
@@ -233,29 +244,36 @@ export async function linkGuardianToStudent(formData: FormData) {
   );
 
   revalidatePath('/school/students');
+  revalidatePath(`/school/students/${parsed.data.student_id}`);
   redirect(
-    `/school/students?school=${encodeURIComponent(schoolId)}${linkErr ? '&error=GUARDIAN_LINK_FAILED' : '&saved=1'}`
+    guardianReturnPath(
+      schoolId,
+      parsed.data.student_id,
+      returnToDetail,
+      linkErr ? '&error=GUARDIAN_LINK_FAILED' : '&saved=1'
+    )
   );
 }
 
 export async function unlinkGuardianFromStudent(formData: FormData) {
   const schoolId = field(formData, 'school_id');
   const linkId = field(formData, 'link_id');
+  const studentId = field(formData, 'student_id') || null;
+  const returnToDetail = field(formData, 'return_to') === 'detail';
   await requireSchoolModule('M01', schoolId);
   const { db } = await requireSchoolPermission(schoolId, 'students.write', 'mutation');
 
   if (!z.string().uuid().safeParse(linkId).success) {
-    redirect(`/school/students?school=${encodeURIComponent(schoolId)}&error=INVALID_LINK_ID`);
+    redirect(guardianReturnPath(schoolId, studentId, returnToDetail, '&error=INVALID_LINK_ID'));
   }
 
-  const { error } = await db
-    .from('student_guardians')
-    .delete()
-    .eq('id', linkId)
-    .eq('school_id', schoolId);
+  let query = db.from('student_guardians').delete().eq('id', linkId).eq('school_id', schoolId);
+  if (studentId && z.string().uuid().safeParse(studentId).success) {
+    query = query.eq('student_id', studentId);
+  }
+  const { error } = await query;
 
   revalidatePath('/school/students');
-  redirect(
-    `/school/students?school=${encodeURIComponent(schoolId)}${error ? '&error=UNLINK_FAILED' : '&saved=1'}`
-  );
+  if (studentId) revalidatePath(`/school/students/${studentId}`);
+  redirect(guardianReturnPath(schoolId, studentId, returnToDetail, error ? '&error=UNLINK_FAILED' : '&saved=1'));
 }

@@ -227,8 +227,18 @@ export async function changeStudentClass(formData: FormData) {
     .select('id')
     .maybeSingle();
 
+  if (!error && updated) {
+    await db
+      .from('students')
+      .update({ class_id: target_class_id })
+      .eq('id', enrollment.student_id)
+      .eq('school_id', school_id);
+  }
+
   revalidateClassPaths(class_id);
   revalidateClassPaths(target_class_id);
+  revalidatePath('/school/students');
+  revalidatePath(`/school/students/${enrollment.student_id}`);
   redirect(
     classDetailUrl(
       school_id,

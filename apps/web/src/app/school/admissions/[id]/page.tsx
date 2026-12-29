@@ -308,6 +308,7 @@ export default async function AdmissionDetailPage({
                 <input type="hidden" name="school_id" value={school.id} />
                 <input type="hidden" name="academic_year_id" value={activeYear.id} />
                 <input type="hidden" name="id" value={admission.id} />
+                <input type="hidden" name="return_to" value="detail" />
                 <input type="hidden" name="status" value="reviewing" />
                 <button type="submit" className="rounded border px-3 py-1.5 text-sm hover:bg-slate-50">
                   {admission.stage === 'rejected' ? 'Réouvrir' : 'Revue'}
@@ -320,6 +321,7 @@ export default async function AdmissionDetailPage({
                   <input type="hidden" name="school_id" value={school.id} />
                   <input type="hidden" name="academic_year_id" value={activeYear.id} />
                   <input type="hidden" name="id" value={admission.id} />
+                  <input type="hidden" name="return_to" value="detail" />
                   <input type="hidden" name="status" value="waitlist" />
                   <button type="submit" className="rounded border px-3 py-1.5 text-sm hover:bg-blue-50">
                     Liste d’attente
@@ -329,6 +331,7 @@ export default async function AdmissionDetailPage({
                   <input type="hidden" name="school_id" value={school.id} />
                   <input type="hidden" name="academic_year_id" value={activeYear.id} />
                   <input type="hidden" name="id" value={admission.id} />
+                  <input type="hidden" name="return_to" value="detail" />
                   <input type="hidden" name="status" value="admitted" />
                   <button type="submit" className="rounded border border-green-600 px-3 py-1.5 text-sm text-green-700 hover:bg-green-50">
                     Admettre
@@ -338,6 +341,7 @@ export default async function AdmissionDetailPage({
                   <input type="hidden" name="school_id" value={school.id} />
                   <input type="hidden" name="academic_year_id" value={activeYear.id} />
                   <input type="hidden" name="id" value={admission.id} />
+                  <input type="hidden" name="return_to" value="detail" />
                   <input type="hidden" name="status" value="rejected" />
                   <button type="submit" className="rounded border border-red-600 px-3 py-1.5 text-sm text-red-700 hover:bg-red-50">
                     Refuser
@@ -351,6 +355,7 @@ export default async function AdmissionDetailPage({
               <input type="hidden" name="school_id" value={school.id} />
               <input type="hidden" name="academic_year_id" value={activeYear.id} />
               <input type="hidden" name="admission_id" value={admission.id} />
+              <input type="hidden" name="return_to" value="detail" />
               <select name="class_id" required aria-label="Classe" className="rounded border px-2 py-1.5 text-sm">
                 <option value="">Choisir une classe</option>
                 {(classes || []).map((cl) => (

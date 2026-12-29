@@ -82,7 +82,17 @@ export default async function EnrollmentsPage({
           </Link>
         ))}
       </nav>
-      {q.error && <p role="alert">Opération refusée ou impossible.</p>}
+      {q.error && (
+        <p role="alert">
+          {q.error === 'CLASS_CAPACITY_FULL'
+            ? 'Classe complète : aucun siège disponible.'
+            : q.error === 'TARGET_CLASS_INVALID'
+              ? 'Classe cible introuvable pour cette année scolaire.'
+              : q.error === 'ENROLLMENT_NOT_FOUND'
+                ? 'Inscription introuvable dans cet établissement.'
+                : 'Opération refusée ou impossible.'}
+        </p>
+      )}
       {q.saved && <p role="status">Inscription enregistrée.</p>}
       {(students.error || classes.error || enrollments.error) && <p role="alert">Chargement incomplet.</p>}
       {year && (
